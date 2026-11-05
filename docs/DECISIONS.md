@@ -1,5 +1,24 @@
 # Decisions and negative results (chronological)
 
+## 2026-11-05 — Ordered BLASST/CTI/native C-gate follow-up
+
+- User authorizes18 new model/benchmark/variant cells (3261 requests):
+  non-CTI BLASST LongBench first, then BLASST-CTI, then native C-gated
+  V2-CTI across AIME/HumanEval/RULER/LongBench. Previous cohorts are
+  exploratory; preserve all prior results and stopped DiffusionGemma scope.
+- Every cell calibrates counts independently:48–52% on short/mid tasks,
+  97.5–98.5% on LongBench. Keep closest count-only point when unreachable;
+  retain full-panel misses without accuracy-directed retuning or retries.
+- C-gate keeps native first-call weight4 and fixed beta3,tau2.5,gamma.65.
+  Observe native confidence/transfer decisions without changing token writes
+  or RNG. LLaDA top1 is captured before native final-round edit suppression;
+  reset position histories after structural edits. No posterior mask-based
+  reconstruction of sampler transfer decisions.
+- 22 focused CPU tests pass, including native LLaDA M2T/T2T/edit/loop code
+  and TraDo distribution/transfer replay with identical tokens, forward
+  inputs and RNG. CUDA/operator/control qualification remains required
+  before benchmark generation. New spec/source and attempt remain separate.
+
 ## 2026-10-10 — Freeze AIME26/RULER128K value-selector performance inputs
 
 - Freeze `results/v31_value_performance_20261010/` as a new, resumable

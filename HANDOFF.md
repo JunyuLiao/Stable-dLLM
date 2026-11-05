@@ -1,3 +1,27 @@
+## 2026-11-05 — BLASST/CTI/native C-gate follow-ups authorized
+
+Prior verified completed source/result commit `9f506821`. New source freeze
+pending; no follow-up GPU generation yet. New spec:
+`docs/MULTIMODEL_BLASST_CTI_CGATE_FOLLOWUP_20261105.md`; runner/report:
+`scripts/multimodel_followups.py`, `scripts/multimodel_followups_report.py`.
+Planned root `results/multimodel_followups_20261105/attempt001/`.
+
+Ordered scope: two non-CTI BLASST LongBench panels, eight BLASST-CTI panels,
+eight native C-gated V2-CTI panels; 3261 benchmark requests. Targets48–52%
+except LongBench97.5–98.5%; each cell independently count-calibrated, no
+accuracy-directed retuning or full-panel target retries. Native first-call
+C-gate weight4, native transfer/confidence observation only; exact native
+sampler AST/RNG CPU replay. Current-tile initialization/order is a separate
+BLASST variant. Preserve model/runtime/input/cap/scorer pins, all completed
+and failed attempts, and the explicit DiffusionGemma stop guard.
+
+22 focused CPU tests pass in the historical Python3.12 interpreter. Fresh
+host H100 check: expected UUID, idle0MiB/0%,37C,no compute PIDs. Sandboxed
+driver access was unavailable; host device access succeeds. Next: freeze
+source/model/input identities, bind, independent CPU/CUDA masks and FP32
+consumer checks, exact per-cell historical all-kept replay, then one worker
+with900s health monitoring. No GPU-hour ceiling.
+
 ## 2026-11-05 13:20 UTC — LongBench and aggressive BLASST complete
 
 Running: none. Fresh host nvidia-smi: H100 idle 0 MiB / 0%, 37°C; campaign
