@@ -1,0 +1,9 @@
+{
+  "status": "pass",
+  "tests": 22,
+  "command": "PYTHONPATH=src:. python -m pytest -q tests/test_multi_model_followups.py tests/test_multi_model_blasst.py tests/test_longbench_multimodel.py",
+  "python": "3.12.13",
+  "source_commit": "50db5f674f923a471445c7cf9f3cdf836e096caa",
+  "native_sampler_CPU_output_forward_inputs_RNG_replay": true,
+  "protocol_sha256": "cbd01720bd315a7949009917bd7f79a35a235a361b5663a6138a4ca78d2fde01"
+}
