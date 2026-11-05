@@ -1,7 +1,7 @@
 ## 2026-11-05 — BLASST/CTI/native C-gate follow-ups authorized
 
-Prior verified completed source/result commit `9f506821`. New source freeze
-pending; no follow-up GPU generation yet. New spec:
+Prior verified completed source/result commit `9f506821`. Follow-up source
+`50db5f67`, frozen binding `272b3910`. New spec:
 `docs/MULTIMODEL_BLASST_CTI_CGATE_FOLLOWUP_20261105.md`; runner/report:
 `scripts/multimodel_followups.py`, `scripts/multimodel_followups_report.py`.
 Planned root `results/multimodel_followups_20261105/attempt001/`.
@@ -15,12 +15,15 @@ sampler AST/RNG CPU replay. Current-tile initialization/order is a separate
 BLASST variant. Preserve model/runtime/input/cap/scorer pins, all completed
 and failed attempts, and the explicit DiffusionGemma stop guard.
 
-22 focused CPU tests pass in the historical Python3.12 interpreter. Fresh
-host H100 check: expected UUID, idle0MiB/0%,37C,no compute PIDs. Sandboxed
-driver access was unavailable; host device access succeeds. Next: freeze
-source/model/input identities, bind, independent CPU/CUDA masks and FP32
-consumer checks, exact per-cell historical all-kept replay, then one worker
-with900s health monitoring. No GPU-hour ceiling.
+22 focused CPU tests pass in the historical Python3.12 interpreter. All37
+checkpoint files match original hashes;769 historical files protected.
+Host device access succeeds; prelaunch H100/process check passed. Coordinator
+PID124040, worker124048; private PID/log files are authoritative. Running:
+non-CTI BLASST LLaDA LongBench count-only12-item calibration. First cell's40
+CUDA mask/consumer checks pass (max relative FP32 error.002404), including
+adversarial order masks; exact historical LongBench all-kept output/count
+replay passes. No benchmark completion yet. One worker,900s nvidia-smi health
+monitor; no GPU-hour ceiling. Continue until18cells/scoring/audits complete.
 
 ## 2026-11-05 13:20 UTC — LongBench and aggressive BLASST complete
 
