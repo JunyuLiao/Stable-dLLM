@@ -18,12 +18,22 @@ and failed attempts, and the explicit DiffusionGemma stop guard.
 22 focused CPU tests pass in the historical Python3.12 interpreter. All37
 checkpoint files match original hashes;769 historical files protected.
 Host device access succeeds; prelaunch H100/process check passed. Coordinator
-PID124040, worker124048; private PID/log files are authoritative. Running:
-non-CTI BLASST LLaDA LongBench count-only12-item calibration. First cell's40
-CUDA mask/consumer checks pass (max relative FP32 error.002404), including
-adversarial order masks; exact historical LongBench all-kept output/count
-replay passes. No benchmark completion yet. One worker,900s nvidia-smi health
-monitor; no GPU-hour ceiling. Continue until18cells/scoring/audits complete.
+attempt001 completed both non-CTI LongBench panels: LLaDA395,98.1562%;
+TraDo180,97.8809% sparsity. Original coordinator then exited on CTI prefill
+delegation (`super(): __class__ cell not found`), zero CTI benchmark items.
+Original root and failed cell remain immutable.
+
+Recovery root `results/multimodel_followups_20261105/attempt002/`, source
+`79b15510`, binding `7134521a`, amendment001 explicitly delegates CTI
+prefill/commit to pinned base runtime; denoise selector unchanged. Regression
+and native observer tests11pass. Reuses completed two panels by local links,
+original protocol bytes/source hashes identical; remaining16cells fresh.
+Recovery coordinator PID136630, worker136638; private PID/log files are
+authoritative. Running LLaDA BLASST-CTI AIME calibration, first candidate3/6.
+40CUDA mask/consumer checks and exact AIME all-kept replay pass. 22:12UTC
+health:one worker,32.5GiB,41C,no driver error. One worker,900smonitor,noGPU
+ceiling. Continue until18cells/scoring/audits complete. Independent final
+audit `scripts/multimodel_followups_audit.py` runs after scoring.
 
 ## 2026-11-05 13:20 UTC — LongBench and aggressive BLASST complete
 
