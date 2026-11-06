@@ -1,0 +1,38 @@
+{
+  "status": "frozen",
+  "source_commit": "dcfb86bd819a9325066b950e909454f950e354e4",
+  "source_sha256": {
+    "runner": "45830aaf24eb24bad050f9e42d5201f6ed496c7b431fb22fb374edc59e093268",
+    "recovery": "2736d6c3a2579ff056ad3f63abdd2acea0ed9a610d92a1f6b5b337ceb1476e35",
+    "tests": "368d65a5acc7d0026d0b6871feab3e5e01c0845417a11af8503d7a736ea33189",
+    "spec": "727b696ce2e7923f9199b1af45e04e3351012386951b8bdbe84b9c8c75505b6a"
+  },
+  "original_protocol_sha256": "cbd01720bd315a7949009917bd7f79a35a235a361b5663a6138a4ca78d2fde01",
+  "depends_on": "results/multimodel_followups_20261105/attempt004/independent_cgate_complete.json",
+  "user_authorization": "2026-11-06: Run fresh matched dense/all-kept AIME controls; preserve old results separately.",
+  "model": "trado",
+  "suite": "aime26",
+  "cap": 2000,
+  "problems": 30,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "control_arms": [
+    "dense_native",
+    "allkept_fa4"
+  ],
+  "variants": [
+    "blasst_cti",
+    "cgate_v2_cti"
+  ],
+  "new_benchmark_requests": 360,
+  "historical_AIME_replay": "failed; old results immutable and separately labeled",
+  "replacement_gate": "exact historical HumanEval all-kept replay plus two equal native AIME all-kept replays; new variants replay fresh AIME all-kept record exactly",
+  "old_v31_v3a_aime_comparison": "historical exploratory reference only; no exact AIME trajectory replay claim",
+  "calibration": "independent per variant, original count-only six-prompt development sample and target48-52%; no full-panel target retry",
+  "sampler_runtime_model_input_scorer_caps_unchanged": true,
+  "one_gpu_worker": true,
+  "monitor_seconds": 900
+}
