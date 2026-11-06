@@ -1,0 +1,52 @@
+{
+  "status": "partial_campaign_complete_panels_audited",
+  "cells": [
+    {
+      "cell": "blasst/llada22/longbench_v2",
+      "requests": 395,
+      "layers": 20,
+      "all_layer_counting": true,
+      "count_only_parameter_selection": true
+    },
+    {
+      "cell": "blasst/trado/longbench_v2",
+      "requests": 180,
+      "layers": 36,
+      "all_layer_counting": true,
+      "count_only_parameter_selection": true
+    },
+    {
+      "cell": "blasst_cti/llada22/aime26",
+      "requests": 90,
+      "layers": 20,
+      "all_layer_counting": true,
+      "count_only_parameter_selection": true
+    },
+    {
+      "cell": "blasst_cti/llada22/humaneval",
+      "requests": 164,
+      "layers": 20,
+      "all_layer_counting": true,
+      "count_only_parameter_selection": true
+    },
+    {
+      "cell": "blasst_cti/llada22/ruler128k",
+      "requests": 130,
+      "layers": 20,
+      "all_layer_counting": true,
+      "count_only_parameter_selection": true
+    },
+    {
+      "cell": "blasst_cti/llada22/longbench_v2",
+      "requests": 395,
+      "layers": 20,
+      "all_layer_counting": true,
+      "count_only_parameter_selection": true
+    }
+  ],
+  "requests": 1354,
+  "source_scorer_shard_private_hash_coverage_checks": true,
+  "privacy": true,
+  "historical_hashes_unchanged": true,
+  "campaign_incomplete": true
+}

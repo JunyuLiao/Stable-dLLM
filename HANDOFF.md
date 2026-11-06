@@ -28,12 +28,24 @@ Recovery root `results/multimodel_followups_20261105/attempt002/`, source
 prefill/commit to pinned base runtime; denoise selector unchanged. Regression
 and native observer tests11pass. Reuses completed two panels by local links,
 original protocol bytes/source hashes identical; remaining16cells fresh.
-Recovery coordinator PID136630, worker136638; private PID/log files are
-authoritative. Running LLaDA BLASST-CTI AIME calibration, first candidate3/6.
-40CUDA mask/consumer checks and exact AIME all-kept replay pass. 22:12UTC
-health:one worker,32.5GiB,41C,no driver error. One worker,900smonitor,noGPU
-ceiling. Continue until18cells/scoring/audits complete. Independent final
-audit `scripts/multimodel_followups_audit.py` runs after scoring.
+Recovery coordinator exited at TraDo BLASST-CTI AIME exact all-kept replay:
+prompt/seed/cap match, historical output/counts mismatch, zero new TraDo-CTI
+benchmark records. Six panels complete1354requests; partial official scoring
+and integrity audit `attempt002/analysis_partial001/`. BLASST LongBench:
+LLaDA126/395=31.90%,98.1562%;TraDo80/180=44.44%,97.8809%. LLaDA BLASST-CTI:
+AIME33/90,51.0154%;HE128/164,50.0977%;RULER85.0642%,49.4357%;
+LongBench140/395,98.4596%. All six calibration/full targets met. Partial
+campaign evidence, not final18-cell completion. Do not modify these panels.
+
+Waiting bounded TraDo native all-kept replay diagnostic:
+`results/multimodel_followups_20261105/replay_diagnosis_20261106/attempt001/`.
+Wait supervisor PID166647, private `wait_launch.py`/log/PID;900s health polls
+then three native all-kept calls (AIME01 seed42 twice,HE0 seed42) only when
+H100 idle. Separate SGLang fanregime workload PIDs165892/166073 occupies H100;
+not covered by FastWAM preemption authorization. Do not signal it. Campaign
+generation must wait for successful replay diagnosis and fresh idle GPU.
+One worker,900smonitor,noGPUceiling. Continue remaining12cells/scoring/audits;
+independent final audit `scripts/multimodel_followups_audit.py`.
 
 ## 2026-11-05 13:20 UTC — LongBench and aggressive BLASST complete
 

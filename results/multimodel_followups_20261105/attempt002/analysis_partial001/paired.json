@@ -1,0 +1,278 @@
+{
+  "blasst/llada22/longbench_v2": {
+    "dense_native": {
+      "problem_clusters": 395,
+      "accuracy_delta": 0.002531645569620253,
+      "ci95": [
+        -0.030379746835443037,
+        0.035443037974683546
+      ]
+    },
+    "allkept_fa4": {
+      "problem_clusters": 395,
+      "accuracy_delta": -0.010126582278481013,
+      "ci95": [
+        -0.043037974683544304,
+        0.02278481012658228
+      ]
+    },
+    "mass_topk_k512_reuse_r4": {
+      "problem_clusters": 395,
+      "accuracy_delta": -0.04810126582278481,
+      "ci95": [
+        -0.0810126582278481,
+        -0.015189873417721518
+      ]
+    },
+    "value_v3a_singleton_k512_reuse_r4": {
+      "problem_clusters": 395,
+      "accuracy_delta": -0.030379746835443037,
+      "ci95": [
+        -0.06329113924050633,
+        0.002531645569620253
+      ]
+    },
+    "value_v2_current_tile_init_gaussian32_reuse_r4": {
+      "problem_clusters": 395,
+      "accuracy_delta": -0.020253164556962026,
+      "ci95": [
+        -0.05063291139240506,
+        0.010126582278481013
+      ]
+    }
+  },
+  "blasst/trado/longbench_v2": {
+    "dense_native": {
+      "problem_clusters": 180,
+      "accuracy_delta": 0.05555555555555555,
+      "ci95": [
+        0.005555555555555556,
+        0.10555555555555556
+      ]
+    },
+    "allkept_fa4": {
+      "problem_clusters": 180,
+      "accuracy_delta": 0.03888888888888889,
+      "ci95": [
+        -0.011111111111111112,
+        0.09444444444444444
+      ]
+    },
+    "mass_topk_k512_reuse_r4": {
+      "problem_clusters": 180,
+      "accuracy_delta": 0.022222222222222223,
+      "ci95": [
+        -0.027777777777777776,
+        0.07222222222222222
+      ]
+    },
+    "value_v3a_singleton_k512_reuse_r4": {
+      "problem_clusters": 180,
+      "accuracy_delta": 0.0,
+      "ci95": [
+        -0.05555555555555555,
+        0.05555555555555555
+      ]
+    },
+    "value_v2_current_tile_init_gaussian32_reuse_r4": {
+      "problem_clusters": 180,
+      "accuracy_delta": 0.005555555555555556,
+      "ci95": [
+        -0.044444444444444446,
+        0.05555555555555555
+      ]
+    }
+  },
+  "blasst_cti/llada22/aime26": {
+    "dense_native": {
+      "problem_clusters": 30,
+      "accuracy_delta": -0.03333333333333333,
+      "ci95": [
+        -0.2111111111111111,
+        0.14444444444444443
+      ]
+    },
+    "allkept_fa4": {
+      "problem_clusters": 30,
+      "accuracy_delta": 0.04444444444444443,
+      "ci95": [
+        -0.10000000000000002,
+        0.1888888888888889
+      ]
+    },
+    "mass_topk_reuse_r4": {
+      "problem_clusters": 30,
+      "accuracy_delta": 0.13333333333333333,
+      "ci95": [
+        -0.022222222222222216,
+        0.3
+      ]
+    },
+    "value_v3a_singleton_reuse_r4": {
+      "problem_clusters": 30,
+      "accuracy_delta": 0.08888888888888888,
+      "ci95": [
+        -0.06666666666666667,
+        0.25555555555555554
+      ]
+    },
+    "value_v2_current_tile_init_gaussian32_reuse_r4": {
+      "problem_clusters": 30,
+      "accuracy_delta": 0.06666666666666667,
+      "ci95": [
+        -0.05555555555555556,
+        0.2
+      ]
+    },
+    "blasst_aggressive_inverse_length_reuse_r4": {
+      "problem_clusters": 30,
+      "accuracy_delta": 0.36666666666666664,
+      "ci95": [
+        0.2,
+        0.5333333333333333
+      ]
+    }
+  },
+  "blasst_cti/llada22/humaneval": {
+    "dense_native": {
+      "problem_clusters": 164,
+      "accuracy_delta": -0.07926829268292683,
+      "ci95": [
+        -0.13414634146341464,
+        -0.024390243902439025
+      ]
+    },
+    "allkept_fa4": {
+      "problem_clusters": 164,
+      "accuracy_delta": -0.06097560975609756,
+      "ci95": [
+        -0.11585365853658537,
+        -0.006097560975609756
+      ]
+    },
+    "mass_topk_reuse_r4": {
+      "problem_clusters": 164,
+      "accuracy_delta": 0.27439024390243905,
+      "ci95": [
+        0.1951219512195122,
+        0.3597560975609756
+      ]
+    },
+    "value_v3a_singleton_reuse_r4": {
+      "problem_clusters": 164,
+      "accuracy_delta": 0.1524390243902439,
+      "ci95": [
+        0.06707317073170732,
+        0.23780487804878048
+      ]
+    },
+    "value_v2_current_tile_init_gaussian32_reuse_r4": {
+      "problem_clusters": 164,
+      "accuracy_delta": 0.054878048780487805,
+      "ci95": [
+        0.0,
+        0.10975609756097561
+      ]
+    },
+    "blasst_aggressive_inverse_length_reuse_r4": {
+      "problem_clusters": 164,
+      "accuracy_delta": 0.7682926829268293,
+      "ci95": [
+        0.7012195121951219,
+        0.8292682926829268
+      ]
+    }
+  },
+  "blasst_cti/llada22/ruler128k": {
+    "dense_native": {
+      "problem_clusters": 130,
+      "accuracy_delta": -0.0037176923076923047,
+      "ci95": [
+        -0.02602538461538461,
+        0.01961538461538462
+      ]
+    },
+    "allkept_fa4": {
+      "problem_clusters": 130,
+      "accuracy_delta": 0.002436153846153847,
+      "ci95": [
+        -0.03179780769230769,
+        0.038461538461538464
+      ]
+    },
+    "mass_topk_reuse_r4": {
+      "problem_clusters": 130,
+      "accuracy_delta": -0.009486923076923075,
+      "ci95": [
+        -0.02897384615384615,
+        0.003846153846153847
+      ]
+    },
+    "value_v3a_singleton_reuse_r4": {
+      "problem_clusters": 130,
+      "accuracy_delta": 0.0003846153846153858,
+      "ci95": [
+        -0.02564473076923077,
+        0.02641396153846149
+      ]
+    },
+    "value_v2_current_tile_init_gaussian32_reuse_r4": {
+      "problem_clusters": 130,
+      "accuracy_delta": -0.0014099999999999985,
+      "ci95": [
+        -0.022435384615384614,
+        0.021923076923076924
+      ]
+    },
+    "blasst_aggressive_inverse_length_reuse_r4": {
+      "problem_clusters": 130,
+      "accuracy_delta": 0.010513076923076924,
+      "ci95": [
+        -0.018204615384615385,
+        0.04076923076923076
+      ]
+    }
+  },
+  "blasst_cti/llada22/longbench_v2": {
+    "dense_native": {
+      "problem_clusters": 395,
+      "accuracy_delta": 0.0379746835443038,
+      "ci95": [
+        0.007594936708860759,
+        0.06835443037974684
+      ]
+    },
+    "allkept_fa4": {
+      "problem_clusters": 395,
+      "accuracy_delta": 0.02531645569620253,
+      "ci95": [
+        -0.005063291139240506,
+        0.05569620253164557
+      ]
+    },
+    "mass_topk_k512_reuse_r4": {
+      "problem_clusters": 395,
+      "accuracy_delta": -0.012658227848101266,
+      "ci95": [
+        -0.0379746835443038,
+        0.012658227848101266
+      ]
+    },
+    "value_v3a_singleton_k512_reuse_r4": {
+      "problem_clusters": 395,
+      "accuracy_delta": 0.005063291139240506,
+      "ci95": [
+        -0.020253164556962026,
+        0.030379746835443037
+      ]
+    },
+    "value_v2_current_tile_init_gaussian32_reuse_r4": {
+      "problem_clusters": 395,
+      "accuracy_delta": 0.015189873417721518,
+      "ci95": [
+        -0.007594936708860759,
+        0.0379746835443038
+      ]
+    }
+  }
+}
