@@ -1,5 +1,22 @@
 # Decisions and negative results (chronological)
 
+## 2026-11-06 — TraDo AIME historical replay drift and fresh matched controls
+
+- TraDo AIME01 seed42 failed exact all-kept output/count replay before new
+  selector installation. A bounded native-only diagnostic repeats exactly
+  twice at1164tokens,N469,C292; historical1439,N563,C361. HumanEval0 still
+  replays exactly. Cause unresolved; do not attribute native drift to CTI.
+- User explicitly approved fresh matched native dense/all-kept AIME controls,
+  preserving historical results separately. New360request immutable attempt:
+  180controls then180BLASST-CTI/C-gatedV2-CTI. Keep original model/runtime,
+  prompt30x3seeds,cap2000,sampler and official scorer. Gate new variants on
+  exact fresh AIME all-kept replay. Old AIME V31/V3a references remain
+  historical exploratory; no exact trajectory-matched claim across drift.
+- Seven independent C-gate cells run first; fresh AIME queue waits for their
+  completion and idle H100. No native sampler modifications or target changes.
+  Protocol `docs/TRADO_AIME_FRESH_CONTROLS_20261106.md`;source dcfb86bd,
+  binding ac273fff. Do not overwrite any completed panel or failed attempt.
+
 ## 2026-11-05 — Ordered BLASST/CTI/native C-gate follow-up
 
 - User authorizes18 new model/benchmark/variant cells (3261 requests):

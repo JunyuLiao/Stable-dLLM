@@ -47,6 +47,26 @@ generation must wait for successful replay diagnosis and fresh idle GPU.
 One worker,900smonitor,noGPUceiling. Continue remaining12cells/scoring/audits;
 independent final audit `scripts/multimodel_followups_audit.py`.
 
+2026-11-06 continuation: replay diagnostic complete; AIME01 seed42 repeated
+exactly twice1164tokens,N469,C292 vs historical1439,N563,C361; HE0 exact.
+User approved fresh matched native dense/all-kept AIME controls, preserving
+old results separately. New source `dcfb86bd`, binding `ac273fff`,
+`attempt005/execution_amendment001.json`;360requests180controls+180variants,
+queued coordinator PID191567 waits for attempt004 independent C-gate marker,
+then idle GPU. No concurrent GPU worker. New variants replay fresh AIME control;
+historical AIME methods remain separate exploratory references. Spec
+`docs/TRADO_AIME_FRESH_CONTROLS_20261106.md`.
+
+Attempt003 completed three independent TraDo BLASST-CTI cells; nine total
+panels now complete1828requests. TraDoHE124/164,RULER62.6411%,LB83/180;
+official nine-panel partial scores in `attempt004/analysis_partial001/`.
+Attempt004 source649c8ecd,binding200df206 runs seven independent C-gate cells;
+coordinator188289,worker188297,LLaDAAIME count calibration candidate4.
+CUDA/AST observers/exact historical all-kept replay pass; first-call native
+weight4 retained. Last health12:26UTC one worker36.35GiB,42C,no error.
+No other GPU process; monitor900s. Read private active/progress and fresh
+health before claims. All old attempts remain immutable.
+
 ## 2026-11-05 13:20 UTC — LongBench and aggressive BLASST complete
 
 Running: none. Fresh host nvidia-smi: H100 idle 0 MiB / 0%, 37°C; campaign
