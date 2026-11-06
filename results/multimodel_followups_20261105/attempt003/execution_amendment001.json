@@ -1,0 +1,39 @@
+{
+  "status": "frozen",
+  "source_commit": "1700eaf8571617de9cd35c645caff766aef615f8",
+  "continuation_sha256": "1c0ab06c0b2bc2f2cb15400aa3919e3a1c00a7e2762451dd90b4501363684230",
+  "recovery_source_sha256": "2736d6c3a2579ff056ad3f63abdd2acea0ed9a610d92a1f6b5b337ceb1476e35",
+  "protocol_sha256": "cbd01720bd315a7949009917bd7f79a35a235a361b5663a6138a4ca78d2fde01",
+  "previous_root": "results/multimodel_followups_20261105/attempt002",
+  "reused_completed_panels": [
+    "blasst/llada22/longbench_v2",
+    "blasst/trado/longbench_v2",
+    "blasst_cti/llada22/aime26",
+    "blasst_cti/llada22/humaneval",
+    "blasst_cti/llada22/ruler128k",
+    "blasst_cti/llada22/longbench_v2"
+  ],
+  "failed_attempts_preserved": true,
+  "authorized_independent_cells": [
+    [
+      "blasst_cti",
+      "trado",
+      "humaneval"
+    ],
+    [
+      "blasst_cti",
+      "trado",
+      "ruler32k"
+    ],
+    [
+      "blasst_cti",
+      "trado",
+      "longbench_v2"
+    ]
+  ],
+  "deferred_cells": [
+    "blasst_cti/trado/aime26",
+    "cgate_v2_cti/trado/aime26"
+  ],
+  "reason": "Native TraDo AIME all-kept replay repeats exactly but differs from historical output/counts; await user choice without weakening gate."
+}
