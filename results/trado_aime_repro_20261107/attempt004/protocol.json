@@ -1,0 +1,209 @@
+{
+  "status": "frozen",
+  "source_commit": "6c9bab5b3f3789f90f773a2b9bce69f39b7221dc",
+  "source_sha256": {
+    "runner": "1075023bc46d89db5812c3d15bac4c6b8ed261916f9eb661f871dc7b18456c7f",
+    "numerical_pin": "0297974ecc9ab90ab97f3c0a2918f60e303620f8889f775d4f9b06c39e733c3a",
+    "spec": "bb2b9d8a8fbbb325e96b8e21b95a19b05bb579b43f26ed69a29a13f7a103aca7",
+    "tests": "43fd99776647adc2911ef028b1341a6d9dce01fbed0c7492c288c9873a418cce",
+    "loader": "7bde507ffd9e5df370a45e83fa420a277d07739d6521db3e1f6f94738fe85f09",
+    "norm_kernel": "53e13d970888ee0354afe44933eeb07e4687ad594a691187fdafb18c891ec8ba",
+    "native_sampler": "2855a9c3e28f77a980ea44186494b546159d8057416457775cfc03430d67cc5e",
+    "scorer": "fa730a09481178e020725b810a7f235e4347ed10fec49c19ac9ec5efdbdd4b04",
+    "text_extraction": "25a06fa0875cd4559f39b75b2d210b935f7f9ddb778cedfb95368b27748ee28a",
+    "summary": "1ba1a88ff6906cf93ac130946007b7e99db91ef083ea08ce684739fd753e1633",
+    "warmup_qualification": "0e491e131e69631556cb920963caf1a3e4ab7aecf00bc9089b7fb2f84d0c45ec",
+    "warmup_blasst": "853083a66b62dda2144ad29815c4b413766aa6a3c83ea2299fe532dc1121f3b2",
+    "warmup_selectors": "96b0834ebdaf1a60e241aff59691196137346374ed69d616d3324d0a5a1f09d5",
+    "diagnostic_source": "3e1e833ed00719a9d80348246aa296feb33b95ca2d4f7bf1a3b71666622c8035",
+    "multi_model_attention": "3208a49429772c816e14f52ff96972fe909b1b7d44a4334577804a0d315adc27",
+    "multi_model_runtime": "d5fd51e26fefae48d7fe68b7b2cc4791ba98b195d3dc186f8979b1b5dea4f344",
+    "v27_fa4": "cd1fcff886aeeb7802a041180ab3d3b19c8987be254899b8b70195de90af0afd",
+    "worker": "da52b158f14d283783b7dae1c3fa631902b0f9c8547d4e4ea98cb3c7cc0a43e3",
+    "triton_autotuner": "40f5e142806219942585a16742e9f3721d5bfef88145b571cf389f9aec6460bb"
+  },
+  "package_versions": {
+    "torch": "2.13.0",
+    "triton": "3.7.1",
+    "nvidia-cutlass-dsl": "4.7.1",
+    "safetensors": "0.7.0"
+  },
+  "model_revision": "2d37bd3ebb743a62a3bfecc4cd27b92cf396c5a7",
+  "snapshot": "8c0d14b031636ddcc708df75fa1d57aefa8b0ba4",
+  "model_files": {
+    "README.md": {
+      "sha256": "a4efc0ec3850ac87e45c0e6901d0d6f2523f63ac91213e893a23e5cea310de9c",
+      "stat": [
+        1008,
+        1793322407157990181
+      ]
+    },
+    "added_tokens.json": {
+      "sha256": "321e1bf30087d5b410aa5b76677941f614da428e5da1085a6523f121ecf23e68",
+      "stat": [
+        729,
+        1793322407215989362
+      ]
+    },
+    "chat_template.jinja": {
+      "sha256": "87a2728cb8dc9fe424d624542f6060ec05a1d285ebbec578bb078900e33396b5",
+      "stat": [
+        4116,
+        1793322407100990986
+      ]
+    },
+    "config.json": {
+      "sha256": "83a06b859c361fe74efef5e9288674032d59403bafb6e737826f53c47555a08b",
+      "stat": [
+        1046,
+        1793322407093991084
+      ]
+    },
+    "configuration_sdar.py": {
+      "sha256": "73f6e1eaa4018f2f4023c4c9f90a4a401f67762a106644e248c35f0233ef5db4",
+      "stat": [
+        11233,
+        1793322407261988713
+      ]
+    },
+    "generation_config.json": {
+      "sha256": "787409d8b23543ca6a24affbca01de9251ec48e5b0f268911ca92daabde329bf",
+      "stat": [
+        214,
+        1793322407263988685
+      ]
+    },
+    "merges.txt": {
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "stat": [
+        1671853,
+        1793322407455985975
+      ]
+    },
+    "model-00001-of-00004.safetensors": {
+      "sha256": "0cbb5887f14e440c57e91667068ed4c677941bbd99091886d91152f7e0dd1d89",
+      "stat": [
+        4902257696,
+        1793322456127297520
+      ]
+    },
+    "model-00002-of-00004.safetensors": {
+      "sha256": "ad5b74d1df10f158337bfed69c50cf267a502204e46ea03d17b5c0822f7ae69d",
+      "stat": [
+        4915960368,
+        1793322457191282439
+      ]
+    },
+    "model-00003-of-00004.safetensors": {
+      "sha256": "09681f433185fc84f1353e8b1545192af61a3a7656748c481416be80318dcb11",
+      "stat": [
+        4983068496,
+        1793322463515192777
+      ]
+    },
+    "model-00004-of-00004.safetensors": {
+      "sha256": "8f225b227b82646858b3bcea829b0efc9fe589940059abd5dc1ad86db0ec7f93",
+      "stat": [
+        1580230264,
+        1793322427219706757
+      ]
+    },
+    "model.safetensors.index.json": {
+      "sha256": "3649bb967710edc0f995e3839a363a069482a1688216f87745248966751d0221",
+      "stat": [
+        32878,
+        1793322427438703660
+      ]
+    },
+    "modeling_sdar.py": {
+      "sha256": "6ebf3124a5fd17171be0d2f6f7674eb76dcf997a8a6cae8720131187bb30ac95",
+      "stat": [
+        40351,
+        1793322427751699235
+      ]
+    },
+    "special_tokens_map.json": {
+      "sha256": "b4e9470c37f8d72a2bb784ac004ad45a1d77e3014e7ffa7e435a507a680b2985",
+      "stat": [
+        774,
+        1793322428009695587
+      ]
+    },
+    "tokenization_qwen2.py": {
+      "sha256": "ce10fa3509652ad56a39b62dbafddb5441db1916f3b3525c7f2d5a302e4e6be4",
+      "stat": [
+        13964,
+        1793322428471689053
+      ]
+    },
+    "tokenization_qwen2_fast.py": {
+      "sha256": "1ed7a7ad1199d79d38b1bae0ee655e1e0e227fce54ed43dafc68b189e8b4f7fb",
+      "stat": [
+        5241,
+        1793322428877683312
+      ]
+    },
+    "tokenizer_config.json": {
+      "sha256": "08c1bf1029dc5a06e3df21416839a28478ac922ed976e8552e2b5e07697e3952",
+      "stat": [
+        5730,
+        1793322429223678419
+      ]
+    },
+    "vocab.json": {
+      "sha256": "87a257b04b17642a0688c98cd1df89c398bda4fee532d6f88b38a659ecb4ac8d",
+      "stat": [
+        3383407,
+        1793322429905668774
+      ]
+    }
+  },
+  "input_sha256": {
+    "aime26": "8a52f9c24a5568de39964af0db288510277bb38dc6ae998bec7ffd710018d9bb",
+    "humaneval": "0c900f9e48cd8b311e9889b487802e393258409bfb7e37c917a5804bf637ba5b"
+  },
+  "scorer": {
+    "module": "experiments.diffusion_gemma_aime30.protocol",
+    "file": "experiments/diffusion_gemma_aime30/protocol.py",
+    "sha256": "dede7aa20037ae16761e2848cfa0a1897beab0fd49fd5f4f8278b627970465e5"
+  },
+  "variant": "trado_rmsnorm_w4_fixed_v1",
+  "arms": [
+    "dense_native",
+    "allkept_fa4"
+  ],
+  "requests_per_arm": 90,
+  "cap": 2000,
+  "seed": [
+    42,
+    43,
+    44
+  ],
+  "cohort": "previously examined exploratory AIME26",
+  "validation_cells": [
+    [
+      "aime26/01",
+      42
+    ],
+    [
+      "aime26/01",
+      43
+    ],
+    [
+      "aime26/01",
+      44
+    ],
+    [
+      "aime26/15",
+      42
+    ],
+    [
+      "aime26/30",
+      44
+    ]
+  ],
+  "monitor_seconds": 900,
+  "sparse_arms_rerun": false,
+  "historical_results_read_only": true,
+  "historical_inventory_sha256": "faf76d9807af0d2fbeab1c14409a6670e881e9c85717adf0861053bc6581c00c"
+}
