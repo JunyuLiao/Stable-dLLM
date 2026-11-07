@@ -1,0 +1,38 @@
+{
+  "status": "static_analysis",
+  "records": [
+    {
+      "kernel": "_prepare",
+      "ptx_path": "results/llada_value_kernel_20261107/qualification/attempt005/private/cache/YYDVG4S34NXGPOGCBKLPXXW7NZL6LTCVWQSDNGEO66YL4SUQFLWQ/_prepare.ptx",
+      "sha256": "f8004ee901def3e041b2d3915b98c5dda44fbc1f95cbe24092df0c36fb93c4a5",
+      "static_mma_instructions": {
+        "bf16": 64,
+        "tf32": 96
+      },
+      "interpretation": "static code counts only, not executed instruction counts or latency"
+    },
+    {
+      "kernel": "_held",
+      "ptx_path": "results/llada_value_kernel_20261107/held/attempt002/private/cache/W7LV4ZYV4XFBSZIXP4OSTDUIRPCBO2VLDFHWZZQ67TIRAV44CMJA/_held.ptx",
+      "sha256": "49e678d4612fd149da671d2e9b7defbd02e0257551b8227864821900ed25a46c",
+      "static_mma_instructions": {
+        "bf16": 64
+      },
+      "interpretation": "static code counts only, not executed instruction counts or latency"
+    }
+  ],
+  "native_shape": {
+    "Q_live": 32,
+    "Q_logical": 128,
+    "KV": 64,
+    "D": 128,
+    "sketch_rank": 32,
+    "query_heads": 16,
+    "kv_heads": 4
+  },
+  "logical_tensorcore_operation_ratio_PZ_to_full_PV": 1.5,
+  "ratio_assumptions": "three TF32 products, k8 primitive; BF16 full PV k16; logical shape work only, not a wall-time lower bound",
+  "live_mean_bytes_at_128k": 134217728,
+  "legacy_padded_mean_bytes_at_128k": 536870912,
+  "window256_doublebuffer_P_MU_bytes": 100663296
+}
