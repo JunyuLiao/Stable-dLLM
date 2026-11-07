@@ -1,0 +1,35 @@
+{
+  "status": "bounded_diagnostic",
+  "mode": "he_warm",
+  "arm": "allkept_fa4",
+  "seed": 42,
+  "calls": 1,
+  "summary": {
+    "bounded_calls": 1
+  },
+  "history": [
+    {
+      "warmup": "he0",
+      "hash": "0ea4f5eb136ae890eec4c0fc4f90ad307aa53a6be42ab8443844b970e2c80e5c"
+    }
+  ],
+  "torch": "2.13.0+cu130",
+  "python": "3.12.13 | packaged by Anaconda, Inc. | (main, Mar 19 2026, 20:20:58) [GCC 14.3.0]",
+  "cpu_threads": 20,
+  "matmul_tf32": false,
+  "bf16_reduced_precision": true,
+  "norm_source_sha256": "53e13d970888ee0354afe44933eeb07e4687ad594a691187fdafb18c891ec8ba",
+  "norm_warps_pinned": null,
+  "norm_configs": [
+    {
+      "key": "(4096, False, False, True, False, False, False, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32')",
+      "config": "num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None"
+    },
+    {
+      "key": "(128, False, False, True, False, False, False, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32')",
+      "config": "num_warps: 1, num_ctas: 1, num_stages: 3, maxnreg: None"
+    }
+  ],
+  "transformers_source": "results/multi_model_value_20261030/attempt001/private/compat/trado/transformers/__init__.py",
+  "sampling_source_sha256": "2855a9c3e28f77a980ea44186494b546159d8057416457775cfc03430d67cc5e"
+}

@@ -1,0 +1,17 @@
+{
+  "status": "pass",
+  "requests_independently_rescored": 180,
+  "full_trajectory_process_pairs_exact": 10,
+  "full_panel_replays_exact": 10,
+  "historical_files_unchanged": 972,
+  "source_commit_verified": "4a5e8e94dc1b2684f7785e45bfa29cd35f8538a2",
+  "scorer_identity": {
+    "module": "experiments.diffusion_gemma_aime30.protocol",
+    "file": "experiments/diffusion_gemma_aime30/protocol.py",
+    "sha256": "dede7aa20037ae16761e2848cfa0a1897beab0fd49fd5f4f8278b627970465e5"
+  },
+  "native_work_accounting": true,
+  "health_checks": 11,
+  "auditor_source_sha256": "1b297be4f55f7a0faf726ff98dfdd3e78dfc6cd34846faf452d8a6fd0e7a0cab",
+  "sparse_comparison": "requires same numerical runtime reruns"
+}

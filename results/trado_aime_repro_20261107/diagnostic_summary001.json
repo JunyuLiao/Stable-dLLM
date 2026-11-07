@@ -1,0 +1,32 @@
+{
+  "status": "diagnostic",
+  "unfixed": {
+    "calls": 100,
+    "first_logit_max_abs_difference": 0.75,
+    "first_logit_changed_values": 547431,
+    "first_ids_mismatch": 80,
+    "first_token_mismatch": 5,
+    "first_rng_before_mismatch": null,
+    "first_rng_after_mismatch": null
+  },
+  "fixed_four_warps": {
+    "calls": 100,
+    "logit_mismatches": 0,
+    "ids_mismatches": 0,
+    "token_mismatches": 0,
+    "prob_mismatches": 0,
+    "rng_before_mismatches": 0,
+    "rng_after_mismatches": 0
+  },
+  "first_differing_operation": {
+    "phase": "prefill",
+    "layer": 0,
+    "module": "self_attn.q_norm",
+    "identical_inputs": true,
+    "changed_bf16_values": 3,
+    "max_abs_difference": 0.0009765625,
+    "cold_num_warps": 4,
+    "warmed_num_warps": 1,
+    "upstream_embeddings_norm_and_projection_exact": true
+  }
+}

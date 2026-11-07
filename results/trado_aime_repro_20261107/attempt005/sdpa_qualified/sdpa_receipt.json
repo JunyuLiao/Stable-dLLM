@@ -1,0 +1,69 @@
+{
+  "status": "bounded_diagnostic",
+  "backend": "auto",
+  "metadata": [
+    {
+      "automatic_choice": 1,
+      "operators": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_flash_attention",
+        "aten::_flash_attention_forward"
+      ]
+    }
+  ],
+  "identical_input_repeats": [
+    {
+      "exact": true,
+      "changed_values": 0,
+      "max_abs_error": 0.0
+    },
+    {
+      "exact": true,
+      "changed_values": 0,
+      "max_abs_error": 0.0
+    },
+    {
+      "exact": true,
+      "changed_values": 0,
+      "max_abs_error": 0.0
+    },
+    {
+      "exact": true,
+      "changed_values": 0,
+      "max_abs_error": 0.0
+    },
+    {
+      "exact": true,
+      "changed_values": 0,
+      "max_abs_error": 0.0
+    },
+    {
+      "exact": true,
+      "changed_values": 0,
+      "max_abs_error": 0.0
+    },
+    {
+      "exact": true,
+      "changed_values": 0,
+      "max_abs_error": 0.0
+    },
+    {
+      "exact": true,
+      "changed_values": 0,
+      "max_abs_error": 0.0
+    },
+    {
+      "exact": true,
+      "changed_values": 0,
+      "max_abs_error": 0.0
+    },
+    {
+      "exact": true,
+      "changed_values": 0,
+      "max_abs_error": 0.0
+    }
+  ],
+  "cudnn_benchmark": false,
+  "cudnn_deterministic": false,
+  "source_sha256": "c45f0908ebd6c5561765d4e4c941933eda141e7828828249e6a9a0009c38c778"
+}

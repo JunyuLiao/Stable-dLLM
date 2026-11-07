@@ -1,0 +1,3 @@
+scope,arm,full_credit,requests,accuracy_percent,N,C,T,N_per_request,C_per_request,N_per_C,mean_output_tokens,EOS,output_cap_hits,eligible_tiles,kept_tiles,skipped_tiles,actual_sparsity_percent,instrumented_gpu_seconds,correct_seed42,correct_seed43,correct_seed44
+corrected_rmsnorm4_sdpa_flash,dense_native,8,90,8.88888888888889,48422,23076,92019,538.0222222222222,256.4,2.098370601490726,1022.4333333333333,90,0,626291712,626291712,0,0,3920.6041661078925,4.0,1.0,3.0
+corrected_rmsnorm4_sdpa_flash,allkept_fa4,7,90,7.777777777777778,49261,23500,93745,547.3444444444444,261.1111111111111,2.0962127659574468,1041.611111111111,88,2,646214400,646214400,0,0,4351.958294627781,2.0,3.0,2.0

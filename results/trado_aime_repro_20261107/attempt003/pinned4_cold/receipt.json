@@ -1,0 +1,21 @@
+{
+  "status": "bounded_diagnostic",
+  "mode": "cold",
+  "arm": "allkept_fa4",
+  "seed": 42,
+  "calls": 100,
+  "summary": {
+    "bounded_calls": 100
+  },
+  "history": [],
+  "torch": "2.13.0+cu130",
+  "python": "3.12.13 | packaged by Anaconda, Inc. | (main, Mar 19 2026, 20:20:58) [GCC 14.3.0]",
+  "cpu_threads": 20,
+  "matmul_tf32": false,
+  "bf16_reduced_precision": true,
+  "norm_source_sha256": "53e13d970888ee0354afe44933eeb07e4687ad594a691187fdafb18c891ec8ba",
+  "norm_warps_pinned": 4,
+  "norm_configs": [],
+  "transformers_source": "results/multi_model_value_20261030/attempt001/private/compat/trado/transformers/__init__.py",
+  "sampling_source_sha256": "2855a9c3e28f77a980ea44186494b546159d8057416457775cfc03430d67cc5e"
+}

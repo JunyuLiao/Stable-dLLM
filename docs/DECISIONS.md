@@ -4551,3 +4551,34 @@ All old controls remain unchanged. Two source-interface failures are retained;
 new variant owns optional callback and kept-count lifecycle. CPU/CUDA/core,
 all-kept replay, official scoring and immutable-evidence audits pass. H100 idle;
 no additional GPU experiments scheduled.
+
+## 2026-11-07 — TraDo AIME numerical reproducibility correction
+
+Two process-history dependencies are confirmed by same-input interventions.
+Publisher Triton RMSNorm timing autotuning selects different reduction layouts:
+the first divergent prefill operation is query normalization (3 BF16 values),
+despite identical embeddings/projections and CUDA RNG states. Separately,
+importing FA4 loads vLLM's CUDA platform and disables cuDNN SDPA globally.
+On identical Q/K/V, changing from cuDNN to FlashAttention changes 239 output
+values. Same-process repeats alone did not detect either dependency.
+
+New runtime `trado_rmsnorm_w4_sdpa_flash_fixed_v2` retains the publisher kernel,
+fixes RMSNorm to warps4/stages3/ctas1 before its first forward, and holds native
+SDPA on FlashAttention without an implementation override. Guards run before
+and after each request. The checkpoint, sampler and attention methods are
+unchanged; shared packages and historical snapshots are read-only. Source
+`4a5e8e94`, binding `ec444cd5`; original correction spec plus amendment001.
+
+Preserve failed attempt004: RMSNorm-only gives all-kept5/5 exact but dense0/5;
+the gate blocked benchmark generation. Attempt006 passes four CPU tests,
+same-input CUDA/FP32 gates, ten full cross-process replay pairs and ten replay
+checks within full panels. Corrected AIME controls score native8/90 and
+all-kept7/90. Independent scoring, private token/count joins, privacy and
+972 protected historical hashes pass. Report: attempt006/publication001.
+
+Historical controls8/90 and4/90, and earlier fresh9/90 and6/90, remain separate
+and unchanged. The old unlogged numerical choices are not uniquely recovered;
+matching old accuracy does not prove trajectory replay. New pins establish a
+reproducible runtime, not retrospective certification of old runs. Historical
+sparse arms require the same numerical runtime before matched comparisons.
+No sparse reruns are scheduled here; DiffusionGemma remains stopped.

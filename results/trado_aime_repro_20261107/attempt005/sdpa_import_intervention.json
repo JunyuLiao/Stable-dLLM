@@ -1,0 +1,11 @@
+{
+  "status": "diagnostic",
+  "before_choice": 3,
+  "after_choice": 1,
+  "before_cudnn_enabled": true,
+  "after_cudnn_enabled": false,
+  "same_input_changed_values": 239,
+  "max_abs_error": 0.00048828125,
+  "relative_l2": 0.0003241434751544148,
+  "intervention": "only import vLLM through the FA4 loader"
+}

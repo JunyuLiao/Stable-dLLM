@@ -3063,3 +3063,43 @@ source/scorer/private-output/calibration/layer/privacy/fairness joins and769
 historical-file hashes pass. Failedattempts unchanged,DiffusionGemma stopped.
 900shealthmonitor,no recorded driverfailures or overlapping generation workers.
 H100idle0MiB/0%,37C atclose. No clean speedup claim.
+
+## 2026-11-07 — Corrected TraDo AIME26 native controls
+
+Complete root `results/trado_aime_repro_20261107/attempt006/`; source
+`4a5e8e94`, binding `ec444cd5`, numerical variant
+`trado_rmsnorm_w4_sdpa_flash_fixed_v2`. Frozen spec/amendment001, protocol,
+model/input/scorer pins, 12 complete shard receipts, final completion,
+canonical analysis and independent audit agree. Readable report/CSV:
+`publication001/`; official scores: `analysis001/summary.json`.
+
+| Corrected control | Official correct | Accuracy | N | C | T | N/request | C/request | N/C | Tokens/request | EOS | Caps | Eligible=kept tiles | Sparsity |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| native_dense_sdpa_flash | 8/90 | 8.8889% | 48422 | 23076 | 92019 | 538.0222 | 256.4000 | 2.09837 | 1022.4333 | 90/90 | 0/90 | 626291712 | 0% |
+| allkept_fa4 | 7/90 | 7.7778% | 49261 | 23500 | 93745 | 547.3444 | 261.1111 | 2.09621 | 1041.6111 | 88/90 | 2/90 | 646214400 | 0% |
+
+Same 30 AIME26 problems, seeds42/43/44, cap2000, native block4/steps4,
+temperature1/top_k0/top_p1/confidence0.9/EOS, original prompts/tokenizer,
+checkpoint revision `2d37bd3ebb743a62a3bfecc4cd27b92cf396c5a7`, snapshot
+`8c0d14b0`, dense prefill/commit, original exact numeric scorer. Previously
+examined exploratory cohort. Per-seed correct counts: native4/1/3,
+all-kept2/3/2. All-kept minus native: -1.11pp; paired 95% question-cluster
+bootstrap [-8.89,+6.67]pp, 30 problem clusters with three seeds grouped,
+10000 resamples. Nonsignificance does not establish noninferiority.
+
+Controlled interventions establish two causes: RMSNorm autotune reduction
+layout and FA4/vLLM import switching native SDPA from cuDNN to FlashAttention.
+The fix pins both before generation, with source/runtime guards. Four CPU
+tests, 15 CUDA/operator checks, 100-call bounded traces per arm, ten full
+cross-process pairs and ten full-panel replay checks pass exactly. Independent
+180-request scoring/private-token/native-count joins, source/model/scorer,
+privacy/shard/fairness and 972 protected historical hashes pass.
+
+Historical native8/90/all-kept4/90 and earlier fresh9/90/6/90 remain immutable
+and separate; their old unlogged kernel choices are not uniquely recoverable.
+No matched-trajectory claim against old sparse arms. RMSNorm-only attempt004
+failed the native-control gate and is retained with zero benchmark requests.
+Instrumented generation GPU seconds8272.56 (native3920.60, all-kept4351.96),
+benchmark worker ownership8276.60 seconds, excluding qualification; these are
+not clean timings. Eleven successful900s health checks; final H100 idle0MiB,
+38C, no process at15:08UTC. No experiments running; DiffusionGemma stop retained.

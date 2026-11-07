@@ -5038,3 +5038,44 @@ was generated there. Old 2026-10-21 attempt004 remains paused and immutable.
 See `docs/OPTIMIZED_REFRESH_NATIVE_20261022.md` and the attempt README. Trust
 `state.json`, service status, markers, and exact receipts over this launch
 snapshot. Require `final_complete.json` before final multi-benchmark claims.
+## 2026-11-07 15:08 UTC — TraDo AIME numerical correction complete
+
+User requested root cause/fix for historical versus fresh TraDo AIME controls.
+Two confirmed causes: publisher RMSNorm timing autotuning changes warp/reduction
+layout; FA4 loading imports vLLM's CUDA platform, which globally disables cuDNN
+SDPA and changes native dense to FlashAttention. Same-input CUDA interventions
+reproduce both. The sampler and checkpoint are unchanged. Bounded100-call
+cold/warm traces match exactly after both numerical settings are pinned.
+
+Source `4a5e8e94`, binding `ec444cd5`; protocol and amendment:
+`docs/TRADO_AIME_REPRODUCIBILITY_20261107.md`,
+`docs/TRADO_AIME_REPRODUCIBILITY_AMENDMENT001_20261107.md`.
+Completed correction root `results/trado_aime_repro_20261107/attempt006/`.
+Four CPU tests, identical-input RMSNorm/SDPA CUDA interventions/FP32 checks,
+and all10full native cross-process replay pairs pass. Native SDPA explicitly
+FlashAttention, publisher RMSNorm num_warps4/num_stages3/num_ctas1. This is
+a distinct numerical runtime; old controls and sparse results remain immutable
+and cannot be assumed matched to corrected controls.
+
+No running coordinator or worker. Both full AIME controls complete,90requests
+each, cap2000, original30questions/seeds42/43/44/scorer/sampler/checkpoint.
+Corrected native8/90,N48422,C23076,T92019; all-kept7/90,N49261,C23500,T93745.
+Both0%sparsity; EOS90/88,cap0/2. Ten validation trajectories match across
+fresh cold/warmed-reverse processes and again within full panels. Canonical
+scores `analysis001/summary.json`, question-cluster intervals `paired.json`,
+readable report andCSV `publication001/`. Final/independent audits pass:
+180private token/count/source/scorer joins,12complete shards,972protected
+files unchanged. Eleven900sGPUhealthchecks; no driver/worker failures.
+Final live H100 idle0MiB,38C,no compute process at15:08UTC. GPU seconds
+8272.56 instrumented generation /8276.60 benchmark worker ownership, not
+clean timing. No speedup or noninferiority inference.
+
+Attempt004 is a preserved failed RMSNorm-only gate: all-kept5/5 exact,
+dense0/5,zero full benchmark requests. Attempt005 has bounded SDPA diagnosis.
+Preserve every attempt and stopped DiffusionGemma. Historical runtime choices
+were not fully recorded, so do not claim exact recovery of the old trajectory.
+Old sparse scores remain separate; comparison to these corrected controls
+requires a future source-bound sparse rerun with the same numerical pins.
+No sparse-method or other-benchmark reruns scheduled here. STATE.json is
+legacy and remains untouched.
+

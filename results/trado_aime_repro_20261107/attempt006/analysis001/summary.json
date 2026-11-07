@@ -1,0 +1,72 @@
+{
+  "dense_native": {
+    "requests": 90,
+    "accuracy": 0.08888888888888889,
+    "full_credit": 8,
+    "N": 48422,
+    "C": 23076,
+    "N_per_C": 2.098370601490726,
+    "N_per_request": 538.0222222222222,
+    "C_per_request": 256.4,
+    "T": 92019,
+    "mean_output_tokens": 1022.4333333333333,
+    "median_output_tokens": 996.5,
+    "eligible_tiles": 626291712,
+    "kept_tiles": 626291712,
+    "consumer_sparsity": 0.0,
+    "finished": 90,
+    "caps": 0,
+    "counts": {
+      "total_model_forwards": 71588,
+      "prefill_model_forwards": 90,
+      "dense_prefix_attention_calls": 833976,
+      "canvases": 23076,
+      "denoising_forwards": 48422,
+      "denoise_model_forwards": 48422,
+      "eligible_tiles": 626291712,
+      "kept_tiles": 626291712,
+      "commit_model_forwards": 23076
+    },
+    "gpu_seconds": 3920.6041661078925,
+    "per_seed": {
+      "42": 4.0,
+      "43": 1.0,
+      "44": 3.0
+    }
+  },
+  "allkept_fa4": {
+    "requests": 90,
+    "accuracy": 0.07777777777777778,
+    "full_credit": 7,
+    "N": 49261,
+    "C": 23500,
+    "N_per_C": 2.0962127659574468,
+    "N_per_request": 547.3444444444444,
+    "C_per_request": 261.1111111111111,
+    "T": 93745,
+    "mean_output_tokens": 1041.611111111111,
+    "median_output_tokens": 966.5,
+    "eligible_tiles": 646214400,
+    "kept_tiles": 646214400,
+    "consumer_sparsity": 0.0,
+    "finished": 88,
+    "caps": 2,
+    "counts": {
+      "total_model_forwards": 72851,
+      "prefill_model_forwards": 90,
+      "dense_prefix_attention_calls": 849240,
+      "canvases": 23500,
+      "denoising_forwards": 49261,
+      "denoise_model_forwards": 49261,
+      "eligible_tiles": 646214400,
+      "kept_tiles": 646214400,
+      "commit_model_forwards": 23500
+    },
+    "gpu_seconds": 4351.958294627781,
+    "per_seed": {
+      "42": 2.0,
+      "43": 3.0,
+      "44": 2.0
+    }
+  }
+}

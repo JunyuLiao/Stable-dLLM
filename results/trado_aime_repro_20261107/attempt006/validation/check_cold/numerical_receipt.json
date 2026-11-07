@@ -1,0 +1,22 @@
+{
+  "variant": "trado_rmsnorm_w4_fixed_v1",
+  "kernel_source_sha256": "53e13d970888ee0354afe44933eeb07e4687ad594a691187fdafb18c891ec8ba",
+  "launch": {
+    "num_warps": 4,
+    "num_stages": 3,
+    "num_ctas": 1
+  },
+  "timing_autotune": false,
+  "scope": "all publisher RMSNorm calls, including Q/K normalization",
+  "sampler_changed": false,
+  "attention_changed": false,
+  "runtime_variant": "trado_rmsnorm_w4_sdpa_flash_fixed_v2",
+  "native_sdpa_backend": "FLASH_ATTENTION",
+  "implementation_override": null,
+  "flags": {
+    "flash": true,
+    "cudnn": false,
+    "math": false,
+    "mem_efficient": false
+  }
+}
