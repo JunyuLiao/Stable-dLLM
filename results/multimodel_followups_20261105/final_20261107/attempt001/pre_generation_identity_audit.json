@@ -1,0 +1,97 @@
+{
+  "status": "pass",
+  "protocol_sha256": "cbd01720bd315a7949009917bd7f79a35a235a361b5663a6138a4ca78d2fde01",
+  "cells": {
+    "llada22/aime26": {
+      "problems": 30,
+      "requests": 90,
+      "cap": 32768,
+      "input_sha256": "8a52f9c24a5568de39964af0db288510277bb38dc6ae998bec7ffd710018d9bb"
+    },
+    "llada22/humaneval": {
+      "problems": 164,
+      "requests": 164,
+      "cap": 1024,
+      "input_sha256": "0c900f9e48cd8b311e9889b487802e393258409bfb7e37c917a5804bf637ba5b"
+    },
+    "llada22/ruler128k": {
+      "problems": 130,
+      "requests": 130,
+      "cap": 128,
+      "input_sha256": "900398fa580be2fde4e14d3e67aa66fb3c684e4b3b386a4208e13562ec2e2d3c",
+      "task_counts": {
+        "niah_single_1": 10,
+        "niah_single_2": 10,
+        "niah_single_3": 10,
+        "niah_multikey_1": 10,
+        "niah_multikey_2": 10,
+        "niah_multikey_3": 10,
+        "niah_multivalue": 10,
+        "niah_multiquery": 10,
+        "vt": 10,
+        "cwe": 10,
+        "fwe": 10,
+        "qa_1": 10,
+        "qa_2": 10
+      }
+    },
+    "llada22/longbench_v2": {
+      "problems": 395,
+      "requests": 395,
+      "cap": 128,
+      "input_sha256": "c6e21f3d441df8c5bcc828fd8a8904192f2643ec8abd09cb92e27a03603f6e91",
+      "length_groups": {
+        "short": 180,
+        "medium": 215
+      },
+      "truncated": 99
+    },
+    "trado/aime26": {
+      "problems": 30,
+      "requests": 90,
+      "cap": 2000,
+      "input_sha256": "8a52f9c24a5568de39964af0db288510277bb38dc6ae998bec7ffd710018d9bb"
+    },
+    "trado/humaneval": {
+      "problems": 164,
+      "requests": 164,
+      "cap": 2000,
+      "input_sha256": "0c900f9e48cd8b311e9889b487802e393258409bfb7e37c917a5804bf637ba5b"
+    },
+    "trado/ruler32k": {
+      "problems": 130,
+      "requests": 130,
+      "cap": 128,
+      "input_sha256": "35fdd3c2a04683131cf72e7f7341b984ee8cbfc5577a57cfcd01498c54177b89",
+      "task_counts": {
+        "niah_single_1": 10,
+        "niah_single_2": 10,
+        "niah_single_3": 10,
+        "niah_multikey_1": 10,
+        "niah_multikey_2": 10,
+        "niah_multikey_3": 10,
+        "niah_multivalue": 10,
+        "niah_multiquery": 10,
+        "vt": 10,
+        "cwe": 10,
+        "fwe": 10,
+        "qa_1": 10,
+        "qa_2": 10
+      }
+    },
+    "trado/longbench_v2": {
+      "problems": 180,
+      "requests": 180,
+      "cap": 128,
+      "input_sha256": "370428c7f52bb6722386ff214c249ff0a055feb2fa631382883ee7a8fa9e0d55",
+      "length_groups": {
+        "short": 180
+      },
+      "truncated": 64
+    }
+  },
+  "matching_pinned_runtime_sources": true,
+  "model_files_sha256_verified": true,
+  "protected_historical_files_unchanged": 769,
+  "diffusiongemma_stop_guard_unchanged": true
+}
