@@ -16,6 +16,31 @@ def base():
     p=Path(__file__).with_name('llada_value_window.py');s=importlib.util.spec_from_file_location('eta_window_base',p)
     m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
 
+@tr.jit(do_not_specialize=['NK','KS0','ZS0','START'])
+def _prepare(Q,K,Z,LM,MU,P,BAD,NORM,TILEBAD,N:tl.constexpr,NK,H:tl.constexpr,HK:tl.constexpr,
+             QS0:tl.constexpr,QS1:tl.constexpr,KS0,KS1:tl.constexpr,ZS0,
+             START,WINDOW:tl.constexpr,SCALE:tl.constexpr,ROWMAJOR:tl.constexpr):
+    h,t=tl.program_id(0),tl.program_id(1);jt=tl.cdiv(NK,64);step=START+t
+    j=tl.where(step==0,jt-1,step-1)
+    row=tl.arange(0,32);dim=tl.arange(0,128);kk=j*64+tl.arange(0,64);rr=tl.arange(0,32)
+    q=tl.load(Q+h*QS0+row[:,None]*QS1+dim[None],row[:,None]<N,0.)
+    k=tl.load(K+(h//(H//HK))*KS0+kk[None]*KS1+dim[:,None],(step<jt)&(kk[None]<NK),0.)
+    score=tl.dot(q,k)*SCALE;legal=(row[:,None]<N)&(kk[None]<NK)&(step<jt)
+    bad=tl.sum((legal&((score!=score)|(score==float('inf')))).to(tl.int32),1)>0
+    score=tl.where(legal,score,-float('inf'));mx=tl.max(score,1);active=mx > -float('inf')
+    safe=tl.where(active,mx,0.);p=lib.exp(score-safe[:,None]);den=tl.sum(p,1)
+    normalized=p/tl.maximum(den,1e-30)[:,None]
+    z=tl.load(Z+(h//(H//HK))*ZS0+kk[:,None]*32+rr[None],(step<jt)&(kk[:,None]<NK),0.)
+    mu=tl.dot(normalized,z,input_precision='tf32x3')
+    bad|=tl.sum(((mu!=mu)|(tl.abs(mu)==float('inf'))).to(tl.int32),1)>0
+    address=(h*WINDOW+t)*32+row
+    tl.store(LM+address,tl.where(active&~bad,safe+lib.log(tl.maximum(den,1e-30)),-float('inf')))
+    index=row[:,None]*32+rr[None] if ROWMAJOR else rr[None]*32+row[:,None]
+    tl.store(MU+(h*WINDOW+t)*1024+index,tl.where(bad[:,None],0.,mu))
+    tl.store(P+address[:,None]*64+tl.arange(0,64)[None],normalized)
+    tl.store(BAD+address,bad);tl.store(NORM+address,tl.sqrt(tl.sum(mu*mu,1)))
+    tl.store(TILEBAD+h*jt+j,tl.sum(bad.to(tl.int32),0)>0,step<jt)
+
 @tr.jit(do_not_specialize=['NK','START'])
 def _mass(LM,ETA,PREVIOUS,N:tl.constexpr,NK,START,WINDOW:tl.constexpr,ROWS:tl.constexpr):
     h,b=tl.program_id(0),tl.program_id(1);row=b*ROWS+tl.arange(0,ROWS);jt=tl.cdiv(NK,64)
@@ -28,7 +53,7 @@ def _mass(LM,ETA,PREVIOUS,N:tl.constexpr,NK,START,WINDOW:tl.constexpr,ROWS:tl.co
     tl.store(PREVIOUS+h*32+row,previous)
 
 @tr.jit(do_not_specialize=['NK','START'])
-def _admit(MU,LM,ETA,NU,W,BAD,STATE,SUPPORT,KEEP,N:tl.constexpr,NK,H:tl.constexpr,HK:tl.constexpr,START,WINDOW:tl.constexpr,LOG_TAU,WEIGHTED:tl.constexpr):
+def _admit(MU,LM,ETA,NU,W,BAD,STATE,SUPPORT,KEEP,N:tl.constexpr,NK,H:tl.constexpr,HK:tl.constexpr,START,WINDOW:tl.constexpr,LOG_TAU,WEIGHTED:tl.constexpr,ROWMAJOR:tl.constexpr=True):
     h=tl.program_id(0);jt=tl.cdiv(NK,64);row=tl.arange(0,32);rank=tl.arange(0,32)
     if START==0:
         state=tl.full((32,32),0.,tl.float32);support=tl.full((32,),False,tl.int1)
@@ -39,7 +64,8 @@ def _admit(MU,LM,ETA,NU,W,BAD,STATE,SUPPORT,KEEP,N:tl.constexpr,NK,H:tl.constexp
     for t in tl.range(tl.minimum(WINDOW,jt-START),num_stages=1):
         step=START+t;j=tl.where(step==0,jt-1,step-1);address=(h*WINDOW+t)*32+row
         eta=tl.load(ETA+address);active=tl.load(LM+address)>-float('inf')
-        mu=tl.load(MU+(h*WINDOW+t)*1024+rank[None]*32+row[:,None]);delta=mu-state
+        index=row[:,None]*32+rank[None] if ROWMAJOR else rank[None]*32+row[:,None]
+        mu=tl.load(MU+(h*WINDOW+t)*1024+index);delta=mu-state
         rho=eta*tl.sqrt(tl.sum(delta*delta,1))/nu
         risk=lib.log(tl.max(tl.where(active,rho*weight,0.),0))
         first=tl.sum((active&~support).to(tl.int32),0)>0;bad=tl.sum(tl.load(BAD+address).to(tl.int32),0)>0
@@ -49,9 +75,9 @@ def _admit(MU,LM,ETA,NU,W,BAD,STATE,SUPPORT,KEEP,N:tl.constexpr,NK,H:tl.constexp
     tl.store(STATE+(h*32+row[:,None])*32+rank[None],state);tl.store(SUPPORT+h*32+row,support)
 
 class Window:
-    def __init__(self,q,k,window=256,splits=4,mass_rows=4,admit_warps=2):
+    def __init__(self,q,k,window=256,splits=4,mass_rows=4,admit_warps=2,row_major=True):
         self.m=base();self.w=self.m.Window(q,k,window=window,splits=splits,overlap=True)
-        self.mass_rows=mass_rows;self.admit_warps=admit_warps
+        self.mass_rows=mass_rows;self.admit_warps=admit_warps;self.row_major=row_major
         self.eta=[torch.empty_like(self.w.lm),torch.empty_like(self.w.lm)]
 
     def __call__(self,q,k,v,z,nu,scale,threshold,weight=None):
@@ -59,7 +85,7 @@ class Window:
         if w.keep.shape!=(h,jt):w.keep=torch.empty((h,jt),device=q.device,dtype=torch.bool)
         if w.tile_bad.shape!=(h,jt):w.tile_bad=torch.empty_like(w.keep)
         def produce(start,slot):
-            self.m._prepare[(h,min(w.window,jt-start))](q,k,z,*w.buffers[slot],w.tile_bad,n,nk,h,hk,*q.stride()[1:3],*k.stride()[1:3],z.stride(1),start,w.window,scale,num_warps=4)
+            _prepare[(h,min(w.window,jt-start))](q,k,z,*w.buffers[slot],w.tile_bad,n,nk,h,hk,*q.stride()[1:3],*k.stride()[1:3],z.stride(1),start,w.window,scale,self.row_major,num_warps=4)
             _mass[(h,32//self.mass_rows)](w.buffers[slot][0],self.eta[slot],w.previous,n,nk,start,w.window,self.mass_rows,num_warps=1)
         main=torch.cuda.current_stream(q.device);w.producer.wait_stream(main)
         with torch.cuda.stream(w.producer):produce(0,0);w.ready[0].record()
@@ -70,7 +96,7 @@ class Window:
                 with torch.cuda.stream(w.producer):
                     if index>=1:w.producer.wait_event(w.done[nextslot])
                     produce(start+w.window,nextslot);w.ready[nextslot].record()
-            _admit[(h,)](mu,lm,self.eta[slot],nu,weight if weight is not None else nu,bad,w.state,w.support,w.keep,n,nk,h,hk,start,w.window,math.log(threshold) if threshold else -math.inf,weight is not None,num_warps=self.admit_warps)
+            _admit[(h,)](mu,lm,self.eta[slot],nu,weight if weight is not None else nu,bad,w.state,w.support,w.keep,n,nk,h,hk,start,w.window,math.log(threshold) if threshold else -math.inf,weight is not None,self.row_major,num_warps=self.admit_warps)
             self.m._consume[(h,w.splits)](p,lm,v,w.keep,w.acc,w.om,w.od,n,nk,h,hk,*v.stride()[1:3],start,w.window,w.splits,num_warps=4)
             w.done[slot].record()
         main.wait_stream(w.producer)
