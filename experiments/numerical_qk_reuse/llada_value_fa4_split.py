@@ -38,7 +38,7 @@ def _combine(O,LSE,OUT,N:tl.constexpr,H:tl.constexpr,S:tl.constexpr,B:tl.constex
     h,row=tl.program_id(0),tl.program_id(1);s=tl.arange(0,B);d=tl.arange(0,128)
     lse=tl.load(LSE+(s*H+h)*N+row,s<S,-float('inf'));maximum=tl.max(lse,0)
     weight=tl.exp2((lse-maximum)*1.4426950408889634)
-    output=tl.load(O+((s[:,None]*N+row)*H+h)*128+d[None],s[:,None]<S,0.)
+    output=tl.load(O+((s[:,None]*N+row)*H+h)*128+d[None],(s[:,None]<S)&(weight[:,None]>0),0.)
     den=tl.sum(weight,0);value=tl.sum(output*weight[:,None],0)/tl.maximum(den,1e-30)
     tl.store(OUT+(row*H+h)*128+d,value)
 
