@@ -170,6 +170,13 @@ def _cache_norm_parts(NORM,PART,NK,CAP:tl.constexpr,CHUNKS:tl.constexpr):
     tl.store(PART+h*CHUNKS+b,tl.sum(values,0))
 
 
+@tr.jit(do_not_specialize=['NK','START','VS0'])
+def _cache_norm_write(V,NORM,NK,START,CAP:tl.constexpr,VS0,VS1:tl.constexpr):
+    h,b=tl.program_id(0),tl.program_id(1);row=START+b*32+tl.arange(0,32);d=tl.arange(0,128)
+    v=tl.load(V+h*VS0+row[:,None]*VS1+d[None],row[:,None]<NK,0.).to(tl.float32)
+    tl.store(NORM+h*CAP+row,tl.sum(v*v,1),row<NK)
+
+
 @tr.jit(do_not_specialize=['NK'])
 def _cache_norm_finish(PART,NU,NK,CHUNKS:tl.constexpr,B:tl.constexpr):
     h=tl.program_id(0);b=tl.arange(0,B)
@@ -185,10 +192,11 @@ class PrefixProjection:
     extending the prefix. Structural edits inside the active block cannot make
     a cached value stale. Reset this object at every request boundary.
     """
-    def __init__(self,v,capacity=131072):
+    def __init__(self,v,capacity=131072,*,fused_projection=False):
         _,h,n,_=v.shape
         if n>capacity:raise ValueError('prefix capacity')
         self.capacity=capacity;self.committed=0;self.chunks=tr.cdiv(capacity,1024)
+        self.fused_projection=fused_projection
         self.z=torch.empty((1,h,capacity,32),device=v.device)
         self.norm=torch.empty((h,capacity),device=v.device);self.part=torch.empty((h,self.chunks),device=v.device)
         self.nu=torch.empty((h,),device=v.device)
@@ -199,7 +207,13 @@ class PrefixProjection:
         _,h,nk,_=v.shape
         if not self.committed<=canvas_start<nk<=self.capacity:raise ValueError('committed prefix/canvas identity')
         start=self.committed
-        _cache_project[(h,tr.cdiv(nk-start,32))](v,matrix,self.z,self.norm,nk,start,self.capacity,*v.stride()[1:3],num_warps=4)
+        if self.fused_projection:
+            _cache_project[(h,tr.cdiv(nk-start,32))](v,matrix,self.z,self.norm,nk,start,self.capacity,*v.stride()[1:3],num_warps=4)
+        else:
+            # Keep the reference FP32 CUBLAS projection, including its compute
+            # mode. Only values after the committed prefix are recomputed.
+            torch.bmm(v[0,:,start:].float(),matrix,out=self.z[0,:,start:nk])
+            _cache_norm_write[(h,tr.cdiv(nk-start,32))](v,self.norm,nk,start,self.capacity,*v.stride()[1:3],num_warps=4)
         _cache_norm_parts[(h,self.chunks)](self.norm,self.part,nk,self.capacity,self.chunks,num_warps=4)
         _cache_norm_finish[(h,)](self.part,self.nu,nk,self.chunks,tr.next_power_of_2(self.chunks),num_warps=4)
         self.committed=canvas_start

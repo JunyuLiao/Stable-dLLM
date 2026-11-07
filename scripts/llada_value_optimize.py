@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from scripts.llada_value_native import verify,ARMS,write,read,rows,sha,append,state
 
 def run(root):
-    p=verify(root);assert read(ROOT/p.get('qualification_receipt','results/llada_value_kernel_20261107/qualification/attempt003/receipt.json'))['status']=='pass'
+    p=verify(root)
     active={'phase':'prelaunch','coordinator_pid':os.getpid()};stop=threading.Event()
     def monitor():
         while True:
@@ -14,12 +14,21 @@ def run(root):
             if stop.wait(900):return
     thread=threading.Thread(target=monitor,daemon=True);thread.start()
     try:
-        phases=[] if p.get('capture_reuse') else [('capture',None)]
-        for phase,arm in [*phases,('states',None),*[('benchmark',a) for a in ARMS]]:
-            gpu=subprocess.run(['nvidia-smi','--query-compute-apps=pid','--format=csv,noheader'],capture_output=True,text=True,check=True)
-            assert not gpu.stdout.strip(),'GPU occupied before serial native worker'
+        qualification=ROOT/p.get('qualification_receipt','results/llada_value_kernel_20261107/qualification/attempt003/receipt.json')
+        phases=[] if qualification.exists() else [('qualify',None)]
+        if not p.get('capture_reuse'):phases.append(('capture',None))
+        for phase,arm in [*phases,('states',None),*[('benchmark',a) for a in ARMS],('operators',None)]:
+            while True:
+                gpu=subprocess.run(['nvidia-smi','--query-compute-apps=pid','--format=csv,noheader'],capture_output=True,text=True,check=True)
+                if not gpu.stdout.strip():break
+                state(root/'private/waiting_for_gpu.json',{'phase':phase,'arm':arm,'pids':gpu.stdout.splitlines(),'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'policy':'protect other projects; no overlapping worker'})
+                time.sleep(900)
             subprocess.run(['nvidia-smi'],check=True,stdout=subprocess.DEVNULL)
-            command=[sys.executable,str(ROOT/'scripts/llada_value_native.py'),phase,str(root)]+(['--arm',arm] if arm else [])
+            if phase=='qualify':command=[sys.executable,str(ROOT/'scripts/llada_value_qualify.py'),str(qualification.parent)]
+            elif phase=='operators':command=[sys.executable,str(ROOT/'scripts/llada_value_native_operators.py'),str(root)]
+            else:
+                assert read(qualification)['status']=='pass'
+                command=[sys.executable,str(ROOT/'scripts/llada_value_native.py'),phase,str(root)]+(['--arm',arm] if arm else [])
             log=root/'private/logs'/f'{phase}_{arm or "gate"}.log';log.parent.mkdir(parents=True,exist_ok=True)
             with log.open('x') as stream:
                 child=subprocess.Popen(command,cwd=ROOT,env=dict(os.environ,PYTHONPATH='src:.',PYTHONDONTWRITEBYTECODE='1'),stdout=stream,stderr=subprocess.STDOUT)

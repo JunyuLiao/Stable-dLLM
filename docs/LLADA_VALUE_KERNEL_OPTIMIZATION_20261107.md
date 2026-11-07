@@ -82,3 +82,13 @@ held calls use those lists directly with split KV and a fused direct output
 for the tiny single-split case. These scheduling choices are selected by
 operator latency, not accuracy. Prefix cache gates also compare successive
 native activations against freshly recomputed projections and norms.
+
+Revision after attempt002: its projection elementwise gate stopped on2 of
+16.7million elements (maximum offending difference2.19e-5); the TF32x3
+projection is retained as an experimental implementation. Production cache
+updates now use the reference FP32 CUBLAS projection with TF32 disabled, and
+separate norm updates, keeping the original projection tolerance. No threshold
+or output/mask gate is relaxed. Wait for unrelated GPU jobs to exit rather
+than overlap or preempt protected work. Qualification runs after the device
+becomes idle, followed by the native-state gates and the six timing arms.
+All-kept controls must exactly replay captured output hashes and N/C/work.

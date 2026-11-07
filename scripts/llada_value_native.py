@@ -17,6 +17,7 @@ def local(name):
 def sources():
     result={'runner':Path(__file__),'spec':ROOT/'docs/LLADA_VALUE_KERNEL_OPTIMIZATION_20261107.md',
             'cpu_tests':ROOT/'tests/test_llada_value_kernel.py','gpu_tests':ROOT/'scripts/llada_value_qualify.py',
+            'native_operators':ROOT/'scripts/llada_value_native_operators.py',
             'native_observers':ROOT/'experiments/numerical_qk_reuse/multi_model_followup_runtime.py',
             'reference_cti':ROOT/'experiments/numerical_qk_reuse/v2_current_tile_init.py',
             'reference_cgate':ROOT/'experiments/numerical_qk_reuse/multi_model_followup_selectors.py'}
@@ -79,7 +80,7 @@ def prepare(root,capture_from=None):
         'cohort':cells,'arms':ARMS,'thresholds':THRESHOLDS,'native_sampler_unchanged':True,'timed_repeats':2,'untimed_full_request_warmups':1,
         'dense_sdpa_backend':'explicit FLASH_ATTENTION','native_output_caps':CAPS,'seeds':[42],
         'capture':{'calls':[1,2],'layers':[0,10,19],'canvas':1,'private_raw_tensors':True},
-        'capture_reuse':capture_reuse,'qualification_receipt':'results/llada_value_kernel_20261107/qualification/attempt005/receipt.json',
+        'capture_reuse':capture_reuse,'qualification_receipt':'results/llada_value_kernel_20261107/qualification/attempt006/receipt.json',
         'interpretation':'previously examined bounded performance/quality pilot, not full benchmark accuracy',
         'gpu_monitor_seconds':900,'deferred_audit':'mask reductions run after request wall/CUDA timers stop',
         'runtime':'prefix projection cache, streaming current-first, conditional full PV, unchanged native reuse4',
@@ -203,6 +204,13 @@ def benchmark(root,arm):
                 torch.cuda.synchronize()
                 if opt:opt.finish_audit()
                 warm_hash=hashlib.sha256(json.dumps(warm['tokens']).encode()).hexdigest()
+                if arm=='allkept_fa4':
+                    controls=[r for r in rows(root/'capture/attempt001/records.jsonl') if (r['suite'],r['id'],r['seed'])==(cell['suite'],cell['id'],cell['seed'])]
+                    if controls:
+                        control=controls[0]
+                        assert warm_hash==control['output_sha256'] and warm['finished']==control['finished'],'all-kept capture replay drift'
+                        for key in ('denoising_forwards','canvases','eligible_tiles','kept_tiles'):
+                            assert warm['counts'][key]==control['counts'][key],('all-kept replay count',key)
                 append(leaf/'warmup.jsonl',{'suite':cell['suite'],'id':cell['id'],'output_sha256':warm_hash,'N':warm['counts']['denoising_forwards'],'compiles':compile_count[0]})
                 for rep in range(p['timed_repeats']):
                     nc,ng=compile_count[0],captures[0];begin,end=torch.cuda.Event(enable_timing=True),torch.cuda.Event(enable_timing=True)
