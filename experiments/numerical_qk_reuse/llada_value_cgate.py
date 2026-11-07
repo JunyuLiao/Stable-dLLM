@@ -52,3 +52,13 @@ class ObservationFusion:
             values=self.counters.tolist()
             for key,value in zip(('accepted','renoised','top1_flips'),values):self.gate.audit[key]=value
         return dict(self.gate.audit)
+
+
+def install(harness):
+    """Keep canvas/edit clear() hooks and native begin(); defer only telemetry."""
+    if harness.key!='llada22' or not hasattr(harness,'cgate'):raise ValueError('native LLaDA C-gate required')
+    fusion=ObservationFusion(harness.cgate);old=harness.runtime.reset
+    def reset():old();fusion.reset_request()
+    harness.runtime.reset=reset
+    harness.source_changes['cgate_observation_fusion']={'native_begin_unchanged':True,'first_reset_weight':4.,'observation_only':True,'enable_fp_fusion':False,'telemetry':'GPU counters reduced after clean request timing'}
+    return fusion
