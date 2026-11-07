@@ -11,6 +11,7 @@ from pathlib import Path
 
 CONFIG = {"num_warps": 4, "num_stages": 3, "num_ctas": 1}
 VARIANT = "trado_rmsnorm_w4_fixed_v1"
+RUNTIME_VARIANT = "trado_rmsnorm_w4_sdpa_flash_fixed_v2"
 
 
 def pin_rmsnorm(source=None, *, expected_source_sha256=None):
@@ -54,3 +55,25 @@ def verify_rmsnorm(source=None):
     if hasattr(kernel, "best_config") and kernel.best_config is not config:
         raise RuntimeError("TraDo RMSNorm executed another launch configuration")
     return dict(receipt)
+
+
+def sdpa_flash_context():
+    """Keep native SDPA on its FlashAttention backend across FA4 imports.
+
+    The caller must hold/enter this context for the whole worker. vLLM's CUDA
+    platform import otherwise silently turns off cuDNN SDPA mid-process.
+    """
+    from torch.nn.attention import SDPBackend, sdpa_kernel
+    return sdpa_kernel(SDPBackend.FLASH_ATTENTION)
+
+
+def verify_sdpa_flash():
+    import torch
+    flags = {name: getattr(torch.backends.cuda, name + "_sdp_enabled")()
+             for name in ("flash", "cudnn", "math", "mem_efficient")}
+    if flags != {"flash": True, "cudnn": False, "math": False, "mem_efficient": False}:
+        raise RuntimeError("TraDo native SDPA backend differs from the frozen FlashAttention pin")
+    if torch.nn.attention.current_flash_attention_impl() is not None:
+        raise RuntimeError("Unexpected override of PyTorch's native FlashAttention implementation")
+    return {"native_sdpa_backend": "FLASH_ATTENTION", "implementation_override": None,
+            "flags": flags}

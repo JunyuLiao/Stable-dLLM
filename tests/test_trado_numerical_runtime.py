@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from experiments.numerical_qk_reuse.trado_numerical_runtime import pin_rmsnorm, verify_rmsnorm
+from experiments.numerical_qk_reuse.trado_numerical_runtime import pin_rmsnorm, verify_rmsnorm, sdpa_flash_context, verify_sdpa_flash
 
 
 def source(tmp_path):
@@ -40,3 +40,12 @@ def test_guard_rejects_drift_and_allows_idempotent_install(tmp_path):
     k.configs[0].num_warps = 8
     with pytest.raises(RuntimeError, match="configuration changed"):
         verify_rmsnorm(s)
+
+
+def test_backend_pin_rejects_global_import_side_effect_or_override():
+    import torch
+    with sdpa_flash_context():
+        assert verify_sdpa_flash()['flags']['flash']
+        torch.backends.cuda.enable_cudnn_sdp(True)
+        with pytest.raises(RuntimeError, match="backend differs"):
+            verify_sdpa_flash()

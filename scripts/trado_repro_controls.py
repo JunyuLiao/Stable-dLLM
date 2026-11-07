@@ -37,6 +37,7 @@ def local(name,path):
 
 def sources():
     result={'runner':Path(__file__),'numerical_pin':NUMERICS,'spec':SPEC,
+            'amendment001':ROOT/'docs/TRADO_AIME_REPRODUCIBILITY_AMENDMENT001_20261107.md',
             'tests':ROOT/'tests/test_trado_numerical_runtime.py',
             'loader':ROOT/'scripts/longbench_multimodel.py','norm_kernel':NORM,
             'native_sampler':BASE/'private/source/SDAR_generate.py',
@@ -45,7 +46,9 @@ def sources():
             'warmup_qualification':ROOT/'scripts/multimodel_followups.py',
             'warmup_blasst':ROOT/'experiments/numerical_qk_reuse/multi_model_blasst.py',
             'warmup_selectors':ROOT/'experiments/numerical_qk_reuse/multi_model_followup_selectors.py',
-            'diagnostic_source':ROOT/'scripts/trado_repro_diagnostic.py'}
+            'diagnostic_source':ROOT/'scripts/trado_repro_diagnostic.py',
+            'sdpa_diagnostic':ROOT/'scripts/trado_sdpa_diagnostic.py',
+            'sdpa_import_side_effect':Path('/home/exouser/dyh/v31_env_20261005/lib/python3.12/site-packages/vllm/platforms/cuda.py')}
     snapshot=BASE/'private/execution'/PINS['trado']
     for name in ('multi_model_attention','multi_model_runtime','v27_fa4'):
         result[name]=snapshot/'experiments/numerical_qk_reuse'/f'{name}.py'
@@ -83,7 +86,8 @@ def prepare(root):
         assert sha(path)==meta['sha256'] and path.stat().st_size==meta['bytes'],('model mismatch',name)
         model_files[name]={'sha256':meta['sha256'],'stat':[path.stat().st_size,path.stat().st_mtime_ns]}
     inventory=read(OLD/'historical_readonly_inventory.json')
-    for parent in (OLD,ROOT/'results/multimodel_followups_20261105/final_20261107/attempt001'):
+    for parent in (OLD,ROOT/'results/multimodel_followups_20261105/final_20261107/attempt001',
+                   ROOT/'results/trado_aime_repro_20261107/attempt004'):
         for path in parent.rglob('*'):
             if path.is_file() and 'private' not in path.parts and path.suffix in ('.json','.jsonl','.csv','.md'):
                 inventory[str(path.relative_to(ROOT))]=sha(path)
@@ -95,7 +99,7 @@ def prepare(root):
         'source_sha256':{k:sha(v) for k,v in sources().items()},'package_versions':versions(),
         'model_revision':identity['revision'],'snapshot':PINS['trado'],
         'model_files':model_files,'input_sha256':{s:sha(private/'data'/f'{s}.json') for s in ('aime26','humaneval')},
-        'scorer':scorer,'variant':'trado_rmsnorm_w4_fixed_v1','arms':list(ARMS),'requests_per_arm':90,
+        'scorer':scorer,'variant':'trado_rmsnorm_w4_sdpa_flash_fixed_v2','arms':list(ARMS),'requests_per_arm':90,
         'cap':2000,'seed':[42,43,44],'cohort':'previously examined exploratory AIME26',
         'validation_cells':[['aime26/01',42],['aime26/01',43],['aime26/01',44],['aime26/15',42],['aime26/30',44]],
         'monitor_seconds':900,'sparse_arms_rerun':False,'historical_results_read_only':True,
@@ -113,6 +117,8 @@ def harness(root,warm=False):
     h=worker.ModelHarness(root,'trado').load()
     pin=local('fixed_trado_numerics',NUMERICS)
     receipt=pin.pin_rmsnorm(expected_source_sha256=p['source_sha256']['norm_kernel'])
+    h._fixed_sdpa_context=pin.sdpa_flash_context();h._fixed_sdpa_context.__enter__()
+    receipt.update(runtime_variant=pin.RUNTIME_VARIANT,**pin.verify_sdpa_flash())
     return h,worker,pin,receipt
 
 
@@ -120,7 +126,7 @@ def operator(root):
     # Intervene only in this disposable process; benchmark processes install
     # the immutable singleton before their first model call.
     p=validate_protocol(root);os.environ['HF_MODULES_CACHE']=str(root/'private/hf_modules')
-    _,worker,_=modules('trado');h=worker.ModelHarness(root,'trado').load()
+    attention,worker,_=modules('trado');h=worker.ModelHarness(root,'trado').load()
     import torch,triton
     from flash_attn.ops.triton import layer_norm as norm
     probe=ROOT/'results/trado_aime_repro_20261107/attempt002'
@@ -145,6 +151,26 @@ def operator(root):
         changed=int((outputs[1]!=outputs[4]).sum())
         if suffix.endswith('q_norm'):assert changed==3,'first divergence not reproduced by warp intervention'
         checks.append({'width':x.shape[-1],'one_vs_four_changed_values':changed})
+    # Direct causal intervention: importing vLLM through FA4 changes the global
+    # SDPA backend on exactly the same saved tensors, with no sampling involved.
+    tensors=torch.load(ROOT/'results/trado_aime_repro_20261107/attempt005/sdpa_cold/private/sdpa.pt',weights_only=False)
+    q,k,v=[tensors[n].cuda() for n in ('q','k','v')];kwargs={'is_causal':False,'scale':128**-.5,'enable_gqa':True}
+    before=int(torch.ops.aten._fused_sdp_choice(q,k,v,**kwargs))
+    y0=torch.nn.functional.scaled_dot_product_attention(q,k,v,**kwargs)
+    attention.v27_fa4.load()
+    after=int(torch.ops.aten._fused_sdp_choice(q,k,v,**kwargs))
+    y1=torch.nn.functional.scaled_dot_product_attention(q,k,v,**kwargs)
+    assert (before,after)==(3,1) and not torch.equal(y0,y1),'SDPA import intervention not reproduced'
+    pin=local('operator_numerics',NUMERICS)
+    with pin.sdpa_flash_context():
+        pin.verify_sdpa_flash()
+        y2=torch.nn.functional.scaled_dot_product_attention(q,k,v,**kwargs)
+        assert torch.equal(y1,y2)
+        ref=(q.float()@k.repeat_interleave(4,dim=1).float().transpose(-1,-2)*128**-.5).softmax(-1)@v.repeat_interleave(4,dim=1).float()
+        error=float((y2.float()-ref).norm()/ref.norm());assert error<.004
+    checks.append({'intervention':'FA4 import only','sdpa_before':before,'sdpa_after':after,
+        'changed_values':int((y0!=y1).sum()),'max_abs_error':float((y0-y1).abs().max()),
+        'explicit_flash_exact_to_post_import':True,'flash_relative_fp32_error':error})
     write(root/'operator_receipt.json',{'status':'pass','checks':checks,'source_sha256':p['source_sha256']['norm_kernel'],
         'intervention':'same input and same weights; launch warp count only','checkpoint_changed':False})
 
@@ -156,7 +182,7 @@ def worker(root,mode):
     leaf.mkdir(parents=True,exist_ok=False);write(leaf/'numerical_receipt.json',receipt)
     started=time.time()
     if warm:
-        h.runtime.arm='allkept_fa4';pin.verify_rmsnorm()
+        h.runtime.arm='allkept_fa4';pin.verify_rmsnorm();pin.verify_sdpa_flash()
         r,_=w.run_cell(h,read(root/'private/data/humaneval.json')[0],p['cap'],42)
         write(leaf/'he_warm_receipt.json',{k:r[k] for k in MATCH})
     cells=[(a,byid[q],s) for a in ARMS for q,s in p['validation_cells']]
@@ -168,7 +194,9 @@ def worker(root,mode):
     if mode=='benchmark':refs={(r['arm'],r['id'],r['seed']):r for r in rows(root/'validation/check_cold/records.jsonl')}
     gpu=subprocess.check_output(['nvidia-smi','--query-gpu=uuid','--format=csv,noheader'],text=True).strip()
     for arm,row,seed in cells:
-        h.runtime.arm=arm;pin.verify_rmsnorm();pub,priv=w.run_cell(h,row,p['cap'],seed);pin.verify_rmsnorm()
+        h.runtime.arm=arm;pin.verify_rmsnorm();pin.verify_sdpa_flash()
+        pub,priv=w.run_cell(h,row,p['cap'],seed)
+        pin.verify_rmsnorm();pin.verify_sdpa_flash()
         assert pub['counts']['eligible_tiles']==pub['counts']['kept_tiles']
         key=(arm,row['id'],seed)
         if key in refs:assert all(pub[k]==refs[key][k] for k in MATCH),('full-panel exact replay',key)
