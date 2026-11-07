@@ -19,27 +19,30 @@ def base():
 @tr.jit(do_not_specialize=['NK','KS0','ZS0','START'])
 def _prepare(Q,K,Z,LM,MU,P,BAD,NORM,TILEBAD,N:tl.constexpr,NK,H:tl.constexpr,HK:tl.constexpr,
              QS0:tl.constexpr,QS1:tl.constexpr,KS0,KS1:tl.constexpr,ZS0,
-             START,WINDOW:tl.constexpr,SCALE:tl.constexpr,ROWMAJOR:tl.constexpr):
-    h,t=tl.program_id(0),tl.program_id(1);jt=tl.cdiv(NK,64);step=START+t
+             START,WINDOW:tl.constexpr,SCALE:tl.constexpr,ROWMAJOR:tl.constexpr,GROUP:tl.constexpr):
+    group,t=tl.program_id(0),tl.program_id(1);jt=tl.cdiv(NK,64);step=START+t
     j=tl.where(step==0,jt-1,step-1)
-    row=tl.arange(0,32);dim=tl.arange(0,128);kk=j*64+tl.arange(0,64);rr=tl.arange(0,32)
-    q=tl.load(Q+h*QS0+row[:,None]*QS1+dim[None],row[:,None]<N,0.)
-    k=tl.load(K+(h//(H//HK))*KS0+kk[None]*KS1+dim[:,None],(step<jt)&(kk[None]<NK),0.)
-    score=tl.dot(q,k)*SCALE;legal=(row[:,None]<N)&(kk[None]<NK)&(step<jt)
+    row=tl.arange(0,32*GROUP);qi=row%32;h=group*GROUP+row//32;kh=(group*GROUP)//(H//HK)
+    dim=tl.arange(0,128);kk=j*64+tl.arange(0,64);rr=tl.arange(0,32)
+    q=tl.load(Q+h[:,None]*QS0+qi[:,None]*QS1+dim[None],qi[:,None]<N,0.)
+    k=tl.load(K+kh*KS0+kk[None]*KS1+dim[:,None],(step<jt)&(kk[None]<NK),0.)
+    score=tl.dot(q,k)*SCALE;legal=(qi[:,None]<N)&(kk[None]<NK)&(step<jt)
     bad=tl.sum((legal&((score!=score)|(score==float('inf')))).to(tl.int32),1)>0
     score=tl.where(legal,score,-float('inf'));mx=tl.max(score,1);active=mx > -float('inf')
     safe=tl.where(active,mx,0.);p=lib.exp(score-safe[:,None]);den=tl.sum(p,1)
     normalized=p/tl.maximum(den,1e-30)[:,None]
-    z=tl.load(Z+(h//(H//HK))*ZS0+kk[:,None]*32+rr[None],(step<jt)&(kk[:,None]<NK),0.)
+    z=tl.load(Z+kh*ZS0+kk[:,None]*32+rr[None],(step<jt)&(kk[:,None]<NK),0.)
     mu=tl.dot(normalized,z,input_precision='tf32x3')
     bad|=tl.sum(((mu!=mu)|(tl.abs(mu)==float('inf'))).to(tl.int32),1)>0
-    address=(h*WINDOW+t)*32+row
+    address=(h*WINDOW+t)*32+qi
     tl.store(LM+address,tl.where(active&~bad,safe+lib.log(tl.maximum(den,1e-30)),-float('inf')))
-    index=row[:,None]*32+rr[None] if ROWMAJOR else rr[None]*32+row[:,None]
-    tl.store(MU+(h*WINDOW+t)*1024+index,tl.where(bad[:,None],0.,mu))
+    index=qi[:,None]*32+rr[None] if ROWMAJOR else rr[None]*32+qi[:,None]
+    tl.store(MU+(h[:,None]*WINDOW+t)*1024+index,tl.where(bad[:,None],0.,mu))
     tl.store(P+address[:,None]*64+tl.arange(0,64)[None],normalized)
-    tl.store(BAD+address,bad);tl.store(NORM+address,tl.sqrt(tl.sum(mu*mu,1)))
-    tl.store(TILEBAD+h*jt+j,tl.sum(bad.to(tl.int32),0)>0,step<jt)
+    # No norm certificate is used here; avoid the old unused mean-norm pass.
+    tl.store(BAD+address,bad)
+    head=group*GROUP+tl.arange(0,GROUP)
+    tl.store(TILEBAD+head*jt+j,tl.sum(bad.reshape((GROUP,32)).to(tl.int32),1)>0,step<jt)
 
 @tr.jit(do_not_specialize=['NK','START'])
 def _mass(LM,ETA,PREVIOUS,N:tl.constexpr,NK,START,WINDOW:tl.constexpr,ROWS:tl.constexpr):
@@ -71,13 +74,16 @@ def _admit(MU,LM,ETA,NU,W,BAD,STATE,SUPPORT,KEEP,N:tl.constexpr,NK,H:tl.constexp
         first=tl.sum((active&~support).to(tl.int32),0)>0;bad=tl.sum(tl.load(BAD+address).to(tl.int32),0)>0
         take=(tl.sum(active.to(tl.int32),0)>0)&((step==0)|first|bad|(risk>=LOG_TAU))
         tl.store(KEEP+h*jt+j,take)
-        state=tl.where(take,(1-eta[:,None])*state+eta[:,None]*mu,state);support|=active&take
+        if take:state=(1-eta[:,None])*state+eta[:,None]*mu
+        support|=active&take
     tl.store(STATE+(h*32+row[:,None])*32+rank[None],state);tl.store(SUPPORT+h*32+row,support)
 
 class Window:
-    def __init__(self,q,k,window=256,splits=4,mass_rows=4,admit_warps=2,row_major=True):
+    def __init__(self,q,k,window=256,splits=4,mass_rows=4,admit_warps=2,row_major=True,packed_q=True):
         self.m=base();self.w=self.m.Window(q,k,window=window,splits=splits,overlap=True)
         self.mass_rows=mass_rows;self.admit_warps=admit_warps;self.row_major=row_major
+        self.groups=q.shape[1]//k.shape[1] if packed_q and q.shape[2]==32 else 1
+        if self.groups not in (1,2,4):raise ValueError('supported LLaDA GQA group')
         self.eta=[torch.empty_like(self.w.lm),torch.empty_like(self.w.lm)]
 
     def __call__(self,q,k,v,z,nu,scale,threshold,weight=None):
@@ -85,7 +91,7 @@ class Window:
         if w.keep.shape!=(h,jt):w.keep=torch.empty((h,jt),device=q.device,dtype=torch.bool)
         if w.tile_bad.shape!=(h,jt):w.tile_bad=torch.empty_like(w.keep)
         def produce(start,slot):
-            _prepare[(h,min(w.window,jt-start))](q,k,z,*w.buffers[slot],w.tile_bad,n,nk,h,hk,*q.stride()[1:3],*k.stride()[1:3],z.stride(1),start,w.window,scale,self.row_major,num_warps=4)
+            _prepare[(h//self.groups,min(w.window,jt-start))](q,k,z,*w.buffers[slot],w.tile_bad,n,nk,h,hk,*q.stride()[1:3],*k.stride()[1:3],z.stride(1),start,w.window,scale,self.row_major,self.groups,num_warps=8 if self.groups>1 else 4)
             _mass[(h,32//self.mass_rows)](w.buffers[slot][0],self.eta[slot],w.previous,n,nk,start,w.window,self.mass_rows,num_warps=1)
         main=torch.cuda.current_stream(q.device);w.producer.wait_stream(main)
         with torch.cuda.stream(w.producer):produce(0,0);w.ready[0].record()

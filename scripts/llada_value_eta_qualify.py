@@ -45,7 +45,7 @@ def main(capture,out,all_frames,window_size,mass_rows,warps):
     torch.testing.assert_close(state,ref[1][:,:32],rtol=5e-4,atol=5e-5)
     reference=attention.v27_fa4.sparse_lists(q,k,v,attention.v27_fa4.block_sparse_tensors(ref[0][None,:,None]),scale)
     error=float((output.float()-reference.float()).norm()/reference.float().norm());assert error<.004
-    r={k:v for k,v in f.items() if k!='tensor_sha256'};r.update(gated=gated,mask_mismatches=diff,output_l2=error,logmass_exact=True)
+    r={k:v for k,v in f.items() if k!='tensor_sha256'};r.update(gated=gated,mask_mismatches=diff,output_l2=error,logmass_exact=True,eligible=h*jt,kept=int(keep.sum()),sparsity=1-float(keep.float().mean()),packed_q_groups=candidate.groups)
     if f['call']==1 and f['layer']==0:
      r['eta_graph_us']=timing(lambda:candidate(q,k,v,z,nu,scale,tau,w if gated else None))
      r['old_graph_us']=timing(lambda:baseline(q,k,v,z,nu,scale,tau,w if gated else None))
