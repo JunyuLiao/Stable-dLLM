@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from scripts.llada_value_native import verify,ARMS,write,read,rows,sha,append,state
 
 def run(root):
-    p=verify(root);assert read(ROOT/'results/llada_value_kernel_20261107/qualification/attempt003/receipt.json')['status']=='pass'
+    p=verify(root);assert read(ROOT/p.get('qualification_receipt','results/llada_value_kernel_20261107/qualification/attempt003/receipt.json'))['status']=='pass'
     active={'phase':'prelaunch','coordinator_pid':os.getpid()};stop=threading.Event()
     def monitor():
         while True:
@@ -14,7 +14,8 @@ def run(root):
             if stop.wait(900):return
     thread=threading.Thread(target=monitor,daemon=True);thread.start()
     try:
-        for phase,arm in [('capture',None),('states',None),*[('benchmark',a) for a in ARMS]]:
+        phases=[] if p.get('capture_reuse') else [('capture',None)]
+        for phase,arm in [*phases,('states',None),*[('benchmark',a) for a in ARMS]]:
             gpu=subprocess.run(['nvidia-smi','--query-compute-apps=pid','--format=csv,noheader'],capture_output=True,text=True,check=True)
             assert not gpu.stdout.strip(),'GPU occupied before serial native worker'
             subprocess.run(['nvidia-smi'],check=True,stdout=subprocess.DEVNULL)

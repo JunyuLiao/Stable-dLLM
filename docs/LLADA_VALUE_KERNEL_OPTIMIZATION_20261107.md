@@ -70,3 +70,15 @@ calls1/2 of the first canvas, then compare exact masks and output arithmetic
 on those states before allowing the timing arm. A failed gate remains intact
 and any revised source gets a new attempt; private captures may be reused only
 with an explicit unchanged-source/input/model binding.
+
+Revision after attempt001: retain the original FP32 log-mass recurrence. The
+scaled-sum alternative failed one near-threshold native128K decision and remains
+an unqualified prototype. Eliminate only the redundant exp(0)=1 in logaddexp,
+and commute monotone log with row maximum. Do not replace log(1+x) with log1p
+or square the threshold. Use two warps for the exact live-row scan, bounded256
+tile double buffers, and reuse the already-computed softmax exponentials for
+conditional full PV. Refresh builds compact sorted retained-tile lists once;
+held calls use those lists directly with split KV and a fused direct output
+for the tiny single-split case. These scheduling choices are selected by
+operator latency, not accuracy. Prefix cache gates also compare successive
+native activations against freshly recomputed projections and norms.

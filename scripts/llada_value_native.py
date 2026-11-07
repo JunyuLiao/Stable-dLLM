@@ -36,9 +36,13 @@ def verify(root):
     for s,d in p['inputs'].items():assert sha(root/'private/data'/f'{s}.json')==d,'input drift'
     for name,record in p['model_files'].items():
         t=(root/'private/models/llada22'/name).stat();assert [t.st_size,t.st_mtime_ns]==record['stat'],'model drift'
+    if p.get('capture_reuse'):
+        c=p['capture_reuse']
+        for name in ('frames.jsonl','final_complete.json'):
+            assert sha(root/'capture/attempt001'/name)==c[name],'capture identity drift'
     return p
 
-def prepare(root):
+def prepare(root,capture_from=None):
     root.mkdir(parents=True,exist_ok=False);private=root/'private';private.mkdir()
     for n in ('models','compat','source'):(private/n).symlink_to((BASE/'private'/n).resolve(),target_is_directory=True)
     (private/'data').mkdir();inputs={};cells=[]
@@ -58,11 +62,24 @@ def prepare(root):
     for name,expected in identity['files'].items():
         path=private/'models/llada22'/name;assert sha(path)==expected['sha256'];t=path.stat()
         files[name]={'sha256':expected['sha256'],'stat':[t.st_size,t.st_mtime_ns]}
+    capture_reuse=None
+    if capture_from:
+        capture_from=capture_from.resolve();old=read(capture_from/'protocol.json')
+        assert old['inputs']==inputs and old['model_files']==files,'capture input/model mismatch'
+        # Capture uses the original all-kept/runtime/observer path. Revised
+        # online kernels are not executed while collecting these activations.
+        names=['native_observers','reference_cti','reference_cgate',*[n for n in sources() if n.startswith('pinned_')]]
+        assert all(old['source_sha256'][n]==sha(sources()[n]) for n in names),'capture runtime drift'
+        assert read(capture_from/'capture/attempt001/final_complete.json')['status']=='complete'
+        (root/'capture').mkdir();(root/'capture/attempt001').symlink_to((capture_from/'capture/attempt001').resolve(),target_is_directory=True)
+        capture_reuse={name:sha(root/'capture/attempt001'/name) for name in ('frames.jsonl','final_complete.json')}
+        capture_reuse.update(source_attempt=str(capture_from.relative_to(ROOT)),source_protocol_sha256=sha(capture_from/'protocol.json'),unchanged_capture_runtime=names)
     write(root/'protocol.json',{'status':'frozen','source_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
         'source_sha256':{k:sha(v) for k,v in sources().items()},'model_revision':identity['revision'],'model_files':files,'inputs':inputs,
         'cohort':cells,'arms':ARMS,'thresholds':THRESHOLDS,'native_sampler_unchanged':True,'timed_repeats':2,'untimed_full_request_warmups':1,
         'dense_sdpa_backend':'explicit FLASH_ATTENTION','native_output_caps':CAPS,'seeds':[42],
         'capture':{'calls':[1,2],'layers':[0,10,19],'canvas':1,'private_raw_tensors':True},
+        'capture_reuse':capture_reuse,'qualification_receipt':'results/llada_value_kernel_20261107/qualification/attempt005/receipt.json',
         'interpretation':'previously examined bounded performance/quality pilot, not full benchmark accuracy',
         'gpu_monitor_seconds':900,'deferred_audit':'mask reductions run after request wall/CUDA timers stop',
         'runtime':'prefix projection cache, streaming current-first, conditional full PV, unchanged native reuse4',
@@ -112,14 +129,18 @@ def states(root):
     attention,_,cti=modules('llada22');online=local('llada_value_online');win=local('llada_value_window');reuse=local('llada_value_reuse');selectors=local('multi_model_followup_selectors')
     import torch
     from experiments.numerical_qk_reuse.v31_value_kernels import statistics_cuda
-    torch.set_num_threads(4);results=[]
+    torch.set_num_threads(4);results=[];projectors={}
     for frame in rows(root/'capture/attempt001/frames.jsonl'):
         raw=root/'capture/attempt001/private'/frame['frame'];assert sha(raw)==frame['tensor_sha256']
         d=torch.load(raw,weights_only=False);q,k,v,weight=[d[n].cuda() for n in ('q','k','v','weight')]
         _,h,n,_=q.shape;hk,nk=k.shape[1:3];jt=(nk+63)//64;scale=128**-.5
         g=torch.Generator(device='cpu').manual_seed(1729+frame['layer']);matrix=(torch.randn((hk,128,32),generator=g)/32**.5).cuda()
         z=(v[0].float()@matrix)[None];nu=v[0].float().square().sum(-1).mean(-1).sqrt()
-        projector=online.PrefixProjection(v,131072);zz,nn,_=projector(v,matrix,nk-n)
+        pk=frame['suite'],frame['id'],frame['layer']
+        if pk not in projectors:projectors[pk]=online.PrefixProjection(v,131072)
+        zz,nn,projected=projectors[pk](v,matrix,nk-n)
+        torch.testing.assert_close(zz,z,rtol=5e-4,atol=2e-5)
+        torch.testing.assert_close(nn,nu,rtol=2e-6,atol=2e-6)
         stats=statistics_cuda(q,k,z,nu,scale,jt);mandatory=torch.zeros((h,jt),device=q.device,dtype=torch.bool);mandatory[:,-1]=True;held=torch.zeros_like(mandatory)
         for gated in (False,True):
             tau=p['thresholds']['cgate' if gated else 'v2'][frame['suite']]
@@ -128,10 +149,10 @@ def states(root):
                 ref=selectors.current_tile_cgate_cuda(stats,tau,mandatory,held,ww)
             else:ref=cti.current_tile_cuda(stats,tau,True,mandatory,held,0.)
             if nk<=1024:out,mask,*_=online.stream(q,k,v,zz,nn,scale,tau,weight=weight if gated else None)
-            else:out,mask,*_=win.Window(q,k,fast_scan=True,overlap=True)(q,k,v,zz,nn,scale,tau,weight if gated else None)
+            else:out,mask,*_=win.Window(q,k,window=256,fast_scan=False,overlap=True)(q,k,v,zz,nn,scale,tau,weight if gated else None)
             reference=attention.v27_fa4.sparse_lists(q,k,v,attention.v27_fa4.block_sparse_tensors(ref[0].reshape(1,h,1,jt)),scale)
             diff=int((ref[0]!=mask).sum());error=float((out.float()-reference.float()).norm()/reference.float().norm())
-            rec={k:v for k,v in frame.items() if k!='tensor_sha256'};rec.update(gated=gated,mask_mismatches=diff,relative_output_error=error,eligible=h*jt,reference_kept=int(ref[0].sum()),optimized_kept=int(mask.sum()))
+            rec={k:v for k,v in frame.items() if k!='tensor_sha256'};rec.update(gated=gated,mask_mismatches=diff,relative_output_error=error,eligible=h*jt,reference_kept=int(ref[0].sum()),optimized_kept=int(mask.sum()),projected_tokens=projected,projection_l2=float((zz-z).norm()/z.norm()),nu_max_abs=float((nn-nu).abs().max()))
             append(leaf/'records.jsonl',rec);results.append(rec)
             assert diff==0 and error<.004,rec
     write(leaf/'final_complete.json',{'status':'complete','cases':len(results),'max_output_l2':max(r['relative_output_error'] for r in results),'mask_mismatches':0})
@@ -203,9 +224,9 @@ def benchmark(root,arm):
     finally:jit.compile=old_compile;torch.cuda.CUDAGraph.capture_begin=old_capture
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('mode',choices=['prepare','capture','states','benchmark']);parser.add_argument('root',type=Path);parser.add_argument('--arm',choices=ARMS)
+    parser=argparse.ArgumentParser();parser.add_argument('mode',choices=['prepare','capture','states','benchmark']);parser.add_argument('root',type=Path);parser.add_argument('--arm',choices=ARMS);parser.add_argument('--capture-from',type=Path)
     args=parser.parse_args();root=args.root.resolve()
-    if args.mode=='prepare':prepare(root)
+    if args.mode=='prepare':prepare(root,args.capture_from)
     elif args.mode=='capture':capture(root)
     elif args.mode=='states':states(root)
     else:benchmark(root,args.arm)

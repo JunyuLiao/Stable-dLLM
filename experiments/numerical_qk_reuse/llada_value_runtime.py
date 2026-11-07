@@ -18,7 +18,7 @@ class OnlineRuntime:
     Clean calls do no host mask readback and no map/list reconstruction on
     holds. Audit reductions run after the clean request timer has stopped.
     """
-    def __init__(self,harness,*,capacity=131072,short_limit=1024,window=64,overlap=True):
+    def __init__(self,harness,*,capacity=131072,short_limit=1024,window=256,overlap=True):
         if harness.key!='llada22':raise ValueError('LLaDA-only numerical/runtime optimization')
         self.h=harness;self.r=harness.runtime;self.capacity=capacity
         self.short_limit=short_limit;self.window=window;self.overlap=overlap
@@ -69,18 +69,19 @@ class OnlineRuntime:
             else:
                 geometry=n,min(self.window,1<<(jt-1).bit_length())
                 if geometry not in self.workspaces:
-                    self.workspaces[geometry]=self.window_module.Window(q,k,window=self.window,splits=4,fast_scan=True,overlap=self.overlap)
+                    self.workspaces[geometry]=self.window_module.Window(q,k,window=self.window,splits=4,fast_scan=False,overlap=self.overlap)
                 workspace=self.workspaces[geometry]
                 workspace.keep=torch.empty((heads,jt),device=q.device,dtype=torch.bool)
                 out,keep,*_=workspace(q,k,v,z,nu,scale,self.r.threshold,weight)
             entry={'keep':keep,'calls':0,'n':n,'nk':nk,'layer':layer}
+            entry['lists']=self.reuse.compact(keep)
             self.entries.append(entry);self.maps[key]=entry
         else:
             self.audit['held']+=1;self.r.counts['held_layer_calls']+=1
-            entry=self.maps[key];splits=1 if jt<16 else 8
+            entry=self.maps[key];splits=1 if jt<4 else 4 if jt<8 else 8 if jt<32 else 16
             geometry=n,splits
             if geometry not in self.held:self.held[geometry]=self.reuse.Held(q,splits)
-            out=self.held[geometry](q,k,v,entry['keep'],scale)
+            out=self.held[geometry](q,k,v,entry['keep'],scale,lists=entry['lists'])
         self.maps[key]['calls']+=1
         return out
 

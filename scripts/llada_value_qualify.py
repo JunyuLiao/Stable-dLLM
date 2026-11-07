@@ -27,9 +27,9 @@ def main(root):
    stats=statistics_cuda(q,k,z0,nu0,scale,jt)
    cpu=Stats(*(t.cpu() for t in (stats.log_mass,stats.mean,stats.nu,stats.invalid)),jt,16,1)
    mandatory=torch.zeros(16,jt,dtype=torch.bool);mandatory[:,-1]=True
-   reuse=held.Held(q,splits=1 if jt<16 else 8)
+   reuse=held.Held(q,splits=1 if jt<4 else 4 if jt<8 else 8 if jt<32 else 16)
    engines={'serial':None,'window_exact':window.Window(q,k,window=64,splits=4),
-            'window_overlap':window.Window(q,k,window=64,splits=4,fast_scan=True,overlap=True)}
+            'window_overlap':window.Window(q,k,window=64,splits=4,fast_scan=False,overlap=True)}
    weight=torch.linspace(1,4,n,device='cuda');cw=torch.ones(16,128);cw[:,:n]=weight.cpu()
    for weighted in (False,True):
     for tau in (0.,.2,math.inf):
@@ -44,7 +44,9 @@ def main(root):
       legal=keep.repeat_interleave(64,-1)[:,:nk]
       exact=(dense.masked_fill(~legal[:,None],-math.inf).softmax(-1)@v[0].repeat_interleave(4,0).float()).transpose(0,1)[None]
       error=float((out.float()-exact).norm()/exact.norm());assert error<.004,(name,n,nk,error)
-      reused=reuse(q,k,v,keep,scale);held_error=float((reused.float()-exact).norm()/exact.norm());assert held_error<.004
+      lists=held.compact(keep)
+      torch.testing.assert_close(lists[0],keep.sum(1).to(torch.int32),rtol=0,atol=0)
+      reused=reuse(q,k,v,keep,scale,lists=lists);held_error=float((reused.float()-exact).norm()/exact.norm());assert held_error<.004
       record={'queries':n,'keys':nk,'engine':name,'weighted':weighted,'threshold':str(tau),'mask_mismatches':mismatches,'refresh_fp32_l2':error,'held_fp32_l2':held_error,'kept':int(keep.sum())}
       results.append(record)
       with (root/'records.jsonl').open('a') as f:f.write(json.dumps(record)+'\n')
@@ -68,7 +70,7 @@ def main(root):
    else:v[0,0,0,0]=math.nan
    z=(v[0].float()@matrix)[None];nu=v[0].float().square().sum(-1).mean(-1).sqrt()
    for name in ('serial','window'):
-    result=online.stream(q,k,v,z,nu,128**-.5,.2) if name=='serial' else window.Window(q,k,fast_scan=True,overlap=True)(q,k,v,z,nu,128**-.5,.2)
+    result=online.stream(q,k,v,z,nu,128**-.5,.2) if name=='serial' else window.Window(q,k,fast_scan=False,overlap=True)(q,k,v,z,nu,128**-.5,.2)
     out,mask,*_=result
     expected_heads=1 if kind=='q_nan' else 4
     assert mask[:expected_heads].all(),(kind,name,'failclosed retention')

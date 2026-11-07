@@ -122,7 +122,7 @@ def _scan_candidates(LM,MU,ETA,NU,W,BAD,STATE,SUPPORT,KEEP,CAND,NUM,
 
 @tr.jit(do_not_specialize=['NK','START'])
 def _scan(LM,MU,NU,W,BAD,STATE,PREVIOUS,SUPPORT,KEEP,N:tl.constexpr,NK,
-          H:tl.constexpr,HK:tl.constexpr,START,WINDOW:tl.constexpr,LOG_TAU,WEIGHTED:tl.constexpr):
+          H:tl.constexpr,HK:tl.constexpr,START,WINDOW:tl.constexpr,LOG_TAU,WEIGHTED:tl.constexpr,PIPE:tl.constexpr=1):
     h=tl.program_id(0);jt=tl.cdiv(NK,64);row=tl.arange(0,32);rr=tl.arange(0,32)
     if START==0:
         state=tl.full((32,32),0.,tl.float32);previous=tl.full((32,),-float('inf'),tl.float32)
@@ -132,14 +132,17 @@ def _scan(LM,MU,NU,W,BAD,STATE,PREVIOUS,SUPPORT,KEEP,N:tl.constexpr,NK,
         support=tl.load(SUPPORT+h*32+row)
     nu=tl.maximum(tl.load(NU+h//(H//HK)),1e-12)
     weight=tl.load(W+row,row<N,1.) if WEIGHTED else tl.full((32,),1.,tl.float32)
-    for t in tl.range(tl.minimum(WINDOW,jt-START),num_stages=3):
+    for t in tl.range(tl.minimum(WINDOW,jt-START),num_stages=PIPE):
         step=START+t;j=tl.where(step==0,jt-1,step-1);base=(h*WINDOW+t)*32+row
         lm=tl.load(LM+base);active=lm > -float('inf');mx=tl.maximum(previous,lm);safe=tl.where(mx > -float('inf'),mx,0.)
-        combined=safe+lib.log(lib.exp(previous-safe)+lib.exp(lm-safe))
+        # One input of logaddexp is the maximum, hence its exponential is
+        # exactly one. Keep the original FP32 add/log order (not log1p).
+        combined=tl.where(mx > -float('inf'),safe+lib.log(1.+lib.exp(-tl.abs(previous-lm))),-float('inf'))
         eta=tl.where(active,lib.exp(lm-tl.where(combined > -float('inf'),combined,0.)),0.)
         mu=tl.load(MU+(h*WINDOW+t)*1024+rr[None]*32+row[:,None]);delta=mu-state
         rho=eta*tl.sqrt(tl.sum(delta*delta,1))/nu
-        risk=tl.max(tl.where(active,lib.log(rho*weight),-float('inf')),0)
+        # log is monotone: reducing before log avoids a log for every row.
+        risk=lib.log(tl.max(tl.where(active,rho*weight,0.),0))
         first=tl.sum((active&~support).to(tl.int32),0)>0;bad=tl.sum(tl.load(BAD+base).to(tl.int32),0)>0
         take=(tl.sum(active.to(tl.int32),0)>0)&((step==0)|first|bad|(risk>=LOG_TAU))
         tl.store(KEEP+h*jt+j,take)
@@ -257,11 +260,12 @@ def _combine(ACC,OM,OD,OUT,N:tl.constexpr,H:tl.constexpr,SPLITS:tl.constexpr,BS:
 
 
 class Window:
-    def __init__(self,q,k,*,window=64,splits=4,probability_dtype=torch.float32,fast_scan=False,scan=None,certified=False,overlap=False,scan_layout='scalar'):
+    def __init__(self,q,k,*,window=64,splits=4,probability_dtype=torch.float32,fast_scan=False,scan=None,certified=False,overlap=False,scan_layout='scalar',exact_warps=2):
         _,h,n,d=q.shape;hk,nk=k.shape[1:3]
         if n>32 or d!=128 or h%hk:raise ValueError('LLaDA Q32 D128')
         self.window=min(window,tr.next_power_of_2(tr.cdiv(nk,64)));self.splits=splits;self.fast_scan=fast_scan;self.scan=scan;self.certified=certified
         self.scan_layout=scan_layout
+        self.exact_warps=exact_warps
         self.keep=torch.empty((h,tr.cdiv(nk,64)),device=q.device,dtype=torch.bool)
         self.tile_bad=torch.empty_like(self.keep)
         self.lm=torch.empty((h,self.window,32),device=q.device);self.mu=torch.empty((h,self.window,32,32),device=q.device)
@@ -314,7 +318,7 @@ class Window:
                 kernel=_scan_warp if self.scan_layout=='warp' else _scan_scaled
                 kernel[(h,)](self.lm,self.mu,nu,weight if weight is not None else nu,self.bad,self.state,self.previous,self.support,self.keep,self.rmax,self.rsum,n,nk,h,hk,start,self.window,threshold,weight is not None,num_warps=1)
             else:
-                _scan[(h,)](self.lm,self.mu,nu,weight if weight is not None else nu,self.bad,self.state,self.previous,self.support,self.keep,n,nk,h,hk,start,self.window,math.log(threshold) if threshold else -math.inf,weight is not None,num_warps=4)
+                _scan[(h,)](self.lm,self.mu,nu,weight if weight is not None else nu,self.bad,self.state,self.previous,self.support,self.keep,n,nk,h,hk,start,self.window,math.log(threshold) if threshold else -math.inf,weight is not None,num_warps=self.exact_warps)
             _consume[(h,self.splits)](self.p,self.lm,v,self.keep,self.acc,self.om,self.od,n,nk,h,hk,*v.stride()[1:3],start,self.window,self.splits,num_warps=4)
             if self.overlap:self.done[slot].record()
         if self.overlap:main.wait_stream(self.producer)

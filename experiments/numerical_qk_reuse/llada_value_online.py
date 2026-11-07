@@ -39,12 +39,12 @@ def _stream(Q,K,V,Z,NU,W,OUT,KEEP,STATE,LMOUT,RISK,COUNT,INDEX,INVALID,
         bad|=tl.sum(((mu!=mu)|(tl.abs(mu)==float('inf'))).to(tl.int32),1)>0
         lm=tl.where(active&~bad,safe+lib.log(tl.maximum(den,1e-30)),-float('inf'))
         mu=tl.where(bad[:,None],0.,mu)
-        top=tl.maximum(previous,lm);top=tl.where(top > -float('inf'),top,0.)
-        combined=top+lib.log(lib.exp(previous-top)+lib.exp(lm-top))
+        top=tl.maximum(previous,lm);safe_top=tl.where(top > -float('inf'),top,0.)
+        combined=tl.where(top > -float('inf'),safe_top+lib.log(1.+lib.exp(-tl.abs(previous-lm))),-float('inf'))
         eta=tl.where(active,lib.exp(lm-tl.where(combined > -float('inf'),combined,0.)),0.)
         delta=mu-state
         rho=eta*tl.sqrt(tl.sum(delta*delta,1))/nu
-        risk=tl.max(tl.where(active,lib.log(rho*weight),-float('inf')),0)
+        risk=lib.log(tl.max(tl.where(active,rho*weight,0.),0))
         first=tl.sum((active&~support).to(tl.int32),0)>0
         bad_unit|=tl.sum(bad.to(tl.int32),0)>0
         take=(tl.sum(active.to(tl.int32),0)>0)&((step==0)|first|bad_unit|(risk>=LOG_TAU))
@@ -59,10 +59,11 @@ def _stream(Q,K,V,Z,NU,W,OUT,KEEP,STATE,LMOUT,RISK,COUNT,INDEX,INVALID,
             if take:
                 newmax=tl.maximum(om,mx);newmax=tl.where(newmax > -float('inf'),newmax,0.)
                 alpha=lib.exp(om-newmax)
-                probability=lib.exp(scores-newmax[:,None])
+                mass=lib.exp(mx-newmax)
+                probability=p*mass[:,None]
                 value=tl.load(V+kh*VS0+key[:,None]*VS1+dim[None],key[:,None]<NK,0.)
                 out=out*alpha[:,None]+tl.dot(probability.to(tl.bfloat16),value)
-                od=od*alpha+tl.sum(probability,1);om=newmax
+                od=od*alpha+den*mass;om=newmax
     if bad_unit:
         for j in range(jt):tl.store(KEEP+h*jt+j,True)
     if OUTPUT:
