@@ -4582,3 +4582,27 @@ matching old accuracy does not prove trajectory replay. New pins establish a
 reproducible runtime, not retrospective certification of old runs. Historical
 sparse arms require the same numerical runtime before matched comparisons.
 No sparse reruns are scheduled here; DiffusionGemma remains stopped.
+
+## 2026-11-07 — Gate LLaDA kernel optimization before performance claims
+
+Optimize V2-CTI and native C-gate as new opt-in implementations, preserving
+native sampling and frozen thresholds. Keep all historical runs unchanged.
+Use the stronger explicit Flash SDPA decode control alongside all-kept FA4;
+shared prefill/commit remain the frozen Triton block-causal implementation.
+
+Do not promote scaled online mass after its one-tile128K native mismatch.
+Retain the original FP32 log-mass recurrence. Do not widen the projection
+tolerance after the TF32x3 cache misses it on2 of16.7million elements; the
+next candidate uses reference FP32 CUBLAS projection. Native attempts001/002
+are failed gates, not latency/accuracy results. Attempt003 is frozen and
+waiting for an idle H100 with900-second health monitoring; unrelated peer
+GPU work is protected under AGENTS.md.
+
+Separate producer all-seen mass from admission only because preserve-mass
+advances on every tile independently of keeps. New ETA/observation/cache/FA4
+probes need CUDA and native validation before promotion. A differently tiled
+full-PV consumer is not bitwise equivalent to FA4 merely because its FP32
+error passes. Keep optimized all-kept controls and disclose trajectory drift.
+If eliminating native full-prefix K/V copies, apply that cache optimization
+to matched dense controls too. No full-benchmark quality or dense-speed claim
+is established by CPU properties, offline compilation or synthetic timings.

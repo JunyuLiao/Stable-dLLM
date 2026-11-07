@@ -1,3 +1,45 @@
+## 2026-11-07 20:28 UTC — LLaDA kernel optimization queued for GPU validation
+
+User authorized LLaDA2.2-mini V2-CTI/native C-gate optimization, preserving
+online selection, arithmetic, sampler, thresholds and four-call reuse. Work
+is on multi-models; inspected commit fc81c935. Historical panels are unchanged.
+New scope: results/llada_value_kernel_20261107/ and
+`docs/LLADA_VALUE_KERNEL_OPTIMIZATION_20261107.md`.
+
+Two native validation attempts stopped before clean timing: attempt001's
+scaled normalizer changed one near-threshold128K C-gate tile; attempt002's
+TF32x3 projection missed the elementwise tolerance on2 of16.7million values.
+Both failures and private captures are preserved. The selected candidate
+keeps the original FP32 log-mass recurrence and reference FP32 CUBLAS
+projection, caches committed projected values, saves softmax work for
+conditional full-D128 PV, overlaps bounded windows, and compacts retained
+indices once for held calls. No dense refresh or end-to-end win is claimed.
+
+Native attempt003 is frozen at source b893281c/binding ef902685 and queued
+behind a protected unrelated GPU campaign. Its coordinator and automatic
+900-second health checks remain running; private status is authoritative.
+As of20:25UTC no own CUDA worker had launched. Do not edit its pinned sources.
+One worker per H100; do not terminate the unrelated campaign. The user has a
+pending optional scheduling question about waiting versus arranging access.
+
+After idle: qualification006, exact native-state masks/cache checks, six-arm
+six-case clean native pilot, then same-input operator timings. Shared
+prefill/commit use the established Triton block-causal consumer; Dense Flash
+means denoising Flash SDPA. Full native caps/prompts/seeds/scorers are fixed.
+Fresh matched all-kept controls must replay captured output hashes/counts.
+
+Independent next-stage prototypes are unpromoted: exact producer-only mass
+versus admission with row-major means; native C-gate observation fusion;
+isolated FA4 virtual-KV-batch reuse; and byte-preserving KV staging. CPU
+semantic/schedule/cache tests and offline SM90 compilation have passed, but
+these new probes still need CUDA/native validation. KV staging must be shared
+with fresh matched dense controls. Expose new-consumer rounding with an
+all-kept control; do not attribute trajectory/output changes to kernel speed.
+
+The original unrelated dirty analysis entries below and in DECISIONS remain
+preserved. STATE.json remains legacy; no completed-panel ledger entry exists
+for this task. Detailed continuation state is in the task's AGENT_PROGRESS.md.
+
 ## 2026-11-07 15:08 UTC — TraDo AIME numerical correction complete
 
 User requested root cause/fix for historical versus fresh TraDo AIME controls.
