@@ -1,0 +1,20 @@
+{
+  "status": "complete",
+  "variant": "blasst_cti",
+  "model": "llada22",
+  "suite": "ruler128k",
+  "parameter": 1.4647027193711055,
+  "requests": 130,
+  "eligible_tiles": 662873600,
+  "kept_tiles": 335177083,
+  "skipped_tiles": 327696517,
+  "sparsity": 0.49435747177139056,
+  "target": [
+    0.48,
+    0.52
+  ],
+  "target_reached": true,
+  "worker_seconds": 4955.577464580536,
+  "gpu_ownership_seconds": 6993.987326622009,
+  "panel_protocol_sha256": "0e14712c959be607c8e004126a494a3933dbdd31230350ebb1a33301b9a2cd34"
+}

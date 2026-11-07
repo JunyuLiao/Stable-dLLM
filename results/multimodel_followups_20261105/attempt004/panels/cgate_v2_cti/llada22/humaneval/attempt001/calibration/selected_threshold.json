@@ -1,0 +1,78 @@
+{
+  "status": "frozen",
+  "target": [
+    0.48,
+    0.52
+  ],
+  "trials": [
+    {
+      "candidate": 1,
+      "parameter": 0.010000000000000004,
+      "log_parameter": -4.605170185988091,
+      "requests": 6,
+      "eligible_tiles": 322560,
+      "kept_tiles": 310101,
+      "skipped_tiles": 12459,
+      "sparsity": 0.03862537202380956,
+      "generation_gpu_seconds": 23.73794381399057
+    },
+    {
+      "candidate": 2,
+      "parameter": 0.8,
+      "log_parameter": -0.2231435513142097,
+      "requests": 6,
+      "eligible_tiles": 165760,
+      "kept_tiles": 86271,
+      "skipped_tiles": 79489,
+      "sparsity": 0.4795427123552124,
+      "generation_gpu_seconds": 16.766613853018498
+    },
+    {
+      "candidate": 3,
+      "parameter": 7.155417527999326,
+      "log_parameter": 1.967869766022731,
+      "requests": 6,
+      "eligible_tiles": 77440,
+      "kept_tiles": 23709,
+      "skipped_tiles": 53731,
+      "sparsity": 0.6938403925619835,
+      "generation_gpu_seconds": 9.564690127997892
+    },
+    {
+      "candidate": 4,
+      "parameter": 1.2399351900386697,
+      "log_parameter": 0.2150591121531784,
+      "requests": 6,
+      "eligible_tiles": 386240,
+      "kept_tiles": 132557,
+      "skipped_tiles": 253683,
+      "sparsity": 0.6568014705882352,
+      "generation_gpu_seconds": 26.794384875014657
+    },
+    {
+      "candidate": 5,
+      "parameter": 0.8732765268338718,
+      "log_parameter": -0.13550301862073208,
+      "requests": 6,
+      "eligible_tiles": 175040,
+      "kept_tiles": 89512,
+      "skipped_tiles": 85528,
+      "sparsity": 0.48861974405850095,
+      "generation_gpu_seconds": 17.346759812993696
+    }
+  ],
+  "candidate": 5,
+  "parameter": 0.8732765268338718,
+  "log_parameter": -0.13550301862073208,
+  "requests": 6,
+  "eligible_tiles": 175040,
+  "kept_tiles": 89512,
+  "skipped_tiles": 85528,
+  "sparsity": 0.48861974405850095,
+  "generation_gpu_seconds": 17.346759812993696,
+  "parameter_name": "threshold",
+  "accuracy_used": false,
+  "threshold_transfer": false,
+  "target_reached": true,
+  "worker_seconds": 94.63580441474915
+}

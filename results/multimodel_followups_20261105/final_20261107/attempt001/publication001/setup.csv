@@ -1,0 +1,9 @@
+model,benchmark,problems,seeds,cap,native_canvas_tokens,max_model_context_tokens,prompt_truncated_items,calibration_prompts
+llada22,aime26,30,42/43/44,32768,32,131072,0,6
+llada22,humaneval,164,42,1024,32,131072,0,6
+llada22,ruler128k,130,42,128,32,131072,0,13
+llada22,longbench_v2,395,42,128,32,131072,99,12
+trado,aime26,30,42/43/44,2000,4,32768,0,6
+trado,humaneval,164,42,2000,4,32768,0,6
+trado,ruler32k,130,42,128,4,32768,0,13
+trado,longbench_v2,180,42,128,4,32768,64,6

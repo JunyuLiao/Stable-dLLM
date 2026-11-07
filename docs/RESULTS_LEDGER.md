@@ -2994,3 +2994,72 @@ private-token joins and 244 unchanged historical files pass. Two failed
 pre-calibration integration attempts preserved, zero benchmark records.
 Instrumented accounting only; no clean speedup claim. GPU idle 0 MiB / 0%,
 37°C. LongBench prerequisite finished scoring/audit before BLASST GPU launch.
+
+
+## 2026-11-07 — BLASST, BLASST-CTI and native C-gated V2-CTI complete
+
+Final root `results/multimodel_followups_20261105/final_20261107/attempt001/`,
+aggregation binding `6f82fd8c`; source `50db5f67`, CTI prefill-only correction
+`79b15510`, user-approved fresh TraDo AIME control source `dcfb86bd` and
+binding `ac273fff`. Complete18variant panels/3261requests +180fresh controls.
+Readable report `publication001/README.md`; full60-row method statistics,
+18-rowcalibration/work,16-rowHumanEval diagnostics,94paired intervals and
+8-cellsetupCSV. Canonical `analysis001/`, `final_complete.json`,
+`publication_audit.json`, `fresh_controls_audit.json`, `final_publication_audit.json`
+and publication hashes agree.
+
+| Model | Benchmark | Variant | Official score | Full credit | N | C | T | N/C | Actual sparsity |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+|llada22|longbench_v2|blasst|31.8987%|126/395|3722|715|9240|5.20559|98.1562%|
+|trado|longbench_v2|blasst|44.4444%|80/180|2079|858|2907|2.42308|97.8809%|
+|llada22|aime26|blasst_cti|36.6667%|33/90|125063|13880|441573|9.01030|51.0154%|
+|llada22|humaneval|blasst_cti|78.0488%|128/164|4664|1355|38288|3.44207|50.0977%|
+|llada22|ruler128k|blasst_cti|85.0642%|99/130|1021|237|3668|4.30802|49.4357%|
+|llada22|longbench_v2|blasst_cti|35.4430%|140/395|3568|718|9202|4.96936|98.4596%|
+|trado|aime26|blasst_cti|4.4444%|4/90|48430|23451|93528|2.06516|48.4767%|
+|trado|humaneval|blasst_cti|75.6098%|124/164|9832|5255|20504|1.87098|49.1810%|
+|trado|ruler32k|blasst_cti|62.6411%|67/130|2733|1099|3974|2.48681|48.9222%|
+|trado|longbench_v2|blasst_cti|46.1111%|83/180|1985|839|2850|2.36591|97.9942%|
+|llada22|aime26|cgate_v2_cti|24.4444%|22/90|128356|14832|472209|8.65399|44.9310%|
+|llada22|humaneval|cgate_v2_cti|75.0000%|123/164|4513|1311|36926|3.44241|59.2070%|
+|llada22|ruler128k|cgate_v2_cti|86.5514%|101/130|993|235|3680|4.22553|47.9751%|
+|llada22|longbench_v2|cgate_v2_cti|34.9367%|138/395|4321|773|11057|5.58991|98.3247%|
+|trado|aime26|cgate_v2_cti|8.8889%|8/90|47948|23087|92101|2.07684|56.0828%|
+|trado|humaneval|cgate_v2_cti|76.8293%|126/164|9550|5059|19707|1.88772|56.6286%|
+|trado|ruler32k|cgate_v2_cti|64.1795%|70/130|2665|1076|3893|2.47677|49.9480%|
+|trado|longbench_v2|cgate_v2_cti|42.7778%|77/180|1884|797|2682|2.36386|98.0104%|
+
+BLASST-CTI is a distinct current-first/all-seen-max order variant. Native C-gate
+keeps first-call weight4,beta3,tau2.5,gamma.65 and applies causal native
+accepted/transfer/confidence weights before Q128 maximum. V2 preserve-mass,
+current initialization,four-call reuse,no carry retained; native samplers,
+proposal/acceptance/editing/EOS/stopping unchanged. All20/36denoising layers,
+Q128/KV64,full-D128FA4,denseprefill/commit. Same checkpoints/runtime/prompt
+cohorts/seeds/caps/official scorers as frozen study.
+
+Five C-gate full target misses are retained:LLaDAAIME44.9310%,HE59.2070%,
+RULER47.9751%;TraDoAIME56.0828%,HE56.6286%. LLaDAAIMEclosest count calibration
+46.1416% missed; other four drifted. No target/accuracy-directed full reruns.
+LLaDALB fixedV31/V3a99.44% vs newonline~98% is approximate operating point,
+not equal physical work. Report thresholds/calibration,eligible/kept/skipped,
+discoveryQK/projection,GPUownership/instrumented generation separately.
+
+TraDo native AIME historical all-kept drifted before selector installation;
+fresh native repeats exact,HumanEvalhistorical exact. User approved fresh
+90native+90all-kept controls:9/90 and6/90; newAIMEvariants4/90 and8/90.
+Old AIME V31/V3a/V2/dense/BLASST preserved and labeled historical references;
+no exact trajectory-matched paired inference against those old arms.
+
+BLASST-CTI LLaDAHE128 vsV31 83,+27.44pp[19.51,35.98],but below all-kept138
+by6.10pp[-11.59,-.61]. TraDoLB83vsV31 76,+3.89pp[.56,7.78]. C-gate gives
+no consistent gain over preservedV2-CTI. Intervals10000question-cluster
+bootstrap,threeAIMEseeds byproblem; previously examined exploratory cohorts,
+unadjusted comparisons,not noninferiority. HumanEvalnewBLASST-CTI substantive
+160/160 andsyntax3/4 forLLaDA/TraDo;C-gate151/158 andsyntax5/6.
+
+23CPUtests,native AST/RNG replay,CPU/CUDA masks andFP32consumer,exactall-kept
+controls(fresh authorizedTraDoAIME),160complete new shards including controls,
+source/scorer/private-output/calibration/layer/privacy/fairness joins and769
+historical-file hashes pass. Failedattempts unchanged,DiffusionGemma stopped.
+900shealthmonitor,no recorded driverfailures or overlapping generation workers.
+H100idle0MiB/0%,37C atclose. No clean speedup claim.

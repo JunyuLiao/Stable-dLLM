@@ -1,0 +1,100 @@
+{
+  "status": "frozen",
+  "target": [
+    0.975,
+    0.985
+  ],
+  "trials": [
+    {
+      "candidate": 1,
+      "parameter": 0.010000000000000004,
+      "log_parameter": -4.605170185988091,
+      "requests": 12,
+      "eligible_tiles": 67155840,
+      "kept_tiles": 4701443,
+      "skipped_tiles": 62454397,
+      "sparsity": 0.9299920453679085,
+      "generation_gpu_seconds": 304.1550856708782
+    },
+    {
+      "candidate": 2,
+      "parameter": 0.8,
+      "log_parameter": -0.2231435513142097,
+      "requests": 12,
+      "eligible_tiles": 17328960,
+      "kept_tiles": 36219,
+      "skipped_tiles": 17292741,
+      "sparsity": 0.99790991496316,
+      "generation_gpu_seconds": 282.2881308119977
+    },
+    {
+      "candidate": 3,
+      "parameter": 0.25191029759141315,
+      "log_parameter": -1.37868221677904,
+      "requests": 12,
+      "eligible_tiles": 17955200,
+      "kept_tiles": 55149,
+      "skipped_tiles": 17900051,
+      "sparsity": 0.9969285220994475,
+      "generation_gpu_seconds": 284.7816548671108
+    },
+    {
+      "candidate": 4,
+      "parameter": 0.11139477399139289,
+      "log_parameter": -2.194674864695349,
+      "requests": 12,
+      "eligible_tiles": 17930240,
+      "kept_tiles": 93458,
+      "skipped_tiles": 17836782,
+      "sparsity": 0.9947876882852655,
+      "generation_gpu_seconds": 281.0812659780495
+    },
+    {
+      "candidate": 5,
+      "parameter": 0.06426120981070818,
+      "log_parameter": -2.7447990986632407,
+      "requests": 12,
+      "eligible_tiles": 74341760,
+      "kept_tiles": 719356,
+      "skipped_tiles": 73622404,
+      "sparsity": 0.9903236619633433,
+      "generation_gpu_seconds": 296.5465470269555
+    },
+    {
+      "candidate": 6,
+      "parameter": 0.04429544999474472,
+      "log_parameter": -3.1168733161282107,
+      "requests": 12,
+      "eligible_tiles": 65788800,
+      "kept_tiles": 912687,
+      "skipped_tiles": 64876113,
+      "sparsity": 0.9861270155406391,
+      "generation_gpu_seconds": 298.6053124819882
+    },
+    {
+      "candidate": 7,
+      "parameter": 0.032891773762145485,
+      "log_parameter": -3.4145326901001867,
+      "requests": 12,
+      "eligible_tiles": 89684160,
+      "kept_tiles": 1904962,
+      "skipped_tiles": 87779198,
+      "sparsity": 0.9787592145591819,
+      "generation_gpu_seconds": 306.74842140992405
+    }
+  ],
+  "candidate": 7,
+  "parameter": 0.032891773762145485,
+  "log_parameter": -3.4145326901001867,
+  "requests": 12,
+  "eligible_tiles": 89684160,
+  "kept_tiles": 1904962,
+  "skipped_tiles": 87779198,
+  "sparsity": 0.9787592145591819,
+  "generation_gpu_seconds": 306.74842140992405,
+  "parameter_name": "threshold",
+  "accuracy_used": false,
+  "threshold_transfer": false,
+  "target_reached": true,
+  "worker_seconds": 2055.80916595459
+}

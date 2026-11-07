@@ -1,0 +1,67 @@
+{
+  "status": "frozen",
+  "target": [
+    0.48,
+    0.52
+  ],
+  "trials": [
+    {
+      "candidate": 1,
+      "parameter": 0.010000000000000004,
+      "log_parameter": -4.605170185988091,
+      "requests": 13,
+      "eligible_tiles": 121093632,
+      "kept_tiles": 12537463,
+      "skipped_tiles": 108556169,
+      "sparsity": 0.8964647207872996,
+      "generation_gpu_seconds": 73.0430380970356
+    },
+    {
+      "candidate": 2,
+      "parameter": 9.999999999999997e-06,
+      "log_parameter": -11.512925464970229,
+      "requests": 13,
+      "eligible_tiles": 132768000,
+      "kept_tiles": 115449487,
+      "skipped_tiles": 17318513,
+      "sparsity": 0.13044192124608345,
+      "generation_gpu_seconds": 75.33105220500147
+    },
+    {
+      "candidate": 3,
+      "parameter": 0.0002800994921588754,
+      "log_parameter": -8.180365688770632,
+      "requests": 13,
+      "eligible_tiles": 129257856,
+      "kept_tiles": 77440620,
+      "skipped_tiles": 51817236,
+      "sparsity": 0.4008826821326821,
+      "generation_gpu_seconds": 74.32754960615421
+    },
+    {
+      "candidate": 4,
+      "parameter": 0.0005726017996459979,
+      "log_parameter": -7.465320022367724,
+      "requests": 13,
+      "eligible_tiles": 129841920,
+      "kept_tiles": 64248341,
+      "skipped_tiles": 65593579,
+      "sparsity": 0.5051802915422077,
+      "generation_gpu_seconds": 74.40997191297356
+    }
+  ],
+  "candidate": 4,
+  "parameter": 0.0005726017996459979,
+  "log_parameter": -7.465320022367724,
+  "requests": 13,
+  "eligible_tiles": 129841920,
+  "kept_tiles": 64248341,
+  "skipped_tiles": 65593579,
+  "sparsity": 0.5051802915422077,
+  "generation_gpu_seconds": 74.40997191297356,
+  "parameter_name": "threshold",
+  "accuracy_used": false,
+  "threshold_transfer": false,
+  "target_reached": true,
+  "worker_seconds": 297.5072479248047
+}

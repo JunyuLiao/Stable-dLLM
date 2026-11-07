@@ -1,3 +1,38 @@
+## 2026-11-07 08:02 UTC — All follow-up experiments scored and audited
+
+Running: none. All18variant panels3261requests plus180fresh TraDo AIME
+controls complete. Final aggregation binding `6f82fd8c`; original source
+`50db5f67`,CTI prefill correction `79b15510`,approved fresh-control source
+`dcfb86bd`/binding`ac273fff`. Final results root:
+`results/multimodel_followups_20261105/final_20261107/attempt001/`.
+Readable comprehensive report `publication001/README.md`;60-row methodCSV,
+18-cell calibration/workCSV,16-rowHEdiagnosticsCSV,94paired intervals and
+setupCSV. Canonical `analysis001`, fresh-controls scores, historical TraDo
+AIME references, completion, independent publication and final audits pass.
+
+BLASST-CTI LLaDA AIME33/90,HE128/164,RULER85.0642%,LB140/395;
+TraDo AIME4/90,HE124/164,RULER62.6411%,LB83/180. C-gatedV2-CTI LLaDA
+22/90,123/164,86.5514%,138/395;TraDo8/90,126/164,64.1795%,77/180.
+New non-CTI BLASST LB:LLaDA126/395,TraDo80/180. Fresh TraDo AIME controls
+native9/90,all-kept6/90; old AIME controls/V31/V3a/V2 stay separate because
+old native all-kept trajectory could not replay; no claim its cause is fixed.
+
+Five C-gate full-panel sparsity misses retained:LLaDAAIME44.9310%,
+HE59.2070%,RULER47.9751%;TraDoAIME56.0828%,HE56.6286%. LLaDAAIME
+calibrationclosest46.1416% missed; other misses drift after calibration.
+Remaining13newvariant cells meet frozen bands. No full-panel retuning.
+LLaDA LB V31/V3a99.44% vs newonline~98% is approximate, not exact-work match.
+
+23focused CPU tests, native observation AST/RNG replay, CPU/CUDA masks/FP32
+consumer, exact per-cell all-kept replay (authorized fresh TraDo AIME),
+complete shards/private output hashes, calibration reconstruction/layer work,
+scorer/privacy/fairness and769protected historical hashes pass. Failed
+attempts/complete evidence immutable; stopped DiffusionGemma preserved.
+900shealth checks,zero recorded driver failures/overlapping generation
+workers. Final live H100 idle0MiB/0%,37C,no compute processes. Previous
+cohorts exploratory; no clean speedup/noninferiority claim. STATE.json is
+legacy Octoberv27 state and remains untouched. No remaining authorized work.
+
 ## 2026-11-05 — BLASST/CTI/native C-gate follow-ups authorized
 
 Prior verified completed source/result commit `9f506821`. Follow-up source

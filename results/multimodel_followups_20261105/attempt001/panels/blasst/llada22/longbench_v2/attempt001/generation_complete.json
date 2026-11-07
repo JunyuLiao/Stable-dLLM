@@ -1,0 +1,20 @@
+{
+  "status": "complete",
+  "variant": "blasst",
+  "model": "llada22",
+  "suite": "longbench_v2",
+  "parameter": 11.020152977020013,
+  "requests": 395,
+  "eligible_tiles": 1931851840,
+  "kept_tiles": 35619643,
+  "skipped_tiles": 1896232197,
+  "sparsity": 0.9815619178124965,
+  "target": [
+    0.975,
+    0.985
+  ],
+  "target_reached": true,
+  "worker_seconds": 9816.96444606781,
+  "gpu_ownership_seconds": 11588.972868919373,
+  "panel_protocol_sha256": "aaa5c3b8d4628e11ad907a4a6e371d4cc010115dc3f35bef07515d64ec9cea94"
+}

@@ -1,0 +1,121 @@
+{
+  "status": "pass",
+  "requests": 180,
+  "shards": [
+    {
+      "arm": "dense_native",
+      "shard": 1,
+      "receipt_sha256": "91a799c24a952a0db6f4e30efc115a8f158f3a0e1733924ebc6d027745979c9d",
+      "gpu_uuid": "GPU-1ef41b0c-39fa-fea6-ec30-392d06c5e0ee"
+    },
+    {
+      "arm": "dense_native",
+      "shard": 2,
+      "receipt_sha256": "0a5da1c207652bdf988edc903a92c154578afd31da309cfb7fa08a64c336660c",
+      "gpu_uuid": "GPU-1ef41b0c-39fa-fea6-ec30-392d06c5e0ee"
+    },
+    {
+      "arm": "dense_native",
+      "shard": 3,
+      "receipt_sha256": "20bf1bc693c33f9d411e3e72b2ab8f423461ae9cd7fa33220b1251611d6ac05e",
+      "gpu_uuid": "GPU-1ef41b0c-39fa-fea6-ec30-392d06c5e0ee"
+    },
+    {
+      "arm": "dense_native",
+      "shard": 4,
+      "receipt_sha256": "8335076e122592e9fa2d2f6de0df5729770c56e1fd06188636f97adb5a8e47b5",
+      "gpu_uuid": "GPU-1ef41b0c-39fa-fea6-ec30-392d06c5e0ee"
+    },
+    {
+      "arm": "dense_native",
+      "shard": 5,
+      "receipt_sha256": "2d2357b2a1fad1574b7255bc91b6d565148886806ee25dfa3bf04a467994af99",
+      "gpu_uuid": "GPU-1ef41b0c-39fa-fea6-ec30-392d06c5e0ee"
+    },
+    {
+      "arm": "dense_native",
+      "shard": 6,
+      "receipt_sha256": "ad592bd95306ef7b02d6199f1c4b6e2c9ef46adc22fed6f202ac8401e60bf2c6",
+      "gpu_uuid": "GPU-1ef41b0c-39fa-fea6-ec30-392d06c5e0ee"
+    },
+    {
+      "arm": "dense_native",
+      "shard": 7,
+      "receipt_sha256": "8e631e60ecc2e3bc387632c1403b365a36fa01030905404dcd1f731a8799852e",
+      "gpu_uuid": "GPU-1ef41b0c-39fa-fea6-ec30-392d06c5e0ee"
+    },
+    {
+      "arm": "dense_native",
+      "shard": 8,
+      "receipt_sha256": "97fcf53b74cb03021886de6487e36f095e44feaab1bb9d097c336eea28887d9f",
+      "gpu_uuid": "GPU-1ef41b0c-39fa-fea6-ec30-392d06c5e0ee"
+    },
+    {
+      "arm": "allkept_fa4",
+      "shard": 1,
+      "receipt_sha256": "c852cc69f6988dca2acff331cae3588124066623fc51476f98393b4f49ff7b61",
+      "gpu_uuid": "GPU-1ef41b0c-39fa-fea6-ec30-392d06c5e0ee"
+    },
+    {
+      "arm": "allkept_fa4",
+      "shard": 2,
+      "receipt_sha256": "2aa5f325d2a2447e3f6d2005cc198964615108659bad14cc2062ce69cc8fcd79",
+      "gpu_uuid": "GPU-1ef41b0c-39fa-fea6-ec30-392d06c5e0ee"
+    },
+    {
+      "arm": "allkept_fa4",
+      "shard": 3,
+      "receipt_sha256": "a5420dd368b0e13910b791206aae74953ec958312c99ebe1c02a013e15be0c8c",
+      "gpu_uuid": "GPU-1ef41b0c-39fa-fea6-ec30-392d06c5e0ee"
+    },
+    {
+      "arm": "allkept_fa4",
+      "shard": 4,
+      "receipt_sha256": "3472ed16c4f4dd1ae33a0d7088d4a89c2ad2977eea118a5f8b5526a840f60010",
+      "gpu_uuid": "GPU-1ef41b0c-39fa-fea6-ec30-392d06c5e0ee"
+    },
+    {
+      "arm": "allkept_fa4",
+      "shard": 5,
+      "receipt_sha256": "adb266fb2ac6e648e6c921824e209b6991db386e8dc2ebeaa00c65b5dbd1022c",
+      "gpu_uuid": "GPU-1ef41b0c-39fa-fea6-ec30-392d06c5e0ee"
+    },
+    {
+      "arm": "allkept_fa4",
+      "shard": 6,
+      "receipt_sha256": "cbbfb44e5d8c64030283948fdb7824af53db74bc171787fe2f3598c816e8cc44",
+      "gpu_uuid": "GPU-1ef41b0c-39fa-fea6-ec30-392d06c5e0ee"
+    },
+    {
+      "arm": "allkept_fa4",
+      "shard": 7,
+      "receipt_sha256": "c7970e9f167ef1d33d5470aa6a09efd9a8b0a0c1cb2a49220a7bc0fd1f17408f",
+      "gpu_uuid": "GPU-1ef41b0c-39fa-fea6-ec30-392d06c5e0ee"
+    },
+    {
+      "arm": "allkept_fa4",
+      "shard": 8,
+      "receipt_sha256": "1e8aee9fed84dbac6c6bf6fed7012a83e43ecbf4fd5f9f97664485617d00ed74",
+      "gpu_uuid": "GPU-1ef41b0c-39fa-fea6-ec30-392d06c5e0ee"
+    }
+  ],
+  "control_receipt": {
+    "status": "pass",
+    "historical_humaneval_exact": true,
+    "aime_same_process_exact_repeats": true,
+    "historical_aime_replay_pass": false,
+    "aime_id": "aime26/01",
+    "seed": 42,
+    "output_sha256": "801fc1cd3bee793d988b91b0cf17e0986c2b08d5a02d4134dd0ac4aac42e27b4",
+    "output_tokens": 1325
+  },
+  "native_runtime_and_model_match": true,
+  "prompt_seed_cap_scorer_match": true,
+  "aime_scorer": {
+    "module": "experiments.diffusion_gemma_aime30.protocol",
+    "file": "experiments/diffusion_gemma_aime30/protocol.py",
+    "sha256": "dede7aa20037ae16761e2848cfa0a1897beab0fd49fd5f4f8278b627970465e5"
+  },
+  "historical_AIME_replay_failed_disclosed": true,
+  "scored_records_sha256": "5cc4dd30f41c3e3956fbb9dc7297593b94f4d9b4ec9f3dafeb536fb4b19bd8e4"
+}

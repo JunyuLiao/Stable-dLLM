@@ -1,0 +1,20 @@
+{
+  "status": "complete",
+  "variant": "blasst_cti",
+  "model": "llada22",
+  "suite": "humaneval",
+  "parameter": 5.3448736100263865,
+  "requests": 164,
+  "eligible_tiles": 9226880,
+  "kept_tiles": 4604425,
+  "skipped_tiles": 4622455,
+  "sparsity": 0.5009770366581119,
+  "target": [
+    0.48,
+    0.52
+  ],
+  "target_reached": true,
+  "worker_seconds": 651.849641084671,
+  "gpu_ownership_seconds": 782.9904193878174,
+  "panel_protocol_sha256": "4d0a210322c8ed94cf17c8c888a45d655833df148ad43bc543e712891db3e61c"
+}

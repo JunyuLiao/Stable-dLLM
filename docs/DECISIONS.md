@@ -1,5 +1,31 @@
 # Decisions and negative results (chronological)
 
+## 2026-11-07 — Completed BLASST/CTI/C-gate follow-up conclusions
+
+- All18variant panels3261requests and approved180fresh TraDo AIME controls
+  are officially scored and audited; final binding6f82fd8c. Source/spec,
+  inputs/model revisions,native samplers,scorers,failed attempts and stopped
+  DiffusionGemma preserved. Readable final result under
+  `results/multimodel_followups_20261105/final_20261107/attempt001/publication001/`.
+- BLASST-CTI plus independent calibration avoids LLaDA's original BLASST
+  short-output collapse: AIME33/90 vs0;HE128/164 vs2; meanHE233.5vs32.5tokens.
+  Initialization and threshold both changed; no fixed-threshold causal claim.
+  LLaDAHE remains below all-kept FA4 by6.10pp,paired95%CI[-11.59,-.61].
+- C-gate gives no consistent improvement over preservedV2-CTI. Retain five
+  full-panel target misses; do not relabel them matched sparsity. LLaDA
+  AIMEclosestcalibration46.14% and full44.93%;other four drifted from band.
+  No accuracy-directed threshold retuning or target-driven full-panel reruns.
+- Fresh TraDo AIME controls native9/90/all-kept6/90;BLASST-CTI4/90,C-gate8/90.
+  Old controls/V31/V3a/V2/BLASST remain separate exploratory references due
+  unresolved exact native all-kept AIME trajectory drift. New variants replay
+  fresh all-kept exactly; no historical replay gate is falsely called passed.
+- TraDoLB BLASST-CTI83/180 vsV31 76,+3.89pp[.56,7.78];LLaDALB140/395vsV31
+  145,-1.27pp[-3.80,1.27],different physical sparsities98.46%vs99.44%.
+  Paired intervals question-clustered,threeAIMEseeds byproblem,exploratory
+  andunadjusted;non-significance not noninferiority. No clean latency claim.
+- Source/scorer/shard/private-hash/calibration/observer/layer/privacy/fairness
+  and769historical-hash audits pass. H100idle at close; all attempts retained.
+
 ## 2026-11-06 — TraDo AIME historical replay drift and fresh matched controls
 
 - TraDo AIME01 seed42 failed exact all-kept output/count replay before new

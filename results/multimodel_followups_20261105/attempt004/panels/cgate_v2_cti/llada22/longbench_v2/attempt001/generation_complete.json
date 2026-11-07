@@ -1,0 +1,20 @@
+{
+  "status": "complete",
+  "variant": "cgate_v2_cti",
+  "model": "llada22",
+  "suite": "longbench_v2",
+  "parameter": 0.032891773762145485,
+  "requests": 395,
+  "eligible_tiles": 1999555200,
+  "kept_tiles": 33498171,
+  "skipped_tiles": 1966057029,
+  "sparsity": 0.9832471886747612,
+  "target": [
+    0.975,
+    0.985
+  ],
+  "target_reached": true,
+  "worker_seconds": 10114.225898265839,
+  "gpu_ownership_seconds": 12211.951518774033,
+  "panel_protocol_sha256": "5386824a000105f998d7ec72641b8ba7db7076d714a3c38eb12b3e98f8b82cf8"
+}

@@ -1,0 +1,806 @@
+{
+  "llada22/aime26": {
+    "blasst_aggressive_current_tile_init_inverse_length_reuse_r4": {
+      "dense_native": {
+        "problem_clusters": 30,
+        "accuracy_delta": -0.03333333333333333,
+        "ci95": [
+          -0.2111111111111111,
+          0.14444444444444443
+        ]
+      },
+      "allkept_fa4": {
+        "problem_clusters": 30,
+        "accuracy_delta": 0.04444444444444443,
+        "ci95": [
+          -0.10000000000000002,
+          0.1888888888888889
+        ]
+      },
+      "mass_topk_reuse_r4": {
+        "problem_clusters": 30,
+        "accuracy_delta": 0.13333333333333333,
+        "ci95": [
+          -0.022222222222222216,
+          0.3
+        ]
+      },
+      "value_v3a_singleton_reuse_r4": {
+        "problem_clusters": 30,
+        "accuracy_delta": 0.08888888888888888,
+        "ci95": [
+          -0.06666666666666667,
+          0.25555555555555554
+        ]
+      },
+      "value_v2_current_tile_init_gaussian32_reuse_r4": {
+        "problem_clusters": 30,
+        "accuracy_delta": 0.06666666666666667,
+        "ci95": [
+          -0.05555555555555556,
+          0.2
+        ]
+      },
+      "blasst_aggressive_inverse_length_reuse_r4": {
+        "problem_clusters": 30,
+        "accuracy_delta": 0.36666666666666664,
+        "ci95": [
+          0.2,
+          0.5333333333333333
+        ]
+      }
+    },
+    "value_v2_current_tile_init_cgate_gaussian32_reuse_r4": {
+      "dense_native": {
+        "problem_clusters": 30,
+        "accuracy_delta": -0.15555555555555553,
+        "ci95": [
+          -0.28888888888888886,
+          -0.03333333333333333
+        ]
+      },
+      "allkept_fa4": {
+        "problem_clusters": 30,
+        "accuracy_delta": -0.07777777777777778,
+        "ci95": [
+          -0.2222222222222222,
+          0.05555555555555555
+        ]
+      },
+      "mass_topk_reuse_r4": {
+        "problem_clusters": 30,
+        "accuracy_delta": 0.011111111111111117,
+        "ci95": [
+          -0.14444444444444443,
+          0.16666666666666666
+        ]
+      },
+      "value_v3a_singleton_reuse_r4": {
+        "problem_clusters": 30,
+        "accuracy_delta": -0.03333333333333333,
+        "ci95": [
+          -0.13333333333333333,
+          0.07777777777777778
+        ]
+      },
+      "value_v2_current_tile_init_gaussian32_reuse_r4": {
+        "problem_clusters": 30,
+        "accuracy_delta": -0.05555555555555555,
+        "ci95": [
+          -0.2111111111111111,
+          0.1
+        ]
+      },
+      "blasst_aggressive_inverse_length_reuse_r4": {
+        "problem_clusters": 30,
+        "accuracy_delta": 0.24444444444444444,
+        "ci95": [
+          0.1,
+          0.4
+        ]
+      }
+    }
+  },
+  "llada22/humaneval": {
+    "blasst_aggressive_current_tile_init_inverse_length_reuse_r4": {
+      "dense_native": {
+        "problem_clusters": 164,
+        "accuracy_delta": -0.07926829268292683,
+        "ci95": [
+          -0.13414634146341464,
+          -0.024390243902439025
+        ]
+      },
+      "allkept_fa4": {
+        "problem_clusters": 164,
+        "accuracy_delta": -0.06097560975609756,
+        "ci95": [
+          -0.11585365853658537,
+          -0.006097560975609756
+        ]
+      },
+      "mass_topk_reuse_r4": {
+        "problem_clusters": 164,
+        "accuracy_delta": 0.27439024390243905,
+        "ci95": [
+          0.1951219512195122,
+          0.3597560975609756
+        ]
+      },
+      "value_v3a_singleton_reuse_r4": {
+        "problem_clusters": 164,
+        "accuracy_delta": 0.1524390243902439,
+        "ci95": [
+          0.06707317073170732,
+          0.23780487804878048
+        ]
+      },
+      "value_v2_current_tile_init_gaussian32_reuse_r4": {
+        "problem_clusters": 164,
+        "accuracy_delta": 0.054878048780487805,
+        "ci95": [
+          0.0,
+          0.10975609756097561
+        ]
+      },
+      "blasst_aggressive_inverse_length_reuse_r4": {
+        "problem_clusters": 164,
+        "accuracy_delta": 0.7682926829268293,
+        "ci95": [
+          0.7012195121951219,
+          0.8292682926829268
+        ]
+      }
+    },
+    "value_v2_current_tile_init_cgate_gaussian32_reuse_r4": {
+      "dense_native": {
+        "problem_clusters": 164,
+        "accuracy_delta": -0.10975609756097561,
+        "ci95": [
+          -0.17682926829268292,
+          -0.04878048780487805
+        ]
+      },
+      "allkept_fa4": {
+        "problem_clusters": 164,
+        "accuracy_delta": -0.09146341463414634,
+        "ci95": [
+          -0.1524390243902439,
+          -0.03048780487804878
+        ]
+      },
+      "mass_topk_reuse_r4": {
+        "problem_clusters": 164,
+        "accuracy_delta": 0.24390243902439024,
+        "ci95": [
+          0.1524390243902439,
+          0.3353658536585366
+        ]
+      },
+      "value_v3a_singleton_reuse_r4": {
+        "problem_clusters": 164,
+        "accuracy_delta": 0.12195121951219512,
+        "ci95": [
+          0.036585365853658534,
+          0.21341463414634146
+        ]
+      },
+      "value_v2_current_tile_init_gaussian32_reuse_r4": {
+        "problem_clusters": 164,
+        "accuracy_delta": 0.024390243902439025,
+        "ci95": [
+          -0.024390243902439025,
+          0.07317073170731707
+        ]
+      },
+      "blasst_aggressive_inverse_length_reuse_r4": {
+        "problem_clusters": 164,
+        "accuracy_delta": 0.7378048780487805,
+        "ci95": [
+          0.6707317073170732,
+          0.8048780487804879
+        ]
+      }
+    }
+  },
+  "llada22/ruler128k": {
+    "blasst_aggressive_current_tile_init_inverse_length_reuse_r4": {
+      "dense_native": {
+        "problem_clusters": 130,
+        "accuracy_delta": -0.0037176923076923047,
+        "ci95": [
+          -0.02602538461538461,
+          0.01961538461538462
+        ]
+      },
+      "allkept_fa4": {
+        "problem_clusters": 130,
+        "accuracy_delta": 0.002436153846153847,
+        "ci95": [
+          -0.03179780769230769,
+          0.038461538461538464
+        ]
+      },
+      "mass_topk_reuse_r4": {
+        "problem_clusters": 130,
+        "accuracy_delta": -0.009486923076923075,
+        "ci95": [
+          -0.02897384615384615,
+          0.003846153846153847
+        ]
+      },
+      "value_v3a_singleton_reuse_r4": {
+        "problem_clusters": 130,
+        "accuracy_delta": 0.0003846153846153858,
+        "ci95": [
+          -0.02564473076923077,
+          0.02641396153846149
+        ]
+      },
+      "value_v2_current_tile_init_gaussian32_reuse_r4": {
+        "problem_clusters": 130,
+        "accuracy_delta": -0.0014099999999999985,
+        "ci95": [
+          -0.022435384615384614,
+          0.021923076923076924
+        ]
+      },
+      "blasst_aggressive_inverse_length_reuse_r4": {
+        "problem_clusters": 130,
+        "accuracy_delta": 0.010513076923076924,
+        "ci95": [
+          -0.018204615384615385,
+          0.04076923076923076
+        ]
+      }
+    },
+    "value_v2_current_tile_init_cgate_gaussian32_reuse_r4": {
+      "dense_native": {
+        "problem_clusters": 130,
+        "accuracy_delta": 0.011153846153846153,
+        "ci95": [
+          -0.002307692307692308,
+          0.02769230769230769
+        ]
+      },
+      "allkept_fa4": {
+        "problem_clusters": 130,
+        "accuracy_delta": 0.01730769230769231,
+        "ci95": [
+          -0.012307692307692308,
+          0.05038461538461538
+        ]
+      },
+      "mass_topk_reuse_r4": {
+        "problem_clusters": 130,
+        "accuracy_delta": 0.005384615384615388,
+        "ci95": [
+          -0.024615384615384615,
+          0.033846153846153845
+        ]
+      },
+      "value_v3a_singleton_reuse_r4": {
+        "problem_clusters": 130,
+        "accuracy_delta": 0.015256153846153846,
+        "ci95": [
+          0.0017946153846153852,
+          0.031794615384615386
+        ]
+      },
+      "value_v2_current_tile_init_gaussian32_reuse_r4": {
+        "problem_clusters": 130,
+        "accuracy_delta": 0.013461538461538462,
+        "ci95": [
+          -0.013846153846153845,
+          0.04230769230769231
+        ]
+      },
+      "blasst_aggressive_inverse_length_reuse_r4": {
+        "problem_clusters": 130,
+        "accuracy_delta": 0.025384615384615384,
+        "ci95": [
+          -0.004615384615384616,
+          0.05744253846153837
+        ]
+      }
+    }
+  },
+  "llada22/longbench_v2": {
+    "blasst_aggressive_inverse_length_reuse_r4": {
+      "dense_native": {
+        "problem_clusters": 395,
+        "accuracy_delta": 0.002531645569620253,
+        "ci95": [
+          -0.030379746835443037,
+          0.035443037974683546
+        ]
+      },
+      "allkept_fa4": {
+        "problem_clusters": 395,
+        "accuracy_delta": -0.010126582278481013,
+        "ci95": [
+          -0.043037974683544304,
+          0.02278481012658228
+        ]
+      },
+      "mass_topk_k512_reuse_r4": {
+        "problem_clusters": 395,
+        "accuracy_delta": -0.04810126582278481,
+        "ci95": [
+          -0.0810126582278481,
+          -0.015189873417721518
+        ]
+      },
+      "value_v3a_singleton_k512_reuse_r4": {
+        "problem_clusters": 395,
+        "accuracy_delta": -0.030379746835443037,
+        "ci95": [
+          -0.06329113924050633,
+          0.002531645569620253
+        ]
+      },
+      "value_v2_current_tile_init_gaussian32_reuse_r4": {
+        "problem_clusters": 395,
+        "accuracy_delta": -0.020253164556962026,
+        "ci95": [
+          -0.05063291139240506,
+          0.010126582278481013
+        ]
+      }
+    },
+    "blasst_aggressive_current_tile_init_inverse_length_reuse_r4": {
+      "dense_native": {
+        "problem_clusters": 395,
+        "accuracy_delta": 0.0379746835443038,
+        "ci95": [
+          0.007594936708860759,
+          0.06835443037974684
+        ]
+      },
+      "allkept_fa4": {
+        "problem_clusters": 395,
+        "accuracy_delta": 0.02531645569620253,
+        "ci95": [
+          -0.005063291139240506,
+          0.05569620253164557
+        ]
+      },
+      "mass_topk_k512_reuse_r4": {
+        "problem_clusters": 395,
+        "accuracy_delta": -0.012658227848101266,
+        "ci95": [
+          -0.0379746835443038,
+          0.012658227848101266
+        ]
+      },
+      "value_v3a_singleton_k512_reuse_r4": {
+        "problem_clusters": 395,
+        "accuracy_delta": 0.005063291139240506,
+        "ci95": [
+          -0.020253164556962026,
+          0.030379746835443037
+        ]
+      },
+      "value_v2_current_tile_init_gaussian32_reuse_r4": {
+        "problem_clusters": 395,
+        "accuracy_delta": 0.015189873417721518,
+        "ci95": [
+          -0.007594936708860759,
+          0.0379746835443038
+        ]
+      }
+    },
+    "value_v2_current_tile_init_cgate_gaussian32_reuse_r4": {
+      "dense_native": {
+        "problem_clusters": 395,
+        "accuracy_delta": 0.03291139240506329,
+        "ci95": [
+          0.010126582278481013,
+          0.05822784810126582
+        ]
+      },
+      "allkept_fa4": {
+        "problem_clusters": 395,
+        "accuracy_delta": 0.020253164556962026,
+        "ci95": [
+          -0.005063291139240506,
+          0.04556962025316456
+        ]
+      },
+      "mass_topk_k512_reuse_r4": {
+        "problem_clusters": 395,
+        "accuracy_delta": -0.017721518987341773,
+        "ci95": [
+          -0.04050632911392405,
+          0.002531645569620253
+        ]
+      },
+      "value_v3a_singleton_k512_reuse_r4": {
+        "problem_clusters": 395,
+        "accuracy_delta": 0.0,
+        "ci95": [
+          -0.02278481012658228,
+          0.02278481012658228
+        ]
+      },
+      "value_v2_current_tile_init_gaussian32_reuse_r4": {
+        "problem_clusters": 395,
+        "accuracy_delta": 0.010126582278481013,
+        "ci95": [
+          -0.005063291139240506,
+          0.02531645569620253
+        ]
+      }
+    }
+  },
+  "trado/aime26": {
+    "blasst_aggressive_current_tile_init_inverse_length_reuse_r4": {
+      "dense_native": {
+        "problem_clusters": 30,
+        "accuracy_delta": -0.05555555555555555,
+        "ci95": [
+          -0.13333333333333333,
+          0.01111111111111111
+        ]
+      },
+      "allkept_fa4": {
+        "problem_clusters": 30,
+        "accuracy_delta": -0.02222222222222222,
+        "ci95": [
+          -0.05555555555555555,
+          0.0
+        ]
+      }
+    },
+    "value_v2_current_tile_init_cgate_gaussian32_reuse_r4": {
+      "dense_native": {
+        "problem_clusters": 30,
+        "accuracy_delta": -0.01111111111111111,
+        "ci95": [
+          -0.08888888888888888,
+          0.06666666666666667
+        ]
+      },
+      "allkept_fa4": {
+        "problem_clusters": 30,
+        "accuracy_delta": 0.02222222222222222,
+        "ci95": [
+          -0.04444444444444444,
+          0.08888888888888888
+        ]
+      }
+    }
+  },
+  "trado/humaneval": {
+    "blasst_aggressive_current_tile_init_inverse_length_reuse_r4": {
+      "dense_native": {
+        "problem_clusters": 164,
+        "accuracy_delta": -0.036585365853658534,
+        "ci95": [
+          -0.09146341463414634,
+          0.012195121951219513
+        ]
+      },
+      "allkept_fa4": {
+        "problem_clusters": 164,
+        "accuracy_delta": -0.024390243902439025,
+        "ci95": [
+          -0.07317073170731707,
+          0.024390243902439025
+        ]
+      },
+      "mass_topk_reuse_r4": {
+        "problem_clusters": 164,
+        "accuracy_delta": 0.32926829268292684,
+        "ci95": [
+          0.25,
+          0.40853658536585363
+        ]
+      },
+      "value_v3a_singleton_reuse_r4": {
+        "problem_clusters": 164,
+        "accuracy_delta": 0.2804878048780488,
+        "ci95": [
+          0.1951219512195122,
+          0.36585365853658536
+        ]
+      },
+      "value_v2_current_tile_init_gaussian32_reuse_r4": {
+        "problem_clusters": 164,
+        "accuracy_delta": 0.012195121951219513,
+        "ci95": [
+          -0.042682926829268296,
+          0.06707317073170732
+        ]
+      },
+      "blasst_aggressive_inverse_length_reuse_r4": {
+        "problem_clusters": 164,
+        "accuracy_delta": 0.012195121951219513,
+        "ci95": [
+          -0.042682926829268296,
+          0.06707317073170732
+        ]
+      }
+    },
+    "value_v2_current_tile_init_cgate_gaussian32_reuse_r4": {
+      "dense_native": {
+        "problem_clusters": 164,
+        "accuracy_delta": -0.024390243902439025,
+        "ci95": [
+          -0.08536585365853659,
+          0.03048780487804878
+        ]
+      },
+      "allkept_fa4": {
+        "problem_clusters": 164,
+        "accuracy_delta": -0.012195121951219513,
+        "ci95": [
+          -0.06707317073170732,
+          0.042682926829268296
+        ]
+      },
+      "mass_topk_reuse_r4": {
+        "problem_clusters": 164,
+        "accuracy_delta": 0.34146341463414637,
+        "ci95": [
+          0.2621951219512195,
+          0.42073170731707316
+        ]
+      },
+      "value_v3a_singleton_reuse_r4": {
+        "problem_clusters": 164,
+        "accuracy_delta": 0.2926829268292683,
+        "ci95": [
+          0.20121951219512196,
+          0.3780487804878049
+        ]
+      },
+      "value_v2_current_tile_init_gaussian32_reuse_r4": {
+        "problem_clusters": 164,
+        "accuracy_delta": 0.024390243902439025,
+        "ci95": [
+          -0.036585365853658534,
+          0.08536585365853659
+        ]
+      },
+      "blasst_aggressive_inverse_length_reuse_r4": {
+        "problem_clusters": 164,
+        "accuracy_delta": 0.024390243902439025,
+        "ci95": [
+          -0.036585365853658534,
+          0.07926829268292683
+        ]
+      }
+    }
+  },
+  "trado/ruler32k": {
+    "blasst_aggressive_current_tile_init_inverse_length_reuse_r4": {
+      "dense_native": {
+        "problem_clusters": 130,
+        "accuracy_delta": -0.02,
+        "ci95": [
+          -0.04692307692307693,
+          0.00038461538461538494
+        ]
+      },
+      "allkept_fa4": {
+        "problem_clusters": 130,
+        "accuracy_delta": -0.022051538461538463,
+        "ci95": [
+          -0.05474384615384615,
+          0.006923076923076922
+        ]
+      },
+      "mass_topk_reuse_r4": {
+        "problem_clusters": 130,
+        "accuracy_delta": -0.008461538461538463,
+        "ci95": [
+          -0.031538461538461536,
+          0.010769230769230767
+        ]
+      },
+      "value_v3a_singleton_reuse_r4": {
+        "problem_clusters": 130,
+        "accuracy_delta": -0.023205384615384617,
+        "ci95": [
+          -0.05205153846153846,
+          0.0003846153846153835
+        ]
+      },
+      "value_v2_current_tile_init_gaussian32_reuse_r4": {
+        "problem_clusters": 130,
+        "accuracy_delta": -0.02076923076923077,
+        "ci95": [
+          -0.04692307692307692,
+          -0.0007692307692307692
+        ]
+      },
+      "blasst_aggressive_inverse_length_reuse_r4": {
+        "problem_clusters": 130,
+        "accuracy_delta": -0.011538461538461539,
+        "ci95": [
+          -0.03769230769230769,
+          0.013461538461538462
+        ]
+      }
+    },
+    "value_v2_current_tile_init_cgate_gaussian32_reuse_r4": {
+      "dense_native": {
+        "problem_clusters": 130,
+        "accuracy_delta": -0.004615384615384614,
+        "ci95": [
+          -0.02846153846153846,
+          0.02038461538461538
+        ]
+      },
+      "allkept_fa4": {
+        "problem_clusters": 130,
+        "accuracy_delta": -0.006666923076923077,
+        "ci95": [
+          -0.029615384615384616,
+          0.01371769230769231
+        ]
+      },
+      "mass_topk_reuse_r4": {
+        "problem_clusters": 130,
+        "accuracy_delta": 0.006923076923076923,
+        "ci95": [
+          -0.011538461538461539,
+          0.02885576923076909
+        ]
+      },
+      "value_v3a_singleton_reuse_r4": {
+        "problem_clusters": 130,
+        "accuracy_delta": -0.007820769230769232,
+        "ci95": [
+          -0.026538461538461535,
+          0.007563846153846153
+        ]
+      },
+      "value_v2_current_tile_init_gaussian32_reuse_r4": {
+        "problem_clusters": 130,
+        "accuracy_delta": -0.005384615384615384,
+        "ci95": [
+          -0.03076923076923077,
+          0.019230769230769232
+        ]
+      },
+      "blasst_aggressive_inverse_length_reuse_r4": {
+        "problem_clusters": 130,
+        "accuracy_delta": 0.0038461538461538464,
+        "ci95": [
+          -0.021153846153846155,
+          0.032692307692307694
+        ]
+      }
+    }
+  },
+  "trado/longbench_v2": {
+    "blasst_aggressive_inverse_length_reuse_r4": {
+      "dense_native": {
+        "problem_clusters": 180,
+        "accuracy_delta": 0.05555555555555555,
+        "ci95": [
+          0.005555555555555556,
+          0.10555555555555556
+        ]
+      },
+      "allkept_fa4": {
+        "problem_clusters": 180,
+        "accuracy_delta": 0.03888888888888889,
+        "ci95": [
+          -0.011111111111111112,
+          0.09444444444444444
+        ]
+      },
+      "mass_topk_k512_reuse_r4": {
+        "problem_clusters": 180,
+        "accuracy_delta": 0.022222222222222223,
+        "ci95": [
+          -0.027777777777777776,
+          0.07222222222222222
+        ]
+      },
+      "value_v3a_singleton_k512_reuse_r4": {
+        "problem_clusters": 180,
+        "accuracy_delta": 0.0,
+        "ci95": [
+          -0.05555555555555555,
+          0.05555555555555555
+        ]
+      },
+      "value_v2_current_tile_init_gaussian32_reuse_r4": {
+        "problem_clusters": 180,
+        "accuracy_delta": 0.005555555555555556,
+        "ci95": [
+          -0.044444444444444446,
+          0.05555555555555555
+        ]
+      }
+    },
+    "blasst_aggressive_current_tile_init_inverse_length_reuse_r4": {
+      "dense_native": {
+        "problem_clusters": 180,
+        "accuracy_delta": 0.07222222222222222,
+        "ci95": [
+          0.027777777777777776,
+          0.12222222222222222
+        ]
+      },
+      "allkept_fa4": {
+        "problem_clusters": 180,
+        "accuracy_delta": 0.05555555555555555,
+        "ci95": [
+          0.011111111111111112,
+          0.1
+        ]
+      },
+      "mass_topk_k512_reuse_r4": {
+        "problem_clusters": 180,
+        "accuracy_delta": 0.03888888888888889,
+        "ci95": [
+          0.005555555555555556,
+          0.07777777777777778
+        ]
+      },
+      "value_v3a_singleton_k512_reuse_r4": {
+        "problem_clusters": 180,
+        "accuracy_delta": 0.016666666666666666,
+        "ci95": [
+          -0.016666666666666666,
+          0.05
+        ]
+      },
+      "value_v2_current_tile_init_gaussian32_reuse_r4": {
+        "problem_clusters": 180,
+        "accuracy_delta": 0.022222222222222223,
+        "ci95": [
+          0.0,
+          0.05
+        ]
+      }
+    },
+    "value_v2_current_tile_init_cgate_gaussian32_reuse_r4": {
+      "dense_native": {
+        "problem_clusters": 180,
+        "accuracy_delta": 0.03888888888888889,
+        "ci95": [
+          0.0,
+          0.08333333333333333
+        ]
+      },
+      "allkept_fa4": {
+        "problem_clusters": 180,
+        "accuracy_delta": 0.022222222222222223,
+        "ci95": [
+          -0.022222222222222223,
+          0.06666666666666667
+        ]
+      },
+      "mass_topk_k512_reuse_r4": {
+        "problem_clusters": 180,
+        "accuracy_delta": 0.005555555555555556,
+        "ci95": [
+          -0.027777777777777776,
+          0.03888888888888889
+        ]
+      },
+      "value_v3a_singleton_k512_reuse_r4": {
+        "problem_clusters": 180,
+        "accuracy_delta": -0.016666666666666666,
+        "ci95": [
+          -0.044444444444444446,
+          0.011111111111111112
+        ]
+      },
+      "value_v2_current_tile_init_gaussian32_reuse_r4": {
+        "problem_clusters": 180,
+        "accuracy_delta": -0.011111111111111112,
+        "ci95": [
+          -0.03888888888888889,
+          0.016666666666666666
+        ]
+      }
+    }
+  }
+}

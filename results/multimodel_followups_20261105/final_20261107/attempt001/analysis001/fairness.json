@@ -1,0 +1,100 @@
+{
+  "llada22/aime26": {
+    "prompt_seed_cap_identity": true,
+    "reference_arms": [
+      "dense_native",
+      "allkept_fa4",
+      "mass_topk_reuse_r4",
+      "value_v3a_singleton_reuse_r4",
+      "value_v2_current_tile_init_gaussian32_reuse_r4",
+      "blasst_aggressive_inverse_length_reuse_r4"
+    ],
+    "numerical_snapshot": "224f8f11173bd16e5cf10054a963c74233758cf2",
+    "model_revision": "e4f77d25ab5ca86f2223c6cdc6a72b887e20c8a5"
+  },
+  "llada22/humaneval": {
+    "prompt_seed_cap_identity": true,
+    "reference_arms": [
+      "dense_native",
+      "allkept_fa4",
+      "mass_topk_reuse_r4",
+      "value_v3a_singleton_reuse_r4",
+      "value_v2_current_tile_init_gaussian32_reuse_r4",
+      "blasst_aggressive_inverse_length_reuse_r4"
+    ],
+    "numerical_snapshot": "224f8f11173bd16e5cf10054a963c74233758cf2",
+    "model_revision": "e4f77d25ab5ca86f2223c6cdc6a72b887e20c8a5"
+  },
+  "llada22/ruler128k": {
+    "prompt_seed_cap_identity": true,
+    "reference_arms": [
+      "dense_native",
+      "allkept_fa4",
+      "mass_topk_reuse_r4",
+      "value_v3a_singleton_reuse_r4",
+      "value_v2_current_tile_init_gaussian32_reuse_r4",
+      "blasst_aggressive_inverse_length_reuse_r4"
+    ],
+    "numerical_snapshot": "224f8f11173bd16e5cf10054a963c74233758cf2",
+    "model_revision": "e4f77d25ab5ca86f2223c6cdc6a72b887e20c8a5"
+  },
+  "llada22/longbench_v2": {
+    "prompt_seed_cap_identity": true,
+    "reference_arms": [
+      "dense_native",
+      "allkept_fa4",
+      "mass_topk_k512_reuse_r4",
+      "value_v3a_singleton_k512_reuse_r4",
+      "value_v2_current_tile_init_gaussian32_reuse_r4"
+    ],
+    "numerical_snapshot": "224f8f11173bd16e5cf10054a963c74233758cf2",
+    "model_revision": "e4f77d25ab5ca86f2223c6cdc6a72b887e20c8a5"
+  },
+  "trado/aime26": {
+    "prompt_seed_cap_identity": true,
+    "reference_arms": [
+      "dense_native",
+      "allkept_fa4"
+    ],
+    "numerical_snapshot": "8c0d14b031636ddcc708df75fa1d57aefa8b0ba4",
+    "model_revision": "2d37bd3ebb743a62a3bfecc4cd27b92cf396c5a7"
+  },
+  "trado/humaneval": {
+    "prompt_seed_cap_identity": true,
+    "reference_arms": [
+      "dense_native",
+      "allkept_fa4",
+      "mass_topk_reuse_r4",
+      "value_v3a_singleton_reuse_r4",
+      "value_v2_current_tile_init_gaussian32_reuse_r4",
+      "blasst_aggressive_inverse_length_reuse_r4"
+    ],
+    "numerical_snapshot": "8c0d14b031636ddcc708df75fa1d57aefa8b0ba4",
+    "model_revision": "2d37bd3ebb743a62a3bfecc4cd27b92cf396c5a7"
+  },
+  "trado/ruler32k": {
+    "prompt_seed_cap_identity": true,
+    "reference_arms": [
+      "dense_native",
+      "allkept_fa4",
+      "mass_topk_reuse_r4",
+      "value_v3a_singleton_reuse_r4",
+      "value_v2_current_tile_init_gaussian32_reuse_r4",
+      "blasst_aggressive_inverse_length_reuse_r4"
+    ],
+    "numerical_snapshot": "8c0d14b031636ddcc708df75fa1d57aefa8b0ba4",
+    "model_revision": "2d37bd3ebb743a62a3bfecc4cd27b92cf396c5a7"
+  },
+  "trado/longbench_v2": {
+    "prompt_seed_cap_identity": true,
+    "reference_arms": [
+      "dense_native",
+      "allkept_fa4",
+      "mass_topk_k512_reuse_r4",
+      "value_v3a_singleton_k512_reuse_r4",
+      "value_v2_current_tile_init_gaussian32_reuse_r4"
+    ],
+    "numerical_snapshot": "8c0d14b031636ddcc708df75fa1d57aefa8b0ba4",
+    "model_revision": "2d37bd3ebb743a62a3bfecc4cd27b92cf396c5a7"
+  }
+}

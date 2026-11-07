@@ -1,0 +1,89 @@
+{
+  "status": "frozen",
+  "target": [
+    0.975,
+    0.985
+  ],
+  "trials": [
+    {
+      "candidate": 1,
+      "parameter": 0.0,
+      "log_parameter": 0.0,
+      "requests": 12,
+      "eligible_tiles": 58724160,
+      "kept_tiles": 44126525,
+      "skipped_tiles": 14597635,
+      "sparsity": 0.24857971574220905,
+      "generation_gpu_seconds": 300.13635130401235
+    },
+    {
+      "candidate": 2,
+      "parameter": 15.0,
+      "log_parameter": 15.0,
+      "requests": 12,
+      "eligible_tiles": 21674240,
+      "kept_tiles": 35082,
+      "skipped_tiles": 21639158,
+      "sparsity": 0.9983813965333963,
+      "generation_gpu_seconds": 276.8979715719761
+    },
+    {
+      "candidate": 3,
+      "parameter": 12.0,
+      "log_parameter": 12.0,
+      "requests": 12,
+      "eligible_tiles": 74256320,
+      "kept_tiles": 490923,
+      "skipped_tiles": 73765397,
+      "sparsity": 0.9933888051549012,
+      "generation_gpu_seconds": 284.9104642609018
+    },
+    {
+      "candidate": 4,
+      "parameter": 9.600000000000001,
+      "log_parameter": 9.600000000000001,
+      "requests": 12,
+      "eligible_tiles": 78978560,
+      "kept_tiles": 4583911,
+      "skipped_tiles": 74394649,
+      "sparsity": 0.9419600585272763,
+      "generation_gpu_seconds": 291.9717836010095
+    },
+    {
+      "candidate": 5,
+      "parameter": 11.375191221275015,
+      "log_parameter": 11.375191221275015,
+      "requests": 12,
+      "eligible_tiles": 64533760,
+      "kept_tiles": 876340,
+      "skipped_tiles": 63657420,
+      "sparsity": 0.9864204410218775,
+      "generation_gpu_seconds": 284.40712143696146
+    },
+    {
+      "candidate": 6,
+      "parameter": 11.020152977020013,
+      "log_parameter": 11.020152977020013,
+      "requests": 12,
+      "eligible_tiles": 72620160,
+      "kept_tiles": 1451968,
+      "skipped_tiles": 71168192,
+      "sparsity": 0.9800059928262345,
+      "generation_gpu_seconds": 285.8188960979751
+    }
+  ],
+  "candidate": 6,
+  "parameter": 11.020152977020013,
+  "log_parameter": 11.020152977020013,
+  "requests": 12,
+  "eligible_tiles": 72620160,
+  "kept_tiles": 1451968,
+  "skipped_tiles": 71168192,
+  "sparsity": 0.9800059928262345,
+  "generation_gpu_seconds": 285.8188960979751,
+  "parameter_name": "log_kappa",
+  "accuracy_used": false,
+  "threshold_transfer": false,
+  "target_reached": true,
+  "worker_seconds": 1725.814728975296
+}

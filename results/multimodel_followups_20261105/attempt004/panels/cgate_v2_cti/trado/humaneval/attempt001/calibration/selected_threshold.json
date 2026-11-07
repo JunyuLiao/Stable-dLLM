@@ -1,0 +1,45 @@
+{
+  "status": "frozen",
+  "target": [
+    0.48,
+    0.52
+  ],
+  "trials": [
+    {
+      "candidate": 1,
+      "parameter": 0.010000000000000004,
+      "log_parameter": -4.605170185988091,
+      "requests": 6,
+      "eligible_tiles": 2146176,
+      "kept_tiles": 2024677,
+      "skipped_tiles": 121499,
+      "sparsity": 0.05661185289556869,
+      "generation_gpu_seconds": 51.74528061703313
+    },
+    {
+      "candidate": 2,
+      "parameter": 0.8,
+      "log_parameter": -0.2231435513142097,
+      "requests": 6,
+      "eligible_tiles": 1676160,
+      "kept_tiles": 805401,
+      "skipped_tiles": 870759,
+      "sparsity": 0.5194963487972508,
+      "generation_gpu_seconds": 44.66216600406915
+    }
+  ],
+  "candidate": 2,
+  "parameter": 0.8,
+  "log_parameter": -0.2231435513142097,
+  "requests": 6,
+  "eligible_tiles": 1676160,
+  "kept_tiles": 805401,
+  "skipped_tiles": 870759,
+  "sparsity": 0.5194963487972508,
+  "generation_gpu_seconds": 44.66216600406915,
+  "parameter_name": "threshold",
+  "accuracy_used": false,
+  "threshold_transfer": false,
+  "target_reached": true,
+  "worker_seconds": 96.49340009689331
+}
