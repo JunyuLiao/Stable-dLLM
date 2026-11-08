@@ -6,6 +6,9 @@ from scripts.llada_value_native import read,rows,write,append,sha
 from scripts.multi_model_score import final_text
 def main(base_root,fast_root,out):
     from scripts import llada_value_reserved as standard,llada_value_fast_native as fast
+    if read(fast_root/'protocol.json').get('control_reuse'):
+        from scripts import llada_value_warp_native as fast
+    def arms(p):return [*p.get('control_reuse',{}),*p['arms']]
     families={'reference_pipeline':(base_root,standard),'optimized_io_reuse':(fast_root,fast)}
     for root,runner in families.values():
         p=runner.verify(root);marker=read(root/'generation_complete.json');assert marker['status']=='complete' and marker['protocol_sha256']==sha(root/'protocol.json')
@@ -21,8 +24,15 @@ def main(base_root,fast_root,out):
     scored={};receipts=[]
     for family,(root,runner) in families.items():
         p=runner.verify(root)
-        for arm in p['arms']:
-            leaf=root/'benchmark'/arm/'attempt001';done=read(leaf/'final_complete.json');assert done['source_protocol_sha256']==sha(root/'protocol.json')
+        for arm in arms(p):
+            source_root=root
+            if arm in p.get('control_reuse',{}):
+                reuse=p['control_reuse'][arm];source_root=ROOT/reuse['root']
+                assert sha(source_root/'benchmark'/arm/'attempt001/final_complete.json')==reuse['marker_sha256']
+                assert sha(source_root/'benchmark'/arm/'attempt001/records.jsonl')==reuse['records_sha256']
+                original=read(source_root/'protocol.json')
+                assert all(original[k]==p[k] for k in ('inputs','cohort','thresholds','model_revision','model_files','reservation','native_output_caps')),'reused control identity mismatch'
+            leaf=source_root/'benchmark'/arm/'attempt001';done=read(leaf/'final_complete.json');assert done['source_protocol_sha256']==sha(source_root/'protocol.json')
             pub=rows(leaf/'records.jsonl');private=rows(leaf/'private/generation.private.jsonl');assert len(pub)==len(private)==done['requests']==12
             grouped=collections.defaultdict(list)
             for r,pr in zip(pub,private):
@@ -54,11 +64,11 @@ def main(base_root,fast_root,out):
                 r={k:v for k,v in rs[0].items() if k not in ('text','tokens','repeat','request_wall_seconds','request_cuda_seconds')}
                 r.update(family=family,quality=quality,full_credit=quality==1.,code_diagnostics=diag,request_wall_seconds=statistics.median(x['request_wall_seconds'] for x in rs),request_cuda_seconds=statistics.median(x['request_cuda_seconds'] for x in rs),N_per_C=r['N']/r['C'],sparsity=1-r['counts']['kept_tiles']/r['counts']['eligible_tiles'],eos=r['finished'],output_cap=(not r['finished'] and r['T']>=r['cap']))
                 scored[(family,arm,suite,qid)]=r;append(out/'scored_records.jsonl',r)
-            receipts.append({'family':family,'arm':arm,'protocol_sha256':sha(root/'protocol.json'),'public_sha256':sha(leaf/'records.jsonl'),'private_sha256':sha(leaf/'private/generation.private.jsonl'),'completion_sha256':sha(leaf/'final_complete.json')})
+            receipts.append({'family':family,'arm':arm,'protocol_sha256':sha(root/'protocol.json'),'source_protocol_sha256':sha(source_root/'protocol.json'),'reused_control':source_root!=root,'public_sha256':sha(leaf/'records.jsonl'),'private_sha256':sha(leaf/'private/generation.private.jsonl'),'completion_sha256':sha(leaf/'final_complete.json')})
     summaries={}
     for family,(root,_) in families.items():
         p=read(root/'protocol.json')
-        for arm in p['arms']:
+        for arm in arms(p):
             for suite in ('aime26','humaneval','ruler128k','longbench_v2'):
                 rs=[r for (f,a,s,i),r in scored.items() if (f,a,s)==(family,arm,suite)]
                 count=collections.Counter()
@@ -81,13 +91,14 @@ def main(base_root,fast_root,out):
     for cell in bp['cohort']:
         s,i=cell['suite'],cell['id']
         for family,(root,_) in families.items():
-            for arm in read(root/'protocol.json')['arms']:
+            for arm in arms(read(root/'protocol.json')):
                 r=scored[(family,arm,s,i)]
                 lines.append(f"| {s}/{i} | {family} | {arm} | {100*r['quality']:.1f}% | {r['N']} | {r['C']} | {r['N_per_C']:.2f} | {r['T']} | {100*r['sparsity']:.2f}% | {r['request_wall_seconds']:.3f} | {int(r['eos'])}/{int(r['output_cap'])} |")
     lines+=['','Ratios above1 mean faster. Changed outputs/trajectories prevent attributing the full request difference to kernel scheduling. The reference-pipeline comparison also includes the separately measured common KV staging benefit.','',
     '| Cell | Method | Versus matched dense | Versus original value pipeline | Same reference output | Same N/C/T |','|---|---|---:|---:|---|---|']
     for r in comparisons:lines.append(f"| {r['suite']}/{r['id']} | {r['method']} | {r['vs_matched_dense']:.3f}x | {r['vs_original_reference_pipeline']:.3f}x | {r['same_reference_output']} | {r['same_reference_NCT']} |")
-    lines+=['','Refresh, held and dense attention timings on identical captured tensors are in the parent operator records; GPU-event spans include launch gaps and are distinct from native request times. Exact masks passed60 native states; output relative-L2 limit0.004 was frozen before testing. C-gate history/weights passed120 bitwise cases; staging must pass byte-identity and all-kept native replay. The new-consumer all-kept arm exposes floating-point reduction effects.','',
+    lines+=['','Completed dense/all-kept controls are reused only after source receipts and model/prompt/seed/cap/threshold/runtime identity checks. Their source protocols remain explicit in audit.json. The second family runtime is: '+fp['runtime']+'.','',
+    'Refresh, held and dense attention timings on identical captured tensors are in the parent operator records; GPU-event spans include launch gaps and are distinct from native request times. Exact masks passed60 native states; output relative-L2 limit0.004 was frozen before testing. C-gate history/weights passed120 bitwise cases; staging passed byte-identity and all-kept native replay. The new-consumer all-kept arm exposes floating-point reduction effects.','',
     'Failed attempts, the stopped non-MPS family and all historical results remain preserved. No full-benchmark quality, noninferiority or speedup from sparsity is claimed. Small exploratory cohorts cannot establish accuracy preservation. Prompts, gold, tokens, raw generations and activation tensors remain private. Complete numeric work and HumanEval diagnostics are in scored_records.jsonl and summary.json.']
     (out/'README.md').write_text('\n'.join(lines)+'\n')
     for root,runner in families.values():runner.verify(root)
