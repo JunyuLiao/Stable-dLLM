@@ -37,8 +37,8 @@ class Dispatch:
             return _admit[grid](*args,**kwargs)
         return call
 
-def window(q,k,*,mass_prefetch=None,**kwargs):
+def window(q,k,window=256,*,mass_prefetch=None,**kwargs):
     p=Path(__file__).with_name('llada_value_eta.py');s=importlib.util.spec_from_file_location('warp_admit_eta',p)
     m=importlib.util.module_from_spec(s);s.loader.exec_module(m);m._admit=Dispatch()
     kwargs['row_major']=False
-    return m.Window(q,k,**kwargs)
+    return m.Window(q,k,window=window,**kwargs)
