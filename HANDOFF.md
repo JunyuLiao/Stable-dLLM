@@ -1,3 +1,35 @@
+## 2026-11-08 — LLaDA kernel optimization and exclusive GPU reservation
+
+Completed pilot evidence committed51b3ea77; selected warp schedule source
+6801042e, binding9cf83d03. Final report:
+`results/llada_value_kernel_20261108/publication/attempt001/README.md`.
+Three immutable native families completed168clean timing requests on six
+previously examined seed42questions; this is not a full benchmark rerun.
+Matched dense/all-kept controls, a new-consumer all-kept arm, official scoring,
+zero timed compilations/captures, source/private joins and privacy audits pass.
+
+Best tested long-refresh core is14–35% faster than the prior qualified
+schedule but remains slower than dense Flash. Native request gains are mixed
+and include trajectory changes; no general accuracy preservation, dense
+refresh win or noninferiority claim.60native masks/log-masses match; full
+FP32 audit max relativeL2.002064 versus.004limit, native C-gate120bitwise
+histories and stagedKV30byte checks pass. All-kept consumer rounding changes
+some N/C/T, so native bitwise equivalence is explicitly not claimed.
+
+User requested task-wide resource locking. Implemented/tested UUID flock plus
+NVIDIA EXCLUSIVE_PROCESS and private persistent MPS owner, including idle
+coding gaps. An unrelated direct CUDA client was denied and authorized clients
+worked. Policy is in AGENTS.md and docs/GPU_RESERVATION.md. Reservation stays
+held through final audits/reporting; final_resource_receipt.json records its
+release and restored DEFAULT compute mode. No peer processes were interrupted.
+
+All historical/failure/stopped model evidence remains intact;13canonical
+historical hashes and tracked historical-file integrity pass. Original
+unrelated dirty documentation edits are preserved. No GPU campaign remains
+scheduled after final release. Offline verification without CUDA:
+`python scripts/llada_value_offline_audit.py results/llada_value_kernel_20261108`.
+STATE.json remains legacy; experimental optimized paths are opt-in.
+
 ## 2026-11-07 20:28 UTC — LLaDA kernel optimization queued for GPU validation
 
 User authorized LLaDA2.2-mini V2-CTI/native C-gate optimization, preserving

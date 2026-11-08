@@ -4606,3 +4606,28 @@ error passes. Keep optimized all-kept controls and disclose trajectory drift.
 If eliminating native full-prefix K/V copies, apply that cache optimization
 to matched dense controls too. No full-benchmark quality or dense-speed claim
 is established by CPU properties, offline compilation or synthetic timings.
+
+## 2026-11-08 — Publish tested LLaDA kernel schedules and enforce task-wide GPU ownership
+
+Keep optimized V2-CTI/C-gate as explicit opt-in variants. Exact log-mass and
+reference FP32 projections replace rejected scaled-mass/TF32x3 variants. The
+best tested path caches committed projections, packs GQA discovery, overlaps
+producer mass with warp-local admission, conditionally executes full PV and
+reuses compact split-FA4 maps. Native first/reset C-gate protection and sampler
+behavior stay unchanged. Shared KV staging is applied to dense controls too.
+
+168clean native timing requests completed across three source-bound families;
+final pilot report is results/llada_value_kernel_20261108/publication/attempt001/.
+Core improvement14–35% does not meet dense refresh parity. Report native
+trajectory changes and the new-consumer all-kept control; six previously
+examined questions cannot establish general quality preservation. Official
+pilot scores, actual work/N/C/T, FP32 absolute/tail errors and failed attempts
+are public numeric evidence; raw generations remain private.
+
+User explicitly authorized a persistent GPU reservation across iterative
+idle gaps. UUID advisory lock plus exclusive-process/private MPS ownership
+was driver-tested; all compared arms use the same MPS runtime. Hold through
+final audits/reporting, then restore the original mode and verify release.
+Protect peer jobs and do not use GPU busy loops. Scope and usage are recorded
+in AGENTS.md and docs/GPU_RESERVATION.md. This is an operational reservation,
+not a security boundary against root. No peer workload was preempted.

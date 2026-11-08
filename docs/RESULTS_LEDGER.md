@@ -3103,3 +3103,30 @@ Instrumented generation GPU seconds8272.56 (native3920.60, all-kept4351.96),
 benchmark worker ownership8276.60 seconds, excluding qualification; these are
 not clean timings. Eleven successful900s health checks; final H100 idle0MiB,
 38C, no process at15:08UTC. No experiments running; DiffusionGemma stop retained.
+
+## 2026-11-08 — LLaDA value-aware kernel pilot complete; dense refresh target unmet
+
+Source6801042e/binding9cf83d03, published evidence51b3ea77; numerical runtime
+224f8f11/model e4f77d25. Report:
+`results/llada_value_kernel_20261108/publication/attempt001/README.md`.
+168clean timed requests across three immutable families, each using the same
+exclusive-process/private-MPS configuration. Six previously examined seed42
+questions:1AIME26/2HumanEval/1RULER128K/2LongBench Short+Medium. Native caps,
+scorers, stopping, thresholds and reuse4 preserved. Not full-benchmark quality.
+
+Best core14–35% faster than prior qualified window; still~0.63–3.33ms versus
+~0.063–0.241ms dense on selected long native states. Full refresh also includes
+projection/list setup. Held split-FA4 synthetic130720keys/~50%sparse137us versus
+236usdense. Native request ratios vary and include output/N/C/T changes; no
+uniform end-to-end win. Official pilot scores match the original value arms;
+this small cohort does not establish noninferiority or accuracy preservation.
+
+Arithmetic gates:60native masks/logmass exact,144independent finite cases,
+4cache/6nonfinite,30nativeKVbyte checks,120bitwise C-gate histories. FullFP32
+maxrelativeL2.002064 (<.004), maxabs.271118; existing FA4 same-mask maxabs also
+.271118. New-consumer all-kept arm exposes rounding-sensitive trajectories.
+Clean timers count zero Triton/CuTe compilation and CUDA graph capture.
+Source/input/private/shard/privacy audits and13canonical historical hashes
+pass; historical results, failed attempts and stopped scopes are preserved.
+GPU ownership and final release are in final_resource_receipt.json. Offline
+verification script works without reserving or initializing CUDA.
