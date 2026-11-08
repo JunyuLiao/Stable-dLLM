@@ -37,10 +37,13 @@ def main(root,capture):
                     oracle[0,:,head]=prob@v[0,kv].float()
                 delta=(output.float()-oracle).abs();rms=oracle.square().mean().sqrt();l2=float(delta.norm()/oracle.norm());assert l2<.004
                 r={k:v for k,v in f.items() if k!='tensor_sha256'};r.update(gated=gated,mask_mismatches=0,relative_l2=l2,max_absolute_error=float(delta.max()),mean_absolute_error=float(delta.mean()),p99_absolute_error=float(torch.quantile(delta.flatten(),.99)),reference_rms=float(rms),max_error_over_reference_rms=float(delta.max()/rms))
+                fa4=attention.v27_fa4.sparse_lists(q,k,v,attention.v27_fa4.block_sparse_tensors(keep[None,:,None]),128**-.5)
+                error=(fa4.float()-oracle).abs()
+                r.update(fa4_relative_l2=float(error.norm()/oracle.norm()),fa4_max_absolute_error=float(error.max()),fa4_p99_absolute_error=float(torch.quantile(error.flatten(),.99)),fa4_max_error_over_reference_rms=float(error.max()/rms))
                 append(root/'records.jsonl',r);records.append(r)
             print(json.dumps({'frame':f['frame'],'completed_cases':len(records)}),flush=True)
         assert pins=={p:sha(ROOT/p) for p in pins}
-        write(root/'receipt.json',{'status':'pass','cases':len(records),'max_relative_l2':max(r['relative_l2'] for r in records),'max_absolute_error':max(r['max_absolute_error'] for r in records),'max_p99_absolute_error':max(r['p99_absolute_error'] for r in records),'max_error_over_reference_rms':max(r['max_error_over_reference_rms'] for r in records),'elapsed_seconds':time.time()-started,'mask_mismatches':0})
+        write(root/'receipt.json',{'status':'pass','cases':len(records),'max_relative_l2':max(r['relative_l2'] for r in records),'max_absolute_error':max(r['max_absolute_error'] for r in records),'max_p99_absolute_error':max(r['p99_absolute_error'] for r in records),'max_error_over_reference_rms':max(r['max_error_over_reference_rms'] for r in records),'fa4_max_relative_l2':max(r['fa4_relative_l2'] for r in records),'fa4_max_absolute_error':max(r['fa4_max_absolute_error'] for r in records),'fa4_max_p99_absolute_error':max(r['fa4_p99_absolute_error'] for r in records),'fa4_max_error_over_reference_rms':max(r['fa4_max_error_over_reference_rms'] for r in records),'elapsed_seconds':time.time()-started,'mask_mismatches':0})
     except BaseException as e:write(root/'failed.json',{'error':str(e),'completed':len(records)});raise
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('root',type=Path);p.add_argument('capture',type=Path);a=p.parse_args();main(a.root.resolve(),a.capture.resolve())
