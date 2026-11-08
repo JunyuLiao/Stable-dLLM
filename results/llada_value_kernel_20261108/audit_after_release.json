@@ -1,0 +1,26 @@
+{
+  "status": "pass",
+  "GPU_or_CUDA_used": false,
+  "families": [
+    {
+      "family": "native/attempt002",
+      "source_input_completion_joins": "pass",
+      "timed_requests": 72
+    },
+    {
+      "family": "fast/attempt001",
+      "source_input_completion_joins": "pass",
+      "timed_requests": 60
+    },
+    {
+      "family": "warp_native/attempt001",
+      "source_input_completion_joins": "pass",
+      "timed_requests": 36
+    }
+  ],
+  "total_fresh_timing_requests": 168,
+  "canonical_historical_hashes_unchanged": 13,
+  "published_privacy_and_file_integrity": "pass",
+  "reservation_released": true,
+  "script_sha256": "bcfde74a308a88e23b92b3d199545024fceb7859a8ffa0429c59d4e370f29354"
+}

@@ -1,0 +1,12 @@
+{
+  "status": "released",
+  "released_utc": "2026-11-08T02:29:42.118366+00:00",
+  "GPU_reservation_wall_seconds_including_idle": 5982.006037950516,
+  "restored_compute_mode": "DEFAULT",
+  "final_gpu_query": "uuid, compute_mode, memory.used [MiB], utilization.gpu [%], temperature.gpu\nGPU-1ef41b0c-39fa-fea6-ec30-392d06c5e0ee, Default, 0 MiB, 0 %, 37\n",
+  "final_compute_process_query": "pid, process_name, used_gpu_memory [MiB]\n",
+  "task_workers_exited": true,
+  "persistent_MPS_and_keeper_stopped": true,
+  "future_lock_policy": "AGENTS.md and docs/GPU_RESERVATION.md",
+  "release_receipt_sha256": "38a399cd14eef9511b7a771abc4821879e14ce4ab00ed0fc3a43269e319eb8c8"
+}
