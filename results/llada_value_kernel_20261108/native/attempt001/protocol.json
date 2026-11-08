@@ -1,0 +1,308 @@
+{
+  "status": "frozen",
+  "source_commit": "0541b8ce68204a7378d2ffe7b8ad82d4760e28fc",
+  "source_sha256": {
+    "runner": "bdf2e6826364c597eba3976b0063484804e07abdede219ca7596fdd41b0b5b08",
+    "spec": "beaca066796d95974fa9c5d4d0a28c15ff05e4a6546799307d5e581084316139",
+    "cpu_tests": "cad9d62a834f711671bc4a42faf84f0cc3507ca6a39c36a2a6c138d4f5e657cc",
+    "gpu_tests": "e8853f2c3a531a19b26c79de6900d9578a4578f60bcfcc610a6a87c1c68776c0",
+    "native_operators": "224ee0ea6f2c3f4bea789bb8042cc1089f42e6853e5f5a7717e281291672898d",
+    "native_observers": "112a1ffc022ba127de030d4f00a69ba12907123ffd33fd60db7541dfa77cdcd4",
+    "reference_cti": "d077593e90d051556368a6e32ebc3ad7dca292a3d8d98d90d5b8a8b3028463cb",
+    "reference_cgate": "96b0834ebdaf1a60e241aff59691196137346374ed69d616d3324d0a5a1f09d5",
+    "aime_scorer": "fa730a09481178e020725b810a7f235e4347ed10fec49c19ac9ec5efdbdd4b04",
+    "he_scorer": "7a9e195cfcec3fa6ae6ec4b8a28f164749f95e12648536149ff8189002870104",
+    "ruler_scorer": "467596f8e10066c2f6c7e2ccb2bcb8ab5db7372e097f13b8c2f545a97a7de64b",
+    "lb_scorer": "8766cc0e3b37b976fb356007c2da00fb0caaf8a408530c0011c34b41c6a4c396",
+    "text_extraction": "25a06fa0875cd4559f39b75b2d210b935f7f9ddb778cedfb95368b27748ee28a",
+    "llada_value_online": "cbe9274076a396104ed6389ac8c21e236c1dab8191bf1a1b3801592b9e8e4fe8",
+    "llada_value_window": "b8253931d2431b405c56f11a50b08e86704ae7d0e92eb9d445371b4a72c99d00",
+    "llada_value_reuse": "54af754fd73ca2af100fcb78d16880b251f196c8709320556a8679eb8e191fa6",
+    "llada_value_runtime": "21f341c79b61841bc3a96ed6592009fc60d0705d7f117d6073ed30fd3fdb7891",
+    "pinned_multi_model_runtime": "489b4abf466c40e44fd11d18af41e4c4a69cf7f418c1dd6eb972a76eb43f17dd",
+    "pinned_multi_model_attention": "619ec332ed70247d0a72996f496fbb34ae7e7debac6637e3c236eac53a099aab",
+    "pinned_v31_value_kernels": "abd2b963693031f6cd34955f050f3c218a7932e1e5873b9163142fa626b493d0",
+    "pinned_v27_fa4": "cd1fcff886aeeb7802a041180ab3d3b19c8987be254899b8b70195de90af0afd",
+    "continuation": "5e74f9d64889dd79219c1483d0602db87a36dee1bd3de51c944f2314bbfb6e10",
+    "compile_gate": "08be456f4daff49c2dc7c3f9abfde5838d78d9ba019c408e53aba836fec16cc4",
+    "queue": "469a59825bfa1447d528f76c267aee4372751fcc13dbc71b27d353f98729b35c"
+  },
+  "model_revision": "e4f77d25ab5ca86f2223c6cdc6a72b887e20c8a5",
+  "model_files": {
+    "README.md": {
+      "sha256": "0f52640dda5586edf6d06180183824379917d2343932b8a606ade6b8ca347f48",
+      "stat": [
+        9018,
+        1793322025924555019
+      ]
+    },
+    "chat_template.jinja": {
+      "sha256": "17fbfd9f15607136dfb070154885364413aa1af8fe8942dcf46b1c8a80c4fdf0",
+      "stat": [
+        5831,
+        1793322025983554142
+      ]
+    },
+    "config.json": {
+      "sha256": "e29a40ca215e7c8f242b7e5342940a32f3f3db2912003b05bfff845b282caa58",
+      "stat": [
+        1739,
+        1793322025869555837
+      ]
+    },
+    "configuration_llada2_moe.py": {
+      "sha256": "8ad02902146ca73fbf21a95c2802cfbe2c5059a6a06a4d065facdd50c2ce5fb9",
+      "stat": [
+        3327,
+        1793322025914555168
+      ]
+    },
+    "generation_config.json": {
+      "sha256": "a16c96226728a133ea949dbdb377cd2816233c61c532e37347e700287b36d363",
+      "stat": [
+        151,
+        1793322025974554276
+      ]
+    },
+    "model-00001-of-00007.safetensors": {
+      "sha256": "d9a6f4cdbcd0cf66947b1435ef00cae59886002a0ea77a7932b383482b3f0f16",
+      "stat": [
+        4999876848,
+        1793322084070690657
+      ]
+    },
+    "model-00002-of-00007.safetensors": {
+      "sha256": "cd174f43eaa3a715bd622012e6ffe4f9914b84cfadc547a1c4efffc5bdee43bd",
+      "stat": [
+        4999902760,
+        1793322081828723983
+      ]
+    },
+    "model-00003-of-00007.safetensors": {
+      "sha256": "67b96d2bab5f94a1965f5eaa16a00ba2bc8c7e2aebda2bbe780ffc5044ebf5e9",
+      "stat": [
+        4999905232,
+        1793322110602296282
+      ]
+    },
+    "model-00004-of-00007.safetensors": {
+      "sha256": "7072b4bbe9949d4473ba90006ab1e30a76ea6f9d285202b4b1400c4516a68716",
+      "stat": [
+        4998852704,
+        1793322113691250368
+      ]
+    },
+    "model-00005-of-00007.safetensors": {
+      "sha256": "2a1a6bdc70df0e32ff5e7051e0db5982873582608ec36bf5d24b5b1844308573",
+      "stat": [
+        4999959616,
+        1793322139679864081
+      ]
+    },
+    "model-00006-of-00007.safetensors": {
+      "sha256": "d859b25ff9cf7f50bcc639ae400aefd7959a32dc254822dab4d1cb42fab6a7c8",
+      "stat": [
+        4999900888,
+        1793322141488837193
+      ]
+    },
+    "model-00007-of-00007.safetensors": {
+      "sha256": "616f2c2dee34c0b871b5d4d6aae72a5ba4777718bb06878d495b8970bc37e3eb",
+      "stat": [
+        2514724224,
+        1793322144521792114
+      ]
+    },
+    "model.safetensors.index.json": {
+      "sha256": "8d77aa584d61a22158b48549d58064e14fc1f676d12f03e6bedc4411c64b04fb",
+      "stat": [
+        1338853,
+        1793322113893247365
+      ]
+    },
+    "modeling_llada2_moe.py": {
+      "sha256": "ab246877017cefd93821f7498a74ef0a6af9e4cfb8295d750491601a3f6e9a59",
+      "stat": [
+        76149,
+        1793322114070244735
+      ]
+    },
+    "special_tokens_map.json": {
+      "sha256": "2fb357349941f0b4b88669cc2745e70350487dc1b46a5b4dfab8ae1882efdf0b",
+      "stat": [
+        180,
+        1793322114236242267
+      ]
+    },
+    "tokenization_llada2.py": {
+      "sha256": "ef39ef0f85a6c44bcb5a4900c6b1d7b919ee05e583088d49c2361d56bedec2c8",
+      "stat": [
+        2993,
+        1793322114459238952
+      ]
+    },
+    "tokenizer.json": {
+      "sha256": "d4bf00cd6e1a32509f5b7c6a0d81d330b861a172adbcbd8b882ad621ccbe56e1",
+      "stat": [
+        7663614,
+        1793322114968231387
+      ]
+    },
+    "tokenizer_config.json": {
+      "sha256": "0d001195b70bb116c22717c825640f3f188797e0a6ec7ef0b40dac221cf5c216",
+      "stat": [
+        3311,
+        1793322115089229588
+      ]
+    },
+    "tool_declaration_ts.py": {
+      "sha256": "8330b48a92ebb938dcacfee583bdcabeb65592b6c9b95653e7d4ae36bc6ec051",
+      "stat": [
+        16422,
+        1793322115281226734
+      ]
+    }
+  },
+  "inputs": {
+    "aime26": "8a52f9c24a5568de39964af0db288510277bb38dc6ae998bec7ffd710018d9bb",
+    "humaneval": "0c900f9e48cd8b311e9889b487802e393258409bfb7e37c917a5804bf637ba5b",
+    "ruler128k": "900398fa580be2fde4e14d3e67aa66fb3c684e4b3b386a4208e13562ec2e2d3c",
+    "longbench_v2": "c6e21f3d441df8c5bcc828fd8a8904192f2643ec8abd09cb92e27a03603f6e91"
+  },
+  "cohort": [
+    {
+      "suite": "aime26",
+      "id": "aime26/01",
+      "seed": 42,
+      "cap": 32768,
+      "prompt_sha256": "0293d5a9dad59388bc7f1af19a51ed90ce17d68f8c491cd0ab64e2e5b8d3aefc"
+    },
+    {
+      "suite": "humaneval",
+      "id": "humaneval/0",
+      "seed": 42,
+      "cap": 1024,
+      "prompt_sha256": "81f9a9edbf3455b2d9bf766c3c9274b2876e1d6d0b51b38f3e605d72ba17e9bb"
+    },
+    {
+      "suite": "humaneval",
+      "id": "humaneval/129",
+      "seed": 42,
+      "cap": 1024,
+      "prompt_sha256": "21b653438d3255eabe07cfa2f01df1215f25cc17a7af6223bea528d487b6b219"
+    },
+    {
+      "suite": "ruler128k",
+      "id": "niah_single_1/000",
+      "seed": 42,
+      "cap": 128,
+      "prompt_sha256": "2f14200c9fb1cae76e1e3ff60179427572199ef76714be9221ccf5c6babcadfd"
+    },
+    {
+      "suite": "longbench_v2",
+      "id": "66f52567821e116aacb329bc",
+      "seed": 42,
+      "cap": 128,
+      "prompt_sha256": "858f7cb320fff5b1226a7434b544e2b5f859e241d239d998f7d93c9ed5f792c9"
+    },
+    {
+      "suite": "longbench_v2",
+      "id": "671b99e5bb02136c067d583d",
+      "seed": 42,
+      "cap": 128,
+      "prompt_sha256": "b5cd511a4aed4a0a2f3150c90e909a36a74d4c8ffe6d8b8ac748b8bdc891c467"
+    }
+  ],
+  "arms": [
+    "dense_flash",
+    "allkept_fa4",
+    "reference_v2_cti",
+    "online_v2_cti",
+    "reference_cgate",
+    "online_cgate"
+  ],
+  "thresholds": {
+    "v2": {
+      "aime26": 0.0030248896724032,
+      "humaneval": 0.21327096650454075,
+      "ruler128k": 2.2116536235334544e-05,
+      "longbench_v2": 0.01
+    },
+    "cgate": {
+      "aime26": 0.009062954369008145,
+      "humaneval": 0.8732765268338718,
+      "ruler128k": 7.176847544020929e-05,
+      "longbench_v2": 0.032891773762145485
+    }
+  },
+  "native_sampler_unchanged": true,
+  "timed_repeats": 2,
+  "untimed_full_request_warmups": 1,
+  "dense_sdpa_backend": "explicit FLASH_ATTENTION",
+  "native_output_caps": {
+    "aime26": 32768,
+    "humaneval": 1024,
+    "ruler128k": 128,
+    "longbench_v2": 128
+  },
+  "seeds": [
+    42
+  ],
+  "capture": {
+    "calls": [
+      1,
+      2
+    ],
+    "layers": [
+      0,
+      10,
+      19
+    ],
+    "canvas": 1,
+    "private_raw_tensors": true
+  },
+  "capture_reuse": {
+    "frames.jsonl": "637234897aeb73e7324c98c33e0a304038b773db47c7c1a3162864d323c2ba5f",
+    "final_complete.json": "2014c90b3396089a948db9c2034020fdd3922da8233d2fb811617e8b5fb26c94",
+    "source_attempt": "results/llada_value_kernel_20261107/native/attempt001",
+    "source_protocol_sha256": "1cae81a3ef48e227fba0008822b66f824b61448d98375625f9498ef3162aef89",
+    "unchanged_capture_runtime": [
+      "native_observers",
+      "reference_cti",
+      "reference_cgate",
+      "pinned_multi_model_runtime",
+      "pinned_multi_model_attention",
+      "pinned_v31_value_kernels",
+      "pinned_v27_fa4"
+    ]
+  },
+  "qualification_receipt": "results/llada_value_kernel_20261107/qualification/attempt006/receipt.json",
+  "interpretation": "previously examined bounded performance/quality pilot, not full benchmark accuracy",
+  "gpu_monitor_seconds": 900,
+  "deferred_audit": "mask reductions run after request wall/CUDA timers stop",
+  "runtime": "prefix projection cache, streaming current-first, conditional full PV, unchanged native reuse4",
+  "gates": "CPU semantic tests and finite/exceptional CUDA qualification before capture; native-state masks and FP32/FA4 output checks before timings",
+  "qualification_reuse": {
+    "root": "results/llada_value_kernel_20261107/native/attempt003",
+    "receipts": {
+      "native_states/attempt001/final_complete.json": "034124a03808171e46265c732bbc6478c0d814757f6caecddd1a44102af7b858",
+      "native_states/attempt001/records.jsonl": "7cf6150dd51ffeb4dfa0fa1578f1bbd069cd8cf115d974b1b1d5a5740cc35ce4",
+      "protocol.json": "8777b58dbb5d1c8c1d3f3e8b582b43d735685280906d9fa043c6f25d50c307e3"
+    },
+    "unchanged_sources": [
+      "llada_value_online",
+      "llada_value_window",
+      "llada_value_reuse",
+      "llada_value_runtime",
+      "reference_cti",
+      "reference_cgate",
+      "native_observers",
+      "pinned_multi_model_runtime",
+      "pinned_multi_model_attention",
+      "pinned_v31_value_kernels",
+      "pinned_v27_fa4"
+    ]
+  },
+  "compile_gate": "JITFunction._do_compile plus CuTe compile entry and CUDAGraph.capture_begin",
+  "resumed_after": "attempt003 counter API failure; no original clean timing requests"
+}
