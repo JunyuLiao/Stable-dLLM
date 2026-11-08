@@ -36,7 +36,7 @@ def run(root):
         # Exact-cardinality ranking controls: not relabeled threshold policies.
         masses=(s.log_mass-torch.logsumexp(s.log_mass,1,keepdim=True)).exp()
         for name,score in [('v2_risk_rank_blasst_count',v2[3]),('mass_rank_blasst_count',masses.amax(-1))]:
-            rank=score.masked_fill(mandatory,math.inf).argsort(-1,descending=True,stable=True)
+            rank=score.masked_fill(mandatory,math.inf).argsort(dim=-1,descending=True,stable=True)
             keep=torch.zeros_like(b);keep.scatter_(1,rank,torch.arange(jt)[None]<b.sum(-1)[:,None]);candidates[name]=keep
         for name,keep in list(candidates.items()):
             key=(frame['suite'],frame['id'],frame['canvas'],frame['layer'],name,nk)
