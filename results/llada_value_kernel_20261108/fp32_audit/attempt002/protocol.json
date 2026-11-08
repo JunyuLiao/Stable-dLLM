@@ -1,0 +1,14 @@
+{
+  "source_sha256": {
+    "scripts/llada_value_fp32_audit.py": "fd026cb079e1a15da491f49840002227b6cf84bb3f2c311eb4143e669d17761f",
+    "experiments/numerical_qk_reuse/llada_value_online.py": "cbe9274076a396104ed6389ac8c21e236c1dab8191bf1a1b3801592b9e8e4fe8",
+    "experiments/numerical_qk_reuse/llada_value_admit_warp.py": "ba0b367b4ad3aeb6b4c0d37eb2d185c82149a2f8389834b52f10c14ca260ffd4",
+    "experiments/numerical_qk_reuse/multi_model_followup_selectors.py": "96b0834ebdaf1a60e241aff59691196137346374ed69d616d3324d0a5a1f09d5",
+    "experiments/numerical_qk_reuse/llada_value_eta.py": "2b28e15c92784e0b5f62f7a8bf36e9516b649a0e30902c9a7442af8a9c5f321a",
+    "experiments/numerical_qk_reuse/llada_value_window.py": "b8253931d2431b405c56f11a50b08e86704ae7d0e92eb9d445371b4a72c99d00"
+  },
+  "capture_manifest_sha256": "637234897aeb73e7324c98c33e0a304038b773db47c7c1a3162864d323c2ba5f",
+  "scope": "same native QKV, full FP32 masked QK-softmax-PV oracle; no generation or accuracy tuning",
+  "max_relative_l2": 0.004,
+  "absolute_tail_errors": "measured and reported without a post-hoc pass threshold"
+}

@@ -1,0 +1,46 @@
+{
+  "status": "pass",
+  "cases": 144,
+  "projection_cache_cases": 4,
+  "projected_tokens": [
+    512,
+    128,
+    256,
+    640
+  ],
+  "gpu_seconds": 51.25440049171448,
+  "max_refresh_fp32_l2": 0.0024001849815249443,
+  "max_held_fp32_l2": 0.0021611868869513273,
+  "invalid_nonfinite_inputs": [
+    {
+      "case": "q_nan",
+      "engine": "serial",
+      "affected_heads_dense": 1
+    },
+    {
+      "case": "q_nan",
+      "engine": "window",
+      "affected_heads_dense": 1
+    },
+    {
+      "case": "k_inf",
+      "engine": "serial",
+      "affected_heads_dense": 4
+    },
+    {
+      "case": "k_inf",
+      "engine": "window",
+      "affected_heads_dense": 4
+    },
+    {
+      "case": "v_nan",
+      "engine": "serial",
+      "affected_heads_dense": 4
+    },
+    {
+      "case": "v_nan",
+      "engine": "window",
+      "affected_heads_dense": 4
+    }
+  ]
+}

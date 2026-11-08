@@ -1,0 +1,15 @@
+{
+  "status": "frozen",
+  "sources": {
+    "scripts/llada_value_qualify.py": "e8853f2c3a531a19b26c79de6900d9578a4578f60bcfcc610a6a87c1c68776c0",
+    "experiments/numerical_qk_reuse/llada_value_online.py": "cbe9274076a396104ed6389ac8c21e236c1dab8191bf1a1b3801592b9e8e4fe8",
+    "experiments/numerical_qk_reuse/llada_value_admit_warp.py": "ba0b367b4ad3aeb6b4c0d37eb2d185c82149a2f8389834b52f10c14ca260ffd4",
+    "experiments/numerical_qk_reuse/llada_value_reuse.py": "54af754fd73ca2af100fcb78d16880b251f196c8709320556a8679eb8e191fa6",
+    "experiments/numerical_qk_reuse/multi_model_followup_selectors.py": "96b0834ebdaf1a60e241aff59691196137346374ed69d616d3324d0a5a1f09d5",
+    "experiments/numerical_qk_reuse/v2_current_tile_init.py": "d077593e90d051556368a6e32ebc3ad7dca292a3d8d98d90d5b8a8b3028463cb"
+  },
+  "scope": "finite BF16 native geometry; independent CPU selector and FP32 full-PV oracle",
+  "consumer_l2_limit": 0.004,
+  "state_rtol": 0.0005,
+  "state_atol": 5e-05
+}

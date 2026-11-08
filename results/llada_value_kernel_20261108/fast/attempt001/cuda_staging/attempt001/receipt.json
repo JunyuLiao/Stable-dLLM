@@ -1,0 +1,194 @@
+{
+  "status": "pass",
+  "native_KV_byte_identity_cases": 30,
+  "records": [
+    {
+      "frame": "frame0001.pt",
+      "layer": 0,
+      "keys": 192,
+      "byte_identical": true
+    },
+    {
+      "frame": "frame0002.pt",
+      "layer": 10,
+      "keys": 192,
+      "byte_identical": true
+    },
+    {
+      "frame": "frame0003.pt",
+      "layer": 19,
+      "keys": 192,
+      "byte_identical": true
+    },
+    {
+      "frame": "frame0004.pt",
+      "layer": 0,
+      "keys": 192,
+      "byte_identical": true
+    },
+    {
+      "frame": "frame0005.pt",
+      "layer": 10,
+      "keys": 192,
+      "byte_identical": true
+    },
+    {
+      "frame": "frame0006.pt",
+      "layer": 19,
+      "keys": 192,
+      "byte_identical": true
+    },
+    {
+      "frame": "frame0007.pt",
+      "layer": 0,
+      "keys": 192,
+      "byte_identical": true
+    },
+    {
+      "frame": "frame0008.pt",
+      "layer": 10,
+      "keys": 192,
+      "byte_identical": true
+    },
+    {
+      "frame": "frame0009.pt",
+      "layer": 19,
+      "keys": 192,
+      "byte_identical": true
+    },
+    {
+      "frame": "frame0010.pt",
+      "layer": 0,
+      "keys": 192,
+      "byte_identical": true
+    },
+    {
+      "frame": "frame0011.pt",
+      "layer": 10,
+      "keys": 192,
+      "byte_identical": true
+    },
+    {
+      "frame": "frame0012.pt",
+      "layer": 19,
+      "keys": 192,
+      "byte_identical": true
+    },
+    {
+      "frame": "frame0013.pt",
+      "layer": 0,
+      "keys": 130720,
+      "byte_identical": true
+    },
+    {
+      "frame": "frame0014.pt",
+      "layer": 10,
+      "keys": 130720,
+      "byte_identical": true
+    },
+    {
+      "frame": "frame0015.pt",
+      "layer": 19,
+      "keys": 130720,
+      "byte_identical": true
+    },
+    {
+      "frame": "frame0016.pt",
+      "layer": 0,
+      "keys": 130720,
+      "byte_identical": true
+    },
+    {
+      "frame": "frame0017.pt",
+      "layer": 10,
+      "keys": 130720,
+      "byte_identical": true
+    },
+    {
+      "frame": "frame0018.pt",
+      "layer": 19,
+      "keys": 130720,
+      "byte_identical": true
+    },
+    {
+      "frame": "frame0019.pt",
+      "layer": 0,
+      "keys": 28800,
+      "byte_identical": true
+    },
+    {
+      "frame": "frame0020.pt",
+      "layer": 10,
+      "keys": 28800,
+      "byte_identical": true
+    },
+    {
+      "frame": "frame0021.pt",
+      "layer": 19,
+      "keys": 28800,
+      "byte_identical": true
+    },
+    {
+      "frame": "frame0022.pt",
+      "layer": 0,
+      "keys": 28800,
+      "byte_identical": true
+    },
+    {
+      "frame": "frame0023.pt",
+      "layer": 10,
+      "keys": 28800,
+      "byte_identical": true
+    },
+    {
+      "frame": "frame0024.pt",
+      "layer": 19,
+      "keys": 28800,
+      "byte_identical": true
+    },
+    {
+      "frame": "frame0025.pt",
+      "layer": 0,
+      "keys": 121824,
+      "byte_identical": true
+    },
+    {
+      "frame": "frame0026.pt",
+      "layer": 10,
+      "keys": 121824,
+      "byte_identical": true
+    },
+    {
+      "frame": "frame0027.pt",
+      "layer": 19,
+      "keys": 121824,
+      "byte_identical": true
+    },
+    {
+      "frame": "frame0028.pt",
+      "layer": 0,
+      "keys": 121824,
+      "byte_identical": true
+    },
+    {
+      "frame": "frame0029.pt",
+      "layer": 10,
+      "keys": 121824,
+      "byte_identical": true
+    },
+    {
+      "frame": "frame0030.pt",
+      "layer": 19,
+      "keys": 121824,
+      "byte_identical": true
+    }
+  ],
+  "sources": {
+    "scripts/llada_value_fast_gate.py": "b887a6941ca7edb55e5b9372cfc913994b3625a60381c7ba708511ecf6688f2a",
+    "experiments/numerical_qk_reuse/llada_value_kv_pool.py": "d55dc574cc89769ff48ce34b8f80d7ade4c54340257150f1a1d79f0ff20e43a5",
+    "experiments/numerical_qk_reuse/llada_value_cgate.py": "733b2061717fad8b31def9093fbbd6e0d6f2a1bac1a3dc4f7e38e8da6b215a7c",
+    "experiments/numerical_qk_reuse/multi_model_followup_runtime.py": "112a1ffc022ba127de030d4f00a69ba12907123ffd33fd60db7541dfa77cdcd4"
+  },
+  "source_drift": false,
+  "native_replay_still_required": true
+}

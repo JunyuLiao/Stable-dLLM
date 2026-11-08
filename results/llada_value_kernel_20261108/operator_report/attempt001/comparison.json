@@ -1,0 +1,102 @@
+[
+  {
+    "suite": "aime26",
+    "keys": 192,
+    "gated": false,
+    "sparsity": 0.0,
+    "core_vs_prior": 0.9034649568471498,
+    "core_vs_dense": 0.5100527525907015,
+    "mask_mismatches": 0,
+    "output_l2": 0.0021273044403642416
+  },
+  {
+    "suite": "aime26",
+    "keys": 192,
+    "gated": true,
+    "sparsity": 0.0,
+    "core_vs_prior": 0.9019304308446382,
+    "core_vs_dense": 0.4852754707775389,
+    "mask_mismatches": 0,
+    "output_l2": 0.0021273044403642416
+  },
+  {
+    "suite": "humaneval",
+    "keys": 192,
+    "gated": false,
+    "sparsity": 0.625,
+    "core_vs_prior": 0.9008241067273887,
+    "core_vs_dense": 0.4999277306050083,
+    "mask_mismatches": 0,
+    "output_l2": 0.001909355167299509
+  },
+  {
+    "suite": "humaneval",
+    "keys": 192,
+    "gated": true,
+    "sparsity": 0.625,
+    "core_vs_prior": 0.9052646698751166,
+    "core_vs_dense": 0.5029248165972869,
+    "mask_mismatches": 0,
+    "output_l2": 0.001909355167299509
+  },
+  {
+    "suite": "ruler128k",
+    "keys": 130720,
+    "gated": false,
+    "sparsity": 0.4743025302886963,
+    "core_vs_prior": 1.1618821092923715,
+    "core_vs_dense": 0.07211845227656215,
+    "mask_mismatches": 0,
+    "output_l2": 0.0017257236177101731
+  },
+  {
+    "suite": "ruler128k",
+    "keys": 130720,
+    "gated": true,
+    "sparsity": 0.45619189739227295,
+    "core_vs_prior": 1.3831787659186252,
+    "core_vs_dense": 0.0771662715731576,
+    "mask_mismatches": 0,
+    "output_l2": 0.0017365553649142385
+  },
+  {
+    "suite": "longbench_v2",
+    "keys": 28800,
+    "gated": false,
+    "sparsity": 0.9552777782082558,
+    "core_vs_prior": 1.0771319883962447,
+    "core_vs_dense": 0.09559459523692922,
+    "mask_mismatches": 0,
+    "output_l2": 0.0020698909647762775
+  },
+  {
+    "suite": "longbench_v2",
+    "keys": 28800,
+    "gated": true,
+    "sparsity": 0.9440277777612209,
+    "core_vs_prior": 1.3200252014205598,
+    "core_vs_dense": 0.10040198972026515,
+    "mask_mismatches": 0,
+    "output_l2": 0.00203077238984406
+  },
+  {
+    "suite": "longbench_v2",
+    "keys": 121824,
+    "gated": false,
+    "sparsity": 0.9827008917927742,
+    "core_vs_prior": 1.2325218571278191,
+    "core_vs_dense": 0.09467143120710657,
+    "mask_mismatches": 0,
+    "output_l2": 0.0022682189010083675
+  },
+  {
+    "suite": "longbench_v2",
+    "keys": 121824,
+    "gated": true,
+    "sparsity": 0.9787618163973093,
+    "core_vs_prior": 1.5315368053056684,
+    "core_vs_dense": 0.10225615529230955,
+    "mask_mismatches": 0,
+    "output_l2": 0.0022612432949244976
+  }
+]

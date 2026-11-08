@@ -1,0 +1,11 @@
+{
+  "source_module": "vllm.vllm_flash_attn.cute.interface",
+  "source_sha256": "2988a75e4e5eb29025bdeb76e6e0de9a3868ed33fb7770c3d89c8896f7f5759d",
+  "owned_source_sha256": "6a77cc7b9f07060a6d0b8a9d17e3c1260b9b66a17c9cfd1b1e94a21857d008f6",
+  "changes": [
+    "force native FP32 partial path with num_splits1",
+    "return FP32 partial and LSE before native combine"
+  ],
+  "shared_source_modified": false,
+  "partition": "disjoint virtual batches of the original KV sequence; every kept tile belongs to one batch"
+}

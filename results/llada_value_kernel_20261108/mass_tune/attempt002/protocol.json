@@ -1,0 +1,22 @@
+{
+  "sources": {
+    "experiments/numerical_qk_reuse/llada_value_mass_prefetch.py": "fe29c5e85552d16dd09060f1ce53f1c78ff9abdb20fe13f281ea7c0316d4949c",
+    "experiments/numerical_qk_reuse/llada_value_eta.py": "2b28e15c92784e0b5f62f7a8bf36e9516b649a0e30902c9a7442af8a9c5f321a",
+    "scripts/llada_value_mass_tune.py": "985fcc742578a0bf4e089d9fd5ddff59178c50547dce1bf467846fb4f6c455db",
+    "experiments/numerical_qk_reuse/llada_value_window.py": "b8253931d2431b405c56f11a50b08e86704ae7d0e92eb9d445371b4a72c99d00"
+  },
+  "scope": "exact sequential mass recurrence IO sweep; fixed private native tensors",
+  "capture_sha256": "6fe7a1fde81eb941fb2a0bf8aa439d78fde72dca796288b79ec67f8015d93a5d",
+  "prefetch": [
+    1,
+    4,
+    8,
+    16,
+    32
+  ],
+  "mass_rows": [
+    4,
+    16,
+    32
+  ]
+}

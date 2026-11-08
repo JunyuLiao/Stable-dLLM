@@ -1,0 +1,29 @@
+{
+  "sources": {
+    "experiments/numerical_qk_reuse/llada_value_admit_warp.py": "ba0b367b4ad3aeb6b4c0d37eb2d185c82149a2f8389834b52f10c14ca260ffd4",
+    "experiments/numerical_qk_reuse/llada_value_window.py": "b8253931d2431b405c56f11a50b08e86704ae7d0e92eb9d445371b4a72c99d00",
+    "experiments/numerical_qk_reuse/v2_current_tile_init.py": "d077593e90d051556368a6e32ebc3ad7dca292a3d8d98d90d5b8a8b3028463cb",
+    "experiments/numerical_qk_reuse/multi_model_followup_selectors.py": "96b0834ebdaf1a60e241aff59691196137346374ed69d616d3324d0a5a1f09d5",
+    "scripts/llada_value_eta_qualify.py": "0ce9b418a42caf7c93a54a6bb52b96b4962280ec8c602168a5ac80152f7c9e72"
+  },
+  "capture_manifest_sha256": "637234897aeb73e7324c98c33e0a304038b773db47c7c1a3162864d323c2ba5f",
+  "all_frames": true,
+  "window": 256,
+  "mass_rows": 4,
+  "admit_warps": 1,
+  "thresholds": {
+    "v2": {
+      "aime26": 0.0030248896724032,
+      "humaneval": 0.21327096650454075,
+      "ruler128k": 2.2116536235334544e-05,
+      "longbench_v2": 0.01
+    },
+    "cgate": {
+      "aime26": 0.009062954369008145,
+      "humaneval": 0.8732765268338718,
+      "ruler128k": 7.176847544020929e-05,
+      "longbench_v2": 0.032891773762145485
+    }
+  },
+  "scope": "same-state exact-mask qualification and operator timing only"
+}

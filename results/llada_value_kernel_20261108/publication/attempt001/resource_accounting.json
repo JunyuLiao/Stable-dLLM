@@ -1,0 +1,29 @@
+{
+  "families": [
+    {
+      "family": "native/attempt002",
+      "worker_elapsed_seconds": 2163.2387862205505,
+      "clean_request_cuda_event_seconds": 1302.2492182617189,
+      "clean_timed_requests": 72,
+      "health_checks": 3
+    },
+    {
+      "family": "fast/attempt001",
+      "worker_elapsed_seconds": 1808.466010093689,
+      "clean_request_cuda_event_seconds": 1096.7409702148439,
+      "clean_timed_requests": 60,
+      "health_checks": 3
+    },
+    {
+      "family": "warp_native/attempt001",
+      "worker_elapsed_seconds": 1064.2439332008362,
+      "clean_request_cuda_event_seconds": 639.6909836425781,
+      "clean_timed_requests": 36,
+      "health_checks": 2
+    }
+  ],
+  "worker_elapsed_seconds_total": 5035.948729515076,
+  "clean_request_cuda_event_seconds_total": 3038.6811721191407,
+  "not_kernel_busy_seconds": true,
+  "not_full_GPU_reservation_wall_time": true
+}

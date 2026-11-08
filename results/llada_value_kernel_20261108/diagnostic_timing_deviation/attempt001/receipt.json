@@ -1,0 +1,12 @@
+{
+  "status": "timings_rejected",
+  "reason": "warp admission test was started before the mass prefetch worker fully exited; no native benchmark family was active",
+  "affected": [
+    "mass_tune/attempt001",
+    "warp_admit/attempt001"
+  ],
+  "mass_prefetch_rerun": "mass_tune/attempt002",
+  "warp_admit": "failed Python adapter before any core timing; corrected in new attempt",
+  "native_request_results_affected": false,
+  "time": 1794103217.5856445
+}
