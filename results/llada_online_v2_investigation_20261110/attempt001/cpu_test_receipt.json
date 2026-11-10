@@ -1,0 +1,7 @@
+{
+  "status": "pass",
+  "tests": 18,
+  "source_commit": "85351284",
+  "seconds": 5.38,
+  "command": "PYTHONPATH=src:. pytest -q tests/test_llada_online_investigation.py tests/test_multi_model_followups.py tests/test_v2_current_tile_init.py"
+}
