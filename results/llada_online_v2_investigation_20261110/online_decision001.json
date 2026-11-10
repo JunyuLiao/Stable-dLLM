@@ -1,0 +1,19 @@
+{
+  "status": "frozen_before_native_accuracy",
+  "arms": [
+    "v2_cti_length_retained_r4",
+    "cgate_scalar_history_r4"
+  ],
+  "rationale": {
+    "v2_cti_length_retained_r4": "Test minimal joint components already tested separately: common-state length+retained error decreases modestly with similar work; keep Gaussian32 because D128 differential is small in sampled critical/late states, not proven universally irrelevant.",
+    "cgate_scalar_history_r4": "Prespecified query-identity ablation: true/scalar/permuted same-state differences are tiny, rewrite-history events rare, causal usefulness unproven. Scalar control isolates global/initial protection; it is not a claim of better query sensitivity."
+  },
+  "evidence": "attempt001/trace_synthesis/attempt001/diagnostics.json and observer.json",
+  "candidate_limit": 2,
+  "Q1_execution_reset_not_promoted": "No demonstrated consequential mask/decision repair yet;305/325920 rowcalls mismatched stability does not prove causal harm.",
+  "centered_norm_not_promoted": "Raw/centered scale ratio about1.04\u20131.06 and small error differences; no controlled causal support.",
+  "fullD_online_not_promoted": "Small same-threshold diagnostic effect; independent full128 direction still evaluated.",
+  "focused_then_full": "33AIME+6HE each then freeze full-panel choice before full90/164",
+  "count_calibration": "six original IDs,seed42,max8points,48\u201352%,no gold/accuracy/length selection",
+  "no_further_formula_sweep": true
+}
