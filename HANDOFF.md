@@ -27,8 +27,10 @@ HEV2), no accuracy-directed retuning. PairedAIMEintervals cluster3seeds/problem.
 Correct hybrid accounting includes its secondQKpass. No clean speedup claim.
 
 No generation workers/coordinator remain. Report/privacy/numeric audits done;
-reservation release is the final resource step. See publication001/resource_release.json
-and final_complete.json for verified closure. Automatic900shealth continued;
+publication commit96c7c2b4. Reservation released and DEFAULT restored at
+2026-11-10 02:42UTC,H1000MiB/37C/0%,no compute processes. See
+publication001/resource_release.json and final_complete.json for verified
+closure. Automatic900shealth continued;
 174checks through02:33UTC,maxgap900.41s,no driverfailures/multiplecomputeclients.
 Historical/failed/stoppedDiffusionGemma scope preserved. STATE.json legacy.
 
