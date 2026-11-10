@@ -4583,6 +4583,37 @@ reproducible runtime, not retrospective certification of old runs. Historical
 sparse arms require the same numerical runtime before matched comparisons.
 No sparse reruns are scheduled here; DiffusionGemma remains stopped.
 
+## 2026-11-07 — Analyze V2-CTI versus BLASST-CTI before further evaluation
+
+User explicitly requested analysis before revisions/evaluation, focused on
+LLaDA AIME/HumanEval. New CPU-only completed-evidence analysis:
+`results/llada22_value_blasst_analysis_20261107/attempt001/`. No model forwards,
+GPU work, new scoring or method revisions. Nine selector/consumer source
+fingerprints match the frozen protocol;1461historical files remain unchanged.
+
+Do not claim BLASST-CTI inherently selects better equal-budget masks. HumanEval
+V2 sparsity55.666% versus BLASST50.098% differs materially; prompt-length
+strata and paired outcomes implicate allocation but do not isolate causality.
+Pooled AIME/LongBench work also hides per-request differences. Current-CTI
+same-state output error/mass/mask overlap is not recorded in these campaigns.
+
+V2's preserved mass/output state is a selection surrogate. Both refresh and
+held forwards discard it and use ordinary FA4 sparse attention. Even a skipped
+tile with zero local residual can change final masked output after a later
+retained tile. Evaluate final consumer error, sketch fidelity and reuse age
+before adding output correction. C-gate HumanEval uses uniform weight4 on
+81.5% of selection events; calibration nearly cancels that scalar, and held
+maps cannot react to updated weights. Successful and unsuccessful paired
+outcomes remain in the report. Confidence is not measured attention sensitivity.
+
+Prospective priorities: identical-state/count mask diagnostics, independently
+tested length adaptation and retained-support objectives, then a monotone
+BLASST/value hybrid. Multiplying a negative maximum gap by value discrepancy
+inside exp reverses intended protection; multiplying outside exp is sensible
+but unvalidated. Preserve native first-call C-gate in the primary arm, all
+sampler behavior, historical failures and stopped DiffusionGemma. No new
+evaluation scheduled by this analysis.
+
 ## 2026-11-07 — Gate LLaDA kernel optimization before performance claims
 
 Optimize V2-CTI and native C-gate as new opt-in implementations, preserving
@@ -4631,3 +4662,52 @@ final audits/reporting, then restore the original mode and verify release.
 Protect peer jobs and do not use GPU busy loops. Scope and usage are recorded
 in AGENTS.md and docs/GPU_RESERVATION.md. This is an operational reservation,
 not a security boundary against root. No peer workload was preempted.
+
+## 2026-11-08 — Authorized LLaDA method refinement and full native panels
+
+Sourceefd3cee2/bindingca416ca7; specLLADA_VALUE_REFINEMENT_20261108.md.
+User explicitly requests both small matched-state diagnostics and actual
+HumanEval164/AIME30×3seed evaluations. Four isolated refinements: inverse-length
+V2 threshold, retained-support recurrence, bounded monotone BLASST×value score,
+and extra first-history C-gate refresh. Three original sparse references and
+fresh denseFlash/allkeptFA4 controls complete nine arms,2286full requests.
+All original native inputs/caps/samplers/scorers preserved. Keep the existing
+FA4 consumer to avoid conflating method changes with newer kernel rounding.
+
+Each sparse cell gets six-prompt count-only calibration, at most8candidates,
+48–52% target, no final-score-directed retuning. Record fine-grained allocation
+and both positive/negative official results. Diagnostics alone do not imply
+task accuracy.20focused CPU tests pass before CUDA/replay gates. Full source,
+input, model hashes and1462historical files bound in new immutableattempt001.
+
+Task-wide GPU reservation is acquired and driver-enforced; unauthorized direct
+CUDA denied, authorized client passes. Keep lock across all coding/run/report
+gaps;900shealthmonitor and one worker. Release only after final audits/report.
+Historical/stopped model scope unchanged. No new-consumer speedup or accuracy
+claim is inherited from the separate six-question kernel pilot.
+
+## 2026-11-10 — Completed refinement review: no consistent cross-task winner
+
+Final reviewer independently rescored2106requests from16complete panels;
+all worker scores match. Authorized scope reduced AIME to seven arms after
+retained-support V2; preserve cancelled hybrid/early2cells without imputation.
+HumanEval all nine arms complete. Frozen generation sourcecc1c2996/binding
+1222dfe9 unchanged. Final artifacts:
+`results/llada_value_refinement_20261108/final_review_20261110/attempt002/`.
+
+Length adaptation improvedHE124→135 but AIME26→25 with47.4%more denoising
+calls. Allocation becomes closer to BLASST across context lengths; this alone
+does not establish comparable task quality. Retained-support state fixes the
+projected selector/consumer denominator mismatch but has no robust accuracy
+advantage. NativeCgate scores137HEbut22AIME; early2refresh loses7HEcorrect
+while adding73.4%discoveryQK. Hybrid adds2HEcorrect with uncertain paired
+interval and twoQKdiscoverypasses; AIMEcancelled. Do not promote these as a
+general improvement or infer native accuracy from the early-state diagnostic.
+
+Retain four achieved-sparsity misses without retuning. Report paired problem
+intervals with AIME's3seeds clustered,previouslyexamined exploratory scope,
+and no noninferiority/speedup inference.128shards,28sourcehashes,19model-file
+stats,calibration/count/private/scorer/allocation/privacy checks and1462old
+hashes pass; all254all-kept outputs/counts match historical. Automatic900s
+GPUhealth met despite hourly interactive worker checks. Reservation released
+only after final reporting/audits; see final resource receipt for restoration.

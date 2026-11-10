@@ -1,3 +1,115 @@
+## 2026-11-10 — LLaDA refinement final review complete
+
+Completed authorized scope: nine HumanEval arms1476requests and seven AIME
+arms630requests,total2106. Worker handoff/execution_scope_change records user
+instruction to stop AIME after retained-support V2; later hybrid/early2arms
+were cancelled before generation. All nine HumanEval arms remain complete.
+Generation sourcecc1c2996/binding1222dfe9, original variants/spec efd3cee2.
+Final review/report:
+`results/llada_value_refinement_20261108/final_review_20261110/attempt002/`
+with publication001/README.md,results.csv,paired.json,allocation.json,
+calibration.json,summary.json,scored_records.jsonl,audit.json.
+
+Independent official rescoring reproduces all2106scores.128shards,28source
+hashes,19model-file stats,private output/prompt/count/seed/cap joins,calibration
+selection/allocation totals,1462historical hashes pass. All-kept historical
+replay exact on all254requests. Qualification20CPUtests/80CUDAFP32cases and
+native replay gates retained. Failed generation-attempt001CPUdiagnostic and
+failed final-reviewattempt001zero-counter assumption remain immutable.
+
+AIME correct/90:denseFlash34,allkept29,V2 26,BLASST33,Cgate22,length25,
+retained28. HumanEval correct/164:134,138,124,128,137,135,128,hybrid130,
+early2Cgate130. Length adaptation stabilizes allocation but AIME N grows47.4%
+with one fewer correct than V2. Cgate strongHE but weakAIME. Retained-state
+and hybrid do not establish consistent gains; early2HEregresses while adding
+73.4%discoveryQK. Four final sparsity misses retained (AIMEV2/Cgate/retained,
+HEV2), no accuracy-directed retuning. PairedAIMEintervals cluster3seeds/problem.
+Correct hybrid accounting includes its secondQKpass. No clean speedup claim.
+
+No generation workers/coordinator remain. Report/privacy/numeric audits done;
+reservation release is the final resource step. See publication001/resource_release.json
+and final_complete.json for verified closure. Automatic900shealth continued;
+174checks through02:33UTC,maxgap900.41s,no driverfailures/multiplecomputeclients.
+Historical/failed/stoppedDiffusionGemma scope preserved. STATE.json legacy.
+
+## 2026-11-08 09:52 UTC — HumanEval refinements scored; AIME active
+
+Active root remains `results/llada_value_refinement_20261108/attempt002/`,
+sourcecc1c2996/binding1222dfe9; coordinator319637. All nine HumanEval panels
+complete1476requests, official CPU scoring at `partial_humaneval/attempt001/`
+(scorer sourceae3aa413). Correct/164: denseFlash134,allkept138,V2-CTI124,
+BLASST-CTI128,nativeCgate137,lengthV2 135,retainedV2 128,BLASST×value130,
+early2Cgate130. Achieved sparsity respectively0/0/54.463/50.098/49.203/
+49.714/51.288/49.004/49.628%. Retain V2 target drift; no full-panel retuning.
+All new candidates and original sparse arms independently count calibrated.
+HumanEval scores are partial campaign evidence, not final AIME conclusions.
+
+AIME denseFlash worker326538 at4/90 on09:51UTC; H10042C/32.7GiB,exclusive
+reservation HELD.900shealthmonitor continues; do not release between arms.
+Full nine AIME panels remain. Native dense explicitly Flash differs from old
+automatic-SDPA controls; fresh controls are intentional. Existing allkept
+HumanEval reproduces138/164. No change to native sampler/EOS/caps.
+
+Diagnostics:114common native layer states, actual-policy count matching5472
+head cases complete. Dense-only early canvases are a limited mask diagnostic,
+not final-accuracy evidence. Corrected general diagnostic is
+`diagnostic/analysis/attempt003/`: its mass-ranking control excludes padded
+rowNaNs;1344unaffected records are exact versusattempt001. Preserve incorrect
+CPUcontrol and sandbox-start failure with their separate bindings. Native
+sources were never changed for these fixes. Supplemental count-only matching
+at `diagnostic/matched_counts/attempt001/` unaffected. Before reporting final
+discovery work, sum hybrid `discovery_qk_pairs` plus its explicitly recorded
+`additional_maximum_discovery_qk_pairs`; the latter is a second QK pass.
+
+## 2026-11-08 07:42 UTC — Refinement recovery after CPU diagnostic API failure
+
+Attempt001 passed80CUDA/FP32cases, four historical/repeated native controls,
+and six native capture requests114layer states. CPU diagnostic then failed
+on positional argsort dim under installed Torch; zero full benchmark requests.
+Preserve it. Correction is keyword dim only, sourcecc1c2996/binding1222dfe9;
+new `results/llada_value_refinement_20261108/attempt002/` reuses completed
+qualification/captures with their original source/receipt checks. Recovery
+coordinator319637; CPU diagnostic319643 currently producing records. Supplemental
+actual-policy per-head count matching is frozen in90ac50d5 and starts afterward
+on CPU; its thresholds use counts only and do not modify native experiments.
+
+Same reservation remains HELD,07:41UTC H100Exclusive_Process587MiB/40C/0%
+during CPU analysis.900sautomatic health checks continue. No new GPU worker
+overlap. Read attempt002 private status/logs; then full HumanEval and AIME
+arms run serially. Do not release until all evaluations/audits/reporting finish.
+
+## 2026-11-08 07:29 UTC — LLaDA method refinement study running
+
+User authorized same-state diagnostics plus actual full HumanEval/AIME
+evaluation of allocation, retained-state recurrence, BLASST×value and C-gate
+refinements. Source `efd3cee2`, binding `ca416ca7`; frozen spec
+`docs/LLADA_VALUE_REFINEMENT_20261108.md`. Root
+`results/llada_value_refinement_20261108/attempt001/`;20focused CPU tests pass.
+Nine arms×two tasks,2286benchmark requests: denseFlash,allkeptFA4,plainV2-CTI,
+BLASST-CTI,nativeCgate, length-V2, retained-state-V2, boundedBLASST×value,
+and Cgate with extra first history-bearing refresh. Independent six-prompt
+count calibration per sparse cell; no final-accuracy tuning or full90calibration.
+All20layers,Q128/KV64,originalFA4consumer, native caps/samplers retained.
+Fresh controls under reserved MPS; do not use the newer rounded consumer.
+
+Persistent reservation `results/llada_value_refinement_20261108/reservation/attempt001/`
+is HELD: holder316505,private MPS316557,keeper316515 (verify live start times;
+not a kill list). Driver exclusive-process; unrelated direct CUDA denied,
+authorized client succeeded;900shealthchecks in reservation/private/health.jsonl.
+Keep held during coding/reporting gaps; release only after whole task completion.
+Coordinator318154,qualification worker318159 at07:29UTC. Private active/progress
+and log files are authoritative; one computational worker. Semantic CUDA mask/
+FP32 consumer checks precede model replay gates, then six-request private state
+capture, CPU mask analysis, all HumanEval arms, all AIME arms and scoring/audit.
+Check fresh state after continuation.1462historical hashes protected.
+
+Current diagnostics alone cannot establish final accuracy. Report allocation
+by request,prompt tercile,context length,layer,head,phase and tile-position;
+paired official accuracy and native N/C/T remain primary endpoints. Preserve
+all earlier attempts/stopped models. Existing unrelated dirty HANDOFF/DECISIONS
+entries remain intact; STATE.json is legacy. Do not modify frozen sources while
+the queue runs; new source/attempt binding is required for any failure recovery.
+
 ## 2026-11-08 — LLaDA kernel optimization and exclusive GPU reservation
 
 Completed pilot evidence committed51b3ea77; selected warp schedule source
@@ -71,6 +183,35 @@ all-kept control; do not attribute trajectory/output changes to kernel speed.
 The original unrelated dirty analysis entries below and in DECISIONS remain
 preserved. STATE.json remains legacy; no completed-panel ledger entry exists
 for this task. Detailed continuation state is in the task's AGENT_PROGRESS.md.
+
+## 2026-11-07 — LLaDA V2/BLASST/C-gate analysis only
+
+User requested analysis before method revisions or evaluation. Reviewed source
+at verified commit `cba7199e` and completed LLaDA panels; no GPU generation,
+new scoring, selector execution or method changes. New report:
+`results/llada22_value_blasst_analysis_20261107/attempt001/README.md`.
+Reproducible CPU aggregation reconstructs published scores/counts, paired
+outcomes, length strata and C-gate telemetry. Nine relevant source hashes
+match the frozen protocol;1461historical evidence files remain unchanged.
+
+Findings: V2 preserve-mass state is selector-only; both refresh and held calls
+execute ordinary FA4 masked attention. An algebraic zero-local-error example
+shows why the surrogate does not guarantee zero final consumer error. LLaDA
+HumanEval BLASST-CTI retains49.90% versus44.33% for V2; its net9correct gains
+concentrate in the longest-prompt third, so equal-work superiority is unproven.
+Only18.5% of HumanEval C-gate selection events can use nonuniform history;
+81.5% use first/reset weight4, nearly cancelled by independent calibration.
+Full current-CTI matched-state masks/output errors were not recorded, so no
+causal mask-quality winner is claimed. TraDo historical numerical confounds
+remain; LLaDA native-dense backend audit remains outstanding.
+
+Report proposes common-state/per-head matched-count diagnostics on LLaDA
+AIME/HumanEval, length-only and consumer-consistent value objectives, and a
+monotone BLASST/value hybrid. The exponent-gap-times-value proposal has the
+wrong protection direction for negative gaps. These are proposals, not tested
+improvements. No new evaluations or reruns scheduled; all historical/stopped
+scope preserved. STATE.json remains legacy. Most recent GPU health is the
+prior completed-control check; this analysis did not require a GPU check.
 
 ## 2026-11-07 15:08 UTC — TraDo AIME numerical correction complete
 

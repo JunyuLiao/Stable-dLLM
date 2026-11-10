@@ -1,0 +1,3432 @@
+{
+  "humaneval/dense_flash": {},
+  "humaneval/allkept_fa4": {},
+  "humaneval/v2_cti": {
+    "length/lt256": {
+      "eligible": 942720,
+      "kept": 718817,
+      "calls": 288320,
+      "sparsity": 0.23750742532247116
+    },
+    "phase/first": {
+      "eligible": 2593280,
+      "kept": 1231662,
+      "calls": 460800,
+      "sparsity": 0.5250562993583416
+    },
+    "layer/00": {
+      "eligible": 407600,
+      "kept": 148524,
+      "calls": 68816,
+      "sparsity": 0.6356133464180569
+    },
+    "head/00": {
+      "eligible": 509500,
+      "kept": 239059,
+      "calls": 86020,
+      "sparsity": 0.5307968596663395
+    },
+    "head/01": {
+      "eligible": 509500,
+      "kept": 248285,
+      "calls": 86020,
+      "sparsity": 0.5126889106967616
+    },
+    "head/02": {
+      "eligible": 509500,
+      "kept": 230579,
+      "calls": 86020,
+      "sparsity": 0.5474406280667321
+    },
+    "head/03": {
+      "eligible": 509500,
+      "kept": 235217,
+      "calls": 86020,
+      "sparsity": 0.5383375858684984
+    },
+    "head/04": {
+      "eligible": 509500,
+      "kept": 237083,
+      "calls": 86020,
+      "sparsity": 0.5346751717369971
+    },
+    "head/05": {
+      "eligible": 509500,
+      "kept": 219328,
+      "calls": 86020,
+      "sparsity": 0.5695230618253189
+    },
+    "head/06": {
+      "eligible": 509500,
+      "kept": 241906,
+      "calls": 86020,
+      "sparsity": 0.5252090284592739
+    },
+    "head/07": {
+      "eligible": 509500,
+      "kept": 232636,
+      "calls": 86020,
+      "sparsity": 0.5434033366045142
+    },
+    "head/08": {
+      "eligible": 509500,
+      "kept": 228056,
+      "calls": 86020,
+      "sparsity": 0.5523925417075564
+    },
+    "head/09": {
+      "eligible": 509500,
+      "kept": 223206,
+      "calls": 86020,
+      "sparsity": 0.5619116781157998
+    },
+    "head/10": {
+      "eligible": 509500,
+      "kept": 239746,
+      "calls": 86020,
+      "sparsity": 0.5294484789008832
+    },
+    "head/11": {
+      "eligible": 509500,
+      "kept": 225431,
+      "calls": 86020,
+      "sparsity": 0.5575446516192346
+    },
+    "head/12": {
+      "eligible": 509500,
+      "kept": 224310,
+      "calls": 86020,
+      "sparsity": 0.5597448478900884
+    },
+    "head/13": {
+      "eligible": 509500,
+      "kept": 237251,
+      "calls": 86020,
+      "sparsity": 0.5343454367026497
+    },
+    "head/14": {
+      "eligible": 509500,
+      "kept": 220438,
+      "calls": 86020,
+      "sparsity": 0.5673444553483807
+    },
+    "head/15": {
+      "eligible": 509500,
+      "kept": 229677,
+      "calls": 86020,
+      "sparsity": 0.5492109911678116
+    },
+    "position/0": {
+      "eligible": 2278400,
+      "kept": 1357770,
+      "calls": 86020,
+      "sparsity": 0.40406864466292136
+    },
+    "position/1": {
+      "eligible": 2707520,
+      "kept": 512783,
+      "calls": 86020,
+      "sparsity": 0.8106078625457984
+    },
+    "position/2": {
+      "eligible": 3166080,
+      "kept": 1841655,
+      "calls": 86020,
+      "sparsity": 0.41831697240751975
+    },
+    "phase/held": {
+      "eligible": 4930560,
+      "kept": 2214979,
+      "calls": 821760,
+      "sparsity": 0.5507652274792316
+    },
+    "layer/01": {
+      "eligible": 407600,
+      "kept": 129541,
+      "calls": 68816,
+      "sparsity": 0.6821859666339549
+    },
+    "layer/02": {
+      "eligible": 407600,
+      "kept": 156675,
+      "calls": 68816,
+      "sparsity": 0.6156157998037292
+    },
+    "layer/03": {
+      "eligible": 407600,
+      "kept": 170463,
+      "calls": 68816,
+      "sparsity": 0.581788518155054
+    },
+    "layer/04": {
+      "eligible": 407600,
+      "kept": 158018,
+      "calls": 68816,
+      "sparsity": 0.6123209028459273
+    },
+    "layer/05": {
+      "eligible": 407600,
+      "kept": 169492,
+      "calls": 68816,
+      "sparsity": 0.5841707556427871
+    },
+    "layer/06": {
+      "eligible": 407600,
+      "kept": 200170,
+      "calls": 68816,
+      "sparsity": 0.5089057899901864
+    },
+    "layer/07": {
+      "eligible": 407600,
+      "kept": 175657,
+      "calls": 68816,
+      "sparsity": 0.5690456329735034
+    },
+    "layer/08": {
+      "eligible": 407600,
+      "kept": 214631,
+      "calls": 68816,
+      "sparsity": 0.4734273797841021
+    },
+    "layer/09": {
+      "eligible": 407600,
+      "kept": 224076,
+      "calls": 68816,
+      "sparsity": 0.4502551521099116
+    },
+    "layer/10": {
+      "eligible": 407600,
+      "kept": 211249,
+      "calls": 68816,
+      "sparsity": 0.4817247301275761
+    },
+    "layer/11": {
+      "eligible": 407600,
+      "kept": 216552,
+      "calls": 68816,
+      "sparsity": 0.4687144259077527
+    },
+    "layer/12": {
+      "eligible": 407600,
+      "kept": 205048,
+      "calls": 68816,
+      "sparsity": 0.49693817468105983
+    },
+    "layer/13": {
+      "eligible": 407600,
+      "kept": 218482,
+      "calls": 68816,
+      "sparsity": 0.4639793915603533
+    },
+    "layer/14": {
+      "eligible": 407600,
+      "kept": 202087,
+      "calls": 68816,
+      "sparsity": 0.504202649656526
+    },
+    "layer/15": {
+      "eligible": 407600,
+      "kept": 200318,
+      "calls": 68816,
+      "sparsity": 0.5085426889106968
+    },
+    "layer/16": {
+      "eligible": 407600,
+      "kept": 192413,
+      "calls": 68816,
+      "sparsity": 0.5279367026496565
+    },
+    "layer/17": {
+      "eligible": 407600,
+      "kept": 170134,
+      "calls": 68816,
+      "sparsity": 0.5825956820412168
+    },
+    "layer/18": {
+      "eligible": 407600,
+      "kept": 175693,
+      "calls": 68816,
+      "sparsity": 0.5689573110893033
+    },
+    "layer/19": {
+      "eligible": 407600,
+      "kept": 172985,
+      "calls": 68816,
+      "sparsity": 0.5756010794896957
+    },
+    "length/lt512": {
+      "eligible": 4969280,
+      "kept": 2337132,
+      "calls": 857600,
+      "sparsity": 0.5296839783630627
+    },
+    "phase/history": {
+      "eligible": 628160,
+      "kept": 265567,
+      "calls": 93760,
+      "sparsity": 0.5772303234844626
+    },
+    "length/lt1024": {
+      "eligible": 2240000,
+      "kept": 656259,
+      "calls": 230400,
+      "sparsity": 0.7070272321428571
+    }
+  },
+  "humaneval/blasst_cti": {
+    "length/lt256": {
+      "eligible": 1000640,
+      "kept": 724556,
+      "calls": 306560,
+      "sparsity": 0.27590741925167894
+    },
+    "phase/first": {
+      "eligible": 2900800,
+      "kept": 1465163,
+      "calls": 494720,
+      "sparsity": 0.4949107142857143
+    },
+    "layer/00": {
+      "eligible": 461344,
+      "kept": 205369,
+      "calls": 74624,
+      "sparsity": 0.5548462752306305
+    },
+    "head/00": {
+      "eligible": 576680,
+      "kept": 297168,
+      "calls": 93280,
+      "sparsity": 0.4846916834292849
+    },
+    "head/01": {
+      "eligible": 576680,
+      "kept": 308745,
+      "calls": 93280,
+      "sparsity": 0.464616425053756
+    },
+    "head/02": {
+      "eligible": 576680,
+      "kept": 305080,
+      "calls": 93280,
+      "sparsity": 0.4709717694388569
+    },
+    "head/03": {
+      "eligible": 576680,
+      "kept": 275801,
+      "calls": 93280,
+      "sparsity": 0.5217434278976208
+    },
+    "head/04": {
+      "eligible": 576680,
+      "kept": 294453,
+      "calls": 93280,
+      "sparsity": 0.48939966705972116
+    },
+    "head/05": {
+      "eligible": 576680,
+      "kept": 284023,
+      "calls": 93280,
+      "sparsity": 0.5074859540819865
+    },
+    "head/06": {
+      "eligible": 576680,
+      "kept": 308057,
+      "calls": 93280,
+      "sparsity": 0.46580946105292365
+    },
+    "head/07": {
+      "eligible": 576680,
+      "kept": 281978,
+      "calls": 93280,
+      "sparsity": 0.5110321148643961
+    },
+    "head/08": {
+      "eligible": 576680,
+      "kept": 282612,
+      "calls": 93280,
+      "sparsity": 0.5099327183186516
+    },
+    "head/09": {
+      "eligible": 576680,
+      "kept": 275161,
+      "calls": 93280,
+      "sparsity": 0.5228532288270791
+    },
+    "head/10": {
+      "eligible": 576680,
+      "kept": 293899,
+      "calls": 93280,
+      "sparsity": 0.4903603384892835
+    },
+    "head/11": {
+      "eligible": 576680,
+      "kept": 267917,
+      "calls": 93280,
+      "sparsity": 0.535414788097385
+    },
+    "head/12": {
+      "eligible": 576680,
+      "kept": 290555,
+      "calls": 93280,
+      "sparsity": 0.496159048345703
+    },
+    "head/13": {
+      "eligible": 576680,
+      "kept": 284376,
+      "calls": 93280,
+      "sparsity": 0.5068738295068322
+    },
+    "head/14": {
+      "eligible": 576680,
+      "kept": 255648,
+      "calls": 93280,
+      "sparsity": 0.5566900187278907
+    },
+    "head/15": {
+      "eligible": 576680,
+      "kept": 298952,
+      "calls": 93280,
+      "sparsity": 0.48159811333841995
+    },
+    "position/0": {
+      "eligible": 2586880,
+      "kept": 1505181,
+      "calls": 93280,
+      "sparsity": 0.41814811665017315
+    },
+    "position/1": {
+      "eligible": 3069120,
+      "kept": 789797,
+      "calls": 93280,
+      "sparsity": 0.7426633693045563
+    },
+    "position/2": {
+      "eligible": 3570880,
+      "kept": 2309447,
+      "calls": 93280,
+      "sparsity": 0.3532555000448069
+    },
+    "phase/held": {
+      "eligible": 5578880,
+      "kept": 2761949,
+      "calls": 889600,
+      "sparsity": 0.5049276915796719
+    },
+    "layer/01": {
+      "eligible": 461344,
+      "kept": 204913,
+      "calls": 74624,
+      "sparsity": 0.5558346916834294
+    },
+    "layer/02": {
+      "eligible": 461344,
+      "kept": 183410,
+      "calls": 74624,
+      "sparsity": 0.6024441631407367
+    },
+    "layer/03": {
+      "eligible": 461344,
+      "kept": 198113,
+      "calls": 74624,
+      "sparsity": 0.570574235277797
+    },
+    "layer/04": {
+      "eligible": 461344,
+      "kept": 174353,
+      "calls": 74624,
+      "sparsity": 0.6220759346604703
+    },
+    "layer/05": {
+      "eligible": 461344,
+      "kept": 198011,
+      "calls": 74624,
+      "sparsity": 0.5707953284317125
+    },
+    "layer/06": {
+      "eligible": 461344,
+      "kept": 247777,
+      "calls": 74624,
+      "sparsity": 0.46292354512034406
+    },
+    "layer/07": {
+      "eligible": 461344,
+      "kept": 192952,
+      "calls": 74624,
+      "sparsity": 0.5817611153499341
+    },
+    "layer/08": {
+      "eligible": 461344,
+      "kept": 278794,
+      "calls": 74624,
+      "sparsity": 0.3956917181105639
+    },
+    "layer/09": {
+      "eligible": 461344,
+      "kept": 291685,
+      "calls": 74624,
+      "sparsity": 0.3677494450995352
+    },
+    "layer/10": {
+      "eligible": 461344,
+      "kept": 247104,
+      "calls": 74624,
+      "sparsity": 0.4643823264201984
+    },
+    "layer/11": {
+      "eligible": 461344,
+      "kept": 280954,
+      "calls": 74624,
+      "sparsity": 0.3910097454394118
+    },
+    "layer/12": {
+      "eligible": 461344,
+      "kept": 259668,
+      "calls": 74624,
+      "sparsity": 0.4371488520496636
+    },
+    "layer/13": {
+      "eligible": 461344,
+      "kept": 278241,
+      "calls": 74624,
+      "sparsity": 0.3968903898175765
+    },
+    "layer/14": {
+      "eligible": 461344,
+      "kept": 253674,
+      "calls": 74624,
+      "sparsity": 0.45014132621211067
+    },
+    "layer/15": {
+      "eligible": 461344,
+      "kept": 244550,
+      "calls": 74624,
+      "sparsity": 0.46991832558784763
+    },
+    "layer/16": {
+      "eligible": 461344,
+      "kept": 229791,
+      "calls": 74624,
+      "sparsity": 0.5019096379274468
+    },
+    "layer/17": {
+      "eligible": 461344,
+      "kept": 199922,
+      "calls": 74624,
+      "sparsity": 0.5666530831657072
+    },
+    "layer/18": {
+      "eligible": 461344,
+      "kept": 236805,
+      "calls": 74624,
+      "sparsity": 0.4867062322258445
+    },
+    "layer/19": {
+      "eligible": 461344,
+      "kept": 198339,
+      "calls": 74624,
+      "sparsity": 0.5700843622112783
+    },
+    "length/lt512": {
+      "eligible": 5304000,
+      "kept": 2749643,
+      "calls": 911360,
+      "sparsity": 0.48159068627450985
+    },
+    "phase/history": {
+      "eligible": 747200,
+      "kept": 377313,
+      "calls": 108160,
+      "sparsity": 0.49503078158458247
+    },
+    "length/lt1024": {
+      "eligible": 2852160,
+      "kept": 1110835,
+      "calls": 270400,
+      "sparsity": 0.6105285117244474
+    },
+    "length/lt2048": {
+      "eligible": 70080,
+      "kept": 19391,
+      "calls": 4160,
+      "sparsity": 0.7233019406392693
+    }
+  },
+  "humaneval/cgate_v2_cti": {
+    "length/lt256": {
+      "eligible": 952000,
+      "kept": 801184,
+      "calls": 292480,
+      "sparsity": 0.15842016806722692
+    },
+    "phase/first": {
+      "eligible": 2773760,
+      "kept": 1496138,
+      "calls": 472000,
+      "sparsity": 0.4606101465159206
+    },
+    "layer/00": {
+      "eligible": 456304,
+      "kept": 204055,
+      "calls": 73008,
+      "sparsity": 0.552809092184158
+    },
+    "head/00": {
+      "eligible": 570380,
+      "kept": 294001,
+      "calls": 91260,
+      "sparsity": 0.4845524036607174
+    },
+    "head/01": {
+      "eligible": 570380,
+      "kept": 311990,
+      "calls": 91260,
+      "sparsity": 0.4530137802868264
+    },
+    "head/02": {
+      "eligible": 570380,
+      "kept": 285372,
+      "calls": 91260,
+      "sparsity": 0.4996809144780673
+    },
+    "head/03": {
+      "eligible": 570380,
+      "kept": 289854,
+      "calls": 91260,
+      "sparsity": 0.491822995196185
+    },
+    "head/04": {
+      "eligible": 570380,
+      "kept": 295162,
+      "calls": 91260,
+      "sparsity": 0.482516918545531
+    },
+    "head/05": {
+      "eligible": 570380,
+      "kept": 281479,
+      "calls": 91260,
+      "sparsity": 0.5065061888565519
+    },
+    "head/06": {
+      "eligible": 570380,
+      "kept": 306327,
+      "calls": 91260,
+      "sparsity": 0.46294224902696446
+    },
+    "head/07": {
+      "eligible": 570380,
+      "kept": 291455,
+      "calls": 91260,
+      "sparsity": 0.48901609453346895
+    },
+    "head/08": {
+      "eligible": 570380,
+      "kept": 284293,
+      "calls": 91260,
+      "sparsity": 0.5015726357866686
+    },
+    "head/09": {
+      "eligible": 570380,
+      "kept": 275924,
+      "calls": 91260,
+      "sparsity": 0.5162453101441145
+    },
+    "head/10": {
+      "eligible": 570380,
+      "kept": 290402,
+      "calls": 91260,
+      "sparsity": 0.49086223219607983
+    },
+    "head/11": {
+      "eligible": 570380,
+      "kept": 281435,
+      "calls": 91260,
+      "sparsity": 0.5065833304113048
+    },
+    "head/12": {
+      "eligible": 570380,
+      "kept": 285737,
+      "calls": 91260,
+      "sparsity": 0.4990409902170483
+    },
+    "head/13": {
+      "eligible": 570380,
+      "kept": 294388,
+      "calls": 91260,
+      "sparsity": 0.48387390862232194
+    },
+    "head/14": {
+      "eligible": 570380,
+      "kept": 270222,
+      "calls": 91260,
+      "sparsity": 0.5262421543532382
+    },
+    "head/15": {
+      "eligible": 570380,
+      "kept": 297726,
+      "calls": 91260,
+      "sparsity": 0.47802166976401694
+    },
+    "position/0": {
+      "eligible": 2574720,
+      "kept": 1598873,
+      "calls": 91260,
+      "sparsity": 0.3790109215759384
+    },
+    "position/1": {
+      "eligible": 3035200,
+      "kept": 816098,
+      "calls": 91260,
+      "sparsity": 0.7311221665788086
+    },
+    "position/2": {
+      "eligible": 3516160,
+      "kept": 2220796,
+      "calls": 91260,
+      "sparsity": 0.3684030305788133
+    },
+    "phase/held": {
+      "eligible": 5577920,
+      "kept": 2802414,
+      "calls": 880000,
+      "sparsity": 0.4975879897883082
+    },
+    "layer/01": {
+      "eligible": 456304,
+      "kept": 180980,
+      "calls": 73008,
+      "sparsity": 0.6033784494547494
+    },
+    "layer/02": {
+      "eligible": 456304,
+      "kept": 189821,
+      "calls": 73008,
+      "sparsity": 0.5840032083873908
+    },
+    "layer/03": {
+      "eligible": 456304,
+      "kept": 200656,
+      "calls": 73008,
+      "sparsity": 0.5602580735649918
+    },
+    "layer/04": {
+      "eligible": 456304,
+      "kept": 186679,
+      "calls": 73008,
+      "sparsity": 0.5908889687576704
+    },
+    "layer/05": {
+      "eligible": 456304,
+      "kept": 213574,
+      "calls": 73008,
+      "sparsity": 0.5319479995792279
+    },
+    "layer/06": {
+      "eligible": 456304,
+      "kept": 261787,
+      "calls": 73008,
+      "sparsity": 0.426288176303517
+    },
+    "layer/07": {
+      "eligible": 456304,
+      "kept": 208215,
+      "calls": 73008,
+      "sparsity": 0.5436923629860795
+    },
+    "layer/08": {
+      "eligible": 456304,
+      "kept": 267810,
+      "calls": 73008,
+      "sparsity": 0.4130886426592798
+    },
+    "layer/09": {
+      "eligible": 456304,
+      "kept": 294323,
+      "calls": 73008,
+      "sparsity": 0.35498483467162245
+    },
+    "layer/10": {
+      "eligible": 456304,
+      "kept": 255867,
+      "calls": 73008,
+      "sparsity": 0.43926198323924404
+    },
+    "layer/11": {
+      "eligible": 456304,
+      "kept": 275658,
+      "calls": 73008,
+      "sparsity": 0.395889582383674
+    },
+    "layer/12": {
+      "eligible": 456304,
+      "kept": 261176,
+      "calls": 73008,
+      "sparsity": 0.4276271959044847
+    },
+    "layer/13": {
+      "eligible": 456304,
+      "kept": 270622,
+      "calls": 73008,
+      "sparsity": 0.40692608436480937
+    },
+    "layer/14": {
+      "eligible": 456304,
+      "kept": 249252,
+      "calls": 73008,
+      "sparsity": 0.4537588975770539
+    },
+    "layer/15": {
+      "eligible": 456304,
+      "kept": 244518,
+      "calls": 73008,
+      "sparsity": 0.46413356008275186
+    },
+    "layer/16": {
+      "eligible": 456304,
+      "kept": 233283,
+      "calls": 73008,
+      "sparsity": 0.4887553034818892
+    },
+    "layer/17": {
+      "eligible": 456304,
+      "kept": 204968,
+      "calls": 73008,
+      "sparsity": 0.5508082331077527
+    },
+    "layer/18": {
+      "eligible": 456304,
+      "kept": 219968,
+      "calls": 73008,
+      "sparsity": 0.5179354114800659
+    },
+    "layer/19": {
+      "eligible": 456304,
+      "kept": 212555,
+      "calls": 73008,
+      "sparsity": 0.5341811599284687
+    },
+    "length/lt512": {
+      "eligible": 5148800,
+      "kept": 2839433,
+      "calls": 883200,
+      "sparsity": 0.44852528744561837
+    },
+    "phase/history": {
+      "eligible": 774400,
+      "kept": 337215,
+      "calls": 108160,
+      "sparsity": 0.5645467458677687
+    },
+    "length/lt1024": {
+      "eligible": 2944640,
+      "kept": 974863,
+      "calls": 279680,
+      "sparsity": 0.6689364404477287
+    },
+    "length/lt2048": {
+      "eligible": 80640,
+      "kept": 20287,
+      "calls": 4800,
+      "sparsity": 0.7484250992063493
+    }
+  },
+  "humaneval/v2_cti_length": {
+    "length/lt256": {
+      "eligible": 1017920,
+      "kept": 733976,
+      "calls": 310400,
+      "sparsity": 0.2789453002200566
+    },
+    "phase/first": {
+      "eligible": 3004480,
+      "kept": 1537400,
+      "calls": 503360,
+      "sparsity": 0.48829747576951754
+    },
+    "layer/00": {
+      "eligible": 489360,
+      "kept": 215592,
+      "calls": 77456,
+      "sparsity": 0.5594409024031388
+    },
+    "head/00": {
+      "eligible": 611700,
+      "kept": 313183,
+      "calls": 96820,
+      "sparsity": 0.48801209743338236
+    },
+    "head/01": {
+      "eligible": 611700,
+      "kept": 332226,
+      "calls": 96820,
+      "sparsity": 0.45688082393330065
+    },
+    "head/02": {
+      "eligible": 611700,
+      "kept": 301681,
+      "calls": 96820,
+      "sparsity": 0.506815432401504
+    },
+    "head/03": {
+      "eligible": 611700,
+      "kept": 307250,
+      "calls": 96820,
+      "sparsity": 0.49771129638711786
+    },
+    "head/04": {
+      "eligible": 611700,
+      "kept": 315767,
+      "calls": 96820,
+      "sparsity": 0.4837878044793199
+    },
+    "head/05": {
+      "eligible": 611700,
+      "kept": 293848,
+      "calls": 96820,
+      "sparsity": 0.5196207291155795
+    },
+    "head/06": {
+      "eligible": 611700,
+      "kept": 326799,
+      "calls": 96820,
+      "sparsity": 0.4657528200098088
+    },
+    "head/07": {
+      "eligible": 611700,
+      "kept": 309609,
+      "calls": 96820,
+      "sparsity": 0.4938548307994115
+    },
+    "head/08": {
+      "eligible": 611700,
+      "kept": 301196,
+      "calls": 96820,
+      "sparsity": 0.5076083047245381
+    },
+    "head/09": {
+      "eligible": 611700,
+      "kept": 296003,
+      "calls": 96820,
+      "sparsity": 0.516097760340036
+    },
+    "head/10": {
+      "eligible": 611700,
+      "kept": 308279,
+      "calls": 96820,
+      "sparsity": 0.4960290992316495
+    },
+    "head/11": {
+      "eligible": 611700,
+      "kept": 299093,
+      "calls": 96820,
+      "sparsity": 0.5110462645087461
+    },
+    "head/12": {
+      "eligible": 611700,
+      "kept": 299519,
+      "calls": 96820,
+      "sparsity": 0.510349844695112
+    },
+    "head/13": {
+      "eligible": 611700,
+      "kept": 315446,
+      "calls": 96820,
+      "sparsity": 0.4843125715219879
+    },
+    "head/14": {
+      "eligible": 611700,
+      "kept": 285453,
+      "calls": 96820,
+      "sparsity": 0.5333447768513977
+    },
+    "head/15": {
+      "eligible": 611700,
+      "kept": 316271,
+      "calls": 96820,
+      "sparsity": 0.48296387117868234
+    },
+    "position/0": {
+      "eligible": 2761280,
+      "kept": 1720724,
+      "calls": 96820,
+      "sparsity": 0.37683827790010427
+    },
+    "position/1": {
+      "eligible": 3261760,
+      "kept": 807948,
+      "calls": 96820,
+      "sparsity": 0.7522969194545276
+    },
+    "position/2": {
+      "eligible": 3764160,
+      "kept": 2392951,
+      "calls": 96820,
+      "sparsity": 0.36428021125563204
+    },
+    "phase/held": {
+      "eligible": 5943680,
+      "kept": 2966442,
+      "calls": 927040,
+      "sparsity": 0.500908191558092
+    },
+    "layer/01": {
+      "eligible": 489360,
+      "kept": 184434,
+      "calls": 77456,
+      "sparsity": 0.6231118195193722
+    },
+    "layer/02": {
+      "eligible": 489360,
+      "kept": 201586,
+      "calls": 77456,
+      "sparsity": 0.5880619584763773
+    },
+    "layer/03": {
+      "eligible": 489360,
+      "kept": 212623,
+      "calls": 77456,
+      "sparsity": 0.5655080104626451
+    },
+    "layer/04": {
+      "eligible": 489360,
+      "kept": 196197,
+      "calls": 77456,
+      "sparsity": 0.599074301128004
+    },
+    "layer/05": {
+      "eligible": 489360,
+      "kept": 221697,
+      "calls": 77456,
+      "sparsity": 0.5469654242275626
+    },
+    "layer/06": {
+      "eligible": 489360,
+      "kept": 279072,
+      "calls": 77456,
+      "sparsity": 0.42972045120156943
+    },
+    "layer/07": {
+      "eligible": 489360,
+      "kept": 220004,
+      "calls": 77456,
+      "sparsity": 0.5504250449566781
+    },
+    "layer/08": {
+      "eligible": 489360,
+      "kept": 288543,
+      "calls": 77456,
+      "sparsity": 0.4103666012751349
+    },
+    "layer/09": {
+      "eligible": 489360,
+      "kept": 317833,
+      "calls": 77456,
+      "sparsity": 0.3505129148275299
+    },
+    "layer/10": {
+      "eligible": 489360,
+      "kept": 272403,
+      "calls": 77456,
+      "sparsity": 0.44334845512506127
+    },
+    "layer/11": {
+      "eligible": 489360,
+      "kept": 296605,
+      "calls": 77456,
+      "sparsity": 0.3938920222331208
+    },
+    "layer/12": {
+      "eligible": 489360,
+      "kept": 278450,
+      "calls": 77456,
+      "sparsity": 0.4309914991008664
+    },
+    "layer/13": {
+      "eligible": 489360,
+      "kept": 290690,
+      "calls": 77456,
+      "sparsity": 0.40597923818865456
+    },
+    "layer/14": {
+      "eligible": 489360,
+      "kept": 266226,
+      "calls": 77456,
+      "sparsity": 0.45597106424718004
+    },
+    "layer/15": {
+      "eligible": 489360,
+      "kept": 261986,
+      "calls": 77456,
+      "sparsity": 0.4646354422102338
+    },
+    "layer/16": {
+      "eligible": 489360,
+      "kept": 249285,
+      "calls": 77456,
+      "sparsity": 0.4905897498773909
+    },
+    "layer/17": {
+      "eligible": 489360,
+      "kept": 216254,
+      "calls": 77456,
+      "sparsity": 0.558088115089096
+    },
+    "layer/18": {
+      "eligible": 489360,
+      "kept": 230228,
+      "calls": 77456,
+      "sparsity": 0.5295324505476541
+    },
+    "layer/19": {
+      "eligible": 489360,
+      "kept": 221915,
+      "calls": 77456,
+      "sparsity": 0.546519944417198
+    },
+    "length/lt512": {
+      "eligible": 5113280,
+      "kept": 2702908,
+      "calls": 884480,
+      "sparsity": 0.471394486513549
+    },
+    "phase/history": {
+      "eligible": 839040,
+      "kept": 417781,
+      "calls": 118720,
+      "sparsity": 0.5020726067887109
+    },
+    "length/lt1024": {
+      "eligible": 3581440,
+      "kept": 1458386,
+      "calls": 349760,
+      "sparsity": 0.5927934015368119
+    },
+    "length/lt2048": {
+      "eligible": 74560,
+      "kept": 26353,
+      "calls": 4480,
+      "sparsity": 0.6465531115879828
+    }
+  },
+  "humaneval/v2_cti_retained": {
+    "length/lt256": {
+      "eligible": 935360,
+      "kept": 778938,
+      "calls": 287040,
+      "sparsity": 0.16723186794389322
+    },
+    "phase/first": {
+      "eligible": 3026560,
+      "kept": 1556026,
+      "calls": 494720,
+      "sparsity": 0.48587637449777965
+    },
+    "layer/00": {
+      "eligible": 506192,
+      "kept": 222694,
+      "calls": 76096,
+      "sparsity": 0.560060214306034
+    },
+    "head/00": {
+      "eligible": 632740,
+      "kept": 312399,
+      "calls": 95120,
+      "sparsity": 0.5062758795081708
+    },
+    "head/01": {
+      "eligible": 632740,
+      "kept": 332435,
+      "calls": 95120,
+      "sparsity": 0.47461042450295543
+    },
+    "head/02": {
+      "eligible": 632740,
+      "kept": 304365,
+      "calls": 95120,
+      "sparsity": 0.518973037898663
+    },
+    "head/03": {
+      "eligible": 632740,
+      "kept": 307367,
+      "calls": 95120,
+      "sparsity": 0.5142285931030123
+    },
+    "head/04": {
+      "eligible": 632740,
+      "kept": 313407,
+      "calls": 95120,
+      "sparsity": 0.5046828081044347
+    },
+    "head/05": {
+      "eligible": 632740,
+      "kept": 298737,
+      "calls": 95120,
+      "sparsity": 0.5278676865695231
+    },
+    "head/06": {
+      "eligible": 632740,
+      "kept": 325595,
+      "calls": 95120,
+      "sparsity": 0.48542055188545064
+    },
+    "head/07": {
+      "eligible": 632740,
+      "kept": 310036,
+      "calls": 95120,
+      "sparsity": 0.5100104308246673
+    },
+    "head/08": {
+      "eligible": 632740,
+      "kept": 302204,
+      "calls": 95120,
+      "sparsity": 0.5223883427632203
+    },
+    "head/09": {
+      "eligible": 632740,
+      "kept": 294546,
+      "calls": 95120,
+      "sparsity": 0.5344912602332712
+    },
+    "head/10": {
+      "eligible": 632740,
+      "kept": 307622,
+      "calls": 95120,
+      "sparsity": 0.5138255839681386
+    },
+    "head/11": {
+      "eligible": 632740,
+      "kept": 299547,
+      "calls": 95120,
+      "sparsity": 0.5265875399058064
+    },
+    "head/12": {
+      "eligible": 632740,
+      "kept": 302789,
+      "calls": 95120,
+      "sparsity": 0.5214637923949805
+    },
+    "head/13": {
+      "eligible": 632740,
+      "kept": 313829,
+      "calls": 95120,
+      "sparsity": 0.5040158674969182
+    },
+    "head/14": {
+      "eligible": 632740,
+      "kept": 287108,
+      "calls": 95120,
+      "sparsity": 0.5462464835477447
+    },
+    "head/15": {
+      "eligible": 632740,
+      "kept": 319545,
+      "calls": 95120,
+      "sparsity": 0.4949821411638272
+    },
+    "position/0": {
+      "eligible": 2888960,
+      "kept": 1683371,
+      "calls": 95120,
+      "sparsity": 0.41730899700930435
+    },
+    "position/1": {
+      "eligible": 3366080,
+      "kept": 839499,
+      "calls": 95120,
+      "sparsity": 0.7506004016541497
+    },
+    "position/2": {
+      "eligible": 3868800,
+      "kept": 2408661,
+      "calls": 95120,
+      "sparsity": 0.3774139267990074
+    },
+    "phase/held": {
+      "eligible": 6171520,
+      "kept": 2964777,
+      "calls": 911680,
+      "sparsity": 0.5196034364305714
+    },
+    "layer/01": {
+      "eligible": 506192,
+      "kept": 197581,
+      "calls": 76096,
+      "sparsity": 0.6096718241299743
+    },
+    "layer/02": {
+      "eligible": 506192,
+      "kept": 203871,
+      "calls": 76096,
+      "sparsity": 0.5972457091380345
+    },
+    "layer/03": {
+      "eligible": 506192,
+      "kept": 213049,
+      "calls": 76096,
+      "sparsity": 0.5791142491386667
+    },
+    "layer/04": {
+      "eligible": 506192,
+      "kept": 198314,
+      "calls": 76096,
+      "sparsity": 0.6082237569933938
+    },
+    "layer/05": {
+      "eligible": 506192,
+      "kept": 225841,
+      "calls": 76096,
+      "sparsity": 0.5538432057401144
+    },
+    "layer/06": {
+      "eligible": 506192,
+      "kept": 278077,
+      "calls": 76096,
+      "sparsity": 0.45064916079274264
+    },
+    "layer/07": {
+      "eligible": 506192,
+      "kept": 220266,
+      "calls": 76096,
+      "sparsity": 0.5648568132250213
+    },
+    "layer/08": {
+      "eligible": 506192,
+      "kept": 285810,
+      "calls": 76096,
+      "sparsity": 0.43537234883206377
+    },
+    "layer/09": {
+      "eligible": 506192,
+      "kept": 316536,
+      "calls": 76096,
+      "sparsity": 0.3746720611941714
+    },
+    "layer/10": {
+      "eligible": 506192,
+      "kept": 271757,
+      "calls": 76096,
+      "sparsity": 0.46313454183392866
+    },
+    "layer/11": {
+      "eligible": 506192,
+      "kept": 295572,
+      "calls": 76096,
+      "sparsity": 0.41608717640737114
+    },
+    "layer/12": {
+      "eligible": 506192,
+      "kept": 277681,
+      "calls": 76096,
+      "sparsity": 0.4514314726427917
+    },
+    "layer/13": {
+      "eligible": 506192,
+      "kept": 287289,
+      "calls": 76096,
+      "sparsity": 0.4324505326042293
+    },
+    "layer/14": {
+      "eligible": 506192,
+      "kept": 264716,
+      "calls": 76096,
+      "sparsity": 0.4770442835919967
+    },
+    "layer/15": {
+      "eligible": 506192,
+      "kept": 259317,
+      "calls": 76096,
+      "sparsity": 0.48771019692132633
+    },
+    "layer/16": {
+      "eligible": 506192,
+      "kept": 245705,
+      "calls": 76096,
+      "sparsity": 0.514601178999273
+    },
+    "layer/17": {
+      "eligible": 506192,
+      "kept": 215043,
+      "calls": 76096,
+      "sparsity": 0.5751750323987737
+    },
+    "layer/18": {
+      "eligible": 506192,
+      "kept": 230207,
+      "calls": 76096,
+      "sparsity": 0.5452180200398268
+    },
+    "layer/19": {
+      "eligible": 506192,
+      "kept": 222205,
+      "calls": 76096,
+      "sparsity": 0.561026250908746
+    },
+    "length/lt512": {
+      "eligible": 5002560,
+      "kept": 2771674,
+      "calls": 863680,
+      "sparsity": 0.4459488741764217
+    },
+    "phase/history": {
+      "eligible": 925760,
+      "kept": 410728,
+      "calls": 115520,
+      "sparsity": 0.5563342550985136
+    },
+    "length/lt1024": {
+      "eligible": 3707200,
+      "kept": 1266869,
+      "calls": 344640,
+      "sparsity": 0.6582679650410013
+    },
+    "length/lt2048": {
+      "eligible": 478720,
+      "kept": 114050,
+      "calls": 26560,
+      "sparsity": 0.7617605280748663
+    }
+  },
+  "humaneval/blasst_cti_value": {
+    "length/lt256": {
+      "eligible": 988480,
+      "kept": 733750,
+      "calls": 303040,
+      "sparsity": 0.25769868889608283
+    },
+    "phase/first": {
+      "eligible": 2961280,
+      "kept": 1537926,
+      "calls": 496640,
+      "sparsity": 0.48065498703263454
+    },
+    "layer/00": {
+      "eligible": 489968,
+      "kept": 231641,
+      "calls": 76704,
+      "sparsity": 0.5272323906867387
+    },
+    "head/00": {
+      "eligible": 612460,
+      "kept": 320958,
+      "calls": 95880,
+      "sparsity": 0.4759527152793652
+    },
+    "head/01": {
+      "eligible": 612460,
+      "kept": 337807,
+      "calls": 95880,
+      "sparsity": 0.44844234725533094
+    },
+    "head/02": {
+      "eligible": 612460,
+      "kept": 327090,
+      "calls": 95880,
+      "sparsity": 0.46594063285765597
+    },
+    "head/03": {
+      "eligible": 612460,
+      "kept": 301111,
+      "calls": 95880,
+      "sparsity": 0.5083580968553048
+    },
+    "head/04": {
+      "eligible": 612460,
+      "kept": 318383,
+      "calls": 95880,
+      "sparsity": 0.4801570714822192
+    },
+    "head/05": {
+      "eligible": 612460,
+      "kept": 305981,
+      "calls": 95880,
+      "sparsity": 0.5004065571629168
+    },
+    "head/06": {
+      "eligible": 612460,
+      "kept": 335149,
+      "calls": 95880,
+      "sparsity": 0.45278222251249056
+    },
+    "head/07": {
+      "eligible": 612460,
+      "kept": 305241,
+      "calls": 95880,
+      "sparsity": 0.501614799333834
+    },
+    "head/08": {
+      "eligible": 612460,
+      "kept": 310343,
+      "calls": 95880,
+      "sparsity": 0.4932844593932665
+    },
+    "head/09": {
+      "eligible": 612460,
+      "kept": 295718,
+      "calls": 95880,
+      "sparsity": 0.5171635698657872
+    },
+    "head/10": {
+      "eligible": 612460,
+      "kept": 318478,
+      "calls": 95880,
+      "sparsity": 0.4800019593116285
+    },
+    "head/11": {
+      "eligible": 612460,
+      "kept": 295114,
+      "calls": 95880,
+      "sparsity": 0.5181497567188061
+    },
+    "head/12": {
+      "eligible": 612460,
+      "kept": 312630,
+      "calls": 95880,
+      "sparsity": 0.4895503379812559
+    },
+    "head/13": {
+      "eligible": 612460,
+      "kept": 312129,
+      "calls": 95880,
+      "sparsity": 0.4903683505861607
+    },
+    "head/14": {
+      "eligible": 612460,
+      "kept": 275936,
+      "calls": 95880,
+      "sparsity": 0.5494628220618489
+    },
+    "head/15": {
+      "eligible": 612460,
+      "kept": 325205,
+      "calls": 95880,
+      "sparsity": 0.4690183848741142
+    },
+    "position/0": {
+      "eligible": 2778560,
+      "kept": 1632027,
+      "calls": 95880,
+      "sparsity": 0.4126356817920074
+    },
+    "position/1": {
+      "eligible": 3257280,
+      "kept": 889248,
+      "calls": 95880,
+      "sparsity": 0.7269967580312409
+    },
+    "position/2": {
+      "eligible": 3763520,
+      "kept": 2475998,
+      "calls": 95880,
+      "sparsity": 0.3421057945752912
+    },
+    "phase/held": {
+      "eligible": 5965120,
+      "kept": 3019377,
+      "calls": 919360,
+      "sparsity": 0.4938279531677485
+    },
+    "layer/01": {
+      "eligible": 489968,
+      "kept": 223800,
+      "calls": 76704,
+      "sparsity": 0.5432354766025536
+    },
+    "layer/02": {
+      "eligible": 489968,
+      "kept": 193143,
+      "calls": 76704,
+      "sparsity": 0.6058048688893969
+    },
+    "layer/03": {
+      "eligible": 489968,
+      "kept": 209082,
+      "calls": 76704,
+      "sparsity": 0.5732741730072168
+    },
+    "layer/04": {
+      "eligible": 489968,
+      "kept": 183757,
+      "calls": 76704,
+      "sparsity": 0.6249612219573524
+    },
+    "layer/05": {
+      "eligible": 489968,
+      "kept": 211026,
+      "calls": 76704,
+      "sparsity": 0.5693065669594749
+    },
+    "layer/06": {
+      "eligible": 489968,
+      "kept": 268841,
+      "calls": 76704,
+      "sparsity": 0.45130906508180124
+    },
+    "layer/07": {
+      "eligible": 489968,
+      "kept": 205198,
+      "calls": 76704,
+      "sparsity": 0.5812012213042484
+    },
+    "layer/08": {
+      "eligible": 489968,
+      "kept": 300562,
+      "calls": 76704,
+      "sparsity": 0.3865681024066878
+    },
+    "layer/09": {
+      "eligible": 489968,
+      "kept": 324397,
+      "calls": 76704,
+      "sparsity": 0.33792206837997585
+    },
+    "layer/10": {
+      "eligible": 489968,
+      "kept": 266156,
+      "calls": 76704,
+      "sparsity": 0.45678901479280276
+    },
+    "layer/11": {
+      "eligible": 489968,
+      "kept": 307721,
+      "calls": 76704,
+      "sparsity": 0.37195694412696334
+    },
+    "layer/12": {
+      "eligible": 489968,
+      "kept": 283892,
+      "calls": 76704,
+      "sparsity": 0.4205907324559971
+    },
+    "layer/13": {
+      "eligible": 489968,
+      "kept": 303571,
+      "calls": 76704,
+      "sparsity": 0.3804268850210626
+    },
+    "layer/14": {
+      "eligible": 489968,
+      "kept": 275090,
+      "calls": 76704,
+      "sparsity": 0.43855517094993957
+    },
+    "layer/15": {
+      "eligible": 489968,
+      "kept": 266778,
+      "calls": 76704,
+      "sparsity": 0.4555195441334944
+    },
+    "layer/16": {
+      "eligible": 489968,
+      "kept": 249586,
+      "calls": 76704,
+      "sparsity": 0.49060754988080857
+    },
+    "layer/17": {
+      "eligible": 489968,
+      "kept": 218212,
+      "calls": 76704,
+      "sparsity": 0.5546403030401985
+    },
+    "layer/18": {
+      "eligible": 489968,
+      "kept": 255650,
+      "calls": 76704,
+      "sparsity": 0.47823123142735857
+    },
+    "layer/19": {
+      "eligible": 489968,
+      "kept": 219170,
+      "calls": 76704,
+      "sparsity": 0.5526850733109101
+    },
+    "length/lt512": {
+      "eligible": 5210880,
+      "kept": 2789876,
+      "calls": 900480,
+      "sparsity": 0.46460559444853844
+    },
+    "phase/history": {
+      "eligible": 872960,
+      "kept": 439970,
+      "calls": 118080,
+      "sparsity": 0.49600210777126097
+    },
+    "length/lt1024": {
+      "eligible": 3339520,
+      "kept": 1380995,
+      "calls": 315520,
+      "sparsity": 0.5864690135109237
+    },
+    "length/lt2048": {
+      "eligible": 260480,
+      "kept": 92652,
+      "calls": 15040,
+      "sparsity": 0.6443028255528256
+    }
+  },
+  "humaneval/cgate_v2_cti_early2": {
+    "length/lt256": {
+      "eligible": 944000,
+      "kept": 788852,
+      "calls": 289600,
+      "sparsity": 0.16435169491525425
+    },
+    "phase/first": {
+      "eligible": 2776320,
+      "kept": 1463991,
+      "calls": 479040,
+      "sparsity": 0.472686505878285
+    },
+    "layer/00": {
+      "eligible": 449104,
+      "kept": 187897,
+      "calls": 72256,
+      "sparsity": 0.5816180661940219
+    },
+    "head/00": {
+      "eligible": 561380,
+      "kept": 285908,
+      "calls": 90320,
+      "sparsity": 0.4907050482738965
+    },
+    "head/01": {
+      "eligible": 561380,
+      "kept": 306897,
+      "calls": 90320,
+      "sparsity": 0.45331682639210513
+    },
+    "head/02": {
+      "eligible": 561380,
+      "kept": 276777,
+      "calls": 90320,
+      "sparsity": 0.5069703231322812
+    },
+    "head/03": {
+      "eligible": 561380,
+      "kept": 282877,
+      "calls": 90320,
+      "sparsity": 0.4961042431151804
+    },
+    "head/04": {
+      "eligible": 561380,
+      "kept": 288180,
+      "calls": 90320,
+      "sparsity": 0.4866578787986747
+    },
+    "head/05": {
+      "eligible": 561380,
+      "kept": 269658,
+      "calls": 90320,
+      "sparsity": 0.5196515729096156
+    },
+    "head/06": {
+      "eligible": 561380,
+      "kept": 296002,
+      "calls": 90320,
+      "sparsity": 0.47272435783248423
+    },
+    "head/07": {
+      "eligible": 561380,
+      "kept": 284784,
+      "calls": 90320,
+      "sparsity": 0.49270725711639174
+    },
+    "head/08": {
+      "eligible": 561380,
+      "kept": 271885,
+      "calls": 90320,
+      "sparsity": 0.5156845630410773
+    },
+    "head/09": {
+      "eligible": 561380,
+      "kept": 279200,
+      "calls": 90320,
+      "sparsity": 0.5026541736435213
+    },
+    "head/10": {
+      "eligible": 561380,
+      "kept": 277841,
+      "calls": 90320,
+      "sparsity": 0.5050749937653639
+    },
+    "head/11": {
+      "eligible": 561380,
+      "kept": 275955,
+      "calls": 90320,
+      "sparsity": 0.5084345719477004
+    },
+    "head/12": {
+      "eligible": 561380,
+      "kept": 276958,
+      "calls": 90320,
+      "sparsity": 0.5066479033809541
+    },
+    "head/13": {
+      "eligible": 561380,
+      "kept": 289698,
+      "calls": 90320,
+      "sparsity": 0.4839538280665503
+    },
+    "head/14": {
+      "eligible": 561380,
+      "kept": 268174,
+      "calls": 90320,
+      "sparsity": 0.5222950586055791
+    },
+    "head/15": {
+      "eligible": 561380,
+      "kept": 293656,
+      "calls": 90320,
+      "sparsity": 0.4769033453275856
+    },
+    "position/0": {
+      "eligible": 2535680,
+      "kept": 1579839,
+      "calls": 90320,
+      "sparsity": 0.37695647715800096
+    },
+    "position/1": {
+      "eligible": 2995520,
+      "kept": 788080,
+      "calls": 90320,
+      "sparsity": 0.7369137912616173
+    },
+    "position/2": {
+      "eligible": 3450880,
+      "kept": 2156531,
+      "calls": 90320,
+      "sparsity": 0.3750779511313056
+    },
+    "layer/01": {
+      "eligible": 449104,
+      "kept": 174188,
+      "calls": 72256,
+      "sparsity": 0.6121432897502583
+    },
+    "layer/02": {
+      "eligible": 449104,
+      "kept": 204396,
+      "calls": 72256,
+      "sparsity": 0.5448804731198119
+    },
+    "layer/03": {
+      "eligible": 449104,
+      "kept": 202654,
+      "calls": 72256,
+      "sparsity": 0.5487593074209982
+    },
+    "layer/04": {
+      "eligible": 449104,
+      "kept": 192412,
+      "calls": 72256,
+      "sparsity": 0.5715647155224626
+    },
+    "layer/05": {
+      "eligible": 449104,
+      "kept": 212499,
+      "calls": 72256,
+      "sparsity": 0.526837881648794
+    },
+    "layer/06": {
+      "eligible": 449104,
+      "kept": 262846,
+      "calls": 72256,
+      "sparsity": 0.41473244504613627
+    },
+    "layer/07": {
+      "eligible": 449104,
+      "kept": 205202,
+      "calls": 72256,
+      "sparsity": 0.5430857885923973
+    },
+    "layer/08": {
+      "eligible": 449104,
+      "kept": 264075,
+      "calls": 72256,
+      "sparsity": 0.41199588514019025
+    },
+    "layer/09": {
+      "eligible": 449104,
+      "kept": 293443,
+      "calls": 72256,
+      "sparsity": 0.3466034593323596
+    },
+    "layer/10": {
+      "eligible": 449104,
+      "kept": 251591,
+      "calls": 72256,
+      "sparsity": 0.4397934554134454
+    },
+    "layer/11": {
+      "eligible": 449104,
+      "kept": 268610,
+      "calls": 72256,
+      "sparsity": 0.4018980013538067
+    },
+    "layer/12": {
+      "eligible": 449104,
+      "kept": 251687,
+      "calls": 72256,
+      "sparsity": 0.43957969646228934
+    },
+    "layer/13": {
+      "eligible": 449104,
+      "kept": 259159,
+      "calls": 72256,
+      "sparsity": 0.4229421247639745
+    },
+    "layer/14": {
+      "eligible": 449104,
+      "kept": 237654,
+      "calls": 72256,
+      "sparsity": 0.47082635647867754
+    },
+    "layer/15": {
+      "eligible": 449104,
+      "kept": 235362,
+      "calls": 72256,
+      "sparsity": 0.475929851437529
+    },
+    "layer/16": {
+      "eligible": 449104,
+      "kept": 219164,
+      "calls": 72256,
+      "sparsity": 0.511997221133635
+    },
+    "layer/17": {
+      "eligible": 449104,
+      "kept": 195331,
+      "calls": 72256,
+      "sparsity": 0.565065107413873
+    },
+    "layer/18": {
+      "eligible": 449104,
+      "kept": 203314,
+      "calls": 72256,
+      "sparsity": 0.5472897146318002
+    },
+    "layer/19": {
+      "eligible": 449104,
+      "kept": 202966,
+      "calls": 72256,
+      "sparsity": 0.548064590829741
+    },
+    "phase/history": {
+      "eligible": 3379200,
+      "kept": 1786934,
+      "calls": 560000,
+      "sparsity": 0.47119614109848484
+    },
+    "length/lt512": {
+      "eligible": 5162240,
+      "kept": 2809746,
+      "calls": 889280,
+      "sparsity": 0.4557118615174808
+    },
+    "phase/held": {
+      "eligible": 2826560,
+      "kept": 1273525,
+      "calls": 406080,
+      "sparsity": 0.5494434931506849
+    },
+    "length/lt1024": {
+      "eligible": 2738560,
+      "kept": 895599,
+      "calls": 258240,
+      "sparsity": 0.6729671798317364
+    },
+    "length/lt2048": {
+      "eligible": 137280,
+      "kept": 30253,
+      "calls": 8000,
+      "sparsity": 0.7796255827505827
+    }
+  },
+  "aime26/dense_flash": {},
+  "aime26/allkept_fa4": {},
+  "aime26/v2_cti": {
+    "length/lt256": {
+      "eligible": 1662720,
+      "kept": 1657875,
+      "calls": 501120,
+      "sparsity": 0.0029139001154734334
+    },
+    "phase/first": {
+      "eligible": 496420480,
+      "kept": 167833888,
+      "calls": 5805440,
+      "sparsity": 0.6619118373198463
+    },
+    "layer/00": {
+      "eligible": 105211488,
+      "kept": 44814180,
+      "calls": 1728192,
+      "sparsity": 0.5740562095272334
+    },
+    "head/00": {
+      "eligible": 131514360,
+      "kept": 52578517,
+      "calls": 2160240,
+      "sparsity": 0.6002070268220139
+    },
+    "head/01": {
+      "eligible": 131514360,
+      "kept": 61138389,
+      "calls": 2160240,
+      "sparsity": 0.5351200507686005
+    },
+    "head/02": {
+      "eligible": 131514360,
+      "kept": 54589021,
+      "calls": 2160240,
+      "sparsity": 0.5849196924199
+    },
+    "head/03": {
+      "eligible": 131514360,
+      "kept": 54822920,
+      "calls": 2160240,
+      "sparsity": 0.5831411870156232
+    },
+    "head/04": {
+      "eligible": 131514360,
+      "kept": 58810939,
+      "calls": 2160240,
+      "sparsity": 0.5528173577394895
+    },
+    "head/05": {
+      "eligible": 131514360,
+      "kept": 56674816,
+      "calls": 2160240,
+      "sparsity": 0.5690598654017706
+    },
+    "head/06": {
+      "eligible": 131514360,
+      "kept": 57499161,
+      "calls": 2160240,
+      "sparsity": 0.5627917666177291
+    },
+    "head/07": {
+      "eligible": 131514360,
+      "kept": 52093249,
+      "calls": 2160240,
+      "sparsity": 0.6038968748355693
+    },
+    "head/08": {
+      "eligible": 131514360,
+      "kept": 56467465,
+      "calls": 2160240,
+      "sparsity": 0.5706365069183319
+    },
+    "head/09": {
+      "eligible": 131514360,
+      "kept": 62244963,
+      "calls": 2160240,
+      "sparsity": 0.5267059581934627
+    },
+    "head/10": {
+      "eligible": 131514360,
+      "kept": 59292991,
+      "calls": 2160240,
+      "sparsity": 0.5491519633293277
+    },
+    "head/11": {
+      "eligible": 131514360,
+      "kept": 63403972,
+      "calls": 2160240,
+      "sparsity": 0.5178931639100095
+    },
+    "head/12": {
+      "eligible": 131514360,
+      "kept": 51077788,
+      "calls": 2160240,
+      "sparsity": 0.6116181685406825
+    },
+    "head/13": {
+      "eligible": 131514360,
+      "kept": 59461990,
+      "calls": 2160240,
+      "sparsity": 0.5478669401577136
+    },
+    "head/14": {
+      "eligible": 131514360,
+      "kept": 50086134,
+      "calls": 2160240,
+      "sparsity": 0.6191584401885848
+    },
+    "head/15": {
+      "eligible": 131514360,
+      "kept": 55597804,
+      "calls": 2160240,
+      "sparsity": 0.5772491764397439
+    },
+    "position/0": {
+      "eligible": 689806400,
+      "kept": 286425611,
+      "calls": 2160240,
+      "sparsity": 0.584773914825957
+    },
+    "position/1": {
+      "eligible": 701383360,
+      "kept": 242084292,
+      "calls": 2160240,
+      "sparsity": 0.654847397577268
+    },
+    "position/2": {
+      "eligible": 713040000,
+      "kept": 377330216,
+      "calls": 2160240,
+      "sparsity": 0.47081479860877373
+    },
+    "phase/held": {
+      "eligible": 1344153600,
+      "kept": 597580615,
+      "calls": 23286720,
+      "sparsity": 0.5554223750916563
+    },
+    "layer/01": {
+      "eligible": 105211488,
+      "kept": 50582802,
+      "calls": 1728192,
+      "sparsity": 0.5192273870321081
+    },
+    "layer/02": {
+      "eligible": 105211488,
+      "kept": 30628621,
+      "calls": 1728192,
+      "sparsity": 0.708885202726151
+    },
+    "layer/03": {
+      "eligible": 105211488,
+      "kept": 32996107,
+      "calls": 1728192,
+      "sparsity": 0.6863830402246569
+    },
+    "layer/04": {
+      "eligible": 105211488,
+      "kept": 26526725,
+      "calls": 1728192,
+      "sparsity": 0.7478723521142482
+    },
+    "layer/05": {
+      "eligible": 105211488,
+      "kept": 35923160,
+      "calls": 1728192,
+      "sparsity": 0.6585623805643733
+    },
+    "layer/06": {
+      "eligible": 105211488,
+      "kept": 55399125,
+      "calls": 1728192,
+      "sparsity": 0.47344984798618184
+    },
+    "layer/07": {
+      "eligible": 105211488,
+      "kept": 24382033,
+      "calls": 1728192,
+      "sparsity": 0.7682569321707531
+    },
+    "layer/08": {
+      "eligible": 105211488,
+      "kept": 54330508,
+      "calls": 1728192,
+      "sparsity": 0.4836066951167918
+    },
+    "layer/09": {
+      "eligible": 105211488,
+      "kept": 66323675,
+      "calls": 1728192,
+      "sparsity": 0.36961565451863965
+    },
+    "layer/10": {
+      "eligible": 105211488,
+      "kept": 42154504,
+      "calls": 1728192,
+      "sparsity": 0.5993355402406246
+    },
+    "layer/11": {
+      "eligible": 105211488,
+      "kept": 53793005,
+      "calls": 1728192,
+      "sparsity": 0.4887154813360305
+    },
+    "layer/12": {
+      "eligible": 105211488,
+      "kept": 54768458,
+      "calls": 1728192,
+      "sparsity": 0.479444126861888
+    },
+    "layer/13": {
+      "eligible": 105211488,
+      "kept": 50936500,
+      "calls": 1728192,
+      "sparsity": 0.5158656058547523
+    },
+    "layer/14": {
+      "eligible": 105211488,
+      "kept": 50718539,
+      "calls": 1728192,
+      "sparsity": 0.5179372522513892
+    },
+    "layer/15": {
+      "eligible": 105211488,
+      "kept": 50226357,
+      "calls": 1728192,
+      "sparsity": 0.5226152775255873
+    },
+    "layer/16": {
+      "eligible": 105211488,
+      "kept": 55688377,
+      "calls": 1728192,
+      "sparsity": 0.4707006044815182
+    },
+    "layer/17": {
+      "eligible": 105211488,
+      "kept": 40778542,
+      "calls": 1728192,
+      "sparsity": 0.6124135987887558
+    },
+    "layer/18": {
+      "eligible": 105211488,
+      "kept": 49414930,
+      "calls": 1728192,
+      "sparsity": 0.5303276197367345
+    },
+    "layer/19": {
+      "eligible": 105211488,
+      "kept": 35453971,
+      "calls": 1728192,
+      "sparsity": 0.6630218650647732
+    },
+    "phase/history": {
+      "eligible": 263655680,
+      "kept": 140425616,
+      "calls": 5471680,
+      "sparsity": 0.4673901354979343
+    },
+    "length/lt512": {
+      "eligible": 12661440,
+      "kept": 12216260,
+      "calls": 2047360,
+      "sparsity": 0.0351602977228499
+    },
+    "length/lt1024": {
+      "eligible": 53210240,
+      "kept": 47038953,
+      "calls": 4487360,
+      "sparsity": 0.1159793115009442
+    },
+    "length/lt2048": {
+      "eligible": 181760640,
+      "kept": 135747521,
+      "calls": 7670080,
+      "sparsity": 0.25315227213108404
+    },
+    "length/lt4096": {
+      "eligible": 422424640,
+      "kept": 245524513,
+      "calls": 9106560,
+      "sparsity": 0.41877322070985257
+    },
+    "length/lt8192": {
+      "eligible": 606478720,
+      "kept": 258394818,
+      "calls": 6949440,
+      "sparsity": 0.5739424822687925
+    },
+    "length/lt16384": {
+      "eligible": 443617280,
+      "kept": 139677011,
+      "calls": 2809280,
+      "sparsity": 0.6851407343735574
+    },
+    "length/ge16384": {
+      "eligible": 382414080,
+      "kept": 65583168,
+      "calls": 992640,
+      "sparsity": 0.8285022141444165
+    }
+  },
+  "aime26/blasst_cti": {
+    "length/lt256": {
+      "eligible": 1691520,
+      "kept": 1443474,
+      "calls": 512640,
+      "sparsity": 0.1466408910329171
+    },
+    "phase/first": {
+      "eligible": 306598400,
+      "kept": 138091383,
+      "calls": 5666240,
+      "sparsity": 0.5496017493894293
+    },
+    "layer/00": {
+      "eligible": 109556192,
+      "kept": 56835700,
+      "calls": 2001008,
+      "sparsity": 0.48121873385303493
+    },
+    "head/00": {
+      "eligible": 136945240,
+      "kept": 62442949,
+      "calls": 2501260,
+      "sparsity": 0.5440297961433344
+    },
+    "head/01": {
+      "eligible": 136945240,
+      "kept": 72944113,
+      "calls": 2501260,
+      "sparsity": 0.46734831382237163
+    },
+    "head/02": {
+      "eligible": 136945240,
+      "kept": 66262696,
+      "calls": 2501260,
+      "sparsity": 0.5161372823181003
+    },
+    "head/03": {
+      "eligible": 136945240,
+      "kept": 62361348,
+      "calls": 2501260,
+      "sparsity": 0.544625662052949
+    },
+    "head/04": {
+      "eligible": 136945240,
+      "kept": 67536547,
+      "calls": 2501260,
+      "sparsity": 0.5068353817920215
+    },
+    "head/05": {
+      "eligible": 136945240,
+      "kept": 69759588,
+      "calls": 2501260,
+      "sparsity": 0.4906023166632152
+    },
+    "head/06": {
+      "eligible": 136945240,
+      "kept": 68167034,
+      "calls": 2501260,
+      "sparsity": 0.502231446671677
+    },
+    "head/07": {
+      "eligible": 136945240,
+      "kept": 60254790,
+      "calls": 2501260,
+      "sparsity": 0.5600081463218437
+    },
+    "head/08": {
+      "eligible": 136945240,
+      "kept": 69138743,
+      "calls": 2501260,
+      "sparsity": 0.495135844078991
+    },
+    "head/09": {
+      "eligible": 136945240,
+      "kept": 75151157,
+      "calls": 2501260,
+      "sparsity": 0.45123206180806286
+    },
+    "head/10": {
+      "eligible": 136945240,
+      "kept": 69560410,
+      "calls": 2501260,
+      "sparsity": 0.4920567520273067
+    },
+    "head/11": {
+      "eligible": 136945240,
+      "kept": 74356682,
+      "calls": 2501260,
+      "sparsity": 0.45703346826804636
+    },
+    "head/12": {
+      "eligible": 136945240,
+      "kept": 61190139,
+      "calls": 2501260,
+      "sparsity": 0.5531780513145255
+    },
+    "head/13": {
+      "eligible": 136945240,
+      "kept": 68477610,
+      "calls": 2501260,
+      "sparsity": 0.4999635620778057
+    },
+    "head/14": {
+      "eligible": 136945240,
+      "kept": 56806863,
+      "calls": 2501260,
+      "sparsity": 0.5851855603013292
+    },
+    "head/15": {
+      "eligible": 136945240,
+      "kept": 68902459,
+      "calls": 2501260,
+      "sparsity": 0.49686123446130726
+    },
+    "position/0": {
+      "eligible": 717085440,
+      "kept": 318642027,
+      "calls": 2501260,
+      "sparsity": 0.5556428715105413
+    },
+    "position/1": {
+      "eligible": 730232640,
+      "kept": 302996611,
+      "calls": 2501260,
+      "sparsity": 0.5850683817694043
+    },
+    "position/2": {
+      "eligible": 743805760,
+      "kept": 451674490,
+      "calls": 2501260,
+      "sparsity": 0.3927520943102135
+    },
+    "phase/held": {
+      "eligible": 1505844800,
+      "kept": 736282438,
+      "calls": 27459520,
+      "sparsity": 0.5110502503312426
+    },
+    "layer/01": {
+      "eligible": 109556192,
+      "kept": 74255919,
+      "calls": 2001008,
+      "sparsity": 0.3222115733997034
+    },
+    "layer/02": {
+      "eligible": 109556192,
+      "kept": 29551121,
+      "calls": 2001008,
+      "sparsity": 0.7302651683986972
+    },
+    "layer/03": {
+      "eligible": 109556192,
+      "kept": 32729604,
+      "calls": 2001008,
+      "sparsity": 0.7012528146286794
+    },
+    "layer/04": {
+      "eligible": 109556192,
+      "kept": 23610919,
+      "calls": 2001008,
+      "sparsity": 0.7844857641638365
+    },
+    "layer/05": {
+      "eligible": 109556192,
+      "kept": 30431457,
+      "calls": 2001008,
+      "sparsity": 0.7222296937812516
+    },
+    "layer/06": {
+      "eligible": 109556192,
+      "kept": 59593785,
+      "calls": 2001008,
+      "sparsity": 0.4560436620506123
+    },
+    "layer/07": {
+      "eligible": 109556192,
+      "kept": 24165366,
+      "calls": 2001008,
+      "sparsity": 0.7794249183104137
+    },
+    "layer/08": {
+      "eligible": 109556192,
+      "kept": 61493746,
+      "calls": 2001008,
+      "sparsity": 0.4387013195931454
+    },
+    "layer/09": {
+      "eligible": 109556192,
+      "kept": 82145527,
+      "calls": 2001008,
+      "sparsity": 0.2501973142695577
+    },
+    "layer/10": {
+      "eligible": 109556192,
+      "kept": 50008756,
+      "calls": 2001008,
+      "sparsity": 0.5435332765125681
+    },
+    "layer/11": {
+      "eligible": 109556192,
+      "kept": 66311679,
+      "calls": 2001008,
+      "sparsity": 0.39472449900412754
+    },
+    "layer/12": {
+      "eligible": 109556192,
+      "kept": 66836835,
+      "calls": 2001008,
+      "sparsity": 0.3899310136664845
+    },
+    "layer/13": {
+      "eligible": 109556192,
+      "kept": 63820204,
+      "calls": 2001008,
+      "sparsity": 0.41746602510609354
+    },
+    "layer/14": {
+      "eligible": 109556192,
+      "kept": 64057014,
+      "calls": 2001008,
+      "sparsity": 0.4153044859390512
+    },
+    "layer/15": {
+      "eligible": 109556192,
+      "kept": 62215892,
+      "calls": 2001008,
+      "sparsity": 0.43210976153680114
+    },
+    "layer/16": {
+      "eligible": 109556192,
+      "kept": 68575772,
+      "calls": 2001008,
+      "sparsity": 0.3740584557740013
+    },
+    "layer/17": {
+      "eligible": 109556192,
+      "kept": 55247459,
+      "calls": 2001008,
+      "sparsity": 0.4957157784381553
+    },
+    "layer/18": {
+      "eligible": 109556192,
+      "kept": 63128907,
+      "calls": 2001008,
+      "sparsity": 0.4237760016339378
+    },
+    "layer/19": {
+      "eligible": 109556192,
+      "kept": 38297466,
+      "calls": 2001008,
+      "sparsity": 0.6504308400934563
+    },
+    "phase/history": {
+      "eligible": 378680640,
+      "kept": 198939307,
+      "calls": 6894400,
+      "sparsity": 0.4746514978954298
+    },
+    "length/lt512": {
+      "eligible": 12821120,
+      "kept": 8864260,
+      "calls": 2097280,
+      "sparsity": 0.30862046373483754
+    },
+    "length/lt1024": {
+      "eligible": 52056960,
+      "kept": 31026614,
+      "calls": 4377600,
+      "sparsity": 0.403987209395247
+    },
+    "length/lt2048": {
+      "eligible": 172382400,
+      "kept": 91969277,
+      "calls": 7254080,
+      "sparsity": 0.46648105026963305
+    },
+    "length/lt4096": {
+      "eligible": 524082560,
+      "kept": 258730619,
+      "calls": 11290240,
+      "sparsity": 0.5063170600448906
+    },
+    "length/lt8192": {
+      "eligible": 1125647680,
+      "kept": 539359125,
+      "calls": 12432960,
+      "sparsity": 0.5208455233523868
+    },
+    "length/lt16384": {
+      "eligible": 302441600,
+      "kept": 141919759,
+      "calls": 2055360,
+      "sparsity": 0.5307531801180789
+    }
+  },
+  "aime26/cgate_v2_cti": {
+    "length/lt256": {
+      "eligible": 1638720,
+      "kept": 1636338,
+      "calls": 496320,
+      "sparsity": 0.0014535735207966693
+    },
+    "phase/first": {
+      "eligible": 333103360,
+      "kept": 183174650,
+      "calls": 5920000,
+      "sparsity": 0.4500966606881419
+    },
+    "layer/00": {
+      "eligible": 114953888,
+      "kept": 62219790,
+      "calls": 2053696,
+      "sparsity": 0.4587413172140815
+    },
+    "head/00": {
+      "eligible": 143692360,
+      "kept": 73881054,
+      "calls": 2567120,
+      "sparsity": 0.4858386764612955
+    },
+    "head/01": {
+      "eligible": 143692360,
+      "kept": 83759442,
+      "calls": 2567120,
+      "sparsity": 0.41709188992372315
+    },
+    "head/02": {
+      "eligible": 143692360,
+      "kept": 77376510,
+      "calls": 2567120,
+      "sparsity": 0.4615127067298498
+    },
+    "head/03": {
+      "eligible": 143692360,
+      "kept": 77463635,
+      "calls": 2567120,
+      "sparsity": 0.4609063766507837
+    },
+    "head/04": {
+      "eligible": 143692360,
+      "kept": 79758814,
+      "calls": 2567120,
+      "sparsity": 0.44493350933897946
+    },
+    "head/05": {
+      "eligible": 143692360,
+      "kept": 80326030,
+      "calls": 2567120,
+      "sparsity": 0.44098607608643914
+    },
+    "head/06": {
+      "eligible": 143692360,
+      "kept": 78171864,
+      "calls": 2567120,
+      "sparsity": 0.4559775899010915
+    },
+    "head/07": {
+      "eligible": 143692360,
+      "kept": 71347553,
+      "calls": 2567120,
+      "sparsity": 0.5034701009851881
+    },
+    "head/08": {
+      "eligible": 143692360,
+      "kept": 78643180,
+      "calls": 2567120,
+      "sparsity": 0.45269755469253903
+    },
+    "head/09": {
+      "eligible": 143692360,
+      "kept": 87308638,
+      "calls": 2567120,
+      "sparsity": 0.39239192675240353
+    },
+    "head/10": {
+      "eligible": 143692360,
+      "kept": 82225410,
+      "calls": 2567120,
+      "sparsity": 0.42776769760062405
+    },
+    "head/11": {
+      "eligible": 143692360,
+      "kept": 88524214,
+      "calls": 2567120,
+      "sparsity": 0.38393235381477486
+    },
+    "head/12": {
+      "eligible": 143692360,
+      "kept": 73421254,
+      "calls": 2567120,
+      "sparsity": 0.4890385682300715
+    },
+    "head/13": {
+      "eligible": 143692360,
+      "kept": 83897804,
+      "calls": 2567120,
+      "sparsity": 0.41612898556332434
+    },
+    "head/14": {
+      "eligible": 143692360,
+      "kept": 72087939,
+      "calls": 2567120,
+      "sparsity": 0.49831752363173654
+    },
+    "head/15": {
+      "eligible": 143692360,
+      "kept": 77886480,
+      "calls": 2567120,
+      "sparsity": 0.4579636662659031
+    },
+    "position/0": {
+      "eligible": 752568640,
+      "kept": 389173656,
+      "calls": 2567120,
+      "sparsity": 0.4828728765524962
+    },
+    "position/1": {
+      "eligible": 766318080,
+      "kept": 356246577,
+      "calls": 2567120,
+      "sparsity": 0.5351191805366252
+    },
+    "position/2": {
+      "eligible": 780191040,
+      "kept": 520659588,
+      "calls": 2567120,
+      "sparsity": 0.3326511568243593
+    },
+    "phase/held": {
+      "eligible": 1575292800,
+      "kept": 868034892,
+      "calls": 28166720,
+      "sparsity": 0.4489691744925134
+    },
+    "layer/01": {
+      "eligible": 114953888,
+      "kept": 75112201,
+      "calls": 2053696,
+      "sparsity": 0.34658842509093735
+    },
+    "layer/02": {
+      "eligible": 114953888,
+      "kept": 46101805,
+      "calls": 2053696,
+      "sparsity": 0.5989539301184836
+    },
+    "layer/03": {
+      "eligible": 114953888,
+      "kept": 48196053,
+      "calls": 2053696,
+      "sparsity": 0.5807357729387979
+    },
+    "layer/04": {
+      "eligible": 114953888,
+      "kept": 39163016,
+      "calls": 2053696,
+      "sparsity": 0.6593154291571243
+    },
+    "layer/05": {
+      "eligible": 114953888,
+      "kept": 51719546,
+      "calls": 2053696,
+      "sparsity": 0.5500844129778368
+    },
+    "layer/06": {
+      "eligible": 114953888,
+      "kept": 76976754,
+      "calls": 2053696,
+      "sparsity": 0.3303684169429746
+    },
+    "layer/07": {
+      "eligible": 114953888,
+      "kept": 33570750,
+      "calls": 2053696,
+      "sparsity": 0.7079633356985715
+    },
+    "layer/08": {
+      "eligible": 114953888,
+      "kept": 71151005,
+      "calls": 2053696,
+      "sparsity": 0.38104742485960974
+    },
+    "layer/09": {
+      "eligible": 114953888,
+      "kept": 87000907,
+      "calls": 2053696,
+      "sparsity": 0.24316690358485304
+    },
+    "layer/10": {
+      "eligible": 114953888,
+      "kept": 57987084,
+      "calls": 2053696,
+      "sparsity": 0.49556222056621524
+    },
+    "layer/11": {
+      "eligible": 114953888,
+      "kept": 73274116,
+      "calls": 2053696,
+      "sparsity": 0.3625781843933804
+    },
+    "layer/12": {
+      "eligible": 114953888,
+      "kept": 75919188,
+      "calls": 2053696,
+      "sparsity": 0.33956833195585345
+    },
+    "layer/13": {
+      "eligible": 114953888,
+      "kept": 69901841,
+      "calls": 2053696,
+      "sparsity": 0.3919140777561173
+    },
+    "layer/14": {
+      "eligible": 114953888,
+      "kept": 71906628,
+      "calls": 2053696,
+      "sparsity": 0.37447415436701015
+    },
+    "layer/15": {
+      "eligible": 114953888,
+      "kept": 68887582,
+      "calls": 2053696,
+      "sparsity": 0.4007372590999271
+    },
+    "layer/16": {
+      "eligible": 114953888,
+      "kept": 75618008,
+      "calls": 2053696,
+      "sparsity": 0.3421883390320821
+    },
+    "layer/17": {
+      "eligible": 114953888,
+      "kept": 60392330,
+      "calls": 2053696,
+      "sparsity": 0.47463864815081336
+    },
+    "layer/18": {
+      "eligible": 114953888,
+      "kept": 69740474,
+      "calls": 2053696,
+      "sparsity": 0.39331783192926895
+    },
+    "layer/19": {
+      "eligible": 114953888,
+      "kept": 51240743,
+      "calls": 2053696,
+      "sparsity": 0.5542495874519703
+    },
+    "phase/history": {
+      "eligible": 390681600,
+      "kept": 214870279,
+      "calls": 6987200,
+      "sparsity": 0.45001177685358107
+    },
+    "length/lt512": {
+      "eligible": 12657600,
+      "kept": 12345431,
+      "calls": 2040000,
+      "sparsity": 0.024662574263683457
+    },
+    "length/lt1024": {
+      "eligible": 54164800,
+      "kept": 49199093,
+      "calls": 4545600,
+      "sparsity": 0.0916777501255428
+    },
+    "length/lt2048": {
+      "eligible": 178521920,
+      "kept": 140861752,
+      "calls": 7485120,
+      "sparsity": 0.21095542777043852
+    },
+    "length/lt4096": {
+      "eligible": 561029120,
+      "kept": 358964166,
+      "calls": 11951040,
+      "sparsity": 0.3601683884073611
+    },
+    "length/lt8192": {
+      "eligible": 1060064640,
+      "kept": 531071275,
+      "calls": 11650560,
+      "sparsity": 0.4990199135403668
+    },
+    "length/lt16384": {
+      "eligible": 431000960,
+      "kept": 172001766,
+      "calls": 2905280,
+      "sparsity": 0.6009248656893943
+    }
+  },
+  "aime26/v2_cti_length": {
+    "length/lt256": {
+      "eligible": 1572480,
+      "kept": 1373844,
+      "calls": 480000,
+      "sparsity": 0.12632020757020757
+    },
+    "phase/first": {
+      "eligible": 482444800,
+      "kept": 225247295,
+      "calls": 7311680,
+      "sparsity": 0.5331128141499297
+    },
+    "layer/00": {
+      "eligible": 169658576,
+      "kept": 86344391,
+      "calls": 2547440,
+      "sparsity": 0.49106969399530975
+    },
+    "head/00": {
+      "eligible": 212073220,
+      "kept": 97563278,
+      "calls": 3184300,
+      "sparsity": 0.53995474770459
+    },
+    "head/01": {
+      "eligible": 212073220,
+      "kept": 113284858,
+      "calls": 3184300,
+      "sparsity": 0.46582195526620473
+    },
+    "head/02": {
+      "eligible": 212073220,
+      "kept": 103024607,
+      "calls": 3184300,
+      "sparsity": 0.5142026560449264
+    },
+    "head/03": {
+      "eligible": 212073220,
+      "kept": 101634064,
+      "calls": 3184300,
+      "sparsity": 0.5207595565342951
+    },
+    "head/04": {
+      "eligible": 212073220,
+      "kept": 107440775,
+      "calls": 3184300,
+      "sparsity": 0.4933788669781125
+    },
+    "head/05": {
+      "eligible": 212073220,
+      "kept": 107329181,
+      "calls": 3184300,
+      "sparsity": 0.4939050720312541
+    },
+    "head/06": {
+      "eligible": 212073220,
+      "kept": 104656147,
+      "calls": 3184300,
+      "sparsity": 0.5065093697356036
+    },
+    "head/07": {
+      "eligible": 212073220,
+      "kept": 95291498,
+      "calls": 3184300,
+      "sparsity": 0.550666991334408
+    },
+    "head/08": {
+      "eligible": 212073220,
+      "kept": 103129586,
+      "calls": 3184300,
+      "sparsity": 0.5137076430489431
+    },
+    "head/09": {
+      "eligible": 212073220,
+      "kept": 119185893,
+      "calls": 3184300,
+      "sparsity": 0.43799649479552394
+    },
+    "head/10": {
+      "eligible": 212073220,
+      "kept": 110164646,
+      "calls": 3184300,
+      "sparsity": 0.48053485489587044
+    },
+    "head/11": {
+      "eligible": 212073220,
+      "kept": 119702153,
+      "calls": 3184300,
+      "sparsity": 0.43556214688492967
+    },
+    "head/12": {
+      "eligible": 212073220,
+      "kept": 95929099,
+      "calls": 3184300,
+      "sparsity": 0.5476604778293082
+    },
+    "head/13": {
+      "eligible": 212073220,
+      "kept": 112400493,
+      "calls": 3184300,
+      "sparsity": 0.4699920480294495
+    },
+    "head/14": {
+      "eligible": 212073220,
+      "kept": 96160569,
+      "calls": 3184300,
+      "sparsity": 0.5465690151731557
+    },
+    "head/15": {
+      "eligible": 212073220,
+      "kept": 105694436,
+      "calls": 3184300,
+      "sparsity": 0.5016134710455191
+    },
+    "position/0": {
+      "eligible": 1114053760,
+      "kept": 520795419,
+      "calls": 3184300,
+      "sparsity": 0.5325221836691256
+    },
+    "position/1": {
+      "eligible": 1131044160,
+      "kept": 454740920,
+      "calls": 3184300,
+      "sparsity": 0.5979459192822321
+    },
+    "position/2": {
+      "eligible": 1148073600,
+      "kept": 717054944,
+      "calls": 3184300,
+      "sparsity": 0.3754277217070404
+    },
+    "phase/held": {
+      "eligible": 2324732160,
+      "kept": 1155933605,
+      "calls": 34897920,
+      "sparsity": 0.5027669746694604
+    },
+    "layer/01": {
+      "eligible": 169658576,
+      "kept": 101036783,
+      "calls": 2547440,
+      "sparsity": 0.40446993378041796
+    },
+    "layer/02": {
+      "eligible": 169658576,
+      "kept": 59360777,
+      "calls": 2547440,
+      "sparsity": 0.6501162605537842
+    },
+    "layer/03": {
+      "eligible": 169658576,
+      "kept": 64128278,
+      "calls": 2547440,
+      "sparsity": 0.6220157005207918
+    },
+    "layer/04": {
+      "eligible": 169658576,
+      "kept": 50520637,
+      "calls": 2547440,
+      "sparsity": 0.7022217314850032
+    },
+    "layer/05": {
+      "eligible": 169658576,
+      "kept": 67334714,
+      "calls": 2547440,
+      "sparsity": 0.603116355285217
+    },
+    "layer/06": {
+      "eligible": 169658576,
+      "kept": 105156144,
+      "calls": 2547440,
+      "sparsity": 0.3801896345045357
+    },
+    "layer/07": {
+      "eligible": 169658576,
+      "kept": 42327209,
+      "calls": 2547440,
+      "sparsity": 0.7505153585634244
+    },
+    "layer/08": {
+      "eligible": 169658576,
+      "kept": 97425799,
+      "calls": 2547440,
+      "sparsity": 0.4257537620733066
+    },
+    "layer/09": {
+      "eligible": 169658576,
+      "kept": 122281428,
+      "calls": 2547440,
+      "sparsity": 0.27924994490110533
+    },
+    "layer/10": {
+      "eligible": 169658576,
+      "kept": 76479386,
+      "calls": 2547440,
+      "sparsity": 0.5492159146732435
+    },
+    "layer/11": {
+      "eligible": 169658576,
+      "kept": 100472290,
+      "calls": 2547440,
+      "sparsity": 0.4077971631684566
+    },
+    "layer/12": {
+      "eligible": 169658576,
+      "kept": 101956315,
+      "calls": 2547440,
+      "sparsity": 0.3990500368221881
+    },
+    "layer/13": {
+      "eligible": 169658576,
+      "kept": 95005980,
+      "calls": 2547440,
+      "sparsity": 0.4400166367068883
+    },
+    "layer/14": {
+      "eligible": 169658576,
+      "kept": 97229313,
+      "calls": 2547440,
+      "sparsity": 0.4269118880262204
+    },
+    "layer/15": {
+      "eligible": 169658576,
+      "kept": 92769280,
+      "calls": 2547440,
+      "sparsity": 0.4532001730345774
+    },
+    "layer/16": {
+      "eligible": 169658576,
+      "kept": 101883405,
+      "calls": 2547440,
+      "sparsity": 0.3994797822657665
+    },
+    "layer/17": {
+      "eligible": 169658576,
+      "kept": 78484690,
+      "calls": 2547440,
+      "sparsity": 0.5373962704956335
+    },
+    "layer/18": {
+      "eligible": 169658576,
+      "kept": 90288802,
+      "calls": 2547440,
+      "sparsity": 0.4678205833815321
+    },
+    "layer/19": {
+      "eligible": 169658576,
+      "kept": 62105662,
+      "calls": 2547440,
+      "sparsity": 0.633937384927715
+    },
+    "phase/history": {
+      "eligible": 585994560,
+      "kept": 311410383,
+      "calls": 8739200,
+      "sparsity": 0.46857803082677085
+    },
+    "length/lt512": {
+      "eligible": 12465600,
+      "kept": 8932853,
+      "calls": 2027840,
+      "sparsity": 0.2833996759080991
+    },
+    "length/lt1024": {
+      "eligible": 55599680,
+      "kept": 34645170,
+      "calls": 4663680,
+      "sparsity": 0.37688184536313873
+    },
+    "length/lt2048": {
+      "eligible": 201535360,
+      "kept": 111016093,
+      "calls": 8443840,
+      "sparsity": 0.4491483132290036
+    },
+    "length/lt4096": {
+      "eligible": 581552960,
+      "kept": 296667657,
+      "calls": 12361280,
+      "sparsity": 0.48986992173507293
+    },
+    "length/lt8192": {
+      "eligible": 1483535040,
+      "kept": 728936225,
+      "calls": 16022400,
+      "sparsity": 0.5086491351090703
+    },
+    "length/lt16384": {
+      "eligible": 1056910400,
+      "kept": 511019441,
+      "calls": 6949760,
+      "sparsity": 0.5164969130779676
+    }
+  },
+  "aime26/v2_cti_retained": {
+    "length/lt256": {
+      "eligible": 1672320,
+      "kept": 1667832,
+      "calls": 504000,
+      "sparsity": 0.002683696900114829
+    },
+    "phase/first": {
+      "eligible": 480366080,
+      "kept": 213116562,
+      "calls": 7262080,
+      "sparsity": 0.5563455229811397
+    },
+    "layer/00": {
+      "eligible": 159933888,
+      "kept": 77072436,
+      "calls": 2474576,
+      "sparsity": 0.5180981531568845
+    },
+    "head/00": {
+      "eligible": 199917360,
+      "kept": 87871965,
+      "calls": 3093220,
+      "sparsity": 0.5604585564755358
+    },
+    "head/01": {
+      "eligible": 199917360,
+      "kept": 101362673,
+      "calls": 3093220,
+      "sparsity": 0.4929771331514181
+    },
+    "head/02": {
+      "eligible": 199917360,
+      "kept": 92421758,
+      "calls": 3093220,
+      "sparsity": 0.5377001877175649
+    },
+    "head/03": {
+      "eligible": 199917360,
+      "kept": 91492959,
+      "calls": 3093220,
+      "sparsity": 0.5423461024095155
+    },
+    "head/04": {
+      "eligible": 199917360,
+      "kept": 96952561,
+      "calls": 3093220,
+      "sparsity": 0.5150368082091521
+    },
+    "head/05": {
+      "eligible": 199917360,
+      "kept": 96209068,
+      "calls": 3093220,
+      "sparsity": 0.518755809900651
+    },
+    "head/06": {
+      "eligible": 199917360,
+      "kept": 94736145,
+      "calls": 3093220,
+      "sparsity": 0.5261234692174807
+    },
+    "head/07": {
+      "eligible": 199917360,
+      "kept": 86281205,
+      "calls": 3093220,
+      "sparsity": 0.568415644344243
+    },
+    "head/08": {
+      "eligible": 199917360,
+      "kept": 93593276,
+      "calls": 3093220,
+      "sparsity": 0.5318401763608723
+    },
+    "head/09": {
+      "eligible": 199917360,
+      "kept": 106356090,
+      "calls": 3093220,
+      "sparsity": 0.4679997274873978
+    },
+    "head/10": {
+      "eligible": 199917360,
+      "kept": 98191701,
+      "calls": 3093220,
+      "sparsity": 0.5088385470876566
+    },
+    "head/11": {
+      "eligible": 199917360,
+      "kept": 106885557,
+      "calls": 3093220,
+      "sparsity": 0.4653512981563982
+    },
+    "head/12": {
+      "eligible": 199917360,
+      "kept": 86535151,
+      "calls": 3093220,
+      "sparsity": 0.567145389474931
+    },
+    "head/13": {
+      "eligible": 199917360,
+      "kept": 100934357,
+      "calls": 3093220,
+      "sparsity": 0.4951195984180663
+    },
+    "head/14": {
+      "eligible": 199917360,
+      "kept": 86045606,
+      "calls": 3093220,
+      "sparsity": 0.5695941262929842
+    },
+    "head/15": {
+      "eligible": 199917360,
+      "kept": 95334544,
+      "calls": 3093220,
+      "sparsity": 0.5231302374140996
+    },
+    "position/0": {
+      "eligible": 1049616000,
+      "kept": 461895063,
+      "calls": 3093220,
+      "sparsity": 0.5599390034069602
+    },
+    "position/1": {
+      "eligible": 1066155840,
+      "kept": 417192889,
+      "calls": 3093220,
+      "sparsity": 0.6086942702485221
+    },
+    "position/2": {
+      "eligible": 1082905920,
+      "kept": 642116664,
+      "calls": 3093220,
+      "sparsity": 0.40704298301370445
+    },
+    "phase/held": {
+      "eligible": 2178375680,
+      "kept": 1033840930,
+      "calls": 33798400,
+      "sparsity": 0.5254074219190695
+    },
+    "layer/01": {
+      "eligible": 159933888,
+      "kept": 88366511,
+      "calls": 2474576,
+      "sparsity": 0.4474810054014319
+    },
+    "layer/02": {
+      "eligible": 159933888,
+      "kept": 53582153,
+      "calls": 2474576,
+      "sparsity": 0.6649731106393162
+    },
+    "layer/03": {
+      "eligible": 159933888,
+      "kept": 57189446,
+      "calls": 2474576,
+      "sparsity": 0.6424182097042498
+    },
+    "layer/04": {
+      "eligible": 159933888,
+      "kept": 46043782,
+      "calls": 2474576,
+      "sparsity": 0.7121074052798617
+    },
+    "layer/05": {
+      "eligible": 159933888,
+      "kept": 60398290,
+      "calls": 2474576,
+      "sparsity": 0.6223546444390822
+    },
+    "layer/06": {
+      "eligible": 159933888,
+      "kept": 94213783,
+      "calls": 2474576,
+      "sparsity": 0.41092044857935295
+    },
+    "layer/07": {
+      "eligible": 159933888,
+      "kept": 39057739,
+      "calls": 2474576,
+      "sparsity": 0.7557882229437203
+    },
+    "layer/08": {
+      "eligible": 159933888,
+      "kept": 87813337,
+      "calls": 2474576,
+      "sparsity": 0.45093977206381675
+    },
+    "layer/09": {
+      "eligible": 159933888,
+      "kept": 109757199,
+      "calls": 2474576,
+      "sparsity": 0.3137339411144685
+    },
+    "layer/10": {
+      "eligible": 159933888,
+      "kept": 68811749,
+      "calls": 2474576,
+      "sparsity": 0.569748788949594
+    },
+    "layer/11": {
+      "eligible": 159933888,
+      "kept": 91048251,
+      "calls": 2474576,
+      "sparsity": 0.4307132019450437
+    },
+    "layer/12": {
+      "eligible": 159933888,
+      "kept": 91607027,
+      "calls": 2474576,
+      "sparsity": 0.42721940830951344
+    },
+    "layer/13": {
+      "eligible": 159933888,
+      "kept": 85043452,
+      "calls": 2474576,
+      "sparsity": 0.4682587094987649
+    },
+    "layer/14": {
+      "eligible": 159933888,
+      "kept": 86384542,
+      "calls": 2474576,
+      "sparsity": 0.4598734322021859
+    },
+    "layer/15": {
+      "eligible": 159933888,
+      "kept": 83270782,
+      "calls": 2474576,
+      "sparsity": 0.4793424768114185
+    },
+    "layer/16": {
+      "eligible": 159933888,
+      "kept": 91431991,
+      "calls": 2474576,
+      "sparsity": 0.42831383552683966
+    },
+    "layer/17": {
+      "eligible": 159933888,
+      "kept": 71050403,
+      "calls": 2474576,
+      "sparsity": 0.5557514177358085
+    },
+    "layer/18": {
+      "eligible": 159933888,
+      "kept": 81714168,
+      "calls": 2474576,
+      "sparsity": 0.4890753359288058
+    },
+    "layer/19": {
+      "eligible": 159933888,
+      "kept": 57347575,
+      "calls": 2474576,
+      "sparsity": 0.6414294949172998
+    },
+    "phase/history": {
+      "eligible": 539936000,
+      "kept": 274247124,
+      "calls": 8431040,
+      "sparsity": 0.492074757008238
+    },
+    "length/lt512": {
+      "eligible": 12991680,
+      "kept": 12554954,
+      "calls": 2092160,
+      "sparsity": 0.033615821818271385
+    },
+    "length/lt1024": {
+      "eligible": 52585600,
+      "kept": 46719760,
+      "calls": 4420800,
+      "sparsity": 0.1115484086898314
+    },
+    "length/lt2048": {
+      "eligible": 184477440,
+      "kept": 136770895,
+      "calls": 7663040,
+      "sparsity": 0.2586036807535924
+    },
+    "length/lt4096": {
+      "eligible": 596196480,
+      "kept": 362295699,
+      "calls": 12811200,
+      "sparsity": 0.39232164034245887
+    },
+    "length/lt8192": {
+      "eligible": 1540907200,
+      "kept": 681737341,
+      "calls": 16481920,
+      "sparsity": 0.5575740440436647
+    },
+    "length/lt16384": {
+      "eligible": 809847040,
+      "kept": 279458135,
+      "calls": 5518400,
+      "sparsity": 0.6549247929584332
+    }
+  }
+}

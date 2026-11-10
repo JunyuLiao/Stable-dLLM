@@ -1,0 +1,42 @@
+{
+  "status": "frozen_review",
+  "source_sha256": "a88729bdf55c0e829738dab2dffac3cf10ba5a38624b765788a676ef8f791385",
+  "source_commit": "ae3aa413d9226098b56abdfb5970d9ebee276a19",
+  "campaign_protocol_sha256": "e646a6922885b915207391149f9816a61cc66aca260ca4f3cba8bf9ea24127ad",
+  "scope": {
+    "humaneval": [
+      "dense_flash",
+      "allkept_fa4",
+      "v2_cti",
+      "blasst_cti",
+      "cgate_v2_cti",
+      "v2_cti_length",
+      "v2_cti_retained",
+      "blasst_cti_value",
+      "cgate_v2_cti_early2"
+    ],
+    "aime26": [
+      "dense_flash",
+      "allkept_fa4",
+      "v2_cti",
+      "blasst_cti",
+      "cgate_v2_cti",
+      "v2_cti_length",
+      "v2_cti_retained"
+    ]
+  },
+  "requests": 2106,
+  "dependencies": {
+    "results/llada_value_refinement_20261108/attempt002/protocol.json": "e646a6922885b915207391149f9816a61cc66aca260ca4f3cba8bf9ea24127ad",
+    "results/llada_value_refinement_20261108/attempt002/worker_handoff.json": "f490c31ea1fe0def8eae36107d618fdb9d4df5b3979c4faf7bc7af530dcc5a40",
+    "results/llada_value_refinement_20261108/attempt002/execution_scope_change/attempt001.json": "57562f9bf71bc7520b47e51ec4f282e2c55f6b02fd05477f6235ef11bb56f2e8",
+    "results/llada_value_refinement_20261108/attempt002/execution_boundary/attempt001/receipt.json": "10f27fd62a3137d441599f234f80bd107d3c60ac6f3023ca17fb5081696b317f",
+    "results/llada_value_refinement_20261108/attempt002/historical_inventory.json": "3660dc68623c75d0135c56a2021e9737776be0a1cff237318ce7ac84a14b18ba",
+    "results/llada_value_refinement_20261108/attempt002/partial_humaneval/attempt001/scored_records.jsonl": "4e65f4b5206724584d3c8053cb68919040d22364857fcb3d53bc6998c53b8a20",
+    "results/llada_value_refinement_20261108/attempt002/partial_humaneval/attempt001/summary.json": "e8806c926f150df8f5e47d02161ca9acbd697d5d355d1aba915ca7f7590e0e4f",
+    "results/llada_value_refinement_20261108/attempt002/aime_scoring/attempt001/scored_records.jsonl": "0551e17ed782158574dd16edc20a21d2c73d9db4c23034a7bc88d5a7513e7dbe",
+    "results/llada_value_refinement_20261108/attempt002/aime_scoring/attempt001/summary.json": "9b13139405c07294d8162c47aeb2aa53ddde8f312bd128f3c394b4cad7dbc276"
+  },
+  "no_model_generation": true,
+  "official_rescoring": true
+}

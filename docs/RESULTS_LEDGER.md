@@ -3130,3 +3130,45 @@ Source/input/private/shard/privacy audits and13canonical historical hashes
 pass; historical results, failed attempts and stopped scopes are preserved.
 GPU ownership and final release are in final_resource_receipt.json. Offline
 verification script works without reserving or initializing CUDA.
+
+## 2026-11-10 — LLaDA2.2-mini refinement: completed authorized panels
+
+Final source-checked,independentlyrescored report:
+`results/llada_value_refinement_20261108/final_review_20261110/attempt002/publication001/README.md`.
+Canonical summary/paired/allocation/calibration/resultsCSV and audit in its
+parent. Generationattempt002 sourcecc1c2996,binding1222dfe9,variants efd3cee2.
+Scope change cancelled AIMEhybrid/early2after retainedV2;16panels2106requests.
+
+| Method | AIME correct/90 | Actual sparsity | HumanEval correct/164 | Actual sparsity |
+|---|---:|---:|---:|---:|
+| Dense Flash | 34 | 0% | 134 | 0% |
+| All-kept FA4 | 29 | 0% | 138 | 0% |
+| V2-CTI | 26 | 56.951% | 124 | 54.463% |
+| BLASST-CTI | 33 | 51.015% | 128 | 50.098% |
+| Native C-gated V2-CTI | 22 | 44.931% | 137 | 49.203% |
+| Length-adapted V2 | 25 | 50.118% | 135 | 49.714% |
+| Retained-support V2 | 28 | 52.443% | 128 | 51.288% |
+| BLASST×value | Cancelled | — | 130 | 49.004% |
+| Early-history C-gate | Cancelled | — | 130 | 49.628% |
+
+Original model e4f77d25/numerical224f8f11,all20layers,Q128/KV64,D128FA4,
+dense prefill/commit,reuse4,no cross-canvas carry. Native block32/steps32,
+M2T.5,T2T0,maxpost16,temperature0,EOS/edits unchanged. AIME30questions×
+42/43/44,cap32768;HE164seed42cap1024;official numeric/functional scoring.
+All arms same reserved privateMPS;DenseFlash explicitly pins SDPAFlash.
+Independent six-prompt count-only calibration,max8candidates;all calibrations
+48–52%,four final misses retained. Native1000-call safety caps zero.
+
+LengthHEminusV2+6.71pp[.61,12.80],AIME−1.11pp[−18.89,16.67];CgateHE
+minusV2+7.93pp[2.44,13.41],AIMEminusBLASST−12.22pp[−27.78,2.22].
+Question-cluster bootstrap10kdraws,seed738,AIMEseeds grouped. Exploratory,
+previouslyexamined,unadjusted comparisons;no noninferiority claim. Matched-state
+diagnostic has114early all-kept layerstates only;not task-accuracy evidence.
+
+Independent rescore2106exact;128shards/source/scorer/privatehash/count/
+calibration/allocation/privacy checks pass;1462historical files unchanged;
+254all-kept historical outputs/counts exact. Hybrid's secondQKpass included
+in final totalwork. Instrumented generation120000.76seconds,worker accounting
+143510.17seconds(includes calibration/loading/qualification);not clean timing
+or GPUbusy time. No speedup claim. Failures/stoppedscopes preserved;final
+completion and resource-release receipts close the approved reduced scope.

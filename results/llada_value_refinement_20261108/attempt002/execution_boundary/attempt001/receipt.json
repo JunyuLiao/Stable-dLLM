@@ -1,0 +1,29 @@
+{
+  "status": "requested_aime_generation_complete_later_panels_cancelled",
+  "utc": "2026-11-09T23:37:50.816956+00:00",
+  "coordinator_pid": 319637,
+  "coordinator_start_ticks": 39466804,
+  "signal": "SIGTERM",
+  "signal_utc": "2026-11-09T23:37:49.290333+00:00",
+  "coordinator_exited": true,
+  "generation_worker_exited": true,
+  "aime_panels": 7,
+  "requests": 630,
+  "cancelled_aime_arms": [
+    "blasst_cti_value",
+    "cgate_v2_cti_early2"
+  ],
+  "scope_change_sha256": "57562f9bf71bc7520b47e51ec4f282e2c55f6b02fd05477f6235ef11bb56f2e8",
+  "markers_sha256": {
+    "panels/aime26/dense_flash/attempt001/final_complete.json": "cdcec3157cc52aff72332a5888ef914fe3f83ef6f245b3cba8bf8427f6b00a24",
+    "panels/aime26/allkept_fa4/attempt001/final_complete.json": "3919050f4e8e65d01199c8e65de6f46be61f45e2b5a7eb7ef97071ef910fe384",
+    "panels/aime26/v2_cti/attempt001/final_complete.json": "c852288ee20c16b0c9a486902a0db6a19c7c45496b445a61f5cc4346ef6dd990",
+    "panels/aime26/blasst_cti/attempt001/final_complete.json": "fb87b859273cfe76acd59e2e8d561706ec16c34cb31c5e8d239ade163a01bd95",
+    "panels/aime26/cgate_v2_cti/attempt001/final_complete.json": "3929bcbedb6ca7e27fef02a67df410b41a81e5eb91c581b0a432183c8d3510d4",
+    "panels/aime26/v2_cti_length/attempt001/final_complete.json": "0a50fb9d3343da8df3648266c1a14abbff7574aec24db1127e2371fa25dddabc",
+    "panels/aime26/v2_cti_retained/attempt001/final_complete.json": "40894c471c04ff07d46d8521ff91f40daa47e03dcaa4d68f102ccbea87f5a6a2"
+  },
+  "generic_report_not_started": true,
+  "reservation_status": "held",
+  "final_audit_and_reporting_pending_main_agent": true
+}

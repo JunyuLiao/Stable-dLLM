@@ -1,0 +1,88 @@
+{
+  "status": "aime_generation_and_official_scoring_complete",
+  "utc": "2026-11-09T23:38:15.247498+00:00",
+  "aime_panel_completion": {
+    "dense_flash": {
+      "status": "complete",
+      "requests": 90,
+      "marker_sha256": "cdcec3157cc52aff72332a5888ef914fe3f83ef6f245b3cba8bf8427f6b00a24"
+    },
+    "allkept_fa4": {
+      "status": "complete",
+      "requests": 90,
+      "marker_sha256": "3919050f4e8e65d01199c8e65de6f46be61f45e2b5a7eb7ef97071ef910fe384"
+    },
+    "v2_cti": {
+      "status": "complete",
+      "requests": 90,
+      "marker_sha256": "c852288ee20c16b0c9a486902a0db6a19c7c45496b445a61f5cc4346ef6dd990"
+    },
+    "blasst_cti": {
+      "status": "complete",
+      "requests": 90,
+      "marker_sha256": "fb87b859273cfe76acd59e2e8d561706ec16c34cb31c5e8d239ade163a01bd95"
+    },
+    "cgate_v2_cti": {
+      "status": "complete",
+      "requests": 90,
+      "marker_sha256": "3929bcbedb6ca7e27fef02a67df410b41a81e5eb91c581b0a432183c8d3510d4"
+    },
+    "v2_cti_length": {
+      "status": "complete",
+      "requests": 90,
+      "marker_sha256": "0a50fb9d3343da8df3648266c1a14abbff7574aec24db1127e2371fa25dddabc"
+    },
+    "v2_cti_retained": {
+      "status": "complete",
+      "requests": 90,
+      "marker_sha256": "40894c471c04ff07d46d8521ff91f40daa47e03dcaa4d68f102ccbea87f5a6a2"
+    }
+  },
+  "cancelled_aime_arms": [
+    "blasst_cti_value",
+    "cgate_v2_cti_early2"
+  ],
+  "scope_change_sha256": "57562f9bf71bc7520b47e51ec4f282e2c55f6b02fd05477f6235ef11bb56f2e8",
+  "scoring_status": "complete",
+  "record_counts": {
+    "total": 630,
+    "arms": 7,
+    "per_arm": 90,
+    "per_seed_per_arm": 30
+  },
+  "scoring_artifacts": {
+    "results/llada_value_refinement_20261108/attempt002/aime_scoring/attempt001/scored_records.jsonl": "0551e17ed782158574dd16edc20a21d2c73d9db4c23034a7bc88d5a7513e7dbe",
+    "results/llada_value_refinement_20261108/attempt002/aime_scoring/attempt001/summary.json": "9b13139405c07294d8162c47aeb2aa53ddde8f312bd128f3c394b4cad7dbc276",
+    "results/llada_value_refinement_20261108/attempt002/aime_scoring/attempt001/scorer_receipt.json": "c6f91b915a12e9041f10390516cb2027871a7b5754cc0eb9c2ca4ef00e740725",
+    "results/llada_value_refinement_20261108/attempt002/aime_scoring/attempt001/final_complete.json": "32fc7917b8d67d7afc61a7c77ac876bc15a2410b8388628db2707ef0d1d56a41"
+  },
+  "root_protocol_sha256": "e646a6922885b915207391149f9816a61cc66aca260ca4f3cba8bf9ea24127ad",
+  "boundary_receipt": {
+    "path": "results/llada_value_refinement_20261108/attempt002/execution_boundary/attempt001/receipt.json",
+    "sha256": "10f27fd62a3137d441599f234f80bd107d3c60ac6f3023ca17fb5081696b317f"
+  },
+  "health": {
+    "worker_checks": 41,
+    "nonzero_nvidia_smi": 0,
+    "multiple_compute_workers": 0,
+    "monitor_interval_seconds": 3600,
+    "generation_failure_marker": false,
+    "note": "Earlier diagnostic failures preserved; no native AIME panel failure recorded."
+  },
+  "reservation_status": "held",
+  "reservation_released": false,
+  "coordinator_active": false,
+  "generation_worker_active": false,
+  "scoring_process_exited": true,
+  "protected_documents_and_sources_unchanged": true,
+  "no_commits_or_pushes_by_execution_worker": true,
+  "final_audit_and_reporting_pending_main_agent": true,
+  "pending": [
+    "final paired intervals",
+    "fairness synthesis",
+    "publication audit",
+    "final report",
+    "documentation/ledger updates",
+    "reservation release"
+  ]
+}

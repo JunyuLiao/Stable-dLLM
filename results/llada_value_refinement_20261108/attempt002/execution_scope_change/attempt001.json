@@ -1,0 +1,24 @@
+{
+  "status": "user_authorized_scope_reduction",
+  "utc": "2026-11-09T14:02:18.736430+00:00",
+  "instruction": "stop after the retained-support V2, no need to run later two panels",
+  "benchmark": "aime26",
+  "retained_arms": [
+    "dense_flash",
+    "allkept_fa4",
+    "v2_cti",
+    "blasst_cti",
+    "cgate_v2_cti",
+    "v2_cti_length",
+    "v2_cti_retained"
+  ],
+  "requests": 630,
+  "cancelled_arms": [
+    "blasst_cti_value",
+    "cgate_v2_cti_early2"
+  ],
+  "completed_humaneval_all_nine_preserved": true,
+  "frozen_protocol_and_sources_unchanged": true,
+  "reservation_must_remain_held": true,
+  "final_audit_and_reporting_pending_main_agent": true
+}

@@ -1,0 +1,6 @@
+{
+  "status": "review_failed_no_generation_changes",
+  "error": "KeyError held_layer_calls in early2 control, zero-valued Counter key omitted by native telemetry",
+  "scoring_observed": "First eight HumanEval panels rescored with zero discrepancies; no final review marker written",
+  "recovery": "New review attempt uses Counter.get for zero held count; verifies selection+held=20*N"
+}
