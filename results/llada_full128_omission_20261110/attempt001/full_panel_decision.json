@@ -1,0 +1,16 @@
+{
+  "status": "frozen_before_full_accuracy",
+  "candidate_protocol_sha256": "f904ce10c5a7a576707f22b05842876b2c0b8dab20bc2cea6fc078d35e93bb37",
+  "rationale": "Independent D128 direction required by worker brief after qualification and focused completion; evaluate both tasks despite mixed focused scores. No parameter retuning.",
+  "focused_scoring": "focused_scoring/attempt001/summary.json",
+  "focused_results": {
+    "humaneval": "3/6 at52.69%",
+    "aime26": "16/33 at48.73%"
+  },
+  "scope": {
+    "aime26": 90,
+    "humaneval": 164
+  },
+  "unchanged_count_thresholds": true,
+  "accuracy_fitted_hyperparameters": false
+}
