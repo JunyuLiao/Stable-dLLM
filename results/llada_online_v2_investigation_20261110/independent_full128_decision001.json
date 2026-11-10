@@ -1,0 +1,13 @@
+{
+  "status": "frozen_before_native_accuracy",
+  "arms": [
+    "value_full128_cumulative_bound_r4"
+  ],
+  "rationale": "Independent direction explicitly authorized by worker brief. Numerical40case CPU/CUDA masks and FP32 consumer checks passed, full128 bound identity/adversarial CPU tests passed. This is not chosen from online final accuracy.",
+  "qualification": "attempt001/qualification/attempt001/final_complete.json",
+  "no_gaussian_projection_in_selector": true,
+  "focused_then_full": true,
+  "threshold_selection": "six existing development IDs, physical counts only,max8trials",
+  "full_panel_choice_after_focused": "must freeze before full native accuracy",
+  "limitations": "bound at refresh does not guarantee native correctness or held-step error"
+}
