@@ -4,7 +4,7 @@ from pathlib import Path
 from scripts import llada_online_study as c
 
 
-def prepare(root,trace_summary,out):
+def prepare(root,trace_summary,out,dynamic=False):
     assert not out.exists();out.mkdir(parents=True)
     sites=c.read(trace_summary/'first_divergences.json');selected=[]
     for suite,ids in [('aime26',['aime26/02','aime26/04','aime26/16']),('humaneval',['humaneval/99','humaneval/110'])]:
@@ -16,10 +16,11 @@ def prepare(root,trace_summary,out):
                 if pair['causal_site_call'] is None:continue
                 for change in ['sham',alternate,'matched_'+alternate]+(['scalar','permute'] if original=='cgate_v2_cti' else []):
                     selected.append(dict(suite=suite,id=id_,seed=42,original=original,intervention=change,
-                                         call=pair['causal_site_call'],layer=9,site_rule=pair['site_rule']))
+                                         call=pair['causal_site_call'],layer=-1 if dynamic else 9,
+                                         site_rule='first different alternative mask layer at first proposal divergence call' if dynamic else pair['site_rule']))
     c.write(out/'protocol.json',dict(status='frozen',source_sha256=c.sha(Path(__file__)),
         root_protocol_sha256=c.sha(root/'protocol.json'),site_locator_sha256=c.sha(trace_summary/'first_divergences.json'),
-        cells=selected,no_gold_site_selection=True,one_layer_one_call=True,subsequent_original_policy=True,
+        cells=selected,no_gold_site_selection=True,one_layer_one_call=True,subsequent_original_policy=True,dynamic_first_difference=dynamic,
         no_added_model_forwards=True,checkpoint='deterministic request-start replay, no serialized state',
         intervention_sparsity='natural and count-only per-head matched proposals; seven-point threshold grid, unreachable cardinalities recorded'))
 
@@ -37,7 +38,9 @@ def run(root,out):
         reference_route=a.rt.attention;active={};fired=[]
         def route(rt,q,k,v,layer,scale,**kwargs):
             output=reference_route(q,k,v,layer,scale,**kwargs)
-            if rt.phase!='denoise' or rt.counts['denoising_forwards']!=active['call'] or layer!=active['layer']:return output
+            if rt.phase!='denoise' or rt.counts['denoising_forwards']!=active['call']:return output
+            dynamic=active['layer']==-1
+            if (not dynamic and layer!=active['layer']) or fired:return output
             base=a.maps[layer,q.shape[2],k.shape[2]]['keep'];label=active['intervention'];matched=label.startswith('matched_')
             method=label.removeprefix('matched_');new=base
             if method!='sham':
@@ -62,7 +65,8 @@ def run(root,out):
                     masks=[propose(f) for f in (.125,.25,.5,1.,2.,4.,8.)]
                     delta=torch.stack([(m.sum(-1)-base.sum(-1)).abs() for m in masks]);chosen=delta.argmin(0)
                     new=torch.stack([masks[int(chosen[head])][head] for head in range(base.shape[0])])
-            record=dict(eligible=base.numel(),base_kept=int(base.sum()),intervention_kept=int(new.sum()),
+            if dynamic and torch.equal(base,new) and layer<19 and method!='sham':return output
+            record=dict(layer=layer,eligible=base.numel(),base_kept=int(base.sum()),intervention_kept=int(new.sum()),
                 changed_tiles=int((new!=base).sum()),exact_count_matched_heads=int((new.sum(-1)==base.sum(-1)).sum()),
                 heads=base.shape[0],count_matching_attempted=matched,
                 qk_diagnostic_pairs=q.shape[1]*q.shape[2]*k.shape[2] if method!='sham' else 0)
@@ -93,6 +97,6 @@ def run(root,out):
 
 
 if __name__=='__main__':
-    a=argparse.ArgumentParser();a.add_argument('mode',choices=['prepare','run']);a.add_argument('root',type=Path);a.add_argument('out',type=Path);a.add_argument('--summary',type=Path);x=a.parse_args()
-    if x.mode=='prepare':prepare(x.root.resolve(),x.summary.resolve(),x.out.resolve())
+    a=argparse.ArgumentParser();a.add_argument('mode',choices=['prepare','run']);a.add_argument('root',type=Path);a.add_argument('out',type=Path);a.add_argument('--summary',type=Path);a.add_argument('--dynamic',action='store_true');x=a.parse_args()
+    if x.mode=='prepare':prepare(x.root.resolve(),x.summary.resolve(),x.out.resolve(),x.dynamic)
     else:run(x.root.resolve(),x.out.resolve())
