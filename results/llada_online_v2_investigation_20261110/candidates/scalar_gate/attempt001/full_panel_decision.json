@@ -1,0 +1,13 @@
+{
+  "status": "frozen_before_full_accuracy",
+  "candidate_protocol_sha256": "a58b0ee0cd49af662ce2ed85d12b5d1fd0a93e2e418fd4cf935a8f178076072e",
+  "rationale": "Complete scalar-history gate ablation to distinguish query identity from global/initial protection, despite AIME work mismatch. Focus5/6HE,12/33AIME; no query-specific improvement claim.",
+  "focused_scoring": "focused_scoring/attempt001/summary.json",
+  "count_thresholds_reused_unchanged": true,
+  "full_scope": {
+    "aime26": 90,
+    "humaneval": 164
+  },
+  "calibration_drift_retained": "AIME focused44.91% not matched50%; no retuning",
+  "no_accuracy_directed_retuning": true
+}
