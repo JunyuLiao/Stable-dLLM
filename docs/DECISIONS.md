@@ -4711,3 +4711,21 @@ stats,calibration/count/private/scorer/allocation/privacy checks and1462old
 hashes pass; all254all-kept outputs/counts match historical. Automatic900s
 GPUhealth met despite hourly interactive worker checks. Reservation released
 only after final reporting/audits; see final resource receipt for restoration.
+
+## 2026-11-10 — Narrow the AIME causal claims using saved evidence
+
+Offline report `results/llada_aime_failure_analysis_20261110/attempt001/`:
+no model forwards/CUDA. LengthV2matchesBLASSTallocation reasonably across
+input andcurrentKVlength bins,but loses8requests; shortestpromptthird12vs21
+accounts forallnetdeficit. Sharedprotocol isfairfornativecomparison; it is
+notidenticalstate/mask/layerbudgetevidence. PriorIoU.998wasplainV2withper-head
+countretuning on128–320keystates,not deployedlengthV2. ActualthresholdCPU
+replaygivesIoU.940 andsmallerlengthV2earlyoutputerror;97%ofbenchmarkwork
+at>=1024keysunobserved. Cannotattributeaccuracygap tothatlimitederrorprobe.
+
+CgateAIMEfailureisnotuniformunderallocation orclassicshort-outputcollapse:
+15BLASST-onlysuccesseshavenumericCgateanswers,moreattention,andnativeEOS.
+Confidenceweighting'slifecyclechangesacrosstasks; causalharmfuldecisionsnot
+recorded. Exactrootcause remainsopen. BLASSTshortermeanismostlyshorterfailed
+solutions;sharedcorrectlengthV2/BLASSToutputsaverage3304/3303tokens. No
+fasterper-canvasconvergenceoruniversalshortnessclaim. Allpriorhashesintact.

@@ -1,0 +1,87 @@
+{
+  "limitation": "Early all-kept-path states only; actual fixed thresholds but not count-matched and not native sparse trajectories",
+  "results": {
+    "aime26": {
+      "v2_cti": {
+        "cases": 69,
+        "sparsity": 0.014351851851851838,
+        "mask_iou_blasst": 0.8254065556802611,
+        "retained_mass": 0.9999343545540519,
+        "error_value_rms": 4.296002360048157e-05,
+        "error_p95": 0.00029275605566394717
+      },
+      "v2_cti_length": {
+        "cases": 69,
+        "sparsity": 0.19421296296296298,
+        "mask_iou_blasst": 0.9398631289385367,
+        "retained_mass": 0.9867909239686053,
+        "error_value_rms": 0.00551380124533603,
+        "error_p95": 0.02429968821208762
+      },
+      "cgate_v2_cti": {
+        "cases": 69,
+        "sparsity": 0.007870370370370416,
+        "mask_iou_blasst": 0.820163765679235,
+        "retained_mass": 0.9999818162641664,
+        "error_value_rms": 1.260955373847695e-05,
+        "error_p95": 8.634999423942435e-05
+      },
+      "blasst_cti": {
+        "cases": 69,
+        "sparsity": 0.1993055555555555,
+        "mask_iou_blasst": 1.0,
+        "retained_mass": 0.9872732179752295,
+        "error_value_rms": 0.0066999508746211295,
+        "error_p95": 0.03255331798362127
+      }
+    },
+    "humaneval": {
+      "v2_cti": {
+        "cases": 45,
+        "sparsity": 0.32743055555555556,
+        "mask_iou_blasst": 0.8495682424969143,
+        "retained_mass": 0.9186009804407755,
+        "error_value_rms": 0.027493819397770698,
+        "error_p95": 0.09943157633145651
+      },
+      "v2_cti_length": {
+        "cases": 45,
+        "sparsity": 0.31875,
+        "mask_iou_blasst": 0.8567138075828552,
+        "retained_mass": 0.9173937214745416,
+        "error_value_rms": 0.029033140703621837,
+        "error_p95": 0.11028665051692062
+      },
+      "cgate_v2_cti": {
+        "cases": 45,
+        "sparsity": 0.22881944444444446,
+        "mask_iou_blasst": 0.8300905558798048,
+        "retained_mass": 0.9627340581681993,
+        "error_value_rms": 0.011949816297015383,
+        "error_p95": 0.049590236398701866
+      },
+      "blasst_cti": {
+        "cases": 45,
+        "sparsity": 0.3319444444444445,
+        "mask_iou_blasst": 1.0,
+        "retained_mass": 0.9226019382476807,
+        "error_value_rms": 0.03458503300531043,
+        "error_p95": 0.13425386221044594
+      }
+    }
+  },
+  "parameters": {
+    "aime26": {
+      "v2_cti": 0.0036916366405843858,
+      "v2_cti_length": 0.0622238164997712,
+      "cgate_v2_cti": 0.009062954369008145,
+      "blasst_cti": 3.868974948849504
+    },
+    "humaneval": {
+      "v2_cti": 0.1784375021537065,
+      "v2_cti_length": 0.17364593350986404,
+      "cgate_v2_cti": 0.38264706697075945,
+      "blasst_cti": 5.3448736100263865
+    }
+  }
+}

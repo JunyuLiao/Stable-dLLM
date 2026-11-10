@@ -1,3 +1,32 @@
+## 2026-11-10 — AIME allocation, diagnostic-coverage and length analysis
+
+User asked why lengthV2/Cgate lose toBLASST and whyBLASST is shorter. New
+offline analysis only, no nativeforward/CUDA/reservation:
+`results/llada_aime_failure_analysis_20261110/attempt001/README.md`.
+Script `scripts/llada_aime_failure_analysis.py`, source based on57272a80;
+dependency/publication/1462historical hashes and privacy pass. Existing private
+outputs used only for numeric extraction/repetition counts; no text published.
+
+LengthV2 andBLASST prompt-tercile sparsities match within.35–1.06pp; all net
+accuracy deficit in shortestprompt group12vs21, threeproblems02/04/16give9
+BLASST-onlyseed successes. MeanrequestSPdifference2.94pp,79/90within5pp.
+EarlierIoU.998is plainV2,per-headcountretuned,128–320key all-keptstates;
+635/1072allkept,70mandatory-only. It never measured deployedlengthV2 masks.
+Actualthreshold CPUreplay: AIME lengthV2/BLASSTIoU.940,SP19.42/19.93%,
+error/valueRMS.005514/.006700. Earlyerror does not explain lowernativeaccuracy;
+97%ofeligiblefullAIMEwork at>=1024keys is outside that capture coverage.
+
+Cgate AIME44.93%SP22/90 vsBLASST51.02%33/90. On15BLASST-onlysuccesses,
+Cgate is muchdenser(28.24vs49.43%meanrequestSP),all15numericanswersparsed,
+zerooutput/safetycaps. Gate uniform4selectionshare81.36%HEvs45.87%AIME;
+native weight/lifecycle andallocation differ, but exactcausalharmunidentified.
+BLASST meanTshorter chiefly onboth-wrong requests. WithlengthV2,22shared
+successes3303/3304tokens;54sharedfailures5613/7817explain96.6%netextraT.
+N/C9.010vs8.980,so fewer canvases,notfastercanvasconvergence. BLASSTmedian
+5011exceedsplainV2/Cgate4325/4466; no significantpairedmeanTgap against those.
+Do not claim fulltrajectorymasksimilarity, earlyEOSrootcause, or universal
+BLASSTsuperiority. Report specifies the missinglate-statecausaldiagnostic.
+
 ## 2026-11-10 — LLaDA refinement final review complete
 
 Completed authorized scope: nine HumanEval arms1476requests and seven AIME

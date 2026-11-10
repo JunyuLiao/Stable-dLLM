@@ -1,0 +1,36 @@
+{
+  "aime26": {
+    "frames": 69,
+    "questions": [
+      "aime26/07",
+      "aime26/12",
+      "aime26/19"
+    ],
+    "min_keys": 128,
+    "max_keys": 320,
+    "matched_head_cases": 1072,
+    "all_kept": 635,
+    "only_mandatory": 70,
+    "different_masks": 4,
+    "mask_iou": 0.9983208955668691,
+    "native_length_and_cgate_masks_not_measured": true,
+    "per_head_threshold_retuned_for_count": true
+  },
+  "humaneval": {
+    "frames": 45,
+    "questions": [
+      "humaneval/110",
+      "humaneval/162",
+      "humaneval/90"
+    ],
+    "min_keys": 128,
+    "max_keys": 352,
+    "matched_head_cases": 648,
+    "all_kept": 222,
+    "only_mandatory": 102,
+    "different_masks": 17,
+    "mask_iou": 0.9869341565135085,
+    "native_length_and_cgate_masks_not_measured": true,
+    "per_head_threshold_retuned_for_count": true
+  }
+}
