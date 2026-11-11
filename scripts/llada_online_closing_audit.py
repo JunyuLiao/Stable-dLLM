@@ -10,6 +10,8 @@ def run(base,pub,out):
     from scripts.multi_model_score import final_text
     c.verify(base);out.mkdir(parents=True,exist_ok=False);he.sandbox_preflight();numeric,_=official.aime_numeric_score()
     old=c.rows(c.REVIEW/'scored_records.jsonl');continuations=[];shams=0
+    initial=(base/'initial_worker_handoff.md').read_text().split('\n## 13.')[0]
+    assert (base.parent/'WORKER_HANDOFF.md').read_text().split('\n## 13.')[0]==initial
     source_versions={}
     for rev in subprocess.check_output(['git','log','--format=%H','--','scripts/llada_online_continuations.py'],text=True).splitlines():
         body=subprocess.check_output(['git','show',rev+':scripts/llada_online_continuations.py'])
@@ -88,6 +90,7 @@ def run(base,pub,out):
         original_independent_audit_sha256=c.sha(base/'final_audit/attempt001/audit.json'),
         newly_scored_continuations=len(continuations),exact_shams=shams,probe_exact_replays=5,
         continuation_source_commits=source_versions,protected_historical_files_unchanged=len(protected),
+        initial_handoff_sections_1_through_12_unchanged=True,
         public_json_files_privacy_checked=len(files),private_files_not_tracked=True,
         full_generation_instrumented_seconds=full_seconds,
         health_checks=len(health),max_health_gap_seconds=max((b-a).total_seconds() for a,b in zip(ts,ts[1:])),
