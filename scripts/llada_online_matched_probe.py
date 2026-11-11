@@ -119,6 +119,17 @@ def run(base,out):
             ref=next(r for r in old if (r['suite'],r['arm'],r['id'],r['seed'])==(suite,arm,cell['id'],42))
             assert pub['output_sha256']==ref['output_sha256'] and pub['output_tokens']==ref['output_tokens']
             for f in ('denoising_forwards','canvases','eligible_tiles','kept_tiles'):assert pub['counts'][f]==ref['counts'][f]
+            positions={x:dict(eligible=0,kept=0) for x in ('current','prompt_only','mixed_prompt_generated','generated_prefix')}
+            for entry in a.entries:
+                keep=entry['keep'];calls=sum(entry[x+'_calls'] for x in ('first','history','held'))
+                for j in range(keep.shape[1]):
+                    end=min((j+1)*64,entry['nk']);start=j*64
+                    label=('current' if j==keep.shape[1]-1 else 'prompt_only' if end<=pub['prompt_tokens']
+                           else 'mixed_prompt_generated' if start<pub['prompt_tokens'] else 'generated_prefix')
+                    positions[label]['eligible']+=keep.shape[0]*calls;positions[label]['kept']+=int(keep[:,j].sum())*calls
+            assert sum(x['eligible'] for x in positions.values())==pub['counts']['eligible_tiles']
+            assert sum(x['kept'] for x in positions.values())==pub['counts']['kept_tiles']
+            c.append(out/'positions.jsonl',dict(cell,positions=positions,scope='five replay requests only; not the full benchmark'))
             c.append(out/'replays.jsonl',dict(cell,output_sha256=pub['output_sha256'],historical_output_counts_exact=True))
         del h,a,obs,probe;import gc;gc.collect();torch.cuda.empty_cache()
     c.write(out/'final_complete.json',dict(status='complete',requests=len(protocol['cells']),protocol_sha256=c.sha(out/'protocol.json'),
