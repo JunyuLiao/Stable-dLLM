@@ -1,0 +1,305 @@
+{
+  "status": "frozen",
+  "source_sha256": "a7d82cf1dbf7bd2b6e34487289d3dfb16fca6eb4d3005c2df3390709a6a70ef0",
+  "later_coordinator_sha256": "616d7bcac9a20e4b7678ba6354aad92a62766d6a8565cd96b3bc05e2d8a69f97",
+  "root_protocol_sha256": "0b038e66b8b364a5773d38ca046e78f59219bbf83b6fd227f0f851efd9323eb0",
+  "cells": [
+    {
+      "suite": "aime26",
+      "id": "aime26/02",
+      "seed": 42,
+      "original": "v2_cti_length",
+      "intervention": "sham",
+      "call": 941,
+      "layer": -1,
+      "site_rule": "first native 4096-key crossing; first different mask layer"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/02",
+      "seed": 42,
+      "original": "v2_cti_length",
+      "intervention": "blasst_cti",
+      "call": 941,
+      "layer": -1,
+      "site_rule": "first native 4096-key crossing; first different mask layer"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/02",
+      "seed": 42,
+      "original": "v2_cti_length",
+      "intervention": "matched_blasst_cti",
+      "call": 941,
+      "layer": -1,
+      "site_rule": "first native 4096-key crossing; first different mask layer"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/06",
+      "seed": 42,
+      "original": "v2_cti_length",
+      "intervention": "sham",
+      "call": 815,
+      "layer": -1,
+      "site_rule": "first native 4096-key crossing; first different mask layer"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/06",
+      "seed": 42,
+      "original": "v2_cti_length",
+      "intervention": "blasst_cti",
+      "call": 815,
+      "layer": -1,
+      "site_rule": "first native 4096-key crossing; first different mask layer"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/06",
+      "seed": 42,
+      "original": "v2_cti_length",
+      "intervention": "matched_blasst_cti",
+      "call": 815,
+      "layer": -1,
+      "site_rule": "first native 4096-key crossing; first different mask layer"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/02",
+      "seed": 42,
+      "original": "blasst_cti",
+      "intervention": "sham",
+      "call": 721,
+      "layer": -1,
+      "site_rule": "first native 4096-key crossing; first different mask layer"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/02",
+      "seed": 42,
+      "original": "blasst_cti",
+      "intervention": "v2_cti_length",
+      "call": 721,
+      "layer": -1,
+      "site_rule": "first native 4096-key crossing; first different mask layer"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/02",
+      "seed": 42,
+      "original": "blasst_cti",
+      "intervention": "matched_v2_cti_length",
+      "call": 721,
+      "layer": -1,
+      "site_rule": "first native 4096-key crossing; first different mask layer"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/04",
+      "seed": 42,
+      "original": "blasst_cti",
+      "intervention": "sham",
+      "call": 807,
+      "layer": -1,
+      "site_rule": "first native 4096-key crossing; first different mask layer"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/04",
+      "seed": 42,
+      "original": "blasst_cti",
+      "intervention": "v2_cti_length",
+      "call": 807,
+      "layer": -1,
+      "site_rule": "first native 4096-key crossing; first different mask layer"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/04",
+      "seed": 42,
+      "original": "blasst_cti",
+      "intervention": "matched_v2_cti_length",
+      "call": 807,
+      "layer": -1,
+      "site_rule": "first native 4096-key crossing; first different mask layer"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/06",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "sham",
+      "call": 28,
+      "layer": -1,
+      "site_rule": "first >=256-key refresh with nonuniform prior-completed-call weights; first different mask layer"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/06",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "scalar",
+      "call": 28,
+      "layer": -1,
+      "site_rule": "first >=256-key refresh with nonuniform prior-completed-call weights; first different mask layer"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/06",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "permute",
+      "call": 28,
+      "layer": -1,
+      "site_rule": "first >=256-key refresh with nonuniform prior-completed-call weights; first different mask layer"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/16",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "sham",
+      "call": 33,
+      "layer": -1,
+      "site_rule": "first >=256-key refresh with nonuniform prior-completed-call weights; first different mask layer"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/16",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "scalar",
+      "call": 33,
+      "layer": -1,
+      "site_rule": "first >=256-key refresh with nonuniform prior-completed-call weights; first different mask layer"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/16",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "permute",
+      "call": 33,
+      "layer": -1,
+      "site_rule": "first >=256-key refresh with nonuniform prior-completed-call weights; first different mask layer"
+    },
+    {
+      "suite": "humaneval",
+      "id": "humaneval/99",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "sham",
+      "call": 18,
+      "layer": -1,
+      "site_rule": "first >=256-key refresh with nonuniform prior-completed-call weights; first different mask layer"
+    },
+    {
+      "suite": "humaneval",
+      "id": "humaneval/99",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "scalar",
+      "call": 18,
+      "layer": -1,
+      "site_rule": "first >=256-key refresh with nonuniform prior-completed-call weights; first different mask layer"
+    },
+    {
+      "suite": "humaneval",
+      "id": "humaneval/99",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "permute",
+      "call": 18,
+      "layer": -1,
+      "site_rule": "first >=256-key refresh with nonuniform prior-completed-call weights; first different mask layer"
+    },
+    {
+      "suite": "humaneval",
+      "id": "humaneval/110",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "sham",
+      "call": 17,
+      "layer": -1,
+      "site_rule": "first >=256-key refresh with nonuniform prior-completed-call weights; first different mask layer"
+    },
+    {
+      "suite": "humaneval",
+      "id": "humaneval/110",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "scalar",
+      "call": 17,
+      "layer": -1,
+      "site_rule": "first >=256-key refresh with nonuniform prior-completed-call weights; first different mask layer"
+    },
+    {
+      "suite": "humaneval",
+      "id": "humaneval/110",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "permute",
+      "call": 17,
+      "layer": -1,
+      "site_rule": "first >=256-key refresh with nonuniform prior-completed-call weights; first different mask layer"
+    }
+  ],
+  "unreached_sites": [
+    {
+      "id": "aime26/04",
+      "original": "v2_cti_length",
+      "reason": "native trajectory never reaches 4096 keys"
+    },
+    {
+      "id": "aime26/08",
+      "original": "v2_cti_length",
+      "reason": "native trajectory never reaches 4096 keys"
+    },
+    {
+      "id": "aime26/16",
+      "original": "v2_cti_length",
+      "reason": "native trajectory never reaches 4096 keys"
+    },
+    {
+      "id": "aime26/06",
+      "original": "blasst_cti",
+      "reason": "native trajectory never reaches 4096 keys"
+    },
+    {
+      "id": "aime26/08",
+      "original": "blasst_cti",
+      "reason": "native trajectory never reaches 4096 keys"
+    },
+    {
+      "id": "aime26/16",
+      "original": "blasst_cti",
+      "reason": "native trajectory never reaches 4096 keys"
+    }
+  ],
+  "locators": [
+    {
+      "path": "results/llada_online_v2_investigation_20261110/attempt001/traces/aime26/v2_cti_length/attempt001/private/events.private.jsonl",
+      "sha256": "80a5c0a3dbe9e87f0d3d2870b89571f95052308ed9bec96e60902ca196478193"
+    },
+    {
+      "path": "results/llada_online_v2_investigation_20261110/attempt001/traces/aime26/blasst_cti/attempt001/private/events.private.jsonl",
+      "sha256": "5cf84c8d1aa6086941a6a4ca461b27d06f7de3ac9a8e6c85a00a163399fd5ef2"
+    },
+    {
+      "path": "results/llada_online_v2_investigation_20261110/attempt001/traces/aime26/cgate_v2_cti/attempt001/private/events.private.jsonl",
+      "sha256": "c05f2472b3b96c46a41a50c135513c551955f6c2b75127ceffc0abc30789db7a"
+    },
+    {
+      "path": "results/llada_online_v2_investigation_20261110/attempt001/traces/humaneval/cgate_v2_cti/attempt001/private/events.private.jsonl",
+      "sha256": "9a70c0c03a5511ec25900dc38dda864fbd6bfa0448fa2dc4e3953a28e971d32f"
+    }
+  ],
+  "no_gold_site_selection": true,
+  "one_layer_one_call": true,
+  "subsequent_original_policy": true,
+  "no_added_model_forwards": true,
+  "checkpoint": "deterministic request-start replay",
+  "amendment": "Close planned length-boundary and nonuniform-history coverage after fixed full panels; no candidate retuning.",
+  "interpretation": "Natural counts differ; seven-point count-only matches may be unattainable. No final superiority claims."
+}
