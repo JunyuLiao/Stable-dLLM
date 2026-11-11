@@ -1,0 +1,38 @@
+{
+  "status": "frozen",
+  "source_sha256": "a4c5bffeb0b004dbb86c13159093090d06885e904c9a706f37de74ffe0f899c7",
+  "root_protocol_sha256": "0b038e66b8b364a5773d38ca046e78f59219bbf83b6fd227f0f851efd9323eb0",
+  "cells": [
+    {
+      "suite": "aime26",
+      "arm": "v2_cti_length",
+      "id": "aime26/02"
+    },
+    {
+      "suite": "aime26",
+      "arm": "cgate_v2_cti",
+      "id": "aime26/06"
+    },
+    {
+      "suite": "aime26",
+      "arm": "cgate_v2_cti",
+      "id": "aime26/16"
+    },
+    {
+      "suite": "humaneval",
+      "arm": "cgate_v2_cti",
+      "id": "humaneval/99"
+    },
+    {
+      "suite": "humaneval",
+      "arm": "cgate_v2_cti",
+      "id": "humaneval/110"
+    }
+  ],
+  "seed": 42,
+  "rules": "first canvas calls1-4, first1K/4K/8K crossings, first nonuniform-history refresh >=256 keys; layers0/9/19",
+  "matched_target": "BLASST per-head count; seven multiplicative thresholds; unmatched excluded from conditional comparison",
+  "held_target": "actual held mask per-head count; same limited grid",
+  "accuracy_used": false,
+  "no_candidate_or_threshold_changes": true
+}
