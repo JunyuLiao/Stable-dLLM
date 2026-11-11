@@ -1,0 +1,542 @@
+{
+  "humaneval/value_full128_cumulative_bound_r4/dense_flash": {
+    "problem_clusters": 164,
+    "accuracy_delta": 0.006097560975609756,
+    "ci95": [
+      -0.042682926829268296,
+      0.054878048780487805
+    ],
+    "gains": 9,
+    "losses": 8
+  },
+  "humaneval/value_full128_cumulative_bound_r4/allkept_fa4": {
+    "problem_clusters": 164,
+    "accuracy_delta": -0.018292682926829267,
+    "ci95": [
+      -0.06707317073170732,
+      0.03048780487804878
+    ],
+    "gains": 6,
+    "losses": 9
+  },
+  "humaneval/value_full128_cumulative_bound_r4/v2_cti": {
+    "problem_clusters": 164,
+    "accuracy_delta": 0.06707317073170732,
+    "ci95": [
+      0.006097560975609756,
+      0.12804878048780488
+    ],
+    "gains": 18,
+    "losses": 7
+  },
+  "humaneval/value_full128_cumulative_bound_r4/blasst_cti": {
+    "problem_clusters": 164,
+    "accuracy_delta": 0.042682926829268296,
+    "ci95": [
+      -0.012195121951219513,
+      0.0975609756097561
+    ],
+    "gains": 14,
+    "losses": 7
+  },
+  "humaneval/value_full128_cumulative_bound_r4/cgate_v2_cti": {
+    "problem_clusters": 164,
+    "accuracy_delta": -0.012195121951219513,
+    "ci95": [
+      -0.054878048780487805,
+      0.03048780487804878
+    ],
+    "gains": 6,
+    "losses": 8
+  },
+  "humaneval/value_full128_cumulative_bound_r4/v2_cti_length": {
+    "problem_clusters": 164,
+    "accuracy_delta": 0.0,
+    "ci95": [
+      -0.04878048780487805,
+      0.04878048780487805
+    ],
+    "gains": 9,
+    "losses": 9
+  },
+  "humaneval/value_full128_cumulative_bound_r4/v2_cti_retained": {
+    "problem_clusters": 164,
+    "accuracy_delta": 0.042682926829268296,
+    "ci95": [
+      -0.012195121951219513,
+      0.0975609756097561
+    ],
+    "gains": 14,
+    "losses": 7
+  },
+  "humaneval/value_full128_cumulative_bound_r4/v2_cti_length_retained_r4": {
+    "problem_clusters": 164,
+    "accuracy_delta": 0.024390243902439025,
+    "ci95": [
+      -0.024390243902439025,
+      0.07317073170731707
+    ],
+    "gains": 11,
+    "losses": 7
+  },
+  "humaneval/value_full128_cumulative_bound_r4/cgate_scalar_history_r4": {
+    "problem_clusters": 164,
+    "accuracy_delta": 0.0,
+    "ci95": [
+      -0.04878048780487805,
+      0.04878048780487805
+    ],
+    "gains": 8,
+    "losses": 8
+  },
+  "aime26/value_full128_cumulative_bound_r4/dense_flash": {
+    "problem_clusters": 30,
+    "accuracy_delta": -0.022222222222222223,
+    "ci95": [
+      -0.2111111111111111,
+      0.15555555555555556
+    ],
+    "gains": 13,
+    "losses": 15
+  },
+  "aime26/value_full128_cumulative_bound_r4/allkept_fa4": {
+    "problem_clusters": 30,
+    "accuracy_delta": 0.03333333333333333,
+    "ci95": [
+      -0.13333333333333333,
+      0.20000000000000004
+    ],
+    "gains": 13,
+    "losses": 10
+  },
+  "aime26/value_full128_cumulative_bound_r4/v2_cti": {
+    "problem_clusters": 30,
+    "accuracy_delta": 0.06666666666666668,
+    "ci95": [
+      -0.11111111111111109,
+      0.24444444444444446
+    ],
+    "gains": 15,
+    "losses": 9
+  },
+  "aime26/value_full128_cumulative_bound_r4/blasst_cti": {
+    "problem_clusters": 30,
+    "accuracy_delta": -0.011111111111111105,
+    "ci95": [
+      -0.16666666666666666,
+      0.14444444444444446
+    ],
+    "gains": 9,
+    "losses": 10
+  },
+  "aime26/value_full128_cumulative_bound_r4/cgate_v2_cti": {
+    "problem_clusters": 30,
+    "accuracy_delta": 0.11111111111111112,
+    "ci95": [
+      -0.04444444444444444,
+      0.26666666666666666
+    ],
+    "gains": 15,
+    "losses": 5
+  },
+  "aime26/value_full128_cumulative_bound_r4/v2_cti_length": {
+    "problem_clusters": 30,
+    "accuracy_delta": 0.07777777777777779,
+    "ci95": [
+      -0.05555555555555555,
+      0.23333333333333334
+    ],
+    "gains": 12,
+    "losses": 5
+  },
+  "aime26/value_full128_cumulative_bound_r4/v2_cti_retained": {
+    "problem_clusters": 30,
+    "accuracy_delta": 0.044444444444444446,
+    "ci95": [
+      -0.07777777777777778,
+      0.18888888888888886
+    ],
+    "gains": 11,
+    "losses": 7
+  },
+  "aime26/value_full128_cumulative_bound_r4/v2_cti_length_retained_r4": {
+    "problem_clusters": 30,
+    "accuracy_delta": 0.044444444444444446,
+    "ci95": [
+      -0.1111111111111111,
+      0.2111111111111111
+    ],
+    "gains": 12,
+    "losses": 8
+  },
+  "aime26/value_full128_cumulative_bound_r4/cgate_scalar_history_r4": {
+    "problem_clusters": 30,
+    "accuracy_delta": 0.1222222222222222,
+    "ci95": [
+      -0.022222222222222223,
+      0.26666666666666666
+    ],
+    "gains": 14,
+    "losses": 3
+  },
+  "humaneval/v2_cti_length_retained_r4/dense_flash": {
+    "problem_clusters": 164,
+    "accuracy_delta": -0.018292682926829267,
+    "ci95": [
+      -0.07317073170731707,
+      0.036585365853658534
+    ],
+    "gains": 9,
+    "losses": 12
+  },
+  "humaneval/v2_cti_length_retained_r4/allkept_fa4": {
+    "problem_clusters": 164,
+    "accuracy_delta": -0.042682926829268296,
+    "ci95": [
+      -0.0975609756097561,
+      0.012195121951219513
+    ],
+    "gains": 7,
+    "losses": 14
+  },
+  "humaneval/v2_cti_length_retained_r4/v2_cti": {
+    "problem_clusters": 164,
+    "accuracy_delta": 0.042682926829268296,
+    "ci95": [
+      -0.018292682926829267,
+      0.10365853658536585
+    ],
+    "gains": 16,
+    "losses": 9
+  },
+  "humaneval/v2_cti_length_retained_r4/blasst_cti": {
+    "problem_clusters": 164,
+    "accuracy_delta": 0.018292682926829267,
+    "ci95": [
+      -0.036585365853658534,
+      0.07317073170731707
+    ],
+    "gains": 12,
+    "losses": 9
+  },
+  "humaneval/v2_cti_length_retained_r4/cgate_v2_cti": {
+    "problem_clusters": 164,
+    "accuracy_delta": -0.036585365853658534,
+    "ci95": [
+      -0.09146341463414634,
+      0.018292682926829267
+    ],
+    "gains": 7,
+    "losses": 13
+  },
+  "humaneval/v2_cti_length_retained_r4/v2_cti_length": {
+    "problem_clusters": 164,
+    "accuracy_delta": -0.024390243902439025,
+    "ci95": [
+      -0.07317073170731707,
+      0.024390243902439025
+    ],
+    "gains": 7,
+    "losses": 11
+  },
+  "humaneval/v2_cti_length_retained_r4/v2_cti_retained": {
+    "problem_clusters": 164,
+    "accuracy_delta": 0.018292682926829267,
+    "ci95": [
+      -0.03048780487804878,
+      0.06707317073170732
+    ],
+    "gains": 10,
+    "losses": 7
+  },
+  "humaneval/v2_cti_length_retained_r4/value_full128_cumulative_bound_r4": {
+    "problem_clusters": 164,
+    "accuracy_delta": -0.024390243902439025,
+    "ci95": [
+      -0.07317073170731707,
+      0.024390243902439025
+    ],
+    "gains": 7,
+    "losses": 11
+  },
+  "humaneval/v2_cti_length_retained_r4/cgate_scalar_history_r4": {
+    "problem_clusters": 164,
+    "accuracy_delta": -0.024390243902439025,
+    "ci95": [
+      -0.07317073170731707,
+      0.024390243902439025
+    ],
+    "gains": 7,
+    "losses": 11
+  },
+  "aime26/v2_cti_length_retained_r4/dense_flash": {
+    "problem_clusters": 30,
+    "accuracy_delta": -0.06666666666666668,
+    "ci95": [
+      -0.23333333333333334,
+      0.08888888888888888
+    ],
+    "gains": 8,
+    "losses": 14
+  },
+  "aime26/v2_cti_length_retained_r4/allkept_fa4": {
+    "problem_clusters": 30,
+    "accuracy_delta": -0.01111111111111111,
+    "ci95": [
+      -0.14444444444444446,
+      0.12222222222222223
+    ],
+    "gains": 8,
+    "losses": 9
+  },
+  "aime26/v2_cti_length_retained_r4/v2_cti": {
+    "problem_clusters": 30,
+    "accuracy_delta": 0.022222222222222223,
+    "ci95": [
+      -0.16666666666666666,
+      0.2222222222222222
+    ],
+    "gains": 16,
+    "losses": 14
+  },
+  "aime26/v2_cti_length_retained_r4/blasst_cti": {
+    "problem_clusters": 30,
+    "accuracy_delta": -0.05555555555555555,
+    "ci95": [
+      -0.21111111111111114,
+      0.1111111111111111
+    ],
+    "gains": 8,
+    "losses": 13
+  },
+  "aime26/v2_cti_length_retained_r4/cgate_v2_cti": {
+    "problem_clusters": 30,
+    "accuracy_delta": 0.06666666666666667,
+    "ci95": [
+      -0.07777777777777778,
+      0.22222222222222224
+    ],
+    "gains": 13,
+    "losses": 7
+  },
+  "aime26/v2_cti_length_retained_r4/v2_cti_length": {
+    "problem_clusters": 30,
+    "accuracy_delta": 0.03333333333333333,
+    "ci95": [
+      -0.1,
+      0.16694444444444043
+    ],
+    "gains": 9,
+    "losses": 6
+  },
+  "aime26/v2_cti_length_retained_r4/v2_cti_retained": {
+    "problem_clusters": 30,
+    "accuracy_delta": 0.0,
+    "ci95": [
+      -0.13333333333333333,
+      0.12222222222222223
+    ],
+    "gains": 8,
+    "losses": 8
+  },
+  "aime26/v2_cti_length_retained_r4/value_full128_cumulative_bound_r4": {
+    "problem_clusters": 30,
+    "accuracy_delta": -0.044444444444444446,
+    "ci95": [
+      -0.2111111111111111,
+      0.1111111111111111
+    ],
+    "gains": 8,
+    "losses": 12
+  },
+  "aime26/v2_cti_length_retained_r4/cgate_scalar_history_r4": {
+    "problem_clusters": 30,
+    "accuracy_delta": 0.07777777777777777,
+    "ci95": [
+      -0.07777777777777778,
+      0.2444444444444444
+    ],
+    "gains": 14,
+    "losses": 7
+  },
+  "humaneval/cgate_scalar_history_r4/dense_flash": {
+    "problem_clusters": 164,
+    "accuracy_delta": 0.006097560975609756,
+    "ci95": [
+      -0.042682926829268296,
+      0.054878048780487805
+    ],
+    "gains": 9,
+    "losses": 8
+  },
+  "humaneval/cgate_scalar_history_r4/allkept_fa4": {
+    "problem_clusters": 164,
+    "accuracy_delta": -0.018292682926829267,
+    "ci95": [
+      -0.06097560975609756,
+      0.024390243902439025
+    ],
+    "gains": 5,
+    "losses": 8
+  },
+  "humaneval/cgate_scalar_history_r4/v2_cti": {
+    "problem_clusters": 164,
+    "accuracy_delta": 0.06707317073170732,
+    "ci95": [
+      0.018292682926829267,
+      0.11585365853658537
+    ],
+    "gains": 15,
+    "losses": 4
+  },
+  "humaneval/cgate_scalar_history_r4/blasst_cti": {
+    "problem_clusters": 164,
+    "accuracy_delta": 0.042682926829268296,
+    "ci95": [
+      -0.006249999999999862,
+      0.0975609756097561
+    ],
+    "gains": 13,
+    "losses": 6
+  },
+  "humaneval/cgate_scalar_history_r4/cgate_v2_cti": {
+    "problem_clusters": 164,
+    "accuracy_delta": -0.012195121951219513,
+    "ci95": [
+      -0.036585365853658534,
+      0.012195121951219513
+    ],
+    "gains": 1,
+    "losses": 3
+  },
+  "humaneval/cgate_scalar_history_r4/v2_cti_length": {
+    "problem_clusters": 164,
+    "accuracy_delta": 0.0,
+    "ci95": [
+      -0.04878048780487805,
+      0.04878048780487805
+    ],
+    "gains": 8,
+    "losses": 8
+  },
+  "humaneval/cgate_scalar_history_r4/v2_cti_retained": {
+    "problem_clusters": 164,
+    "accuracy_delta": 0.042682926829268296,
+    "ci95": [
+      0.0,
+      0.09146341463414634
+    ],
+    "gains": 11,
+    "losses": 4
+  },
+  "humaneval/cgate_scalar_history_r4/value_full128_cumulative_bound_r4": {
+    "problem_clusters": 164,
+    "accuracy_delta": 0.0,
+    "ci95": [
+      -0.04878048780487805,
+      0.04878048780487805
+    ],
+    "gains": 8,
+    "losses": 8
+  },
+  "humaneval/cgate_scalar_history_r4/v2_cti_length_retained_r4": {
+    "problem_clusters": 164,
+    "accuracy_delta": 0.024390243902439025,
+    "ci95": [
+      -0.024390243902439025,
+      0.07317073170731707
+    ],
+    "gains": 11,
+    "losses": 7
+  },
+  "aime26/cgate_scalar_history_r4/dense_flash": {
+    "problem_clusters": 30,
+    "accuracy_delta": -0.14444444444444443,
+    "ci95": [
+      -0.3,
+      0.0
+    ],
+    "gains": 3,
+    "losses": 16
+  },
+  "aime26/cgate_scalar_history_r4/allkept_fa4": {
+    "problem_clusters": 30,
+    "accuracy_delta": -0.08888888888888888,
+    "ci95": [
+      -0.2222222222222222,
+      0.03333333333333334
+    ],
+    "gains": 3,
+    "losses": 11
+  },
+  "aime26/cgate_scalar_history_r4/v2_cti": {
+    "problem_clusters": 30,
+    "accuracy_delta": -0.05555555555555555,
+    "ci95": [
+      -0.22222222222222224,
+      0.11111111111111113
+    ],
+    "gains": 9,
+    "losses": 14
+  },
+  "aime26/cgate_scalar_history_r4/blasst_cti": {
+    "problem_clusters": 30,
+    "accuracy_delta": -0.13333333333333333,
+    "ci95": [
+      -0.3,
+      0.03333333333333333
+    ],
+    "gains": 6,
+    "losses": 18
+  },
+  "aime26/cgate_scalar_history_r4/cgate_v2_cti": {
+    "problem_clusters": 30,
+    "accuracy_delta": -0.011111111111111108,
+    "ci95": [
+      -0.14444444444444443,
+      0.12222222222222223
+    ],
+    "gains": 6,
+    "losses": 7
+  },
+  "aime26/cgate_scalar_history_r4/v2_cti_length": {
+    "problem_clusters": 30,
+    "accuracy_delta": -0.04444444444444443,
+    "ci95": [
+      -0.17777777777777778,
+      0.1
+    ],
+    "gains": 6,
+    "losses": 10
+  },
+  "aime26/cgate_scalar_history_r4/v2_cti_retained": {
+    "problem_clusters": 30,
+    "accuracy_delta": -0.07777777777777777,
+    "ci95": [
+      -0.16666666666666666,
+      -0.01111111111111111
+    ],
+    "gains": 0,
+    "losses": 7
+  },
+  "aime26/cgate_scalar_history_r4/value_full128_cumulative_bound_r4": {
+    "problem_clusters": 30,
+    "accuracy_delta": -0.1222222222222222,
+    "ci95": [
+      -0.26666666666666666,
+      0.022222222222222223
+    ],
+    "gains": 3,
+    "losses": 14
+  },
+  "aime26/cgate_scalar_history_r4/v2_cti_length_retained_r4": {
+    "problem_clusters": 30,
+    "accuracy_delta": -0.07777777777777777,
+    "ci95": [
+      -0.2444444444444444,
+      0.07777777777777778
+    ],
+    "gains": 7,
+    "losses": 14
+  }
+}

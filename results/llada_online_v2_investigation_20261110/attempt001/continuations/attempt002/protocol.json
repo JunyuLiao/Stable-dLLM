@@ -1,0 +1,565 @@
+{
+  "status": "frozen",
+  "source_sha256": "a7d82cf1dbf7bd2b6e34487289d3dfb16fca6eb4d3005c2df3390709a6a70ef0",
+  "root_protocol_sha256": "0b038e66b8b364a5773d38ca046e78f59219bbf83b6fd227f0f851efd9323eb0",
+  "site_locator_sha256": "937f2210c71cbee598c7bea641898a4a1f87d01eff280855399f7aa8e52b449b",
+  "cells": [
+    {
+      "suite": "aime26",
+      "id": "aime26/02",
+      "seed": 42,
+      "original": "v2_cti_length",
+      "intervention": "sham",
+      "call": 1,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/02",
+      "seed": 42,
+      "original": "v2_cti_length",
+      "intervention": "blasst_cti",
+      "call": 1,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/02",
+      "seed": 42,
+      "original": "v2_cti_length",
+      "intervention": "matched_blasst_cti",
+      "call": 1,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/02",
+      "seed": 42,
+      "original": "blasst_cti",
+      "intervention": "sham",
+      "call": 1,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/02",
+      "seed": 42,
+      "original": "blasst_cti",
+      "intervention": "v2_cti_length",
+      "call": 1,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/02",
+      "seed": 42,
+      "original": "blasst_cti",
+      "intervention": "matched_v2_cti_length",
+      "call": 1,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/02",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "sham",
+      "call": 7,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/02",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "v2_cti",
+      "call": 7,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/02",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "matched_v2_cti",
+      "call": 7,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/02",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "scalar",
+      "call": 7,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/02",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "permute",
+      "call": 7,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/04",
+      "seed": 42,
+      "original": "v2_cti_length",
+      "intervention": "sham",
+      "call": 1,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/04",
+      "seed": 42,
+      "original": "v2_cti_length",
+      "intervention": "blasst_cti",
+      "call": 1,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/04",
+      "seed": 42,
+      "original": "v2_cti_length",
+      "intervention": "matched_blasst_cti",
+      "call": 1,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/04",
+      "seed": 42,
+      "original": "blasst_cti",
+      "intervention": "sham",
+      "call": 1,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/04",
+      "seed": 42,
+      "original": "blasst_cti",
+      "intervention": "v2_cti_length",
+      "call": 1,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/04",
+      "seed": 42,
+      "original": "blasst_cti",
+      "intervention": "matched_v2_cti_length",
+      "call": 1,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/04",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "sham",
+      "call": 16,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/04",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "v2_cti",
+      "call": 16,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/04",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "matched_v2_cti",
+      "call": 16,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/04",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "scalar",
+      "call": 16,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/04",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "permute",
+      "call": 16,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/16",
+      "seed": 42,
+      "original": "v2_cti_length",
+      "intervention": "sham",
+      "call": 1,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/16",
+      "seed": 42,
+      "original": "v2_cti_length",
+      "intervention": "blasst_cti",
+      "call": 1,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/16",
+      "seed": 42,
+      "original": "v2_cti_length",
+      "intervention": "matched_blasst_cti",
+      "call": 1,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/16",
+      "seed": 42,
+      "original": "blasst_cti",
+      "intervention": "sham",
+      "call": 1,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/16",
+      "seed": 42,
+      "original": "blasst_cti",
+      "intervention": "v2_cti_length",
+      "call": 1,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/16",
+      "seed": 42,
+      "original": "blasst_cti",
+      "intervention": "matched_v2_cti_length",
+      "call": 1,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/16",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "sham",
+      "call": 5,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/16",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "v2_cti",
+      "call": 5,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/16",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "matched_v2_cti",
+      "call": 5,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/16",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "scalar",
+      "call": 5,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "aime26",
+      "id": "aime26/16",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "permute",
+      "call": 5,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "humaneval",
+      "id": "humaneval/99",
+      "seed": 42,
+      "original": "v2_cti_length",
+      "intervention": "sham",
+      "call": 2,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "humaneval",
+      "id": "humaneval/99",
+      "seed": 42,
+      "original": "v2_cti_length",
+      "intervention": "blasst_cti",
+      "call": 2,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "humaneval",
+      "id": "humaneval/99",
+      "seed": 42,
+      "original": "v2_cti_length",
+      "intervention": "matched_blasst_cti",
+      "call": 2,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "humaneval",
+      "id": "humaneval/99",
+      "seed": 42,
+      "original": "blasst_cti",
+      "intervention": "sham",
+      "call": 2,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "humaneval",
+      "id": "humaneval/99",
+      "seed": 42,
+      "original": "blasst_cti",
+      "intervention": "v2_cti_length",
+      "call": 2,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "humaneval",
+      "id": "humaneval/99",
+      "seed": 42,
+      "original": "blasst_cti",
+      "intervention": "matched_v2_cti_length",
+      "call": 2,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "humaneval",
+      "id": "humaneval/99",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "sham",
+      "call": 1,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "humaneval",
+      "id": "humaneval/99",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "v2_cti",
+      "call": 1,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "humaneval",
+      "id": "humaneval/99",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "matched_v2_cti",
+      "call": 1,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "humaneval",
+      "id": "humaneval/99",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "scalar",
+      "call": 1,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "humaneval",
+      "id": "humaneval/99",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "permute",
+      "call": 1,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "humaneval",
+      "id": "humaneval/110",
+      "seed": 42,
+      "original": "v2_cti_length",
+      "intervention": "sham",
+      "call": 1,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "humaneval",
+      "id": "humaneval/110",
+      "seed": 42,
+      "original": "v2_cti_length",
+      "intervention": "blasst_cti",
+      "call": 1,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "humaneval",
+      "id": "humaneval/110",
+      "seed": 42,
+      "original": "v2_cti_length",
+      "intervention": "matched_blasst_cti",
+      "call": 1,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "humaneval",
+      "id": "humaneval/110",
+      "seed": 42,
+      "original": "blasst_cti",
+      "intervention": "sham",
+      "call": 1,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "humaneval",
+      "id": "humaneval/110",
+      "seed": 42,
+      "original": "blasst_cti",
+      "intervention": "v2_cti_length",
+      "call": 1,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "humaneval",
+      "id": "humaneval/110",
+      "seed": 42,
+      "original": "blasst_cti",
+      "intervention": "matched_v2_cti_length",
+      "call": 1,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "humaneval",
+      "id": "humaneval/110",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "sham",
+      "call": 1,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "humaneval",
+      "id": "humaneval/110",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "v2_cti",
+      "call": 1,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "humaneval",
+      "id": "humaneval/110",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "matched_v2_cti",
+      "call": 1,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "humaneval",
+      "id": "humaneval/110",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "scalar",
+      "call": 1,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    },
+    {
+      "suite": "humaneval",
+      "id": "humaneval/110",
+      "seed": 42,
+      "original": "cgate_v2_cti",
+      "intervention": "permute",
+      "call": 1,
+      "layer": -1,
+      "site_rule": "first different alternative mask layer at first proposal divergence call"
+    }
+  ],
+  "no_gold_site_selection": true,
+  "one_layer_one_call": true,
+  "subsequent_original_policy": true,
+  "dynamic_first_difference": true,
+  "no_added_model_forwards": true,
+  "checkpoint": "deterministic request-start replay, no serialized state",
+  "intervention_sparsity": "natural and count-only per-head matched proposals; seven-point threshold grid, unreachable cardinalities recorded"
+}

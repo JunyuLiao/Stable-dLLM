@@ -1,0 +1,60 @@
+{
+  "status": "frozen",
+  "source_sha256": "ea7da6b380297a41979b0d7743008d62f24079da879c140ab084f3ef752dfa61",
+  "root_protocol_sha256": "0b038e66b8b364a5773d38ca046e78f59219bbf83b6fd227f0f851efd9323eb0",
+  "source_commit": "f29fc925ad3e9e09631937d24e0395e73e0b0231",
+  "qualification_pid": 446084,
+  "qualification_start_ticks": 56413431,
+  "order": [
+    [
+      "humaneval",
+      "dense_flash"
+    ],
+    [
+      "humaneval",
+      "allkept_fa4"
+    ],
+    [
+      "humaneval",
+      "blasst_cti"
+    ],
+    [
+      "humaneval",
+      "v2_cti"
+    ],
+    [
+      "humaneval",
+      "v2_cti_length"
+    ],
+    [
+      "humaneval",
+      "cgate_v2_cti"
+    ],
+    [
+      "aime26",
+      "dense_flash"
+    ],
+    [
+      "aime26",
+      "allkept_fa4"
+    ],
+    [
+      "aime26",
+      "blasst_cti"
+    ],
+    [
+      "aime26",
+      "v2_cti"
+    ],
+    [
+      "aime26",
+      "v2_cti_length"
+    ],
+    [
+      "aime26",
+      "cgate_v2_cti"
+    ]
+  ],
+  "no_candidate_accuracy_selection": true,
+  "stop_after": "all focused traces; candidate decisions require new source-bound amendment"
+}

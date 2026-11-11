@@ -4729,3 +4729,79 @@ Confidenceweighting'slifecyclechangesacrosstasks; causalharmfuldecisionsnot
 recorded. Exactrootcause remainsopen. BLASSTshortermeanismostlyshorterfailed
 solutions;sharedcorrectlengthV2/BLASSToutputsaverage3304/3303tokens. No
 fasterper-canvasconvergenceoruniversalshortnessclaim. Allpriorhashesintact.
+
+## 2026-11-10 — Separate preservation failures from beneficial sparse deviations
+
+Read-only evidence and pending proposal:
+`results/llada_value_causal_proposal_20261110/attempt001/`.
+Dense Flash fails all seeds of02/04 despite BLASST succeeding; question16
+instead isolates loss of a correct dense/original-V2 result. Short prompts
+06/08 succeed under length-V2/Cgate. Do not infer a causal prompt-length
+effect from the three-question concentration. The smallest-tercile deficit
+versus BLASST is not the same as length adaptation's effect versus original V2.
+
+Propose common-state causal interventions and full native continuations on
+failures and successful controls before promoting one cumulative omitted-value
+error candidate. Its full-reference triangle bound is an attention statement,
+projected only when using Gaussian32, and neither certifies logits nor solves
+an incorrect dense trajectory. It is a distinct method, not online V2/V3a.
+Test Cgate query identity against uniform per-call/permuted weights without
+neutralizing native first/reset4. User explicitly requested review first;
+implementation, new calibration and generation remain unstarted. Existing
+completed-review artifacts were hash-verified; historical evidence unchanged.
+
+## 2026-11-10 — Prioritize online V2 and issue a separate full-D128 worker scope
+
+User requests a detailed handoff for an external worker. Primary direction is
+online V2-CTI and query protection; full-information cumulative omission-error
+control is an independent direction, with full-D128 selection throughout to
+remove projection as a confound. See
+`results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md` for source
+identities, failures/successes, causal controls, conditional minimal refinements,
+benchmark gates, reservation/monitoring requirements and hand-back fields.
+No new computation or method implementation was started for this handoff.
+
+The actual pinned sampler performs T2T, loop escape and DELETE/SPLIT edits.
+Its gate captures pre-operation greedy predictions and later observes
+(~mask_index)|mt2_index before structural edits. These observations are not
+automatically identical to executed-token stability. This semantic distinction
+is source-verified; its causal role remains unmeasured. Require event traces
+and matched-work native interventions before altering the history mapping.
+Preserve the native primary control and first/reset4; name new variants.
+
+## 2026-11-11 — Online-value investigation: completed panels and bounded diagnostics
+
+Worker source through641029e0; frozen protocol and fullpanel choices committed
+before generation, original numerical snapshot224f8f11/model e4f77d25;
+batch1/native sampler/originalFA4/MPS/reuse4unchanged. Report and supervisor
+hand-back: `results/llada_online_v2_investigation_20261110/publication/attempt001/README.md`
+and `results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md` section13.
+
+All chosen full HE164/AIME90 panels complete: jointlength+retained131/28,
+scalarhistory135/21, separatefullD128cumulative135/32, all sixfullSP48–52%.
+BLASST historical128/33; nativeCgate137/22. No general online gain established;
+fullD128 is a separate costly full-information direction, not improved onlineV2.
+Exact countmatchedselectedheads have similar/slightlylowerlengthV2attention
+error thanBLASST; no universal mask-fidelity deficit proved. Finalaccuracy
+and lower attention error remain distinct. D128 restoresAIME16all3seeds,
+but02/04stay0/3; causal explanationunresolved.
+
+134nativecontinuations/38exactshams include later4K andnonuniformhistorysites.
+HE110queryweightpermutationrepairswith2tilechanges(58->56kept,14/16exacthead
+counts);naturalcountcausalsensitivity,notperfectbudgetproofornewmethod.
+Actualweightedriskvoterparity57states,395/6480voteschangeidentity. Scalar
+fullresults donotshowconsistentimprovement. Eventhistorysemanticdistinction
+measured,notprovenaccuracybug; nativeLLaDAT2T/loop/editsarenotmonotoneunmasking.
+
+Independent879focused/fullrescoresand134continuationrescoresmatch,96shards,
+102traces+5extrareplays,1492historicalfilesunchanged;private/source/count/
+scorer/privacychecks pass. Fullpanel exactprompt/generatedallocation unavailable
+(relativeKVthirds retained;fiveprobe requests exact), and no nativecentered/
+onlineD128/executionreset/everycallrefresh candidate promoted. Failures/nulls
+preserved. Previouslyexaminedexploratorycohorts; pairedquestionbootstrap,
+no speedup/noninferiorityclaim. Resource release receipt will close this entry.
+
+
+2026-11-11 10:28UTC resource closure for online-value investigation: tested
+reservation release verified DEFAULT/0MiB/noGPUclients; publication/attempt001/
+resource_release.json. Main-agent CPU scientific review pending.

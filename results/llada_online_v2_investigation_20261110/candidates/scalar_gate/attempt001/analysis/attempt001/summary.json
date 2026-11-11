@@ -1,0 +1,296 @@
+{
+  "humaneval/focused": {
+    "requests": 6,
+    "correct": 5.0,
+    "accuracy": 0.8333333333333334,
+    "N": 177,
+    "C": 51,
+    "T": 1472,
+    "N_per_request": 29.5,
+    "C_per_request": 8.5,
+    "N_per_C": 3.4705882352941178,
+    "T_per_request": 245.33333333333334,
+    "eligible_tiles": 386880,
+    "kept_tiles": 188310,
+    "skipped_tiles": 198570,
+    "sparsity": 0.5132599255583127,
+    "mean_request_sparsity": 0.3943093313076775,
+    "EOS": 6,
+    "caps": 0,
+    "instrumented_seconds": 26.471629367908463,
+    "counts": {
+      "total_model_forwards": 234,
+      "prefill_model_forwards": 6,
+      "dense_prefix_attention_calls": 1140,
+      "canvases": 51,
+      "denoise_model_forwards": 177,
+      "denoising_forwards": 177,
+      "masked_tokens_before_calls": 2216,
+      "eligible_tiles": 386880,
+      "selection_layer_calls": 1320,
+      "projected_value_tokens": 2232320,
+      "discovery_qk_pairs": 285736960,
+      "held_layer_calls": 2220,
+      "fully_unmasked_refinement_calls": 53,
+      "commit_model_forwards": 51,
+      "kept_tiles": 188310,
+      "structural_edit_events": 3
+    },
+    "calibration": {
+      "status": "frozen",
+      "chosen": {
+        "candidate": 1,
+        "parameter": 0.38264706697075945,
+        "log_parameter": -0.9606422107999859,
+        "eligible_tiles": 341440,
+        "kept_tiles": 170525,
+        "sparsity": 0.5005711105904405
+      },
+      "trials": [
+        {
+          "candidate": 1,
+          "parameter": 0.38264706697075945,
+          "log_parameter": -0.9606422107999859,
+          "eligible_tiles": 341440,
+          "kept_tiles": 170525,
+          "sparsity": 0.5005711105904405
+        }
+      ],
+      "accuracy_used": false,
+      "full_retry": false,
+      "ids": [
+        "humaneval/155",
+        "humaneval/56",
+        "humaneval/49",
+        "humaneval/86",
+        "humaneval/112",
+        "humaneval/127"
+      ],
+      "seed": 42,
+      "cap": 1024
+    },
+    "per_seed_correct": {
+      "42": 5.0
+    },
+    "code_diagnostics": {
+      "code_extracted": 6,
+      "syntax_error": 0,
+      "entry_point_present": 6,
+      "substantive_function": 6,
+      "stub_only": 0,
+      "docstring_only": 0
+    }
+  },
+  "humaneval/full": {
+    "requests": 164,
+    "correct": 135.0,
+    "accuracy": 0.823170731707317,
+    "N": 4627,
+    "C": 1369,
+    "T": 38798,
+    "N_per_request": 28.213414634146343,
+    "C_per_request": 8.347560975609756,
+    "N_per_C": 3.3798392987582178,
+    "T_per_request": 236.5731707317073,
+    "eligible_tiles": 9248000,
+    "kept_tiles": 4725503,
+    "skipped_tiles": 4522497,
+    "sparsity": 0.48902432958477504,
+    "mean_request_sparsity": 0.37480700340750567,
+    "EOS": 164,
+    "caps": 0,
+    "instrumented_seconds": 690.5425361909438,
+    "counts": {
+      "total_model_forwards": 6160,
+      "prefill_model_forwards": 164,
+      "dense_prefix_attention_calls": 30660,
+      "canvases": 1369,
+      "denoise_model_forwards": 4627,
+      "denoising_forwards": 4627,
+      "masked_tokens_before_calls": 62039,
+      "eligible_tiles": 9248000,
+      "selection_layer_calls": 36820,
+      "projected_value_tokens": 55055360,
+      "discovery_qk_pairs": 7047086080,
+      "held_layer_calls": 55720,
+      "fully_unmasked_refinement_calls": 1432,
+      "commit_model_forwards": 1369,
+      "kept_tiles": 4725503,
+      "structural_edit_events": 127
+    },
+    "calibration": {
+      "status": "frozen_reuse_focused_count_only",
+      "source_sha256": "1f5212874f7f5f7b44086446ed7154d67bfbc413a117991e89e3e07a7a4441aa",
+      "parameter": 0.38264706697075945,
+      "full_retry": false
+    },
+    "per_seed_correct": {
+      "42": 135.0
+    },
+    "code_diagnostics": {
+      "code_extracted": 163,
+      "syntax_error": 1,
+      "entry_point_present": 163,
+      "substantive_function": 163,
+      "stub_only": 0,
+      "docstring_only": 0
+    }
+  },
+  "aime26/focused": {
+    "requests": 33,
+    "correct": 12.0,
+    "accuracy": 0.36363636363636365,
+    "N": 35334,
+    "C": 4551,
+    "T": 144501,
+    "N_per_request": 1070.7272727272727,
+    "C_per_request": 137.9090909090909,
+    "N_per_C": 7.764007910349374,
+    "T_per_request": 4378.818181818182,
+    "eligible_tiles": 540890560,
+    "kept_tiles": 297953740,
+    "skipped_tiles": 242936820,
+    "sparsity": 0.4491422812037984,
+    "mean_request_sparsity": 0.3287132924797928,
+    "EOS": 33,
+    "caps": 0,
+    "instrumented_seconds": 4386.553828069242,
+    "counts": {
+      "total_model_forwards": 39918,
+      "prefill_model_forwards": 33,
+      "dense_prefix_attention_calls": 91680,
+      "canvases": 4551,
+      "denoise_model_forwards": 35334,
+      "denoising_forwards": 35334,
+      "masked_tokens_before_calls": 503917,
+      "eligible_tiles": 540890560,
+      "selection_layer_calls": 227040,
+      "projected_value_tokens": 2781498880,
+      "discovery_qk_pairs": 356031856640,
+      "held_layer_calls": 479640,
+      "fully_unmasked_refinement_calls": 4790,
+      "commit_model_forwards": 4551,
+      "structural_edit_events": 1041,
+      "kept_tiles": 297953740
+    },
+    "calibration": {
+      "status": "frozen",
+      "chosen": {
+        "candidate": 5,
+        "parameter": 0.010761755105771554,
+        "log_parameter": -4.531756623630838,
+        "eligible_tiles": 155384000,
+        "kept_tiles": 80718700,
+        "sparsity": 0.4805211604798435
+      },
+      "trials": [
+        {
+          "candidate": 1,
+          "parameter": 0.009062954369008145,
+          "log_parameter": -4.703560122788311,
+          "eligible_tiles": 139141760,
+          "kept_tiles": 77994532,
+          "sparsity": 0.43945992921176213
+        },
+        {
+          "candidate": 2,
+          "parameter": 0.7615964020506669,
+          "log_parameter": -0.27233851971431955,
+          "eligible_tiles": 7034880,
+          "kept_tiles": 1463940,
+          "sparsity": 0.7919026337336245
+        },
+        {
+          "candidate": 3,
+          "parameter": 0.021986738514490987,
+          "log_parameter": -3.8173158021735123,
+          "eligible_tiles": 131342080,
+          "kept_tiles": 56367173,
+          "sparsity": 0.5708369092373138
+        },
+        {
+          "candidate": 4,
+          "parameter": 0.013634277847582157,
+          "log_parameter": -4.295168227227471,
+          "eligible_tiles": 253279040,
+          "kept_tiles": 105523911,
+          "sparsity": 0.5833689554413978
+        },
+        {
+          "candidate": 5,
+          "parameter": 0.010761755105771554,
+          "log_parameter": -4.531756623630838,
+          "eligible_tiles": 155384000,
+          "kept_tiles": 80718700,
+          "sparsity": 0.4805211604798435
+        }
+      ],
+      "accuracy_used": false,
+      "full_retry": false,
+      "ids": [
+        "aime26/06",
+        "aime26/23",
+        "aime26/10",
+        "aime26/05",
+        "aime26/11",
+        "aime26/29"
+      ],
+      "seed": 42,
+      "cap": 32768
+    },
+    "per_seed_correct": {
+      "42": 4.0,
+      "43": 4.0,
+      "44": 4.0
+    }
+  },
+  "aime26/full": {
+    "requests": 90,
+    "correct": 21.0,
+    "accuracy": 0.23333333333333334,
+    "N": 132085,
+    "C": 15382,
+    "T": 489721,
+    "N_per_request": 1467.611111111111,
+    "C_per_request": 170.9111111111111,
+    "N_per_C": 8.58698478741386,
+    "T_per_request": 5441.344444444445,
+    "eligible_tiles": 2390526720,
+    "kept_tiles": 1204825177,
+    "skipped_tiles": 1185701543,
+    "sparsity": 0.49600012126197857,
+    "mean_request_sparsity": 0.36156973899689404,
+    "EOS": 89,
+    "caps": 1,
+    "instrumented_seconds": 16228.016398953274,
+    "counts": {
+      "total_model_forwards": 147557,
+      "prefill_model_forwards": 90,
+      "dense_prefix_attention_calls": 309440,
+      "canvases": 15382,
+      "denoise_model_forwards": 132085,
+      "denoising_forwards": 132085,
+      "masked_tokens_before_calls": 1918134,
+      "eligible_tiles": 2390526720,
+      "selection_layer_calls": 836160,
+      "projected_value_tokens": 12491174400,
+      "discovery_qk_pairs": 1598870323200,
+      "held_layer_calls": 1805540,
+      "fully_unmasked_refinement_calls": 16300,
+      "commit_model_forwards": 15382,
+      "structural_edit_events": 3924,
+      "kept_tiles": 1204825177
+    },
+    "calibration": {
+      "status": "frozen_reuse_focused_count_only",
+      "source_sha256": "030e0da55f12091ba653d6a40f8dda9053d9a0213c50f39527c79258055e173f",
+      "parameter": 0.010761755105771554,
+      "full_retry": false
+    },
+    "per_seed_correct": {
+      "42": 7.0,
+      "43": 7.0,
+      "44": 7.0
+    }
+  }
+}

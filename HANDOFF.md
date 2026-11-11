@@ -1,3 +1,86 @@
+## 2026-11-11 — Online-value investigation: completed panels and bounded diagnostics
+
+Worker source through641029e0; frozen protocol and fullpanel choices committed
+before generation, original numerical snapshot224f8f11/model e4f77d25;
+batch1/native sampler/originalFA4/MPS/reuse4unchanged. Report and supervisor
+hand-back: `results/llada_online_v2_investigation_20261110/publication/attempt001/README.md`
+and `results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md` section13.
+
+All chosen full HE164/AIME90 panels complete: jointlength+retained131/28,
+scalarhistory135/21, separatefullD128cumulative135/32, all sixfullSP48–52%.
+BLASST historical128/33; nativeCgate137/22. No general online gain established;
+fullD128 is a separate costly full-information direction, not improved onlineV2.
+Exact countmatchedselectedheads have similar/slightlylowerlengthV2attention
+error thanBLASST; no universal mask-fidelity deficit proved. Finalaccuracy
+and lower attention error remain distinct. D128 restoresAIME16all3seeds,
+but02/04stay0/3; causal explanationunresolved.
+
+134nativecontinuations/38exactshams include later4K andnonuniformhistorysites.
+HE110queryweightpermutationrepairswith2tilechanges(58->56kept,14/16exacthead
+counts);naturalcountcausalsensitivity,notperfectbudgetproofornewmethod.
+Actualweightedriskvoterparity57states,395/6480voteschangeidentity. Scalar
+fullresults donotshowconsistentimprovement. Eventhistorysemanticdistinction
+measured,notprovenaccuracybug; nativeLLaDAT2T/loop/editsarenotmonotoneunmasking.
+
+Independent879focused/fullrescoresand134continuationrescoresmatch,96shards,
+102traces+5extrareplays,1492historicalfilesunchanged;private/source/count/
+scorer/privacychecks pass. Fullpanel exactprompt/generatedallocation unavailable
+(relativeKVthirds retained;fiveprobe requests exact), and no nativecentered/
+onlineD128/executionreset/everycallrefresh candidate promoted. Failures/nulls
+preserved. Previouslyexaminedexploratorycohorts; pairedquestionbootstrap,
+no speedup/noninferiorityclaim. Resource release receipt will close this entry.
+
+## 2026-11-10 — Online V2 investigation handed off for worker execution
+
+User prioritizes online V2-CTI (with possible length adaptation) and query
+protection, while authorizing the full-information method as a separate
+direction using full-D128 values. Detailed worker brief and mutable hand-back:
+`results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md`.
+Prepared against verified HEAD ccf1027d. No new implementation, generation,
+calibration, worker or GPU reservation launched by the preparing agent.
+
+Worker should perform source/runtime/replay gates, focused causal/native
+comparisons on AIME failures and successes plus HumanEval controls, then
+promote minimal online/gate refinements and evaluate the independent D128
+method. The handoff specifies full panels, calibration, qualification, resource
+locking, audits, metrics and the worker's required completion update for
+main-agent review. The older proposal's projected full-information suggestion
+is superseded; keep its historical document unchanged.
+
+Additional source finding: LLaDA uses T2T rewrites, loop escape and structural
+edits, not monotone unmasking only. The gate observes greedy x0/p0 before some
+native operations and uses (~mask_index)|mt2_index as accepted. Audit whether
+this differs consequentially from executed stability; no causal bug claim yet.
+Proposed online changes are evidence-gated: full-D value ablation, retained
+state plus length adaptation, centered scale if implicated, and minimal
+execution-consistent stability history. First/reset gate protection remains4.
+
+## 2026-11-10 — Causal follow-up proposal awaiting user review
+
+User requests a concrete proposal before implementation/evaluation. Read-only
+aggregation and source review completed at verified HEAD ccf1027d; no new
+model requests, GPU work or reservation. Proposal and reproducible sanitized
+evidence: `results/llada_value_causal_proposal_20261110/attempt001/`.
+
+New distinction: on AIME02/04 BLASST is3/3 each while dense Flash is0/3;
+all-kept is0/3 and1/3. On16 both dense controls and original V2 are3/3,
+while length-V2/Cgate are0/3. Short prompts06/08 succeed for both refinements.
+Thus dense-preservation failure and BLASST's beneficial departures must be
+separated. Length adaptation versus original V2 has6wins/6losses in the
+shortest tercile and1/5 in the middle: shortest-only deficit is relative to
+BLASST, not the treatment effect of length adaptation. HumanEval Cgate's
+15wins over BLASST include12all-kept successes; its15AIME losses include
+only4all-kept successes. Completed-review artifact hashes verified unchanged.
+
+Proposal: restore common native states on selected failures and successes,
+isolate allocation/mask/held-age/query-weight effects with native continuations
+and official scores; then test a distinct global-reference cumulative omission
+error selector if supported. It is not streaming V2 or singleton V3a. Keep
+native Cgate first/reset4 and compare true row identity against scalar/permuted
+weights at matched work before promoting a gated candidate. Full AIME90 and
+HumanEval164 remain proposed, not launched. No claim of identified root cause
+or guaranteed accuracy improvement. Prior studies/stopped scopes unchanged.
+
 ## 2026-11-10 — AIME allocation, diagnostic-coverage and length analysis
 
 User asked why lengthV2/Cgate lose toBLASST and whyBLASST is shorter. New
@@ -5325,3 +5408,7 @@ was generated there. Old 2026-10-21 attempt004 remains paused and immutable.
 See `docs/OPTIMIZED_REFRESH_NATIVE_20261022.md` and the attempt README. Trust
 `state.json`, service status, markers, and exact receipts over this launch
 snapshot. Require `final_complete.json` before final multi-benchmark claims.
+
+2026-11-11 10:28UTC resource closure for online-value investigation: tested
+reservation release verified DEFAULT/0MiB/noGPUclients; publication/attempt001/
+resource_release.json. Main-agent CPU scientific review pending.

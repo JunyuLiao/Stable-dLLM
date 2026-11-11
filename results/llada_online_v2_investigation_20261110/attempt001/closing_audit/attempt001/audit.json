@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "source_sha256": "60f2a361d552989d737567f34cb5c33233901e38f1cb0d07508a4d1b191cbae1",
+  "original_independent_audit_sha256": "730939089da34d3d8d47a23ef4f5534e93e59298575b024cf5e79eb18c253492",
+  "newly_scored_continuations": 134,
+  "exact_shams": 38,
+  "probe_exact_replays": 5,
+  "continuation_source_commits": {
+    "a7d82cf1dbf7bd2b6e34487289d3dfb16fca6eb4d3005c2df3390709a6a70ef0": "fefe67feb7f35098939749b2d7290ec9970e53e8",
+    "85db5da8e276210faf70584581923239de68aa0faa4f21a81f8f3391d10b98ea": "a39d53e03c12d509476e668575ed0ce4c2ebbf2d",
+    "7b3613cf116123f8502248c348e2237b763f83ec04ff52ec7e6a209ab7565459": "2ce43c1cae9a8fb0a6c46bf9ecd85c09637cc975"
+  },
+  "protected_historical_files_unchanged": 1492,
+  "initial_handoff_sections_1_through_12_unchanged": true,
+  "public_json_files_privacy_checked": 632,
+  "private_files_not_tracked": true,
+  "full_generation_instrumented_seconds": 49362.17636867694,
+  "health_checks": 112,
+  "max_health_gap_seconds": 900.436559,
+  "claims": "Exploratory; no speedup, noninferiority, general query-identity equivalence or root-cause claim"
+}

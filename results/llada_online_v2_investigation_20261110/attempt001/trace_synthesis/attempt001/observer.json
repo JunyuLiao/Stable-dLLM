@@ -1,0 +1,1937 @@
+{
+  "humaneval/blasst_cti": {
+    "requests": 6,
+    "observer_counts": {
+      "calls": 155,
+      "live_rows": 4960,
+      "t2t": 25,
+      "loop_replacements": 2,
+      "predicted_executed_disagreement": 692,
+      "final_round": 0,
+      "m2t": 1500,
+      "forced_m2t": 7
+    },
+    "diagnostic_states": 320,
+    "capture_coverage": [
+      {
+        "id": "humaneval/0",
+        "states": 60,
+        "events": [
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2"
+        ],
+        "missing_crossings": [
+          1024,
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "blasst_cti"
+      },
+      {
+        "id": "humaneval/27",
+        "states": 40,
+        "events": [
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          1024,
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "blasst_cti"
+      },
+      {
+        "id": "humaneval/64",
+        "states": 80,
+        "events": [
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          1024,
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "blasst_cti"
+      },
+      {
+        "id": "humaneval/68",
+        "states": 40,
+        "events": [
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          1024,
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "blasst_cti"
+      },
+      {
+        "id": "humaneval/99",
+        "states": 40,
+        "events": [
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          1024,
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "blasst_cti"
+      },
+      {
+        "id": "humaneval/110",
+        "states": 60,
+        "events": [
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2"
+        ],
+        "missing_crossings": [
+          1024,
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "blasst_cti"
+      }
+    ]
+  },
+  "humaneval/v2_cti": {
+    "requests": 6,
+    "observer_counts": {
+      "calls": 204,
+      "live_rows": 6528,
+      "t2t": 46,
+      "loop_replacements": 0,
+      "predicted_executed_disagreement": 1143,
+      "final_round": 0,
+      "m2t": 1668,
+      "forced_m2t": 24
+    },
+    "diagnostic_states": 300,
+    "capture_coverage": [
+      {
+        "id": "humaneval/0",
+        "states": 60,
+        "events": [
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2"
+        ],
+        "missing_crossings": [
+          1024,
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "v2_cti"
+      },
+      {
+        "id": "humaneval/27",
+        "states": 40,
+        "events": [
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          1024,
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "v2_cti"
+      },
+      {
+        "id": "humaneval/64",
+        "states": 40,
+        "events": [
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          1024,
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "v2_cti"
+      },
+      {
+        "id": "humaneval/68",
+        "states": 40,
+        "events": [
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          1024,
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "v2_cti"
+      },
+      {
+        "id": "humaneval/99",
+        "states": 40,
+        "events": [
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          1024,
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "v2_cti"
+      },
+      {
+        "id": "humaneval/110",
+        "states": 80,
+        "events": [
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          1024,
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "v2_cti"
+      }
+    ]
+  },
+  "humaneval/dense_flash": {
+    "requests": 6,
+    "observer_counts": {
+      "calls": 192,
+      "live_rows": 6144,
+      "t2t": 21,
+      "loop_replacements": 0,
+      "predicted_executed_disagreement": 894,
+      "final_round": 0,
+      "m2t": 1722,
+      "forced_m2t": 13
+    },
+    "diagnostic_states": 300,
+    "capture_coverage": [
+      {
+        "id": "humaneval/0",
+        "states": 60,
+        "events": [
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2"
+        ],
+        "missing_crossings": [
+          1024,
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "dense_flash"
+      },
+      {
+        "id": "humaneval/27",
+        "states": 40,
+        "events": [
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          1024,
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "dense_flash"
+      },
+      {
+        "id": "humaneval/64",
+        "states": 40,
+        "events": [
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          1024,
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "dense_flash"
+      },
+      {
+        "id": "humaneval/68",
+        "states": 40,
+        "events": [
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          1024,
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "dense_flash"
+      },
+      {
+        "id": "humaneval/99",
+        "states": 40,
+        "events": [
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          1024,
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "dense_flash"
+      },
+      {
+        "id": "humaneval/110",
+        "states": 80,
+        "events": [
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          1024,
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "dense_flash"
+      }
+    ]
+  },
+  "humaneval/v2_cti_length": {
+    "requests": 6,
+    "observer_counts": {
+      "calls": 192,
+      "live_rows": 6144,
+      "t2t": 23,
+      "loop_replacements": 1,
+      "predicted_executed_disagreement": 922,
+      "final_round": 0,
+      "m2t": 1697,
+      "forced_m2t": 14
+    },
+    "diagnostic_states": 300,
+    "capture_coverage": [
+      {
+        "id": "humaneval/0",
+        "states": 60,
+        "events": [
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2"
+        ],
+        "missing_crossings": [
+          1024,
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "v2_cti_length"
+      },
+      {
+        "id": "humaneval/27",
+        "states": 40,
+        "events": [
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          1024,
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "v2_cti_length"
+      },
+      {
+        "id": "humaneval/64",
+        "states": 60,
+        "events": [
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2"
+        ],
+        "missing_crossings": [
+          1024,
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "v2_cti_length"
+      },
+      {
+        "id": "humaneval/68",
+        "states": 40,
+        "events": [
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          1024,
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "v2_cti_length"
+      },
+      {
+        "id": "humaneval/99",
+        "states": 40,
+        "events": [
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          1024,
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "v2_cti_length"
+      },
+      {
+        "id": "humaneval/110",
+        "states": 60,
+        "events": [
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2"
+        ],
+        "missing_crossings": [
+          1024,
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "v2_cti_length"
+      }
+    ]
+  },
+  "humaneval/allkept_fa4": {
+    "requests": 6,
+    "observer_counts": {
+      "calls": 186,
+      "live_rows": 5952,
+      "t2t": 14,
+      "loop_replacements": 0,
+      "predicted_executed_disagreement": 821,
+      "final_round": 0,
+      "m2t": 1720,
+      "forced_m2t": 9
+    },
+    "diagnostic_states": 280,
+    "capture_coverage": [
+      {
+        "id": "humaneval/0",
+        "states": 60,
+        "events": [
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2"
+        ],
+        "missing_crossings": [
+          1024,
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "allkept_fa4"
+      },
+      {
+        "id": "humaneval/27",
+        "states": 40,
+        "events": [
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          1024,
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "allkept_fa4"
+      },
+      {
+        "id": "humaneval/64",
+        "states": 40,
+        "events": [
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          1024,
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "allkept_fa4"
+      },
+      {
+        "id": "humaneval/68",
+        "states": 40,
+        "events": [
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          1024,
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "allkept_fa4"
+      },
+      {
+        "id": "humaneval/99",
+        "states": 40,
+        "events": [
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          1024,
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "allkept_fa4"
+      },
+      {
+        "id": "humaneval/110",
+        "states": 60,
+        "events": [
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2"
+        ],
+        "missing_crossings": [
+          1024,
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "allkept_fa4"
+      }
+    ]
+  },
+  "humaneval/cgate_v2_cti": {
+    "requests": 6,
+    "observer_counts": {
+      "rewritten_with_legacy_positive_stable_run": 1,
+      "calls": 173,
+      "live_rows": 5536,
+      "t2t": 20,
+      "loop_replacements": 0,
+      "predicted_executed_disagreement": 669,
+      "final_round": 0,
+      "m2t": 1528,
+      "forced_m2t": 13
+    },
+    "diagnostic_states": 300,
+    "capture_coverage": [
+      {
+        "id": "humaneval/0",
+        "states": 60,
+        "events": [
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2"
+        ],
+        "missing_crossings": [
+          1024,
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "cgate_v2_cti"
+      },
+      {
+        "id": "humaneval/27",
+        "states": 40,
+        "events": [
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          1024,
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "cgate_v2_cti"
+      },
+      {
+        "id": "humaneval/64",
+        "states": 40,
+        "events": [
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          1024,
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "cgate_v2_cti"
+      },
+      {
+        "id": "humaneval/68",
+        "states": 40,
+        "events": [
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          1024,
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "cgate_v2_cti"
+      },
+      {
+        "id": "humaneval/99",
+        "states": 40,
+        "events": [
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          1024,
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "cgate_v2_cti"
+      },
+      {
+        "id": "humaneval/110",
+        "states": 80,
+        "events": [
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          1024,
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "cgate_v2_cti"
+      }
+    ]
+  },
+  "aime26/blasst_cti": {
+    "requests": 11,
+    "observer_counts": {
+      "calls": 10218,
+      "live_rows": 326976,
+      "t2t": 1213,
+      "loop_replacements": 42,
+      "predicted_executed_disagreement": 101864,
+      "final_round": 1,
+      "m2t": 44181,
+      "forced_m2t": 2238
+    },
+    "diagnostic_states": 1100,
+    "capture_coverage": [
+      {
+        "id": "aime26/01",
+        "states": 100,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "blasst_cti"
+      },
+      {
+        "id": "aime26/02",
+        "states": 120,
+        "events": [
+          "cross1024",
+          "cross4096",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "blasst_cti"
+      },
+      {
+        "id": "aime26/03",
+        "states": 60,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "blasst_cti"
+      },
+      {
+        "id": "aime26/04",
+        "states": 120,
+        "events": [
+          "cross1024",
+          "cross4096",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "blasst_cti"
+      },
+      {
+        "id": "aime26/06",
+        "states": 60,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "blasst_cti"
+      },
+      {
+        "id": "aime26/08",
+        "states": 100,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "blasst_cti"
+      },
+      {
+        "id": "aime26/12",
+        "states": 120,
+        "events": [
+          "cross1024",
+          "cross4096",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "blasst_cti"
+      },
+      {
+        "id": "aime26/13",
+        "states": 120,
+        "events": [
+          "cross1024",
+          "cross4096",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "blasst_cti"
+      },
+      {
+        "id": "aime26/16",
+        "states": 100,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "blasst_cti"
+      },
+      {
+        "id": "aime26/19",
+        "states": 140,
+        "events": [
+          "cross1024",
+          "cross4096",
+          "cross8192",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "blasst_cti"
+      },
+      {
+        "id": "aime26/24",
+        "states": 60,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "blasst_cti"
+      }
+    ]
+  },
+  "aime26/v2_cti": {
+    "requests": 11,
+    "observer_counts": {
+      "calls": 7987,
+      "live_rows": 255584,
+      "t2t": 815,
+      "loop_replacements": 31,
+      "predicted_executed_disagreement": 78978,
+      "final_round": 0,
+      "m2t": 35856,
+      "forced_m2t": 1650
+    },
+    "diagnostic_states": 1060,
+    "capture_coverage": [
+      {
+        "id": "aime26/01",
+        "states": 100,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "v2_cti"
+      },
+      {
+        "id": "aime26/02",
+        "states": 120,
+        "events": [
+          "cross1024",
+          "cross4096",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "v2_cti"
+      },
+      {
+        "id": "aime26/03",
+        "states": 60,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "v2_cti"
+      },
+      {
+        "id": "aime26/04",
+        "states": 120,
+        "events": [
+          "cross1024",
+          "cross4096",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "v2_cti"
+      },
+      {
+        "id": "aime26/06",
+        "states": 60,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "v2_cti"
+      },
+      {
+        "id": "aime26/08",
+        "states": 100,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "v2_cti"
+      },
+      {
+        "id": "aime26/12",
+        "states": 120,
+        "events": [
+          "cross1024",
+          "cross4096",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "v2_cti"
+      },
+      {
+        "id": "aime26/13",
+        "states": 120,
+        "events": [
+          "cross1024",
+          "cross4096",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "v2_cti"
+      },
+      {
+        "id": "aime26/16",
+        "states": 100,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "v2_cti"
+      },
+      {
+        "id": "aime26/19",
+        "states": 100,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "v2_cti"
+      },
+      {
+        "id": "aime26/24",
+        "states": 60,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "v2_cti"
+      }
+    ]
+  },
+  "aime26/dense_flash": {
+    "requests": 11,
+    "observer_counts": {
+      "calls": 11112,
+      "live_rows": 355584,
+      "t2t": 1080,
+      "loop_replacements": 42,
+      "predicted_executed_disagreement": 114573,
+      "final_round": 1,
+      "m2t": 44644,
+      "forced_m2t": 2267
+    },
+    "diagnostic_states": 1080,
+    "capture_coverage": [
+      {
+        "id": "aime26/01",
+        "states": 100,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "dense_flash"
+      },
+      {
+        "id": "aime26/02",
+        "states": 120,
+        "events": [
+          "cross1024",
+          "cross4096",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "dense_flash"
+      },
+      {
+        "id": "aime26/03",
+        "states": 60,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "dense_flash"
+      },
+      {
+        "id": "aime26/04",
+        "states": 100,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "dense_flash"
+      },
+      {
+        "id": "aime26/06",
+        "states": 60,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "dense_flash"
+      },
+      {
+        "id": "aime26/08",
+        "states": 100,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "dense_flash"
+      },
+      {
+        "id": "aime26/12",
+        "states": 140,
+        "events": [
+          "cross1024",
+          "cross4096",
+          "cross8192",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "dense_flash"
+      },
+      {
+        "id": "aime26/13",
+        "states": 120,
+        "events": [
+          "cross1024",
+          "cross4096",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "dense_flash"
+      },
+      {
+        "id": "aime26/16",
+        "states": 100,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "dense_flash"
+      },
+      {
+        "id": "aime26/19",
+        "states": 120,
+        "events": [
+          "cross1024",
+          "cross4096",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "dense_flash"
+      },
+      {
+        "id": "aime26/24",
+        "states": 60,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "dense_flash"
+      }
+    ]
+  },
+  "aime26/v2_cti_length": {
+    "requests": 11,
+    "observer_counts": {
+      "calls": 11761,
+      "live_rows": 376352,
+      "t2t": 1200,
+      "loop_replacements": 46,
+      "predicted_executed_disagreement": 119296,
+      "final_round": 1,
+      "m2t": 46804,
+      "forced_m2t": 2743
+    },
+    "diagnostic_states": 1120,
+    "capture_coverage": [
+      {
+        "id": "aime26/01",
+        "states": 100,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "v2_cti_length"
+      },
+      {
+        "id": "aime26/02",
+        "states": 120,
+        "events": [
+          "cross1024",
+          "cross4096",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "v2_cti_length"
+      },
+      {
+        "id": "aime26/03",
+        "states": 60,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "v2_cti_length"
+      },
+      {
+        "id": "aime26/04",
+        "states": 100,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "v2_cti_length"
+      },
+      {
+        "id": "aime26/06",
+        "states": 80,
+        "events": [
+          "cross1024",
+          "cross4096",
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "v2_cti_length"
+      },
+      {
+        "id": "aime26/08",
+        "states": 100,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "v2_cti_length"
+      },
+      {
+        "id": "aime26/12",
+        "states": 120,
+        "events": [
+          "cross1024",
+          "cross4096",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "v2_cti_length"
+      },
+      {
+        "id": "aime26/13",
+        "states": 140,
+        "events": [
+          "cross1024",
+          "cross4096",
+          "cross8192",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "v2_cti_length"
+      },
+      {
+        "id": "aime26/16",
+        "states": 100,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "v2_cti_length"
+      },
+      {
+        "id": "aime26/19",
+        "states": 120,
+        "events": [
+          "cross1024",
+          "cross4096",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "v2_cti_length"
+      },
+      {
+        "id": "aime26/24",
+        "states": 80,
+        "events": [
+          "cross1024",
+          "cross4096",
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "v2_cti_length"
+      }
+    ]
+  },
+  "aime26/allkept_fa4": {
+    "requests": 11,
+    "observer_counts": {
+      "calls": 12008,
+      "live_rows": 384256,
+      "t2t": 1251,
+      "loop_replacements": 38,
+      "predicted_executed_disagreement": 122744,
+      "final_round": 0,
+      "m2t": 47899,
+      "forced_m2t": 2697
+    },
+    "diagnostic_states": 1080,
+    "capture_coverage": [
+      {
+        "id": "aime26/01",
+        "states": 100,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "allkept_fa4"
+      },
+      {
+        "id": "aime26/02",
+        "states": 120,
+        "events": [
+          "cross1024",
+          "cross4096",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "allkept_fa4"
+      },
+      {
+        "id": "aime26/03",
+        "states": 60,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "allkept_fa4"
+      },
+      {
+        "id": "aime26/04",
+        "states": 100,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "allkept_fa4"
+      },
+      {
+        "id": "aime26/06",
+        "states": 60,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "allkept_fa4"
+      },
+      {
+        "id": "aime26/08",
+        "states": 100,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "allkept_fa4"
+      },
+      {
+        "id": "aime26/12",
+        "states": 120,
+        "events": [
+          "cross1024",
+          "cross4096",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "allkept_fa4"
+      },
+      {
+        "id": "aime26/13",
+        "states": 140,
+        "events": [
+          "cross1024",
+          "cross4096",
+          "cross8192",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "allkept_fa4"
+      },
+      {
+        "id": "aime26/16",
+        "states": 100,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "allkept_fa4"
+      },
+      {
+        "id": "aime26/19",
+        "states": 120,
+        "events": [
+          "cross1024",
+          "cross4096",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "allkept_fa4"
+      },
+      {
+        "id": "aime26/24",
+        "states": 60,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "allkept_fa4"
+      }
+    ]
+  },
+  "aime26/cgate_v2_cti": {
+    "requests": 11,
+    "observer_counts": {
+      "rewritten_with_legacy_positive_stable_run": 305,
+      "calls": 10185,
+      "live_rows": 325920,
+      "t2t": 1086,
+      "loop_replacements": 52,
+      "predicted_executed_disagreement": 100633,
+      "final_round": 1,
+      "m2t": 43583,
+      "forced_m2t": 2133
+    },
+    "diagnostic_states": 1080,
+    "capture_coverage": [
+      {
+        "id": "aime26/01",
+        "states": 100,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "cgate_v2_cti"
+      },
+      {
+        "id": "aime26/02",
+        "states": 100,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "cgate_v2_cti"
+      },
+      {
+        "id": "aime26/03",
+        "states": 60,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "cgate_v2_cti"
+      },
+      {
+        "id": "aime26/04",
+        "states": 100,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "cgate_v2_cti"
+      },
+      {
+        "id": "aime26/06",
+        "states": 80,
+        "events": [
+          "cross1024",
+          "cross4096",
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "cgate_v2_cti"
+      },
+      {
+        "id": "aime26/08",
+        "states": 100,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "cgate_v2_cti"
+      },
+      {
+        "id": "aime26/12",
+        "states": 120,
+        "events": [
+          "cross1024",
+          "cross4096",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "cgate_v2_cti"
+      },
+      {
+        "id": "aime26/13",
+        "states": 140,
+        "events": [
+          "cross1024",
+          "cross4096",
+          "cross8192",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "cgate_v2_cti"
+      },
+      {
+        "id": "aime26/16",
+        "states": 100,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "cgate_v2_cti"
+      },
+      {
+        "id": "aime26/19",
+        "states": 100,
+        "events": [
+          "cross1024",
+          "first_canvas_age0",
+          "first_canvas_age1",
+          "first_canvas_age2",
+          "first_canvas_age3"
+        ],
+        "missing_crossings": [
+          4096,
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "cgate_v2_cti"
+      },
+      {
+        "id": "aime26/24",
+        "states": 80,
+        "events": [
+          "cross1024",
+          "cross4096",
+          "first_canvas_age0",
+          "first_canvas_age1"
+        ],
+        "missing_crossings": [
+          8192
+        ],
+        "QKV_persisted": false,
+        "all20layers": true,
+        "reference_path": "cgate_v2_cti"
+      }
+    ]
+  }
+}

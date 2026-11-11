@@ -1,0 +1,160 @@
+{
+  "humaneval/focused": {
+    "requests": 6,
+    "correct": 6.0,
+    "accuracy": 1.0,
+    "N": 186,
+    "C": 52,
+    "T": 1498,
+    "N_per_request": 31.0,
+    "C_per_request": 8.666666666666666,
+    "N_per_C": 3.576923076923077,
+    "T_per_request": 249.66666666666666,
+    "eligible_tiles": 420480,
+    "kept_tiles": 208483,
+    "skipped_tiles": 211997,
+    "sparsity": 0.5041785578386606,
+    "mean_request_sparsity": 0.42900578386457366,
+    "EOS": 6,
+    "caps": 0,
+    "instrumented_seconds": 26.603566013858654,
+    "counts": {
+      "total_model_forwards": 244,
+      "prefill_model_forwards": 6,
+      "dense_prefix_attention_calls": 1160,
+      "canvases": 52,
+      "denoise_model_forwards": 186,
+      "denoising_forwards": 186,
+      "masked_tokens_before_calls": 2308,
+      "eligible_tiles": 420480,
+      "selection_layer_calls": 1460,
+      "projected_value_tokens": 2526720,
+      "discovery_qk_pairs": 323420160,
+      "held_layer_calls": 2260,
+      "fully_unmasked_refinement_calls": 55,
+      "commit_model_forwards": 52,
+      "kept_tiles": 208483,
+      "structural_edit_events": 7
+    },
+    "calibration": {
+      "status": "frozen",
+      "chosen": {
+        "candidate": 1,
+        "parameter": 0.17364593350986404,
+        "log_parameter": -1.7507369178038634,
+        "eligible_tiles": 313280,
+        "kept_tiles": 156125,
+        "sparsity": 0.5016438968335035
+      },
+      "trials": [
+        {
+          "candidate": 1,
+          "parameter": 0.17364593350986404,
+          "log_parameter": -1.7507369178038634,
+          "eligible_tiles": 313280,
+          "kept_tiles": 156125,
+          "sparsity": 0.5016438968335035
+        }
+      ],
+      "accuracy_used": false,
+      "full_retry": false,
+      "ids": [
+        "humaneval/155",
+        "humaneval/56",
+        "humaneval/49",
+        "humaneval/86",
+        "humaneval/112",
+        "humaneval/127"
+      ],
+      "seed": 42,
+      "cap": 1024
+    },
+    "per_seed_correct": {
+      "42": 6.0
+    },
+    "code_diagnostics": {
+      "code_extracted": 6,
+      "syntax_error": 0,
+      "entry_point_present": 6,
+      "substantive_function": 6,
+      "stub_only": 0,
+      "docstring_only": 0
+    }
+  },
+  "aime26/focused": {
+    "requests": 33,
+    "correct": 10.0,
+    "accuracy": 0.30303030303030304,
+    "N": 36075,
+    "C": 4671,
+    "T": 148554,
+    "N_per_request": 1093.1818181818182,
+    "C_per_request": 141.54545454545453,
+    "N_per_C": 7.723185613359024,
+    "T_per_request": 4501.636363636364,
+    "eligible_tiles": 564296320,
+    "kept_tiles": 292787098,
+    "skipped_tiles": 271509222,
+    "sparsity": 0.481146540172369,
+    "mean_request_sparsity": 0.47710908232761945,
+    "EOS": 33,
+    "caps": 0,
+    "instrumented_seconds": 4315.047647869331,
+    "counts": {
+      "total_model_forwards": 40779,
+      "prefill_model_forwards": 33,
+      "dense_prefix_attention_calls": 94080,
+      "canvases": 4671,
+      "denoise_model_forwards": 36075,
+      "denoising_forwards": 36075,
+      "masked_tokens_before_calls": 520710,
+      "eligible_tiles": 564296320,
+      "selection_layer_calls": 227320,
+      "projected_value_tokens": 2797608960,
+      "discovery_qk_pairs": 358093946880,
+      "held_layer_calls": 494180,
+      "fully_unmasked_refinement_calls": 4912,
+      "commit_model_forwards": 4671,
+      "structural_edit_events": 907,
+      "kept_tiles": 292787098
+    },
+    "calibration": {
+      "status": "frozen",
+      "chosen": {
+        "candidate": 1,
+        "parameter": 0.0622238164997712,
+        "log_parameter": -2.777017450599656,
+        "eligible_tiles": 163883200,
+        "kept_tiles": 79799943,
+        "sparsity": 0.5130681912484013
+      },
+      "trials": [
+        {
+          "candidate": 1,
+          "parameter": 0.0622238164997712,
+          "log_parameter": -2.777017450599656,
+          "eligible_tiles": 163883200,
+          "kept_tiles": 79799943,
+          "sparsity": 0.5130681912484013
+        }
+      ],
+      "accuracy_used": false,
+      "full_retry": false,
+      "ids": [
+        "aime26/06",
+        "aime26/23",
+        "aime26/10",
+        "aime26/05",
+        "aime26/11",
+        "aime26/29"
+      ],
+      "seed": 42,
+      "cap": 32768
+    },
+    "per_seed_correct": {
+      "42": 4.0,
+      "43": 4.0,
+      "44": 2.0
+    }
+  }
+}

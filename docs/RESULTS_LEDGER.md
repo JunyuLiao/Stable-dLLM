@@ -3172,3 +3172,42 @@ in final totalwork. Instrumented generation120000.76seconds,worker accounting
 143510.17seconds(includes calibration/loading/qualification);not clean timing
 or GPUbusy time. No speedup claim. Failures/stoppedscopes preserved;final
 completion and resource-release receipts close the approved reduced scope.
+
+
+## 2026-11-11 — LLaDA online-value investigation and independent D128 panels
+
+Source spec `docs/LLADA_ONLINE_INVESTIGATION_20261110.md`; frozenbindings,
+protocols,chosenfullchoices in new candidate roots. Official completed results:
+
+| Arm | AIME correct/90 | AIME SP | HE correct/164 | HE SP |
+|---|---:|---:|---:|---:|
+| Joint length + retained V2 | 28 | 49.384% | 131 | 48.947% |
+| Scalar-history C-gate V2 | 21 | 49.600% | 135 | 48.902% |
+| Independent full-D128 cumulative | 32 | 49.518% | 135 | 48.864% |
+
+All native controls qualified by exacthistoricalreplay; historical resultfiles
+notmodified. Numerical224f8f11/model e4f77d25,all20layers,Q128/KV64,original
+fullD128FA4,denseprefillcommit,reuse4,nocarry,batch1/privateMPS;native
+block32steps32/M2T.5/T2T0/maxpost16/temp0/EOS/loop/edits unchanged. AIME
+30×42/43/44 cap32768;HE164seed42cap1024. Independent6ID countcalibration
+max8points,target48–52%,allthresholdsfrozenbeforefocused/full; focusedmisses
+retained. No accuracyposttuning. Fullpanels zero1000-call safetycaps.
+
+FullD128minusBLASST AIME−1.11pp[-16.67,+14.44],HE+4.27pp[-1.22,+9.76];
+jointminusBLASST−5.56pp[-21.11,+11.11]/+1.83pp[-3.66,+7.32];
+scalarminusnativeCgate−1.11pp[-14.44,+12.22]/−1.22pp[-3.66,+1.22].
+OldCgateAIME44.93%workmiss,notmatched. Paired10kquestionbootstrapseed738,
+AIMEseedsclustered;previouslyexaminedexploratory,unadjustedcomparisons.
+No superiority/noninferiorityorspeedupclaim. Fullgenerationinstrumented
+49362.18seconds;calibration11022.32seconds;notcleanGPUbusytime.
+
+Evidence: `results/llada_online_v2_investigation_20261110/publication/attempt001/`;
+independentaudit underattempt001/final_audit/attempt001 andclosing_audit/attempt001.
+879focused/fullofficialrescores,134continuations,38shams,102traces+5extra
+replays,96shards,1492historicalhashes andprivate/source/scorer/count/calibration
+joins pass. Full128root `results/llada_full128_omission_20261110/attempt001/`;
+online roots in candidates/length_retained andscalar_gate/attempt001.
+Nativequeryidentityeffectnotconsistent;HE110laterpermutationrepairswith
+unequalwork,notageneralfix. AIME02/04causeunresolved. FP32neartotalmass
+identityfailurepreserved, independentFP64mathreferencepassdoesnotrelaxnative
+FP32consumer gate. Othermodels/benchmarks/stoppedscopes untouched.

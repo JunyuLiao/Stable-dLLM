@@ -1,0 +1,25 @@
+{
+  "status": "worker_complete_pending_supervisor_review",
+  "full_requests": 762,
+  "focused_requests": 117,
+  "traces": 102,
+  "continuation_requests": 134,
+  "exact_shams": 38,
+  "extra_replays": 5,
+  "official_score_reproduction_differences": 0,
+  "protected_historical_files_unchanged": 1492,
+  "report": "results/llada_online_v2_investigation_20261110/publication/attempt001/README.md",
+  "report_sha256": "421337117a51f0b9189e8bf66cd824cc5dba9fb92873ef44a4b311f5a3ccd69d",
+  "closing_audit_sha256": "a106205b101e53abffb828d3c71210ccd27636307ecea8adb5f2687c3040323d",
+  "resource_release_sha256": "820e7d4fb02f94e6369a509491ff4f5f62c5634903ce3a11b97ec2063873862e",
+  "reservation_status": "released_verified_DEFAULT_no_compute_clients",
+  "main_agent_review_pending": true,
+  "remaining_compute": false,
+  "limitations": [
+    "AIME02/04/16 causal explanation remains unresolved",
+    "HE110 repairs use unequal head budgets",
+    "Exact prompt/generated tile accounting covers five diagnostic requests only",
+    "No native centered/full128-online/execution-reset/R1 arm promoted",
+    "GPU component busy time not separately measured"
+  ]
+}

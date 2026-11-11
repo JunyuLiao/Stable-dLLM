@@ -1,0 +1,16 @@
+{
+  "status": "pass",
+  "source_sha256": "cf80da70c219548b7be159c417096f8f094ae6ea84fd49aef042c16992afe19b",
+  "candidate_inputs": {
+    "results/llada_full128_omission_20261110/attempt001": "b90b0008bdc02bea699a437855fe87ce4c51c37969934f177fffda22f7d61e49",
+    "results/llada_online_v2_investigation_20261110/candidates/length_retained/attempt001": "7929b904527d0a2326fd348a371e07914b102076d19e9257654a9cb2e8500189",
+    "results/llada_online_v2_investigation_20261110/candidates/scalar_gate/attempt001": "9c2cf526eb45addcb0d96cfc51ea8b9888ef3ee49912b979be316e25ac59a84f"
+  },
+  "reference_review_sha256": "5f67c4ada242043574fdfd42e92e804fc0f43a0ea472c14ed8c57fda181ef188",
+  "independent_audit_sha256": "730939089da34d3d8d47a23ef4f5534e93e59298575b024cf5e79eb18c253492",
+  "methods": 20,
+  "new_full_records": 762,
+  "no_prompts_gold_tokens_raw_text": true,
+  "previously_examined_exploratory": true,
+  "latency": "instrumented accounting only; no speedup inference"
+}

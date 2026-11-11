@@ -1,0 +1,54 @@
+{
+  "status": "completed_accounting_with_explicit_unmeasured_components",
+  "candidate_panels": {
+    "value_full128_cumulative_bound_r4/aime26": {
+      "full_generation_instrumented_seconds": 16716.171466517728,
+      "focused_generation_instrumented_seconds": 4743.231584898778,
+      "calibration_instrumented_seconds": 5056.5153367737075,
+      "calibration_requests": 30,
+      "qualification_loading_compilation_seconds": "not separately instrumented; do not infer from residual wall time"
+    },
+    "value_full128_cumulative_bound_r4/humaneval": {
+      "full_generation_instrumented_seconds": 691.3281034824904,
+      "focused_generation_instrumented_seconds": 25.64184140600264,
+      "calibration_instrumented_seconds": 113.86518448079005,
+      "calibration_requests": 24,
+      "qualification_loading_compilation_seconds": "not separately instrumented; do not infer from residual wall time"
+    },
+    "v2_cti_length_retained_r4/aime26": {
+      "full_generation_instrumented_seconds": 14338.223495702376,
+      "focused_generation_instrumented_seconds": 4315.047647869331,
+      "calibration_instrumented_seconds": 1053.0684012690326,
+      "calibration_requests": 6,
+      "qualification_loading_compilation_seconds": "not separately instrumented; do not infer from residual wall time"
+    },
+    "v2_cti_length_retained_r4/humaneval": {
+      "full_generation_instrumented_seconds": 697.8943678301293,
+      "focused_generation_instrumented_seconds": 26.603566013858654,
+      "calibration_instrumented_seconds": 28.430145802209154,
+      "calibration_requests": 6,
+      "qualification_loading_compilation_seconds": "not separately instrumented; do not infer from residual wall time"
+    },
+    "cgate_scalar_history_r4/aime26": {
+      "full_generation_instrumented_seconds": 16228.016398953274,
+      "focused_generation_instrumented_seconds": 4386.553828069242,
+      "calibration_instrumented_seconds": 4740.053372340859,
+      "calibration_requests": 30,
+      "qualification_loading_compilation_seconds": "not separately instrumented; do not infer from residual wall time"
+    },
+    "cgate_scalar_history_r4/humaneval": {
+      "full_generation_instrumented_seconds": 690.5425361909438,
+      "focused_generation_instrumented_seconds": 26.471629367908463,
+      "calibration_instrumented_seconds": 30.38379129394889,
+      "calibration_requests": 6,
+      "qualification_loading_compilation_seconds": "not separately instrumented; do not infer from residual wall time"
+    }
+  },
+  "trace_generation_instrumented_seconds": 8913.64857968397,
+  "trace_workers_wall_seconds": 9243.320942640305,
+  "separation": "Categories above exclude new later continuations/probe and native qualification; worker wall time overlaps generation time and includes loading/compilation/diagnostics. No CUDA-event GPU-busy or clean timing measurement. Reservation wall time includes coding/audit idle gaps.",
+  "later_continuation_worker_wall_seconds": 2384.4706943035126,
+  "matched_probe_worker_wall_seconds": 464.33594703674316,
+  "reservation_wall_seconds": 100240.14625763893,
+  "clean_GPU_busy_seconds": null
+}

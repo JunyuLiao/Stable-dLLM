@@ -1,0 +1,820 @@
+{
+  "status": "pass",
+  "source_sha256": "19f6b28fc4c65c737c46982999bd6ce9f96ca17a8bb1ad2677a194147b774237",
+  "canonical": [
+    {
+      "root": "results/llada_full128_omission_20261110/attempt001",
+      "candidate_protocol_sha256": "f904ce10c5a7a576707f22b05842876b2c0b8dab20bc2cea6fc078d35e93bb37",
+      "full_decision_sha256": "93e8d630e23b6762cfd5a501cc4241728d875daab307312e791614dcb58d9e85",
+      "scored_records_sha256": "86d7c3bdb6dfc5a1fd0e815f6bb77c899d6b29ec43adc4c73864134efd3e549c"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/length_retained/attempt001",
+      "candidate_protocol_sha256": "29ea1ec3b02e4fa8cd5c43e5af058769b675cf55a30d22a8b77a2b1e85921416",
+      "full_decision_sha256": "19cfaf83e59f9d32a295aaab2bcc8b7ccb65da10c694bb83152cbbd08dd57a8a",
+      "scored_records_sha256": "7bb2910a52bb11d82712e7bfd5a40b2525564e958e504616efd3a72bbe785a7f"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/scalar_gate/attempt001",
+      "candidate_protocol_sha256": "a58b0ee0cd49af662ce2ed85d12b5d1fd0a93e2e418fd4cf935a8f178076072e",
+      "full_decision_sha256": "f9a9c6799ac70cbc4031561279f001f339a6aff81c20722adf61561107897654",
+      "scored_records_sha256": "bad93ed0c5961715c6f37e8bd91436df7c3ffe965fd3d3aa84a8f7652a067cbf"
+    }
+  ],
+  "shards": [
+    {
+      "root": "results/llada_full128_omission_20261110/attempt001",
+      "suite": "humaneval",
+      "phase": "focused",
+      "shard": 1,
+      "records_sha256": "55b6541576fd19a59fe494c3ae698514868741ad48ba4e6b2aa1347f5b80c706",
+      "receipt_sha256": "1761c70aa878d13cc3e03262f706088033b3f7fcff3528988ee3feff636a650f"
+    },
+    {
+      "root": "results/llada_full128_omission_20261110/attempt001",
+      "suite": "humaneval",
+      "phase": "focused",
+      "shard": 2,
+      "records_sha256": "73e336df1ede507c4bc1b282a7001ea4856541e370b112b20d5364149d508b63",
+      "receipt_sha256": "e348b3b029d0bcb0c6487b9d939f09e0fdeed1dcf345fb5a5a07ca6723c5b0d4"
+    },
+    {
+      "root": "results/llada_full128_omission_20261110/attempt001",
+      "suite": "humaneval",
+      "phase": "focused",
+      "shard": 3,
+      "records_sha256": "8a2800ee918a0cd9e3165a998d7546ae3301b22fafb1d138d766574a8261bf1a",
+      "receipt_sha256": "f6a607119b8978d173574d777426de26d20f39e3a542fed7148c5c34b9dc5992"
+    },
+    {
+      "root": "results/llada_full128_omission_20261110/attempt001",
+      "suite": "humaneval",
+      "phase": "focused",
+      "shard": 4,
+      "records_sha256": "9cf69f083f4e6d50ea3abe47ac69ab6cbdcefd36a80c3871039ccdb890dab638",
+      "receipt_sha256": "34a932d0ddc443e88172527d5e54f1b04542037f269274442a5a45e30d054961"
+    },
+    {
+      "root": "results/llada_full128_omission_20261110/attempt001",
+      "suite": "humaneval",
+      "phase": "focused",
+      "shard": 5,
+      "records_sha256": "6457aed317b1736d3260bc45c194100be82ec2b5dcc98734e9a710728aa5722b",
+      "receipt_sha256": "079242dda4099806ac76ee7510bfce990fb0e941f984e677df454655a2606f45"
+    },
+    {
+      "root": "results/llada_full128_omission_20261110/attempt001",
+      "suite": "humaneval",
+      "phase": "focused",
+      "shard": 6,
+      "records_sha256": "55382e33ea243318dc1b5532c2b4fa50642ad48b6c12892ce987d9d6a241d302",
+      "receipt_sha256": "5e15ea179704cab0730f4d301bb3dcc0eb8257f4bd1bf7f45c0ed453d4ba0f5a"
+    },
+    {
+      "root": "results/llada_full128_omission_20261110/attempt001",
+      "suite": "humaneval",
+      "phase": "focused",
+      "shard": 7,
+      "records_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_sha256": "285a52f4169355667f5fd1b6b9816d2d132a9d3d17f9772149b86cf115517f20"
+    },
+    {
+      "root": "results/llada_full128_omission_20261110/attempt001",
+      "suite": "humaneval",
+      "phase": "focused",
+      "shard": 8,
+      "records_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_sha256": "d3d73e8188585a15312db072c2a75280ac3c47fdc0f73d14f4a23ead11b15bc5"
+    },
+    {
+      "root": "results/llada_full128_omission_20261110/attempt001",
+      "suite": "humaneval",
+      "phase": "full",
+      "shard": 1,
+      "records_sha256": "6b690ad8d7388ed14296fb3c4a4db1e46fbe93352d7ceaf6f1af61b95539409f",
+      "receipt_sha256": "2943b7f4047b3086d95fd62a2373d7458fa75e0c4ede823d9f60a578edad2d77"
+    },
+    {
+      "root": "results/llada_full128_omission_20261110/attempt001",
+      "suite": "humaneval",
+      "phase": "full",
+      "shard": 2,
+      "records_sha256": "d5cb192de040956935f3c8dd848f2b854a1b0fbe620a13e096057e4687e9b19d",
+      "receipt_sha256": "6eee86369d78dac9ce8681aab123a7aa6d68da5385dbf13e588d27d393ef0e78"
+    },
+    {
+      "root": "results/llada_full128_omission_20261110/attempt001",
+      "suite": "humaneval",
+      "phase": "full",
+      "shard": 3,
+      "records_sha256": "39af10a4fc1fb5fe26a706bf98c4fb489b41f0ed6e4e521f7d8c9ae1448fb22e",
+      "receipt_sha256": "0d440f85f5b0e362aa47378e97385208034ca4e258e84ad4a908dacb295da8be"
+    },
+    {
+      "root": "results/llada_full128_omission_20261110/attempt001",
+      "suite": "humaneval",
+      "phase": "full",
+      "shard": 4,
+      "records_sha256": "f34d9d41de944ea2c701d45f1c6ba55aae39b3e21a11febc114856923f4e914f",
+      "receipt_sha256": "a1b6287ae1f2da40202da95244ac708ae4e9e9fcc4411bb628ee49a74c373f3c"
+    },
+    {
+      "root": "results/llada_full128_omission_20261110/attempt001",
+      "suite": "humaneval",
+      "phase": "full",
+      "shard": 5,
+      "records_sha256": "a00953aa2f15385b4579bc8a045f29e1b3a5e75a75e817d1cc52ff332ca89114",
+      "receipt_sha256": "023b4b0db4f02a5458c3027f5958ce0a4a20b4feae39271b5ab7d4619bac1bea"
+    },
+    {
+      "root": "results/llada_full128_omission_20261110/attempt001",
+      "suite": "humaneval",
+      "phase": "full",
+      "shard": 6,
+      "records_sha256": "de22925fd9486747f055752be875bc91babf2e324e336113c48b4406d83cd1db",
+      "receipt_sha256": "0118940989ebac437bfd6777f8afdac2b602e5f988f25292935f363e788747fb"
+    },
+    {
+      "root": "results/llada_full128_omission_20261110/attempt001",
+      "suite": "humaneval",
+      "phase": "full",
+      "shard": 7,
+      "records_sha256": "4b5b991c3c6e7540910f29f497a4f625f7ba921fdb178b751341baf4d39ea32b",
+      "receipt_sha256": "e910086beb1790a676dc4b517c4eefa0a609a58ed7fc1143de1e65e0480f243a"
+    },
+    {
+      "root": "results/llada_full128_omission_20261110/attempt001",
+      "suite": "humaneval",
+      "phase": "full",
+      "shard": 8,
+      "records_sha256": "8d1251c72c353c3931559b3ac62cf276be540727d74474cf1a6354d0b7e16860",
+      "receipt_sha256": "eac7b2dd24851a4cd449b38c92063c39812c0d4ece228354beaebc62abfe15bc"
+    },
+    {
+      "root": "results/llada_full128_omission_20261110/attempt001",
+      "suite": "aime26",
+      "phase": "focused",
+      "shard": 1,
+      "records_sha256": "5d3e7d363cf82534043852b637ff0c49b23a0ebc458593130ffe4f2c9a43ae46",
+      "receipt_sha256": "93c2d4ae4cd915c423e1baf17948da0ca3774627a328e2bdb101f144dafb11c8"
+    },
+    {
+      "root": "results/llada_full128_omission_20261110/attempt001",
+      "suite": "aime26",
+      "phase": "focused",
+      "shard": 2,
+      "records_sha256": "04739127016dfed9b091f224bd89b4589e09f78dc35a00ddb6a5e134c8e28a72",
+      "receipt_sha256": "a866296d33cebf69359c653f315df3760674e02bad146cc3b9842509eedc99c2"
+    },
+    {
+      "root": "results/llada_full128_omission_20261110/attempt001",
+      "suite": "aime26",
+      "phase": "focused",
+      "shard": 3,
+      "records_sha256": "5252fd465e9f92e291146f75e5ca0ffca6b61d03c4dbb571a8de2b90c254f73d",
+      "receipt_sha256": "92c92e455549816b88469c9c9e5b323d5cbfa380e58b1861784cbb38c6d63452"
+    },
+    {
+      "root": "results/llada_full128_omission_20261110/attempt001",
+      "suite": "aime26",
+      "phase": "focused",
+      "shard": 4,
+      "records_sha256": "1bb8af4ba2d5f626d2766793f2961a6fbd7d3337fbc098497471c2086bbb8833",
+      "receipt_sha256": "732233b6d7d65da9607070ee32dcde7e26f38b22e10383a3a358a7050c5de80d"
+    },
+    {
+      "root": "results/llada_full128_omission_20261110/attempt001",
+      "suite": "aime26",
+      "phase": "focused",
+      "shard": 5,
+      "records_sha256": "c9f2f2d5cfd3fbb226c8cd111d96f6a2b896850a31ae2940be1aa4e426885141",
+      "receipt_sha256": "6c3fd1fc5f2613500308eb39d8cca6c300d37524282171291e36bcb61d42586f"
+    },
+    {
+      "root": "results/llada_full128_omission_20261110/attempt001",
+      "suite": "aime26",
+      "phase": "focused",
+      "shard": 6,
+      "records_sha256": "14cfd29debf3854482b7557affd928f473dcb33bb24c2883fefa698f72f70984",
+      "receipt_sha256": "a50f653a65d8bccb381bf3555e6e9559d039e5dbeebd43bb28b6894b338141fc"
+    },
+    {
+      "root": "results/llada_full128_omission_20261110/attempt001",
+      "suite": "aime26",
+      "phase": "focused",
+      "shard": 7,
+      "records_sha256": "9c027ff96cdb7e4d5d2eb7ac82248bd1875632fc0e55bef400a8e43c1f80f7c3",
+      "receipt_sha256": "1a7725a8533f0ce52c27dddd350e8469fc29f0425b3d81d5e1354777928ca845"
+    },
+    {
+      "root": "results/llada_full128_omission_20261110/attempt001",
+      "suite": "aime26",
+      "phase": "focused",
+      "shard": 8,
+      "records_sha256": "db6f37395d67ec9630d8a2de1f30d737ca25553e5de10a0a8b31b04c3e1cb9d1",
+      "receipt_sha256": "200ab9affc9afc98b3999accc61d153a5eadb34b936024aa7fc7ee175e380a2a"
+    },
+    {
+      "root": "results/llada_full128_omission_20261110/attempt001",
+      "suite": "aime26",
+      "phase": "full",
+      "shard": 1,
+      "records_sha256": "a4b716410ea2d6627f3c62b085406791970d78195b108490b9d0198fff8a6b6f",
+      "receipt_sha256": "442ecb857d93cda76644311f612c1106f2a3dee1011538cc8cbc5ddf1d2de1d4"
+    },
+    {
+      "root": "results/llada_full128_omission_20261110/attempt001",
+      "suite": "aime26",
+      "phase": "full",
+      "shard": 2,
+      "records_sha256": "ceae90202d34b8d5abb8c740d39856f7de04ff4587bc3b9ccdc4abb6bf7febd6",
+      "receipt_sha256": "aa49878bb719e72c0367a61d4a1521a5153dcbc022013dc3e0f0efc49212926b"
+    },
+    {
+      "root": "results/llada_full128_omission_20261110/attempt001",
+      "suite": "aime26",
+      "phase": "full",
+      "shard": 3,
+      "records_sha256": "21f7bb38597c00c4473a0fa91e380bc89df1abc378533dca52ae5bd0cf41439d",
+      "receipt_sha256": "00250fd3ff7bb1005f670d44e31d903b485ce3e401405343ec0fa2da346498d3"
+    },
+    {
+      "root": "results/llada_full128_omission_20261110/attempt001",
+      "suite": "aime26",
+      "phase": "full",
+      "shard": 4,
+      "records_sha256": "f8c729e0cabb3210f8e57b096743f765b80851ef097548ad096a6b8c6312714f",
+      "receipt_sha256": "9cb13dadab2e95a9c8e56f773e48dc3981f551e0a6985c92fc15aa44c6ec5290"
+    },
+    {
+      "root": "results/llada_full128_omission_20261110/attempt001",
+      "suite": "aime26",
+      "phase": "full",
+      "shard": 5,
+      "records_sha256": "d5ea4dbb1cdcf4e4bbee1034047dadc40874b7a23c5a2227b6295d648a41d673",
+      "receipt_sha256": "4948031ffab04758f937f8fe95578ae6f768c652806a2d65a76a4b57fab09049"
+    },
+    {
+      "root": "results/llada_full128_omission_20261110/attempt001",
+      "suite": "aime26",
+      "phase": "full",
+      "shard": 6,
+      "records_sha256": "b950fbb6daeb59f21ad9a4412fbcf35d4766d5d206442123902a7dc89e461418",
+      "receipt_sha256": "cb7d566859a0721c6e6c257aeb54d43fb88583818aa4d5625115493ce4cc2200"
+    },
+    {
+      "root": "results/llada_full128_omission_20261110/attempt001",
+      "suite": "aime26",
+      "phase": "full",
+      "shard": 7,
+      "records_sha256": "7ba52b8a8ff316a8deac3753efa9858491510da4e532f13b06afea7bf5ed2ab0",
+      "receipt_sha256": "d1a2183757e946b5135de57ce71c907bb6933b7ae4e4c9916e4754bbd3b3984d"
+    },
+    {
+      "root": "results/llada_full128_omission_20261110/attempt001",
+      "suite": "aime26",
+      "phase": "full",
+      "shard": 8,
+      "records_sha256": "e310246324030f7f5f82894c2329a04fd59bcb0d6b5e60643b1f37dd52d59947",
+      "receipt_sha256": "467c80d917de706d6196b8873c684b00e7e6e18591e9b14ec38ab0502fc0dcba"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/length_retained/attempt001",
+      "suite": "humaneval",
+      "phase": "focused",
+      "shard": 1,
+      "records_sha256": "adece609bd627b4313a1d20358004db2ca87849e5e2cf43e23691d5553f6b7a3",
+      "receipt_sha256": "4ae940a7db25b3bb702954d0a32ad1b4d94ee2f72e3522b8e39c6b5783b17b67"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/length_retained/attempt001",
+      "suite": "humaneval",
+      "phase": "focused",
+      "shard": 2,
+      "records_sha256": "54ab891bff4829fd1862cffc126c54c3cbd4e89b348f7f15cfde2aeaa1040042",
+      "receipt_sha256": "c60c154692a1a1e389e3654d7c01ed669d9cc06fd72e26b67245d92fe7e5884c"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/length_retained/attempt001",
+      "suite": "humaneval",
+      "phase": "focused",
+      "shard": 3,
+      "records_sha256": "41d433a2d8a9a7f824fe57202ffa4e63f067465f6c8c78a6c5a00033073f9389",
+      "receipt_sha256": "525f2174df7b187a7b6fa633088f2a93f3f623e51e95a228bdbf3a7602ab54ec"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/length_retained/attempt001",
+      "suite": "humaneval",
+      "phase": "focused",
+      "shard": 4,
+      "records_sha256": "8600164cb899a9768832b0d0e3a3e682ebc0f79eab9f969c24a2cb435acbb1c3",
+      "receipt_sha256": "00b662b5a68cdb55fedde7edc163803e65fb292007aa5cdbbaf65adcb87ef29c"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/length_retained/attempt001",
+      "suite": "humaneval",
+      "phase": "focused",
+      "shard": 5,
+      "records_sha256": "111b36f86db3f8d50101946235c4d3889b8becc00db9895a93a3a803957733dc",
+      "receipt_sha256": "37799222871456d47850fea6e3162918ad3a794815d30aa04b4b083e429bd9ec"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/length_retained/attempt001",
+      "suite": "humaneval",
+      "phase": "focused",
+      "shard": 6,
+      "records_sha256": "6e501e0c7315ce95a64da508b637f36f96efd248f86d2c55febb24a087b008e8",
+      "receipt_sha256": "ecb5d91eec4b2669f36680acb25b98c3fcde7e42699355cddfdf88ab6a4fee70"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/length_retained/attempt001",
+      "suite": "humaneval",
+      "phase": "focused",
+      "shard": 7,
+      "records_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_sha256": "44710ad0115f7503506b8f0964b897b1f18d1f55516738242d6ee6592fb6f485"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/length_retained/attempt001",
+      "suite": "humaneval",
+      "phase": "focused",
+      "shard": 8,
+      "records_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_sha256": "27d22e38d945c9cd70ce56c9469c1d5b0c0b32771504653b1a18954308b3eb57"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/length_retained/attempt001",
+      "suite": "humaneval",
+      "phase": "full",
+      "shard": 1,
+      "records_sha256": "036680adff409e6df7ed744b23d4ec656fdb69c12d5f592f580d140ae58418b0",
+      "receipt_sha256": "5b66b3a7969d1a9d9cd220366984dff3893253a1e123b8782c6025c301b51f1d"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/length_retained/attempt001",
+      "suite": "humaneval",
+      "phase": "full",
+      "shard": 2,
+      "records_sha256": "fb9822d1e3bdf62846c4db76d76e7254803c86d8cbbf551db416a8626375d313",
+      "receipt_sha256": "15b5ca4a4c2896f5eb785ec5e77e85f6e20dff3a6d7e2c915bef2dda8b738d2d"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/length_retained/attempt001",
+      "suite": "humaneval",
+      "phase": "full",
+      "shard": 3,
+      "records_sha256": "17babbaad85090ec3ccaca4ac411efd4ef49cee3a78cbdb30c3b85ee2da73c22",
+      "receipt_sha256": "20343731bcda599aaed882bb264b9643ffe9ede1d2fd7166b6fc013289c1b2e1"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/length_retained/attempt001",
+      "suite": "humaneval",
+      "phase": "full",
+      "shard": 4,
+      "records_sha256": "04ee4513325d36fb1d48b1c09a5b5543a6291b09c2ec82918270ae1d7bc46f72",
+      "receipt_sha256": "9dae2909766e3d86285a8aa54c6eccd1d0ff66754d1595c6992910df3d7350a9"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/length_retained/attempt001",
+      "suite": "humaneval",
+      "phase": "full",
+      "shard": 5,
+      "records_sha256": "3ae6b075791e1f4ab05ef0cfb40922e2a36bf9ca1d83e37620d74397ef980120",
+      "receipt_sha256": "83c459357b2b8327355e084499e67ee370e79727bf116f62619afe348015c4a1"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/length_retained/attempt001",
+      "suite": "humaneval",
+      "phase": "full",
+      "shard": 6,
+      "records_sha256": "6084d20b0b0f85061082a562314a77874ae359992b6070e32b9ee203fbfd2ed7",
+      "receipt_sha256": "efe803c263535ccfc2b65a90a645a72be55c509ff06aa1fd7b722587c8cb9a79"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/length_retained/attempt001",
+      "suite": "humaneval",
+      "phase": "full",
+      "shard": 7,
+      "records_sha256": "21f015ec95dc087d5458bd333adf28f23f7b8d46eacb2e4c41a36ba8a783e4c8",
+      "receipt_sha256": "bce0fbd652d688f8184aba16f614ac5c1a6fdbec487edad104633c023fa759a6"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/length_retained/attempt001",
+      "suite": "humaneval",
+      "phase": "full",
+      "shard": 8,
+      "records_sha256": "7d5a08db05f309a1164179ebf03205935dd794ff4f002e978e3e90c76debec92",
+      "receipt_sha256": "e022090da67715b259ac58321940c3b2de398a48a53111275c6d4dfe13c2bc1d"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/length_retained/attempt001",
+      "suite": "aime26",
+      "phase": "focused",
+      "shard": 1,
+      "records_sha256": "d85797282310058726156838020e0a382c10efec7fe332f945234fbb00aaf86c",
+      "receipt_sha256": "e118e756d3978df01d10d3fe53798383537f41bf3372abf63469ebe55a2f126e"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/length_retained/attempt001",
+      "suite": "aime26",
+      "phase": "focused",
+      "shard": 2,
+      "records_sha256": "7b395f9a023628e15058a3176b76552e603052b72871599793bc50b938d4ce29",
+      "receipt_sha256": "7af6ff83649b952fcd2bd9b9425573925b26598a90d6e0778f7ba344a3774cc9"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/length_retained/attempt001",
+      "suite": "aime26",
+      "phase": "focused",
+      "shard": 3,
+      "records_sha256": "82b37d6c5ec8ada5a101e8456e67dc31cf08c6fb9f714d159d9c85235fc0309a",
+      "receipt_sha256": "0a2fa0639671003190227fd87688747ad04cc7440de74be5ab2e36e0f71beadb"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/length_retained/attempt001",
+      "suite": "aime26",
+      "phase": "focused",
+      "shard": 4,
+      "records_sha256": "7ba1ef7ee883c4d244642e55b8cef76057613e24fdab30f96ced7115fc8c6096",
+      "receipt_sha256": "2236bd03f379692446b47a8ce0f32ef7c6102eb788835a9f30191c1c9a1cbae0"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/length_retained/attempt001",
+      "suite": "aime26",
+      "phase": "focused",
+      "shard": 5,
+      "records_sha256": "895609dc60c1b85dc40d4d37c5a8f7b8bcbbfc9829b2c5e2da5ee0f42205324c",
+      "receipt_sha256": "32863d2184b263029109f4d9a9a0b774fdab6f17323a20404ffc286de9064cec"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/length_retained/attempt001",
+      "suite": "aime26",
+      "phase": "focused",
+      "shard": 6,
+      "records_sha256": "64a738f68204eacc85b85e08601144ad4e7251a4b1950cae2266221e229736d5",
+      "receipt_sha256": "ad961908a8cca79504fbcc5b5f39bcc18128b61a95ec30ae65177894947aef09"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/length_retained/attempt001",
+      "suite": "aime26",
+      "phase": "focused",
+      "shard": 7,
+      "records_sha256": "41474dedecde677405e87f7a8a0bdefe6afd03665ace8a173a029a51390cf733",
+      "receipt_sha256": "2024ff57bd2082ee52223b724a7d1978f9817d50017864ebae5ec7f419af7e41"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/length_retained/attempt001",
+      "suite": "aime26",
+      "phase": "focused",
+      "shard": 8,
+      "records_sha256": "f637a1de94afaad9514cdc49f150958b85287b7debdd44c625070c1b854cb9aa",
+      "receipt_sha256": "d601afa677902d7e5e19505ad0b223758e77c138d73ac05d28eea6592cd8c198"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/length_retained/attempt001",
+      "suite": "aime26",
+      "phase": "full",
+      "shard": 1,
+      "records_sha256": "4e9c218edaf5c04be4a9738979c1dfd7ab2b0c1460c557e42a8df525eca967fd",
+      "receipt_sha256": "b0f8879fcd93517dff0f34586d45e1d7c4c2133069273d8024ba717d85fb2594"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/length_retained/attempt001",
+      "suite": "aime26",
+      "phase": "full",
+      "shard": 2,
+      "records_sha256": "705dea9ad1ef93280cbf7c0ffdc4b503f2f7d83c99d0876a527823c0ca7b2676",
+      "receipt_sha256": "c48ad0e6efbf4ca8053f7b846175ac98e5c32948ffce1c485a6d83cc6537cbd9"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/length_retained/attempt001",
+      "suite": "aime26",
+      "phase": "full",
+      "shard": 3,
+      "records_sha256": "742df4061267627fd10502d7bc5b29bb0317c7dbbf9f3047c8772ecf2b2eb1c6",
+      "receipt_sha256": "17a174230bf2caaea2a83146f1065a52e80f61446082fdbd0e892e2ecf5dae79"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/length_retained/attempt001",
+      "suite": "aime26",
+      "phase": "full",
+      "shard": 4,
+      "records_sha256": "46169348eee68f15af360bae993d35af1ecbc95c44736d4cb923c88950a04805",
+      "receipt_sha256": "d9deb5389eb34a4e860a5f18c04e5e0127b48f06fd49ae82f0e2afa7eaee61cc"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/length_retained/attempt001",
+      "suite": "aime26",
+      "phase": "full",
+      "shard": 5,
+      "records_sha256": "e465e0c20cd0bb6f3e0bca386eac8c9ec8269014bac65b56ab6aac91697d6e82",
+      "receipt_sha256": "5dc6b98b10717bb4c84d46aef7534a146367f4d38a7796235fd024bdba4e7aea"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/length_retained/attempt001",
+      "suite": "aime26",
+      "phase": "full",
+      "shard": 6,
+      "records_sha256": "13837af98613e2a9bc840892b284142502ac9063987c3077e244e9ad5bc1c4ca",
+      "receipt_sha256": "21167c373e95f9db2e126c5012ea89299beaa657a87f6b3e9c29f34dac808cd1"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/length_retained/attempt001",
+      "suite": "aime26",
+      "phase": "full",
+      "shard": 7,
+      "records_sha256": "44d54636202bcc8d01946c2dc617d71e362856539d2496e7c321fb5c3a1dd4bc",
+      "receipt_sha256": "ee5679ea780a57527d98b22e3161ee88a672430377d24527e71aa87cbca0a3cf"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/length_retained/attempt001",
+      "suite": "aime26",
+      "phase": "full",
+      "shard": 8,
+      "records_sha256": "c4f9350889bbb065418bac9d335ac23b5a3af51f1aad2c93339effdc215c88ca",
+      "receipt_sha256": "41a7b63749a7d8cb2b451c4a1e5e02ec35e88b97caebcb758a49073c7196e63a"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/scalar_gate/attempt001",
+      "suite": "humaneval",
+      "phase": "focused",
+      "shard": 1,
+      "records_sha256": "0c38d16ba4142b304f8582b59af68ed2f5bad395f2ada574eb1aaaba924edb9c",
+      "receipt_sha256": "c0728769835005b3e7b9bdf3c1e679c969e091685193a9b33dc9f0e7d46f9f58"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/scalar_gate/attempt001",
+      "suite": "humaneval",
+      "phase": "focused",
+      "shard": 2,
+      "records_sha256": "a1491fa777420ec7093895675ab280f1493bf35df2858e85e2b2f016ac865f9c",
+      "receipt_sha256": "a3638f322515f7f7af18cf9b6785f3c863d3b73d5739763c885c1eb438c37e77"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/scalar_gate/attempt001",
+      "suite": "humaneval",
+      "phase": "focused",
+      "shard": 3,
+      "records_sha256": "e8af5d858b7ac310539c190fd2f0908cc46b8a6a297d3c8bde2f40180b735c22",
+      "receipt_sha256": "16fb8a3f35dfb55d6239a543b0d07f1c5234eb56211d4ee6fc147df0ca4c12c8"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/scalar_gate/attempt001",
+      "suite": "humaneval",
+      "phase": "focused",
+      "shard": 4,
+      "records_sha256": "76b4d94b66b6316342342641875e18da656ede874f894a6844b82d123308b75f",
+      "receipt_sha256": "c227f4b963dcd2792c87eaaf533b1960d60b9911c1592f34210d4f69c16315ad"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/scalar_gate/attempt001",
+      "suite": "humaneval",
+      "phase": "focused",
+      "shard": 5,
+      "records_sha256": "62de5d32eb8221d0eefcea48dfc4e59a19dc9bdc42565393ef733d1bbf4c354d",
+      "receipt_sha256": "f10ffe9234029f4d7e6f78294494075b10256859e4c5eefbdb83202083181ac3"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/scalar_gate/attempt001",
+      "suite": "humaneval",
+      "phase": "focused",
+      "shard": 6,
+      "records_sha256": "9d0e2eebdf25333ca9c46d7511108820f3bdc4c191eaea968c49543aa73c78d6",
+      "receipt_sha256": "3c60a8ab08513c70fe9ede53fffc071836134f350f0757db3d47c9ac504ccbd7"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/scalar_gate/attempt001",
+      "suite": "humaneval",
+      "phase": "focused",
+      "shard": 7,
+      "records_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_sha256": "00e48524e985506c6a5c5fb061243b9cf15345f3aeeac6aabceb41a187c71b4e"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/scalar_gate/attempt001",
+      "suite": "humaneval",
+      "phase": "focused",
+      "shard": 8,
+      "records_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_sha256": "6346028608072017450c0c163b50b7c57b03478eb43f9f4b3ce0bc1d62fa7604"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/scalar_gate/attempt001",
+      "suite": "humaneval",
+      "phase": "full",
+      "shard": 1,
+      "records_sha256": "9c7912dc0731b61676ace93f7d7459d5f4d916f8521274d37b30c831280b9a7e",
+      "receipt_sha256": "1cad04c297e73d6ac56edaac7490a4c736da17569b69e1811ce7a71eba16a2fa"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/scalar_gate/attempt001",
+      "suite": "humaneval",
+      "phase": "full",
+      "shard": 2,
+      "records_sha256": "57145b485afd4bc2fefc17d65e7d0344ca2008fd94a231f4e960a4103f561113",
+      "receipt_sha256": "6559216fefb64198f7e8b2016f04750f78a84edb7873f724c6288583f035836a"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/scalar_gate/attempt001",
+      "suite": "humaneval",
+      "phase": "full",
+      "shard": 3,
+      "records_sha256": "5747df98e0e827dd450c09042445140c6b0f78c4b80cc071c890f6a93c11d019",
+      "receipt_sha256": "2794699fed5cfd1d0437be75bbfbb4953009f3d38f186ec8922e964b17cc2c5c"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/scalar_gate/attempt001",
+      "suite": "humaneval",
+      "phase": "full",
+      "shard": 4,
+      "records_sha256": "1612a3247a6a5cf11443658a3fbf439244c39a89520e1672ef924c8404b5ac2d",
+      "receipt_sha256": "ebc3e40612be978919a3baf874266f7b9a68d87b44e014ed0cc9568458c28b65"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/scalar_gate/attempt001",
+      "suite": "humaneval",
+      "phase": "full",
+      "shard": 5,
+      "records_sha256": "9ea236c1c1a79859be39d6da90717ed3dfd4d24b79778fdc5998ae2cfec9792b",
+      "receipt_sha256": "faf06ad774c0c5cb0fd951814387448f53ecbcfdcc13cc4d8fffd4d324571b5e"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/scalar_gate/attempt001",
+      "suite": "humaneval",
+      "phase": "full",
+      "shard": 6,
+      "records_sha256": "aab7b4a7d5913e3118f19c1de004d8607bb7226163f4511c00baa87a4235319a",
+      "receipt_sha256": "b5815742af6f73e4d86dd3435b7978aa20d00eca513efdd94b608dae7b8afeae"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/scalar_gate/attempt001",
+      "suite": "humaneval",
+      "phase": "full",
+      "shard": 7,
+      "records_sha256": "ad3020d161f3583c736a7ea6c141c788416209d0e22a5f539be27692148c5581",
+      "receipt_sha256": "5f036e3d93bb0eed5a9c72b98f5e28fdcd666d64371256cb9b5d1b8dffb6ca73"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/scalar_gate/attempt001",
+      "suite": "humaneval",
+      "phase": "full",
+      "shard": 8,
+      "records_sha256": "459000971a0608ae6cf77096bc281afb553feacffdadaf0fcbe4e81ff6ae3a26",
+      "receipt_sha256": "7b78cffdfedf362aea81aca1d7cb9a46865713a36006bba223ca396a4d7faec1"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/scalar_gate/attempt001",
+      "suite": "aime26",
+      "phase": "focused",
+      "shard": 1,
+      "records_sha256": "0b7c2c067878b2989e78d2c997f084985ca490a996621d9dd249ba6c63f92344",
+      "receipt_sha256": "59d66d1c557091776e539e464fdbdbd793a3d6ad1ec63f01bd31bcb833115170"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/scalar_gate/attempt001",
+      "suite": "aime26",
+      "phase": "focused",
+      "shard": 2,
+      "records_sha256": "85516c1d84c42adf3dc384051246ea51ae231d91e2a0a695fdda0ea4134035ce",
+      "receipt_sha256": "a8752053ca67e4af258adaaa5fbd06b5435f15e26da1fa47a8100a15653ff1d2"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/scalar_gate/attempt001",
+      "suite": "aime26",
+      "phase": "focused",
+      "shard": 3,
+      "records_sha256": "9969e426d5e85e47d766a1ee74277b489bf3f0583ae2ad5518465e975fca09ee",
+      "receipt_sha256": "8376511a60d7c517bc2a9d04cb7661327c86242daa3518db9b4e6d65563d4839"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/scalar_gate/attempt001",
+      "suite": "aime26",
+      "phase": "focused",
+      "shard": 4,
+      "records_sha256": "c1eb4d9eb4ceaa1e6b443c29472725d26732bbb9b91d8ed4867ad1a253b021dd",
+      "receipt_sha256": "f0a31dd4ffe1296fb575c0ed5124c0dd2e438e79ca323301efc161bf43fd872c"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/scalar_gate/attempt001",
+      "suite": "aime26",
+      "phase": "focused",
+      "shard": 5,
+      "records_sha256": "4231f22526b471178b54dda67c55cefef3e2fa41d3916e6d7628bdf83f26675e",
+      "receipt_sha256": "741c8454843a55a5f5b2143844c2b470848371241362dae71efad0b968392a12"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/scalar_gate/attempt001",
+      "suite": "aime26",
+      "phase": "focused",
+      "shard": 6,
+      "records_sha256": "7275157fca0b05cf9ef3236b5169d2280f0fc6fdf9e3be4cbf1ce0e0d3b56d28",
+      "receipt_sha256": "fe54b46d201930bdac27ed8a52d4d7ed67904e2496bb38848774334df6cbc0d8"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/scalar_gate/attempt001",
+      "suite": "aime26",
+      "phase": "focused",
+      "shard": 7,
+      "records_sha256": "669e7d41be22b51162783bf973a9e689a37715fa8074d9fe5de477c66a16c9e1",
+      "receipt_sha256": "48403e1d748d1748e52aa8b907027b90ed3f0f933e6cf1293c5cb8ab2d4995ae"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/scalar_gate/attempt001",
+      "suite": "aime26",
+      "phase": "focused",
+      "shard": 8,
+      "records_sha256": "569f9835d1ccbba8447d0263535e86d4232d1ea2346d97f3f247cc6a8ebf91da",
+      "receipt_sha256": "201f77cbef61695524f54116dfea70928860741086d90aecb7e63a23f35cb5bd"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/scalar_gate/attempt001",
+      "suite": "aime26",
+      "phase": "full",
+      "shard": 1,
+      "records_sha256": "053f052fe371623f90034cd3287d73c8f88c5167e34111323065f43adb240ad4",
+      "receipt_sha256": "c274806663ac6552c744c3a495b70a86ba6df9c8811f36fe3ee52f798bea43af"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/scalar_gate/attempt001",
+      "suite": "aime26",
+      "phase": "full",
+      "shard": 2,
+      "records_sha256": "999bf8f01e974987d2cefd2c4bf65194c7861da676c65c5893ff0e248dc04f89",
+      "receipt_sha256": "37120e4468689e37ed9fdcc7c36fc96cd0b76eff13171254f565cdb22d536722"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/scalar_gate/attempt001",
+      "suite": "aime26",
+      "phase": "full",
+      "shard": 3,
+      "records_sha256": "93239450fedee45ea8088491fd183118769d74320359ad238d37b17bc563892e",
+      "receipt_sha256": "ef973e1715f4de874702a86880069ac81cd32e06f3d4da3563ab1de6318f2d08"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/scalar_gate/attempt001",
+      "suite": "aime26",
+      "phase": "full",
+      "shard": 4,
+      "records_sha256": "6e7bf5196688ef6b052c72d3dadb24a65191547938b4a92a8226df39cdd44829",
+      "receipt_sha256": "7058424fd93fa3ab275e97f9aa1f05b298f4a0232da93ad6f8df7c9dd30a3e11"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/scalar_gate/attempt001",
+      "suite": "aime26",
+      "phase": "full",
+      "shard": 5,
+      "records_sha256": "535417622a13f33322e327b4353a46c178d5b3aa753e571c9d24ddfc6880df2a",
+      "receipt_sha256": "d18322ba1012cd7378d820a20daee0cf63f8819a3552d8b34b010e5d8627dc8c"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/scalar_gate/attempt001",
+      "suite": "aime26",
+      "phase": "full",
+      "shard": 6,
+      "records_sha256": "aa68e4a37aa3c0a10a3b688288f22a3148244914e127f663ea8e88cadb63151a",
+      "receipt_sha256": "f601c080b2452328634bae7be787c65e655ab419490b560701b972df1ec1c374"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/scalar_gate/attempt001",
+      "suite": "aime26",
+      "phase": "full",
+      "shard": 7,
+      "records_sha256": "a23c5b6b43abe600b8369beaae179df8b0a9222c16654b10d025f34ed98f14ce",
+      "receipt_sha256": "b02a1908feaa783b0288c1baeb5682db1ba81e4631d16ad530de8b3a248b9472"
+    },
+    {
+      "root": "results/llada_online_v2_investigation_20261110/candidates/scalar_gate/attempt001",
+      "suite": "aime26",
+      "phase": "full",
+      "shard": 8,
+      "records_sha256": "a341ad53a1c6de630bbe32d73d93767f3fbd78b4b977f6b5dc999abf6ab81c53",
+      "receipt_sha256": "85b0c0ce1c7375fc258d02cf88ee342cd96779ab3786ac93c7b7866807a2c513"
+    }
+  ],
+  "full_requests": 762,
+  "focused_requests": 117,
+  "official_scores_reproduced": 879,
+  "score_differences": [],
+  "traces": 102,
+  "historical_trace_output_count_replays": true,
+  "continuations": 110,
+  "shams_exact": 30,
+  "protected_historical_files_unchanged": 1492,
+  "value_dimensions_verified": true,
+  "no_sampler_changes": true,
+  "allocation_totals_verified": true,
+  "private_hash_source_scorer_joins": true,
+  "health": {
+    "checks": 105,
+    "max_gap_seconds": 900.420896,
+    "driver_failure_strings": 0
+  },
+  "limitations": [
+    "Causal query-identity effect unresolved",
+    "AIME02/04/16 not explained by tested single-layer changes",
+    "13/16 heads count-matched in HE110 repair; not exact budget proof",
+    "Full128 bound is refresh only",
+    "No native every-call-refresh or centered-normalization candidate promoted",
+    "FP32 near-total omission cancellation limitation retained"
+  ]
+}

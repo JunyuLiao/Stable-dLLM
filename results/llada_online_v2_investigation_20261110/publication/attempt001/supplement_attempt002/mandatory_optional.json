@@ -1,0 +1,182 @@
+{
+  "humaneval/dense_flash": {
+    "eligible_tiles": 11362240,
+    "kept_tiles": 11362240,
+    "mandatory_current_tiles": 1636800,
+    "optional_eligible_tiles": 9725440,
+    "optional_kept_tiles": 9725440,
+    "safety_cap_canvases": 0,
+    "scope": "All20layers x16queryheads xonecurrenttile per denoising call; prefix row support always valid in native panels"
+  },
+  "humaneval/allkept_fa4": {
+    "eligible_tiles": 11563200,
+    "kept_tiles": 11563200,
+    "mandatory_current_tiles": 1648960,
+    "optional_eligible_tiles": 9914240,
+    "optional_kept_tiles": 9914240,
+    "safety_cap_canvases": 0,
+    "scope": "All20layers x16queryheads xonecurrenttile per denoising call; prefix row support always valid in native panels"
+  },
+  "humaneval/v2_cti": {
+    "eligible_tiles": 8152000,
+    "kept_tiles": 3712208,
+    "mandatory_current_tiles": 1376320,
+    "optional_eligible_tiles": 6775680,
+    "optional_kept_tiles": 2335888,
+    "safety_cap_canvases": 0,
+    "scope": "All20layers x16queryheads xonecurrenttile per denoising call; prefix row support always valid in native panels"
+  },
+  "humaneval/blasst_cti": {
+    "eligible_tiles": 9226880,
+    "kept_tiles": 4604425,
+    "mandatory_current_tiles": 1492480,
+    "optional_eligible_tiles": 7734400,
+    "optional_kept_tiles": 3111945,
+    "safety_cap_canvases": 0,
+    "scope": "All20layers x16queryheads xonecurrenttile per denoising call; prefix row support always valid in native panels"
+  },
+  "humaneval/cgate_v2_cti": {
+    "eligible_tiles": 9126080,
+    "kept_tiles": 4635767,
+    "mandatory_current_tiles": 1460160,
+    "optional_eligible_tiles": 7665920,
+    "optional_kept_tiles": 3175607,
+    "safety_cap_canvases": 0,
+    "scope": "All20layers x16queryheads xonecurrenttile per denoising call; prefix row support always valid in native panels"
+  },
+  "humaneval/v2_cti_length": {
+    "eligible_tiles": 9787200,
+    "kept_tiles": 4921623,
+    "mandatory_current_tiles": 1549120,
+    "optional_eligible_tiles": 8238080,
+    "optional_kept_tiles": 3372503,
+    "safety_cap_canvases": 0,
+    "scope": "All20layers x16queryheads xonecurrenttile per denoising call; prefix row support always valid in native panels"
+  },
+  "humaneval/v2_cti_retained": {
+    "eligible_tiles": 10123840,
+    "kept_tiles": 4931531,
+    "mandatory_current_tiles": 1521920,
+    "optional_eligible_tiles": 8601920,
+    "optional_kept_tiles": 3409611,
+    "safety_cap_canvases": 0,
+    "scope": "All20layers x16queryheads xonecurrenttile per denoising call; prefix row support always valid in native panels"
+  },
+  "aime26/dense_flash": {
+    "eligible_tiles": 3570244480,
+    "kept_tiles": 3570244480,
+    "mandatory_current_tiles": 51318080,
+    "optional_eligible_tiles": 3518926400,
+    "optional_kept_tiles": 3518926400,
+    "safety_cap_canvases": 0,
+    "scope": "All20layers x16queryheads xonecurrenttile per denoising call; prefix row support always valid in native panels"
+  },
+  "aime26/allkept_fa4": {
+    "eligible_tiles": 3632422720,
+    "kept_tiles": 3632422720,
+    "mandatory_current_tiles": 49469760,
+    "optional_eligible_tiles": 3582952960,
+    "optional_kept_tiles": 3582952960,
+    "safety_cap_canvases": 0,
+    "scope": "All20layers x16queryheads xonecurrenttile per denoising call; prefix row support always valid in native panels"
+  },
+  "aime26/v2_cti": {
+    "eligible_tiles": 2104229760,
+    "kept_tiles": 905840119,
+    "mandatory_current_tiles": 34563840,
+    "optional_eligible_tiles": 2069665920,
+    "optional_kept_tiles": 871276279,
+    "safety_cap_canvases": 0,
+    "scope": "All20layers x16queryheads xonecurrenttile per denoising call; prefix row support always valid in native panels"
+  },
+  "aime26/blasst_cti": {
+    "eligible_tiles": 2191123840,
+    "kept_tiles": 1073313128,
+    "mandatory_current_tiles": 40020160,
+    "optional_eligible_tiles": 2151103680,
+    "optional_kept_tiles": 1033292968,
+    "safety_cap_canvases": 0,
+    "scope": "All20layers x16queryheads xonecurrenttile per denoising call; prefix row support always valid in native panels"
+  },
+  "aime26/cgate_v2_cti": {
+    "eligible_tiles": 2299077760,
+    "kept_tiles": 1266079821,
+    "mandatory_current_tiles": 41073920,
+    "optional_eligible_tiles": 2258003840,
+    "optional_kept_tiles": 1225005901,
+    "safety_cap_canvases": 0,
+    "scope": "All20layers x16queryheads xonecurrenttile per denoising call; prefix row support always valid in native panels"
+  },
+  "aime26/v2_cti_length": {
+    "eligible_tiles": 3393171520,
+    "kept_tiles": 1692591283,
+    "mandatory_current_tiles": 50948800,
+    "optional_eligible_tiles": 3342222720,
+    "optional_kept_tiles": 1641642483,
+    "safety_cap_canvases": 0,
+    "scope": "All20layers x16queryheads xonecurrenttile per denoising call; prefix row support always valid in native panels"
+  },
+  "aime26/v2_cti_retained": {
+    "eligible_tiles": 3198677760,
+    "kept_tiles": 1521204616,
+    "mandatory_current_tiles": 49491520,
+    "optional_eligible_tiles": 3149186240,
+    "optional_kept_tiles": 1471713096,
+    "safety_cap_canvases": 0,
+    "scope": "All20layers x16queryheads xonecurrenttile per denoising call; prefix row support always valid in native panels"
+  },
+  "humaneval/value_full128_cumulative_bound_r4": {
+    "eligible_tiles": 9592960,
+    "kept_tiles": 4905446,
+    "mandatory_current_tiles": 1519360,
+    "optional_eligible_tiles": 8073600,
+    "optional_kept_tiles": 3386086,
+    "safety_cap_canvases": 0,
+    "scope": "All20layers x16queryheads xonecurrenttile per denoising call; prefix row support always valid in native panels"
+  },
+  "aime26/value_full128_cumulative_bound_r4": {
+    "eligible_tiles": 2596498880,
+    "kept_tiles": 1310765811,
+    "mandatory_current_tiles": 43103040,
+    "optional_eligible_tiles": 2553395840,
+    "optional_kept_tiles": 1267662771,
+    "safety_cap_canvases": 0,
+    "scope": "All20layers x16queryheads xonecurrenttile per denoising call; prefix row support always valid in native panels"
+  },
+  "humaneval/v2_cti_length_retained_r4": {
+    "eligible_tiles": 9620800,
+    "kept_tiles": 4911743,
+    "mandatory_current_tiles": 1519360,
+    "optional_eligible_tiles": 8101440,
+    "optional_kept_tiles": 3392383,
+    "safety_cap_canvases": 0,
+    "scope": "All20layers x16queryheads xonecurrenttile per denoising call; prefix row support always valid in native panels"
+  },
+  "aime26/v2_cti_length_retained_r4": {
+    "eligible_tiles": 2209087040,
+    "kept_tiles": 1118157175,
+    "mandatory_current_tiles": 36493760,
+    "optional_eligible_tiles": 2172593280,
+    "optional_kept_tiles": 1081663415,
+    "safety_cap_canvases": 0,
+    "scope": "All20layers x16queryheads xonecurrenttile per denoising call; prefix row support always valid in native panels"
+  },
+  "humaneval/cgate_scalar_history_r4": {
+    "eligible_tiles": 9248000,
+    "kept_tiles": 4725503,
+    "mandatory_current_tiles": 1480640,
+    "optional_eligible_tiles": 7767360,
+    "optional_kept_tiles": 3244863,
+    "safety_cap_canvases": 0,
+    "scope": "All20layers x16queryheads xonecurrenttile per denoising call; prefix row support always valid in native panels"
+  },
+  "aime26/cgate_scalar_history_r4": {
+    "eligible_tiles": 2390526720,
+    "kept_tiles": 1204825177,
+    "mandatory_current_tiles": 42267200,
+    "optional_eligible_tiles": 2348259520,
+    "optional_kept_tiles": 1162557977,
+    "safety_cap_canvases": 0,
+    "scope": "All20layers x16queryheads xonecurrenttile per denoising call; prefix row support always valid in native panels"
+  }
+}
