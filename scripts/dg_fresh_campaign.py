@@ -38,7 +38,7 @@ def verify(root):
 
 def prepare(root,development,decision):
  assert read(decision)['status']=='qualified_final_source'
- assert read(development/'qualification/native_full/attempt001/final_complete.json')['status']=='pass'
+ assert read(ROOT/read(decision)['full_qualification']/'final_complete.json')['status']=='pass'
  root.mkdir(parents=True,exist_ok=False);(root/'private').mkdir();(root/'private/pools').symlink_to(POOLS,target_is_directory=True)
  model={}
  for f in MODEL.iterdir():
