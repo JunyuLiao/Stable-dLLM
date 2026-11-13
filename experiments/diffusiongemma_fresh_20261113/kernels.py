@@ -154,6 +154,6 @@ def consume(q,k,v,keep,scale=1.):
     counts=torch.empty((1,h,qb),device=q.device,dtype=torch.int32)
     indices=torch.zeros((1,h,qb,jt),device=q.device,dtype=torch.int32)
     _compact[(h*qb,)](keep,counts,indices,jt,tr.next_power_of_2(jt),num_warps=4)
-    sparse=BlockSparseTensorsTorch(counts,indices,block_size=(128,64))
+    sparse=BlockSparseTensorsTorch(counts,indices,torch.zeros_like(counts),torch.zeros_like(indices),block_size=(128,64))
     return flash_attn_func(q[None],k[None],v[None],softmax_scale=scale,causal=False,
                            pack_gqa=False,block_sparse_tensors=sparse)[0]

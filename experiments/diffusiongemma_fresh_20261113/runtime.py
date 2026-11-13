@@ -75,22 +75,29 @@ class Runtime:
         output[:n].copy_(result);return output
     def finish(self):
         allocation=defaultdict(lambda:dict(eligible=0,kept=0,calls=0));kept=0
+        def add(label,eligible,retained,calls):
+            x=allocation[label];x['eligible']+=eligible*calls;x['kept']+=retained*calls;x['calls']+=calls
         for e in self.entries:
             mask=e['keep'].reshape(16,math.ceil(e['nquery']/128),-1).cpu();jt=mask.shape[-1]
-            must=e['mandatory'].cpu()
+            must=e['mandatory'].cpu();total=int(mask.sum());opportunities=mask.numel()
+            head_counts=mask.sum((1,2)).tolist();block_counts=mask.sum((0,2)).tolist()
+            positions=defaultdict(list)
+            for j in range(jt):
+                pos=('current' if must[j] else 'prompt_only' if min((j+1)*64,e['length'])<=self.prompt_length
+                     else 'mixed_prompt_generated' if j*64<self.prompt_length else 'generated_prefix')
+                positions[pos].append(j)
+            length=next((f'lt{x}' for x in (256,512,1024,2048,4096,8192,16384) if e['length']<x),'ge16384')
             for phase in ('first','history','held'):
                 calls=e[phase]
                 if not calls:continue
-                for h in range(16):
-                    for b in range(mask.shape[1]):
-                        for j in range(jt):
-                            pos=('current' if must[j] else 'prompt_only' if min((j+1)*64,e['length'])<=self.prompt_length
-                                else 'mixed_prompt_generated' if j*64<self.prompt_length else 'generated_prefix')
-                            length=next((f'lt{x}' for x in (256,512,1024,2048,4096,8192,16384) if e['length']<x),'ge16384')
-                            labels=[f'layer/{e["layer"]:02}',f'head/{h:02}',f'qblock/{b}',f'phase/{phase}',f'length/{length}',f'position/{pos}',f'support/{"mandatory" if must[j] else "optional"}']
-                            take=int(mask[h,b,j])*calls;kept+=take
-                            for label in labels:
-                                a=allocation[label];a['eligible']+=calls;a['kept']+=take;a['calls']+=calls
+                kept+=total*calls
+                for label in (f'layer/{e["layer"]:02}',f'phase/{phase}',f'length/{length}'):
+                    add(label,opportunities,total,calls)
+                for h,take in enumerate(head_counts):add(f'head/{h:02}',mask.shape[1]*jt,take,calls)
+                for b,take in enumerate(block_counts):add(f'qblock/{b}',16*jt,take,calls)
+                for label,columns in positions.items():add(f'position/{label}',16*mask.shape[1]*len(columns),int(mask[:,:,columns].sum()),calls)
+                add('support/mandatory',16*mask.shape[1]*int(must.sum()),int(mask[:,:,must].sum()),calls)
+                add('support/optional',16*mask.shape[1]*int((~must).sum()),int(mask[:,:,~must].sum()),calls)
         self.counts['global_kept']=kept if self.entries else self.counts['global_eligible']
         self.counts['local_kept']=self.counts['local_eligible'];self.counts['C']=self.canvas
         self.counts['global_skipped']=self.counts['global_eligible']-self.counts['global_kept']
