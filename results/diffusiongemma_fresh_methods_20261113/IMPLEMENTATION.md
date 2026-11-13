@@ -123,6 +123,25 @@ six fixed prompt-length quantile prompts, seed42, cap8192, at most10 candidates,
 using only pooled actual GLOBAL tile counts. Target48–52%; retain full-panel
 drift and closest-point misses without accuracy-directed retuning.
 
+The first one-sided count search missed an intermediate V2 operating point:
+it chose34.72% on the six HE prompts while a prospectively amended two-sided
+search found50.13%. No correctness had been scored. The completed164-request
+old V2 panel is retained separately; four unchanged fixed/control HE panels
+are explicitly inherited by the new frozen root. This is an extra superseded
+panel, despite per-attempt `full_retry=false`; it must not be hidden as if no
+full panel had been repeated across the calibration-source amendment.
+
+Scoring uses the checkpoint tokenizer's canonical decoding of saved output
+IDs with special tokens preserved. vLLM's saved display text strips channel
+delimiters and cannot serve as raw input to the frozen final-channel extractor.
+This representation issue was caught before any official benchmark score.
+All1476 HE outputs exactly match native HF decoding with special tokens kept;
+all saved display strings exactly match decoding with them stripped. Original
+display text, IDs, hashes and generation evidence remain immutable. Separate
+source-bound scoring wrappers change only the scorer's text argument and
+corresponding code diagnostics, preserving the official extraction/scoring
+policy. No model generation, threshold or native stopping is changed.
+
 Fresh corrected FULL, PIECEWISE and all-kept controls are all retained.
 N counts actual denoising calls, C counts started canvases including native
 lookahead, and T counts returned output tokens; committed canvases are separate.
@@ -138,3 +157,8 @@ not a clean full-cohort latency study. CUDA request event spans include
 scheduling gaps; they are not GPU busy time. Isolated denoising S is unavailable,
 so request wall/N must not be called a per-forward price. Common-state mask
 diagnostics and conditional count matching do not imply final benchmark gains.
+The separate request pass removes observer-statistic reductions and audit-only
+Python weight/voter stores and assertions. Qualified kernels still produce
+their fused auxiliary outputs, and lightweight routing bookkeeping remains.
+Those costs are included; this is not a claim that every diagnostic instruction
+has been removed or that a wholly uninstrumented inference latency is known.

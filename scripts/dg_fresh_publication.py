@@ -33,6 +33,21 @@ def main(root,post,superseded,out):
         inventory.append(dict(path=str(target.relative_to(out)),source=str(source.relative_to(ROOT)),sha256=c.sha(target)))
     for name in ('protocol.json','prelaunch_input_binding.json','scorer_preflight.json','generation_complete.json','queue_binding.json','worker_receipts.jsonl'):
         copy(root/name,Path('frozen')/name)
+    for name in ('protocol.json','worker_receipts.jsonl','final_complete.json'):
+        copy(post/name,Path('postprocessing')/name)
+    for source in sorted(post.rglob('*_canonical_binding.json')):
+        if 'private' not in source.relative_to(post).parts:
+            copy(source,Path('postprocessing_bindings')/source.relative_to(post))
+    copy(post.parent/(post.name+'_canonical_binding.json'),Path('postprocessing_bindings/coordinator_canonical_binding.json'))
+    for source in (root/'scoring_decoding_qualification/attempt001').glob('*.json'):
+        copy(source,Path('qualification/scoring_decoding')/source.name)
+    for section in ('mandatory_geometry','warm_capture_parity','humaneval_generation_accounting'):
+        for source in sorted((root/section).rglob('*.json')):
+            if 'private' not in source.relative_to(root/section).parts:
+                copy(source,Path('supplemental')/section/source.relative_to(root/section))
+    copy(root/'postprocessing/attempt001/stopped_for_canonical_decoding.json',Path('study/stopped_before_canonical_scoring.json'))
+    old=ROOT/p['calibration_amendment']['old_root']
+    copy(old/'stopped_for_calibration_amendment.json',Path('study/stopped_before_count_search_amendment.json'))
     for suite in ('humaneval','aime26'):
         for arm in c.ARMS:
             leaf=root/'panels'/suite/arm/'attempt001'
@@ -56,6 +71,7 @@ def main(root,post,superseded,out):
     for relative in ('summary.json','paired.json','audit.json','final_complete.json'):
         copy(post/'independent_audit/attempt001/independent_scoring'/relative,Path('independent_audit/independent_scoring')/relative)
     for source in superseded.glob('*.json*'):copy(source,Path('superseded_v2')/source.name)
+    copy(superseded.parent/(superseded.name+'_canonical_binding.json'),Path('superseded_v2/canonical_binding.json'))
     development=ROOT/p['development'];study=development.parent
     for relative in ('historical_inventory.json','final_implementation/attempt001/decision.json'):
         copy(development/relative,Path('qualification')/relative)

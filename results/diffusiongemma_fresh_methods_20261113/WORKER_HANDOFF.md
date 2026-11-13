@@ -870,3 +870,29 @@ rescorer sources; old postprocessing/attempt001 stopped before scoring.
 Generation continues uninterrupted: AIME FULL/PW complete, all-kept active.
 No output, threshold, seed, sampler, cap, mask or frozen generation source
 changed. Private original display strings and token IDs remain immutable.
+
+
+### 2026-11-13 14:50 UTC — Canonical postprocessing bound; mandatory geometry audited
+
+Generationroot attempt003/protocol5b2a34bd unchanged. All1476 HE requests
+complete. AIME FULL/PW/all-kept90 each complete; current active arm v2_cti_r4
+(PID1031020); recheck private/active_worker.json before action.
+Canonical post coordinator1029736/start85082297 waits under postprocessing/
+attempt002; source binding d5468507. Original post001 stopped before scoring.
+Use dg_fresh_score_canonical / independent_audit_canonical / result_tables_canonical;
+manual superseded-panel scoring MUST use dg_fresh_superseded_score_canonical.
+Do not use stripped display text with the final-channel extractor. All official
+benchmark scoring still pending; token IDs and native generation unchanged.
+
+Static native256canvas geometry: no optional first-canvas half-budget tile for
+162/164 HE prompts and30/30 AIME prompts; mandatory floor exceeds roundedhalf
+for138/164 and28/30 respectively. Native first-canvas captured lengths and
+all completed-record mandatory counters match. Evidence mandatory_geometry/
+attempt001; this constrains allocation and exact-count diagnostics, but does
+not by itself establish an accuracy cause. Warmup vs first audited full fixed/
+control request matches outputhash/allcounts on7 completed cells (warm_capture_
+parity/attempt001). Publication helper now copies portable public regular files,
+canonical source bindings/qualification and preserved failed/old panels; no
+private inputs/rawtext/token IDs/tensors are included. Publication helper edits
+are outside frozen generation/post sources. Reservationheld, automatic900s
+health, no uncorrected ECC errors reported. Final audit/report/release pending.
