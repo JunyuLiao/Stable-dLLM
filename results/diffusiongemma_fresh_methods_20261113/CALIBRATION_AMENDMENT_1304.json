@@ -1,0 +1,73 @@
+{
+  "utc": "2026-11-13T13:06:39.136090+00:00",
+  "status": "prospective_count_only_amendment",
+  "new_root": "results/diffusiongemma_fresh_methods_20261113/attempt003",
+  "old_root": "results/diffusiongemma_fresh_methods_20261113/attempt002",
+  "accuracy_generated_or_used": false,
+  "reason": "V2 calibration one-sided bisection skipped intermediate ranges after a nonmonotonic sparsity response; no proof target is unattainable",
+  "observations": [
+    {
+      "candidate": 0,
+      "tau": 0.002999999999999999,
+      "sparsity": 0.0129710780017529
+    },
+    {
+      "candidate": 1,
+      "tau": 1.210286380478205,
+      "sparsity": 0.3471618068833652
+    },
+    {
+      "candidate": 2,
+      "tau": 24.309251782726143,
+      "sparsity": 0.3417639429312581
+    },
+    {
+      "candidate": 3,
+      "tau": 108.94650802273988,
+      "sparsity": 0.3417639429312581
+    },
+    {
+      "candidate": 4,
+      "tau": 230.6397592940332,
+      "sparsity": 0.3417639429312581
+    },
+    {
+      "candidate": 5,
+      "tau": 335.5788696424268,
+      "sparsity": 0.3417639429312581
+    },
+    {
+      "candidate": 6,
+      "tau": 404.7853836291953,
+      "sparsity": 0.3417639429312581
+    },
+    {
+      "candidate": 7,
+      "tau": 444.56977185374785,
+      "sparsity": 0.3417639429312581
+    },
+    {
+      "candidate": 8,
+      "tau": 465.905120671315,
+      "sparsity": 0.3417639429312581
+    },
+    {
+      "candidate": 9,
+      "tau": 476.95374220957433,
+      "sparsity": 0.3417639429312581
+    }
+  ],
+  "next_search": "fixed log offsets 0,+2,+4,+6,-2,-4,-6 then 3 count-only interval refinements; max10; early stop48-52; closest measured point; no final accuracy retuning",
+  "unchanged": [
+    "fresh selector kernels",
+    "native model/runtime",
+    "sampler",
+    "inputs",
+    "seeds",
+    "caps",
+    "scorers",
+    "four-call reuse"
+  ],
+  "reuse": "four completed HumanEval controls/mass-ranking only, explicit source hashes and root identity; old V2 miss retained separately",
+  "reservation_held": true
+}

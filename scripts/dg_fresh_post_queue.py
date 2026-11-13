@@ -9,12 +9,17 @@ from scripts.gpu_reservation import environment, control, apps, start_ticks
 
 def run(root, out):
     p = c.verify(root); out.mkdir(parents=True, exist_ok=False)
+    if 'calibration_amendment' in p:
+        from scripts.dg_fresh_recovery import verify
+        verify(root)
     lease = ROOT / p['reservation']; identity = c.read(lease / 'lease.json')
     env = dict(os.environ, **environment(lease), PYTHONPATH='src:.', PYTHONDONTWRITEBYTECODE='1',
                PYTHONHASHSEED='0', CUBLAS_WORKSPACE_CONFIG=':4096:8')
     env.pop('CUDA_VISIBLE_DEVICES', None)
     source_paths = [Path(__file__), ROOT / 'scripts/dg_fresh_clean_timing_strict.py',
-                    ROOT / 'scripts/dg_fresh_adapter_timing.py', ROOT / 'scripts/dg_fresh_independent_audit.py']
+                    ROOT / 'scripts/dg_fresh_adapter_timing.py', ROOT / 'scripts/dg_fresh_independent_audit.py',
+                    ROOT / 'scripts/dg_fresh_fairness_audit.py', ROOT / 'scripts/dg_fresh_result_tables.py',
+                    ROOT / 'scripts/dg_fresh_recovery.py', ROOT / 'scripts/dg_fresh_count_search.py']
     c.write(out / 'protocol.json', dict(status='frozen_before_postprocessing',
         sources={str(f.relative_to(ROOT)): c.sha(f) for f in source_paths},
         root_protocol_sha256=c.sha(root / 'protocol.json'), reservation_release=False,
@@ -47,6 +52,8 @@ def run(root, out):
             time.sleep(5)
     idle(); c.verify(root)
     jobs = [('official_scoring', ['scripts/dg_fresh_score.py', str(root), str(out / 'official_scoring/attempt001')], False),
+            ('fairness_audit', ['scripts/dg_fresh_fairness_audit.py', str(root), str(out / 'official_scoring/attempt001'), str(out / 'fairness_audit/attempt001')], False),
+            ('descriptive_tables', ['scripts/dg_fresh_result_tables.py', str(root), str(out), str(out / 'tables/attempt001')], False),
             ('common_state', ['scripts/dg_fresh_operator_diagnostic.py', str(root), str(out / 'common_state/attempt001')], True),
             ('adapter_timing', ['scripts/dg_fresh_adapter_timing.py', str(root), str(out / 'adapter_timing/attempt001')], True)]
     for suite in ('humaneval', 'aime26'):

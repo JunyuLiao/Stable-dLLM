@@ -8,6 +8,9 @@ from scripts import dg_fresh_campaign as c
 
 def main(root, score, out):
     protocol = c.verify(root)
+    if 'calibration_amendment' in protocol:
+        from scripts.dg_fresh_recovery import verify
+        verify(root)
     out.mkdir(parents=True, exist_ok=False)
     from scripts import v31_official as official
     _, numeric_identity = official.aime_numeric_score()
@@ -26,8 +29,10 @@ def main(root, score, out):
         cells = [(row['id'], seed) for row in rows for seed in ((42,43,44) if suite == 'aime26' else (42,))]
         for arm in c.ARMS:
             leaf = root / 'panels' / suite / arm / 'attempt001'
+            inherited = next((x for x in protocol.get('inherited_panels',[]) if x['suite']==suite and x['arm']==arm),None)
+            expected_root_hash = inherited['root_protocol_sha256'] if inherited else c.sha(root / 'protocol.json')
             p, done, cal = [c.read(leaf / name) for name in ('protocol.json','final_complete.json','calibration.json')]
-            assert p['root_protocol_sha256'] == c.sha(root / 'protocol.json')
+            assert p['root_protocol_sha256'] == expected_root_hash
             assert p['arm'] == arm and p['suite'] == suite and p['cap'] == 8192
             assert p['seeds'] == ([42,43,44] if suite == 'aime26' else [42])
             assert done['calibration_sha256'] == c.sha(leaf / 'calibration.json')
@@ -60,7 +65,7 @@ def main(root, score, out):
                 rs = [json.loads(line) for line in (path / 'records.jsonl').read_text().splitlines()]
                 assert [(r['id'], r['seed']) for r in rs] == [cell for i,cell in enumerate(cells) if i % 8 == shard]
                 for r in rs:
-                    assert r['phase'] == 'full' and r['protocol_sha256'] == c.sha(root / 'protocol.json')
+                    assert r['phase'] == 'full' and r['protocol_sha256'] == expected_root_hash
                     assert r['panel_protocol_sha256'] == c.sha(leaf / 'protocol.json')
                     assert r['T'] <= 8192 and r['finish_reason'] in ('stop','eos','length')
                     counts, hist = r['counts'], r['canvas_call_histogram']
