@@ -835,3 +835,21 @@ attempt001: no accuracy. Cgate closest calibration53.60% (ten points), full
 AIME90requests/arm now starts fresh correctedFULL dense; next PIECEWISE,
 all-kept, mass, and five independent count-calibrated methods. No correctness
 scoring started. Reservationheld; automatic15minH100checks persist.
+
+
+### 2026-11-13 14:21 UTC — Scoring representation issue caught before any official score
+
+Saved vLLM display text strips special channel delimiters: 0/164 HE FULL
+strings contain final marker, but canonical decode of immutable IDs retains
+it in163/164 (other one may be incomplete; no correctness inferred). Native
+backend decode(skip_special_tokens=True) exactly matches164/164 saved strings.
+AIMEFULL0/90display vs60/90canonicalmarkers. Scorer requires final marker, so
+display strings must not be used as raw scorer inputs. Stopped pending post
+coordinator before any scoring or GPU post job. Generation continues untouched.
+New scoring-only attempt will decode IDs with bound checkpoint tokenizer and
+skip_special_tokens=False, preserving native thought/final boundary, and feed
+the unchanged official extractors/scorers. No sampler, mask, output IDs, caps,
+threshold or saved payload is modified; no generation rerun. Reversible source
+edits expose only the scorer text argument and supplemental code diagnostics.
+Canonical source qualification/HF-backend decode parity pending before launch.
+Root generation remains5b2a34bd. Old stopped post attempts remain immutable.
