@@ -70,7 +70,7 @@ def _online(LM,MU,MAX,NU,MANDATORY,W,KEEP,JT:tl.constexpr,R:tl.constexpr,THRESHO
             eta=tl.where(valid,libdevice.exp(lm-tl.where(combined>-float('inf'),combined,0.)),0.)
             if VALUE:
                 mu=tl.load(MU+((u*JT+j)*128+row[:,None])*R+dim[None,:])
-                bad|=tl.sum((valid[:,None]&(~libdevice.isfinite(mu))).to(tl.int32))>0
+                bad|=tl.sum((valid[:,None]&((mu!=mu)|(tl.abs(mu)==float('inf')))).to(tl.int32))>0
                 state=(1-eta[:,None])*state+eta[:,None]*tl.where(valid[:,None],mu,0.)
             mass=tl.where(valid,combined,mass);seen=tl.maximum(seen,tl.load(MAX+(u*JT+j)*128+row));support|=valid
             tl.store(KEEP+u*JT+j,tl.sum(valid.to(tl.int32))>0)
@@ -84,7 +84,7 @@ def _online(LM,MU,MAX,NU,MANDATORY,W,KEEP,JT:tl.constexpr,R:tl.constexpr,THRESHO
             eta=tl.where(valid,libdevice.exp(lm-tl.where(combined>-float('inf'),combined,0.)),0.)
             if VALUE:
                 mu=tl.load(MU+((u*JT+j)*128+row[:,None])*R+dim[None,:])
-                bad|=tl.sum((valid[:,None]&(~libdevice.isfinite(mu))).to(tl.int32))>0
+                bad|=tl.sum((valid[:,None]&((mu!=mu)|(tl.abs(mu)==float('inf')))).to(tl.int32))>0
                 delta=mu-state;nu=tl.maximum(tl.load(NU+u),1.e-12);w=tl.load(W+u*128+row)
                 risk=eta*tl.sqrt(tl.sum(delta*delta,1))/nu*w
                 take=tl.max(tl.where(valid,risk,0.),0)>=THRESHOLD
