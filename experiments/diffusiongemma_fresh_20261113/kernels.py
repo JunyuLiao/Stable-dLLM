@@ -122,7 +122,7 @@ def cumulative(stats,nu,mandatory,epsilon):
     p=(stats.lm-torch.logsumexp(stats.lm,1,keepdim=True)).exp();p=torch.nan_to_num(p,nan=0.)
     full=(p[...,None]*stats.mean).sum(1)
     cost=p*(stats.mean-full[:,None]).norm(dim=-1)/nu[:,None,None].clamp_min(1e-12)
-    score=cost.amax(-1);score[:,mandatory]=math.inf;order=score.argsort(-1,stable=True).to(torch.int32)
+    score=cost.amax(-1);score[:,mandatory]=math.inf;order=score.argsort(dim=-1,stable=True).to(torch.int32)
     u,jt,_=p.shape;keep=torch.empty((u,jt),device=p.device,dtype=torch.bool)
     _bound[(u,)](p,cost,order,mandatory,keep,jt,epsilon,num_warps=4)
     bad=(~torch.isfinite(cost)).any((1,2));keep[bad]=True
@@ -132,7 +132,7 @@ def cumulative(stats,nu,mandatory,epsilon):
 def mass_rank(stats,mandatory):
     p=(stats.lm-torch.logsumexp(stats.lm,1,keepdim=True)).exp();score=p.amax(-1)
     score[:,mandatory]=math.inf
-    order=score.argsort(-1,descending=True,stable=True);u,jt=order.shape
+    order=score.argsort(dim=-1,descending=True,stable=True);u,jt=order.shape
     target=min(jt,max(int(mandatory.sum()),math.floor(jt/2+.5)))
     keep=torch.zeros_like(score,dtype=torch.bool);keep.scatter_(1,order[:,:target],True)
     keep[(~torch.isfinite(stats.lm)&~torch.isneginf(stats.lm)).any((1,2))]=True

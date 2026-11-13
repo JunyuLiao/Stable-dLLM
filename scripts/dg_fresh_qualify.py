@@ -9,6 +9,8 @@ def main(root,out):
     import torch
     from experiments.diffusiongemma_fresh_20261113 import kernels as k,reference as ref
     out.mkdir(parents=True,exist_ok=False);started=time.time();records=[]
+    (out/'binding.json').write_text(json.dumps(dict(kernel_sha256=hashlib.sha256(Path(k.__file__).read_bytes()).hexdigest(),
+        qualifier_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),status='frozen_before_execution'),indent=2)+'\n')
     def append(x):
         records.append(x)
         with (out/'records.jsonl').open('a') as f:f.write(json.dumps(x)+'\n')
@@ -29,8 +31,8 @@ def main(root,out):
         m=ref.mandatory_tiles(l,start,l);gpu_m=m.cuda();unitnu=nu.repeat_interleave(qb)
         for method,threshold in [('mass',0.),('v2',0.),('v2',.02),('v2',10.),('blasst',-2.),('blasst',0.),('blasst',1.),('bound',.2)]:
             if method=='mass':actual=k.mass_rank(s,gpu_m)
-            elif method=='bound':actual=k.cumulative(s,unitnu.cuda(),gpu_m,threshold)
-            else:actual=k.online(s,unitnu.cuda(),gpu_m,threshold,value=method=='v2')
+            elif method=='bound':actual=k.cumulative(s,unitnu.float().cuda(),gpu_m,threshold)
+            else:actual=k.online(s,unitnu.float().cuda(),gpu_m,threshold,value=method=='v2')
             expected=ref.select(oracle_lm,oracle_mu,oracle_max,unitnu,m,method,threshold)
             assert torch.equal(actual.cpu(),expected),(case,method,threshold,'mask mismatch')
             append(dict(case=case,method=method,threshold=threshold,mask_exact=True,kept=int(actual.sum()),mandatory=int(gpu_m.sum())*u))

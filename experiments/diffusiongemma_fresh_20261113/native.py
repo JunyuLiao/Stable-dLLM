@@ -51,7 +51,7 @@ def build(mode='PIECEWISE'):
     from vllm import LLM
     model='/home/exouser/.cache/huggingface/hub/models--google--diffusiongemma-26B-A4B-it/snapshots/f7f5b7f5fa82ffc52addd066915886d497f5517b'
     return LLM(model=model,tokenizer=model,dtype='bfloat16',max_model_len=12288,max_num_seqs=1,
-        max_num_batched_tokens=2048,gpu_memory_utilization=.90,enable_prefix_caching=False,
+        max_num_batched_tokens=2048,gpu_memory_utilization=.90,kv_cache_memory_bytes=6*1024**3,enable_prefix_caching=False,
         compilation_config={'mode':3,'cudagraph_mode':mode,'cudagraph_capture_sizes':[256]},
         attention_config={'backend':'FLASH_ATTN','flash_attn_version':4},
         diffusion_config={'canvas_length':256,'max_denoising_steps':48},seed=42)
