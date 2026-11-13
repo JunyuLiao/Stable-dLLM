@@ -135,17 +135,19 @@ def cumulative(stats,nu,mandatory,epsilon):
     u,jt,_=p.shape;keep=torch.empty((u,jt),device=p.device,dtype=torch.bool)
     _bound[(u,)](p,cost,order,mandatory,keep,jt,epsilon,num_warps=4)
     bad=(~torch.isfinite(cost)).any((1,2))|(torch.isnan(stats.lm)|torch.isposinf(stats.lm)).any((1,2))|~torch.isfinite(nu)
-    keep[bad]=True;stats.fallback_units=bad
+    keep[bad]=True;keep&=torch.isfinite(stats.lm).any(-1);stats.fallback_units=bad
     return keep
 
 
 def mass_rank(stats,mandatory):
     p=(stats.lm-torch.logsumexp(stats.lm,1,keepdim=True)).exp().masked_fill(~torch.isfinite(stats.lm),0.);score=p.amax(-1)
-    score[:,mandatory]=math.inf
+    eligible=torch.isfinite(stats.lm).any(-1);must=mandatory[None,:]&eligible
+    score=score.masked_fill(~eligible,-math.inf).masked_fill(must,math.inf)
     order=score.argsort(dim=-1,descending=True,stable=True);u,jt=order.shape
-    target=min(jt,max(int(mandatory.sum()),math.floor(jt/2+.5)))
-    keep=torch.zeros_like(score,dtype=torch.bool);keep.scatter_(1,order[:,:target],True)
-    stats.fallback_units=(~torch.isfinite(stats.lm)&~torch.isneginf(stats.lm)).any((1,2));keep[stats.fallback_units]=True
+    target=torch.maximum(must.sum(-1),(eligible.sum(-1)+1)//2)
+    selected=torch.arange(jt,device=score.device)[None,:]<target[:,None]
+    keep=torch.zeros_like(score,dtype=torch.bool);keep.scatter_(1,order,selected);keep&=eligible
+    stats.fallback_units=(~torch.isfinite(stats.lm)&~torch.isneginf(stats.lm)).any((1,2));keep[stats.fallback_units]=eligible[stats.fallback_units]
     return keep
 
 
