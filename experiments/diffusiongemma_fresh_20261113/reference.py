@@ -30,7 +30,9 @@ def select(lm,mu,maximum,nu,mandatory,method,parameter=0.,weight=None):
     # One physical Q128 unit/head; padding is expressed by lm=-inf.
     lm,mu=lm.double(),mu.double();maximum=maximum.double();h,jt,n=lm.shape
     mandatory=mandatory.expand(h,jt);valid=torch.isfinite(lm)
-    keep=valid.any(-1).clone();bad=(torch.isnan(lm)|torch.isposinf(lm)).any((1,2))|(~torch.isfinite(mu)&valid[...,None]).any((1,2,3))
+    keep=valid.any(-1).clone();bad=(torch.isnan(lm)|torch.isposinf(lm)).any((1,2))
+    if method in ('v2','bound'):bad|=(~torch.isfinite(mu)&valid[...,None]).any((1,2,3))
+    if method=='blasst':bad|=(torch.isnan(maximum)|torch.isposinf(maximum)).any((1,2))
     weight=torch.ones((h,n),dtype=lm.dtype) if weight is None else weight.double()
     nu=nu.reshape(h,1).clamp_min(1e-12)
     if method=='allkept':return keep

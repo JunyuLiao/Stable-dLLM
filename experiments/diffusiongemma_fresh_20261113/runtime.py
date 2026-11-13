@@ -67,12 +67,16 @@ class Runtime:
                     keep=kernels.online(stats,nu,mapping,tau,w)
             torch._assert_async(keep[:,mapping].all(),'mandatory current support missing')
             entry=dict(keep=keep,layer=index,length=length,nquery=n,current_start=self.current_start,current_end=self.current_end,
-                first=0,history=0,held=0,mandatory=mapping)
+                first=0,history=0,held=0,mandatory=mapping,lists=kernels.make_lists(keep))
+            if self.arm!='allkept_global_sparse_consumer':entry['fallback_units']=stats.fallback_units
+            if self.arm=='v2_cti_cgate_r4':
+                entry['voters']=stats.voters
+                entry['weights']=torch.stack((live.min(),live.max(),live.mean()))
             self.entries.append(entry);self.maps[signature]=entry
             self.counts['refresh_layer_calls']+=1
         else:entry=self.maps[signature];self.counts['held_layer_calls']+=1
         entry['first' if refresh and self.call==1 else 'history' if refresh else 'held']+=1
-        result=kernels.consume(q[:n],k,v,entry['keep'],impl.scale)
+        result=kernels.consume_lists(q[:n],k,v,entry['lists'],impl.scale)
         output[:n].copy_(result);return output
     def finish(self):
         allocation=defaultdict(lambda:dict(eligible=0,kept=0,calls=0));kept=0
@@ -102,10 +106,22 @@ class Runtime:
         self.counts['global_kept']=kept if self.entries else self.counts['global_eligible']
         self.counts['local_kept']=self.counts['local_eligible'];self.counts['C']=self.canvas
         self.counts['global_skipped']=self.counts['global_eligible']-self.counts['global_kept']
+        fallback=[e['fallback_units'].sum()*(e['first']+e['history']+e['held']) for e in self.entries if 'fallback_units' in e]
+        self.counts['global_invalid_full_support_units']=int(torch.stack(fallback).sum()) if fallback else 0
+        gate_entries=[e for e in self.entries if 'voters' in e]
+        if gate_entries:
+            voters=torch.cat([e['voters'].flatten() for e in gate_entries]);valid=voters>=0
+            self.gate_voting_histogram=torch.bincount(voters[valid].long(),minlength=128).cpu().tolist()
+            weights=torch.stack([e['weights'] for e in gate_entries]).cpu()
+            self.counts['gate_uniform_four_refresh_layers']=int(((weights[:,0]==4)&(weights[:,1]==4)).sum())
+            self.counts['gate_history_refresh_layers']=len(gate_entries)-self.counts['gate_uniform_four_refresh_layers']
         if self.tensor_counts:
             vals=torch.stack(self.tensor_counts).sum(0).tolist()
             self.counts.update(dict(zip(['accepted','renoised','top1_flips'],map(int,vals))))
-        return dict(counts=dict(self.counts),allocation=dict(allocation),canvas_call_histogram=dict(Counter(self.canvas_calls+([self.call] if self.call else []))))
+        result=dict(counts=dict(self.counts),allocation=dict(allocation),canvas_call_histogram=dict(Counter(self.canvas_calls+([self.call] if self.call else []))))
+        if gate_entries:result.update(gate_actual_risk_voting_rows=self.gate_voting_histogram,
+            gate_weights=dict(min=float(weights[:,0].min()),max=float(weights[:,1].max()),mean_of_refresh_means=float(weights[:,2].mean())))
+        return result
 
 
 def install(runtime):
