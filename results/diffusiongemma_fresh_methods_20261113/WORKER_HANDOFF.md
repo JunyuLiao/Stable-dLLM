@@ -896,3 +896,37 @@ canonical source bindings/qualification and preserved failed/old panels; no
 private inputs/rawtext/token IDs/tensors are included. Publication helper edits
 are outside frozen generation/post sources. Reservationheld, automatic900s
 health, no uncorrected ECC errors reported. Final audit/report/release pending.
+
+
+### 2026-11-13 15:39 UTC — AIME V2 and BLASST complete
+
+AIME V2 tau .02846321 calibration51.76% (ten candidates), full90requests
+48.81%GLOBALsparsity,N27250,C2102,T508272,37output-cap requests. Mass
+full90requests48.93%,N18586,C1080,T244514,12outputcaprequests. These count
+results do not establish correctness; no official benchmark score yet. BLASST
+log_kappa7.25 closest calibration46.82% (ten points; explicitmiss), full90
+requests45.0509%; keepdrift/misses, no final retuning. LengthV2 AIME
+active next, then Cgate/cumulative. Canonical post coordinator remains waiting
+for all panels. Reservationheld,900shealth; frozen source/protocol exact.
+Native observer accounting passes completed14panels1926requests: accepted
++renoised==256*N and N==actualdenoiseforwards. Auxiliary status checks do not
+score correctness or publish any private payload.
+
+
+### 2026-11-13 16:04 UTC — Length-V2 AIME complete; final two generation arms
+
+Length-V2 theta .4692789565 calibration48.38% (ten6promptcandidates),
+full90requests45.0753%GLOBALsparsity. Native C-gatedV2 AIME now
+active worker1037564/start85679278; final cumulativeD512 follows. Root
+protocol and all14primarysources exact; no official benchmark accuracy scored.
+Post coordinator1029736/start85082297 waiting under postprocessing/attempt002
+with canonical decoder wrappers d5468507. Keep original private display text
+and tokens immutable; use only *_canonical scorers/tables/rescore. GPU lease
+997903 persists, oneworker plusownedMPS/keeper;900shealth automatic.
+Review packaging script dg_fresh_publication.py has uncommitted additions
+(outside frozen source lists) to include parent protocol, calibration-source
+receipts, qualification/operator/replay/profile receipts, canonical bindings,
+source-ID gold join and portable regular-file copies. Commit before executing.
+Official scoring, strict request timing, common-state/adapter diagnostics,
+independent rescoring/audits, superseded V2 canonical scoring, publication,
+final report and verified release all remain required; do not end/release yet.

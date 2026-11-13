@@ -41,13 +41,17 @@ def main(root,post,superseded,out):
     copy(post.parent/(post.name+'_canonical_binding.json'),Path('postprocessing_bindings/coordinator_canonical_binding.json'))
     for source in (root/'scoring_decoding_qualification/attempt001').glob('*.json'):
         copy(source,Path('qualification/scoring_decoding')/source.name)
-    for section in ('mandatory_geometry','warm_capture_parity','humaneval_generation_accounting'):
+    for section in ('mandatory_geometry','warm_capture_parity','humaneval_generation_accounting','gold_join','native_observer_accounting'):
         for source in sorted((root/section).rglob('*.json')):
             if 'private' not in source.relative_to(root/section).parts:
                 copy(source,Path('supplemental')/section/source.relative_to(root/section))
     copy(root/'postprocessing/attempt001/stopped_for_canonical_decoding.json',Path('study/stopped_before_canonical_scoring.json'))
     old=ROOT/p['calibration_amendment']['old_root']
     copy(old/'stopped_for_calibration_amendment.json',Path('study/stopped_before_count_search_amendment.json'))
+    for name in ('protocol.json','prelaunch_input_binding.json','scorer_preflight.json'):
+        copy(old/name,Path('inherited_original_binding')/name)
+    for source in sorted((root/'private').glob('*_calibration_source_receipt.json')):
+        copy(source,Path('calibration_source_receipts')/source.name)
     for suite in ('humaneval','aime26'):
         for arm in c.ARMS:
             leaf=root/'panels'/suite/arm/'attempt001'
@@ -75,6 +79,13 @@ def main(root,post,superseded,out):
     development=ROOT/p['development'];study=development.parent
     for relative in ('historical_inventory.json','final_implementation/attempt001/decision.json'):
         copy(development/relative,Path('qualification')/relative)
+    for relative in ('qualification/kernels/attempt010/final_complete.json',
+                     'qualification/adversarial/attempt004/final_complete.json',
+                     'qualification/native_adapter/cross_process_requalified.json',
+                     'qualification/native_adapter/final_source_replay.json',
+                     'qualification/native_full/attempt002/final_complete.json',
+                     'profiling/attempt002/measurements.jsonl','profiling/attempt002/final_complete.json'):
+        copy(development/relative,Path('qualification/receipts')/relative)
     for relative in ('CALIBRATION_AMENDMENT_1304.json','preserved_attempts_inventory001.json','IMPLEMENTATION.md'):
         copy(study/relative,Path('study')/relative)
     protected=c.read(study/'preserved_attempts_inventory001.json')['files']
