@@ -54,7 +54,7 @@ def build(mode='PIECEWISE',eager_diagnostic=False):
         max_num_batched_tokens=2048,gpu_memory_utilization=.90,kv_cache_memory_bytes=6*1024**3,enable_prefix_caching=False,
         enforce_eager=eager_diagnostic,
         compilation_config={'mode':0 if eager_diagnostic else 3,'cudagraph_mode':'NONE' if eager_diagnostic else mode,'cudagraph_capture_sizes':[256],
-            'backend':os.environ.get('DG_FRESH_COMPILER_BACKEND','inductor'),
-            'custom_ops':['all'] if os.environ.get('DG_FRESH_CUSTOM_OPS_ALL')=='1' else ['none']},
+            'backend':'eager',
+            'custom_ops':['all']},
         attention_config={'backend':'FLASH_ATTN','flash_attn_version':4},
         diffusion_config={'canvas_length':256,'max_denoising_steps':48},seed=42)

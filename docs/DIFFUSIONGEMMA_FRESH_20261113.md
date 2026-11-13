@@ -21,3 +21,22 @@ controls fresh. Allthresholds independent6requestcountonly max10candidates,
 48–52%GLOBALtiletargetincludingmandatorysupport, finalmissesretained.
 Qualification/profiling/optimization/finalsourcefreeze precede finalcalibration.
 No remote push. Reservationpersists900shealth; releaseafterauditsandreport.
+
+## 2026-11-13 native runtime amendment before final calibration
+
+Default native Inductor compiled execution is not cross-process reproducible
+on this environment: identical initialcanvas/RNG/900parameterfingerprints/
+layer0attention, but firstlayer1inputs diverge and firstlogitsrelativeL2.1299.
+Eager diagnostic26FFNboundaries/firstrequestoutputs match. FixedBLAS/hash
+andnativecustomopsall didnotrepairInductor. Batch-invariantoptionforcesFA2
+and wascancelledbeforegeneration; it is not a final runtime.
+
+Selected prospective runtime: VLLM_COMPILE mode3, backend='eager', custom_ops
+['all'], actual FULL orPIECEWISE CUDAgraphs, FA4, int32causal-bufferfix,
+6GiBKVcache,context12288,batch1. This is not enforce_eager and doesnotchange
+native sampling/acceptance/re-noising/EOS/stopping. Four native requests in
+2freshprocesses match every per-call RNG/canvas/logit fingerprint and complete
+outputs/callcounts. Requalify FULL/PIECEWISE/allkept/sixmethods andtiming under
+this new numericalidentity before finalsourcefreeze. Historical/default
+Inductor comparisons are development evidence only; do notpooltimings orclaim
+unchangednative numericalruntime. Failure artifacts remain immutable.

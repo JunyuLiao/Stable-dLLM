@@ -15,7 +15,7 @@ def write(p,x):
 def main(base,out):
  os.environ.update(environment(base.parent/'reservation/attempt001'));os.environ.pop('CUDA_VISIBLE_DEVICES',None)
  import torch
- from experiments.diffusiongemma_fresh_20261113 import native,runtime
+ from experiments.diffusiongemma_fresh_20261113 import native,runtime,kernels
  from vllm import SamplingParams
  protocol=json.loads((out/'protocol.json').read_text())
  for f,d in protocol['sources'].items():assert sha(ROOT/f)==d
@@ -45,8 +45,10 @@ def main(base,out):
    assert rel<.004,parity
   return result
  FlashAttentionImpl.forward=checked
+ consumer=kernels.consume_lists
  for arm,cap in [('native_unobserved',256),('dense_piecewise_native',256),('allkept_global_sparse_consumer',256),('mass_top_half_r4',512),('v2_cti_r4',512),('blasst_cti_r4',512),('v2_cti_length_r4',512),('v2_cti_cgate_r4',512),('cumulative_d512_r4',512)]:
   for repeat in range(2):
+   kernels.consume_lists=lambda *a,**kw:consumer(*a,**kw,rows=16 if repeat==0 else 32)
    dg._compiled_sample_step=original_sampler if arm=='native_unobserved' else observed_sampler
    rt.arm='dense_piecewise_native' if arm=='native_unobserved' else arm
    rt.parameter=3. if arm=='blasst_cti_r4' else .01
@@ -63,7 +65,8 @@ def main(base,out):
    assert records[0]['output_sha256']==records[-1]['output_sha256'], 'observer changes native output'
    for field in ['N','C']:assert records[0]['counts'][field]==records[-1]['counts'][field]
  write(out/'receipt.json',dict(integration=receipt,allkept_native=parity,repeated_arms=9,
-    native_observer_output_counts_exact=True,cache_bytes=6*1024**3,uniform_r4=True,GLOBAL_only=True,private_states=len(captured),sources=protocol['sources']))
+    native_observer_output_counts_exact=True,consumer_schedule16vs32_native_exact=True,
+    cache_bytes=6*1024**3,uniform_r4=True,GLOBAL_only=True,private_states=len(captured),sources=protocol['sources']))
  write(out/'final_complete.json',dict(status='pass',requests=len(records),protocol_sha256=sha(out/'protocol.json'),accuracy_used=False))
 
 if __name__=='__main__':
