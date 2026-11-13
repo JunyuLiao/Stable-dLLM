@@ -1,0 +1,38 @@
+{
+  "aime26": {
+    "requests": 30,
+    "unique_ids": 30,
+    "prompt_min": 79,
+    "prompt_max": 381,
+    "calibration_ids": [
+      "aime26/06",
+      "aime26/23",
+      "aime26/26",
+      "aime26/05",
+      "aime26/11",
+      "aime26/29"
+    ],
+    "seed": 42,
+    "cap": 8192,
+    "accuracy_used": false,
+    "selection_rule": "fixed six quantile-midpoint prompt lengths; stable ID ties; before any new scoring"
+  },
+  "humaneval": {
+    "requests": 164,
+    "unique_ids": 164,
+    "prompt_min": 80,
+    "prompt_max": 460,
+    "calibration_ids": [
+      "humaneval/59",
+      "humaneval/139",
+      "humaneval/156",
+      "humaneval/100",
+      "humaneval/142",
+      "humaneval/127"
+    ],
+    "seed": 42,
+    "cap": 8192,
+    "accuracy_used": false,
+    "selection_rule": "fixed six quantile-midpoint prompt lengths; stable ID ties; before any new scoring"
+  }
+}
