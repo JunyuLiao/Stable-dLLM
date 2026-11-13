@@ -823,3 +823,15 @@ Shared adapter computes an unused V RMS reduction for mass/BLASST refreshes;
 selector math remains value-free, no Gaussian/value-mean PV, but this is real
 extra overhead included in timings and explicitly disclosed in IMPLEMENTATION.md.
 No post-freeze kernel optimization or hidden consumer change is applied.
+
+
+### 2026-11-13 13:56 UTC — All HumanEval generation complete; AIME started
+
+Nine HE panels1476requests complete, including four explicitly inherited
+controls/mass. Count-only snapshot attempt003/humaneval_generation_accounting/
+attempt001: no accuracy. Cgate closest calibration53.60% (ten points), full
+67.84%: clearly unmatched, retain without retuning. CumulativeD512 epsilon
+.6091247 calibration51.07% (nine points), full58.9074%.
+AIME90requests/arm now starts fresh correctedFULL dense; next PIECEWISE,
+all-kept, mass, and five independent count-calibrated methods. No correctness
+scoring started. Reservationheld; automatic15minH100checks persist.
