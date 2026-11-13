@@ -19,8 +19,8 @@ def main(base,out):
   if name=='zero_scale':nu[:]=0.
   if name=='ties_above_one':mx[:,0,:64]=1.;mx[:,1,:64]=2.
   s=SimpleNamespace(lm=lm.cuda(),mean=mu.cuda(),maximum=mx.cuda(),rank=32)
-  for method,tau in [('v2',.01),('v2',0.),('blasst',0.),('blasst',1.)]:
-   actual=k.online(s,nu.cuda(),mandatory.cuda(),tau,value=method=='v2').cpu();expected=r.select(lm,mu,mx,nu,mandatory,method,tau)
+  for method,tau in [('v2',.01),('v2',0.),('blasst',0.),('blasst',1.),('bound',.1)]:
+   actual=(k.cumulative(s,nu.cuda(),mandatory.cuda(),tau) if method=='bound' else k.online(s,nu.cuda(),mandatory.cuda(),tau,value=method=='v2')).cpu();expected=r.select(lm,mu,mx,nu,mandatory,method,tau)
    match=torch.equal(actual,expected);rec=dict(case=name,method=method,parameter=tau,exact=match)
    if not match:rec['different_tiles']=int((actual!=expected).sum())
    results.append(rec)

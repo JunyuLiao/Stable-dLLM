@@ -134,7 +134,8 @@ def cumulative(stats,nu,mandatory,epsilon):
     score=cost.amax(-1);score[:,mandatory]=math.inf;order=score.argsort(dim=-1,stable=True).to(torch.int32)
     u,jt,_=p.shape;keep=torch.empty((u,jt),device=p.device,dtype=torch.bool)
     _bound[(u,)](p,cost,order,mandatory,keep,jt,epsilon,num_warps=4)
-    bad=(~torch.isfinite(cost)).any((1,2));keep[bad]=True;stats.fallback_units=bad
+    bad=(~torch.isfinite(cost)).any((1,2))|(torch.isnan(stats.lm)|torch.isposinf(stats.lm)).any((1,2))|~torch.isfinite(nu)
+    keep[bad]=True;stats.fallback_units=bad
     return keep
 
 

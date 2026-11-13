@@ -21,6 +21,7 @@ class Runtime:
             self.call+=1;self.counts['N']+=1
             self.length,self.current_start,self.current_end=length,query_start,query_start+nquery
             self.counts['global_eligible']+=5*16*math.ceil(nquery/128)*math.ceil(length/64)
+            self.counts['global_mandatory']+=5*16*math.ceil(nquery/128)*(math.ceil((query_start+nquery)/64)-query_start//64)
             # LOCAL native window (-1023,+1023), valid context capped at sequence end.
             for a in range(0,nquery,128):
                 low=max(0,query_start+a-1023);high=min(length,query_start+min(nquery,a+128)+1023)
@@ -120,6 +121,8 @@ class Runtime:
         self.counts['global_kept']=kept if self.entries else self.counts['global_eligible']
         self.counts['local_kept']=self.counts['local_eligible'];self.counts['C']=self.canvas
         self.counts['global_skipped']=self.counts['global_eligible']-self.counts['global_kept']
+        self.counts['global_optional_eligible']=self.counts['global_eligible']-self.counts['global_mandatory']
+        self.counts['global_optional_kept']=self.counts['global_kept']-self.counts['global_mandatory']
         self.counts['global_kept_pairs']=kept_pairs if self.entries else self.counts['global_eligible_pairs']
         self.counts['committed_canvases']=self.counts['commit_forwards']
         fallback=[e['fallback_units'].sum()*(e['first']+e['history']+e['held']) for e in self.entries if 'fallback_units' in e]
@@ -135,6 +138,10 @@ class Runtime:
             vals=torch.stack(self.tensor_counts).sum(0).tolist()
             self.counts.update(dict(zip(['accepted','renoised','top1_flips'],map(int,vals))))
         result=dict(counts=dict(self.counts),allocation=dict(allocation),canvas_call_histogram=dict(Counter(self.canvas_calls+([self.call] if self.call else []))))
+        if self.entries:
+            lengths=[e['length'] for e in self.entries]
+            if self.arm=='blasst_cti_r4':result['lambda_range']=[math.exp(self.parameter)/max(lengths),math.exp(self.parameter)/min(lengths)]
+            if self.arm=='v2_cti_length_r4':result['threshold_range']=[self.parameter*256/max(lengths),self.parameter*256/min(lengths)]
         if gate_entries:result.update(gate_actual_risk_voting_rows=self.gate_voting_histogram,
             gate_weights=dict(min=float(weights[:,0].min()),max=float(weights[:,1].max()),mean_of_refresh_means=float(weights[:,2].mean())))
         return result
