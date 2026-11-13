@@ -8,9 +8,10 @@ from scripts import dg_fresh_campaign as c
 
 
 def code_quality(code,entry):
- result=dict(extracted=bool(code),syntax=False,entry_point=False,substantive=False,docstring_only=False,stub_only=False)
+ result=dict(extracted=bool(code),syntax=False,syntax_error=False,no_code=not bool(code),entry_point=False,substantive=False,docstring_only=False,stub_only=False)
+ if not code:return result
  try:tree=ast.parse(code)
- except SyntaxError:return result
+ except SyntaxError:result['syntax_error']=True;return result
  result['syntax']=True
  fn=next((n for n in ast.walk(tree) if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef)) and n.name==entry),None)
  if fn is None:return result
