@@ -4,6 +4,7 @@ from pathlib import Path
 from scripts import dg_fresh_rng_probe as probe
 
 def main(base,out):
+ os.environ.update(probe.environment(base.parent/'reservation/attempt001'));os.environ.pop('CUDA_VISIBLE_DEVICES',None)
  from experiments.diffusiongemma_fresh_20261113 import native,runtime
  from vllm.model_executor.models import diffusion_gemma as dg
  original_install=native.install;original_build=native.build;original_sampler=dg._compiled_sample_step
