@@ -74,9 +74,24 @@ def panel(root,arm,suite):
  forbidden=[n for n in sys.modules if n.startswith('experiments.') and not n.startswith('experiments.diffusiongemma_fresh_20261113')]
  assert not forbidden,('nonallowlisted sparse import',forbidden)
  write(leaf/'import_receipt.json',dict(integration=integration,project_modules=sorted(n for n in sys.modules if n.startswith(('experiments.','scripts.'))),sources=p['sources']))
+ diagnostic={'enabled':False,'seen':set(),'states':[]}
+ def snapshot(state,q,k,v,layer,scale):
+  if not diagnostic['enabled'] or layer!=5:return
+  event='first_canvas_call'+str(state.call) if state.canvas==1 and state.call<=5 else 'later_canvas' if state.canvas==2 and state.call==1 else None
+  for edge in (1024,4096,8192):
+   if k.shape[0]>=edge and 'cross'+str(edge) not in diagnostic['seen']:event='cross'+str(edge);break
+  if event is None or event in diagnostic['seen']:return
+  diagnostic['seen'].add(event);name=f'state{len(diagnostic["states"]):03}.pt';target=leaf/'private/diagnostics'/name;target.parent.mkdir(parents=True,exist_ok=True)
+  signature=(layer,k.shape[0],q.shape[0],state.current_start,state.current_end);entry=state.maps.get(signature)
+  torch.save(dict(q=q.detach().cpu(),k=k.detach().cpu(),v=v.detach().cpu(),scale=scale,
+    current_start=state.current_start,current_end=state.current_end,call=state.call,canvas=state.canvas,
+    weights=state.gate.weights(q.shape[0],q.device).detach().cpu(),held_mask=entry['keep'].detach().cpu() if entry else None),target)
+  diagnostic['states'].append(dict(event=event,layer=layer,length=k.shape[0],call=state.call,canvas=state.canvas,file=name))
+ rt.snapshot=snapshot
  def generate(row,seed,parameter,phase):
   rng=actual_seed(suite,row['id'],seed);random.seed(rng);np.random.seed(rng);torch.manual_seed(rng);torch.cuda.manual_seed_all(rng)
   rt.parameter=parameter;rt.reset(len(row['prompt_tokens']));native.STATE.update(active=True,calls=[]);before=captures[0]
+  diagnostic['enabled']=phase=='full' and row['id']==rows[0]['id'] and seed==42
   torch.cuda.reset_peak_memory_stats();start=time.time()
   response=llm.generate([{'prompt_token_ids':row['prompt_tokens']}],SamplingParams(max_tokens=8192,temperature=1.),use_tqdm=False)[0].outputs[0]
   torch.cuda.synchronize();seconds=time.time()-start;native.STATE['active']=False
@@ -91,6 +106,7 @@ def panel(root,arm,suite):
     output_sha256=hashlib.sha256(json.dumps(tokens).encode()).hexdigest(),T=len(tokens),finish_reason=response.finish_reason,cap=8192,
     instrumented_generation_seconds=seconds,peak_allocated_bytes=torch.cuda.max_memory_allocated(),captures_inside=captures[0]-before,
     protocol_sha256=sha(root/'protocol.json'),panel_protocol_sha256=sha(leaf/'protocol.json'),**metrics)
+  record['diagnostic_capture_enabled']=diagnostic['enabled']
   return record,dict(record,text=response.text,tokens=tokens)
  # Fixed unscored warmup; its duplicate qualifies same-arm native reproducibility.
  warm=rows[0];a,raw=generate(warm,42,0.,'warmup');b,raw=generate(warm,42,0.,'warmup')
@@ -123,6 +139,7 @@ def panel(root,arm,suite):
    state(root/'private/progress.json',dict(arm=arm,suite=suite,phase='full',shard=shard,completed_in_shard=sum(1 for _ in (d/'records.jsonl').open()),id=row['id'],seed=seed))
   write(d/'receipt.json',dict(status='complete',records_sha256=sha(d/'records.jsonl'),private_sha256=sha(d/'private/generation.private.jsonl'),config_sha256=sha(d/'config.json')))
   write(d/'final_complete.json',dict(status='complete',receipt_sha256=sha(d/'receipt.json')))
+ write(leaf/'diagnostic_capture_manifest.json',dict(states=diagnostic['states'],scope='first full request seed42, GLOBAL5 only; common-state/held diagnostic, not an accuracy-selected subset'))
  verify(root);write(leaf/'final_complete.json',dict(status='complete',requests=len(cells),panel_protocol_sha256=sha(leaf/'protocol.json'),calibration_sha256=sha(leaf/'calibration.json'),source_verified=True))
 
 if __name__=='__main__':
