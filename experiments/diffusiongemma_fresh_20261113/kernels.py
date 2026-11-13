@@ -190,5 +190,5 @@ def consume(q,k,v,keep,scale=1.,rows=16):
     _compact[(h*qb,)](keep,counts,indices,jt,tr.next_power_of_2(jt),num_warps=4)
     out=torch.empty_like(q)
     _consume[(h,tr.cdiv(n,rows))](q,k,v,counts,indices,out,n,length,h,hk,qb,jt,d,scale,
-        q.stride(0),q.stride(1),k.stride(0),k.stride(1),v.stride(0),v.stride(1),rows,num_warps=8)
+        q.stride(0),q.stride(1),k.stride(0),k.stride(1),v.stride(0),v.stride(1),rows,num_warps=8,num_stages=1)
     return out
