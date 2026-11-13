@@ -88,6 +88,12 @@ The adapter still gathers all visible KV on every call; physical sparse QK/PV
 does not imply proportional KV-read savings. Discovery computes an extra QK
 pass on refresh, plus Gaussian projection/projected PV or full D512 PV where
 specified. Sequential scan/ranking, allocations and launch gaps remain costs.
+The shared adapter also executes the V RMS reduction on mass-ranking and
+BLASST refreshes although those selectors do not use its result. They perform
+no Gaussian projection/value-mean PV, and their mathematical selection is
+value-free; that unnecessary shared reduction is still implementation overhead
+and is included in adapter/request measurements. It is not hidden in projected
+PV or full-PV counters. No optimization is applied after the final source freeze.
 No unmeasured TMA/WGMMA, prefix-projection cache or fusion benefit is claimed.
 
 ## Numerical runtime amendment

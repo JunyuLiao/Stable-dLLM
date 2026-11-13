@@ -779,3 +779,47 @@ fixed controls/mass panels may be explicitly inherited via hashed read-only
 symlinks; V2 recalibrates in new attempt. Final drift still retained, no
 accuracy-directed retuning. Reservationheld, automatic900shealth continues.
 See CALIBRATION_AMENDMENT_1304.json and scripts/dg_fresh_recovery.py.
+
+
+### 2026-11-13 13:07 UTC — Amended count-only campaign launched
+
+New finalroot attempt003/protocol.json 5b2a34bd, prepared95201f4b and bound
+57205004. All original selector/native/runtime sources remain byte-identical.
+Only count-search proposal logic changes through two reversible source edits;
+receipt generated before every panel. Seven prespecified two-sided log-grid
+points then up to three count-only interval refinements, no accuracy selection,
+no full-panel retuning. Reuse four already completed HE fixed controls/mass
+via read-only symlinks with explicit public SHA inventories and original root
+identity; old V2 miss remains separately preserved in attempt002. New V2 HE
+worker1021159, coordinator1021111/start84619922; post coordinator1021112 same
+starttick waits for all panels. Look up private identities before acting.
+PinnedPython3.12 launching/status parent also showed malloc-on-exit134 after
+successfully writing receipts/launching children, so the earlier defaultPython
+version is not established as cause. Both persistent coordinators and GPUworker
+verified alive; no failure marker. Auxiliary parent aborts are unresolved and
+recorded, no hidden generation restart. Reservation same held owner,900shealth.
+
+
+### 2026-11-13 13:22 UTC — V2 HumanEval complete, calibration repair validated by counts
+
+Amended count-only search tests tau .003 (1.30%), .022167 (13.65%), .163794
+(50.13%); stops in target after three six-prompt candidates. This directly
+shows the old one-sided search miss was avoidable, without accuracy selection.
+All164 unique full V2 HE requests complete; fullGLOBALsparsity58.73%, N8411,
+startedC1062, returnedT207936. Retain this final drift, no recalibration or
+claim of a matched48–52% full-panel comparison. BLASST-CTI HE active next.
+No official correctness scoring yet. All source/runtime/native invariants
+unchanged; persistentreservationheld and900shealthautomatic.
+
+
+### 2026-11-13 13:37 UTC — BLASST and length-V2 HumanEval complete
+
+BLASST log_kappa8 calibration50.35% (two candidates), full164requests52.36%.
+LengthV2 theta.99346356 calibration48.15% (ten candidates), full164requests
+54.2208%. Both completed normally, no final retuning/accuracy selection.
+Native C-gatedV2 active next. Persistent reservation and serial execution
+continue; final scoring/common-state/clean timing/audits/report still pending.
+Shared adapter computes an unused V RMS reduction for mass/BLASST refreshes;
+selector math remains value-free, no Gaussian/value-mean PV, but this is real
+extra overhead included in timings and explicitly disclosed in IMPLEMENTATION.md.
+No post-freeze kernel optimization or hidden consumer change is applied.
