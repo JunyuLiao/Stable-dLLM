@@ -130,7 +130,7 @@ def cumulative(stats,nu,mandatory,epsilon):
 
 
 def mass_rank(stats,mandatory):
-    p=(stats.lm-torch.logsumexp(stats.lm,1,keepdim=True)).exp();score=p.amax(-1)
+    p=(stats.lm-torch.logsumexp(stats.lm,1,keepdim=True)).exp().masked_fill(~torch.isfinite(stats.lm),0.);score=p.amax(-1)
     score[:,mandatory]=math.inf
     order=score.argsort(dim=-1,descending=True,stable=True);u,jt=order.shape
     target=min(jt,max(int(mandatory.sum()),math.floor(jt/2+.5)))

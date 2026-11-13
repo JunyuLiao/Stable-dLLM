@@ -10,7 +10,7 @@ GLOBAL=(5,11,17,23,29)
 
 class Runtime:
     def __init__(self,arm,parameter=0.):
-        self.arm,self.parameter=arm,parameter;self.gate=Gate();self.bank={};self.reset(0)
+        self.arm,self.parameter=arm,parameter;self.gate=Gate();self.bank={};self.snapshot=None;self.reset(0)
     def reset(self,prompt_length):
         self.prompt_length=prompt_length;self.call=0;self.canvas=0;self.phase=None;self.maps={};self.entries=[];self.counts=Counter();self.events=[];self.tensor_counts=[];self.gate.clear();self.canvas_calls=[]
     def before(self,phase,length,query_start,nquery):
@@ -43,6 +43,7 @@ class Runtime:
         assert impl.scale==1. and impl.logits_soft_cap in (None,0.,0)
         length=self.length;qb=math.ceil(n/128);jt=math.ceil(length/64);u=16*qb
         k,v=kernels.gather(cache,metadata.block_table[0],length,512)
+        if self.snapshot is not None:self.snapshot(self,q[:n],k,v,index,impl.scale)
         mapping=(torch.arange(jt,device=q.device)*64<self.current_end)&((torch.arange(jt,device=q.device)+1)*64>self.current_start)
         signature=(index,length,n,self.current_start,self.current_end)
         refresh=(self.call-1)%4==0 or signature not in self.maps
