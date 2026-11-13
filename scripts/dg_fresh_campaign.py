@@ -99,7 +99,8 @@ def panel(root,arm,suite):
   signature=(layer,k.shape[0],q.shape[0],state.current_start,state.current_end);entry=state.maps.get(signature)
   torch.save(dict(q=q.detach().cpu(),k=k.detach().cpu(),v=v.detach().cpu(),scale=scale,
     current_start=state.current_start,current_end=state.current_end,call=state.call,canvas=state.canvas,
-    weights=state.gate.weights(q.shape[0],q.device).detach().cpu(),held_mask=entry['keep'].detach().cpu() if entry else None),target)
+    weights=state.gate.weights(q.shape[0],q.device).detach().cpu(),held_mask=entry['keep'].detach().cpu() if entry else None,
+    current_is_refresh=(state.call-1)%4==0 or entry is None,mask_age=(state.call-1)%4),target)
   diagnostic['states'].append(dict(event=event,layer=layer,length=k.shape[0],call=state.call,canvas=state.canvas,file=name))
  rt.snapshot=snapshot
  def generate(row,seed,parameter,phase):

@@ -42,6 +42,7 @@ def main(root,out):
      match=torch.stack([masks[int(choice[i])][i] for i in range(u)]);exact=match.sum(-1)==targetcounts;nontrivial=exact&(targetcounts>mandatory.sum())&(targetcounts<jt)
      error,mass=metrics(match);naturalerror,naturalmass=metrics(masks[3]);selectedrows=valid&nontrivial[:,None]
      rec=dict(suite=suite,path_arm=arm,event=entry['event'],method=method,length=length,units=u,exact_units=int(exact.sum()),nontrivial_exact_units=int(nontrivial.sum()),
+        current_is_refresh=raw['current_is_refresh'],mask_age=raw['mask_age'],
         natural_kept=int(masks[3].sum()),mass_reference_kept=int(target.sum()),natural_error_mean=float(naturalerror[valid].mean()),natural_mass_mean=float(naturalmass[valid].mean()),
         reference_error_mean=float(targeterror[valid].mean()),reference_mass_mean=float(targetmass[valid].mean()))
      if selectedrows.any():rec.update(matched_error=float(error[selectedrows].mean()),matched_reference_error=float(targeterror[selectedrows].mean()),matched_error_p95=float(error[selectedrows].quantile(.95)),matched_error_max=float(error[selectedrows].max()),matched_mass=float(mass[selectedrows].mean()),matched_reference_mass=float(targetmass[selectedrows].mean()),matched_iou=float(((match&target).sum(-1)[nontrivial]/(match|target).sum(-1)[nontrivial]).float().mean()))
