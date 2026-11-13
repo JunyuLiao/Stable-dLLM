@@ -1,7 +1,7 @@
 """Fresh source-bound, count-only calibrated native panels. No old sparse imports."""
 import os
 os.environ.update(VLLM_USE_V2_MODEL_RUNNER='1',VLLM_ENABLE_V1_MULTIPROCESSING='0',VLLM_WORKER_MULTIPROC_METHOD='fork',TOKENIZERS_PARALLELISM='false')
-import argparse,datetime,hashlib,json,math,random,sys,time,subprocess
+import argparse,datetime,hashlib,json,math,random,sys,time,subprocess,importlib.metadata
 from pathlib import Path
 import numpy as np
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
@@ -47,8 +47,19 @@ def prepare(root,development,decision):
    st=f.stat();model[f.name]=dict(sha256=sha(f),stat=[st.st_size,st.st_mtime_ns])
  inputs={s:sha(POOLS/s/(s+'_generation_manifest.json')) for s in ('aime26','humaneval')}
  manifests=read(development/'development_manifest.json')
+ import torch
+ bank_hashes={}
+ for layer in (5,11,17,23,29):
+  generator=torch.Generator(device='cpu').manual_seed(1729+layer)
+  bank=torch.randn((2,512,32),generator=generator)/math.sqrt(32)
+  bank_hashes[str(layer)]=hashlib.sha256(bank.numpy().tobytes()).hexdigest()
+ packages={name:importlib.metadata.version(name) for name in ('torch','vllm','triton','transformers')}
+ site=Path(__import__('importlib.util',fromlist=['find_spec']).find_spec('vllm').origin).parent
+ upstream_files=['model_executor/models/diffusion_gemma.py','model_executor/models/gemma4.py','v1/attention/backends/flash_attn.py','vllm_flash_attn/cute/interface.py','vllm_flash_attn/cute/flash_fwd_sm90.py']
  write(root/'protocol.json',dict(status='frozen_before_calibration',source_commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),sources=sources(),
-    model_revision=MODEL.name,model_files=model,inputs=inputs,scorers={s:sha(ROOT/'scripts'/f) for s,f in [('aime26','v31_official.py'),('humaneval','v27_humaneval.py')]},
+    model_revision=MODEL.name,model_files=model,inputs=inputs,packages=packages,upstream_sources={name:sha(site/name) for name in upstream_files},
+    gaussian_bank_sha256=bank_hashes,bank_construction='CPU torch.Generator seed1729+layer, shape[2,512,32], float32 Normal(0,1)/sqrt32; copied to device; sampler RNG untouched',
+    scorers={s:sha(ROOT/'scripts'/f) for s,f in [('aime26','v31_official.py'),('humaneval','v27_humaneval.py')]},
     reservation=str((development.parent/'reservation/attempt001').relative_to(ROOT)),development=str(development.relative_to(ROOT)),qualified_decision_sha256=sha(decision),
     arms=ARMS,expected_full_requests=2286,cap=8192,thinking=True,canvas=256,Q=128,KV=64,global_layers=[5,11,17,23,29],dimension=512,
     numerical_runtime=dict(mode_sparse='PIECEWISE',dense_full='FULL',compiler_backend='eager',custom_ops=['all'],
