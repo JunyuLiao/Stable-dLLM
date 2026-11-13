@@ -23,7 +23,8 @@ def main(base,out):
   if native.STATE.get('active') and not bool(args[8][args[1]][0]):
    record=dict(repeat=repeat[0],step=int(args[7][args[1]][0]),rng_before=digest(torch.cuda.get_rng_state()),
       input_canvas=digest(args[5][args[1]]),logits=digest(args[0]))
-   torch.save(dict(logits=args[0].detach().cpu(),canvas=args[5][args[1]].detach().cpu(),rng=torch.cuda.get_rng_state().cpu()),out/'private'/f'r{repeat[0]}_step{len(traces):03}.pt')
+   if record['step']==0:
+    torch.save(dict(logits=args[0].detach().cpu(),canvas=args[5][args[1]].detach().cpu(),rng=torch.cuda.get_rng_state().cpu()),out/'private'/f'r{repeat[0]}_step{len(traces):03}.pt')
   result=sample(*args,**kwargs)
   if record is not None:
    record.update(rng_after=digest(torch.cuda.get_rng_state()),output_canvas=digest(args[5][args[1]]),scaled_logits=digest(result))
