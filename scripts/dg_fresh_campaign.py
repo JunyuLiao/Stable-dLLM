@@ -106,9 +106,10 @@ def panel(root,arm,suite):
   rng=actual_seed(suite,row['id'],seed);random.seed(rng);np.random.seed(rng);torch.manual_seed(rng);torch.cuda.manual_seed_all(rng)
   rt.parameter=parameter;rt.reset(len(row['prompt_tokens']));native.STATE.update(active=True,calls=[]);before=captures[0]
   diagnostic['enabled']=phase=='full' and row['id']==rows[0]['id'] and seed==42
-  torch.cuda.reset_peak_memory_stats();start=time.time()
+  torch.cuda.reset_peak_memory_stats();gpu_start=torch.cuda.Event(enable_timing=True);gpu_end=torch.cuda.Event(enable_timing=True)
+  gpu_start.record();start=time.time()
   response=llm.generate([{'prompt_token_ids':row['prompt_tokens']}],SamplingParams(max_tokens=8192,temperature=1.),use_tqdm=False)[0].outputs[0]
-  torch.cuda.synchronize();seconds=time.time()-start;native.STATE['active']=False
+  gpu_end.record();torch.cuda.synchronize();seconds=time.time()-start;native.STATE['active']=False
   metrics=rt.finish();counts=metrics['counts'];assert counts['N']==sum(int(k)*v for k,v in metrics['canvas_call_histogram'].items())
   assert counts['C']==sum(metrics['canvas_call_histogram'].values())
   for prefix in ['layer/','head/','qblock/','phase/','length/','position/','support/']:
@@ -118,7 +119,9 @@ def panel(root,arm,suite):
   tokens=list(response.token_ids);record=dict(id=row['id'],seed=seed,rng_seed=rng,arm=arm,suite=suite,phase=phase,parameter=parameter,
     prompt_sha256=hashlib.sha256(json.dumps(row['prompt_tokens']).encode()).hexdigest(),prompt_tokens=len(row['prompt_tokens']),
     output_sha256=hashlib.sha256(json.dumps(tokens).encode()).hexdigest(),T=len(tokens),finish_reason=response.finish_reason,cap=8192,
-    instrumented_generation_seconds=seconds,peak_allocated_bytes=torch.cuda.max_memory_allocated(),captures_inside=captures[0]-before,
+    instrumented_generation_seconds=seconds,cuda_request_span_seconds=gpu_start.elapsed_time(gpu_end)/1000,
+    gpu_span_definition='CUDA event request span includes scheduling gaps; not GPU busy time or isolated denoising span',
+    peak_allocated_bytes=torch.cuda.max_memory_allocated(),captures_inside=captures[0]-before,
     protocol_sha256=sha(root/'protocol.json'),panel_protocol_sha256=sha(leaf/'protocol.json'),**metrics)
   record['diagnostic_capture_enabled']=diagnostic['enabled']
   return record,dict(record,text=response.text,tokens=tokens)
