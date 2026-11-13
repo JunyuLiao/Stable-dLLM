@@ -45,7 +45,7 @@ def main(root,out):
             exact=exact.view(4,qb*128,512)[:,:n].transpose(0,1)
             diff=result-exact;rel=float(diff.norm()/exact.norm());tails=diff.norm(dim=-1)/exact.norm(dim=-1).clamp_min(1e-8)
             assert rel<.004,('consumer gate',case,rel)
-            append(dict(case=case,consumer='upstream_fa4_D512',allkept=allkept,relative_l2=rel,row_p95=float(tails.quantile(.95)),row_max=float(tails.max())))
+            append(dict(case=case,consumer='fresh_triton_D512_common_softmax',allkept=allkept,relative_l2=rel,row_p95=float(tails.quantile(.95)),row_max=float(tails.max())))
     # Scalar constructed cases directly exercise discrete equality/no-support.
     from types import SimpleNamespace
     for loglambda in [-1.,0.,1.]:

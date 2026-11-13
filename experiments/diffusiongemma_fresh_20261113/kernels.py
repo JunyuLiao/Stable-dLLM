@@ -146,7 +146,7 @@ def _compact(KEEP,COUNTS,INDICES,J:tl.constexpr,B:tl.constexpr):
     tl.store(INDICES+u*J+offsets,j,live);tl.store(COUNTS+u,tl.sum(live.to(tl.int32),0))
 
 
-def consume(q,k,v,keep,scale=1.):
+def consume_fa4(q,k,v,keep,scale=1.):
     from vllm.vllm_flash_attn.cute.interface import flash_attn_func
     from vllm.vllm_flash_attn.cute.block_sparsity import BlockSparseTensorsTorch
     # keep [H*Qblocks,J], physical masks remain per-query-head.
@@ -157,3 +157,38 @@ def consume(q,k,v,keep,scale=1.):
     sparse=BlockSparseTensorsTorch(counts,indices,torch.zeros_like(counts),torch.zeros_like(indices),block_size=(128,64))
     return flash_attn_func(q[None],k[None],v[None],softmax_scale=scale,causal=False,
                            pack_gqa=False,block_sparse_tensors=sparse)[0]
+
+
+@tr.jit
+def _consume(Q,K,V,CNT,IDX,OUT,N:tl.constexpr,L:tl.constexpr,H:tl.constexpr,HK:tl.constexpr,
+             QB:tl.constexpr,JT:tl.constexpr,D:tl.constexpr,SCALE:tl.constexpr,
+             QS0:tl.constexpr,QS1:tl.constexpr,KS0:tl.constexpr,KS1:tl.constexpr,
+             VS0:tl.constexpr,VS1:tl.constexpr,ROWS:tl.constexpr):
+    head=tl.program_id(0);block=tl.program_id(1);row=block*ROWS+tl.arange(0,ROWS);d=tl.arange(0,D)
+    q=tl.load(Q+row[:,None]*QS0+head*QS1+d[None,:],row[:,None]<N,0.)
+    unit=head*QB+(block*ROWS)//128;count=tl.load(CNT+unit)
+    maximum=tl.full((ROWS,),-float('inf'),tl.float32);denom=tl.full((ROWS,),0.,tl.float32)
+    accum=tl.full((ROWS,D),0.,tl.float32);col=tl.arange(0,64)
+    for index in range(count):
+        j=tl.load(IDX+unit*JT+index);pos=j*64+col
+        key=tl.load(K+pos[None,:]*KS0+(head//(H//HK))*KS1+d[:,None],pos[None,:]<L,0.)
+        scores=tl.dot(q,key)*SCALE
+        scores=tl.where((row[:,None]<N)&(pos[None,:]<L),scores,-float('inf'))
+        newmax=tl.maximum(maximum,tl.max(scores,1));safe=tl.where(newmax>-float('inf'),newmax,0.)
+        correction=libdevice.exp(maximum-safe);p=libdevice.exp(scores-safe[:,None])
+        value=tl.load(V+pos[:,None]*VS0+(head//(H//HK))*VS1+d[None,:],pos[:,None]<L,0.)
+        accum=accum*correction[:,None]+tl.dot(p.to(value.dtype),value)
+        denom=denom*correction+tl.sum(p,1);maximum=newmax
+    result=accum/tl.maximum(denom,1.e-30)[:,None]
+    tl.store(OUT+(row[:,None]*H+head)*D+d[None,:],result,row[:,None]<N)
+
+
+def consume(q,k,v,keep,scale=1.,rows=16):
+    n,h,d=q.shape;length,hk=k.shape[:2];qb=tr.cdiv(n,128);jt=keep.shape[1]
+    counts=torch.empty((h*qb,),device=q.device,dtype=torch.int32)
+    indices=torch.zeros((h*qb,jt),device=q.device,dtype=torch.int32)
+    _compact[(h*qb,)](keep,counts,indices,jt,tr.next_power_of_2(jt),num_warps=4)
+    out=torch.empty_like(q)
+    _consume[(h,tr.cdiv(n,rows))](q,k,v,counts,indices,out,n,length,h,hk,qb,jt,d,scale,
+        q.stride(0),q.stride(1),k.stride(0),k.stride(1),v.stride(0),v.stride(1),rows,num_warps=8)
+    return out
