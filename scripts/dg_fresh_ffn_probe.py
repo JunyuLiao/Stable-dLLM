@@ -8,11 +8,14 @@ def main(base,out):
  import torch
  from experiments.diffusiongemma_fresh_20261113 import native
  from vllm.model_executor.models import gemma4
- original_install=native.install;seen=set()
+ original_install=native.install;original_build=native.build;seen=set()
+ eager=os.environ.get('DG_FRESH_FFN_EAGER')=='1'
+ if eager:
+  native.build=lambda *args,**kwargs:original_build(*args,**kwargs,eager_diagnostic=True)
  def digest(t):return hashlib.sha256(t.detach().contiguous().cpu().view(torch.uint8).numpy().tobytes()).hexdigest()
  def install(*args,**kwargs):
   receipt=original_install(*args,**kwargs)
-  (out/'ffn_binding.json').write_text(json.dumps(dict(status='frozen_before_model_load',source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),sampler_changes=False,python_hash_seed=os.environ.get('PYTHONHASHSEED')),indent=2)+'\n')
+  (out/'ffn_binding.json').write_text(json.dumps(dict(status='frozen_before_model_load',source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),sampler_changes=False,python_hash_seed=os.environ.get('PYTHONHASHSEED'),eager_diagnostic=eager,final_runtime=False),indent=2)+'\n')
   original=gemma4.Gemma4DecoderLayer.forward
   def forward(self,*args,**kwargs):
    active=native.STATE.get('active') and self.layer_idx==0;phase=native.STATE['phase'];key=(id(native.STATE['calls']),phase)
