@@ -1,0 +1,31 @@
+{
+  "accuracy_used": false,
+  "full_retry": false,
+  "trials": [
+    {
+      "candidate": 0,
+      "parameter": 6.0,
+      "log_parameter": 6.0,
+      "eligible": 1688320,
+      "kept": 1332563,
+      "sparsity": 0.21071657031842306
+    },
+    {
+      "candidate": 1,
+      "parameter": 8.0,
+      "log_parameter": 8.0,
+      "eligible": 750720,
+      "kept": 372752,
+      "sparsity": 0.5034739982949701
+    }
+  ],
+  "chosen": {
+    "candidate": 1,
+    "parameter": 8.0,
+    "log_parameter": 8.0,
+    "eligible": 750720,
+    "kept": 372752,
+    "sparsity": 0.5034739982949701
+  },
+  "selection": "closest pooled GLOBAL actual sparsity, mandatory included"
+}

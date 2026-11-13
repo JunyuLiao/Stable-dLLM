@@ -1,0 +1,43 @@
+{
+  "status": "user_requested_pause",
+  "utc": "2026-11-13T16:25:04.897494+00:00",
+  "reason": "User requested stop and free resource; resume only after new instruction",
+  "signals": [
+    {
+      "role": "generation_coordinator",
+      "pid": 1021111,
+      "start_ticks": 84619922,
+      "signal": "SIGTERM"
+    },
+    {
+      "role": "post_coordinator",
+      "pid": 1029736,
+      "start_ticks": 85082297,
+      "signal": "SIGTERM"
+    },
+    {
+      "role": "superseded_coordinator",
+      "pid": 1040320,
+      "start_ticks": 85794871,
+      "signal": "SIGTERM"
+    },
+    {
+      "role": "active_generation_worker",
+      "pid": 1037564,
+      "start_ticks": 85679278,
+      "suite": "aime26",
+      "arm": "v2_cti_cgate_r4",
+      "signal": "SIGTERM"
+    }
+  ],
+  "active_worker_at_stop": {
+    "suite": "aime26",
+    "arm": "v2_cti_cgate_r4",
+    "pid": 1037564,
+    "start_ticks": 85679278,
+    "started_utc": "2026-11-13T16:03:45.630453+00:00"
+  },
+  "source_protocol_unchanged": true,
+  "no_next_arm_authorized": true,
+  "official_scoring_not_started": true
+}

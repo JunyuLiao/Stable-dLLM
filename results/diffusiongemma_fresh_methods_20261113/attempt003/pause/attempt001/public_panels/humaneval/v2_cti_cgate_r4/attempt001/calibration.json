@@ -1,0 +1,95 @@
+{
+  "accuracy_used": false,
+  "full_retry": false,
+  "trials": [
+    {
+      "candidate": 0,
+      "parameter": 0.010000000000000004,
+      "log_parameter": -4.605170185988091,
+      "eligible": 584640,
+      "kept": 577549,
+      "sparsity": 0.012128831417624553
+    },
+    {
+      "candidate": 1,
+      "parameter": 0.07389056098930653,
+      "log_parameter": -2.605170185988091,
+      "eligible": 1267040,
+      "kept": 1016518,
+      "sparsity": 0.19772225028412682
+    },
+    {
+      "candidate": 2,
+      "parameter": 0.5459815003314427,
+      "log_parameter": -0.6051701859880909,
+      "eligible": 579680,
+      "kept": 351279,
+      "sparsity": 0.3940122136351091
+    },
+    {
+      "candidate": 3,
+      "parameter": 4.034287934927353,
+      "log_parameter": 1.394829814011909,
+      "eligible": 2168160,
+      "kept": 639574,
+      "sparsity": 0.705015312523061
+    },
+    {
+      "candidate": 4,
+      "parameter": 0.0013533528323661276,
+      "log_parameter": -6.605170185988091,
+      "eligible": 955520,
+      "kept": 952466,
+      "sparsity": 0.003196165438714038
+    },
+    {
+      "candidate": 5,
+      "parameter": 0.00018315638888734205,
+      "log_parameter": -8.60517018598809,
+      "eligible": 1009920,
+      "kept": 1009738,
+      "sparsity": 0.0001802122940430806
+    },
+    {
+      "candidate": 6,
+      "parameter": 2.478752176666362e-05,
+      "log_parameter": -10.60517018598809,
+      "eligible": 835520,
+      "kept": 835520,
+      "sparsity": 0.0
+    },
+    {
+      "candidate": 7,
+      "parameter": 1.4841315910257666,
+      "log_parameter": 0.3948298140119091,
+      "eligible": 977280,
+      "kept": 372519,
+      "sparsity": 0.6188206041257367
+    },
+    {
+      "candidate": 8,
+      "parameter": 0.9001713130052186,
+      "log_parameter": -0.10517018598809091,
+      "eligible": 868960,
+      "kept": 403226,
+      "sparsity": 0.5359671331246547
+    },
+    {
+      "candidate": 9,
+      "parameter": 0.7010541234668789,
+      "log_parameter": -0.3551701859880909,
+      "eligible": 670560,
+      "kept": 363489,
+      "sparsity": 0.45793217609162495
+    }
+  ],
+  "chosen": {
+    "candidate": 8,
+    "parameter": 0.9001713130052186,
+    "log_parameter": -0.10517018598809091,
+    "eligible": 868960,
+    "kept": 403226,
+    "sparsity": 0.5359671331246547
+  },
+  "selection": "closest pooled GLOBAL actual sparsity, mandatory included"
+}

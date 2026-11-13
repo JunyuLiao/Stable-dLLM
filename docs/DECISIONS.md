@@ -4805,3 +4805,18 @@ no speedup/noninferiorityclaim. Resource release receipt will close this entry.
 2026-11-11 10:28UTC resource closure for online-value investigation: tested
 reservation release verified DEFAULT/0MiB/noGPUclients; publication/attempt001/
 resource_release.json. Main-agent CPU scientific review pending.
+
+## 2026-11-13 16:27 UTC — User pauses fresh Gemma and releases resource
+
+Explicit user stop/free instruction supersedes holding the H100 through final
+report. Positive PID/start-time/command checks preceded SIGTERM to all4task
+coordinators/workers; no other workload targeted. Tested reservation release
+restored DEFAULT,0MiB,noGPUprocesses,lockavailable. Saved2166/2286primary
+requests,16completepanels,C-gateAIME60/90partial,cumulativeAIMEunstarted.
+No official accuracy scored. All partial/private evidence and frozen thresholds
+preserved;646sanitized snapshot files,816historical and492priornew-scope
+hashes verified. RESUME.md and pause/attempt001 contain source/missing-cell/
+shard/hash/release receipts. Resume only after explicit instruction, in new
+reservation/immutable continuation with numeric replay; do not append old
+partial runs or change their hashes. This is a user pause, not a completed
+campaign or automatic worker failure.

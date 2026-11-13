@@ -1,3 +1,22 @@
+## 2026-11-13 16:27 UTC — USER PAUSED; H100 FREED
+
+User requested stop/free resource and will explicitly request continuation.
+All fresh Gemma workers/coordinators stopped. Reservation released16:25:20UTC;
+DEFAULT compute mode,0MiB,noGPUprocesses,UUID lock available. Do not relaunch.
+
+Saved2166/2286primaryrequests: all9HumanEval+7AIMEpanels complete; C-gateAIME
+60/90partial (frozen tau.0948773584); cumulativeAIME unstarted.120requests
+remain. Superseded V2 HE164panel preserved separately. No official benchmark
+accuracy scored yet; canonical token-preserving scoring qualification passed.
+Source/protocol, public/private record joins and816historical+492preserved
+filehashes verified. Resume snapshot has646byte-identical sanitized copies.
+
+Authoritative resume: `results/diffusiongemma_fresh_methods_20261113/RESUME.md`.
+Exact missing cells/calibrations/hashes: attempt003/pause/attempt001/. New
+reservation/immutable continuation/replay gates required; old released lease
+and partial attempts must not be overwritten. Main-agent review/report and
+all remaining generation/postprocessing await explicit continuation.
+
 ## 2026-11-11 — Online-value investigation: completed panels and bounded diagnostics
 
 Worker source through641029e0; frozen protocol and fullpanel choices committed

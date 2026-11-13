@@ -488,25 +488,25 @@ The main agent will review and independently analyze the worker's results.
 ## 12. Mutable worker status and hand-back log
 
 ```text
-Last updated UTC: 2026-11-13 (handoff preparation)
-Status: ready for worker pickup; no implementation or GPU execution started
-Worker identity: pending
-Branch / initial verified HEAD: multi-models / 7e254312
-User decisions: fresh sparse code; validated infrastructure allowed; uniform r4/no sticky/no carry
-Study root: results/diffusiongemma_fresh_methods_20261113/
-Model revision: f7f5b7f5fa82ffc52addd066915886d497f5517b
-GLOBAL dimension / canvas: D512 / 256 tokens
-Frozen spec / new source binding / allowlist manifest: pending
-Native runtime / upstream FA4 / model/tokenizer/scorer identity: pending verification
-Reservation / owner / GPU UUID / health-log path: none acquired by preparing agent
-Current worker process and start identity: none launched by preparing agent
-CPU/CUDA/native/all-kept qualification: pending
-Kernel optimization comparison and selected schedule: pending
-Calibration choices and actual sparsity: pending
-Completed / failed / pending panels: all 9 arms x 2 tasks pending
-Report / scored records / physical-work tables: pending
-Audits / completion marker / release receipt: pending
-Main-agent review requested: after worker completion
+Last updated UTC: 2026-11-13 16:27
+Status: USER PAUSED; all workers/coordinators stopped; H100 released
+Branch: multi-models
+Frozen generation root: attempt003, protocol5b2a34bd; qualified original sources unchanged
+Primary completed panels:16 (all9HE +7AIME)
+Primary partial: AIME native C-gated V2,60/90; five complete shards +3 records in shard005
+Primary unstarted: AIME cumulativeD512,0/90 and calibration pending
+Primary saved requests:2166/2286;120 remain
+Additional superseded result: attempt002 V2 HE164requests, preserved separately, not scored
+Official benchmark accuracy: not started; canonical decoding qualification passed1476HE outputs
+C-gate AIME frozen tau:.0948773583635853,calibration53.0105%,ten6prompt candidates
+Reservation: reservation/attempt001 RELEASED16:25:20UTC; DEFAULT/0MiB/noGPUprocesses
+All task coordinators, computational worker, keeper and MPS gone; advisory lock available
+Resume entrypoint: RESUME.md; pause/attempt001/panel_resume_manifest.json has exact missing cells
+Source/public/private hashes: saved and verified;816historical+492new-preserved files exact
+Canonical scoring: required *_canonical wrappers; vLLM display strips channel markers
+Resume: only after explicit user instruction; new reservation + immutable continuation + replay gates
+Do not run old coordinator in-place, overwrite partial shards, change old lease or retune from accuracy
+Main-agent final review, postprocessing, report and new-task release remain pending continuation
 ```
 
 Append dated progress, protocol amendments and final hand-back below. Include
@@ -930,3 +930,32 @@ source-ID gold join and portable regular-file copies. Commit before executing.
 Official scoring, strict request timing, common-state/adapter diagnostics,
 independent rescoring/audits, superseded V2 canonical scoring, publication,
 final report and verified release all remain required; do not end/release yet.
+
+
+### 2026-11-13 16:25–16:27 UTC — User pause and verified resource release
+
+User explicitly requested stop/free resource and said continuation will be
+requested later. This overrides prior hold-through-report instruction. Sent
+SIGTERM only to live-verified generation coordinator1021111, canonical post
+coordinator1029736, deferred scorer1040320 and active C-gate worker1037564.
+All exited; no SIGKILL used. Released tested UUID lease: original DEFAULT mode
+restored, no GPUprocesses,0MiB,0%utilization, lock available, ownedkeeper/MPS
+also gone. Release receipt reservation/attempt001/released.json; sanitized
+verification attempt003/pause/attempt001/resource_release_verification.json.
+
+Checkpoint:16completepanels, onepartial(CgateAIME60/90), oneunstarted
+(cumulativeAIME0/90),2166/2286primarygenerations saved;120remain. All records
+parse, uniqueplannedIDs/seeds, public/private fields/counts match; fiveCgate
+shardscomplete and three records inpartialshard005, no fabricatedcompletion.
+Frozen Cgate calibration retained. Official scoring has not started. Extra
+supersededHEV2164panel remains separate. All816protectedhistorical and492
+new-development/supersededpublichashes unchanged.646public sanitized files
+were copied byte-identically into pause snapshot, with source inventories;
+private payloads/tensors/inputs remain ignored and intact.
+
+RESUME.md is the authoritative next-worker instruction. Current helpers refuse
+the released lease; continuing requires a new reservation, immutable binding
+and native/all-kept replay under the new MPS owner, then only120missing cells,
+with original per-record/shard provenance retained. Do not silently rewrite
+root hashes or append old partial attempts. Canonical decoding is mandatory
+for all official scoring/code diagnostics. No automatic process remains.

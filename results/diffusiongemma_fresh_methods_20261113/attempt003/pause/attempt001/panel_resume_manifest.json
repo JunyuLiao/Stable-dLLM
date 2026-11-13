@@ -1,0 +1,2291 @@
+[
+  {
+    "suite": "humaneval",
+    "arm": "dense_full_native_fix51994",
+    "status": "complete",
+    "requests": 164,
+    "expected": 164,
+    "missing": [],
+    "shards": [
+      {
+        "shard": 0,
+        "requests": 21,
+        "complete": true,
+        "records_sha256": "c82adc01be5196dd9e29fe318c5b64e390665b1b8e1d7cefce7830c619a3c12a"
+      },
+      {
+        "shard": 1,
+        "requests": 21,
+        "complete": true,
+        "records_sha256": "1550e8130b77a8da5e7102512a68d0a723b0186aad7951e3c5363e10790883b5"
+      },
+      {
+        "shard": 2,
+        "requests": 21,
+        "complete": true,
+        "records_sha256": "d7d1fc1493152c7c33498f295c61f74ed864f28d318c53968645713cf0918926"
+      },
+      {
+        "shard": 3,
+        "requests": 21,
+        "complete": true,
+        "records_sha256": "1285738f6ceb81aa3effdefda861753955a34050a05bf638444e0b7effcf1e34"
+      },
+      {
+        "shard": 4,
+        "requests": 20,
+        "complete": true,
+        "records_sha256": "6ab6cb2c26bd790576b4c7eff3173ea62f7c203124468f9f6842b9afe58e201b"
+      },
+      {
+        "shard": 5,
+        "requests": 20,
+        "complete": true,
+        "records_sha256": "b44e3171fb7f952b22389a67d5dbb3abb45097ed9b5f5828941a1a4e73a5f7fb"
+      },
+      {
+        "shard": 6,
+        "requests": 20,
+        "complete": true,
+        "records_sha256": "496b07241e7e865cd724c963ccf5eca6745277eb95d3b71afb8d47ff455d43f8"
+      },
+      {
+        "shard": 7,
+        "requests": 20,
+        "complete": true,
+        "records_sha256": "af96fb6e57e514bf13992cb3115de1b773beaa704e5991bb9408ba1dea340a56"
+      }
+    ],
+    "frozen_calibration": {
+      "accuracy_used": false,
+      "full_retry": false,
+      "trials": [],
+      "chosen": {
+        "parameter": 0.0,
+        "sparsity": null
+      },
+      "selection": "closest pooled GLOBAL actual sparsity, mandatory included"
+    },
+    "calibration_sha256": "17b76c5cc0395e081dd6f1bf9bb82f71c47cf21382fb5d699d043cbca698f0ae"
+  },
+  {
+    "suite": "humaneval",
+    "arm": "dense_piecewise_native",
+    "status": "complete",
+    "requests": 164,
+    "expected": 164,
+    "missing": [],
+    "shards": [
+      {
+        "shard": 0,
+        "requests": 21,
+        "complete": true,
+        "records_sha256": "e90ac696b7a75af999da026a170ca553a76a3734588d31c65c3cfe7086681d8a"
+      },
+      {
+        "shard": 1,
+        "requests": 21,
+        "complete": true,
+        "records_sha256": "fe1a9857af1535000f299941a6518d1f3c80e99893969d476e9afecac8f5176c"
+      },
+      {
+        "shard": 2,
+        "requests": 21,
+        "complete": true,
+        "records_sha256": "8d7370d3c0f556e4dccb648c43d900b2abb2a3f7057b1eabccdb1f5bfd409bec"
+      },
+      {
+        "shard": 3,
+        "requests": 21,
+        "complete": true,
+        "records_sha256": "a4e5d6a507d8b39165d10b9a4b443acb28d942a5e244dfe53c6a4a720f0dd56e"
+      },
+      {
+        "shard": 4,
+        "requests": 20,
+        "complete": true,
+        "records_sha256": "207b49c42da40aea804357679aac5bc711ba3d580da1c45f40ef8acedf19d56f"
+      },
+      {
+        "shard": 5,
+        "requests": 20,
+        "complete": true,
+        "records_sha256": "78fde1cd9836bf708f1ed82e5b4c6ab010384fa82bbe2e6fe4a60675f0f7ca06"
+      },
+      {
+        "shard": 6,
+        "requests": 20,
+        "complete": true,
+        "records_sha256": "45dcd65c7ada1b3e9fd20ff4a45cc4b6104f2a8aab8f884ecff84610d3bb561b"
+      },
+      {
+        "shard": 7,
+        "requests": 20,
+        "complete": true,
+        "records_sha256": "3ce453267b922de071c1e4523887195c614f8f9c72c34ffde1f6a4bc9eb5c97f"
+      }
+    ],
+    "frozen_calibration": {
+      "accuracy_used": false,
+      "full_retry": false,
+      "trials": [],
+      "chosen": {
+        "parameter": 0.0,
+        "sparsity": null
+      },
+      "selection": "closest pooled GLOBAL actual sparsity, mandatory included"
+    },
+    "calibration_sha256": "17b76c5cc0395e081dd6f1bf9bb82f71c47cf21382fb5d699d043cbca698f0ae"
+  },
+  {
+    "suite": "humaneval",
+    "arm": "allkept_global_sparse_consumer",
+    "status": "complete",
+    "requests": 164,
+    "expected": 164,
+    "missing": [],
+    "shards": [
+      {
+        "shard": 0,
+        "requests": 21,
+        "complete": true,
+        "records_sha256": "58d78efb2b1e7142cc29ebeb1c9601f306bb68ac969581842837b42eb9b441d4"
+      },
+      {
+        "shard": 1,
+        "requests": 21,
+        "complete": true,
+        "records_sha256": "fdc8cbfdb5fa52f1b4c12208fb2e026e3b5f13ca0c835029c268c25a3fc308f7"
+      },
+      {
+        "shard": 2,
+        "requests": 21,
+        "complete": true,
+        "records_sha256": "5d7e066f7e3a355228e632a057195700b186b27d99700a885401ea9a06b2fd4b"
+      },
+      {
+        "shard": 3,
+        "requests": 21,
+        "complete": true,
+        "records_sha256": "20f6791053a80b10b6320236b9e9898afa7b1372626dd72c52ce12ff27c5c5a4"
+      },
+      {
+        "shard": 4,
+        "requests": 20,
+        "complete": true,
+        "records_sha256": "a596f0c5ab3c8df91df5a740132ef27df4d142afb8ef78f55a1920761f281ac9"
+      },
+      {
+        "shard": 5,
+        "requests": 20,
+        "complete": true,
+        "records_sha256": "b76a68af1e577b2378570c0d3e9946bcbad8ca6228f6175e9af65e9475fea168"
+      },
+      {
+        "shard": 6,
+        "requests": 20,
+        "complete": true,
+        "records_sha256": "45143397b0512ca0abcf6706ca2c4059bfbc7e657f3a3afc139c150488813b99"
+      },
+      {
+        "shard": 7,
+        "requests": 20,
+        "complete": true,
+        "records_sha256": "5963eb5396faa31f6f8e4ce23d282ef5d3b24650f7dfd05f16502084a4087e4d"
+      }
+    ],
+    "frozen_calibration": {
+      "accuracy_used": false,
+      "full_retry": false,
+      "trials": [],
+      "chosen": {
+        "parameter": 0.0,
+        "sparsity": null
+      },
+      "selection": "closest pooled GLOBAL actual sparsity, mandatory included"
+    },
+    "calibration_sha256": "17b76c5cc0395e081dd6f1bf9bb82f71c47cf21382fb5d699d043cbca698f0ae"
+  },
+  {
+    "suite": "humaneval",
+    "arm": "mass_top_half_r4",
+    "status": "complete",
+    "requests": 164,
+    "expected": 164,
+    "missing": [],
+    "shards": [
+      {
+        "shard": 0,
+        "requests": 21,
+        "complete": true,
+        "records_sha256": "496fc0c0f3017b7fd70384067864bcd496855cc154b4de9d8033ce93982218b7"
+      },
+      {
+        "shard": 1,
+        "requests": 21,
+        "complete": true,
+        "records_sha256": "53d2734707468fd3b6c6384c46aece1453b3fbc7cb581f76f952eff21ba8e0a9"
+      },
+      {
+        "shard": 2,
+        "requests": 21,
+        "complete": true,
+        "records_sha256": "2e415e470a51bb3727dad67d4f651a44dee6e90ae9f44d06ce2925d60a94cb2b"
+      },
+      {
+        "shard": 3,
+        "requests": 21,
+        "complete": true,
+        "records_sha256": "7a69e8b909693babbc5a294652578d92309937cbd97195d53038e1694cc3ef46"
+      },
+      {
+        "shard": 4,
+        "requests": 20,
+        "complete": true,
+        "records_sha256": "4175269027466ca55fd93a4bfa17cdde0e563eafb276efb22695a3a0fefea289"
+      },
+      {
+        "shard": 5,
+        "requests": 20,
+        "complete": true,
+        "records_sha256": "1ac5ddc3c7f4ec32e62e3667c114c77ab9991fb4c53cb1d4d6ccebb141c27d98"
+      },
+      {
+        "shard": 6,
+        "requests": 20,
+        "complete": true,
+        "records_sha256": "4b3af116ab52ca3a2cd74d16f5e08d252b1925b92454024b644d72846382d14f"
+      },
+      {
+        "shard": 7,
+        "requests": 20,
+        "complete": true,
+        "records_sha256": "d39ad64c288d7cb48cca80c6d5012bf65ab0f9d3cb195affa71e1eadbb7d49e4"
+      }
+    ],
+    "frozen_calibration": {
+      "accuracy_used": false,
+      "full_retry": false,
+      "trials": [],
+      "chosen": {
+        "parameter": 0.0,
+        "sparsity": null
+      },
+      "selection": "closest pooled GLOBAL actual sparsity, mandatory included"
+    },
+    "calibration_sha256": "17b76c5cc0395e081dd6f1bf9bb82f71c47cf21382fb5d699d043cbca698f0ae"
+  },
+  {
+    "suite": "humaneval",
+    "arm": "v2_cti_r4",
+    "status": "complete",
+    "requests": 164,
+    "expected": 164,
+    "missing": [],
+    "shards": [
+      {
+        "shard": 0,
+        "requests": 21,
+        "complete": true,
+        "records_sha256": "371ab065a862692c2b2f35f98bfc150cfba080fdd036ac373b9dc500afd5e9dc"
+      },
+      {
+        "shard": 1,
+        "requests": 21,
+        "complete": true,
+        "records_sha256": "98727ba1119d509914fb35c3ac9df0e0ad972a9b4e6ec87842687edee944d991"
+      },
+      {
+        "shard": 2,
+        "requests": 21,
+        "complete": true,
+        "records_sha256": "1d1b05a4e182947c42ae74f4a20972d51b659e4b41c399ac97af18a4499d6d25"
+      },
+      {
+        "shard": 3,
+        "requests": 21,
+        "complete": true,
+        "records_sha256": "8ece8eb7d0ce7c400e73e2f0fd9b36bac410636b520ca23958158cc8ff37d171"
+      },
+      {
+        "shard": 4,
+        "requests": 20,
+        "complete": true,
+        "records_sha256": "5b6d688f5f2be341873f933226b6e9a256f6ea02e27df98c00186ea7b859aafd"
+      },
+      {
+        "shard": 5,
+        "requests": 20,
+        "complete": true,
+        "records_sha256": "6b93d6a3fd1caf874d7a1de69cfe8affddf71c0a6ea1801cdd00f9a648f06d3e"
+      },
+      {
+        "shard": 6,
+        "requests": 20,
+        "complete": true,
+        "records_sha256": "91ef95431e6a32c1a8aeaad99ff9d67aa7f432a9a5698cb21adaf48ab1f80dc5"
+      },
+      {
+        "shard": 7,
+        "requests": 20,
+        "complete": true,
+        "records_sha256": "dce9bf30cb5a9bdd14d095e4cff9a5019c655ae400876bdd61371e966dc85f70"
+      }
+    ],
+    "frozen_calibration": {
+      "accuracy_used": false,
+      "full_retry": false,
+      "trials": [
+        {
+          "candidate": 0,
+          "parameter": 0.002999999999999999,
+          "log_parameter": -5.809142990314028,
+          "eligible": 547680,
+          "kept": 540576,
+          "sparsity": 0.0129710780017529
+        },
+        {
+          "candidate": 1,
+          "parameter": 0.022167168296791943,
+          "log_parameter": -3.8091429903140277,
+          "eligible": 915360,
+          "kept": 790422,
+          "sparsity": 0.13649056109071844
+        },
+        {
+          "candidate": 2,
+          "parameter": 0.16379445009943266,
+          "log_parameter": -1.8091429903140277,
+          "eligible": 951520,
+          "kept": 474552,
+          "sparsity": 0.5012695476710947
+        }
+      ],
+      "chosen": {
+        "candidate": 2,
+        "parameter": 0.16379445009943266,
+        "log_parameter": -1.8091429903140277,
+        "eligible": 951520,
+        "kept": 474552,
+        "sparsity": 0.5012695476710947
+      },
+      "selection": "closest pooled GLOBAL actual sparsity, mandatory included"
+    },
+    "calibration_sha256": "c9ede8cbef6dad58026f574f666269a81bcd53c6fbad167946f45d225ff56b96"
+  },
+  {
+    "suite": "humaneval",
+    "arm": "blasst_cti_r4",
+    "status": "complete",
+    "requests": 164,
+    "expected": 164,
+    "missing": [],
+    "shards": [
+      {
+        "shard": 0,
+        "requests": 21,
+        "complete": true,
+        "records_sha256": "83b5638d71557b0baa2b87e8efa3ad362039c07dc0e85fe9081ee99b020fff66"
+      },
+      {
+        "shard": 1,
+        "requests": 21,
+        "complete": true,
+        "records_sha256": "7fd5133c61b8641f1f23c6b6a2b4aadec8379859e10fb85d3d10879242a7e106"
+      },
+      {
+        "shard": 2,
+        "requests": 21,
+        "complete": true,
+        "records_sha256": "58f10af4dc719cce62210732ab46289e47ecfb4c0d3aa83de1dc1819b46fbdaf"
+      },
+      {
+        "shard": 3,
+        "requests": 21,
+        "complete": true,
+        "records_sha256": "40de2b0e4d4b4fa142e135ceb373b8d19148780e863ee559454ea3cf5414c693"
+      },
+      {
+        "shard": 4,
+        "requests": 20,
+        "complete": true,
+        "records_sha256": "6e6b75c97c90963f2149fc9cf53344537703024b9c9d2cbdb21f22d6d4717290"
+      },
+      {
+        "shard": 5,
+        "requests": 20,
+        "complete": true,
+        "records_sha256": "7423333749624f5e376a7fd31c4c00e62c8b5f4a2ca5ec35f8e7f636d951b644"
+      },
+      {
+        "shard": 6,
+        "requests": 20,
+        "complete": true,
+        "records_sha256": "c0ba0f9fee80886f489e1e7bd7816d6bd397c949d0d90ce9698bc0cec9e2f36c"
+      },
+      {
+        "shard": 7,
+        "requests": 20,
+        "complete": true,
+        "records_sha256": "6d96e40e00cc11c1997ed7d6dba3d6a017a4327e308e2f293925d7e1bb6ffe6f"
+      }
+    ],
+    "frozen_calibration": {
+      "accuracy_used": false,
+      "full_retry": false,
+      "trials": [
+        {
+          "candidate": 0,
+          "parameter": 6.0,
+          "log_parameter": 6.0,
+          "eligible": 1688320,
+          "kept": 1332563,
+          "sparsity": 0.21071657031842306
+        },
+        {
+          "candidate": 1,
+          "parameter": 8.0,
+          "log_parameter": 8.0,
+          "eligible": 750720,
+          "kept": 372752,
+          "sparsity": 0.5034739982949701
+        }
+      ],
+      "chosen": {
+        "candidate": 1,
+        "parameter": 8.0,
+        "log_parameter": 8.0,
+        "eligible": 750720,
+        "kept": 372752,
+        "sparsity": 0.5034739982949701
+      },
+      "selection": "closest pooled GLOBAL actual sparsity, mandatory included"
+    },
+    "calibration_sha256": "2b8959c88f47a8034aae46be5456a3a08c607eca9b7f565b98a017229559a84e"
+  },
+  {
+    "suite": "humaneval",
+    "arm": "v2_cti_length_r4",
+    "status": "complete",
+    "requests": 164,
+    "expected": 164,
+    "missing": [],
+    "shards": [
+      {
+        "shard": 0,
+        "requests": 21,
+        "complete": true,
+        "records_sha256": "105bf909256d989526349cca7b2d279ea5f2fe326cbe8803c032a9542f29edbd"
+      },
+      {
+        "shard": 1,
+        "requests": 21,
+        "complete": true,
+        "records_sha256": "4bd93f2791a46e4f0d9d06447d5bc27d38ca3b886e6e658fbf97b859bb87e7b6"
+      },
+      {
+        "shard": 2,
+        "requests": 21,
+        "complete": true,
+        "records_sha256": "e28da753af45a15a297a7281c8f53e425be829102c34094fc0c1cee77b7b2f6a"
+      },
+      {
+        "shard": 3,
+        "requests": 21,
+        "complete": true,
+        "records_sha256": "fd83f2521ac6ed12370b58a7514c7acaf2d527a4b4dfbee31ae152674ecd5f58"
+      },
+      {
+        "shard": 4,
+        "requests": 20,
+        "complete": true,
+        "records_sha256": "c0ce11d1265f8f50cedd0b2d4deef9f02edf234da2dbb08845755078ffc6bb0f"
+      },
+      {
+        "shard": 5,
+        "requests": 20,
+        "complete": true,
+        "records_sha256": "e006548642e1261cc296fe3cfb11f4566083f7d929c3b9b2d442f65891133ee8"
+      },
+      {
+        "shard": 6,
+        "requests": 20,
+        "complete": true,
+        "records_sha256": "3cbdc4ea543ee2cd6ccdfa83d7543dde60bcf671902006365050166046da0a7e"
+      },
+      {
+        "shard": 7,
+        "requests": 20,
+        "complete": true,
+        "records_sha256": "2c0d579630aba50f25aa25533f0709adf39a44c2a146335b9db024bb40d0fa24"
+      }
+    ],
+    "frozen_calibration": {
+      "accuracy_used": false,
+      "full_retry": false,
+      "trials": [
+        {
+          "candidate": 0,
+          "parameter": 0.029999999999999995,
+          "log_parameter": -3.506557897319982,
+          "eligible": 846560,
+          "kept": 817471,
+          "sparsity": 0.03436141561141559
+        },
+        {
+          "candidate": 1,
+          "parameter": 0.22167168296791948,
+          "log_parameter": -1.5065578973199818,
+          "eligible": 581760,
+          "kept": 468759,
+          "sparsity": 0.1942398927392739
+        },
+        {
+          "candidate": 2,
+          "parameter": 1.637944500994327,
+          "log_parameter": 0.4934421026800182,
+          "eligible": 583200,
+          "kept": 265091,
+          "sparsity": 0.5454543895747599
+        },
+        {
+          "candidate": 3,
+          "parameter": 12.102863804782052,
+          "log_parameter": 2.493442102680018,
+          "eligible": 246720,
+          "kept": 162400,
+          "sparsity": 0.3417639429312581
+        },
+        {
+          "candidate": 4,
+          "parameter": 0.00406005849709838,
+          "log_parameter": -5.506557897319982,
+          "eligible": 952960,
+          "kept": 948372,
+          "sparsity": 0.004814472800537262
+        },
+        {
+          "candidate": 5,
+          "parameter": 0.0005494691666620253,
+          "log_parameter": -7.506557897319982,
+          "eligible": 876480,
+          "kept": 875916,
+          "sparsity": 0.0006434830230011013
+        },
+        {
+          "candidate": 6,
+          "parameter": 7.436256529999067e-05,
+          "log_parameter": -9.506557897319983,
+          "eligible": 835520,
+          "kept": 835518,
+          "sparsity": 2.3937188816658406e-06
+        },
+        {
+          "candidate": 7,
+          "parameter": 0.6025661076956299,
+          "log_parameter": -0.5065578973199818,
+          "eligible": 573440,
+          "kept": 353682,
+          "sparsity": 0.38322753906249996
+        },
+        {
+          "candidate": 8,
+          "parameter": 4.452394773077297,
+          "log_parameter": 1.4934421026800182,
+          "eligible": 246720,
+          "kept": 162417,
+          "sparsity": 0.3416950389105058
+        },
+        {
+          "candidate": 9,
+          "parameter": 0.9934635587607693,
+          "log_parameter": -0.006557897319981798,
+          "eligible": 626720,
+          "kept": 324925,
+          "sparsity": 0.4815467832524891
+        }
+      ],
+      "chosen": {
+        "candidate": 9,
+        "parameter": 0.9934635587607693,
+        "log_parameter": -0.006557897319981798,
+        "eligible": 626720,
+        "kept": 324925,
+        "sparsity": 0.4815467832524891
+      },
+      "selection": "closest pooled GLOBAL actual sparsity, mandatory included"
+    },
+    "calibration_sha256": "b9a39dcf19087c222f3faf94c0e64e8477c725022037ed5f0fedaca438a32c41"
+  },
+  {
+    "suite": "humaneval",
+    "arm": "v2_cti_cgate_r4",
+    "status": "complete",
+    "requests": 164,
+    "expected": 164,
+    "missing": [],
+    "shards": [
+      {
+        "shard": 0,
+        "requests": 21,
+        "complete": true,
+        "records_sha256": "bd7b038a757b0ae0dc1bf03f188f4709e59393a4592c63f9e042f4338dfe3bd6"
+      },
+      {
+        "shard": 1,
+        "requests": 21,
+        "complete": true,
+        "records_sha256": "741b24c68f29eb06d4bbf44c0b5c8090af01061526ce93a1fbf983a73fcf0c70"
+      },
+      {
+        "shard": 2,
+        "requests": 21,
+        "complete": true,
+        "records_sha256": "ed23b7658525744e6ee1fdca63feca434154200058dd47577d531baf492bf96a"
+      },
+      {
+        "shard": 3,
+        "requests": 21,
+        "complete": true,
+        "records_sha256": "cc43d83763ced2460dee6c7bb0f8538761ad77a08a40f3fa2f6068ee729a1d01"
+      },
+      {
+        "shard": 4,
+        "requests": 20,
+        "complete": true,
+        "records_sha256": "485ddb275f389e9e1f33446e799e710d0dd9742d4c7ac6749725f0eb32829923"
+      },
+      {
+        "shard": 5,
+        "requests": 20,
+        "complete": true,
+        "records_sha256": "c77efa661c3464fe0e3156d8e03bc4540d73f2a258721b1150529a31bf8cd05b"
+      },
+      {
+        "shard": 6,
+        "requests": 20,
+        "complete": true,
+        "records_sha256": "6c97ba0e65823043007cd3150f8f9db6e8f2144e8a16b98b5dd706fabd3a891d"
+      },
+      {
+        "shard": 7,
+        "requests": 20,
+        "complete": true,
+        "records_sha256": "d7deee5da958b78336f6009644247bda9deb7468f15b796f6f9e6122e1ba4c32"
+      }
+    ],
+    "frozen_calibration": {
+      "accuracy_used": false,
+      "full_retry": false,
+      "trials": [
+        {
+          "candidate": 0,
+          "parameter": 0.010000000000000004,
+          "log_parameter": -4.605170185988091,
+          "eligible": 584640,
+          "kept": 577549,
+          "sparsity": 0.012128831417624553
+        },
+        {
+          "candidate": 1,
+          "parameter": 0.07389056098930653,
+          "log_parameter": -2.605170185988091,
+          "eligible": 1267040,
+          "kept": 1016518,
+          "sparsity": 0.19772225028412682
+        },
+        {
+          "candidate": 2,
+          "parameter": 0.5459815003314427,
+          "log_parameter": -0.6051701859880909,
+          "eligible": 579680,
+          "kept": 351279,
+          "sparsity": 0.3940122136351091
+        },
+        {
+          "candidate": 3,
+          "parameter": 4.034287934927353,
+          "log_parameter": 1.394829814011909,
+          "eligible": 2168160,
+          "kept": 639574,
+          "sparsity": 0.705015312523061
+        },
+        {
+          "candidate": 4,
+          "parameter": 0.0013533528323661276,
+          "log_parameter": -6.605170185988091,
+          "eligible": 955520,
+          "kept": 952466,
+          "sparsity": 0.003196165438714038
+        },
+        {
+          "candidate": 5,
+          "parameter": 0.00018315638888734205,
+          "log_parameter": -8.60517018598809,
+          "eligible": 1009920,
+          "kept": 1009738,
+          "sparsity": 0.0001802122940430806
+        },
+        {
+          "candidate": 6,
+          "parameter": 2.478752176666362e-05,
+          "log_parameter": -10.60517018598809,
+          "eligible": 835520,
+          "kept": 835520,
+          "sparsity": 0.0
+        },
+        {
+          "candidate": 7,
+          "parameter": 1.4841315910257666,
+          "log_parameter": 0.3948298140119091,
+          "eligible": 977280,
+          "kept": 372519,
+          "sparsity": 0.6188206041257367
+        },
+        {
+          "candidate": 8,
+          "parameter": 0.9001713130052186,
+          "log_parameter": -0.10517018598809091,
+          "eligible": 868960,
+          "kept": 403226,
+          "sparsity": 0.5359671331246547
+        },
+        {
+          "candidate": 9,
+          "parameter": 0.7010541234668789,
+          "log_parameter": -0.3551701859880909,
+          "eligible": 670560,
+          "kept": 363489,
+          "sparsity": 0.45793217609162495
+        }
+      ],
+      "chosen": {
+        "candidate": 8,
+        "parameter": 0.9001713130052186,
+        "log_parameter": -0.10517018598809091,
+        "eligible": 868960,
+        "kept": 403226,
+        "sparsity": 0.5359671331246547
+      },
+      "selection": "closest pooled GLOBAL actual sparsity, mandatory included"
+    },
+    "calibration_sha256": "7496e7f91f721bf4677308a33f3aafa249dedc59c21e27811193c517928f9b7c"
+  },
+  {
+    "suite": "humaneval",
+    "arm": "cumulative_d512_r4",
+    "status": "complete",
+    "requests": 164,
+    "expected": 164,
+    "missing": [],
+    "shards": [
+      {
+        "shard": 0,
+        "requests": 21,
+        "complete": true,
+        "records_sha256": "215e1bd69f1c8aca38374548ad9176fb6dfcd3b954fe4f73b3963f5af6f0991d"
+      },
+      {
+        "shard": 1,
+        "requests": 21,
+        "complete": true,
+        "records_sha256": "3108d579ae91e4ea35733b85599fb3010caf41ae409134332d4787a68ed298a1"
+      },
+      {
+        "shard": 2,
+        "requests": 21,
+        "complete": true,
+        "records_sha256": "826302193716e137307036ee971507cdc7899b72831bbdf14b6da33494b628c5"
+      },
+      {
+        "shard": 3,
+        "requests": 21,
+        "complete": true,
+        "records_sha256": "f902631eca6b6c397a47fed5cffc4caf95091741871140a9d06fd7a045a0520e"
+      },
+      {
+        "shard": 4,
+        "requests": 20,
+        "complete": true,
+        "records_sha256": "7c4fb733802fcdaccb8c025edb7e07bc673b556d4ea795d9655102ad2cbb6b51"
+      },
+      {
+        "shard": 5,
+        "requests": 20,
+        "complete": true,
+        "records_sha256": "f7a5947c0b62055412a9b119a2afdf6ee375b2835e97a7df964c67c2066bc3c4"
+      },
+      {
+        "shard": 6,
+        "requests": 20,
+        "complete": true,
+        "records_sha256": "08d176ef9dce7458b8919c67fcd8032dcee8c4fcb56a238c6df0cdc4cf250fe3"
+      },
+      {
+        "shard": 7,
+        "requests": 20,
+        "complete": true,
+        "records_sha256": "89a753217f6246dfc6c0ae7f0ce43c14497352673a2b9e6931b4e14be03b92de"
+      }
+    ],
+    "frozen_calibration": {
+      "accuracy_used": false,
+      "full_retry": false,
+      "trials": [
+        {
+          "candidate": 0,
+          "parameter": 0.05000000000000001,
+          "log_parameter": -2.995732273553991,
+          "eligible": 1204320,
+          "kept": 994267,
+          "sparsity": 0.17441626810150124
+        },
+        {
+          "candidate": 1,
+          "parameter": 0.36945280494653254,
+          "log_parameter": -0.9957322735539909,
+          "eligible": 610240,
+          "kept": 350321,
+          "sparsity": 0.4259291426324069
+        },
+        {
+          "candidate": 2,
+          "parameter": 2.7299075016572125,
+          "log_parameter": 1.0042677264460091,
+          "eligible": 1092160,
+          "kept": 466123,
+          "sparsity": 0.5732099692352769
+        },
+        {
+          "candidate": 3,
+          "parameter": 20.17143967463676,
+          "log_parameter": 3.004267726446009,
+          "eligible": 222240,
+          "kept": 151554,
+          "sparsity": 0.31806155507559397
+        },
+        {
+          "candidate": 4,
+          "parameter": 0.006766764161830639,
+          "log_parameter": -4.99573227355399,
+          "eligible": 832640,
+          "kept": 814928,
+          "sparsity": 0.021272098385857086
+        },
+        {
+          "candidate": 5,
+          "parameter": 0.0009157819444367096,
+          "log_parameter": -6.99573227355399,
+          "eligible": 544160,
+          "kept": 542571,
+          "sparsity": 0.0029200970302851736
+        },
+        {
+          "candidate": 6,
+          "parameter": 0.000123937608833318,
+          "log_parameter": -8.99573227355399,
+          "eligible": 879680,
+          "kept": 879382,
+          "sparsity": 0.0003387595489269257
+        },
+        {
+          "candidate": 7,
+          "parameter": 1.0042768461593836,
+          "log_parameter": 0.004267726446009146,
+          "eligible": 943360,
+          "kept": 419610,
+          "sparsity": 0.5551963195386702
+        },
+        {
+          "candidate": 8,
+          "parameter": 0.6091246980351738,
+          "log_parameter": -0.49573227355399085,
+          "eligible": 672960,
+          "kept": 329285,
+          "sparsity": 0.5106915715644318
+        }
+      ],
+      "chosen": {
+        "candidate": 8,
+        "parameter": 0.6091246980351738,
+        "log_parameter": -0.49573227355399085,
+        "eligible": 672960,
+        "kept": 329285,
+        "sparsity": 0.5106915715644318
+      },
+      "selection": "closest pooled GLOBAL actual sparsity, mandatory included"
+    },
+    "calibration_sha256": "2182b96860306169dfa1f432a8dd2511985a8fcab4a0f282e68ef6ccc9adb2a2"
+  },
+  {
+    "suite": "aime26",
+    "arm": "dense_full_native_fix51994",
+    "status": "complete",
+    "requests": 90,
+    "expected": 90,
+    "missing": [],
+    "shards": [
+      {
+        "shard": 0,
+        "requests": 12,
+        "complete": true,
+        "records_sha256": "b48449485ef9318f2cd80f4f749f6772dbd02d9be642ca6a95aa887190617954"
+      },
+      {
+        "shard": 1,
+        "requests": 12,
+        "complete": true,
+        "records_sha256": "adbe837ba31831663008ea65a5cb5c34360e3f7dc787189f1ea76ae3c6e67a6c"
+      },
+      {
+        "shard": 2,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "ea3c707b57cac4cd07b8167bc9488383f5986da9de4c176923a5e56891dbb9ff"
+      },
+      {
+        "shard": 3,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "d47c2a44d1aaf8d1040c9c48b596c3b8466aac64f7238756479132d0013b9b69"
+      },
+      {
+        "shard": 4,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "3470b978f0a5ef1e9a0254bfeb79feeee56574e48d17377efe12131ccf88acad"
+      },
+      {
+        "shard": 5,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "ae9230171f265b1b96826071b59152c197f3aec42ed10bf138aa742cf57723a7"
+      },
+      {
+        "shard": 6,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "85f36e543497cc985959963771d66a389f6ea25a0725683ea6006cefeb44b34e"
+      },
+      {
+        "shard": 7,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "2b5e75c738cb7e4010b436c9c4be1a1075503690d6351bf8aed5b46c40dd478a"
+      }
+    ],
+    "frozen_calibration": {
+      "accuracy_used": false,
+      "full_retry": false,
+      "trials": [],
+      "chosen": {
+        "parameter": 0.0,
+        "sparsity": null
+      },
+      "selection": "closest pooled GLOBAL actual sparsity, mandatory included"
+    },
+    "calibration_sha256": "17b76c5cc0395e081dd6f1bf9bb82f71c47cf21382fb5d699d043cbca698f0ae"
+  },
+  {
+    "suite": "aime26",
+    "arm": "dense_piecewise_native",
+    "status": "complete",
+    "requests": 90,
+    "expected": 90,
+    "missing": [],
+    "shards": [
+      {
+        "shard": 0,
+        "requests": 12,
+        "complete": true,
+        "records_sha256": "d9097f73f332082fb698a5c53108294c94bc394c2d88b1301bf1306eee93400d"
+      },
+      {
+        "shard": 1,
+        "requests": 12,
+        "complete": true,
+        "records_sha256": "0a1d3c37647231b2a7e27a5617144c5e4aaf3809f8279feb800428d54eb50cbc"
+      },
+      {
+        "shard": 2,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "a37edd3d7e86aff42401a58cc32a6f7d0824fa2a667e7ab2f3787d37ffd0169b"
+      },
+      {
+        "shard": 3,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "3d4d9c9ff979ff0bf0fc2a5cbc0a87cd58f50791985ea12c8e9e63f17ae8a2ea"
+      },
+      {
+        "shard": 4,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "2a16b57caae11b46661fdc69f33bfc60410608223204436c2dc805cf932edc08"
+      },
+      {
+        "shard": 5,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "c4106472087cbbae5dce1864c3155b496f04758bf94e406fda4f3d62eac438b7"
+      },
+      {
+        "shard": 6,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "45bfbabebe5ab349a0c6bac3bafdabe1a3205a346863c5e837934d3cdc38b25d"
+      },
+      {
+        "shard": 7,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "6e245872d1fb53baab2ca3921f9edeebdbcbbccab84c502acaafc0ca58fb4686"
+      }
+    ],
+    "frozen_calibration": {
+      "accuracy_used": false,
+      "full_retry": false,
+      "trials": [],
+      "chosen": {
+        "parameter": 0.0,
+        "sparsity": null
+      },
+      "selection": "closest pooled GLOBAL actual sparsity, mandatory included"
+    },
+    "calibration_sha256": "17b76c5cc0395e081dd6f1bf9bb82f71c47cf21382fb5d699d043cbca698f0ae"
+  },
+  {
+    "suite": "aime26",
+    "arm": "allkept_global_sparse_consumer",
+    "status": "complete",
+    "requests": 90,
+    "expected": 90,
+    "missing": [],
+    "shards": [
+      {
+        "shard": 0,
+        "requests": 12,
+        "complete": true,
+        "records_sha256": "0d0c4870755c3715609ef6cdd11c0739bcbf9d4b32c3a50046804daa530803c3"
+      },
+      {
+        "shard": 1,
+        "requests": 12,
+        "complete": true,
+        "records_sha256": "063c1c8654e80c98a6a1e6cd6df375e77836e09b376b41e911324adc219471ba"
+      },
+      {
+        "shard": 2,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "9aab8b847ef85664abfac7e50135cd8eb25aa30c83ebf610c216768ad95ffd30"
+      },
+      {
+        "shard": 3,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "b726ff070bd1059d53ae73035baa1d540c9d8844da5b16c4a3a3a86f06fea8a5"
+      },
+      {
+        "shard": 4,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "6e40c433d25b69a79e5a565c6e240d21e0f33a5fcdf0f38a97accfbfec8af90d"
+      },
+      {
+        "shard": 5,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "f52889c12dd43e4332bf66b6e775eef0f3773861ba68d5c281ffbd638fa16cc7"
+      },
+      {
+        "shard": 6,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "a83c46f1dbce3f43d12a6e1f173552027c58feeaf7737deac142432b8b8809ef"
+      },
+      {
+        "shard": 7,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "fcbcd996e9da51e52eca676d56ab7b71603210411a32c8cbc6dcc1df8236e5c6"
+      }
+    ],
+    "frozen_calibration": {
+      "accuracy_used": false,
+      "full_retry": false,
+      "trials": [],
+      "chosen": {
+        "parameter": 0.0,
+        "sparsity": null
+      },
+      "selection": "closest pooled GLOBAL actual sparsity, mandatory included"
+    },
+    "calibration_sha256": "17b76c5cc0395e081dd6f1bf9bb82f71c47cf21382fb5d699d043cbca698f0ae"
+  },
+  {
+    "suite": "aime26",
+    "arm": "mass_top_half_r4",
+    "status": "complete",
+    "requests": 90,
+    "expected": 90,
+    "missing": [],
+    "shards": [
+      {
+        "shard": 0,
+        "requests": 12,
+        "complete": true,
+        "records_sha256": "5a463b88ac5b5cd44e9a96454e60002a7376b741826718c98ee678285194d8c4"
+      },
+      {
+        "shard": 1,
+        "requests": 12,
+        "complete": true,
+        "records_sha256": "9b0055f8f1f4ec209977f458d4d5015ec00a9fde5cee333642d221362220f8ff"
+      },
+      {
+        "shard": 2,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "fb02c085db5692925d03b287819bc8260a94d17deb0077b5140c9428d3794fb1"
+      },
+      {
+        "shard": 3,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "1b3e1ac6ab8a8e515bc3da40d35b753f8754ed03ef106285ea67331013d33076"
+      },
+      {
+        "shard": 4,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "91ca57ee007b9049693e72ddd33dcf0be6537270c1fca3d3107ec0cc8e1b51e5"
+      },
+      {
+        "shard": 5,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "5238285c7ad1ed62ffe047c2ee512c1751594c0e0be482f55895ac4d99dc5b28"
+      },
+      {
+        "shard": 6,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "da67712c4d125f8e3d3d982b33a6ff88afb04664aaa1a967ab6c59cbcfd79d36"
+      },
+      {
+        "shard": 7,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "bd1fb39cae16462e6c3fbabb14565438278f2936fa96aa1477979a5294c1565b"
+      }
+    ],
+    "frozen_calibration": {
+      "accuracy_used": false,
+      "full_retry": false,
+      "trials": [],
+      "chosen": {
+        "parameter": 0.0,
+        "sparsity": null
+      },
+      "selection": "closest pooled GLOBAL actual sparsity, mandatory included"
+    },
+    "calibration_sha256": "17b76c5cc0395e081dd6f1bf9bb82f71c47cf21382fb5d699d043cbca698f0ae"
+  },
+  {
+    "suite": "aime26",
+    "arm": "v2_cti_r4",
+    "status": "complete",
+    "requests": 90,
+    "expected": 90,
+    "missing": [],
+    "shards": [
+      {
+        "shard": 0,
+        "requests": 12,
+        "complete": true,
+        "records_sha256": "96fcae7e07c731debb642dff52227be4aca573afb3b39f4f2ffb7bae620796c0"
+      },
+      {
+        "shard": 1,
+        "requests": 12,
+        "complete": true,
+        "records_sha256": "9fce267f35a5d80f566ac101eeeb189b665fc5ec59d97878141e3be894c9af8a"
+      },
+      {
+        "shard": 2,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "0ee5198ecdea84eba0e5e51b37a94ee02a9cd7f93ada92085c72a4f7deeb782a"
+      },
+      {
+        "shard": 3,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "05508e7714d0cb57a5dd397da3f3fe96f6a482d6f8b64f47c53831493b8cab08"
+      },
+      {
+        "shard": 4,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "c3e007108f819bd8d0f4f3e999bdda673e3cf6ff3079f128f3d959d9f509ed4d"
+      },
+      {
+        "shard": 5,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "97c89289c1871adbc479fad26d45f80db302f131ca90285172edb2fce313ed5c"
+      },
+      {
+        "shard": 6,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "0f591ffe7913ef8cc0bdd45adf44c8f5a6ea15fea37501f5cc17d64e9cf4ffc8"
+      },
+      {
+        "shard": 7,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "a6c1979641ae46e656d7c2f521f5c7c32ea1627972dea2e237fbba1ed569406c"
+      }
+    ],
+    "frozen_calibration": {
+      "accuracy_used": false,
+      "full_retry": false,
+      "trials": [
+        {
+          "candidate": 0,
+          "parameter": 0.002999999999999999,
+          "log_parameter": -5.809142990314028,
+          "eligible": 17382560,
+          "kept": 15981755,
+          "sparsity": 0.08058680654633155
+        },
+        {
+          "candidate": 1,
+          "parameter": 0.022167168296791943,
+          "log_parameter": -3.8091429903140277,
+          "eligible": 15772160,
+          "kept": 8630068,
+          "sparsity": 0.45282903546502196
+        },
+        {
+          "candidate": 2,
+          "parameter": 0.16379445009943266,
+          "log_parameter": -1.8091429903140277,
+          "eligible": 17395520,
+          "kept": 3018754,
+          "sparsity": 0.8264637101966483
+        },
+        {
+          "candidate": 3,
+          "parameter": 1.210286380478205,
+          "log_parameter": 0.1908570096859723,
+          "eligible": 15655360,
+          "kept": 1751622,
+          "sparsity": 0.8881135917666537
+        },
+        {
+          "candidate": 4,
+          "parameter": 0.00040600584970983795,
+          "log_parameter": -7.809142990314028,
+          "eligible": 17375840,
+          "kept": 17207306,
+          "sparsity": 0.009699329643919397
+        },
+        {
+          "candidate": 5,
+          "parameter": 5.4946916666202524e-05,
+          "log_parameter": -9.809142990314028,
+          "eligible": 19701760,
+          "kept": 19680667,
+          "sparsity": 0.0010706150110446622
+        },
+        {
+          "candidate": 6,
+          "parameter": 7.436256529999072e-06,
+          "log_parameter": -11.809142990314028,
+          "eligible": 22704960,
+          "kept": 22704938,
+          "sparsity": 9.689512776578368e-07
+        },
+        {
+          "candidate": 7,
+          "parameter": 0.060256610769562985,
+          "log_parameter": -2.8091429903140277,
+          "eligible": 21820800,
+          "kept": 7155594,
+          "sparsity": 0.6720746260448747
+        },
+        {
+          "candidate": 8,
+          "parameter": 0.036547481882110405,
+          "log_parameter": -3.3091429903140277,
+          "eligible": 15835040,
+          "kept": 7086083,
+          "sparsity": 0.5525061509159434
+        },
+        {
+          "candidate": 9,
+          "parameter": 0.028463207509075567,
+          "log_parameter": -3.5591429903140277,
+          "eligible": 21156160,
+          "kept": 10206623,
+          "sparsity": 0.5175578649433545
+        }
+      ],
+      "chosen": {
+        "candidate": 9,
+        "parameter": 0.028463207509075567,
+        "log_parameter": -3.5591429903140277,
+        "eligible": 21156160,
+        "kept": 10206623,
+        "sparsity": 0.5175578649433545
+      },
+      "selection": "closest pooled GLOBAL actual sparsity, mandatory included"
+    },
+    "calibration_sha256": "6321530a5c1dacaad24cd3161e8b252e714799d11afd5612078fe169738681f8"
+  },
+  {
+    "suite": "aime26",
+    "arm": "blasst_cti_r4",
+    "status": "complete",
+    "requests": 90,
+    "expected": 90,
+    "missing": [],
+    "shards": [
+      {
+        "shard": 0,
+        "requests": 12,
+        "complete": true,
+        "records_sha256": "bd768a1b229f588cc08ef22362d0e4ed9e1bdfd781e62c34293437538fa4929d"
+      },
+      {
+        "shard": 1,
+        "requests": 12,
+        "complete": true,
+        "records_sha256": "6d6a74c5a3f6b2abc158fc1b9896b715a901f0076994298c2f174299d188b5eb"
+      },
+      {
+        "shard": 2,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "f0ed90655da03226a2af177903e405b225f732f1f5ee75fc305a9d2f7214d5b5"
+      },
+      {
+        "shard": 3,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "29398f27dbec66ec037664c768fea7a5829b18c682f5ba2443d77885c41b188d"
+      },
+      {
+        "shard": 4,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "2c1dd75d0dc308b053085490b979e316bbb4133bee882652ba9c24227f14e440"
+      },
+      {
+        "shard": 5,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "cfe8568eb207f04e2561e1b666653f30507b5525c6fca13e045007bd95eb4e6e"
+      },
+      {
+        "shard": 6,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "dec87e38794fc88896626b97479263e923ab50db423c34cd0ad2b7642806ebd6"
+      },
+      {
+        "shard": 7,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "b57c4a823ecc49e32c56717949033cc9abc78ae0012f8f61093179dd783e0dc0"
+      }
+    ],
+    "frozen_calibration": {
+      "accuracy_used": false,
+      "full_retry": false,
+      "trials": [
+        {
+          "candidate": 0,
+          "parameter": 6.0,
+          "log_parameter": 6.0,
+          "eligible": 18188160,
+          "kept": 13577201,
+          "sparsity": 0.2535143192054611
+        },
+        {
+          "candidate": 1,
+          "parameter": 8.0,
+          "log_parameter": 8.0,
+          "eligible": 23822560,
+          "kept": 9011218,
+          "sparsity": 0.6217359511320362
+        },
+        {
+          "candidate": 2,
+          "parameter": 10.0,
+          "log_parameter": 10.0,
+          "eligible": 20107840,
+          "kept": 2419502,
+          "sparsity": 0.8796736994127664
+        },
+        {
+          "candidate": 3,
+          "parameter": 12.0,
+          "log_parameter": 12.0,
+          "eligible": 33934560,
+          "kept": 3001846,
+          "sparsity": 0.911540152576017
+        },
+        {
+          "candidate": 4,
+          "parameter": 4.0,
+          "log_parameter": 4.0,
+          "eligible": 18501760,
+          "kept": 16804480,
+          "sparsity": 0.09173613753502374
+        },
+        {
+          "candidate": 5,
+          "parameter": 2.0,
+          "log_parameter": 2.0,
+          "eligible": 16830720,
+          "kept": 16403775,
+          "sparsity": 0.025367007472051117
+        },
+        {
+          "candidate": 6,
+          "parameter": 0.0,
+          "log_parameter": 0.0,
+          "eligible": 21098720,
+          "kept": 20984734,
+          "sparsity": 0.005402507829858849
+        },
+        {
+          "candidate": 7,
+          "parameter": 7.0,
+          "log_parameter": 7.0,
+          "eligible": 15712480,
+          "kept": 8865211,
+          "sparsity": 0.43578537570135334
+        },
+        {
+          "candidate": 8,
+          "parameter": 7.5,
+          "log_parameter": 7.5,
+          "eligible": 22156000,
+          "kept": 10085154,
+          "sparsity": 0.544811608593609
+        },
+        {
+          "candidate": 9,
+          "parameter": 7.25,
+          "log_parameter": 7.25,
+          "eligible": 15331520,
+          "kept": 8153587,
+          "sparsity": 0.46818143276074387
+        }
+      ],
+      "chosen": {
+        "candidate": 9,
+        "parameter": 7.25,
+        "log_parameter": 7.25,
+        "eligible": 15331520,
+        "kept": 8153587,
+        "sparsity": 0.46818143276074387
+      },
+      "selection": "closest pooled GLOBAL actual sparsity, mandatory included"
+    },
+    "calibration_sha256": "0696de0ede2cd6f6eadaac981e4d67646ccd0681c1dd484e2c435b67b45064fe"
+  },
+  {
+    "suite": "aime26",
+    "arm": "v2_cti_length_r4",
+    "status": "complete",
+    "requests": 90,
+    "expected": 90,
+    "missing": [],
+    "shards": [
+      {
+        "shard": 0,
+        "requests": 12,
+        "complete": true,
+        "records_sha256": "bc6c5727aad541cfb9c5e057926903246877df9e679778702ab10438c27f8480"
+      },
+      {
+        "shard": 1,
+        "requests": 12,
+        "complete": true,
+        "records_sha256": "26fd03127169f8afe5a4d71f6f4023e3a89ed18c014a1f7f7ed4e08070128a46"
+      },
+      {
+        "shard": 2,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "9a0621f1c94ba0041a3c39b242ab5f2b5db7e8fcc485c4d22322ea5b115ccbb6"
+      },
+      {
+        "shard": 3,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "b6493efad37f77f2e3f2dc8523c839e1b26ab84c2362a354e86e2acba5498ec3"
+      },
+      {
+        "shard": 4,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "3f661b0110a3136e3eabdd22b962503cf5fb80e2007100011c90448b1ee2b990"
+      },
+      {
+        "shard": 5,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "317ebc236ced5f9193528e201531d248d90469ef91719247f40f229da908b494"
+      },
+      {
+        "shard": 6,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "989f0ed0261da47bad5f000efabe8dff62442829b0efe99e585451e4f470c802"
+      },
+      {
+        "shard": 7,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "d9b59725cd4fa1c637cb83b6b3542130c4ad1c08374b9129b40d1bd2505a8eae"
+      }
+    ],
+    "frozen_calibration": {
+      "accuracy_used": false,
+      "full_retry": false,
+      "trials": [
+        {
+          "candidate": 0,
+          "parameter": 0.029999999999999995,
+          "log_parameter": -3.506557897319982,
+          "eligible": 20662720,
+          "kept": 19915039,
+          "sparsity": 0.03618502307537441
+        },
+        {
+          "candidate": 1,
+          "parameter": 0.22167168296791948,
+          "log_parameter": -1.5065578973199818,
+          "eligible": 21837120,
+          "kept": 15989819,
+          "sparsity": 0.26776887245204495
+        },
+        {
+          "candidate": 2,
+          "parameter": 1.637944500994327,
+          "log_parameter": 0.4934421026800182,
+          "eligible": 19693440,
+          "kept": 5268253,
+          "sparsity": 0.7324869093464625
+        },
+        {
+          "candidate": 3,
+          "parameter": 12.102863804782052,
+          "log_parameter": 2.493442102680018,
+          "eligible": 6079040,
+          "kept": 1296888,
+          "sparsity": 0.786662367742275
+        },
+        {
+          "candidate": 4,
+          "parameter": 0.00406005849709838,
+          "log_parameter": -5.506557897319982,
+          "eligible": 17305440,
+          "kept": 17219616,
+          "sparsity": 0.004959365378747971
+        },
+        {
+          "candidate": 5,
+          "parameter": 0.0005494691666620253,
+          "log_parameter": -7.506557897319982,
+          "eligible": 17840640,
+          "kept": 17837342,
+          "sparsity": 0.00018485883914476364
+        },
+        {
+          "candidate": 6,
+          "parameter": 7.436256529999067e-05,
+          "log_parameter": -9.506557897319983,
+          "eligible": 22772480,
+          "kept": 22772480,
+          "sparsity": 0.0
+        },
+        {
+          "candidate": 7,
+          "parameter": 0.6025661076956299,
+          "log_parameter": -0.5065578973199818,
+          "eligible": 20381280,
+          "kept": 9362631,
+          "sparsity": 0.5406259567603212
+        },
+        {
+          "candidate": 8,
+          "parameter": 0.36547481882110416,
+          "log_parameter": -1.0065578973199818,
+          "eligible": 20151040,
+          "kept": 12172957,
+          "sparsity": 0.3959142059169155
+        },
+        {
+          "candidate": 9,
+          "parameter": 0.4692789565256451,
+          "log_parameter": -0.7565578973199818,
+          "eligible": 16221280,
+          "kept": 8373569,
+          "sparsity": 0.4837911064971445
+        }
+      ],
+      "chosen": {
+        "candidate": 9,
+        "parameter": 0.4692789565256451,
+        "log_parameter": -0.7565578973199818,
+        "eligible": 16221280,
+        "kept": 8373569,
+        "sparsity": 0.4837911064971445
+      },
+      "selection": "closest pooled GLOBAL actual sparsity, mandatory included"
+    },
+    "calibration_sha256": "ab8cd4ac9b5fb636296bba63a18ab9dca3268eb6b98d0e1c3b9a286b00fa6d71"
+  },
+  {
+    "suite": "aime26",
+    "arm": "v2_cti_cgate_r4",
+    "status": "paused_partial",
+    "requests": 60,
+    "expected": 90,
+    "missing": [
+      {
+        "id": "aime26/03",
+        "seed": 42
+      },
+      {
+        "id": "aime26/03",
+        "seed": 43
+      },
+      {
+        "id": "aime26/05",
+        "seed": 44
+      },
+      {
+        "id": "aime26/06",
+        "seed": 42
+      },
+      {
+        "id": "aime26/08",
+        "seed": 43
+      },
+      {
+        "id": "aime26/08",
+        "seed": 44
+      },
+      {
+        "id": "aime26/10",
+        "seed": 44
+      },
+      {
+        "id": "aime26/11",
+        "seed": 42
+      },
+      {
+        "id": "aime26/11",
+        "seed": 43
+      },
+      {
+        "id": "aime26/13",
+        "seed": 43
+      },
+      {
+        "id": "aime26/13",
+        "seed": 44
+      },
+      {
+        "id": "aime26/14",
+        "seed": 42
+      },
+      {
+        "id": "aime26/16",
+        "seed": 42
+      },
+      {
+        "id": "aime26/16",
+        "seed": 43
+      },
+      {
+        "id": "aime26/16",
+        "seed": 44
+      },
+      {
+        "id": "aime26/18",
+        "seed": 44
+      },
+      {
+        "id": "aime26/19",
+        "seed": 42
+      },
+      {
+        "id": "aime26/19",
+        "seed": 43
+      },
+      {
+        "id": "aime26/21",
+        "seed": 43
+      },
+      {
+        "id": "aime26/21",
+        "seed": 44
+      },
+      {
+        "id": "aime26/22",
+        "seed": 42
+      },
+      {
+        "id": "aime26/24",
+        "seed": 42
+      },
+      {
+        "id": "aime26/24",
+        "seed": 43
+      },
+      {
+        "id": "aime26/24",
+        "seed": 44
+      },
+      {
+        "id": "aime26/26",
+        "seed": 44
+      },
+      {
+        "id": "aime26/27",
+        "seed": 42
+      },
+      {
+        "id": "aime26/27",
+        "seed": 43
+      },
+      {
+        "id": "aime26/29",
+        "seed": 43
+      },
+      {
+        "id": "aime26/29",
+        "seed": 44
+      },
+      {
+        "id": "aime26/30",
+        "seed": 42
+      }
+    ],
+    "shards": [
+      {
+        "shard": 0,
+        "requests": 12,
+        "complete": true,
+        "records_sha256": "5565effe8039e79c59ee8cdf15b3c97b709e8c9a973e07a192a116775238c67b"
+      },
+      {
+        "shard": 1,
+        "requests": 12,
+        "complete": true,
+        "records_sha256": "f9ef48a868108de7f01aee4ce484e3809566b057a2403dd2f268911ca9daf424"
+      },
+      {
+        "shard": 2,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "ed2780fc7c6dd0384f7d0c638fc9edde45fa2119b4e45e4489300cbbbb902d3c"
+      },
+      {
+        "shard": 3,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "56543a4b62353ce127133d1374f609be827fc7571714dda54620034c01fe31b0"
+      },
+      {
+        "shard": 4,
+        "requests": 11,
+        "complete": true,
+        "records_sha256": "dfa2e1e9da5e8fd4b5bc4371d5aee200508011b062fdd52ba88954e40149393e"
+      },
+      {
+        "shard": 5,
+        "requests": 3,
+        "complete": false,
+        "records_sha256": "262f710d4995c66ba3045452283559cc3dee19f36d4091c574b6cade61e3e060"
+      }
+    ],
+    "frozen_calibration": {
+      "accuracy_used": false,
+      "full_retry": false,
+      "trials": [
+        {
+          "candidate": 0,
+          "parameter": 0.010000000000000004,
+          "log_parameter": -4.605170185988091,
+          "eligible": 18016320,
+          "kept": 16278321,
+          "sparsity": 0.09646803564767947
+        },
+        {
+          "candidate": 1,
+          "parameter": 0.07389056098930653,
+          "log_parameter": -2.605170185988091,
+          "eligible": 15307680,
+          "kept": 8805153,
+          "sparsity": 0.42478853751842216
+        },
+        {
+          "candidate": 2,
+          "parameter": 0.5459815003314427,
+          "log_parameter": -0.6051701859880909,
+          "eligible": 22848160,
+          "kept": 3775457,
+          "sparsity": 0.8347588164648707
+        },
+        {
+          "candidate": 3,
+          "parameter": 4.034287934927353,
+          "log_parameter": 1.394829814011909,
+          "eligible": 33832320,
+          "kept": 2810600,
+          "sparsity": 0.9169255906777898
+        },
+        {
+          "candidate": 4,
+          "parameter": 0.0013533528323661276,
+          "log_parameter": -6.605170185988091,
+          "eligible": 20201760,
+          "kept": 20003533,
+          "sparsity": 0.00981236288323395
+        },
+        {
+          "candidate": 5,
+          "parameter": 0.00018315638888734205,
+          "log_parameter": -8.60517018598809,
+          "eligible": 17494400,
+          "kept": 17482402,
+          "sparsity": 0.000685819462227899
+        },
+        {
+          "candidate": 6,
+          "parameter": 2.478752176666362e-05,
+          "log_parameter": -10.60517018598809,
+          "eligible": 22832960,
+          "kept": 22832928,
+          "sparsity": 1.4014827687258702e-06
+        },
+        {
+          "candidate": 7,
+          "parameter": 0.20085536923187677,
+          "log_parameter": -1.605170185988091,
+          "eligible": 14974240,
+          "kept": 5162771,
+          "sparsity": 0.6552231699238158
+        },
+        {
+          "candidate": 8,
+          "parameter": 0.12182493960703479,
+          "log_parameter": -2.105170185988091,
+          "eligible": 21997280,
+          "kept": 9186669,
+          "sparsity": 0.5823725024184808
+        },
+        {
+          "candidate": 9,
+          "parameter": 0.0948773583635853,
+          "log_parameter": -2.355170185988091,
+          "eligible": 18340480,
+          "kept": 8618097,
+          "sparsity": 0.5301051553721603
+        }
+      ],
+      "chosen": {
+        "candidate": 9,
+        "parameter": 0.0948773583635853,
+        "log_parameter": -2.355170185988091,
+        "eligible": 18340480,
+        "kept": 8618097,
+        "sparsity": 0.5301051553721603
+      },
+      "selection": "closest pooled GLOBAL actual sparsity, mandatory included"
+    },
+    "calibration_sha256": "7a2da1146172e7bdc6d85339a75ce6c185de7679434609c7cb53e775ebcbf56f"
+  },
+  {
+    "suite": "aime26",
+    "arm": "cumulative_d512_r4",
+    "status": "unstarted",
+    "requests": 0,
+    "expected": 90,
+    "missing": [
+      {
+        "id": "aime26/01",
+        "seed": 42
+      },
+      {
+        "id": "aime26/01",
+        "seed": 43
+      },
+      {
+        "id": "aime26/01",
+        "seed": 44
+      },
+      {
+        "id": "aime26/02",
+        "seed": 42
+      },
+      {
+        "id": "aime26/02",
+        "seed": 43
+      },
+      {
+        "id": "aime26/02",
+        "seed": 44
+      },
+      {
+        "id": "aime26/03",
+        "seed": 42
+      },
+      {
+        "id": "aime26/03",
+        "seed": 43
+      },
+      {
+        "id": "aime26/03",
+        "seed": 44
+      },
+      {
+        "id": "aime26/04",
+        "seed": 42
+      },
+      {
+        "id": "aime26/04",
+        "seed": 43
+      },
+      {
+        "id": "aime26/04",
+        "seed": 44
+      },
+      {
+        "id": "aime26/05",
+        "seed": 42
+      },
+      {
+        "id": "aime26/05",
+        "seed": 43
+      },
+      {
+        "id": "aime26/05",
+        "seed": 44
+      },
+      {
+        "id": "aime26/06",
+        "seed": 42
+      },
+      {
+        "id": "aime26/06",
+        "seed": 43
+      },
+      {
+        "id": "aime26/06",
+        "seed": 44
+      },
+      {
+        "id": "aime26/07",
+        "seed": 42
+      },
+      {
+        "id": "aime26/07",
+        "seed": 43
+      },
+      {
+        "id": "aime26/07",
+        "seed": 44
+      },
+      {
+        "id": "aime26/08",
+        "seed": 42
+      },
+      {
+        "id": "aime26/08",
+        "seed": 43
+      },
+      {
+        "id": "aime26/08",
+        "seed": 44
+      },
+      {
+        "id": "aime26/09",
+        "seed": 42
+      },
+      {
+        "id": "aime26/09",
+        "seed": 43
+      },
+      {
+        "id": "aime26/09",
+        "seed": 44
+      },
+      {
+        "id": "aime26/10",
+        "seed": 42
+      },
+      {
+        "id": "aime26/10",
+        "seed": 43
+      },
+      {
+        "id": "aime26/10",
+        "seed": 44
+      },
+      {
+        "id": "aime26/11",
+        "seed": 42
+      },
+      {
+        "id": "aime26/11",
+        "seed": 43
+      },
+      {
+        "id": "aime26/11",
+        "seed": 44
+      },
+      {
+        "id": "aime26/12",
+        "seed": 42
+      },
+      {
+        "id": "aime26/12",
+        "seed": 43
+      },
+      {
+        "id": "aime26/12",
+        "seed": 44
+      },
+      {
+        "id": "aime26/13",
+        "seed": 42
+      },
+      {
+        "id": "aime26/13",
+        "seed": 43
+      },
+      {
+        "id": "aime26/13",
+        "seed": 44
+      },
+      {
+        "id": "aime26/14",
+        "seed": 42
+      },
+      {
+        "id": "aime26/14",
+        "seed": 43
+      },
+      {
+        "id": "aime26/14",
+        "seed": 44
+      },
+      {
+        "id": "aime26/15",
+        "seed": 42
+      },
+      {
+        "id": "aime26/15",
+        "seed": 43
+      },
+      {
+        "id": "aime26/15",
+        "seed": 44
+      },
+      {
+        "id": "aime26/16",
+        "seed": 42
+      },
+      {
+        "id": "aime26/16",
+        "seed": 43
+      },
+      {
+        "id": "aime26/16",
+        "seed": 44
+      },
+      {
+        "id": "aime26/17",
+        "seed": 42
+      },
+      {
+        "id": "aime26/17",
+        "seed": 43
+      },
+      {
+        "id": "aime26/17",
+        "seed": 44
+      },
+      {
+        "id": "aime26/18",
+        "seed": 42
+      },
+      {
+        "id": "aime26/18",
+        "seed": 43
+      },
+      {
+        "id": "aime26/18",
+        "seed": 44
+      },
+      {
+        "id": "aime26/19",
+        "seed": 42
+      },
+      {
+        "id": "aime26/19",
+        "seed": 43
+      },
+      {
+        "id": "aime26/19",
+        "seed": 44
+      },
+      {
+        "id": "aime26/20",
+        "seed": 42
+      },
+      {
+        "id": "aime26/20",
+        "seed": 43
+      },
+      {
+        "id": "aime26/20",
+        "seed": 44
+      },
+      {
+        "id": "aime26/21",
+        "seed": 42
+      },
+      {
+        "id": "aime26/21",
+        "seed": 43
+      },
+      {
+        "id": "aime26/21",
+        "seed": 44
+      },
+      {
+        "id": "aime26/22",
+        "seed": 42
+      },
+      {
+        "id": "aime26/22",
+        "seed": 43
+      },
+      {
+        "id": "aime26/22",
+        "seed": 44
+      },
+      {
+        "id": "aime26/23",
+        "seed": 42
+      },
+      {
+        "id": "aime26/23",
+        "seed": 43
+      },
+      {
+        "id": "aime26/23",
+        "seed": 44
+      },
+      {
+        "id": "aime26/24",
+        "seed": 42
+      },
+      {
+        "id": "aime26/24",
+        "seed": 43
+      },
+      {
+        "id": "aime26/24",
+        "seed": 44
+      },
+      {
+        "id": "aime26/25",
+        "seed": 42
+      },
+      {
+        "id": "aime26/25",
+        "seed": 43
+      },
+      {
+        "id": "aime26/25",
+        "seed": 44
+      },
+      {
+        "id": "aime26/26",
+        "seed": 42
+      },
+      {
+        "id": "aime26/26",
+        "seed": 43
+      },
+      {
+        "id": "aime26/26",
+        "seed": 44
+      },
+      {
+        "id": "aime26/27",
+        "seed": 42
+      },
+      {
+        "id": "aime26/27",
+        "seed": 43
+      },
+      {
+        "id": "aime26/27",
+        "seed": 44
+      },
+      {
+        "id": "aime26/28",
+        "seed": 42
+      },
+      {
+        "id": "aime26/28",
+        "seed": 43
+      },
+      {
+        "id": "aime26/28",
+        "seed": 44
+      },
+      {
+        "id": "aime26/29",
+        "seed": 42
+      },
+      {
+        "id": "aime26/29",
+        "seed": 43
+      },
+      {
+        "id": "aime26/29",
+        "seed": 44
+      },
+      {
+        "id": "aime26/30",
+        "seed": 42
+      },
+      {
+        "id": "aime26/30",
+        "seed": 43
+      },
+      {
+        "id": "aime26/30",
+        "seed": 44
+      }
+    ],
+    "shards": []
+  }
+]

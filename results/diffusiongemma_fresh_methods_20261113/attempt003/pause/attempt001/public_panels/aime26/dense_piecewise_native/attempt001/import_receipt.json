@@ -1,0 +1,41 @@
+{
+  "integration": {
+    "mask_fix": "persistent int32 causal buffer; native in-place update",
+    "native_model_sha256": "748157602927082f5fd95f96bec5ac43b55d1e34a42094f0ab5e5ddc6acb0146",
+    "init_original_sha256": "4a52de161b7d97dca3b27b86e234bb66a513a3a29e0a41178757a14955422d54",
+    "sampler_observer": {
+      "original_source_sha256": "a623a3b30db3f0e70cb798d62cba7e6a4333861a7ad38931765e7c4d1045706d",
+      "observed_ast_sha256": "52878ff5e92f011e2f0465630c6b81177e8933a016cdfec786713810ade8f605",
+      "stripped_return_ast_identical": true,
+      "no_rng_added": true,
+      "probability": "native temperature-scaled, top-k/top-p filtered, softcapped model logits distribution",
+      "acceptance": "native eb_mask returned directly"
+    }
+  },
+  "project_modules": [
+    "experiments.diffusiongemma_fresh_20261113",
+    "experiments.diffusiongemma_fresh_20261113.kernels",
+    "experiments.diffusiongemma_fresh_20261113.native",
+    "experiments.diffusiongemma_fresh_20261113.runtime",
+    "experiments.diffusiongemma_fresh_20261113.sampler",
+    "scripts.dg_fresh_campaign",
+    "scripts.dg_fresh_count_search",
+    "scripts.gpu_reservation"
+  ],
+  "sources": {
+    "experiments/diffusiongemma_fresh_20261113/native.py": "04313d353dd0471793a9984712e85bd64cb0eb0281ad92e88e681500782c202a",
+    "experiments/diffusiongemma_fresh_20261113/kernels.py": "be041d1d879f5fb694a23c747eaa3cd0b5ffcbc7cf08b9250419e1b9e7708115",
+    "experiments/diffusiongemma_fresh_20261113/sampler.py": "c9f405b1c921b8a5e515e210d103a889657dcf0a45dfe60c26d87e7d09336188",
+    "experiments/diffusiongemma_fresh_20261113/__init__.py": "790671a1f99aabba89036ca54636081405c2e2b698ad2c897637f08247304eee",
+    "experiments/diffusiongemma_fresh_20261113/reference.py": "a270123f8686fb7f0de9d1223b4819e414eaba30187e45df46ddcc07b43ab082",
+    "experiments/diffusiongemma_fresh_20261113/runtime.py": "d49937b37701a4972011032ca7ad0d4f79d06a64822784cf875c20be8357c154",
+    "scripts/dg_fresh_campaign.py": "bbdcb012106923852025c33315635f7cfc58e28c3f96c79f4141065f396f4eef",
+    "scripts/gpu_reservation.py": "01914a8b6d016924bb866561915d00b664f95841049a579f8e80823060a57532",
+    "scripts/v31_official.py": "fa730a09481178e020725b810a7f235e4347ed10fec49c19ac9ec5efdbdd4b04",
+    "scripts/v27_humaneval.py": "7a9e195cfcec3fa6ae6ec4b8a28f164749f95e12648536149ff8189002870104",
+    "scripts/dg_fresh_queue.py": "3dd1cfdd990b7a66bf1ec577cbc537a73883a043288d0f02c4362c613df61223",
+    "scripts/dg_fresh_score.py": "1529e907d8ef61074635c3597246c1b7490925a0b5a0fa348309e81095737b3e",
+    "scripts/dg_fresh_clean_timing.py": "2eea339fe28f1002bdc7c1c4ba17c330bb985493e4941bbc8b322d879b3b79d4",
+    "scripts/dg_fresh_operator_diagnostic.py": "0ce3655814717cbf21f677c103b2cc5a38cf348f9e0323511decfa896f1a2afb"
+  }
+}
