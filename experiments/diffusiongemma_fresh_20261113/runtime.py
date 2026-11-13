@@ -10,7 +10,7 @@ GLOBAL=(5,11,17,23,29)
 
 class Runtime:
     def __init__(self,arm,parameter=0.):
-        self.arm,self.parameter=arm,parameter;self.gate=Gate();self.bank={};self.snapshot=None;self.reset(0)
+        self.arm,self.parameter=arm,parameter;self.gate=Gate();self.bank={};self.snapshot=None;self.audit=True;self.reset(0)
     def reset(self,prompt_length):
         self.prompt_length=prompt_length;self.call=0;self.canvas=0;self.phase=None;self.maps={};self.entries=[];self.counts=Counter();self.events=[];self.tensor_counts=[];self.gate.clear();self.canvas_calls=[]
     def before(self,phase,length,query_start,nquery):
@@ -26,11 +26,19 @@ class Runtime:
                 low=max(0,query_start+a-1023);high=min(length,query_start+min(nquery,a+128)+1023)
                 self.counts['local_eligible']+=25*16*(math.ceil(high/64)-low//64)
             self.counts['global_dense_fallback']+=0
+            self.counts['global_eligible_pairs']+=5*16*nquery*length
+            self.counts['native_denoising_cap_canvases']+=int(self.call==48)
+        else:
+            for a in range(0,nquery,128):
+                end=min(query_start+min(nquery,a+128),length)
+                self.counts[phase+'_global_eligible']+=5*16*math.ceil(end/64)
+                low=max(0,query_start+a-1023)
+                self.counts[phase+'_local_eligible']+=25*16*(math.ceil(end/64)-low//64)
         self.phase=phase;self.counts[phase+'_forwards']+=1
     def after_sampler(self,accepted,top,prob):
         if not native.STATE.get('active') or self.phase!='denoise':return
         data=self.gate.observe(accepted,top,prob)
-        self.tensor_counts.append(torch.stack(list(data.values())))
+        if self.audit:self.tensor_counts.append(torch.stack(list(data.values())))
     def project(self,v,layer):
         if layer not in self.bank:
             gen=torch.Generator(device='cpu').manual_seed(1729+layer)
@@ -72,6 +80,8 @@ class Runtime:
             if self.arm=='v2_cti_cgate_r4':
                 entry['voters']=stats.voters
                 entry['weights']=torch.stack((live.min(),live.max(),live.mean()))
+            if self.arm=='allkept_global_sparse_consumer':self.counts['discovery_qk_passes']+=0
+            else:self.counts['discovery_qk_passes']+=1
             self.entries.append(entry);self.maps[signature]=entry
             self.counts['refresh_layer_calls']+=1
         else:entry=self.maps[signature];self.counts['held_layer_calls']+=1
@@ -79,7 +89,7 @@ class Runtime:
         result=kernels.consume_lists(q[:n],k,v,entry['lists'],impl.scale)
         output[:n].copy_(result);return output
     def finish(self):
-        allocation=defaultdict(lambda:dict(eligible=0,kept=0,calls=0));kept=0
+        allocation=defaultdict(lambda:dict(eligible=0,kept=0,calls=0));kept=0;kept_pairs=0
         def add(label,eligible,retained,calls):
             x=allocation[label];x['eligible']+=eligible*calls;x['kept']+=retained*calls;x['calls']+=calls
         for e in self.entries:
@@ -87,6 +97,9 @@ class Runtime:
             must=e['mandatory'].cpu();total=int(mask.sum());opportunities=mask.numel()
             head_counts=mask.sum((1,2)).tolist();block_counts=mask.sum((0,2)).tolist()
             positions=defaultdict(list)
+            rowcounts=torch.tensor([min(128,e['nquery']-b*128) for b in range(mask.shape[1])])
+            keycounts=torch.tensor([min(64,e['length']-j*64) for j in range(jt)])
+            entrypairs=int((mask*rowcounts[None,:,None]*keycounts[None,None,:]).sum())
             for j in range(jt):
                 pos=('current' if must[j] else 'prompt_only' if min((j+1)*64,e['length'])<=self.prompt_length
                      else 'mixed_prompt_generated' if j*64<self.prompt_length else 'generated_prefix')
@@ -96,6 +109,7 @@ class Runtime:
                 calls=e[phase]
                 if not calls:continue
                 kept+=total*calls
+                kept_pairs+=entrypairs*calls
                 for label in (f'layer/{e["layer"]:02}',f'phase/{phase}',f'length/{length}'):
                     add(label,opportunities,total,calls)
                 for h,take in enumerate(head_counts):add(f'head/{h:02}',mask.shape[1]*jt,take,calls)
@@ -106,6 +120,8 @@ class Runtime:
         self.counts['global_kept']=kept if self.entries else self.counts['global_eligible']
         self.counts['local_kept']=self.counts['local_eligible'];self.counts['C']=self.canvas
         self.counts['global_skipped']=self.counts['global_eligible']-self.counts['global_kept']
+        self.counts['global_kept_pairs']=kept_pairs if self.entries else self.counts['global_eligible_pairs']
+        self.counts['committed_canvases']=self.counts['commit_forwards']
         fallback=[e['fallback_units'].sum()*(e['first']+e['history']+e['held']) for e in self.entries if 'fallback_units' in e]
         self.counts['global_invalid_full_support_units']=int(torch.stack(fallback).sum()) if fallback else 0
         gate_entries=[e for e in self.entries if 'voters' in e]
