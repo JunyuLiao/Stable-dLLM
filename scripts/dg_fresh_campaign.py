@@ -25,7 +25,8 @@ def append(p,x):
 def state(p,x):
  temp=p.with_suffix('.tmp');temp.write_text(json.dumps(x,indent=2)+'\n');temp.replace(p)
 def sources():
- paths=[*(ROOT/'experiments/diffusiongemma_fresh_20261113').glob('*.py'),Path(__file__),ROOT/'scripts/gpu_reservation.py',ROOT/'scripts/v31_official.py',ROOT/'scripts/v27_humaneval.py']
+ paths=[*(ROOT/'experiments/diffusiongemma_fresh_20261113').glob('*.py'),Path(__file__),ROOT/'scripts/gpu_reservation.py',ROOT/'scripts/v31_official.py',ROOT/'scripts/v27_humaneval.py',
+        ROOT/'scripts/dg_fresh_queue.py',ROOT/'scripts/dg_fresh_score.py',ROOT/'scripts/dg_fresh_clean_timing.py',ROOT/'scripts/dg_fresh_operator_diagnostic.py']
  return {str(p.relative_to(ROOT)):sha(p) for p in paths}
 def actual_seed(suite,id_,seed):return int.from_bytes(hashlib.sha256(f'dg_fresh|{suite}|{id_}|{seed}'.encode()).digest()[:4],'big')%(2**31)
 def verify(root):
