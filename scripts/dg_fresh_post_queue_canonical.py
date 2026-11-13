@@ -16,7 +16,7 @@ def run(root,out):
                     ('dg_fresh_result_tables.py','dg_fresh_result_tables_canonical.py',2)]:
         assert revised.count(old)==count,(old,revised.count(old));revised=revised.replace(old,new);replacements.append((old,new))
     insertion="    c.write(out / 'protocol.json', dict(status='frozen_before_postprocessing',"
-    expanded="    source_paths.extend([ROOT / ('scripts/' + name) for name in ('dg_fresh_canonical.py','dg_fresh_post_queue.py','dg_fresh_score.py','dg_fresh_independent_audit.py','dg_fresh_result_tables.py')])\n"+insertion
+    expanded="    source_paths.extend([ROOT / ('scripts/' + name) for name in ('dg_fresh_canonical.py','dg_fresh_score_canonical.py','dg_fresh_post_queue.py','dg_fresh_score.py','dg_fresh_independent_audit.py','dg_fresh_result_tables.py')])\n"+insertion
     assert revised.count(insertion)==1;revised=revised.replace(insertion,expanded)
     undone=revised.replace(expanded,insertion)
     for old,new in reversed(replacements):undone=undone.replace(new,old)

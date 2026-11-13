@@ -853,3 +853,20 @@ threshold or saved payload is modified; no generation rerun. Reversible source
 edits expose only the scorer text argument and supplemental code diagnostics.
 Canonical source qualification/HF-backend decode parity pending before launch.
 Root generation remains5b2a34bd. Old stopped post attempts remain immutable.
+
+
+### 2026-11-13 14:23 UTC — Canonical scoring representation qualified
+
+Checkpoint Tokenizer.decode(skip_special_tokens=False) exactly equals native
+HF.decode(clean_up_tokenization_spaces=False) for all1476 HE outputs. All1476
+saved display strings exactly equal skip_special_tokens=True; IDs/hashes
+unchanged.1469 contain canonical final marker,7 do not; no correctness scored
+or inferred. Four synthetic final-boundary tests pass. Source/decoder hashes
+in attempt003/scoring_decoding_qualification/attempt001. Original official
+extractors and scoring functions stay unchanged; reversible wrappers replace
+only their text argument, plus corresponding supplemental code diagnostics.
+New postprocessing/attempt002 will bind canonical scorer and independent
+rescorer sources; old postprocessing/attempt001 stopped before scoring.
+Generation continues uninterrupted: AIME FULL/PW complete, all-kept active.
+No output, threshold, seed, sampler, cap, mask or frozen generation source
+changed. Private original display strings and token IDs remain immutable.
