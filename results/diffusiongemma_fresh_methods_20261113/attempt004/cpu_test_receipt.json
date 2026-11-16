@@ -1,0 +1,8 @@
+{
+  "status": "pass",
+  "command": "PYTHONPATH=src:. pinned-python -B -m pytest -q -p no:cacheprovider tests/test_dg_fresh_math.py",
+  "tests": 7,
+  "seconds": 2.96,
+  "fresh_equation_source_sha256": "a270123f8686fb7f0de9d1223b4819e414eaba30187e45df46ddcc07b43ab082",
+  "primary_sources_unchanged": true
+}

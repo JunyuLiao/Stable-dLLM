@@ -994,3 +994,30 @@ Official scoring remains pending until generationcomplete; canonical decoder
 wrappers mandatory. Newpostprocessor source separate from frozenprimary.
 Finalscoring/diagnostics/18cleanrequestcells/independentrescoring/audits/report
 andverifiedresource release remain required; holdreservationthroughout.
+
+
+### 2026-11-16 16:18 UTC — All new-owner replay gates passed
+
+Eightfirst-request replays(FULL/PW/all-kept/Cgate eachHE/AIME) exactly match
+saved outputhash,N/C/T,allcounts,finishreason andcanvas-callhistogram under
+newlease. replay_gate.json pass. Focused independentCPU equationtests7/7 pass
+again; officialsandbox/syntheticnumeric checks pass, no benchmarkscoreused.
+Missing30CgateAIME worker851415(start111669889) active; frozen tau retained,
+no calibrationretry. Next finalunstartedcumulativeAIMEcalibration+90. Oldpanels
+remain immutable. Waiting canonicalpostprocessor848824, newmixedprovenance
+audit bound; do not use oldscorer on strippeddisplay text. Reservationheld
+owner847279,900shealth. Before any action verify liveprivate activeidentities.
+
+
+### 2026-11-16 16:36 UTC — Cgate missing30 complete; last cumulative panel generating
+
+Exact60old+30newCgateAIME disjointjoin passes90uniquecells at originaltau.
+CumulativeD512AIME calibratedepsilon.17451714787309208,51.0776%GLOBAL
+sparsity on sixfixedcount-onlyprompts after10candidates; accuracyunused.
+Full90nowrunning underoriginal cap8192/native sampler/source. Oneallocator
+retry at16:24:41(922746880bytes) recovered;workercontinued, nofatalOOM.
+Memory~73.7GB at16:32health,63C,zeroECC,soleownedworker854026. Preserve
+warning asrealD512memorypressure, no outputcap/rank/cache/runtime change.
+All8newownerreplaygatespass, primarysourcesunchanged. Postprocessor848824
+waits for generationcomplete, canonicalscoringandmixedprovenanceauditbound.
+Finalreport/publication/releaseawaitallrequiredstages. Leaseattempt003held.
