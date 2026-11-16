@@ -972,3 +972,25 @@ panel files were modified. The new release receipt is
 `attempt003/pause/attempt002_preflight/`. H100 recheck: DEFAULT,0MiB,0%,zero
 uncorrected ECC, no compute apps, lease/keeper/MPS gone and UUID lock available.
 All continuation work awaits explicit instruction.
+
+
+### 2026-11-16 15:58 UTC — Explicit user resume; immutable attempt004 active
+
+User confirmed availability and requested continuation. NewUUID/exclusive/private
+MPS reservation attempt003 held (holder847279/start111501451, keeper847290,
+server847332); automatic900shealth. Original released leases remain immutable.
+Verified savedpublic/private,816historical+492preservedfiles, fullcheckpoint
+SHA256,input/package/upstream identities exact. Newgeneration rootattempt004,
+protocolcec143c7,source5ba6a779, unchanged14primaryselector/runtime/scorer
+sources.16completedpanels inherited explicitly; CgateAIME missing30only at
+frozen tau.09487735836, cumulativeAIME independent countcalibration+90.
+Eightfixed first-request replay gates(FULL/PW/all-kept/Cgate eachtask) precede
+primarygeneration. FirstFULLHE replayoutput/allcounts exact; nextPWactive.
+Coordinator847897, liveworkeridentity in attempt004/private/active_worker.json.
+New cgate assembly will copy original+continuedrecord bytes without rewriting
+recordprotocol hashes, with perrecord sourcehashprovenance; partialoldattempt
+untouched. Mixedprovenance audit helper verifies originals explicitly.
+Official scoring remains pending until generationcomplete; canonical decoder
+wrappers mandatory. Newpostprocessor source separate from frozenprimary.
+Finalscoring/diagnostics/18cleanrequestcells/independentrescoring/audits/report
+andverifiedresource release remain required; holdreservationthroughout.
