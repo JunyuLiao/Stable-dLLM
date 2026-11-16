@@ -31,6 +31,8 @@ def main(root,post,superseded,out):
                  'resume_scope.json','queue_binding.json','replay_gate.json','worker_receipts.jsonl','generation_complete.json'):
         copy(root/name,Path('frozen')/name)
     tree(root/'execution_bindings',Path('execution_bindings'))
+    for section in ('diagnostic_summary','resource_accounting','cgate_diagnostics'):
+        tree(root/section,Path('supplemental')/section)
     for suite in ('humaneval','aime26'):
         for arm in c.ARMS:tree(root/'panels'/suite/arm/'attempt001',Path('panels')/suite/arm/'attempt001')
     for source in sorted((root/'replay_panels').glob('*/*/attempt001/historical_replay_exact.json')):

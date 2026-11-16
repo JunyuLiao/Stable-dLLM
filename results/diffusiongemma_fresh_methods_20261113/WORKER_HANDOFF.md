@@ -1035,3 +1035,24 @@ independentrescore. SupersededV2HE164 separatelydouble-scoring CPU-only
 coordinator857316 afterallgenerationfinished. Reservation847279held,
 900shealth. Finalreport/audit/publication/releasepending; noheadlineclaims
 untilofficialsummary andindependentchecks. Keep scopepreviouslyexamined.
+
+
+### 2026-11-16 17:09 UTC — Official primary scoring/audits pass; timing underway
+
+Canonicalofficialscoring2286 complete, mixedprovenancefairnesspass(all original
+recordbytes/protocoljoins). FULL/PW outputhash,N/C/T identical254/254; allkept
+consumerdifferenthash254/254, retainedseparatecontrol. Initial AIME FULL47/90,
+allkept50,mass47,V248,BLASST48,length54,Cgate48,cumulative53. HE FULL/PW158/164,
+allkept157,mass149,V2157,BLASST158,length/Cgate/cumulative159. Do notpromote
+smallrawdifferences tosuperiority/noninferiority; fullSPmisses explicit.
+SupersededoldV2HE147/164 independenttwoCPUrescores perrecordexact, distinct
+fromprimaryV2. No accuracyusedforcountcalibration. Commonstatediagnostic97
+statescomplete; exactnontrivialheadcountcoverageconditionalanddifferentby
+method, compareeachagainstitsownsameunitmassreferenceonly. Adaptertiming
+complete. SixHEcleanrequestcells passed output/N/C/T/work andzero timed
+capture/JIT; lengthHEactive next. All18cells plusfinalindependentprimary
+rescore/model/history/privacy auditremainqueued. Reservationattempt003held
+847279,automatic900shealth. Reportgenerator dg_fresh_final_report.py frozen
+source3ad7fd63, finalpublication dg_fresh_continue_publish.py; do not run final
+reportuntilallpostgatespass. Workerfinalreport/sanitizedpublication/verified
+release/supervisorhandbackstillpending. No remote push requested.
