@@ -17,7 +17,7 @@ def main(root,post,diagnostic,superseded,out):
         'All 2,286 primary generations are complete and officially scored, with independent rescoring and mixed-provenance/source/fairness/shard/privacy/historical-integrity audits. The study implements six fresh GLOBAL selectors, uniform four-call reuse, and three fresh dense/all-kept controls. These are previously examined exploratory cohorts; calibration uses benchmark-derived prompts for tile counts only.','',
         'Length-adapted V2 has the highest observed AIME score (54/90), followed by cumulative D512 (53/90), against corrected dense 47/90. V2 and BLASST each score48/90. HumanEval scores are157/164 for V2,158/164 for BLASST/dense, and159/164 for length-V2/C-gate/cumulative. These small quality differences and unmatched full-panel work do not establish universal method superiority or noninferiority.','',
         '## Setup and controls','',
-        'DiffusionGemma-26B-A4B-it revision `f7f5b7f5fa82ffc52addd066915886d497f5517b`, BF16, batch1, one H100. GLOBAL layers5/11/17/23/29 have16query heads,2KV heads,D512; only GLOBAL denoising is sparse. LOCAL25layers, prefill and commit remain native dense. Decisions are per-query-head Q128/KV64; the rows32 consumer physically skips retained-list QK/PV tiles. All four or five KV64 tiles overlapping the256-token current canvas are mandatory. Refresh calls1/5/9/... use current Q/K/V; hold three calls; reset at each canvas/request. No sticky retention, cross-canvas carry, extra model forward or sampler/EOS/stopping change.','',
+        '`DiffusionGemma-26B-A4B-it` revision `f7f5b7f5fa82ffc52addd066915886d497f5517b`, BF16, batch1, one H100. GLOBAL layers5/11/17/23/29 have16query heads,2KV heads,D512; only GLOBAL denoising is sparse. The other 25 LOCAL layers, prefill and commit remain native dense. Decisions are per-query-head Q128/KV64; the rows32 consumer physically skips retained-list QK/PV tiles. All four or five KV64 tiles overlapping the256-token current canvas are mandatory. Refresh calls1/5/9/... use current Q/K/V; hold three calls; reset at each canvas/request. No sticky retention, cross-canvas carry, extra model forward or sampler/EOS/stopping change.','',
         'AIME26:30problems × panel seeds42/43/44 (90requests), official numeric final-response scoring. HumanEval:164problems × seed42, official sandboxed functional tests on extracted complete functions. Both retain thinking and8192new-token caps, native48-call canvas limit, and native proposal/acceptance/re-noising/confidence/stability/entropy/temperature rules. Exact prompt, tokenizer, checkpoint, scorer and SHA-derived per-question RNG identities are frozen. Returned token length includes thinking.','',
         'Numerical runtime is explicitly amended: mode3/backend=eager/native custom_ops=all with actual FULL or PIECEWISE CUDA graphs and native FA4,6GiBKV cache,max context12288,private MPS. This is not enforce_eager. Default Inductor failed pre-sampling cross-process native-logit reproducibility; its precise offending operation remains unresolved. No old Inductor timing or accuracy is pooled. All compared arms share the qualified runtime, and eight full-request replays verified exact outputs/N/C/T/work after reservation reacquisition.','',
         'FULL and PIECEWISE native controls have identical output hashes and N/C/T for254/254requests. All-kept uses the fresh D512 consumer and changes output hashes for254/254, despite operator qualification; its accuracy is50/90 AIME and157/164 HumanEval. It remains a separate matched-consumer control, rather than being treated as numerically identical to native dense.','',
@@ -64,6 +64,11 @@ def main(root,post,diagnostic,superseded,out):
         'Operator qualification passed53checks and42adversarial cases, plus repeated cross-process native method/control gates. The upstream D512 sparse-list integration failed a partial-mask test and was not used; the fresh common-softmax D512 consumer passed the unchanged tolerance. Default Inductor replay failure, allocator retry, failed/superseded attempts and auxiliary parent malloc-on-exit incidents remain preserved. No sampler, EOS, output cap, value rank or threshold was silently changed to repair them.','',
         'Official scoring decodes immutable token IDs with the checkpoint tokenizer while retaining thought/final special tokens. vLLM display text strips these delimiters and was not fed to the frozen final-channel extractor. All1476HumanEval decodes matched native HF decoding; the issue was caught before any benchmark score. Independent rescoring reproduces2286primary+164superseded correctness values exactly; source/model/scorer/input identities,144primarylogicalshards, privacy and historical checks are separate receipts. Private inputs, gold, generated text, token IDs and tensors remain outside Git.','',
         'The resource release receipt and final worker handoff are separate finalization evidence. A supervisor’s independent scientific review remains pending; the worker’s independent rescore/audit is not represented as that external review.','']
+    resources=root/'resource_accounting/attempt001/summary.json'
+    if resources.exists():
+        r=c.read(resources);position=lines.index('## Reproducibility, failures and evidence')
+        lines[position:position]=['## Resource accounting','',
+            f"The 2,286 primary audited requests accumulated {r['primary_audit_request_wall_seconds']:,.2f} request-wall seconds; CUDA request-event spans total {r['primary_audit_CUDA_request_span_seconds']:,.2f} seconds. Recorded generation-worker elapsed time totals {r['recorded_generation_worker_wall_seconds']:,.2f} seconds, including model loading, warm-up and calibration. Postprocessing-worker elapsed time totals {r['recorded_postprocessing_worker_wall_seconds']:,.2f} seconds and includes CPU scoring. These overlapping totals must not be added. Exact total GPU busy seconds are unavailable; two interrupted historical workers lack complete wall-time receipts. H100 reservation intervals include coding/idle gaps and the briefly released second preflight; the final release receipt provides their endpoint. See `resource_accounting.json` for scope and limitations.",'']
     def readable(line):
         if line.startswith(('#','|')):return line
         parts=re.split(r'(`[^`]*`)',line)
@@ -71,10 +76,14 @@ def main(root,post,diagnostic,superseded,out):
             if i%2:continue
             part=re.sub(r'(?<=[a-z])(?=\d)', ' ',part)
             part=re.sub(r'(?<=\d)(?=[A-Za-z])', ' ',part)
+            part=re.sub(r'(?<=%)(?=[A-Za-z])', ' ',part)
             part=re.sub(r',(?=[A-Za-z])', ', ',part)
+            part=re.sub(r',(?=\d{1,3}/)', ', ',part)
             part=re.sub(r'(?<=[A-Za-z]),(?=\d)', ', ',part)
             for a,b in [('GiBKV','GiB KV'),('GLOBAL5 native states','native states from GLOBAL layer 5'),
-                        ('fullQK','full QK'),('projectedPV','projected PV'),('VRMS','V RMS')]:part=part.replace(a,b)
+                        ('fullQK','full QK'),('projectedPV','projected PV'),('VRMS','V RMS'),
+                        ('visibleKV','visible KV'),('fullD512','full D512'),('primarylogicalshards','primary logical shards'),
+                        ('denoisingS','denoising S')]:part=part.replace(a,b)
             parts[i]=part
         return ''.join(parts)
     (out/'README.md').write_text('\n'.join(readable(line) for line in lines));c.write(out/'timing_summary.json',timing)
@@ -87,7 +96,6 @@ def main(root,post,diagnostic,superseded,out):
         source=diagnostic/name
         with (out/name).open('xb') as stream:stream.write(source.read_bytes())
         copies.append(dict(file=name,source_sha256=c.sha(source)))
-    resources=root/'resource_accounting/attempt001/summary.json'
     if resources.exists():
         with (out/'resource_accounting.json').open('xb') as stream:stream.write(resources.read_bytes())
         copies.append(dict(file='resource_accounting.json',source_sha256=c.sha(resources)))

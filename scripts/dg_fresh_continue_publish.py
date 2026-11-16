@@ -17,9 +17,12 @@ def main(root,post,superseded,out):
         elif source.suffix=='.jsonl':
             for line in source.read_text().splitlines():privacy(json.loads(line))
         dest=out/target;dest.parent.mkdir(parents=True,exist_ok=True)
-        with dest.open('xb') as stream:stream.write(source.read_bytes())
-        assert c.sha(source)==c.sha(dest)
-        inventory.append(dict(path=str(target),source=str(source.relative_to(ROOT)),sha256=c.sha(dest)))
+        data=source.read_bytes();sanitized=data.replace(str(ROOT).encode(),b'${REPO_ROOT}')
+        assert b'/home/' not in sanitized and b'/data/' not in sanitized,('private host path',source)
+        with dest.open('xb') as stream:stream.write(sanitized)
+        if data==sanitized:assert c.sha(source)==c.sha(dest)
+        inventory.append(dict(path=str(target),source=str(source.relative_to(ROOT)),sha256=c.sha(dest),source_sha256=c.sha(source),
+            private_host_path_redacted=data!=sanitized))
     def tree(source,target):
         if not source.exists():return
         for directory,dirs,files in os.walk(source,followlinks=True):
@@ -55,7 +58,9 @@ def main(root,post,superseded,out):
     for relative,digest in c.read(development/'historical_inventory.json').items():assert c.sha(ROOT/relative)==digest
     for relative,digest in c.read(study/'preserved_attempts_inventory001.json')['files'].items():assert c.sha(study/relative)==digest
     c.write(out/'manifest.json',dict(source_sha256=c.sha(Path(__file__)),root_protocol_sha256=c.sha(root/'protocol.json'),files=inventory,
-        copied_files=len(inventory),private_payloads_included=False,regular_files_only=True,all_copies_byte_identical=True,
+        copied_files=len(inventory),private_payloads_included=False,regular_files_only=True,
+        source_bytes_preserved_except_explicit_host_path_redaction=True,
+        host_path_redacted_files=[r['path'] for r in inventory if r['private_host_path_redacted']],
         primary_requests=2286,inherited=2166,continued=120,additional_superseded_HE_panel=164,
         original_per_record_protocol_hashes_retained=True,exploratory_previously_examined=True))
     c.write(out/'final_complete.json',dict(status='complete_sanitized_evidence_package',files=len(inventory),manifest_sha256=c.sha(out/'manifest.json'),supervisor_independent_review_pending=True))
