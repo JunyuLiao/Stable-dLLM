@@ -141,3 +141,17 @@ map; use them as actual consumed held work only when `current_is_refresh=false`.
 Local error/bounds do not certify held calls, logits or final task quality.
 Auxiliary Python status/launcher parents twice aborted with malloc-on-exit134;
 campaign workers completed normally. The auxiliary cause remains unresolved.
+
+## Second user pause — 2026-11-16 01:25 UTC
+
+The user requested stopping again and freeing the resource before continuation
+setup. A fresh reservation was held at `reservation/attempt002/`, then released
+at 01:25:39 UTC. No generation worker, coordinator, replay, calibration or
+continuation protocol was launched or created. The old attempt003 checkpoint
+remains exactly 2166/2286 requests with no scoring. New reservation receipt:
+`reservation/attempt002/released.json`; pause evidence:
+`attempt003/pause/attempt002_preflight/`.
+
+Verified after release: DEFAULT,0MiB,0% utilization,zero volatile uncorrected
+ECC, no compute apps; holder, keeper and MPS PIDs are gone and the UUID advisory
+lock is available. Continue only after a further explicit user instruction.

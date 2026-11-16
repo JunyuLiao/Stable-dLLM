@@ -959,3 +959,16 @@ and native/all-kept replay under the new MPS owner, then only120missing cells,
 with original per-record/shard provenance retained. Do not silently rewrite
 root hashes or append old partial attempts. Canonical decoding is mandatory
 for all official scoring/code diagnostics. No automatic process remains.
+
+
+### 2026-11-16 01:25 UTC — User stopped before continuation setup
+
+User again requested stop and resource release. The new reservation
+`reservation/attempt002/` was held for about108seconds and then released before
+any generation worker, replay, calibration, coordinator or continuation
+protocol was launched. The prior attempt003 checkpoint remains2166/2286; no
+panel files were modified. The new release receipt is
+`reservation/attempt002/released.json`; preflight handoff is in
+`attempt003/pause/attempt002_preflight/`. H100 recheck: DEFAULT,0MiB,0%,zero
+uncorrected ECC, no compute apps, lease/keeper/MPS gone and UUID lock available.
+All continuation work awaits explicit instruction.
