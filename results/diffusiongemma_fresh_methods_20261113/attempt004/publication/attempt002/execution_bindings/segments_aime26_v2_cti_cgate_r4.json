@@ -1,0 +1,21 @@
+{
+  "source_sha256": "67cd22623d99b805a8b34fb5a1200571c3b11d43348d056cffddfb54027ccecb",
+  "original_panel_source_sha256": "69a321f937550a96e0ced227e2537994e553f3fa97e6a17ae0f945ff1f91fa3f",
+  "revised_panel_source_sha256": "6dba18dfbfecd0ad467dfbeb9a02d141910590b0f3ce78372c8dcbdf14628ac6",
+  "reversible_edits": [
+    {
+      "before": "leaf=root/'panels'/suite/arm/'attempt001'",
+      "after": "leaf=root/'segments'/suite/arm/'attempt001'"
+    },
+    {
+      "before": " threshold_arm=arm in p['calibration']['initial'];trials=[]\n if threshold_arm:\n  initial=p['calibration']['initial'][arm];logparam=initial if arm=='blasst_cti_r4' else math.log(initial);low,high=logparam-12,logparam+12\n  for trial in range(10):\n   parameter=logparam if arm=='blasst_cti_r4' else math.exp(logparam);rs=[]\n   for id_ in p['calibration']['manifests'][suite]['calibration_ids']:\n    r,raw=generate(by[id_],42,parameter,'calibration');append(leaf/'calibration/records.jsonl',dict(r,candidate=trial));append(leaf/'calibration/private/generation.private.jsonl',dict(raw,candidate=trial));rs.append(r)\n   eligible=sum(r['counts']['global_eligible'] for r in rs);kept=sum(r['counts']['global_kept'] for r in rs);sp=1-kept/eligible\n   point=dict(candidate=trial,parameter=parameter,log_parameter=logparam,eligible=eligible,kept=kept,sparsity=sp);trials.append(point)\n   state(root/'private/progress.json',dict(arm=arm,suite=suite,phase='calibration',trial=trial,sparsity=sp))\n   if .48<=sp<=.52:break\n   if sp<.5:low=logparam\n   else:high=logparam\n   logparam=(low+high)/2\n  chosen=min(trials,key=lambda r:abs(r['sparsity']-.5))\n else:chosen=dict(parameter=0.,sparsity=None)\n write(leaf/'calibration.json',dict(accuracy_used=False,full_retry=False,trials=trials,chosen=chosen,selection='closest pooled GLOBAL actual sparsity, mandatory included'))\n",
+      "after": " calibration=read(old/'panels'/suite/arm/'attempt001/calibration.json');chosen=calibration['chosen']\n write(leaf/'calibration.json',calibration)\n"
+    },
+    {
+      "before": " for shard in range(8):\n",
+      "after": " cells=[(row,s) for row,s in cells if (row['id'],s) not in saved]\n for shard in range(8):\n  if not any(i%8==shard for i in range(len(cells))):continue\n"
+    }
+  ],
+  "native_generate_function_unchanged": true,
+  "accuracy_used": false
+}

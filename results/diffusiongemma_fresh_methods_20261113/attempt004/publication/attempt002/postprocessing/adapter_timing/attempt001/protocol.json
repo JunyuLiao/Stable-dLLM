@@ -1,0 +1,9 @@
+{
+  "source_sha256": "fa0bbf78eb337a1882c20c3e0cd18cf596137f24a87feee546f190d3afd8ad28",
+  "root_protocol_sha256": "cec143c7526a52e32f21ddc74326f30239ec167b319edcb6fd86349ac5a8a019",
+  "warm": 3,
+  "repeats": 10,
+  "selection": "all-kept path: first call, later canvas, 1K/4K/8K crossings; all available, no accuracy selection",
+  "scope": "isolated qualified GLOBAL adapter: gather, optional discovery, list construction, D512 consumer; excludes native QKV projection/cache write/other layers",
+  "held": "current same-state QKV with the just-refreshed mask; no claim about mask aging or native request time"
+}

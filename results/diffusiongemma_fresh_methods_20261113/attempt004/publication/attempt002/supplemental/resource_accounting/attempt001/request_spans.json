@@ -1,0 +1,164 @@
+[
+  {
+    "suite": "aime26",
+    "arm": "dense_full_native_fix51994",
+    "requests": 90,
+    "audit_request_wall_seconds": 519.3743362426758,
+    "audit_CUDA_request_span_seconds": 519.3729288330078,
+    "span_definition": "Includes host scheduling gaps and selected snapshot overhead; not GPU busytime",
+    "peak_torch_allocated_bytes": 60006224896
+  },
+  {
+    "suite": "aime26",
+    "arm": "dense_piecewise_native",
+    "requests": 90,
+    "audit_request_wall_seconds": 654.4229187965393,
+    "audit_CUDA_request_span_seconds": 654.4213935546875,
+    "span_definition": "Includes host scheduling gaps and selected snapshot overhead; not GPU busytime",
+    "peak_torch_allocated_bytes": 60006255616
+  },
+  {
+    "suite": "aime26",
+    "arm": "allkept_global_sparse_consumer",
+    "requests": 90,
+    "audit_request_wall_seconds": 762.3037269115448,
+    "audit_CUDA_request_span_seconds": 762.2992937011719,
+    "span_definition": "Includes host scheduling gaps and selected snapshot overhead; not GPU busytime",
+    "peak_torch_allocated_bytes": 60021654016
+  },
+  {
+    "suite": "aime26",
+    "arm": "mass_top_half_r4",
+    "requests": 90,
+    "audit_request_wall_seconds": 506.4200813770294,
+    "audit_CUDA_request_span_seconds": 506.4150899658203,
+    "span_definition": "Includes host scheduling gaps and selected snapshot overhead; not GPU busytime",
+    "peak_torch_allocated_bytes": 60019220480
+  },
+  {
+    "suite": "aime26",
+    "arm": "v2_cti_r4",
+    "requests": 90,
+    "audit_request_wall_seconds": 1034.3026649951935,
+    "audit_CUDA_request_span_seconds": 1034.2978712158204,
+    "span_definition": "Includes host scheduling gaps and selected snapshot overhead; not GPU busytime",
+    "peak_torch_allocated_bytes": 60019052544
+  },
+  {
+    "suite": "aime26",
+    "arm": "blasst_cti_r4",
+    "requests": 90,
+    "audit_request_wall_seconds": 727.5073590278625,
+    "audit_CUDA_request_span_seconds": 727.5016643066406,
+    "span_definition": "Includes host scheduling gaps and selected snapshot overhead; not GPU busytime",
+    "peak_torch_allocated_bytes": 60018339328
+  },
+  {
+    "suite": "aime26",
+    "arm": "v2_cti_length_r4",
+    "requests": 90,
+    "audit_request_wall_seconds": 764.7231702804565,
+    "audit_CUDA_request_span_seconds": 764.717874633789,
+    "span_definition": "Includes host scheduling gaps and selected snapshot overhead; not GPU busytime",
+    "peak_torch_allocated_bytes": 60019198976
+  },
+  {
+    "suite": "aime26",
+    "arm": "v2_cti_cgate_r4",
+    "requests": 90,
+    "audit_request_wall_seconds": 741.2351562976837,
+    "audit_CUDA_request_span_seconds": 741.2299482421874,
+    "span_definition": "Includes host scheduling gaps and selected snapshot overhead; not GPU busytime",
+    "peak_torch_allocated_bytes": 60027542528
+  },
+  {
+    "suite": "aime26",
+    "arm": "cumulative_d512_r4",
+    "requests": 90,
+    "audit_request_wall_seconds": 798.6060135364532,
+    "audit_CUDA_request_span_seconds": 798.6008532714844,
+    "span_definition": "Includes host scheduling gaps and selected snapshot overhead; not GPU busytime",
+    "peak_torch_allocated_bytes": 61480587776
+  },
+  {
+    "suite": "humaneval",
+    "arm": "dense_full_native_fix51994",
+    "requests": 164,
+    "audit_request_wall_seconds": 170.05774331092834,
+    "audit_CUDA_request_span_seconds": 170.05593576049804,
+    "span_definition": "Includes host scheduling gaps and selected snapshot overhead; not GPU busytime",
+    "peak_torch_allocated_bytes": 60006078464
+  },
+  {
+    "suite": "humaneval",
+    "arm": "dense_piecewise_native",
+    "requests": 164,
+    "audit_request_wall_seconds": 215.36539554595947,
+    "audit_CUDA_request_span_seconds": 215.363004196167,
+    "span_definition": "Includes host scheduling gaps and selected snapshot overhead; not GPU busytime",
+    "peak_torch_allocated_bytes": 60006109184
+  },
+  {
+    "suite": "humaneval",
+    "arm": "allkept_global_sparse_consumer",
+    "requests": 164,
+    "audit_request_wall_seconds": 236.63196802139282,
+    "audit_CUDA_request_span_seconds": 236.62166983032228,
+    "span_definition": "Includes host scheduling gaps and selected snapshot overhead; not GPU busytime",
+    "peak_torch_allocated_bytes": 60015231488
+  },
+  {
+    "suite": "humaneval",
+    "arm": "mass_top_half_r4",
+    "requests": 164,
+    "audit_request_wall_seconds": 179.39772844314575,
+    "audit_CUDA_request_span_seconds": 179.388065826416,
+    "span_definition": "Includes host scheduling gaps and selected snapshot overhead; not GPU busytime",
+    "peak_torch_allocated_bytes": 60007378432
+  },
+  {
+    "suite": "humaneval",
+    "arm": "v2_cti_r4",
+    "requests": 164,
+    "audit_request_wall_seconds": 527.566000699997,
+    "audit_CUDA_request_span_seconds": 527.5565879516602,
+    "span_definition": "Includes host scheduling gaps and selected snapshot overhead; not GPU busytime",
+    "peak_torch_allocated_bytes": 60016544768
+  },
+  {
+    "suite": "humaneval",
+    "arm": "blasst_cti_r4",
+    "requests": 164,
+    "audit_request_wall_seconds": 246.32745742797852,
+    "audit_CUDA_request_span_seconds": 246.3194213409424,
+    "span_definition": "Includes host scheduling gaps and selected snapshot overhead; not GPU busytime",
+    "peak_torch_allocated_bytes": 60014062080
+  },
+  {
+    "suite": "humaneval",
+    "arm": "v2_cti_length_r4",
+    "requests": 164,
+    "audit_request_wall_seconds": 270.6463587284088,
+    "audit_CUDA_request_span_seconds": 270.63833840942385,
+    "span_definition": "Includes host scheduling gaps and selected snapshot overhead; not GPU busytime",
+    "peak_torch_allocated_bytes": 60012935680
+  },
+  {
+    "suite": "humaneval",
+    "arm": "v2_cti_cgate_r4",
+    "requests": 164,
+    "audit_request_wall_seconds": 281.49880743026733,
+    "audit_CUDA_request_span_seconds": 281.4905517883301,
+    "span_definition": "Includes host scheduling gaps and selected snapshot overhead; not GPU busytime",
+    "peak_torch_allocated_bytes": 60022221312
+  },
+  {
+    "suite": "humaneval",
+    "arm": "cumulative_d512_r4",
+    "requests": 164,
+    "audit_request_wall_seconds": 255.78511786460876,
+    "audit_CUDA_request_span_seconds": 255.775996673584,
+    "span_definition": "Includes host scheduling gaps and selected snapshot overhead; not GPU busytime",
+    "peak_torch_allocated_bytes": 61426960384
+  }
+]

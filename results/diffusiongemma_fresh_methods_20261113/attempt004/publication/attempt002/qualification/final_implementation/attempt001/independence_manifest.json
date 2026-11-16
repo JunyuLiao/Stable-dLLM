@@ -1,0 +1,17 @@
+{
+  "status": "declaration_and_runtime_import_gate",
+  "new_source_namespace": "experiments/diffusiongemma_fresh_20261113",
+  "allowed_external_project_modules": [
+    "scripts.gpu_reservation",
+    "scripts.v31_official standalone official functions",
+    "scripts.v27_humaneval standalone official scoring"
+  ],
+  "allowed_upstream": [
+    "vLLM native model/sampler/graph/runtime",
+    "upstream FA4 APIs/source",
+    "Torch/Triton/CUDA"
+  ],
+  "forbidden": "Prior project sparse selectors/kernels/coordinators and implementation-derived tests",
+  "runtime_module_gate": "Finalpanel refuses other experiments.* imports outside newnamespace; receipts written perpanel",
+  "provenance": "Yuhan mass/reuse baseline; Junyu value-direction/query protection; independent fresh Gemma ports named distinctly."
+}

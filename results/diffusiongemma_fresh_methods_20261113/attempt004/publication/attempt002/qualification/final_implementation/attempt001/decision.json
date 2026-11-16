@@ -1,0 +1,44 @@
+{
+  "status": "qualified_final_source",
+  "utc": "2026-11-13T12:21:36.162676+00:00",
+  "source_commit": "847881a1f30d513315ca63171daca82ab1d825a1",
+  "gates": {
+    "qualification/kernels/attempt010/final_complete.json": "b0197f4697c4113c227425b0168c746e831ff500deec5a53ca3c8c0e261cf5b0",
+    "qualification/adversarial/attempt004/final_complete.json": "e0a72d0cc8903faa92a523ac459c45f670d1e3e6150f4da3ebde4b9b362282c5",
+    "qualification/native_adapter/cross_process_requalified.json": "3b9754db0c0bc251a6e7d494d3c09aa3d2ece7985cadbb433b444331451fc7ec",
+    "qualification/native_adapter/final_source_replay.json": "9beed8c31ab6c46110fb7a154816e778ec2d5edcc51b20b4c42b4a0cd9246653",
+    "qualification/native_full/attempt002/final_complete.json": "d087f2f57c8813cb724d8173e2ccac2969d02f1ff301e8b3a703194b4ed4deb6",
+    "profiling/attempt002/final_complete.json": "0c8cf18e5be28e65189186851e6f4ed0f7837630ef7e0a8b8d623809e5489a82"
+  },
+  "full_qualification": "results/diffusiongemma_fresh_methods_20261113/attempt001/qualification/native_full/attempt002",
+  "native_adapter": "qualification/native_adapter/attempt007",
+  "native_control_cross_process_requests": 36,
+  "final_source_replay_requests": 18,
+  "kernel_checks": 53,
+  "adversarial_checks": 42,
+  "runtime": {
+    "compiler_mode": 3,
+    "backend": "eager",
+    "custom_ops": [
+      "all"
+    ],
+    "FULL_control_actual_graph": true,
+    "sparse_actual_graph": "PIECEWISE",
+    "native_attention": "FA4",
+    "sparse_consumer": "fresh D512 Triton rows32,KV64,one shared softmax,lists reused r4",
+    "cache_bytes": 6442450944,
+    "max_model_len": 12288
+  },
+  "optimization": "Rows32 versus16 exact native outputs/N/C/T/work; immutable lists cached on held calls; dynamic length/tilecount/threshold to reduce shape JIT; no changed recurrence or proposal/stopping.",
+  "accuracy_used": false,
+  "full_panel_requests": 2286,
+  "earlier_failed_attempts_preserved": true,
+  "source_independence": "Fresh namespace derived from mathematical brief; no previous project sparse implementations read/copied/imported during this campaign. Prior algorithmic knowledge acknowledged; not a formal personnel clean-room claim.",
+  "limitations": [
+    "Prior Inductor runtime fails cross-process native gate; new runtime must be explicit in reports",
+    "Upstream D512 sparse-list binding failed partial-mask consumer gate; not adopted",
+    "No claim of end-to-end speedup from kernel improvement or50%GLOBALtile target",
+    "Native may execute next-canvas lookahead before returning cap/EOS; all actual N/C kept; committed canvases separately counted",
+    "Near-unit omitted mass guard keeps tiles for safety; actual kept work includes safe retention"
+  ]
+}

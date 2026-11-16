@@ -1,0 +1,13 @@
+{
+  "status": "complete_descriptive_diagnostic_summary",
+  "source_sha256": "6f3da4694de8091b009a60dd32b707ba517cdc65a8a09e03deb995ac78c4d8ed",
+  "common_state_records_sha256": "92e782e6e7fc10243b2855ddf4b557dcd7df665a6124f65b7c182f887699a4e7",
+  "no_accuracy_based_selection": true,
+  "limitations": [
+    "Not a task-accuracy or native-decision guarantee",
+    "Normalized error denominator is full-value RMS, not norm of dense output",
+    "Unit is query head/Q128 on GLOBAL5; conditional exact-count coverage excludes trivial mandatory-only units",
+    "Actual held-mask fields on refresh snapshots refer to the pre-refresh old map, not the new consumed map",
+    "Adapter medians are common-tensor measurements, not full native module/request speedups"
+  ]
+}

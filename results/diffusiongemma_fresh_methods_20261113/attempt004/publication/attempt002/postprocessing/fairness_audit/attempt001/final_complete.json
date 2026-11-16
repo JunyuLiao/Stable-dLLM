@@ -1,0 +1,22 @@
+{
+  "status": "complete_fairness_audit",
+  "source_sha256": "c3021a6852d1efa2b88d56b68755a0835652c7102309c03bad29362b5cffd5e1",
+  "root_protocol_sha256": "cec143c7526a52e32f21ddc74326f30239ec167b319edcb6fd86349ac5a8a019",
+  "official_numeric_identity": {
+    "module": "experiments.diffusion_gemma_aime30.protocol",
+    "file": "experiments/diffusion_gemma_aime30/protocol.py",
+    "sha256": "dede7aa20037ae16761e2848cfa0a1897beab0fd49fd5f4f8278b627970465e5"
+  },
+  "upstream_and_packages_exact": true,
+  "shards": 144,
+  "requests": 2286,
+  "actual_four_call_reuse_counts_exact": true,
+  "mandatory_support_all_kept": true,
+  "local_zero_skips": true,
+  "previously_examined_exploratory": true,
+  "limitations": [
+    "FULL/PIECEWISE and native/all-kept trajectories may differ; controls kept separate",
+    "Physical GLOBAL consumer tile denominator; LOCAL denominator is mapped legal opportunities",
+    "Same counts or local error do not establish native task quality preservation"
+  ]
+}

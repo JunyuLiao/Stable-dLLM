@@ -1,0 +1,110 @@
+{
+  "status": "superseded_count_search_panel_not_primary",
+  "requests": 164,
+  "correct": 147,
+  "accuracy": 0.8963414634146342,
+  "calibration": {
+    "accuracy_used": false,
+    "full_retry": false,
+    "trials": [
+      {
+        "candidate": 0,
+        "parameter": 0.002999999999999999,
+        "log_parameter": -5.809142990314028,
+        "eligible": 547680,
+        "kept": 540576,
+        "sparsity": 0.0129710780017529
+      },
+      {
+        "candidate": 1,
+        "parameter": 1.210286380478205,
+        "log_parameter": 0.1908570096859723,
+        "eligible": 167360,
+        "kept": 109259,
+        "sparsity": 0.3471618068833652
+      },
+      {
+        "candidate": 2,
+        "parameter": 24.309251782726143,
+        "log_parameter": 3.1908570096859723,
+        "eligible": 246720,
+        "kept": 162400,
+        "sparsity": 0.3417639429312581
+      },
+      {
+        "candidate": 3,
+        "parameter": 108.94650802273988,
+        "log_parameter": 4.690857009685972,
+        "eligible": 246720,
+        "kept": 162400,
+        "sparsity": 0.3417639429312581
+      },
+      {
+        "candidate": 4,
+        "parameter": 230.6397592940332,
+        "log_parameter": 5.440857009685972,
+        "eligible": 246720,
+        "kept": 162400,
+        "sparsity": 0.3417639429312581
+      },
+      {
+        "candidate": 5,
+        "parameter": 335.5788696424268,
+        "log_parameter": 5.815857009685972,
+        "eligible": 246720,
+        "kept": 162400,
+        "sparsity": 0.3417639429312581
+      },
+      {
+        "candidate": 6,
+        "parameter": 404.7853836291953,
+        "log_parameter": 6.003357009685972,
+        "eligible": 246720,
+        "kept": 162400,
+        "sparsity": 0.3417639429312581
+      },
+      {
+        "candidate": 7,
+        "parameter": 444.56977185374785,
+        "log_parameter": 6.097107009685972,
+        "eligible": 246720,
+        "kept": 162400,
+        "sparsity": 0.3417639429312581
+      },
+      {
+        "candidate": 8,
+        "parameter": 465.905120671315,
+        "log_parameter": 6.143982009685972,
+        "eligible": 246720,
+        "kept": 162400,
+        "sparsity": 0.3417639429312581
+      },
+      {
+        "candidate": 9,
+        "parameter": 476.95374220957433,
+        "log_parameter": 6.167419509685972,
+        "eligible": 246720,
+        "kept": 162400,
+        "sparsity": 0.3417639429312581
+      }
+    ],
+    "chosen": {
+      "candidate": 1,
+      "parameter": 1.210286380478205,
+      "log_parameter": 0.1908570096859723,
+      "eligible": 167360,
+      "kept": 109259,
+      "sparsity": 0.3471618068833652
+    },
+    "selection": "closest pooled GLOBAL actual sparsity, mandatory included"
+  },
+  "global_sparsity": 0.6957702046938415,
+  "N": 8552,
+  "C": 444,
+  "T": 53132,
+  "original_protocol_sha256": "a97908fd1f9ab7e8d19960fe9a4d8a86aaf895bb789da291db0b63a9619f8d4a",
+  "source_sha256": "ffa448f62c8b7076b57979f906f17628a881711fdc343d453195cb98c8abebbd",
+  "scorer_sha256": "7a9e195cfcec3fa6ae6ec4b8a28f164749f95e12648536149ff8189002870104",
+  "disclosure": "Extra full164request panel preserved across a prospective calibration-source amendment before any benchmark scoring; final-root full_retry=false is per-attempt, not absence of this superseded panel",
+  "accuracy_used_for_threshold_choice": false
+}

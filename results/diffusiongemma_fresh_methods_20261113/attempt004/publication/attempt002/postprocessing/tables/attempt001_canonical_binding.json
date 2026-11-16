@@ -1,0 +1,23 @@
+{
+  "root_protocol_sha256": "cec143c7526a52e32f21ddc74326f30239ec167b319edcb6fd86349ac5a8a019",
+  "tokenizer_sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+  "tokenizers_version": "0.22.2",
+  "decoder": "checkpoint tokenizers.Tokenizer.decode(output_ids,skip_special_tokens=False)",
+  "reason": "vLLM display text strips special final-channel delimiters; token IDs preserve them",
+  "official_final_response_extraction_unchanged": true,
+  "official_scoring_math_unchanged": true,
+  "private_generations_and_output_ids_unchanged": true,
+  "accuracy_used_for_threshold_choice": false,
+  "source_sha256": "1c821fcb069f3bb3675e2f3709e05954c6b7afe39223ab32e8332588730dc304",
+  "diagnostic_edit": {
+    "original_source_sha256": "152b14af81c2b88f2c99363ed05de52925a41fcce922c1b420ac1f87145c211c",
+    "revised_source_sha256": "e42a81cd008b2c63c26b17248ceca46cc7d0027a629ac7c9fcf60a221626aa32",
+    "edits": [
+      {
+        "old": "extraction_diagnostic(raw['text'], gold[raw['id']]['entry_point'])",
+        "new": "extraction_diagnostic(canonical_text(raw), gold[raw['id']]['entry_point'])"
+      }
+    ],
+    "exact_reversible_edits": true
+  }
+}

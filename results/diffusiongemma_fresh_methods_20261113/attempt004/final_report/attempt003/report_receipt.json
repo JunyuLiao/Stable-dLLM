@@ -1,0 +1,62 @@
+{
+  "status": "complete_reviewable_worker_report",
+  "source_sha256": "29e39d74b4c8460f4188ac4578b86d965a52b57b4d915f26eb273d4b3f1f8261",
+  "summary_sha256": "0ea6bde9a8e165149591973209e7ddaccea819eb3d3402b24d747d7b67a17efc",
+  "independent_audit_sha256": "693251bd0da154f6edbe2b2e9757344cf8de8640e9ed8386f3c91bf78bef87e1",
+  "report_sha256": "6d25c0f671f7c9653cb29218a0d987fa778317b9eb09290e208b4dfd54281e0a",
+  "primary_requests": 2286,
+  "previously_examined_exploratory": true,
+  "table_copies": [
+    {
+      "file": "accuracy_denoising_work.csv",
+      "source_sha256": "2a15860ee61c443feb8ca6a920f89c04226c56d86031666ba2e9c554ef01ffff"
+    },
+    {
+      "file": "allocation.json",
+      "source_sha256": "6430d4d1da692b66b17eab01a26b5fbd6c239e89967651f5b07f40660fdfd441"
+    },
+    {
+      "file": "calibration.csv",
+      "source_sha256": "581bb9c3fa687ca0877f0861b24274de30286f53ff9e9c8696bac569426d2dac"
+    },
+    {
+      "file": "calibration.json",
+      "source_sha256": "b9d6ce5ade3c8920364ae7565d5c6a635cb8d97e64961bc3e4afafa1aaf845ed"
+    },
+    {
+      "file": "discovery_efficiency.csv",
+      "source_sha256": "b27ab5e372baea0242389533ce5ebe00fa3582fc30327e1661ba83e1cbbce3cc"
+    },
+    {
+      "file": "humaneval_code_diagnostics.csv",
+      "source_sha256": "a2e22e34f659f26f610ef690554563b143bb87daf684fc2685010b79c1cbc924"
+    },
+    {
+      "file": "humaneval_code_diagnostics.json",
+      "source_sha256": "ff958ca2531ed691269b7500e90ebacd8a46ad23dac0dae27e205097bede03ee"
+    },
+    {
+      "file": "paired_all.json",
+      "source_sha256": "004e47b6e59eef6918559f1a75208fb0c5b4d1278636710281ad773d0abc81c9"
+    },
+    {
+      "file": "work.json",
+      "source_sha256": "0e26c82220810b26401ae182dd4a5770a5ca4ceca397af65f2732c9b7f38f21f"
+    },
+    {
+      "file": "matched_mask.json",
+      "source_sha256": "c96a0a59e388b2aa168cb3be0d94806318f06f74f166e26cb67d8de616a06b02"
+    },
+    {
+      "file": "adapter_timing.json",
+      "source_sha256": "9c3c44451ecaec42eb65c33a7e58be453f42119f707b63ea02f307a3745f3322"
+    },
+    {
+      "file": "resource_accounting.json",
+      "source_sha256": "f2b1aacef8fe6a31d3b8a5f031ab76930eb09eab68a68fb02762460ae367abbe"
+    }
+  ],
+  "no_speedup_from_sparsity": true,
+  "no_noninferiority_from_nonsignificance": true,
+  "supervisor_review_pending": true
+}

@@ -488,25 +488,24 @@ The main agent will review and independently analyze the worker's results.
 ## 12. Mutable worker status and hand-back log
 
 ```text
-Last updated UTC: 2026-11-13 16:27
-Status: USER PAUSED; all workers/coordinators stopped; H100 released
+Last updated UTC: 2026-11-16 18:04
+Status: COMPLETE; official scoring, independent audits, final report and resource release verified
 Branch: multi-models
-Frozen generation root: attempt003, protocol5b2a34bd; qualified original sources unchanged
-Primary completed panels:16 (all9HE +7AIME)
-Primary partial: AIME native C-gated V2,60/90; five complete shards +3 records in shard005
-Primary unstarted: AIME cumulativeD512,0/90 and calibration pending
-Primary saved requests:2166/2286;120 remain
-Additional superseded result: attempt002 V2 HE164requests, preserved separately, not scored
-Official benchmark accuracy: not started; canonical decoding qualification passed1476HE outputs
-C-gate AIME frozen tau:.0948773583635853,calibration53.0105%,ten6prompt candidates
-Reservation: reservation/attempt001 RELEASED16:25:20UTC; DEFAULT/0MiB/noGPUprocesses
-All task coordinators, computational worker, keeper and MPS gone; advisory lock available
-Resume entrypoint: RESUME.md; pause/attempt001/panel_resume_manifest.json has exact missing cells
-Source/public/private hashes: saved and verified;816historical+492new-preserved files exact
-Canonical scoring: required *_canonical wrappers; vLLM display strips channel markers
-Resume: only after explicit user instruction; new reservation + immutable continuation + replay gates
-Do not run old coordinator in-place, overwrite partial shards, change old lease or retune from accuracy
-Main-agent final review, postprocessing, report and new-task release remain pending continuation
+Frozen generation continuation: attempt004, protocolcec143c7; original qualified sparse/native sources unchanged
+Primary results:18panels/2286requests;2166inherited+120continued;8exact new-owner replay gates
+All HumanEval:9x164; all AIME26:9x90; no missing or duplicate final requests
+Official independent rescore:2286primary+164superseded, zero correctness differences
+Fairness/source/scorer/shard/privacy/history audits:pass;144logical primaryshards;816historical+492preserved files exact
+Clean timing:18cells, each3timed repeats; outputs/N/C/T/physicalwork match; zero timed capture/JIT
+Common-state diagnostics:97GLOBAL5states; conditional count-match coverage explicitly reported
+Canonical scoring:checkpoint decode with special tokens retained; official extractors/scorers unchanged
+Final report:attempt004/final_report/attempt003/README.md (prior report001/002 are formatting drafts)
+Final evidence:attempt004/publication/attempt002/manifest.json,878sanitized files; attempt001 superseded for host-path redaction
+Final audit:attempt004/publication_audit/attempt001/final_complete.json
+Worker handoff:attempt004/worker_handoff.json; final marker:attempt004/final_complete.json
+Reservation attempt003:RELEASED2026-11-16 18:02:11UTC; DEFAULT/0MiB/noGPUprocesses,zeroECC,lockavailable
+All generation,postprocessing,scoring coordinators and owned keeper/MPS gone
+No further worker execution pending; supervisor independent scientific review remains pending
 ```
 
 Append dated progress, protocol amendments and final hand-back below. Include
@@ -1056,3 +1055,35 @@ rescore/model/history/privacy auditremainqueued. Reservationattempt003held
 source3ad7fd63, finalpublication dg_fresh_continue_publish.py; do not run final
 reportuntilallpostgatespass. Workerfinalreport/sanitizedpublication/verified
 release/supervisorhandbackstillpending. No remote push requested.
+
+
+### 2026-11-16 18:04 UTC — Completed worker hand-back; resource released
+
+All18primarypanels2286requests complete and scored. Independent canonical
+rescore reproduces everycorrectness value; supersededV2HE164alsoindependently
+reproduced. Sources/model/gold/scorer/runtime/shard/provenance/mandatory/LOCAL/
+reuse/privacy/history audits pass. All18requesttimingcells pass exactsaved
+output/N/C/T/work, withzero timedcapture/JIT. Commonstate97captures and
+adaptertimingcomplete. Fullreport and CSV/JSON tables in final_report/attempt003;
+public878fileevidence inpublication/attempt002. Publication001unpublished
+draft hasunredactedabsolute projectpath inqueueargv;002redactsonefilewith
+sourceandpublishedhashes, alloriginalevidenceuntouched. Report001/002 are
+unpublishedformattingdrafts. Finalpublicationauditpass, privatepayloadsoutGit.
+
+AIMEscoreFULL47/90,allkept50,mass47,V248,BLASST48,length54,Cgate48,
+cumulative53. HEscoreFULL158/164,allkept157,mass149,V2157,BLASST158,
+length/Cgate/cumulative159. FULL/PW identical254/254outputs/counts. MassHE
+actualSP39.53%,V258.73%,BLASST52.36%,length54.22%,Cgate67.84%,
+cumulative58.91%; AIME48.93%,48.81%,45.05%,45.08%,49.52%,49.82%
+respectively. Retainallmisses,noretuning. HighestrawAIMEleadlength-V2uses
+moreGLOBALworkthanV2; small exploratorypairedintervals donotestablish
+universalsuperiority/noninferiority. D512allocatorretriesduringcalibration
+andtimingwarmup recovered; preciseoldInductordrift andauxparentmalloccause
+remainunresolved. GPUbusyseconds/isolatedS/nativefullmodulelatencynotknown.
+
+Afterreviewable reportandfinalaudit, releasednewlease usingtestedtool at
+18:02:11UTC; verifiedDEFAULT,0MiB,0%,noGPUprocesses,zeroECC,UUIDlockfree.
+Finalreleaseverification attempt004/resource_release_verification.json.
+Allworker/coordinator/keeper/MPSprocessesgone. Newworker neednotresumeany
+experiment; onlysupervisorindependentscientificreviewpending. Frozenprivate
+inputs/rawoutputs/tokens/tensors/history remainpreserved andignored.

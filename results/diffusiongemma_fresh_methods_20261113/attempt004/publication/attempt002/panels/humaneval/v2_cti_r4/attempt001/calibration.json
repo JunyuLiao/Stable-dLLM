@@ -1,0 +1,39 @@
+{
+  "accuracy_used": false,
+  "full_retry": false,
+  "trials": [
+    {
+      "candidate": 0,
+      "parameter": 0.002999999999999999,
+      "log_parameter": -5.809142990314028,
+      "eligible": 547680,
+      "kept": 540576,
+      "sparsity": 0.0129710780017529
+    },
+    {
+      "candidate": 1,
+      "parameter": 0.022167168296791943,
+      "log_parameter": -3.8091429903140277,
+      "eligible": 915360,
+      "kept": 790422,
+      "sparsity": 0.13649056109071844
+    },
+    {
+      "candidate": 2,
+      "parameter": 0.16379445009943266,
+      "log_parameter": -1.8091429903140277,
+      "eligible": 951520,
+      "kept": 474552,
+      "sparsity": 0.5012695476710947
+    }
+  ],
+  "chosen": {
+    "candidate": 2,
+    "parameter": 0.16379445009943266,
+    "log_parameter": -1.8091429903140277,
+    "eligible": 951520,
+    "kept": 474552,
+    "sparsity": 0.5012695476710947
+  },
+  "selection": "closest pooled GLOBAL actual sparsity, mandatory included"
+}

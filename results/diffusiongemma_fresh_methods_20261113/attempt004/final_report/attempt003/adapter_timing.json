@@ -1,0 +1,100 @@
+[
+  {
+    "arm": "allkept_global_sparse_consumer",
+    "phase": "refresh",
+    "states": 6,
+    "median_of_state_medians_ms": 0.37151999771595,
+    "scope": "isolated GLOBAL adapter including gather/discovery/consumer and host launch gaps in CUDA event span; excludes native QKV projections and other layers"
+  },
+  {
+    "arm": "allkept_global_sparse_consumer",
+    "phase": "held",
+    "states": 6,
+    "median_of_state_medians_ms": 0.2892480008304119,
+    "scope": "isolated GLOBAL adapter including gather/discovery/consumer and host launch gaps in CUDA event span; excludes native QKV projections and other layers"
+  },
+  {
+    "arm": "mass_top_half_r4",
+    "phase": "refresh",
+    "states": 6,
+    "median_of_state_medians_ms": 1.2422000169754028,
+    "scope": "isolated GLOBAL adapter including gather/discovery/consumer and host launch gaps in CUDA event span; excludes native QKV projections and other layers"
+  },
+  {
+    "arm": "mass_top_half_r4",
+    "phase": "held",
+    "states": 6,
+    "median_of_state_medians_ms": 0.18931199982762337,
+    "scope": "isolated GLOBAL adapter including gather/discovery/consumer and host launch gaps in CUDA event span; excludes native QKV projections and other layers"
+  },
+  {
+    "arm": "v2_cti_r4",
+    "phase": "refresh",
+    "states": 6,
+    "median_of_state_medians_ms": 0.7179839909076691,
+    "scope": "isolated GLOBAL adapter including gather/discovery/consumer and host launch gaps in CUDA event span; excludes native QKV projections and other layers"
+  },
+  {
+    "arm": "v2_cti_r4",
+    "phase": "held",
+    "states": 6,
+    "median_of_state_medians_ms": 0.20404800027608871,
+    "scope": "isolated GLOBAL adapter including gather/discovery/consumer and host launch gaps in CUDA event span; excludes native QKV projections and other layers"
+  },
+  {
+    "arm": "blasst_cti_r4",
+    "phase": "refresh",
+    "states": 6,
+    "median_of_state_medians_ms": 0.5378080010414124,
+    "scope": "isolated GLOBAL adapter including gather/discovery/consumer and host launch gaps in CUDA event span; excludes native QKV projections and other layers"
+  },
+  {
+    "arm": "blasst_cti_r4",
+    "phase": "held",
+    "states": 6,
+    "median_of_state_medians_ms": 0.21932800114154816,
+    "scope": "isolated GLOBAL adapter including gather/discovery/consumer and host launch gaps in CUDA event span; excludes native QKV projections and other layers"
+  },
+  {
+    "arm": "v2_cti_length_r4",
+    "phase": "refresh",
+    "states": 6,
+    "median_of_state_medians_ms": 0.7250800132751465,
+    "scope": "isolated GLOBAL adapter including gather/discovery/consumer and host launch gaps in CUDA event span; excludes native QKV projections and other layers"
+  },
+  {
+    "arm": "v2_cti_length_r4",
+    "phase": "held",
+    "states": 6,
+    "median_of_state_medians_ms": 0.2073040008544922,
+    "scope": "isolated GLOBAL adapter including gather/discovery/consumer and host launch gaps in CUDA event span; excludes native QKV projections and other layers"
+  },
+  {
+    "arm": "v2_cti_cgate_r4",
+    "phase": "refresh",
+    "states": 6,
+    "median_of_state_medians_ms": 0.7396479994058609,
+    "scope": "isolated GLOBAL adapter including gather/discovery/consumer and host launch gaps in CUDA event span; excludes native QKV projections and other layers"
+  },
+  {
+    "arm": "v2_cti_cgate_r4",
+    "phase": "held",
+    "states": 6,
+    "median_of_state_medians_ms": 0.19910400360822678,
+    "scope": "isolated GLOBAL adapter including gather/discovery/consumer and host launch gaps in CUDA event span; excludes native QKV projections and other layers"
+  },
+  {
+    "arm": "cumulative_d512_r4",
+    "phase": "refresh",
+    "states": 6,
+    "median_of_state_medians_ms": 1.202815979719162,
+    "scope": "isolated GLOBAL adapter including gather/discovery/consumer and host launch gaps in CUDA event span; excludes native QKV projections and other layers"
+  },
+  {
+    "arm": "cumulative_d512_r4",
+    "phase": "held",
+    "states": 6,
+    "median_of_state_medians_ms": 0.19442399963736534,
+    "scope": "isolated GLOBAL adapter including gather/discovery/consumer and host launch gaps in CUDA event span; excludes native QKV projections and other layers"
+  }
+]

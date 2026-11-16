@@ -1,0 +1,14 @@
+{
+  "root_protocol_sha256": "cec143c7526a52e32f21ddc74326f30239ec167b319edcb6fd86349ac5a8a019",
+  "tokenizer_sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+  "tokenizers_version": "0.22.2",
+  "decoder": "checkpoint tokenizers.Tokenizer.decode(output_ids,skip_special_tokens=False)",
+  "reason": "vLLM display text strips special final-channel delimiters; token IDs preserve them",
+  "official_final_response_extraction_unchanged": true,
+  "official_scoring_math_unchanged": true,
+  "private_generations_and_output_ids_unchanged": true,
+  "accuracy_used_for_threshold_choice": false,
+  "source_sha256": "907bd3b1664b41b04305ef12ed346d1258f7ba3725f6d25a099b94b113970311",
+  "independent_official_rescoring": true,
+  "immutable_display_text_not_used_as_final_channel_text": true
+}

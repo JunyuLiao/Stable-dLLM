@@ -3211,3 +3211,52 @@ Nativequeryidentityeffectnotconsistent;HE110laterpermutationrepairswith
 unequalwork,notageneralfix. AIME02/04causeunresolved. FP32neartotalmass
 identityfailurepreserved, independentFP64mathreferencepassdoesnotrelaxnative
 FP32consumer gate. Othermodels/benchmarks/stoppedscopes untouched.
+
+## 2026-11-16 18:04 UTC — Fresh DiffusionGemma six-method study (complete, exploratory)
+
+Root `results/diffusiongemma_fresh_methods_20261113/attempt004/`, protocol
+`cec143c7526a52e32f21ddc74326f30239ec167b319edcb6fd86349ac5a8a019`.
+All18panels/2286primaryrequests complete. Checkpointf7f5b7f5, BF16,batch1,
+native256canvas/48calllimit/thinkingON/8192outputcaps. GLOBAL5/11/17/23/29
+only,D512,Q128/KV64,allcurrent/boundarytilesmandatory,uniformr4/no carry.
+LOCAL/prefill/commitdense. Qualifiedmode3/backend=eager/customopsall/actual
+FULL/PIECEWISEgraphs/nativeFA4/privateMPS; native samplermath unchanged.
+
+| Method | AIME correct/90 | AIME GLOBAL sparsity | HumanEval correct/164 | HumanEval GLOBAL sparsity |
+|---|---:|---:|---:|---:|
+| FULL dense | 47 | 0.00% | 158 | 0.00% |
+| PIECEWISE dense | 47 | 0.00% | 158 | 0.00% |
+| All-kept | 50 | 0.00% | 157 | 0.00% |
+| Mass ranking | 47 | 48.93% | 149 | 39.53% |
+| V2-CTI | 48 | 48.81% | 157 | 58.73% |
+| BLASST-CTI | 48 | 45.05% | 158 | 52.36% |
+| Length V2-CTI | 54 | 45.08% | 159 | 54.22% |
+| C-gated V2-CTI | 48 | 49.52% | 159 | 67.84% |
+| Cumulative D512 | 53 | 49.82% | 159 | 58.91% |
+
+AIME30questions×3seeds42/43/44; HE164×seed42. Thresholdselectioncount-only
+sixfixedprompts,max10candidates, no accuracy-directedretuning; actualfullSP
+missesexplicit. Previouslyexaminedexploratorycohorts. Reportquestioncluster
+pairedintervals; nonsignificance doesnotestablishnoninferiority. FULL/PW
+output/countsexact254/254; allkeptconsumernumericaldifferencevisible.
+SupersededV2HE164panel147correct at69.58%SP preservedseparately; preaccuracy
+count-searchamendmentdisclosed. Originalpause2166records preserved, only120
+missingprimary generatedafter8exactnewownerreplays, perrecordprovenancekept.
+
+Verification: independentofficialrescore2286primary+164superseded withzero
+correctnessdifferences; source/model/input/scorer/144shard/privacy/fairness/
+mandatory/reuse/LOCAL/history audits pass;816historical+492preservednewfiles
+unchanged.18fixedrequesttimingcells exactoutput/N/C/T/work andzero timed
+capture/JIT;97GLOBAL5commonstatecaptures plusadapterprofiles. Nofullcohort
+cleanlatencyspeedup,isolateddenoisingS,GPUbusytimeorfullnativeattentionmodule
+latencyclaim. D512memoryretriesrecovered. NativeInductordriftpreciseoperation
+remainsunresolved; explicitqualifiedruntimeaboveusedconsistently.
+
+Report `attempt004/final_report/attempt003/README.md` with CSV/JSONtables;
+evidence `attempt004/publication/attempt002/manifest.json` (878sanitizedfiles);
+audits `attempt004/postprocessing/attempt001/independent_audit/attempt001/`
+and `attempt004/publication_audit/attempt001/`. Complete worker marker
+`attempt004/final_complete.json`; handoff `attempt004/worker_handoff.json`.
+Resource released18:02:11UTC2026-11-16, verifiedDEFAULT/0MiB/noGPUprocesses/
+UUIDlockfree; release `reservation/attempt003/released.json`. Supervisor
+independent scientific review pending.

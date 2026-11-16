@@ -1,3 +1,28 @@
+## 2026-11-16 18:04 UTC — Fresh DiffusionGemma study COMPLETE; H100 released
+
+All18panels/2286primaryrequests complete; independent canonical official
+rescore haszero differences. Source/model/scorer/input/shard/privacy/fairness/
+historical-integrity audits pass. Original sources remain unchanged;16panels
+and60partialCgaterecords inherited explicitly with original hashes,120missing
+requests continued after8exactnew-owner replays. SupersededV2HE164results
+also preserved and rescored separately. All18fixedrequesttimingcells pass
+output/N/C/T/physicalwork andzero timedcapture/JIT.
+
+AIMEFULL47/90;allkept50;mass47;V248;BLASST48;length-V254;Cgate48;
+cumulative53. HEFULL158/164;allkept157;mass149;V2157;BLASST158;
+length/Cgate/cumulative159. Fullsparsitymisses reported; noaccuracyretuning,
+no superiority/noninferiority orfullcohortspeedup claim fromtheseexploratory
+previouslyexaminedcohorts. NativeInductor numericcause unresolved; allresults
+useexplicitlyqualified graph-preserving eager compilerbackend/FA4/MPS.
+
+Report: results/diffusiongemma_fresh_methods_20261113/attempt004/final_report/attempt003/README.md
+Evidence: attempt004/publication/attempt002/manifest.json;878sanitizedfiles
+Final handoff/marker: attempt004/worker_handoff.json and final_complete.json
+Resource release verified: reservationattempt003 released18:02:11UTC; DEFAULT,
+0MiB,noGPUprocesses,zeroECC,lockavailable. No further execution pending.
+Supervisor independent scientific review remains pending. Verified source/
+report baseline c99f0cfd; completioncommit recorded inGitlog.
+
 ## 2026-11-13 16:27 UTC — USER PAUSED; H100 FREED
 
 User requested stop/free resource and will explicitly request continuation.

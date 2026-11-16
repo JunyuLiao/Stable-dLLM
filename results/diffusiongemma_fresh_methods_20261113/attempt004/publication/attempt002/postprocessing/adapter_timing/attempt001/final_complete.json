@@ -1,0 +1,6 @@
+{
+  "status": "complete_adapter_timing",
+  "cells": 84,
+  "records_sha256": "505013871ef9c8698e11ee15c8f43896d87fca1b751eb75bf1f6f0a0c191bfa0",
+  "limitations": "Common frozen tensors; separately timed refresh/held; excludes native QKV projections, cache update, other layers, and host request; no speedup inferred from sparsity"
+}

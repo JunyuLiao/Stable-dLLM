@@ -1,0 +1,157 @@
+{
+  "dense_full_native_fix51994": {
+    "requests": 164,
+    "N": 7724,
+    "C": 1017,
+    "T": 196525,
+    "eligible": 24189600,
+    "kept": 24189600,
+    "skipped": 0,
+    "global_sparsity": 0.0,
+    "calibration": {
+      "parameter": 0.0,
+      "sparsity": null
+    },
+    "panel_protocol_sha256": "3651e561e8d1466f4aa1c31e9e672757673ceb44da633733cd20712fa13ed21a"
+  },
+  "dense_piecewise_native": {
+    "requests": 164,
+    "N": 7724,
+    "C": 1017,
+    "T": 196525,
+    "eligible": 24189600,
+    "kept": 24189600,
+    "skipped": 0,
+    "global_sparsity": 0.0,
+    "calibration": {
+      "parameter": 0.0,
+      "sparsity": null
+    },
+    "panel_protocol_sha256": "bec0d067fa51709480b880ae9b1b6fe23507b972c29ddb235534b4996f7064fb"
+  },
+  "allkept_global_sparse_consumer": {
+    "requests": 164,
+    "N": 7885,
+    "C": 1013,
+    "T": 196119,
+    "eligible": 26929760,
+    "kept": 26929760,
+    "skipped": 0,
+    "global_sparsity": 0.0,
+    "calibration": {
+      "parameter": 0.0,
+      "sparsity": null
+    },
+    "panel_protocol_sha256": "74fa5599f04da8ab98b21f3e276b7f6cb60dda661827fd9d79bb918b4ccee087"
+  },
+  "mass_top_half_r4": {
+    "requests": 164,
+    "N": 6506,
+    "C": 416,
+    "T": 46216,
+    "eligible": 10065760,
+    "kept": 6086880,
+    "skipped": 3978880,
+    "global_sparsity": 0.39528858228290764,
+    "calibration": {
+      "parameter": 0.0,
+      "sparsity": null
+    },
+    "panel_protocol_sha256": "9c615b0362d9b14919e3951f26dbbf630c51bab1e090768a0d0c7e3984f17911"
+  },
+  "v2_cti_r4": {
+    "requests": 164,
+    "N": 8411,
+    "C": 1062,
+    "T": 207936,
+    "eligible": 30743520,
+    "kept": 12688295,
+    "skipped": 18055225,
+    "global_sparsity": 0.587285548304163,
+    "calibration": {
+      "candidate": 2,
+      "parameter": 0.16379445009943266,
+      "log_parameter": -1.8091429903140277,
+      "eligible": 951520,
+      "kept": 474552,
+      "sparsity": 0.5012695476710947
+    },
+    "panel_protocol_sha256": "dd41ac8cdd26bd8af7ba66538bfb56ecd953555dddc302fa9f717d116b3bbd33"
+  },
+  "blasst_cti_r4": {
+    "requests": 164,
+    "N": 8545,
+    "C": 1014,
+    "T": 195647,
+    "eligible": 28734720,
+    "kept": 13689182,
+    "skipped": 15045538,
+    "global_sparsity": 0.5236013436010513,
+    "calibration": {
+      "candidate": 1,
+      "parameter": 8.0,
+      "log_parameter": 8.0,
+      "eligible": 750720,
+      "kept": 372752,
+      "sparsity": 0.5034739982949701
+    },
+    "panel_protocol_sha256": "c546ec70fe1997ca1e2508f18b15d2f873622157f32dc2cc7de3f88bbb85fd52"
+  },
+  "v2_cti_length_r4": {
+    "requests": 164,
+    "N": 8378,
+    "C": 1027,
+    "T": 199217,
+    "eligible": 28596160,
+    "kept": 13091102,
+    "skipped": 15505058,
+    "global_sparsity": 0.5422076950191914,
+    "calibration": {
+      "candidate": 9,
+      "parameter": 0.9934635587607693,
+      "log_parameter": -0.006557897319981798,
+      "eligible": 626720,
+      "kept": 324925,
+      "sparsity": 0.4815467832524891
+    },
+    "panel_protocol_sha256": "b11c65cad2ac35c004d92239314954f149ac3410ed520f932ab8b64b71a5a1d7"
+  },
+  "v2_cti_cgate_r4": {
+    "requests": 164,
+    "N": 8796,
+    "C": 1075,
+    "T": 212855,
+    "eligible": 35163840,
+    "kept": 11307450,
+    "skipped": 23856390,
+    "global_sparsity": 0.6784352903437167,
+    "calibration": {
+      "candidate": 8,
+      "parameter": 0.9001713130052186,
+      "log_parameter": -0.10517018598809091,
+      "eligible": 868960,
+      "kept": 403226,
+      "sparsity": 0.5359671331246547
+    },
+    "panel_protocol_sha256": "8a656831d64ca5df98ee26463a5da5c53c00f732a5db05bced775a4a80f45885"
+  },
+  "cumulative_d512_r4": {
+    "requests": 164,
+    "N": 8421,
+    "C": 1026,
+    "T": 197617,
+    "eligible": 29529920,
+    "kept": 12134600,
+    "skipped": 17395320,
+    "global_sparsity": 0.5890744031815867,
+    "calibration": {
+      "candidate": 8,
+      "parameter": 0.6091246980351738,
+      "log_parameter": -0.49573227355399085,
+      "eligible": 672960,
+      "kept": 329285,
+      "sparsity": 0.5106915715644318
+    },
+    "panel_protocol_sha256": "ee646e87d8b77d0e77431a2f1312a18e288f19e41ac54c3796d51a5d237aa90f"
+  }
+}

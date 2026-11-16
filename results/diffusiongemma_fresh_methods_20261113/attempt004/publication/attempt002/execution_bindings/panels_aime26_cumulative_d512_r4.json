@@ -1,0 +1,25 @@
+{
+  "source_sha256": "67cd22623d99b805a8b34fb5a1200571c3b11d43348d056cffddfb54027ccecb",
+  "original_panel_source_sha256": "69a321f937550a96e0ced227e2537994e553f3fa97e6a17ae0f945ff1f91fa3f",
+  "revised_panel_source_sha256": "759bba9a27ef2a2c112672ac92a403b55369e94d5544b4615a4b78b248d9ec65",
+  "reversible_edits": [
+    {
+      "before": "leaf=root/'panels'/suite/arm/'attempt001'",
+      "after": "leaf=root/'panels'/suite/arm/'attempt001'"
+    },
+    {
+      "before": "initial=p['calibration']['initial'][arm];logparam=initial if arm=='blasst_cti_r4' else math.log(initial);low,high=logparam-12,logparam+12",
+      "after": "initial=p['calibration']['initial'][arm];initial_log=initial if arm=='blasst_cti_r4' else math.log(initial);logparam=initial_log"
+    },
+    {
+      "before": "if sp<.5:low=logparam\n   else:high=logparam\n   logparam=(low+high)/2",
+      "after": "if trial<9:logparam=next_log_parameter(initial_log,trials)"
+    },
+    {
+      "before": " for shard in range(8):\n",
+      "after": " for shard in range(8):\n  if not any(i%8==shard for i in range(len(cells))):continue\n"
+    }
+  ],
+  "native_generate_function_unchanged": true,
+  "accuracy_used": false
+}

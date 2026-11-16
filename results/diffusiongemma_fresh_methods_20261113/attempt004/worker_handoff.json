@@ -1,0 +1,212 @@
+{
+  "status": "complete_worker_task_resource_released",
+  "utc": "2026-11-16T18:03:22.981314+00:00",
+  "branch": "multi-models",
+  "source_protocol_sha256": "cec143c7526a52e32f21ddc74326f30239ec167b319edcb6fd86349ac5a8a019",
+  "model_revision": "f7f5b7f5fa82ffc52addd066915886d497f5517b",
+  "primary_requests": 2286,
+  "panels": 18,
+  "logical_shards": 144,
+  "inherited_primary": 2166,
+  "continued_primary": 120,
+  "new_owner_exact_replays": 8,
+  "official_scoring_complete": true,
+  "independent_primary_score_differences": 0,
+  "superseded_extra_requests": 164,
+  "independent_superseded_score_differences": 0,
+  "clean_timing_cells": 18,
+  "timed_capture_JIT_events": 0,
+  "common_native_states": 97,
+  "final_report": "results/diffusiongemma_fresh_methods_20261113/attempt004/final_report/attempt003/README.md",
+  "report_sha256": "6d25c0f671f7c9653cb29218a0d987fa778317b9eb09290e208b4dfd54281e0a",
+  "source_evidence": "results/diffusiongemma_fresh_methods_20261113/attempt004/publication/attempt002/manifest.json",
+  "public_evidence_files": 878,
+  "public_manifest_sha256": "a7e980026252e8cba538af717be5b98dc1d0c67890a87f51161841829d7a3951",
+  "final_publication_audit": "results/diffusiongemma_fresh_methods_20261113/attempt004/publication_audit/attempt001/final_complete.json",
+  "private_raw_inputs_outputs_token_ids_tensors_untracked": true,
+  "historical816_and_new_preserved492_files_unchanged": true,
+  "reservation_released": true,
+  "release_receipt": "results/diffusiongemma_fresh_methods_20261113/reservation/attempt003/released.json",
+  "verified_GPU": "DEFAULT,0MiB,0%utilization,no processes,zero uncorrected ECC",
+  "release_verification_sha256": "cc33a866ee292fb2b2dfdbc9af900f6d6f7017a39e6072f178e92d8e58481968",
+  "paired_intervals": "Unadjusted10k percentile bootstrap by question cluster; AIME three seeds within question",
+  "previously_examined_exploratory": true,
+  "thresholds_chosen_by_counts_only": true,
+  "all_full_panel_sparsity_misses_retained": true,
+  "unresolved_issues": [
+    "Exact default-Inductor cross-process numeric drift cause unresolved; prospectively qualified graph-preserving backend=eager used for all fresh arms",
+    "Prior upstream D512 sparse-list partial-mask consumer failed; fresh common-softmax D512 Triton consumer used",
+    "HumanEval achieved sparsity differs substantially by method; no matched50% superiority claim",
+    "One fixed request per method/task for clean timing; not clean full-cohort speedup evidence",
+    "Isolated denoisingS/native full attention-module timings and exact GPUbusy seconds unavailable",
+    "Recovered fullD512 allocator retries during calibration and timing warmup",
+    "Auxiliary historical Python parent malloc-on-exit134 cause unresolved; no primary generation loss",
+    "Old164request V2 HE panel preserved after count-search amendment before accuracy scoring"
+  ],
+  "supervisor_independent_scientific_review_pending": true,
+  "no_remaining_authorized_execution": true,
+  "results": {
+    "aime26/dense_full_native_fix51994": {
+      "correct": 47,
+      "requests": 90,
+      "accuracy": 0.5222222222222223,
+      "global_sparsity": 0.0,
+      "N": 25045,
+      "C": 1967,
+      "T": 473211
+    },
+    "aime26/dense_piecewise_native": {
+      "correct": 47,
+      "requests": 90,
+      "accuracy": 0.5222222222222223,
+      "global_sparsity": 0.0,
+      "N": 25045,
+      "C": 1967,
+      "T": 473211
+    },
+    "aime26/allkept_global_sparse_consumer": {
+      "correct": 50,
+      "requests": 90,
+      "accuracy": 0.5555555555555556,
+      "global_sparsity": 0.0,
+      "N": 27168,
+      "C": 2079,
+      "T": 502256
+    },
+    "aime26/mass_top_half_r4": {
+      "correct": 47,
+      "requests": 90,
+      "accuracy": 0.5222222222222223,
+      "global_sparsity": 0.4892655541686609,
+      "N": 18586,
+      "C": 1080,
+      "T": 244514
+    },
+    "aime26/v2_cti_r4": {
+      "correct": 48,
+      "requests": 90,
+      "accuracy": 0.5333333333333333,
+      "global_sparsity": 0.4880501125537906,
+      "N": 27250,
+      "C": 2102,
+      "T": 508272
+    },
+    "aime26/blasst_cti_r4": {
+      "correct": 48,
+      "requests": 90,
+      "accuracy": 0.5333333333333333,
+      "global_sparsity": 0.45050874498225657,
+      "N": 25992,
+      "C": 2023,
+      "T": 488473
+    },
+    "aime26/v2_cti_length_r4": {
+      "correct": 54,
+      "requests": 90,
+      "accuracy": 0.6,
+      "global_sparsity": 0.45075305059959414,
+      "N": 26387,
+      "C": 2091,
+      "T": 505954
+    },
+    "aime26/v2_cti_cgate_r4": {
+      "correct": 48,
+      "requests": 90,
+      "accuracy": 0.5333333333333333,
+      "global_sparsity": 0.49518091123293095,
+      "N": 25753,
+      "C": 2021,
+      "T": 487722
+    },
+    "aime26/cumulative_d512_r4": {
+      "correct": 53,
+      "requests": 90,
+      "accuracy": 0.5888888888888889,
+      "global_sparsity": 0.4981984349517571,
+      "N": 25715,
+      "C": 2040,
+      "T": 492077
+    },
+    "humaneval/dense_full_native_fix51994": {
+      "correct": 158,
+      "requests": 164,
+      "accuracy": 0.9634146341463414,
+      "global_sparsity": 0.0,
+      "N": 7724,
+      "C": 1017,
+      "T": 196525
+    },
+    "humaneval/dense_piecewise_native": {
+      "correct": 158,
+      "requests": 164,
+      "accuracy": 0.9634146341463414,
+      "global_sparsity": 0.0,
+      "N": 7724,
+      "C": 1017,
+      "T": 196525
+    },
+    "humaneval/allkept_global_sparse_consumer": {
+      "correct": 157,
+      "requests": 164,
+      "accuracy": 0.9573170731707317,
+      "global_sparsity": 0.0,
+      "N": 7885,
+      "C": 1013,
+      "T": 196119
+    },
+    "humaneval/mass_top_half_r4": {
+      "correct": 149,
+      "requests": 164,
+      "accuracy": 0.9085365853658537,
+      "global_sparsity": 0.39528858228290764,
+      "N": 6506,
+      "C": 416,
+      "T": 46216
+    },
+    "humaneval/v2_cti_r4": {
+      "correct": 157,
+      "requests": 164,
+      "accuracy": 0.9573170731707317,
+      "global_sparsity": 0.587285548304163,
+      "N": 8411,
+      "C": 1062,
+      "T": 207936
+    },
+    "humaneval/blasst_cti_r4": {
+      "correct": 158,
+      "requests": 164,
+      "accuracy": 0.9634146341463414,
+      "global_sparsity": 0.5236013436010513,
+      "N": 8545,
+      "C": 1014,
+      "T": 195647
+    },
+    "humaneval/v2_cti_length_r4": {
+      "correct": 159,
+      "requests": 164,
+      "accuracy": 0.9695121951219512,
+      "global_sparsity": 0.5422076950191914,
+      "N": 8378,
+      "C": 1027,
+      "T": 199217
+    },
+    "humaneval/v2_cti_cgate_r4": {
+      "correct": 159,
+      "requests": 164,
+      "accuracy": 0.9695121951219512,
+      "global_sparsity": 0.6784352903437167,
+      "N": 8796,
+      "C": 1075,
+      "T": 212855
+    },
+    "humaneval/cumulative_d512_r4": {
+      "correct": 159,
+      "requests": 164,
+      "accuracy": 0.9695121951219512,
+      "global_sparsity": 0.5890744031815867,
+      "N": 8421,
+      "C": 1026,
+      "T": 197617
+    }
+  }
+}

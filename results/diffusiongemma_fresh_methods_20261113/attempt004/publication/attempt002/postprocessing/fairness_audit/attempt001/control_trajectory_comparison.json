@@ -1,0 +1,38 @@
+[
+  {
+    "suite": "aime26",
+    "arm": "dense_piecewise_native",
+    "reference": "dense_full_native_fix51994",
+    "requests": 90,
+    "output_hash_equal": 90,
+    "N_equal": 90,
+    "C_equal": 90
+  },
+  {
+    "suite": "aime26",
+    "arm": "allkept_global_sparse_consumer",
+    "reference": "dense_full_native_fix51994",
+    "requests": 90,
+    "output_hash_equal": 0,
+    "N_equal": 1,
+    "C_equal": 39
+  },
+  {
+    "suite": "humaneval",
+    "arm": "dense_piecewise_native",
+    "reference": "dense_full_native_fix51994",
+    "requests": 164,
+    "output_hash_equal": 164,
+    "N_equal": 164,
+    "C_equal": 164
+  },
+  {
+    "suite": "humaneval",
+    "arm": "allkept_global_sparse_consumer",
+    "reference": "dense_full_native_fix51994",
+    "requests": 164,
+    "output_hash_equal": 0,
+    "N_equal": 11,
+    "C_equal": 78
+  }
+]

@@ -47,7 +47,7 @@ def main(root,post,out):
         exact_total_GPU_busy_seconds_available=False,isolated_denoising_S_available=False,
         limitations='Do not add request, worker and reservation times: they overlap. Reservation intervals include released preflight attempt002. No GPU busytime or FLOP estimate is inferred from these spans.'))
     c.write(out/'final_complete.json',dict(status='complete_resource_accounting_snapshot',source_sha256=c.sha(Path(__file__)),
-        current_reservation_may_still_be_held=True,final_release_receipt_separate=True))
+        current_reservation_may_still_be_held=any(r['status']=='held' for r in reservations),final_release_receipt_separate=True))
 
 
 if __name__=='__main__':

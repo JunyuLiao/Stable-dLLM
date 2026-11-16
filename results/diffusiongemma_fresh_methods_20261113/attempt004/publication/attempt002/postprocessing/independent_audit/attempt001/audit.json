@@ -1,0 +1,38 @@
+{
+  "status": "pass",
+  "official_rescored_requests": 2286,
+  "score_differences": [],
+  "shards": 144,
+  "protocol_sha256": "cec143c7526a52e32f21ddc74326f30239ec167b319edcb6fd86349ac5a8a019",
+  "private_inputs_raw_generations_untracked": true,
+  "public_json_files_checked": 339,
+  "historical_files_unchanged": 816,
+  "health_checks": 9,
+  "max_health_gap_seconds": 900.467996,
+  "sources_exact": {
+    "experiments/diffusiongemma_fresh_20261113/native.py": "04313d353dd0471793a9984712e85bd64cb0eb0281ad92e88e681500782c202a",
+    "experiments/diffusiongemma_fresh_20261113/kernels.py": "be041d1d879f5fb694a23c747eaa3cd0b5ffcbc7cf08b9250419e1b9e7708115",
+    "experiments/diffusiongemma_fresh_20261113/sampler.py": "c9f405b1c921b8a5e515e210d103a889657dcf0a45dfe60c26d87e7d09336188",
+    "experiments/diffusiongemma_fresh_20261113/__init__.py": "790671a1f99aabba89036ca54636081405c2e2b698ad2c897637f08247304eee",
+    "experiments/diffusiongemma_fresh_20261113/reference.py": "a270123f8686fb7f0de9d1223b4819e414eaba30187e45df46ddcc07b43ab082",
+    "experiments/diffusiongemma_fresh_20261113/runtime.py": "d49937b37701a4972011032ca7ad0d4f79d06a64822784cf875c20be8357c154",
+    "scripts/dg_fresh_campaign.py": "bbdcb012106923852025c33315635f7cfc58e28c3f96c79f4141065f396f4eef",
+    "scripts/gpu_reservation.py": "01914a8b6d016924bb866561915d00b664f95841049a579f8e80823060a57532",
+    "scripts/v31_official.py": "fa730a09481178e020725b810a7f235e4347ed10fec49c19ac9ec5efdbdd4b04",
+    "scripts/v27_humaneval.py": "7a9e195cfcec3fa6ae6ec4b8a28f164749f95e12648536149ff8189002870104",
+    "scripts/dg_fresh_queue.py": "3dd1cfdd990b7a66bf1ec577cbc537a73883a043288d0f02c4362c613df61223",
+    "scripts/dg_fresh_score.py": "1529e907d8ef61074635c3597246c1b7490925a0b5a0fa348309e81095737b3e",
+    "scripts/dg_fresh_clean_timing.py": "2eea339fe28f1002bdc7c1c4ba17c330bb985493e4941bbc8b322d879b3b79d4",
+    "scripts/dg_fresh_operator_diagnostic.py": "0ce3655814717cbf21f677c103b2cc5a38cf348f9e0323511decfa896f1a2afb"
+  },
+  "runtime_amendment_explicit": true,
+  "accuracy_directed_calibration": false,
+  "full_panel_retries": false,
+  "limitations": [
+    "Local attention denominator is mappedQ128/KV64 legal opportunities; not measured native packedCTA count",
+    "CUDArequestspans/wall are not GPU busytime",
+    "Sdenoising-only span not separately instrumented; no W/N claim as perforward price",
+    "Common-state exactheadmatches conditional; no automatic accuracy claim",
+    "Native nextcanvaslookahead work retained; startedC differs fromcommittedC"
+  ]
+}

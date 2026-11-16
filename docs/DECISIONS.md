@@ -4820,3 +4820,34 @@ shard/hash/release receipts. Resume only after explicit instruction, in new
 reservation/immutable continuation with numeric replay; do not append old
 partial runs or change their hashes. This is a user pause, not a completed
 campaign or automatic worker failure.
+
+## 2026-11-16 18:04 UTC — Fresh DiffusionGemma continuation completed and audited
+
+Explicituserresume usednewreservationattempt003 andimmutablegeneration
+attempt004(protocolcec143c7), keepingqualified14primarysourcesunchanged.
+Eightfixedtask/controlreplays undernewMPSowner reproduced savedoutputs/all
+counts. Continuedonly30missingCgateAIME requests atfrozentau pluscumulative
+AIMEcalibration+90. All2286primaryrecords complete with originalprotocol
+hashes/provenance; no mutationofoldpartial/supersededattempts. Independent
+canonicalofficialscoring reproduces2286primary+164supersededcorrectness
+values exactly;144primarylogicalshards andsource/model/gold/template/scorer/
+privacy/history audits pass. FullSPdrift/misses retained withoutretuning.
+
+RawAIMEFULL47/90,V248,BLASST48,length54,Cgate48,cumulative53; HEFULL158/164,
+V2157,BLASST158,length/Cgate/cumulative159. Reportachievedwork andpaired
+question-clusterintervals; donotclaimsparsemethod superiority/noninferiority
+fromsmallexploratorydifferences. FULL/PWidentical254/254, allkeptdifferent
+trajectorieskeptseparate. NativeInductor exactdriftcause remainsunresolved;
+qualifiedgraph-preservingbackend=eager/customopsall/FA4consistentacrossarms.
+
+18requesttimingcells passedexactbenchmarkoutputs/N/C/T/work withzero timed
+newcapture/JIT. Measurements arefixedrequestsamples, notcleanfullcohort
+speedup; fullnativeattentionmodule/isolatedS/GPUbusyseconds unavailable.
+RecoveredD512allocatorretriesincalibration andtimingwarmuppreserved.
+Publication002passes878fileprivacy/sourcehashaudit; redactsonequeueargv
+hostpathwithsource/publishedhashes. Publication001 andreportdrafts preserved
+unpublished. Report003isreviewableworkerreport. Onlyafterallgatesandreport,
+releasedlease18:02:11UTC; verifiedDEFAULT,0MiB,noGPUprocesses,zeroECC,
+UUIDlockavailable. Allownworkers/coordinators/keeper/MPSgone. No execution
+pending; supervisorscientificreview remainsseparate. Evidenceunder
+results/diffusiongemma_fresh_methods_20261113/attempt004/.

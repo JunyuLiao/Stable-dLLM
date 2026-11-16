@@ -1,0 +1,25 @@
+{
+  "source_sha256": "c3021a6852d1efa2b88d56b68755a0835652c7102309c03bad29362b5cffd5e1",
+  "edits": {
+    "original_source_sha256": "e83a1d485d8701bbfed24127bba1b510db49d8c86317a7eb04725d8caedf1434",
+    "revised_source_sha256": "73a9c091c93a467cc6c80ff899ba51e0c550d726bd2246a3692ace07923fa59d",
+    "edits": [
+      {
+        "old": "from scripts.dg_fresh_recovery import verify",
+        "new": "from scripts.dg_fresh_continue import verify"
+      },
+      {
+        "old": "assert r['phase'] == 'full' and r['protocol_sha256'] == expected_root_hash",
+        "new": "assert r['phase'] == 'full' and check_record(root,suite,arm,r)"
+      },
+      {
+        "old": "assert r['panel_protocol_sha256'] == c.sha(leaf / 'protocol.json')",
+        "new": "assert check_record(root,suite,arm,r)"
+      }
+    ],
+    "exact_reversible_edits": true
+  },
+  "original_protocol_hashes_retained": true,
+  "new_primary_requests": 120,
+  "inherited_primary_requests": 2166
+}

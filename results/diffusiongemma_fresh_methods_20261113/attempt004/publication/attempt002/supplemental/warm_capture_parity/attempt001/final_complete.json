@@ -1,0 +1,64 @@
+{
+  "status": "pass",
+  "utc": "2026-11-13T14:39:44.948924+00:00",
+  "checked": [
+    {
+      "suite": "humaneval",
+      "arm": "dense_full_native_fix51994",
+      "id": "humaneval/0",
+      "seed": 42,
+      "output_and_all_counts_exact": true,
+      "full_diagnostic_capture": true
+    },
+    {
+      "suite": "humaneval",
+      "arm": "dense_piecewise_native",
+      "id": "humaneval/0",
+      "seed": 42,
+      "output_and_all_counts_exact": true,
+      "full_diagnostic_capture": true
+    },
+    {
+      "suite": "humaneval",
+      "arm": "allkept_global_sparse_consumer",
+      "id": "humaneval/0",
+      "seed": 42,
+      "output_and_all_counts_exact": true,
+      "full_diagnostic_capture": true
+    },
+    {
+      "suite": "humaneval",
+      "arm": "mass_top_half_r4",
+      "id": "humaneval/0",
+      "seed": 42,
+      "output_and_all_counts_exact": true,
+      "full_diagnostic_capture": true
+    },
+    {
+      "suite": "aime26",
+      "arm": "dense_full_native_fix51994",
+      "id": "aime26/01",
+      "seed": 42,
+      "output_and_all_counts_exact": true,
+      "full_diagnostic_capture": true
+    },
+    {
+      "suite": "aime26",
+      "arm": "dense_piecewise_native",
+      "id": "aime26/01",
+      "seed": 42,
+      "output_and_all_counts_exact": true,
+      "full_diagnostic_capture": true
+    },
+    {
+      "suite": "aime26",
+      "arm": "allkept_global_sparse_consumer",
+      "id": "aime26/01",
+      "seed": 42,
+      "output_and_all_counts_exact": true,
+      "full_diagnostic_capture": true
+    }
+  ],
+  "scope": "same fixed-budget/control request warmup versus audited full first request; no comparison of differently calibrated thresholds",
+  "accuracy_used": false
+}

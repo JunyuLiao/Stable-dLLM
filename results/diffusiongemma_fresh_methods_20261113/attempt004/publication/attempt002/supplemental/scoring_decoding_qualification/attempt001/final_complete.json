@@ -1,0 +1,23 @@
+{
+  "status": "pass",
+  "records": 1476,
+  "checkpoint_backend_HF_decode_exact": 1476,
+  "saved_display_equals_special_stripped": 1476,
+  "canonical_final_channel_records": 1469,
+  "synthetic_boundary_checks": 4,
+  "official_scoring_policy_unchanged": true,
+  "no_gold_or_correctness_used": true,
+  "immutable_token_hashes_verified": 1476,
+  "source_and_tokenizer_binding": {
+    "root_protocol_sha256": "5b2a34bdc6fe96f82102ce4a1c9f7ce45c9938299d0381a3b188fc19bf76f4a2",
+    "tokenizer_sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+    "tokenizers_version": "0.22.2",
+    "decoder": "checkpoint tokenizers.Tokenizer.decode(output_ids,skip_special_tokens=False)",
+    "reason": "vLLM display text strips special final-channel delimiters; token IDs preserve them",
+    "official_final_response_extraction_unchanged": true,
+    "official_scoring_math_unchanged": true,
+    "private_generations_and_output_ids_unchanged": true,
+    "accuracy_used_for_threshold_choice": false,
+    "source_sha256": "1c821fcb069f3bb3675e2f3709e05954c6b7afe39223ab32e8332588730dc304"
+  }
+}

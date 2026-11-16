@@ -1,0 +1,270 @@
+{
+  "status": "frozen_before_calibration",
+  "source_commit": "9f376a8908bbdd1134eb53f59379b4455e00e91a",
+  "sources": {
+    "experiments/diffusiongemma_fresh_20261113/native.py": "04313d353dd0471793a9984712e85bd64cb0eb0281ad92e88e681500782c202a",
+    "experiments/diffusiongemma_fresh_20261113/kernels.py": "be041d1d879f5fb694a23c747eaa3cd0b5ffcbc7cf08b9250419e1b9e7708115",
+    "experiments/diffusiongemma_fresh_20261113/sampler.py": "c9f405b1c921b8a5e515e210d103a889657dcf0a45dfe60c26d87e7d09336188",
+    "experiments/diffusiongemma_fresh_20261113/__init__.py": "790671a1f99aabba89036ca54636081405c2e2b698ad2c897637f08247304eee",
+    "experiments/diffusiongemma_fresh_20261113/reference.py": "a270123f8686fb7f0de9d1223b4819e414eaba30187e45df46ddcc07b43ab082",
+    "experiments/diffusiongemma_fresh_20261113/runtime.py": "d49937b37701a4972011032ca7ad0d4f79d06a64822784cf875c20be8357c154",
+    "scripts/dg_fresh_campaign.py": "bbdcb012106923852025c33315635f7cfc58e28c3f96c79f4141065f396f4eef",
+    "scripts/gpu_reservation.py": "01914a8b6d016924bb866561915d00b664f95841049a579f8e80823060a57532",
+    "scripts/v31_official.py": "fa730a09481178e020725b810a7f235e4347ed10fec49c19ac9ec5efdbdd4b04",
+    "scripts/v27_humaneval.py": "7a9e195cfcec3fa6ae6ec4b8a28f164749f95e12648536149ff8189002870104",
+    "scripts/dg_fresh_queue.py": "3dd1cfdd990b7a66bf1ec577cbc537a73883a043288d0f02c4362c613df61223",
+    "scripts/dg_fresh_score.py": "1529e907d8ef61074635c3597246c1b7490925a0b5a0fa348309e81095737b3e",
+    "scripts/dg_fresh_clean_timing.py": "2eea339fe28f1002bdc7c1c4ba17c330bb985493e4941bbc8b322d879b3b79d4",
+    "scripts/dg_fresh_operator_diagnostic.py": "0ce3655814717cbf21f677c103b2cc5a38cf348f9e0323511decfa896f1a2afb"
+  },
+  "model_revision": "f7f5b7f5fa82ffc52addd066915886d497f5517b",
+  "model_files": {
+    "tokenizer_config.json": {
+      "sha256": "a284d1243b62be31faa9c13e1c28cece940c4abaa7bd9ad87b94f61b40687200",
+      "stat": [
+        2741,
+        1786095363146174795
+      ]
+    },
+    "model-00009-of-00011.safetensors": {
+      "sha256": "8e2418867354e5cb356c0af8ccfdcc60bc363500674d6cf395991e7d6219eb29",
+      "stat": [
+        4913414814,
+        1786095423542085894
+      ]
+    },
+    "model-00011-of-00011.safetensors": {
+      "sha256": "afec047176bb2a05f078566576aec6bdb71ad4d041275d0d0c89473fda6d6d87",
+      "stat": [
+        2838371118,
+        1786095432465925159
+      ]
+    },
+    "model-00001-of-00011.safetensors": {
+      "sha256": "3efe137998af7d2bde4e3ab04ab3524823699a4ac3130adace5003ef40cceeb6",
+      "stat": [
+        4732780476,
+        1786095414930241046
+      ]
+    },
+    "model-00010-of-00011.safetensors": {
+      "sha256": "93d564b7dd686464a5c068ff9665cd5d3bca399c2ce320aecd41bd011e3787d5",
+      "stat": [
+        4884578070,
+        1786095432630922188
+      ]
+    },
+    "model-00008-of-00011.safetensors": {
+      "sha256": "aca5d3bdfc84700bd55b475781cb46e5608104c4832d2abe111a119ddcb23ff7",
+      "stat": [
+        4884578070,
+        1786095421438123796
+      ]
+    },
+    "model-00006-of-00011.safetensors": {
+      "sha256": "077e841b3b138fbc38df2c36665abdaafa96b8c96f968e2263a7452afaa912ab",
+      "stat": [
+        4884578070,
+        1786095418557175698
+      ]
+    },
+    "config.json": {
+      "sha256": "13b11d2fe87302cc2332c64eb9eb4ac305d9b8a123ffe9c5cb5b1920fc70c506",
+      "stat": [
+        3469,
+        1786095363040176708
+      ]
+    },
+    "model-00004-of-00011.safetensors": {
+      "sha256": "865b66393de5a9c752e67beae1bd2c860c12786b72ad86ca9345c00b7b586e60",
+      "stat": [
+        4884578030,
+        1786095414685245461
+      ]
+    },
+    "model-00007-of-00011.safetensors": {
+      "sha256": "13a18b3c04a7f19a16385dd8a0d7fd0b9cc89ef131e4294a063c31c7d90c58ef",
+      "stat": [
+        4913414814,
+        1786095418163182797
+      ]
+    },
+    "model-00003-of-00011.safetensors": {
+      "sha256": "ac6083e3489215ca032501714b78832e5cc4c945a8dbbb905b5292a4e95bc75e",
+      "stat": [
+        4913414742,
+        1786095413769261965
+      ]
+    },
+    "model-00005-of-00011.safetensors": {
+      "sha256": "a87e01bed77ad9d2234851267d99af583ff79c7a86d7494fe08ae0f9de9cd318",
+      "stat": [
+        4913414814,
+        1786095415518230452
+      ]
+    },
+    "processor_config.json": {
+      "sha256": "32bdf45d2ad4cc29a0822ddd157a182de76644f0419a6228d151495256e9813c",
+      "stat": [
+        1689,
+        1786095362010195294
+      ]
+    },
+    "model-00002-of-00011.safetensors": {
+      "sha256": "4a39d68c756fb26bbd2a54f2b8d550047ea98f3152f87ec75db825c8e17934a7",
+      "stat": [
+        4884578006,
+        1786095414680245551
+      ]
+    },
+    "tokenizer.json": {
+      "sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+      "stat": [
+        32169626,
+        1786095364144156787
+      ]
+    },
+    "generation_config.json": {
+      "sha256": "99334f763c3dbe8b161aeaca1c150a05344299fda2d2e4a0e1d342c744461200",
+      "stat": [
+        357,
+        1786095450104607563
+      ]
+    },
+    "model.safetensors.index.json": {
+      "sha256": "6e33e8465d55fe6c7bc0a5453c7a4b341e6467d032c6ded82aaf439f61dac69a",
+      "stat": [
+        104650,
+        1786095367190101826
+      ]
+    }
+  },
+  "inputs": {
+    "aime26": "85ebd2dd8d26ede269d4c5555279e9e2b79637c3f95036452c624e03e8122f39",
+    "humaneval": "19b3ee42216bf1b7d9ce68f7368d6d3ccae68963cff3a950858f3649f576d11c"
+  },
+  "packages": {
+    "torch": "2.13.0",
+    "vllm": "0.30.0",
+    "triton": "3.7.1",
+    "transformers": "5.12.1"
+  },
+  "upstream_sources": {
+    "model_executor/models/diffusion_gemma.py": "748157602927082f5fd95f96bec5ac43b55d1e34a42094f0ab5e5ddc6acb0146",
+    "model_executor/models/gemma4.py": "16ac0a67dcf5dd695a59edb177f20e1e69d9c3ec45c5883744470c7c06c516a3",
+    "v1/attention/backends/flash_attn.py": "b170a4789e18104c1bee35bea70df51abe6766693d8f4726a59f2e6f5c4282aa",
+    "vllm_flash_attn/cute/interface.py": "827fc6a2d4ef8d1cc3ac991d33cab5cbe5a66ec7a82c9636ebf64b61ad780773",
+    "vllm_flash_attn/cute/flash_fwd_sm90.py": "692156e78b190853bc1824661f2dc9878f4fe0b749211f754dfdcc7c8b8de8d2"
+  },
+  "gaussian_bank_sha256": {
+    "5": "a18913bbb4eda48192755f37bc56129ca71a0da3993fa7c417adbb4da5c36381",
+    "11": "d398d973b81fcccf439d2e2886fde921cf72689962098016871b69a9e6c79ce1",
+    "17": "ce332eaa2a9ffb5790d8fd943975e9019ab880652b2914675956d63a772fb35b",
+    "23": "342fe1a1e30420d16ee484707ac71dd6e024794c70ff4bf9d2773fb3d16fc2f3",
+    "29": "8d57d496e9925c7d2f829b6fdd06232db7283c4feecf4626393126968d19d63f"
+  },
+  "bank_construction": "CPU torch.Generator seed1729+layer, shape[2,512,32], float32 Normal(0,1)/sqrt32; copied to device; sampler RNG untouched",
+  "scorers": {
+    "aime26": "fa730a09481178e020725b810a7f235e4347ed10fec49c19ac9ec5efdbdd4b04",
+    "humaneval": "7a9e195cfcec3fa6ae6ec4b8a28f164749f95e12648536149ff8189002870104"
+  },
+  "reservation": "results/diffusiongemma_fresh_methods_20261113/reservation/attempt001",
+  "development": "results/diffusiongemma_fresh_methods_20261113/attempt001",
+  "qualified_decision_sha256": "304a68defe02f2d80a00ae372a68cede12659067cdaf4c9c48caa66dc0d37d23",
+  "arms": [
+    "dense_full_native_fix51994",
+    "dense_piecewise_native",
+    "allkept_global_sparse_consumer",
+    "mass_top_half_r4",
+    "v2_cti_r4",
+    "blasst_cti_r4",
+    "v2_cti_length_r4",
+    "v2_cti_cgate_r4",
+    "cumulative_d512_r4"
+  ],
+  "expected_full_requests": 2286,
+  "cap": 8192,
+  "thinking": true,
+  "canvas": 256,
+  "Q": 128,
+  "KV": 64,
+  "global_layers": [
+    5,
+    11,
+    17,
+    23,
+    29
+  ],
+  "dimension": 512,
+  "numerical_runtime": {
+    "mode_sparse": "PIECEWISE",
+    "dense_full": "FULL",
+    "compiler_backend": "eager",
+    "custom_ops": [
+      "all"
+    ],
+    "runtime_amendment": "Default Inductor failed native cross-process logits gate; graph-preserving eager backend qualified separately.",
+    "max_model_len": 12288,
+    "kv_cache_bytes": 6442450944,
+    "batch": 1,
+    "seed_law": "int(sha256(dg_fresh|suite|id|seed) first4 bytes big) %2**31",
+    "reuse": "calls1/5/9 resetcanvas/request, no sticky/carry"
+  },
+  "calibration": {
+    "manifests": {
+      "aime26": {
+        "requests": 30,
+        "unique_ids": 30,
+        "prompt_min": 79,
+        "prompt_max": 381,
+        "calibration_ids": [
+          "aime26/06",
+          "aime26/23",
+          "aime26/26",
+          "aime26/05",
+          "aime26/11",
+          "aime26/29"
+        ],
+        "seed": 42,
+        "cap": 8192,
+        "accuracy_used": false,
+        "selection_rule": "fixed six quantile-midpoint prompt lengths; stable ID ties; before any new scoring"
+      },
+      "humaneval": {
+        "requests": 164,
+        "unique_ids": 164,
+        "prompt_min": 80,
+        "prompt_max": 460,
+        "calibration_ids": [
+          "humaneval/59",
+          "humaneval/139",
+          "humaneval/156",
+          "humaneval/100",
+          "humaneval/142",
+          "humaneval/127"
+        ],
+        "seed": 42,
+        "cap": 8192,
+        "accuracy_used": false,
+        "selection_rule": "fixed six quantile-midpoint prompt lengths; stable ID ties; before any new scoring"
+      }
+    },
+    "target": [
+      0.48,
+      0.52
+    ],
+    "max_candidates": 10,
+    "accuracy_used": false,
+    "full_retry": false,
+    "search": "initial log parameter, bounds initial\u00b112; bounded count-only bisection proposals; retain all trials, closest measured pooled count selected",
+    "initial": {
+      "v2_cti_r4": 0.003,
+      "v2_cti_length_r4": 0.03,
+      "v2_cti_cgate_r4": 0.01,
+      "blasst_cti_r4": 6.0,
+      "cumulative_d512_r4": 0.05
+    }
+  },
+  "exploratory_previously_examined": true,
+  "independence": "All sparse sources freshly derived in new namespace; native/runtime/FA primitives/scorers/pools/reservation reused only"
+}

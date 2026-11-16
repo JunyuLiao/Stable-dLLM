@@ -1,0 +1,16 @@
+{
+  "primary_requests": 2286,
+  "primary_audit_request_wall_seconds": 8892.172004938126,
+  "primary_audit_CUDA_request_span_seconds": 8892.066489501953,
+  "recorded_generation_worker_wall_seconds": 15264.486401319504,
+  "recorded_postprocessing_worker_wall_seconds": 3903.391036748886,
+  "reserved_H100_wall_seconds": 29431.721872,
+  "worker_wall_definition": "One model worker on H100; includes model load, compile, warmup, calibration, request loops and audit reductions; post workers also include CPU scoring stages",
+  "incomplete_historical_worker_receipts": [
+    "Superseded old V2 HE coordinator stopped before its receipt",
+    "Paused first Cgate AIME worker stopped mid-panel"
+  ],
+  "exact_total_GPU_busy_seconds_available": false,
+  "isolated_denoising_S_available": false,
+  "limitations": "Do not add request, worker and reservation times: they overlap. Reservation intervals include released preflight attempt002. No GPU busytime or FLOP estimate is inferred from these spans."
+}

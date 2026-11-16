@@ -1,3 +1,15 @@
+# Completed — 2026-11-16
+
+The explicitly authorized continuation finished in `attempt004/`: all2286primary
+requests across18panels are scored and independently audited; no missing work
+remains. Report: `attempt004/final_report/attempt003/README.md`. Final worker
+handoff: `attempt004/worker_handoff.json`; evidence `attempt004/publication/
+attempt002/`. All18timingcells passed. Reservationattempt003released18:02:11UTC,
+DEFAULT/0MiB/noGPUprocesses/UUIDlockavailable. No coordinator or automatic
+restart remains. Supervisor independent scientific review is pending.
+
+The earlier pause/resume record below is historical and remains preserved.
+
 # User pause — 2026-11-13 16:25 UTC
 
 **Do not launch work until the user explicitly asks to continue.** The user
