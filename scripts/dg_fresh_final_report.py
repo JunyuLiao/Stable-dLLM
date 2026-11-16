@@ -1,5 +1,5 @@
 """Reviewable report from completed official results and independently audited work."""
-import argparse,json,statistics,sys
+import argparse,json,re,statistics,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from scripts import dg_fresh_campaign as c
@@ -64,10 +64,36 @@ def main(root,post,diagnostic,superseded,out):
         'Operator qualification passed53checks and42adversarial cases, plus repeated cross-process native method/control gates. The upstream D512 sparse-list integration failed a partial-mask test and was not used; the fresh common-softmax D512 consumer passed the unchanged tolerance. Default Inductor replay failure, allocator retry, failed/superseded attempts and auxiliary parent malloc-on-exit incidents remain preserved. No sampler, EOS, output cap, value rank or threshold was silently changed to repair them.','',
         'Official scoring decodes immutable token IDs with the checkpoint tokenizer while retaining thought/final special tokens. vLLM display text strips these delimiters and was not fed to the frozen final-channel extractor. All1476HumanEval decodes matched native HF decoding; the issue was caught before any benchmark score. Independent rescoring reproduces2286primary+164superseded correctness values exactly; source/model/scorer/input identities,144primarylogicalshards, privacy and historical checks are separate receipts. Private inputs, gold, generated text, token IDs and tensors remain outside Git.','',
         'The resource release receipt and final worker handoff are separate finalization evidence. A supervisor’s independent scientific review remains pending; the worker’s independent rescore/audit is not represented as that external review.','']
-    (out/'README.md').write_text('\n'.join(lines));c.write(out/'timing_summary.json',timing)
+    def readable(line):
+        if line.startswith(('#','|')):return line
+        parts=re.split(r'(`[^`]*`)',line)
+        for i,part in enumerate(parts):
+            if i%2:continue
+            part=re.sub(r'(?<=[a-z])(?=\d)', ' ',part)
+            part=re.sub(r'(?<=\d)(?=[A-Za-z])', ' ',part)
+            part=re.sub(r',(?=[A-Za-z])', ', ',part)
+            part=re.sub(r'(?<=[A-Za-z]),(?=\d)', ', ',part)
+            for a,b in [('GiBKV','GiB KV'),('GLOBAL5 native states','native states from GLOBAL layer 5'),
+                        ('fullQK','full QK'),('projectedPV','projected PV'),('VRMS','V RMS')]:part=part.replace(a,b)
+            parts[i]=part
+        return ''.join(parts)
+    (out/'README.md').write_text('\n'.join(readable(line) for line in lines));c.write(out/'timing_summary.json',timing)
+    copies=[]
+    for source in sorted((post/'tables/attempt001').iterdir()):
+        if source.suffix not in ('.csv','.json') or source.name=='final_complete.json':continue
+        with (out/source.name).open('xb') as stream:stream.write(source.read_bytes())
+        copies.append(dict(file=source.name,source_sha256=c.sha(source)))
+    for name in ('matched_mask.json','adapter_timing.json'):
+        source=diagnostic/name
+        with (out/name).open('xb') as stream:stream.write(source.read_bytes())
+        copies.append(dict(file=name,source_sha256=c.sha(source)))
+    resources=root/'resource_accounting/attempt001/summary.json'
+    if resources.exists():
+        with (out/'resource_accounting.json').open('xb') as stream:stream.write(resources.read_bytes())
+        copies.append(dict(file='resource_accounting.json',source_sha256=c.sha(resources)))
     c.write(out/'report_receipt.json',dict(status='complete_reviewable_worker_report',source_sha256=c.sha(Path(__file__)),
         summary_sha256=c.sha(post/'official_scoring/attempt001/summary.json'),independent_audit_sha256=c.sha(post/'independent_audit/attempt001/audit.json'),
-        report_sha256=c.sha(out/'README.md'),primary_requests=2286,previously_examined_exploratory=True,
+        report_sha256=c.sha(out/'README.md'),primary_requests=2286,previously_examined_exploratory=True,table_copies=copies,
         no_speedup_from_sparsity=True,no_noninferiority_from_nonsignificance=True,supervisor_review_pending=True))
 
 
