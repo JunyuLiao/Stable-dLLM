@@ -4,9 +4,11 @@ from collections import Counter
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import sys
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
+CANONICAL=Path(os.environ.get('DLM_CANONICAL_ROOT',str(ROOT)))
 from scripts.dg_longbench_qualify import sha,write
 from scripts.dg_longbench_panel import STAGE_A,STAGE_B,actual_seed
 from scripts.dg_longbench_report import collect,read
@@ -17,6 +19,19 @@ def audit(root,arms,out):
     def check(condition,*detail):
         if not condition:failures.append(list(detail))
     for name,digest in p['sources'].items():check(sha(ROOT/name)==digest,'source',name)
+    def stream_sha(path):
+        digest=hashlib.sha256()
+        with path.open('rb') as f:
+            for data in iter(lambda:f.read(8*1024**2),b''):digest.update(data)
+        return digest.hexdigest()
+    model_verified={name:stream_sha(Path(p['model_path'])/name) for name in p['model_files']}
+    for name,digest in model_verified.items():check(digest==p['model_files'][name]['sha256'],'model identity',name)
+    import importlib.metadata
+    from importlib.util import find_spec
+    packages={name:importlib.metadata.version(name) for name in p['packages']}
+    check(packages==p['packages'],'runtime packages',packages)
+    site=Path(find_spec('vllm').origin).parent
+    for name,digest in p['upstream_sources'].items():check(stream_sha(site/name)==digest,'upstream identity',name)
     for arm in arms:
         manifest,records,leaves=collect(root,arm,'audit');_,clean,_=collect(root,arm,'clean')
         meta={r['id']:r for r in manifest};counts=Counter()
@@ -63,7 +78,7 @@ def audit(root,arms,out):
         arm_results[arm]=dict(primary_requests=len(records),clean_requests=len(clean),counts=dict(counts),
             correct=sum(primary.values()),scoring_agrees=primary==independent)
     protected=read(root/'historical_inventory.json')
-    changed=[name for name,digest in protected.items() if not (ROOT/name).exists() or sha(ROOT/name)!=digest]
+    changed=[name for name,digest in protected.items() if not (CANONICAL/name).exists() or sha(CANONICAL/name)!=digest]
     check(not changed,'historical files changed',changed)
     # Public payload scan: values may contain source/equation names; reject
     # private payload keys and never inspect private raw text in this export.
@@ -84,7 +99,7 @@ def audit(root,arms,out):
     check(not privacy_bad,'public private-payload keys',privacy_bad)
     write(out/'receipt.json',dict(status='pass' if not failures else 'fail',arms=arm_results,failures=failures,
         historical_files=len(protected),historical_differences=changed,privacy_findings=privacy_bad,
-        sources_verified=True,supervisor_independent_review_pending=True))
+        sources_verified=True,model_full_hashes=model_verified,packages=packages,supervisor_independent_review_pending=True))
     assert not failures,failures[:10]
     write(out/'final_complete.json',dict(status='pass',receipt_sha256=sha(out/'receipt.json'),
         primary_requests=503*len(arms),clean_requests=503*len(arms),supervisor_review_pending=True))

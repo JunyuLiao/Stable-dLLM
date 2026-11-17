@@ -23,6 +23,7 @@ def main(root):
         with (root/name).open('a') as f:f.write(json.dumps(data)+'\n');f.flush();os.fsync(f.fileno())
     def job(name,script,args,gpu=False):
         env=dict(os.environ,**environment(reservation));env.pop('CUDA_VISIBLE_DEVICES',None)
+        env.setdefault('DLM_CANONICAL_ROOT',str(ROOT))
         if gpu:
             clients=[int(x) for x in control('get_client_list '+str(lease['mps_server_pid']),env).split() if x.isdigit()]
             assert not [x for x in clients if x!=lease['keeper_pid']],('another computational MPS client',clients)
