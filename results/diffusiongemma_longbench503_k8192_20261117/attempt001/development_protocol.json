@@ -1,0 +1,29 @@
+{
+  "status": "development_only_not_final_generation_protocol",
+  "context": 131072,
+  "thinking": true,
+  "cap": 8192,
+  "canvas": 256,
+  "reuse": 4,
+  "optional_prefix_tiles": 128,
+  "mandatory_additional": true,
+  "refresh": "selected_sparse_support",
+  "new_namespace": "experiments/diffusiongemma_longbench_20261117",
+  "allowed_sparse_import": "experiments.diffusiongemma_fresh_20261113 only; no October sparse imports",
+  "gates": [
+    "CPU equations and lifecycle",
+    "CUDA masks and D512 output at short/32K/64K/128K",
+    "profile/fix/reprofile",
+    "native historical controls",
+    "full-model memory/context and repeatability"
+  ],
+  "stage_order": [
+    "qualification",
+    "freeze Stage A",
+    "FULL/PIECEWISE/allkept/mass 503 each including scoring/audit/clean timing",
+    "freeze measured reference_work",
+    "independent count-only calibrations and adaptive 503 panels"
+  ],
+  "calibration_started": false,
+  "primary_generation_allowed": false
+}
