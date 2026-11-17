@@ -34,8 +34,16 @@ def main(development,root,reservation,qualification):
     # Explicit path joins preserve the immutable development input manifest.
     input_relative=Path(__import__('os').path.relpath(inputs,root))
     qualification_relative=Path(__import__('os').path.relpath(qualification,root))
+    lease=json.loads((reservation/'lease.json').read_text());assert lease['status']=='held'
+    from scripts.gpu_reservation import environment
+    environment(reservation)
+    lease_fields=['pid','pid_start_ticks','gpu_uuid','started_utc','mps_server_pid','mps_server_start_ticks',
+                  'keeper_pid','keeper_start_ticks','client_environment_sha256','source_sha256','original_compute_mode']
+    gpu_info=subprocess.check_output(['nvidia-smi','--query-gpu=uuid,name,driver_version,memory.total,compute_mode','--format=csv'],text=True)
     (root/'historical_inventory.json').write_bytes((development/'historical_inventory.json').read_bytes())
     p=dict(status='frozen_for_primary_generation',source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
+        reservation_identity={k:lease[k] for k in lease_fields},GPU_runtime=gpu_info,
+        host_identity_sha256=__import__('hashlib').sha256(__import__('os').uname().nodename.encode()).hexdigest(),
         sources=sources,model_path='/home/exouser/.cache/huggingface/hub/models--google--diffusiongemma-26B-A4B-it/snapshots/'+old['model_revision'],
         model_revision=old['model_revision'],model_files=old['model_files'],packages=model['packages'],upstream_sources=model['upstream_sources'],
         tokenizer_sha256=old['model_files']['tokenizer.json']['sha256'],inputs=str(input_relative),

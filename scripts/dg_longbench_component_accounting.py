@@ -11,7 +11,7 @@ def work_model(arm,geometry,counts):
         real=n*16*512*2;packed=math.ceil(n/128)*128*16*512*2
         # Current native LBNHC uses two KV-head FA4 launches and concatenates
         # their outputs. Count source-level copies, not measured HBM bytes.
-        if n>1:
+        if n%128!=0 or n>1:
             result['consumer_query_pack_read_bytes']+=5*real
             result['consumer_query_pack_write_bytes']+=5*(real if n%128==0 else packed+real)
         result['consumer_result_concat_read_bytes']+=5*packed

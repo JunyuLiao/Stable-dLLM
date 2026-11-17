@@ -61,6 +61,7 @@ def audit(root,arms,out):
                 check(c['refresh_layer_calls']==expected_refresh,'uniform four-call reuse',arm,id_)
                 check(c['consumer_full_kv_gathers']==0,'consumer full gather',arm,id_)
                 check(c['consumer_paged_calls']==5*c['N'],'consumer calls',arm,id_)
+                check(c['consumer_fa4_launches']==10*c['N'],'native LBNHC two-KV-head launch identity',arm,id_)
                 if arm=='allkept_global_sparse_consumer':check(c['global_kept']==c['global_eligible'],'allkept',arm,id_)
                 if arm=='mass_prefix_k8192_r4':
                     # Every query-unit has additional mandatory and up to128
