@@ -36,7 +36,7 @@ def main(root):
             append('worker_receipts.jsonl',dict(event='start',**receipt))
             code=proc.wait()
         append('worker_receipts.jsonl',dict(event='exit',name=name,pid=proc.pid,exit_code=code,elapsed_seconds=time.time()-started,
-            log_sha256=sha(path),utc=datetime.datetime.now(datetime.timezone.utc).isoformat()))
+            gpu_worker=gpu,log_sha256=sha(path),utc=datetime.datetime.now(datetime.timezone.utc).isoformat()))
         if code:
             write(root/'pipeline_failure.json',dict(name=name,exit_code=code,preserved_log=str(path.relative_to(root)),
                 reservation_held=True,auto_retry=False))

@@ -132,8 +132,12 @@ def main(root):
     write(publish/'manifest.json',dict(status='sanitized_explicit_allowlist',files=manifest,private_raw_payloads_excluded=True))
     for source in publish.rglob('*'):
         if source.is_file():assert '/home/exouser/' not in source.read_text(),str(source)
+    worker_exits=[r for r in (json.loads(l) for l in (root/'worker_receipts.jsonl').read_text().splitlines()) if r['event']=='exit']
     write(root/'resource_accounting.json',dict(reservation_started_utc=lease['started_utc'],
-        worker_elapsed_seconds=sum(r.get('elapsed_seconds',0.) for r in (json.loads(l) for l in (root/'worker_receipts.jsonl').read_text().splitlines()) if r['event']=='exit'),
+        worker_elapsed_seconds=sum(r.get('elapsed_seconds',0.) for r in worker_exits),
+        primary_campaign_GPU_worker_allocation_seconds=sum(r.get('elapsed_seconds',0.) for r in worker_exits if r.get('gpu_worker')),
+        primary_campaign_CPU_worker_seconds=sum(r.get('elapsed_seconds',0.) for r in worker_exits if not r.get('gpu_worker')),
+        development_GPU_worker_wall_seconds='not comprehensively instrumented; complete exclusive allocation including development is in release_verification.json',
         definition='sum sequential child process wall allocations, including loading/warmup/CPU scoring; reservation duration reported separately; not GPU busy seconds',
         GPU_busy_seconds_available=False))
     write(root/'ready_for_release.json',dict(status='report_scoring_audits_complete',report_sha256=sha(out/'README.md'),
