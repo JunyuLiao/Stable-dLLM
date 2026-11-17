@@ -56,21 +56,25 @@ def run(root,arm,shard,phase):
     import torch
     from vllm import SamplingParams
     from experiments.diffusiongemma_longbench_20261117 import native,runtime
-    rt=runtime.Runtime(arm,parameter);integration=runtime.install(rt)
-    captures=[0];original=torch.cuda.CUDAGraph.capture_begin
+    rt=runtime.Runtime(arm,parameter);integration=runtime.install(rt,observe_sampler=phase=='audit' or arm=='v2_cti_cgate_r4')
+    from vllm.utils import jit_monitor
+    captures=[0];compiles=[0];original=torch.cuda.CUDAGraph.capture_begin;original_jit=jit_monitor._handle_jit_event
     def capture(self,*args,**kwargs):captures[0]+=1;return original(self,*args,**kwargs)
-    torch.cuda.CUDAGraph.capture_begin=capture
+    def jit_event(**kwargs):compiles[0]+=1;return original_jit(**kwargs)
+    torch.cuda.CUDAGraph.capture_begin=capture;jit_monitor._handle_jit_event=jit_event
     model=native.build('FULL' if arm==STAGE_A[0] else 'PIECEWISE')
     forbidden=[n for n in sys.modules if n.startswith('experiments.') and not n.startswith(('experiments.diffusiongemma_longbench_20261117','experiments.diffusiongemma_fresh_20261113'))]
     assert not forbidden,forbidden
     write(out/'import_receipt.json',dict(integration=integration,modules=sorted(n for n in sys.modules if n.startswith(('experiments.','scripts.')))))
+    class NoStore:
+        def append(self,value):pass
     def generate(row,clean):
         private=read(inputs/row['input_file']);tokens=private['prompt_token_ids']
         assert hashlib.sha256(json.dumps(tokens).encode()).hexdigest()==row['input_sha256']
         assert len(tokens)+8192+512<=131072
         seed=actual_seed(row['id']);random.seed(seed);np.random.seed(seed);torch.manual_seed(seed);torch.cuda.manual_seed_all(seed)
-        rt.audit=not clean;rt.reset(len(tokens));native.STATE.update(active=True,calls=[])
-        before=captures[0]
+        rt.audit=not clean;rt.reset(len(tokens));native.STATE.update(active=True,calls=NoStore() if clean else [])
+        before=captures[0];jit_start=compiles[0]
         from torch._dynamo.utils import counters
         jit_before=sum(counters['stats'].values())
         torch.cuda.synchronize();torch.cuda.reset_peak_memory_stats();start=time.perf_counter()
@@ -80,7 +84,7 @@ def run(root,arm,shard,phase):
         metrics=rt.finish();output=list(result.token_ids)
         record=dict(id=row['id'],arm=arm,seed=42,rng_seed=seed,phase=phase,T=len(output),finish_reason=result.finish_reason,
             output_sha256=hashlib.sha256(json.dumps(output).encode()).hexdigest(),input_sha256=row['input_sha256'],
-            protocol_sha256=sha(root/'protocol.json'),captures_inside=captures[0]-before,
+            protocol_sha256=sha(root/'protocol.json'),captures_inside=captures[0]-before,compiles_inside=compiles[0]-jit_start,
             dynamo_stat_delta=sum(counters['stats'].values())-jit_before,peak_allocated_bytes=torch.cuda.max_memory_allocated(),
             clean_seconds=elapsed if clean else None,instrumented_seconds=None if clean else elapsed,**metrics)
         return record,output
@@ -93,16 +97,28 @@ def run(root,arm,shard,phase):
     write(out/'warmup_receipt.json',dict(replay_exact=True,counts=b['counts'],output_sha256=b['output_sha256']))
     expected={r['id']:r for r in (json.loads(l) for l in (base/'records.jsonl').read_text().splitlines())} if phase=='clean' else None
     try:
+        latency_ids=set(read(inputs/'development_ids.json')['latency'])
         for row in selected:
-            if phase=='clean':generate(row,True)
-            r,tokens=generate(row,phase=='clean')
-            assert r['captures_inside']==0,'new request-time graph capture'
             if phase=='clean':
-                e=expected[row['id']]
-                assert all(r[k]==e[k] for k in ['output_sha256','T','finish_reason','counts','allocation']),('timing parity',row['id'])
-                assert r['dynamo_stat_delta']==0,'timed compilation'
-            else:append(out/'private/generations.jsonl',dict(id=r['id'],tokens=tokens,output_sha256=r['output_sha256']))
-            append(out/'records.jsonl',r)
+                # Dedicated untimed exact work replay precedes audit-free timing.
+                warm,_=generate(row,False);e=expected[row['id']]
+                for field in ['output_sha256','T','finish_reason','allocation','support_sequence_sha256']:
+                    assert warm[field]==e[field],('work replay mismatch',row['id'],field)
+                for field,value in warm['counts'].items():
+                    assert value==e['counts'].get(field,0),('work count replay',field)
+                generate(row,True) # warm clean-only specialization, never timed.
+            repeats=3 if phase=='clean' and row['id'] in latency_ids else 1
+            for repeat in range(repeats):
+                r,tokens=generate(row,phase=='clean');r['repeat']=repeat
+                assert r['captures_inside']==0,'new request-time graph capture'
+                if phase=='clean':
+                    e=expected[row['id']]
+                    assert all(r[k]==e[k] for k in ['output_sha256','T','finish_reason']),('timing parity',row['id'])
+                    assert all(value==e['counts'][field] for field,value in r['counts'].items()),'timing N/C mismatch'
+                    assert r['compiles_inside']==0,'timed compilation'
+                    if row['id'] in latency_ids:append(out/'subset_repeats.jsonl',r)
+                else:append(out/'private/generations.jsonl',dict(id=r['id'],tokens=tokens,output_sha256=r['output_sha256']))
+                if repeat==0:append(out/'records.jsonl',r)
             progress=dict(arm=arm,phase=phase,shard=shard,id=row['id'],completed=len((out/'records.jsonl').read_text().splitlines()))
             temp=root/'private/progress.tmp';temp.parent.mkdir(exist_ok=True);temp.write_text(json.dumps(progress));temp.replace(root/'private/progress.json')
         write(out/'final_complete.json',dict(status='complete',requests=len(selected),records_sha256=sha(out/'records.jsonl'),
