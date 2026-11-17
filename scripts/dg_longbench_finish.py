@@ -29,6 +29,11 @@ def main(root):
     native=table[0];mass=next(r for r in table if r['arm']=='mass_prefix_k8192_r4');reference=read(root/'reference_work.json')
     calibration={arm:read(root/'calibration'/arm/'selected.json') for arm in STAGE_B}
     diagnostics={arm:read(root/'scoring'/arm/'attempt001/summary.json')['diagnostics'] for arm in STAGE_A+STAGE_B}
+    development=(root/p['qualification']).resolve().parent.parent
+    kernel_rows=[json.loads(l) for l in (development/'real_profile/attempt002/records.jsonl').read_text().splitlines()]
+    cumulative_profile=read(development/'original_cumulative_profile/attempt001/receipt.json')
+    write(out/'kernel_components.json',dict(native_common_state=kernel_rows,standalone_cumulative=cumulative_profile,
+        profile_scope='prespecified unscored native state, development scalars; operator-only; final calibrated full-panel W reported separately'))
     report=['# DiffusionGemma LongBench v2: revision002 full503 results','',
         'All503 official problems, seed42, thinkingON,8192 output-token cap, common131072 runtime tokens. '
         '230 prompts were middle-truncated with an intact chat wrapper and512 tokens of canvas/lookahead reserve. '
@@ -64,6 +69,19 @@ def main(root):
     report+=['','Intervals use10000 paired question bootstrap resamples over503 clusters. '
         'These are exploratory, previously examined/transductive benchmark prompts. The clean replays are timing replications, '
         'not additional accuracy observations.','',
+        'The kernel engineering pass profiled the same captured native long-context state before/after optimization. '
+        'The table uses fixed unscored development parameters; selected support differences between arithmetic implementations '
+        'are disclosed in [component receipts](kernel_components.json). These operator measurements do not replace the complete-cohort latency comparison.','',
+        '| Method | Old refresh(ms) | New refresh(ms) | Old held(ms) | New held(ms) | Old(F+3H)/4(ms) | New(F+3H)/4(ms) |',
+        '|---|---:|---:|---:|---:|---:|---:|']
+    for r in kernel_rows:
+        report.append(f"|{r['arm']}|{r['old_refresh_ms']:.3f}|{r['new_refresh_ms']:.3f}|{r['old_held_ms']:.3f}|{r['new_held_ms']:.3f}|{r['old_uniform4_ms']:.3f}|{r['new_uniform4_ms']:.3f}|")
+    original=cumulative_profile['results']['original_full_means'];bounded=cumulative_profile['results']['bounded_fused']
+    report+=['',f"The standalone original fullD512 discovery used {original['peak_extra_allocated_bytes']/1024**3:.3f}GiB "
+        f"extra peak allocations versus {bounded['peak_extra_allocated_bytes']/1024**3:.3f}GiB for bounded fused discovery, "
+        f"at {original['discovery_ms']:.3f} versus {bounded['discovery_ms']:.3f}ms on that native state. "
+        'This standalone comparison has no resident model. The original uses one discovery QK/PV pass; bounded discovery '
+        'uses three QK and two fullD512 PV passes. Model-resident stress and allocation retries are qualified separately.','',
         'Detailed [CSV cohort totals](../../tables/attempt001/cohort.csv), '
         '[length/token-length/truncation strata](../../tables/attempt001/strata.csv), '
         '[refresh/reuse/canvas/support work](../../tables/attempt001/work_by_phase_canvas_support.csv), '
@@ -98,7 +116,7 @@ def main(root):
     # Publish a compact explicit allowlist; private IDs, raw completions/tensors
     # and local host paths are excluded from this portable evidence set.
     publish=root/'publication/attempt001';publish.mkdir(parents=True,exist_ok=False)
-    selected=[out/'README.md',out/'diagnostics.json',root/'tables/attempt001/cohort.csv',root/'tables/attempt001/strata.csv',
+    selected=[out/'README.md',out/'diagnostics.json',out/'kernel_components.json',root/'tables/attempt001/cohort.csv',root/'tables/attempt001/strata.csv',
         root/'tables/attempt001/work_by_phase_canvas_support.csv',root/'tables/attempt001/totals.json',root/'tables/attempt001/paired_intervals.json',
         root/'reference_work.json',root/'cohort_audit/attempt001/receipt.json',root/'pipeline_complete.json',
         *[root/'calibration'/arm/name for arm in STAGE_B for name in ['protocol.json','selected.json','trials.jsonl','final_complete.json']],
