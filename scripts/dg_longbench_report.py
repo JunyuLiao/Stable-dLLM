@@ -109,6 +109,7 @@ def tables(root,out):
             audit_amortized_S_over_N=sum(r['S_seconds'] for r in audit.values())/totals['N'],
             discovery_qk_pairs=totals['discovery_qk_pairs'],discovery_qk_passes=totals['discovery_qk_passes'],
             discovery_full_pv_tokens=totals['full_pv_tokens'],discovery_gather_kv_bytes=totals['discovery_gather_kv_bytes'],
+            refresh_layer_calls=totals['refresh_layer_calls'],held_layer_calls=totals['held_layer_calls'],
             derived_projection_updated_tokens=totals['derived_projection_updated_tokens'],
             local_dense_pairs=totals['denoise_local_pairs'],prefill_global_pairs=totals['prefill_global_pairs'],
             prefill_local_pairs=totals['prefill_local_pairs'],commit_global_pairs=totals['commit_global_pairs'],

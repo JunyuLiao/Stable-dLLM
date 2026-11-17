@@ -32,6 +32,13 @@ def main(root):
     development=(root/p['qualification']).resolve().parent.parent
     kernel_rows=[json.loads(l) for l in (development/'real_profile/attempt002/records.jsonl').read_text().splitlines()]
     cumulative_profile=read(development/'original_cumulative_profile/attempt001/receipt.json')
+    for k in kernel_rows:
+        totals=next(row for row in table if row['arm']==k['arm'])
+        calls=totals['refresh_layer_calls']+totals['held_layer_calls']
+        k['actual_full_panel_refresh_layer_calls']=totals['refresh_layer_calls']
+        k['actual_full_panel_held_layer_calls']=totals['held_layer_calls']
+        k['common_state_ms_weighted_by_actual_incomplete_groups']=(k['new_refresh_ms']*totals['refresh_layer_calls']+k['new_held_ms']*totals['held_layer_calls'])/calls
+        k['weighted_scope']='same-state cost weighted by complete-panel call mix; states/context vary, so this is an explanatory model, not measured full-panel module latency'
     write(out/'kernel_components.json',dict(native_common_state=kernel_rows,standalone_cumulative=cumulative_profile,
         profile_scope='prespecified unscored native state, development scalars; operator-only; final calibrated full-panel W reported separately'))
     write(out/'qualification_receipt.json',read(root/p['qualification']/'receipt.json'))
