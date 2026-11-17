@@ -41,7 +41,7 @@ class Runtime:
     def after_sampler(self,accepted,top,prob):
         if not native.STATE.get('active') or self.phase!='denoise':return
         data=self.gate.observe(accepted,top,prob)
-        if self.audit:self.tensor_counts.append(torch.stack(list(data.values())))
+        self.tensor_counts.append(torch.stack(list(data.values())))
     def project(self,v,layer):
         if layer not in self.bank:
             gen=torch.Generator(device='cpu').manual_seed(1729+layer)
@@ -73,7 +73,7 @@ class Runtime:
                 self.counts['discovery_qk_pairs']+=16*n*length
                 if values is not None:self.counts['full_pv_tokens' if self.arm=='cumulative_d512_r4' else 'projected_value_tokens']+=length*2
                 if self.arm=='mass_prefix_k8192_r4':keep=kernels.mass_rank(stats,mapping)
-                elif self.arm=='cumulative_d512_r4':keep=kernels.cumulative_streamed(q[:n],k,v,stats,nu,mapping,self.parameter,impl.scale)
+                elif self.arm=='cumulative_d512_r4':keep=kernels.cumulative_fused(q[:n],k,v,stats,nu,mapping,self.parameter,impl.scale)
                 elif self.arm=='blasst_cti_r4':keep=kernels.online(stats,nu,mapping,self.parameter-math.log(length),value=False)
                 else:
                     tau=self.parameter*256/length if self.arm=='v2_cti_length_r4' else self.parameter
@@ -82,9 +82,10 @@ class Runtime:
                         live=self.gate.weights(n,q.device);w=torch.ones((16,qb*128),device=q.device);w[:,:n]=live
                         w=w.reshape(u,128).contiguous()
                     keep=kernels.online(stats,nu,mapping,tau,w)
-            torch._assert_async(keep[:,mapping].all(),'mandatory current support missing')
+            torch._assert_async((keep|~mapping[None,:]).all(),'mandatory current support missing')
             entry=dict(keep=keep,layer=index,length=length,nquery=n,current_start=self.current_start,current_end=self.current_end,
                 first=0,history=0,held=0,mandatory=mapping,lists=kernels.make_lists(keep))
+            entry['fa4_layout']=kernels.fa4_layout(cache,metadata.block_table[0],length,entry['lists'],n,16)
             if self.arm!='allkept_global_sparse_consumer':entry['fallback_units']=stats.fallback_units
             if self.arm=='v2_cti_cgate_r4':
                 entry['voters']=stats.voters
@@ -95,7 +96,7 @@ class Runtime:
             self.counts['refresh_layer_calls']+=1
         else:entry=self.maps[signature];self.counts['held_layer_calls']+=1
         entry['first' if refresh and self.call==1 else 'history' if refresh else 'held']+=1
-        result=kernels.consume_paged(q[:n],cache,metadata.block_table[0],length,entry['lists'],impl.scale)
+        result=kernels.consume_paged_fa4(q[:n],cache,entry['fa4_layout'],length,impl.scale)
         self.counts['consumer_paged_calls']+=1
         self.counts['consumer_full_kv_gathers']+=0
         if refresh and self.arm!='allkept_global_sparse_consumer':
