@@ -1,4 +1,4 @@
-"""CPU-only evidence join; never fabricates a missing qualification gate."""
+"""Evidence join plus final standalone D512 baseline; missing gates fail closed."""
 import argparse
 import json
 from pathlib import Path
@@ -21,6 +21,14 @@ def main(development,out):
         if (original_queue/'failure.json').exists():raise RuntimeError(('original frozen control failure',read(original_queue/'failure.json')))
         __import__('time').sleep(10)
     bind('original_controls','original_controls_queue/attempt001/final_complete.json','pass_three_original_frozen_controls')
+    baseline=development/'original_cumulative_profile/attempt001'
+    if not baseline.exists():
+        with (out/'standalone_D512_profile.log').open('x') as f:
+            result=subprocess.run([sys.executable,str(ROOT/'scripts/dg_longbench_cumulative_baseline.py'),str(baseline),
+                str(development.parent/'reservation/attempt001'),str(development/'methods_native/attempt003/private/real_state.pt')],
+                cwd=ROOT,stdout=f,stderr=subprocess.STDOUT)
+        assert result.returncode==0,('standalone D512 profile failed',result.returncode)
+    bind('original_fullD512_standalone_profile','original_cumulative_profile/attempt001/final_complete.json','pass_standalone_D512_profile')
     for mode,folder in [('FULL','final_paths_full'),('PIECEWISE','final_paths_piecewise')]:
         for attempt in ['attempt001','attempt002']:
             r=bind(mode+'_'+attempt,f'{folder}/{attempt}/final_complete.json','pass_final_paths')
