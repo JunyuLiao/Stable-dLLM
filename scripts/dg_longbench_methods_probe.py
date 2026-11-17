@@ -43,26 +43,40 @@ def main(root,reservation,source_binding):
         # Fixed ID from the previously bound native FULL long-context gate.
         item=next(r for r in manifest if r['id']=='66f61d7dbb02136c067c1802')
         tokens=json.loads((inputs/item['input_file']).read_text())['prompt_token_ids']
+        captured=[]
+        def snapshot(state,q,k,v,layer,scale):
+            if layer!=5 or state.call!=1 or state.canvas!=1:return
+            target=root/'private/real_state.pt';target.parent.mkdir(exist_ok=True)
+            torch.save(dict(q=q.detach().cpu(),k=k.detach().cpu(),v=v.detach().cpu(),scale=scale,
+                current_start=state.current_start,current_end=state.current_end,layer=layer),target)
+            captured.append(dict(file='private/real_state.pt',sha256=sha(target),
+                scope='first mass request, first canvas/call, GLOBAL5',
+                extra_full_value_gather_bytes=v.numel()*v.element_size(),
+                cpu_copy_bytes=q.numel()*q.element_size()+k.numel()*k.element_size()+v.numel()*v.element_size()))
+            rt.snapshot=None
         for arm,parameter in PARAMETERS.items():
             prior=None
             for repeat in range(2):
                 rng=int.from_bytes(hashlib.sha256(f'dg_fresh|longbench_v2|{item["id"]}|42'.encode()).digest()[:4],'big')%(2**31)
                 random.seed(rng);np.random.seed(rng);torch.manual_seed(rng);torch.cuda.manual_seed_all(rng)
                 rt.arm=arm;rt.parameter=parameter;rt.reset(len(tokens));native.STATE.update(active=True,calls=[])
-                before=captures[0];torch.cuda.reset_peak_memory_stats();start=time.perf_counter()
+                rt.snapshot=snapshot if arm=='mass_prefix_k8192_r4' and repeat==0 else None
+                before=captures[0];retry_before=torch.cuda.memory_stats()['num_alloc_retries'];torch.cuda.reset_peak_memory_stats();start=time.perf_counter()
                 result=model.generate([{'prompt_token_ids':tokens}],SamplingParams(max_tokens=8192,temperature=1.),use_tqdm=False)[0].outputs[0]
                 torch.cuda.synchronize();span=time.perf_counter()-start;native.STATE['active']=False
                 metrics=rt.finish();r=dict(arm=arm,parameter=parameter,id=item['id'],repeat=repeat,seed=42,
                     prompt_tokens=len(tokens),T=len(result.token_ids),finish_reason=result.finish_reason,
                     output_sha256=hashlib.sha256(json.dumps(list(result.token_ids)).encode()).hexdigest(),
                     instrumented_span_seconds=span,peak_bytes=torch.cuda.max_memory_allocated(),
-                    captures_inside=captures[0]-before,**metrics)
+                    captures_inside=captures[0]-before,allocation_retries=torch.cuda.memory_stats()['num_alloc_retries']-retry_before,**metrics)
                 write(root/f'{arm}_repeat{repeat:03}.json',r)
+                assert r['allocation_retries']==0,('allocator retry',arm,repeat)
                 print(json.dumps(dict(arm=arm,repeat=repeat,N=r['counts']['N'],C=r['counts']['C'],T=r['T'],peak_bytes=r['peak_bytes'])),flush=True)
                 if prior is not None:
                     assert all(r[k]==prior[k] for k in ['output_sha256','T','finish_reason','counts','allocation','support_sequence_sha256']),('replay mismatch',arm)
                     assert r['captures_inside']==0
                 prior=r
+        write(root/'capture_receipt.json',dict(states=captured,timing_excluded=True,private_tensor_not_published=True))
         write(root/'final_complete.json',dict(status='pass_six_methods_within_process_long_smoke',methods=6,requests=12,
             cross_process_pending=True,clean_timing_pending=True,primary_generation=0,calibration=False))
     except BaseException as e:

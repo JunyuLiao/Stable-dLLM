@@ -16,11 +16,11 @@ def _gather(CACHE,TABLE,K,V,L,PS:tl.constexpr,HK:tl.constexpr,D:tl.constexpr,
     if WITH_VALUE:tl.store(V+x,tl.load(CACHE+off+D*CS3,pos<L,0),pos<L)
 
 
-def gather(cache,table,length,dimension,with_value=True):
+def gather(cache,table,length,dimension,with_value=True,buffers=None):
     # Native [page,KV-head,page-position,2D]; current KV already updated upstream.
     ps,hk=cache.shape[2],cache.shape[1]
-    k=torch.empty((length,hk,dimension),device=cache.device,dtype=cache.dtype)
-    v=torch.empty_like(k) if with_value else torch.empty(1,device=cache.device,dtype=cache.dtype)
+    k=torch.empty((length,hk,dimension),device=cache.device,dtype=cache.dtype) if buffers is None else buffers[0][:length]
+    v=(torch.empty_like(k) if buffers is None else buffers[1][:length]) if with_value else torch.empty(1,device=cache.device,dtype=cache.dtype)
     _gather[(tr.cdiv(k.numel(),1024),)](cache,table,k,v,length,ps,hk,dimension,*cache.stride(),1024,with_value)
     return k,v
 
@@ -45,24 +45,31 @@ def _stats(Q,K,V,LM,MEAN,MAX,N:tl.constexpr,L,H:tl.constexpr,HK:tl.constexpr,
         tl.store(MEAN+ix[:,None]*R+rd[None,:],mu)
 
 
-def statistics(q,k,values,scale,rows=16,tile_start=0,tile_count=None):
+def statistics(q,k,values,scale,rows=16,tile_start=0,tile_count=None,buffers=None):
     n,h,d=q.shape;length,hk=k.shape[:2];jt=tr.cdiv(length,64)-tile_start if tile_count is None else tile_count;qb=tr.cdiv(n,128);u=h*qb
     rank=0 if values is None else values.shape[-1]
-    lm=torch.empty((u,jt,128),device=q.device,dtype=torch.float32);mx=torch.empty_like(lm)
-    mean=torch.empty((u,jt,128,max(rank,1)),device=q.device,dtype=torch.float32) if rank else torch.empty(1,device=q.device)
+    if buffers is None:
+        lm=torch.empty((u,jt,128),device=q.device,dtype=torch.float32);mx=torch.empty_like(lm)
+        mean=torch.empty((u,jt,128,max(rank,1)),device=q.device,dtype=torch.float32) if rank else torch.empty(1,device=q.device)
+    else:
+        count=u*jt*128
+        lm=buffers['lm'][:count].view(u,jt,128);mx=buffers['mx'][:count].view(u,jt,128)
+        mean=buffers['mean'][:count*rank].view(u,jt,128,rank) if rank else buffers['mean'][:1]
     source=k if values is None else values
     _stats[(u,jt,tr.cdiv(128,rows))](q,k,source,lm,mean,mx,n,length,h,hk,d,max(rank,1),jt,qb,scale,
-        q.stride(0),q.stride(1),k.stride(0),k.stride(1),source.stride(0),source.stride(1),rows,bool(rank),tile_start,num_warps=4 if rank<512 else 8)
+        q.stride(0),q.stride(1),k.stride(0),k.stride(1),source.stride(0),source.stride(1),rows,bool(rank),tile_start,
+        num_warps=8 if rows>=64 or rank==512 else 4,num_stages=1)
     return SimpleNamespace(lm=lm,mean=mean,maximum=mx,query_blocks=qb,rank=rank)
 
 
-@tr.jit(do_not_specialize=["JT","THRESHOLD"])
-def _online(LM,MU,MAX,NU,MANDATORY,W,KEEP,VOTER,BADUNITS,JT,R:tl.constexpr,THRESHOLD,VALUE:tl.constexpr):
+@tr.jit(do_not_specialize=["JT","THRESHOLD","MSTART","MEND"])
+def _online(LM,MU,MAX,NU,MANDATORY,W,KEEP,VOTER,BADUNITS,JT,R:tl.constexpr,THRESHOLD,VALUE:tl.constexpr,
+            MSTART,MEND,WEIGHTED:tl.constexpr,WRITE_VOTERS:tl.constexpr):
     u=tl.program_id(0);row=tl.arange(0,128);dim=tl.arange(0,R)
     mass=tl.full((128,),-float('inf'),tl.float32);seen=mass
     state=tl.full((128,R),0.,tl.float32);support=tl.full((128,),False,tl.int1);bad=False
     # Mandatory ascending reduction, then optional ascending scan.
-    for j in range(JT):
+    for j in range(MSTART,MEND):
         must=tl.load(MANDATORY+j)
         if must:
             lm=tl.load(LM+(u*JT+j)*128+row);valid=lm>-float('inf')
@@ -76,7 +83,7 @@ def _online(LM,MU,MAX,NU,MANDATORY,W,KEEP,VOTER,BADUNITS,JT,R:tl.constexpr,THRES
                 state=(1-eta[:,None])*state+eta[:,None]*tl.where(valid[:,None],mu,0.)
             mass=tl.where(valid,combined,mass);seen=tl.maximum(seen,tl.load(MAX+(u*JT+j)*128+row));support|=valid
             tl.store(KEEP+u*JT+j,tl.sum(valid.to(tl.int32))>0)
-            tl.store(VOTER+u*JT+j,-1)
+            if WRITE_VOTERS:tl.store(VOTER+u*JT+j,-1)
     for j in range(JT):
         must=tl.load(MANDATORY+j)
         if not must:
@@ -88,14 +95,16 @@ def _online(LM,MU,MAX,NU,MANDATORY,W,KEEP,VOTER,BADUNITS,JT,R:tl.constexpr,THRES
             if VALUE:
                 mu=tl.load(MU+((u*JT+j)*128+row[:,None])*R+dim[None,:])
                 bad|=tl.sum((valid[:,None]&((mu!=mu)|(tl.abs(mu)==float('inf')))).to(tl.int32))>0
-                delta=mu-state;nu=tl.maximum(tl.load(NU+u),1.e-12);w=tl.load(W+u*128+row)
+                delta=mu-state;nu=tl.maximum(tl.load(NU+u),1.e-12)
+                if WEIGHTED:w=tl.load(W+u*128+row)
+                else:w=1.
                 risk=eta*tl.sqrt(tl.sum(delta*delta,1))/nu*w
                 take=tl.max(tl.where(valid,risk,0.),0)>=THRESHOLD
-                voter=tl.argmax(tl.where(valid,risk,-float('inf')),0)
+                if WRITE_VOTERS:voter=tl.argmax(tl.where(valid,risk,-float('inf')),0)
             else:
                 take=tl.sum((valid&(tilemax-seen>=THRESHOLD)).to(tl.int32),0)>0
-                voter=tl.argmax(tl.where(valid,tilemax-seen,-float('inf')),0)
-            tl.store(VOTER+u*JT+j,voter)
+                if WRITE_VOTERS:voter=tl.argmax(tl.where(valid,tilemax-seen,-float('inf')),0)
+            if WRITE_VOTERS:tl.store(VOTER+u*JT+j,voter)
             take=(take|(tl.sum((valid&~support).to(tl.int32),0)>0)|bad)&(tl.sum(valid.to(tl.int32))>0)
             tl.store(KEEP+u*JT+j,take)
             if VALUE:state=tl.where(take&valid[:,None],(1-eta[:,None])*state+eta[:,None]*mu,state)
@@ -107,13 +116,15 @@ def _online(LM,MU,MAX,NU,MANDATORY,W,KEEP,VOTER,BADUNITS,JT,R:tl.constexpr,THRES
     tl.store(BADUNITS+u,bad)
 
 
-def online(stats,nu,mandatory,threshold,weights=None,value=True):
+def online(stats,nu,mandatory,threshold,weights=None,value=True,mandatory_interval=None,audit=True):
     u,jt,_=stats.lm.shape
-    w=torch.ones((u,128),device=stats.lm.device) if weights is None else weights.contiguous()
+    w=torch.empty(1,device=stats.lm.device) if weights is None else weights.contiguous()
     keep=torch.zeros((u,jt),device=stats.lm.device,dtype=torch.bool)
-    stats.voters=torch.empty((u,jt),device=stats.lm.device,dtype=torch.int32)
+    stats.voters=torch.empty((u,jt) if audit else (1,),device=stats.lm.device,dtype=torch.int32)
     stats.fallback_units=torch.empty((u,),device=stats.lm.device,dtype=torch.bool)
-    _online[(u,)](stats.lm,stats.mean,stats.maximum,nu,mandatory,w,keep,stats.voters,stats.fallback_units,jt,max(stats.rank,1),threshold,value,num_warps=8)
+    first,last=(0,jt) if mandatory_interval is None else mandatory_interval
+    _online[(u,)](stats.lm,stats.mean,stats.maximum,nu,mandatory,w,keep,stats.voters,stats.fallback_units,jt,max(stats.rank,1),threshold,value,
+        first,last,weights is not None,audit,num_warps=8)
     return keep
 
 
@@ -144,8 +155,8 @@ def mass_rank(stats,mandatory,optional_tiles=128):
     return keep
 
 
-@tr.jit
-def _compact(KEEP,COUNTS,INDICES,J:tl.constexpr,B:tl.constexpr):
+@tr.jit(do_not_specialize=['J'])
+def _compact(KEEP,COUNTS,INDICES,J,B:tl.constexpr):
     u=tl.program_id(0);j=tl.arange(0,B);live=tl.load(KEEP+u*J+j,j<J,False)
     offsets=tl.cumsum(live.to(tl.int32),0)-1
     tl.store(INDICES+u*J+offsets,j,live);tl.store(COUNTS+u,tl.sum(live.to(tl.int32),0))
@@ -291,9 +302,9 @@ def consume_paged_split(q,cache,table,length,lists,scale=1.,rows=32,splits=8):
     return out
 
 
-@tr.jit
-def _page_lists(CNT,IDX,TABLE,PAGES,LENS,H:tl.constexpr,QB:tl.constexpr,J:tl.constexpr,
-                HK:tl.constexpr,PS:tl.constexpr,SUBPS:tl.constexpr,L,WIDTH:tl.constexpr,B:tl.constexpr,COMBINED:tl.constexpr):
+@tr.jit(do_not_specialize=['J','L','WIDTH'])
+def _page_lists(CNT,IDX,TABLE,PAGES,LENS,H:tl.constexpr,QB:tl.constexpr,J,
+                HK:tl.constexpr,PS:tl.constexpr,SUBPS:tl.constexpr,L,WIDTH,B:tl.constexpr,COMBINED:tl.constexpr):
     u=tl.program_id(0);x=tl.program_id(1)*B+tl.arange(0,B);count=tl.load(CNT+u)
     logical=x//(64//SUBPS);within=x%(64//SUBPS)
     tile=tl.load(IDX+u*J+logical,(logical<count)&(x<WIDTH),0)
@@ -437,17 +448,17 @@ def _direct_cost(Q,K,V,LM,P,FULL,NU,COST,N:tl.constexpr,L,H:tl.constexpr,HK:tl.c
     tl.store(COST+(u*JT+j)*128+r,cost)
 
 
-def cumulative_fused(q,k,v,stats,nu,mandatory,epsilon,scale=1.,chunk_tiles=64):
+def cumulative_fused(q,k,v,stats,nu,mandatory,epsilon,scale=1.,chunk_tiles=64,rows_full=16,rows_cost=16):
     """Bounded partial full-output sums, fused full-D512 per-tile costs."""
     p=torch.nan_to_num((stats.lm-torch.logsumexp(stats.lm,1,keepdim=True)).exp(),nan=0.)
     u,jt,_=p.shape;n,h,_=q.shape;hk=k.shape[1];qb=tr.cdiv(n,128);parts=tr.cdiv(jt,chunk_tiles)
     partial=torch.empty((u,parts,128,512),device=q.device,dtype=torch.float32)
-    _full_parts[(u,parts,8)](q,k,v,stats.lm,p,partial,n,k.shape[0],h,hk,qb,jt,parts,chunk_tiles,scale,
-        q.stride(0),q.stride(1),k.stride(0),k.stride(1),v.stride(0),v.stride(1),16,num_warps=8,num_stages=1)
+    _full_parts[(u,parts,tr.cdiv(128,rows_full))](q,k,v,stats.lm,p,partial,n,k.shape[0],h,hk,qb,jt,parts,chunk_tiles,scale,
+        q.stride(0),q.stride(1),k.stride(0),k.stride(1),v.stride(0),v.stride(1),rows_full,num_warps=8,num_stages=1)
     full=partial.sum(1);del partial
     cost=torch.empty_like(p)
-    _direct_cost[(u,jt,8)](q,k,v,stats.lm,p,full,nu,cost,n,k.shape[0],h,hk,qb,jt,scale,
-        q.stride(0),q.stride(1),k.stride(0),k.stride(1),v.stride(0),v.stride(1),16,num_warps=8,num_stages=1)
+    _direct_cost[(u,jt,tr.cdiv(128,rows_cost))](q,k,v,stats.lm,p,full,nu,cost,n,k.shape[0],h,hk,qb,jt,scale,
+        q.stride(0),q.stride(1),k.stride(0),k.stride(1),v.stride(0),v.stride(1),rows_cost,num_warps=8,num_stages=1)
     score=cost.amax(-1);score[:,mandatory]=math.inf
     order=score.argsort(dim=-1,stable=True).to(torch.int32)
     keep=torch.empty((u,jt),device=q.device,dtype=torch.bool)
@@ -455,3 +466,32 @@ def cumulative_fused(q,k,v,stats,nu,mandatory,epsilon,scale=1.,chunk_tiles=64):
     bad=(~torch.isfinite(cost)).any((1,2))|(torch.isnan(stats.lm)|torch.isposinf(stats.lm)).any((1,2))|~torch.isfinite(nu)
     keep[bad]=True;keep&=torch.isfinite(stats.lm).any(-1);stats.fallback_units=bad
     return keep
+
+
+@tr.jit(do_not_specialize=['L'])
+def _project(V,BANK,OUT,L,VS0:tl.constexpr,VS1:tl.constexpr,B:tl.constexpr):
+    h=tl.program_id(0);row=tl.program_id(1)*B+tl.arange(0,B);d=tl.arange(0,512);r=tl.arange(0,32)
+    value=tl.load(V+row[:,None]*VS0+h*VS1+d[None,:],row[:,None]<L,0.).to(tl.float32)
+    bank=tl.load(BANK+h*512*32+d[:,None]*32+r[None,:])
+    projected=tl.dot(value,bank,input_precision='tf32x3')
+    tl.store(OUT+(row[:,None]*2+h)*32+r[None,:],projected,row[:,None]<L)
+
+
+def project(v,bank,out):
+    _project[(2,tr.cdiv(v.shape[0],32))](v,bank,out,v.shape[0],v.stride(0),v.stride(1),32,num_warps=4,num_stages=1)
+    return out[:v.shape[0]]
+
+
+@tr.jit(do_not_specialize=['L','PARTS'])
+def _nu_partial(V,PART,L,VS0:tl.constexpr,VS1:tl.constexpr,PARTS,B:tl.constexpr):
+    h=tl.program_id(0);part=tl.program_id(1);x=part*B+tl.arange(0,B)
+    pos=x//512;d=x%512
+    v=tl.load(V+pos*VS0+h*VS1+d,pos<L,0.).to(tl.float32)
+    tl.store(PART+h*PARTS+part,tl.sum(v*v,0))
+
+
+def value_norm(v):
+    parts=tr.cdiv(v.shape[0]*512,4096)
+    partial=torch.empty((2,parts),device=v.device,dtype=torch.float32)
+    _nu_partial[(2,parts)](v,partial,v.shape[0],v.stride(0),v.stride(1),parts,4096,num_warps=4)
+    return (partial.sum(1)/v.shape[0]).sqrt()
