@@ -35,6 +35,9 @@ def main(root):
     write(out/'kernel_components.json',dict(native_common_state=kernel_rows,standalone_cumulative=cumulative_profile,
         profile_scope='prespecified unscored native state, development scalars; operator-only; final calibrated full-panel W reported separately'))
     write(out/'qualification_receipt.json',read(root/p['qualification']/'receipt.json'))
+    disclosures=read(development/'procedural_disclosures.json')
+    disclosures['original_control_replay_order']=read(development/'original_controls_queue/attempt001/final_complete.json')['procedural_disclosure']
+    write(out/'procedural_disclosures.json',disclosures)
     report=['# DiffusionGemma LongBench v2: revision002 full503 results','',
         'All503 official problems, seed42, thinkingON,8192 output-token cap, common131072 runtime tokens. '
         '230 prompts were middle-truncated with an intact chat wrapper and512 tokens of canvas/lookahead reserve. '
@@ -109,6 +112,11 @@ def main(root):
         'The final contract uses the original FP32 risk comparison, retains threshold ties, adds no tolerance band, '
         'and makes no FP64 mask-bit-identity claim. Failed qualification/engineering attempts and the recovered allocator '
         'failure are retained in the development record.','',
+        'Development-order deviations are explicit: the deterministic six-question calibration rule was implemented '
+        'before native smoke generation, but the complete ID list was materialized only when full503 tokenization finished. '
+        'The explicit three-control original12288-limit replay occurred after development128K/operator checks. '
+        'All final IDs and original-control replays were bound before primary generation, scoring or adaptive calibration. '
+        'See [procedural disclosures](procedural_disclosures.json); these data are not a held-out confirmation study.','',
         'Yuhan owns the inherited reuse/mass lineage; Junyu’s Gaussian32 value-direction and query-protection families '
         'remain distinct. These LongBench kernel/cache integrations are separate study variants based on the audited November13 sources.','',
         'Independent canonical-ID rescoring agrees on every primary answer. Source/model/tokenizer/scorer/input/seed, '
@@ -119,7 +127,7 @@ def main(root):
     # Publish a compact explicit allowlist; private IDs, raw completions/tensors
     # and local host paths are excluded from this portable evidence set.
     publish=root/'publication/attempt001';publish.mkdir(parents=True,exist_ok=False)
-    selected=[out/'README.md',out/'diagnostics.json',out/'kernel_components.json',out/'qualification_receipt.json',root/'generation_source_freeze.json',
+    selected=[out/'README.md',out/'diagnostics.json',out/'kernel_components.json',out/'qualification_receipt.json',out/'procedural_disclosures.json',root/'generation_source_freeze.json',
         root/'tables/attempt001/cohort.csv',root/'tables/attempt001/strata.csv',root/'tables/attempt001/request_work.csv',
         root/'tables/attempt001/allocation_differences.csv',root/'tables/attempt001/allocation_differences.json',
         root/'tables/attempt001/work_by_phase_canvas_support.csv',root/'tables/attempt001/totals.json',root/'tables/attempt001/paired_intervals.json',
