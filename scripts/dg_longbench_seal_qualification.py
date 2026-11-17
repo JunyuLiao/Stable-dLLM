@@ -16,6 +16,11 @@ def main(development,out):
         assert data['status']==status,(name,data['status'])
         evidence[name]=dict(path=str(path.relative_to(ROOT)),sha256=sha(path));return data
     bind('queue','qualification_queue/attempt001/final_complete.json','pass_sequential_path_and_profile_jobs')
+    original_queue=development/'original_controls_queue/attempt001'
+    while not (original_queue/'final_complete.json').exists():
+        if (original_queue/'failure.json').exists():raise RuntimeError(('original frozen control failure',read(original_queue/'failure.json')))
+        __import__('time').sleep(10)
+    bind('original_controls','original_controls_queue/attempt001/final_complete.json','pass_three_original_frozen_controls')
     for mode,folder in [('FULL','final_paths_full'),('PIECEWISE','final_paths_piecewise')]:
         for attempt in ['attempt001','attempt002']:
             r=bind(mode+'_'+attempt,f'{folder}/{attempt}/final_complete.json','pass_final_paths')
