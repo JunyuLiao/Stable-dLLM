@@ -10,8 +10,9 @@ from scripts.dg_prefix_report import lines
 from scripts.dg_fresh_result_tables import LABELS
 
 def main(root,out):
-    base=root/'final_report/attempt001'
-    assert c.read(root/'postprocessing/final_complete.json')['status']=='scored_timed_audited_report_ready'
+    receipt=c.read(root/'postprocessing/recovery/attempt001/final_complete.json')
+    assert receipt['status']=='scored_timed_audited_report_ready'
+    base=root/receipt['report']
     out.mkdir(parents=True,exist_ok=False)
     c.write(out/'binding.json',dict(source_sha256=c.sha(Path(__file__)),
         base_report_sha256=c.sha(base/'README.md'),protocol_sha256=c.sha(root/'protocol.json'),

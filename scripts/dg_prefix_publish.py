@@ -8,7 +8,9 @@ from scripts import dg_fresh_campaign as c
 
 def main(root,out):
     assert c.read(root/'postprocessing/audit/attempt001/final_complete.json')['status']=='pass'
-    assert c.read(root/'final_report/attempt001/final_complete.json')['status']=='complete_descriptive_report'
+    selection=c.read(root/'report_selection.json')
+    assert c.read(root/selection['descriptive_report']/'final_complete.json')['status']=='complete_descriptive_report'
+    assert c.read(root/selection['comprehensive_report']/'final_complete.json')['status']=='complete_followup_report'
     out.mkdir(parents=True,exist_ok=False);manifest=[]
     for parent,dirs,files in os.walk(root,followlinks=False):
         dirs[:]=[d for d in dirs if d not in ('private','publication','publication_audit','__pycache__') and not Path(parent,d).is_symlink()]
