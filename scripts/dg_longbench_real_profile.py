@@ -43,11 +43,14 @@ def main(root,reservation,state):
         layer=LayerCache('cuda',q.dtype,arm not in ('mass_prefix_k8192_r4','blasst_cti_r4'),rank==32)
         layer.update(cache,table,length,s['current_start'],1,bank)
         def route(stats,nu,new):
-            if arm=='mass_prefix_k8192_r4':return mass_exact_top128(stats,mandatory)
+            if arm=='mass_prefix_k8192_r4':return mass_exact_top128(stats,mandatory) if new else k.mass_rank(stats,mandatory)
             if arm=='cumulative_d512_r4':return k.cumulative_fused(q,keys,values,stats,nu,mandatory,parameter,rows_full=32,rows_cost=32)
-            if arm=='blasst_cti_r4':return k.online(stats,nu,mandatory,parameter-math.log(length),value=False,mandatory_interval=(s['current_start']//64,math.ceil(s['current_end']/64)),audit=False)
+            if arm=='blasst_cti_r4':
+                if not new:return old.online(stats,nu,mandatory,parameter-math.log(length),value=False)
+                return k.online(stats,nu,mandatory,parameter-math.log(length),value=False,mandatory_interval=(s['current_start']//64,math.ceil(s['current_end']/64)),audit=False)
             tau=parameter*256/length if arm=='v2_cti_length_r4' else parameter
             weights=torch.full((h*math.ceil(n/128),128),4.,device='cuda') if arm=='v2_cti_cgate_r4' else None
+            if not new:return old.online(stats,nu,mandatory,tau,weights)
             return k.online(stats,nu,mandatory,tau,weights,mandatory_interval=(s['current_start']//64,math.ceil(s['current_end']/64)),audit=False)
         def refresh_old():
             a,b=old.gather(cache,table,length,512)
@@ -65,13 +68,20 @@ def main(root,reservation,state):
             return k.consume_paged_fa4(q,cache,k.fa4_layout(cache,table,length,lists,n,h),length)
         stats=k.statistics(q,keys,layer.projected[:length] if rank==32 else None,1.,rows=128 if rank==32 else 32)
         keep=route(stats,norm,True);lists=k.make_lists(keep);layout=k.fa4_layout(cache,table,length,lists,n,h)
-        held_old=lambda:old.consume_lists(q,*old.gather(cache,table,length,512),lists)
+        old_values=None if rank==0 else torch.einsum('khd,hdr->khr',values.float(),bank)
+        old_stats=old.statistics(q,keys,old_values,1.)
+        old_nu=values.float().square().sum(-1).mean(0).sqrt()[torch.arange(16,device='cuda')//8].repeat_interleave(math.ceil(n/128))
+        old_keep=route(old_stats,old_nu,False);old_lists=old.make_lists(old_keep)
+        mask_differences=int((old_keep!=keep).sum())
+        held_old=lambda:old.consume_lists(q,*old.gather(cache,table,length,512),old_lists)
         held_new=lambda:k.consume_paged_fa4(q,cache,layout,length)
         F0=timed(refresh_old);H0=timed(held_old);F=timed(refresh_new);H=timed(held_new)
         r=dict(arm=arm,length=length,query_rows=n,unscored_development_parameter=parameter,
             old_refresh_ms=F0,old_held_ms=H0,new_refresh_ms=F,new_held_ms=H,
             old_uniform4_ms=(F0+3*H0)/4,new_uniform4_ms=(F+3*H)/4,native_FA4_contiguous_ms=dense_ms,
-            old_reference='same selector support/math with old full gather/statistics/consumer; cumulative uses bounded selector for feasibility',
+            old_reference='fixed optional128 quota plus mandatory; old full gather/statistics/online recurrence/consumer. Cumulative uses the new bounded selector with old summaries because the full historical mean tensor is not a feasible model-resident baseline',
+            same_state_mask_differences=mask_differences,old_selected_tiles=int(old_keep.sum()),
+            held_comparison='each implementation consumes its own same-state selected map; mask differences are explicit',
             prefix_cache='steady within-canvas refresh; first fill measured separately by cache qualification',
             native_paged_full_model_comparison_pending=True,consumer_kv_full_gather=False,
             selected_tiles=int(keep.sum()),eligible_tiles=keep.numel(),tile_traffic_padded_pairs=int(keep.sum())*128*64)
@@ -84,7 +94,7 @@ def main(root,reservation,state):
         write(root/f'{arm}_profile_receipt.json',dict(trace_sha256=sha(trace),
             CUDA_events=[dict(name=x.key,device_time_total=x.device_time_total,count=x.count) for x in profile.key_averages() if x.device_time_total>0],
             no_full_KV_gather_in_held=True,selected_page_count=int(keep.sum()),key_value_read_model='per-head selected pages only; FA4 tileM64 tileN64 yields two CTA iterations per logicalQ128/KV64 tile, plus tail padding'))
-        del layer,stats,keep,lists,layout
+        del layer,stats,keep,lists,layout,old_stats,old_keep,old_lists,old_values
     write(root/'final_complete.json',dict(status='pass_common_state_profiles_only',arms=len(records),state_sha256=sha(state),
         end_to_end_speedup_claim=False,kernel_sha256=sha(ROOT/'experiments/diffusiongemma_longbench_20261117/kernels.py')))
 

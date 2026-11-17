@@ -1,0 +1,62 @@
+{
+  "status": "prospective_FP32_contract_explicit_before_primary",
+  "strict_FP64_native_mask_gate_pass": false,
+  "math_unchanged": true,
+  "threshold_ties": "retained when computed FP32 risk >= threshold",
+  "observed_native_exception": {
+    "status": "diagnostic_not_gate_pass",
+    "state_sha256": "f8d6b8191d396943fdb0569784862ffdf168efe21936a068214d71693ae0c228",
+    "head": 5,
+    "qblock": 1,
+    "parameter": 0.01,
+    "weight": 4.0,
+    "optimized_vs_fp64_tiles": [
+      659
+    ],
+    "original_vs_fp64_tiles": [
+      659
+    ],
+    "optimized_vs_original_tiles": [],
+    "CUDA_vs_independent_cpu_FP32_tiles": [],
+    "diagnostics": [
+      {
+        "tile": 659,
+        "fp64": {
+          "maximum": 0.010000013105873454,
+          "row": 110,
+          "take": true,
+          "margin": 1.3105873454197225e-08
+        },
+        "optimized_summaries_fp64": {
+          "maximum": 0.009999987132074019,
+          "row": 110,
+          "take": false,
+          "margin": -1.2867925981707717e-08
+        },
+        "original_summaries_fp64": {
+          "maximum": 0.009999995069527302,
+          "row": 110,
+          "take": false,
+          "margin": -4.930472698519428e-09
+        },
+        "optimized_summaries_cpu_fp32": {
+          "maximum": 0.009999988600611687,
+          "row": 110,
+          "take": false,
+          "margin": -1.1399388313501624e-08
+        },
+        "CUDA_optimized": false,
+        "CUDA_original": false
+      }
+    ],
+    "logmass_max_abs_error": 5.231647502768055e-06,
+    "projected_mean_max_abs_error": 3.549815382086763e-05,
+    "normalized_rms_relative_error": 2.3320779714282565e-08,
+    "source_sha256": "06ad2111233a5e2d9b0195a4c1783d9701f086032bf2d7931d04850846c61e5f"
+  },
+  "decision": "Keep the original FP32 selector contract; do not add a tolerance band, retune thresholds or claim FP64 mask bit identity. The original and optimized CUDA masks and independent FP32 recurrence agree at this one boundary; all other inspected native head/block/method tiles match FP64.",
+  "evidence_sha256": "6ffafdcc2b36c90fcd157595400f951b288dc92313ce64c1739652c9330fd516",
+  "primary_generation": 0,
+  "adaptive_calibration": 0,
+  "accuracy_used": false
+}

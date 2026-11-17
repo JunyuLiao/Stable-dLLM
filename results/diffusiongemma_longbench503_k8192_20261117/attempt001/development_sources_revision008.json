@@ -1,0 +1,187 @@
+{
+  "status": "development_native_probe_source_binding_not_final_protocol",
+  "sources": {
+    "experiments/diffusiongemma_longbench_20261117/calibration.py": "5a31de35296ee7da47506b3225a419f085f917d80f2d80f4886f3cbf2dcd8a2c",
+    "experiments/diffusiongemma_longbench_20261117/inputs.py": "fd9a2b139b2d60a30cd4db05d3106c32a19b85f772149b07583cf0cea46a2493",
+    "experiments/diffusiongemma_longbench_20261117/native.py": "ec51825428629dfe33054663d7fb29c4cd5bd9777a3d4f3abe41c14efdcc7644",
+    "experiments/diffusiongemma_longbench_20261117/derived_cache.py": "ffe88ad2a98bab3299f68c73cc45df1f80dc68066af57947322e5416c48b451f",
+    "experiments/diffusiongemma_longbench_20261117/kernels.py": "e8045ae1fe789f3206646516c84e7934801c6284c6adfb717c666aed5719a0be",
+    "experiments/diffusiongemma_longbench_20261117/timing_observer.py": "ef6b345b4d2295c7a243e3e1788d0548cba8593eec7097db8a16a12d2f5dbf3e",
+    "experiments/diffusiongemma_longbench_20261117/sampler.py": "3407ad9ba8ae2590ac8be635e8aea85f8de8786ea2bbac663b08f881acf50917",
+    "experiments/diffusiongemma_longbench_20261117/__init__.py": "d8315169a5a72498445fce4409a6b821f47df0e0398bc9a18a09197c1ba98c3c",
+    "experiments/diffusiongemma_longbench_20261117/runtime.py": "875206c50a0ef6b2d6401049c482e94c45aa57abae44c6acfaf902aa90a96000",
+    "experiments/diffusiongemma_longbench_20261117/work_accounting.py": "6bb372c8c592f81bc5c171548d0f3038d27aead6e2d701e929ada217b5202fbf",
+    "experiments/diffusiongemma_longbench_20261117/selector_optimizations.py": "111beba7d18c922bfdb1a4a78f3ecbd58698ee8cf0f25d25673161f065967cf8",
+    "scripts/dg_longbench_report.py": "8e1540866e988947d110f3c0c2cb56e018e9f1a0a4dea0be85891897b0237858",
+    "scripts/dg_longbench_stride_probe.py": "ad06d308103a2fa6ff9ea06876eb5dd33cbfc5f628796cf938ef71713329c67b",
+    "scripts/dg_longbench_risk_boundary.py": "06ad2111233a5e2d9b0195a4c1783d9701f086032bf2d7931d04850846c61e5f",
+    "scripts/dg_longbench_sparse_probe.py": "5277b11e79150412de64ce862486cc44f69bdd7248f997411f1891fa8e09586d",
+    "scripts/dg_longbench_cache_probe.py": "d7099f6e571b6e21faf31e026ddff2308904a2918eea353b25398977c42c8cd9",
+    "scripts/dg_longbench_qualify.py": "de1f715cbf447c0ddeea2dcd4d8649d9ed0d75f7685c89ab11225d3c0b90df1e",
+    "scripts/dg_longbench_methods_probe.py": "b94e197b444bdfe6d4e721e10257e9ebffba2c8efb289a4a299dab818a141210",
+    "scripts/dg_longbench_independent_score.py": "36cf1ed25e59fdc52dcfd0068e8f0b35965363053274763ac4fe133f74161732",
+    "scripts/dg_longbench_monitor.py": "f1cc309645dfd43107ba000ab6687a55cd1d52c77cebe6031520ab9ef10acee8",
+    "scripts/dg_longbench_cumulative_probe.py": "9bbf07c5bb09521a455da990119939aa706b34bcd4f6284027639b65ddf169c4",
+    "scripts/dg_longbench_audit.py": "14a489f42addc37367c1b50598558afbd236f96623bd1407140077bce72479bf",
+    "scripts/dg_longbench_native_probe.py": "daca2be115697199b6728a952afe57f916bc0f71c4f0f5308e12970ff14b8710",
+    "scripts/dg_longbench_snapshot.py": "61356af8365e1aa253718081607d2adfadc04661714f49bc6f69ba9908e3a539",
+    "scripts/dg_longbench_sampler_probe.py": "144b4bb5b487323e8864ffc623eb4b92abd9cc6bc65d6e85714bedc77644b423",
+    "scripts/dg_longbench_rows_probe.py": "25b3d8297ff6d0c4d85a9b27e0feef516256988e7253d155cfff05fcbeaa54c7",
+    "scripts/dg_longbench_fa4_probe.py": "3597d8676563981ce0b78fa8c913fb66815cfc83eb44725f1a3e256d681dc042",
+    "scripts/dg_longbench_long_masks.py": "59d6b7779fbb3acc98c39694b3d0dcf3a60997848832fd79cd4f318924c6a339",
+    "scripts/dg_longbench_real_masks.py": "e13896a1ac58802e4d0d6611c1cbbf5157a680d2901c8e9283fea0d295b965ff",
+    "scripts/dg_longbench_final_paths.py": "8c4b885a7db1ef249a03439b8ebac2975f9c88c11d9bbc54d7ea74cb3dd83ffc",
+    "scripts/dg_longbench_calibrate.py": "0dd3a487c9c262461834ceea76a40746e89bcbedc3aaf4bddba06d492ce2713e",
+    "scripts/dg_longbench_real_profile.py": "32d7a4e6f69912fe99cd74dc66d8003bb78691d9c6ac05d074c72796726249f7",
+    "scripts/dg_longbench_stats_probe.py": "6d2539b094cd2f77b13d3d086b6c6bb6bf5fb1e696aa5a376e473896af6b6a61",
+    "scripts/dg_longbench_panel.py": "74ccca8c2ed4f7df1f5eb8315ec6755d7435a1f7319ea4f0a3b8997c2f478c58",
+    "scripts/dg_longbench_pipeline.py": "530d60876ef53a4d13b5ccc663543e42d5c03451014caa443bb22f06c715da8e",
+    "scripts/dg_longbench_freeze.py": "7f21edee1b2007cb5ce7e48b582666e2bef215e0fc3726a6415cbe8e3a3b0201",
+    "scripts/dg_longbench_prepare.py": "5a1dc685cb065cd3191a0fc96e6fc9e3811a4b101d10311cfa8d082483134665",
+    "scripts/dg_longbench_split_probe.py": "0cf9a76667bd2389b92a2b73644aaa49044c984635c8248929e307f64445edef",
+    "scripts/dg_longbench_cumulative_rows_probe.py": "1db7288cd5bd63331f5481ba163892d08ab36b27ff56681a9d247f8b803371f8",
+    "scripts/dg_longbench_workspace_probe.py": "d998a48ed52a95992480a9e4c011d08e976c860b2d182026d5c075b035309c68",
+    "scripts/dg_longbench_selector_probe.py": "ab113eecda51279575f146f06b9a456223341e4d83084a9dd326bd96120d2e57",
+    "scripts/dg_longbench_cache_native_validate.py": "4eacea6faee1e6c41c6a836b068256b769069fa479bfff61f048c3d6806fe82f",
+    "tests/test_dg_longbench_20261117.py": "fa4ed18147a35b74222106cefd9bb3cda7bcb8ce87c3705aea649304a2c38d3e",
+    "tests/test_dg_longbench_work_accounting.py": "24c8c15931f7307e7dc6a367aedd2142f875525111a726bed09d67029b4fd9bc",
+    "tests/test_dg_longbench_top128.py": "e89451390740edae2bae414c215d54c5c703eff2d1e56b613079f7333c07b079"
+  },
+  "source_commit_before_freeze": "a66f978542fc9dcdf15204169f0ee53ac5c3421a",
+  "frozen_fresh_sources_verified": true,
+  "upstream_sources": {
+    "model_executor/models/diffusion_gemma.py": "748157602927082f5fd95f96bec5ac43b55d1e34a42094f0ab5e5ddc6acb0146",
+    "model_executor/models/gemma4.py": "16ac0a67dcf5dd695a59edb177f20e1e69d9c3ec45c5883744470c7c06c516a3",
+    "v1/attention/backends/flash_attn.py": "b170a4789e18104c1bee35bea70df51abe6766693d8f4726a59f2e6f5c4282aa",
+    "vllm_flash_attn/cute/interface.py": "827fc6a2d4ef8d1cc3ac991d33cab5cbe5a66ec7a82c9636ebf64b61ad780773",
+    "vllm_flash_attn/cute/flash_fwd_sm90.py": "692156e78b190853bc1824661f2dc9878f4fe0b749211f754dfdcc7c8b8de8d2"
+  },
+  "packages": {
+    "torch": "2.13.0",
+    "vllm": "0.30.0",
+    "triton": "3.7.1",
+    "transformers": "5.12.1"
+  },
+  "model_revision": "f7f5b7f5fa82ffc52addd066915886d497f5517b",
+  "model_files": {
+    "tokenizer_config.json": {
+      "sha256": "a284d1243b62be31faa9c13e1c28cece940c4abaa7bd9ad87b94f61b40687200",
+      "stat": [
+        2741,
+        1786095363146174795
+      ]
+    },
+    "model-00009-of-00011.safetensors": {
+      "sha256": "8e2418867354e5cb356c0af8ccfdcc60bc363500674d6cf395991e7d6219eb29",
+      "stat": [
+        4913414814,
+        1786095423542085894
+      ]
+    },
+    "model-00011-of-00011.safetensors": {
+      "sha256": "afec047176bb2a05f078566576aec6bdb71ad4d041275d0d0c89473fda6d6d87",
+      "stat": [
+        2838371118,
+        1786095432465925159
+      ]
+    },
+    "model-00001-of-00011.safetensors": {
+      "sha256": "3efe137998af7d2bde4e3ab04ab3524823699a4ac3130adace5003ef40cceeb6",
+      "stat": [
+        4732780476,
+        1786095414930241046
+      ]
+    },
+    "model-00010-of-00011.safetensors": {
+      "sha256": "93d564b7dd686464a5c068ff9665cd5d3bca399c2ce320aecd41bd011e3787d5",
+      "stat": [
+        4884578070,
+        1786095432630922188
+      ]
+    },
+    "model-00008-of-00011.safetensors": {
+      "sha256": "aca5d3bdfc84700bd55b475781cb46e5608104c4832d2abe111a119ddcb23ff7",
+      "stat": [
+        4884578070,
+        1786095421438123796
+      ]
+    },
+    "model-00006-of-00011.safetensors": {
+      "sha256": "077e841b3b138fbc38df2c36665abdaafa96b8c96f968e2263a7452afaa912ab",
+      "stat": [
+        4884578070,
+        1786095418557175698
+      ]
+    },
+    "config.json": {
+      "sha256": "13b11d2fe87302cc2332c64eb9eb4ac305d9b8a123ffe9c5cb5b1920fc70c506",
+      "stat": [
+        3469,
+        1786095363040176708
+      ]
+    },
+    "model-00004-of-00011.safetensors": {
+      "sha256": "865b66393de5a9c752e67beae1bd2c860c12786b72ad86ca9345c00b7b586e60",
+      "stat": [
+        4884578030,
+        1786095414685245461
+      ]
+    },
+    "model-00007-of-00011.safetensors": {
+      "sha256": "13a18b3c04a7f19a16385dd8a0d7fd0b9cc89ef131e4294a063c31c7d90c58ef",
+      "stat": [
+        4913414814,
+        1786095418163182797
+      ]
+    },
+    "model-00003-of-00011.safetensors": {
+      "sha256": "ac6083e3489215ca032501714b78832e5cc4c945a8dbbb905b5292a4e95bc75e",
+      "stat": [
+        4913414742,
+        1786095413769261965
+      ]
+    },
+    "model-00005-of-00011.safetensors": {
+      "sha256": "a87e01bed77ad9d2234851267d99af583ff79c7a86d7494fe08ae0f9de9cd318",
+      "stat": [
+        4913414814,
+        1786095415518230452
+      ]
+    },
+    "processor_config.json": {
+      "sha256": "32bdf45d2ad4cc29a0822ddd157a182de76644f0419a6228d151495256e9813c",
+      "stat": [
+        1689,
+        1786095362010195294
+      ]
+    },
+    "model-00002-of-00011.safetensors": {
+      "sha256": "4a39d68c756fb26bbd2a54f2b8d550047ea98f3152f87ec75db825c8e17934a7",
+      "stat": [
+        4884578006,
+        1786095414680245551
+      ]
+    },
+    "tokenizer.json": {
+      "sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+      "stat": [
+        32169626,
+        1786095364144156787
+      ]
+    },
+    "generation_config.json": {
+      "sha256": "99334f763c3dbe8b161aeaca1c150a05344299fda2d2e4a0e1d342c744461200",
+      "stat": [
+        357,
+        1786095450104607563
+      ]
+    },
+    "model.safetensors.index.json": {
+      "sha256": "6e33e8465d55fe6c7bc0a5453c7a4b341e6467d032c6ded82aaf439f61dac69a",
+      "stat": [
+        104650,
+        1786095367190101826
+      ]
+    }
+  }
+}

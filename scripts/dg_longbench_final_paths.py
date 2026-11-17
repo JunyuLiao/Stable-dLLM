@@ -47,7 +47,19 @@ def main(root,reservation,source_binding,mode,compare):
         parameters={STAGE_A[3]:0.,'v2_cti_r4':.003,'blasst_cti_r4':6.,'v2_cti_length_r4':.03,'v2_cti_cgate_r4':.01,'cumulative_d512_r4':.05}
         class NoStore:
             def append(self,value):pass
+        short_pool=ROOT/'results/current_tile_multimodel_20261103/attempt001/private/pools/diffusiongemma/aime26/aime26_generation_manifest.json'
+        short=json.loads(short_pool.read_text())[0]
         for arm in arms:
+            if arm.startswith('dense_'):
+                short_seed=int.from_bytes(hashlib.sha256(f'dg_fresh|aime26|{short["id"]}|42'.encode()).digest()[:4],'big')%(2**31)
+                random.seed(short_seed);np.random.seed(short_seed);torch.manual_seed(short_seed);torch.cuda.manual_seed_all(short_seed)
+                rt.arm=arm;rt.audit=True;rt.reset(len(short['prompt_tokens']));rt.timing_spans=[]
+                dg._compiled_sample_step=observed_sampler;native.STATE.update(active=True,calls=[])
+                short_output=model.generate([{'prompt_token_ids':short['prompt_tokens']}],SamplingParams(max_tokens=8192,temperature=1.),use_tqdm=False)[0].outputs[0]
+                torch.cuda.synchronize();native.STATE['active']=False;short_metrics=rt.finish()
+                assert hashlib.sha256(json.dumps(list(short_output.token_ids)).encode()).hexdigest()=='35dd6e296b7369e9747810c107081eb5b953f832b0f064ee99bbf7fabd494d22'
+                assert short_metrics['counts']['N']==60 and len(short_output.token_ids)==1840
+                write(root/f'{arm}_historical_short.json',dict(status='exact_historical_native_output_N_T',id=short['id'],N=60,T=1840,counts=short_metrics['counts']))
             audit=None;repeats=['audit','audit','clean_warm','clean'] if compare is None else ['audit','clean_warm','clean']
             for repeat,phase in enumerate(repeats):
                 clean=phase.startswith('clean');seed=actual_seed(item['id'])

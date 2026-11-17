@@ -39,6 +39,8 @@ def audit(root,arms,out):
                     check(sum(x['kept'] for x in sliced)==c['global_kept'],'allocation kept',family,arm,id_)
                 support=a['support/mandatory'];check(support['kept']==support['eligible'],'mandatory support',arm,id_)
                 check(c['refresh_layer_calls']+c['held_layer_calls']==5*c['N'],'layer calls',arm,id_)
+                expected_refresh=5*sum(math.ceil(int(k)/4)*v for k,v in r['canvas_call_histogram'].items())
+                check(c['refresh_layer_calls']==expected_refresh,'uniform four-call reuse',arm,id_)
                 check(c['consumer_full_kv_gathers']==0,'consumer full gather',arm,id_)
                 check(c['consumer_paged_calls']==5*c['N'],'consumer calls',arm,id_)
                 if arm=='allkept_global_sparse_consumer':check(c['global_kept']==c['global_eligible'],'allkept',arm,id_)
