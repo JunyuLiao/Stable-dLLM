@@ -57,6 +57,8 @@ def run(root,arm,shard,phase):
     from vllm import SamplingParams
     from experiments.diffusiongemma_longbench_20261117 import native,runtime
     rt=runtime.Runtime(arm,parameter);integration=runtime.install(rt,observe_sampler=phase=='audit' or arm=='v2_cti_cgate_r4')
+    from experiments.diffusiongemma_longbench_20261117 import timing_observer
+    integration['timing_spans']=timing_observer.install(rt,native.STATE)
     from vllm.utils import jit_monitor
     captures=[0];compiles=[0];original=torch.cuda.CUDAGraph.capture_begin;original_jit=jit_monitor._handle_jit_event
     def capture(self,*args,**kwargs):captures[0]+=1;return original(self,*args,**kwargs)
@@ -73,7 +75,7 @@ def run(root,arm,shard,phase):
         assert hashlib.sha256(json.dumps(tokens).encode()).hexdigest()==row['input_sha256']
         assert len(tokens)+8192+512<=131072
         seed=actual_seed(row['id']);random.seed(seed);np.random.seed(seed);torch.manual_seed(seed);torch.cuda.manual_seed_all(seed)
-        rt.audit=not clean;rt.reset(len(tokens));native.STATE.update(active=True,calls=NoStore() if clean else [])
+        rt.audit=not clean;rt.reset(len(tokens));rt.timing_spans=[];native.STATE.update(active=True,calls=NoStore() if clean else [])
         before=captures[0];jit_start=compiles[0]
         from torch._dynamo.utils import counters
         jit_before=sum(counters['stats'].values())
@@ -82,6 +84,7 @@ def run(root,arm,shard,phase):
         torch.cuda.synchronize();elapsed=time.perf_counter()-start;native.STATE['active']=False
         # Post-request stores/accounting occur outside the clean timer.
         metrics=rt.finish();output=list(result.token_ids)
+        if not clean:metrics.update(timing_observer.finish(rt))
         record=dict(id=row['id'],arm=arm,seed=42,rng_seed=seed,phase=phase,T=len(output),finish_reason=result.finish_reason,
             output_sha256=hashlib.sha256(json.dumps(output).encode()).hexdigest(),input_sha256=row['input_sha256'],
             protocol_sha256=sha(root/'protocol.json'),captures_inside=captures[0]-before,compiles_inside=compiles[0]-jit_start,

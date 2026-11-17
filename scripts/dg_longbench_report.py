@@ -5,6 +5,7 @@ from collections import Counter
 import csv
 import hashlib
 import json
+import math
 from pathlib import Path
 import re
 import sys
@@ -88,7 +89,7 @@ def reference(root,out):
 
 
 def tables(root,out):
-    out.mkdir(parents=True,exist_ok=False);p=read(root/'protocol.json');table=[];by_arm={}
+    out.mkdir(parents=True,exist_ok=False);p=read(root/'protocol.json');table=[];by_arm={};strata=[];work_rows=[]
     for arm in STAGE_A+STAGE_B:
         manifest,audit,_=collect(root,arm,'audit');_,clean,_=collect(root,arm,'clean')
         correctness=read(root/'scoring'/arm/'attempt001/correctness.json')
@@ -103,13 +104,45 @@ def tables(root,out):
             global_sparsity=1-totals['global_kept']/totals['global_eligible'],
             N=totals['N'],C=totals['C'],committed_C=totals['committed_canvases'],T=sum(r['T'] for r in audit.values()),
             calls_per_canvas=totals['N']/totals['C'],clean_full_cohort_seconds=W,
-            eligible=totals['global_eligible'],kept=totals['global_kept'],mandatory=totals['global_mandatory'])
+            eligible=totals['global_eligible'],kept=totals['global_kept'],mandatory=totals['global_mandatory'],
+            audit_S_seconds=sum(r['S_seconds'] for r in audit.values()),
+            audit_amortized_S_over_N=sum(r['S_seconds'] for r in audit.values())/totals['N'],
+            discovery_qk_pairs=totals['discovery_qk_pairs'],discovery_qk_passes=totals['discovery_qk_passes'],
+            discovery_full_pv_tokens=totals['full_pv_tokens'],discovery_gather_kv_bytes=totals['discovery_gather_kv_bytes'],
+            derived_projection_updated_tokens=totals['derived_projection_updated_tokens'],
+            local_dense_pairs=totals['denoise_local_pairs'],prefill_global_pairs=totals['prefill_global_pairs'],
+            prefill_local_pairs=totals['prefill_local_pairs'],commit_global_pairs=totals['commit_global_pairs'],
+            commit_local_pairs=totals['commit_local_pairs'])
         table.append(entry);by_arm[arm]=dict(audit=audit,clean=clean,correctness=correctness)
+        for label,subset in [('all',manifest),*[(c,[r for r in manifest if r['length']==c]) for c in ['short','medium','long']],
+            ('truncated',[r for r in manifest if r['truncated']]),('untruncated',[r for r in manifest if not r['truncated']]),
+            *[(f'prompt_{lo}_{hi}',[r for r in manifest if lo<=r['prompt_tokens']<hi])
+              for lo,hi in [(0,32768),(32768,65536),(65536,98304),(98304,131073)]]]:
+            ids=[r['id'] for r in subset]
+            if not ids:continue
+            eligible=sum(audit[i]['counts']['global_eligible'] for i in ids);kept=sum(audit[i]['counts']['global_kept'] for i in ids)
+            sparsities=[1-audit[i]['counts']['global_kept']/audit[i]['counts']['global_eligible'] for i in ids]
+            latency=sorted(clean[i]['clean_seconds'] for i in ids)
+            strata.append(dict(arm=arm,stratum=label,requests=len(ids),correct=sum(correctness[i] for i in ids),
+                accuracy=sum(correctness[i] for i in ids)/len(ids),eligible=eligible,kept=kept,pooled_sparsity=1-kept/eligible,
+                mean_request_sparsity=sum(sparsities)/len(ids),N=sum(audit[i]['counts']['N'] for i in ids),
+                C=sum(audit[i]['counts']['C'] for i in ids),T=sum(audit[i]['T'] for i in ids),
+                clean_total_seconds=sum(latency),median_seconds=latency[len(latency)//2],
+                p95_seconds=latency[min(len(latency)-1,math.ceil(.95*len(latency))-1)]))
+        for dimension in ['phase/first','phase/history','phase/held','canvas/first','canvas/later','support/mandatory','support/optional']:
+            eligible=sum(r.get('allocation',{}).get(dimension,{}).get('eligible',0) for r in audit.values())
+            kept=sum(r.get('allocation',{}).get(dimension,{}).get('kept',0) for r in audit.values())
+            work_rows.append(dict(arm=arm,scope=dimension,eligible=eligible,kept=kept,skipped=eligible-kept,
+                sparsity=1-kept/eligible if eligible else None))
     dense=table[0]['clean_full_cohort_seconds']
     for row in table:row['cohort_speedup_vs_native_FULL']=dense/row['clean_full_cohort_seconds']
     with (out/'cohort.csv').open('x',newline='') as f:
         w=csv.DictWriter(f,fieldnames=list(table[0]));w.writeheader();w.writerows(table)
     write(out/'totals.json',table)
+    write(out/'strata.json',strata);write(out/'work_by_phase_canvas_support.json',work_rows)
+    for name,values in [('strata.csv',strata),('work_by_phase_canvas_support.csv',work_rows)]:
+        with (out/name).open('x',newline='') as f:
+            writer=csv.DictWriter(f,fieldnames=list(values[0]));writer.writeheader();writer.writerows(values)
     import numpy as np
     gen=np.random.default_rng(20261117);ids=sorted(by_arm[STAGE_A[0]]['audit']);samples=gen.integers(0,503,size=(10000,503))
     paired={}
