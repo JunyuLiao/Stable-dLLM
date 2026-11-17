@@ -85,6 +85,8 @@ def main(root):
         'uses three QK and two fullD512 PV passes. Model-resident stress and allocation retries are qualified separately.','',
         'Detailed [CSV cohort totals](../../tables/attempt001/cohort.csv), '
         '[length/token-length/truncation strata](../../tables/attempt001/strata.csv), '
+        '[per-request allocation/trajectory/latency](../../tables/attempt001/request_work.csv), '
+        '[adaptive allocation differences vs mass](../../tables/attempt001/allocation_differences.csv), '
         '[refresh/reuse/canvas/support work](../../tables/attempt001/work_by_phase_canvas_support.csv), '
         '[paired intervals](../../tables/attempt001/paired_intervals.json) and '
         '[full integrity/fairness audit](../../cohort_audit/attempt001/receipt.json) accompany this report.','',
@@ -118,7 +120,8 @@ def main(root):
     # and local host paths are excluded from this portable evidence set.
     publish=root/'publication/attempt001';publish.mkdir(parents=True,exist_ok=False)
     selected=[out/'README.md',out/'diagnostics.json',out/'kernel_components.json',out/'qualification_receipt.json',root/'generation_source_freeze.json',
-        root/'tables/attempt001/cohort.csv',root/'tables/attempt001/strata.csv',
+        root/'tables/attempt001/cohort.csv',root/'tables/attempt001/strata.csv',root/'tables/attempt001/request_work.csv',
+        root/'tables/attempt001/allocation_differences.csv',root/'tables/attempt001/allocation_differences.json',
         root/'tables/attempt001/work_by_phase_canvas_support.csv',root/'tables/attempt001/totals.json',root/'tables/attempt001/paired_intervals.json',
         root/'reference_work.json',root/'cohort_audit/attempt001/receipt.json',root/'pipeline_complete.json',
         *[root/'calibration'/arm/name for arm in STAGE_B for name in ['protocol.json','selected.json','trials.jsonl','final_complete.json']],

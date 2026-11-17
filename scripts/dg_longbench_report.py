@@ -89,7 +89,7 @@ def reference(root,out):
 
 
 def tables(root,out):
-    out.mkdir(parents=True,exist_ok=False);p=read(root/'protocol.json');table=[];by_arm={};strata=[];work_rows=[]
+    out.mkdir(parents=True,exist_ok=False);p=read(root/'protocol.json');table=[];by_arm={};strata=[];work_rows=[];request_work=[]
     for arm in STAGE_A+STAGE_B:
         manifest,audit,_=collect(root,arm,'audit');_,clean,_=collect(root,arm,'clean')
         correctness=read(root/'scoring'/arm/'attempt001/correctness.json')
@@ -124,6 +124,18 @@ def tables(root,out):
             component.update({k:v for k,v in r.get('component_work_model',{}).items() if not k.endswith('_dimension')})
         entry.update(dict(component))
         table.append(entry);by_arm[arm]=dict(audit=audit,clean=clean,correctness=correctness)
+        for item in manifest:
+            id_=item['id'];r=audit[id_];c=r['counts']
+            request_work.append(dict(arm=arm,id=id_,seed=42,length=item['length'],truncated=item['truncated'],
+                original_prompt_tokens=item['original_prompt_tokens'],retained_prompt_tokens=item['prompt_tokens'],
+                N=c['N'],C=c['C'],committed_C=c['committed_canvases'],T=r['T'],finish_reason=r['finish_reason'],
+                correct=correctness[id_],clean_seconds=clean[id_]['clean_seconds'],global_eligible=c['global_eligible'],
+                global_kept=c['global_kept'],global_mandatory=c['global_mandatory'],global_sparsity=1-c['global_kept']/c['global_eligible'],
+                refresh_eligible=sum(r.get('allocation',{}).get(x,{}).get('eligible',0) for x in ['phase/first','phase/history']),
+                refresh_kept=sum(r.get('allocation',{}).get(x,{}).get('kept',0) for x in ['phase/first','phase/history']),
+                held_eligible=r.get('allocation',{}).get('phase/held',{}).get('eligible',0),
+                held_kept=r.get('allocation',{}).get('phase/held',{}).get('kept',0),
+                output_sha256=r['output_sha256'],input_sha256=r['input_sha256']))
         for label,subset in [('all',manifest),*[(c,[r for r in manifest if r['length']==c]) for c in ['short','medium','long']],
             ('truncated',[r for r in manifest if r['truncated']]),('untruncated',[r for r in manifest if not r['truncated']]),
             *[(f'prompt_{lo}_{hi}',[r for r in manifest if lo<=r['prompt_tokens']<hi])
@@ -153,7 +165,24 @@ def tables(root,out):
         w=csv.DictWriter(f,fieldnames=columns);w.writeheader();w.writerows(table)
     write(out/'totals.json',table)
     write(out/'strata.json',strata);write(out/'work_by_phase_canvas_support.json',work_rows)
-    for name,values in [('strata.csv',strata),('work_by_phase_canvas_support.csv',work_rows)]:
+    allocation_differences=[]
+    mass_records=by_arm['mass_prefix_k8192_r4']['audit'];meta={r['id']:r for r in manifest}
+    for arm in STAGE_B:
+        records=by_arm[arm]['audit']
+        for category in ['all','short','medium','long']:
+            ids=[id_ for id_ in records if category=='all' or meta[id_]['length']==category]
+            differences=[]
+            for id_ in ids:
+                a=records[id_]['counts'];b=mass_records[id_]['counts']
+                differences.append((1-a['global_kept']/a['global_eligible'])-(1-b['global_kept']/b['global_eligible']))
+            allocation_differences.append(dict(arm=arm,reference='mass_prefix_k8192_r4',stratum=category,requests=len(ids),
+                mean_signed_sparsity_difference_pp=100*sum(differences)/len(ids),
+                mean_absolute_sparsity_difference_pp=100*sum(abs(x) for x in differences)/len(ids),
+                requests_within_two_percentage_points=sum(abs(x)<=.02 for x in differences),
+                note='per-request native work differs; equal pooled sparsity is not identical allocation'))
+    write(out/'allocation_differences.json',allocation_differences)
+    for name,values in [('strata.csv',strata),('work_by_phase_canvas_support.csv',work_rows),
+                        ('request_work.csv',request_work),('allocation_differences.csv',allocation_differences)]:
         with (out/name).open('x',newline='') as f:
             writer=csv.DictWriter(f,fieldnames=list(values[0]));writer.writeheader();writer.writerows(values)
     import numpy as np
