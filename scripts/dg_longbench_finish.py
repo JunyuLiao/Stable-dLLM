@@ -156,7 +156,10 @@ def main(root):
     for source in publish.rglob('*'):
         if source.is_file():assert '/home/exouser/' not in source.read_text(),str(source)
     worker_exits=[r for r in (json.loads(l) for l in (root/'worker_receipts.jsonl').read_text().splitlines()) if r['event']=='exit']
-    write(root/'resource_accounting.json',dict(reservation_started_utc=lease['started_utc'],
+    prior_releases=[]
+    for path in reservation.parent.glob('attempt*/released.json'):
+        if path.parent!=reservation:prior_releases.append(dict(attempt=path.parent.name,receipt_sha256=sha(path),**read(path)))
+    write(root/'resource_accounting.json',dict(reservation_started_utc=lease['started_utc'],prior_reservations=prior_releases,
         worker_elapsed_seconds=sum(r.get('elapsed_seconds',0.) for r in worker_exits),
         primary_campaign_GPU_worker_allocation_seconds=sum(r.get('elapsed_seconds',0.) for r in worker_exits if r.get('gpu_worker')),
         primary_campaign_CPU_worker_seconds=sum(r.get('elapsed_seconds',0.) for r in worker_exits if not r.get('gpu_worker')),
@@ -181,6 +184,8 @@ def main(root):
         process=Path('/proc')/str(lease[key]);assert not process.exists() or start_ticks(lease[key])!=lease[key.replace('_pid','_start_ticks')],('owned process still live',key)
     write(root/'release_verification.json',dict(status='owned_reservation_released',release_receipt_sha256=sha(reservation/'released.json'),
         restored_compute_mode=release['restored_compute_mode'],exclusive_allocation_seconds=release['elapsed_seconds'],
+        prior_reservation_allocation_seconds=sum(r['elapsed_seconds'] for r in prior_releases),
+        total_task_exclusive_allocation_seconds=release['elapsed_seconds']+sum(r['elapsed_seconds'] for r in prior_releases),
         nvidia_smi=gpu,compute_processes=apps,not_GPU_busy_seconds=True))
     handoff=dict(status='complete_scored_audited_resource_released',source_commit=p['source_commit'],
         protocol_sha256=sha(root/'protocol.json'),primary_requests=4527,clean_full_cohort_requests=4527,
