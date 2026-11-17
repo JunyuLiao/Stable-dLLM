@@ -198,27 +198,6 @@ def main(root):
         protocol_sha256=sha(root/'protocol.json'),report_sha256=sha(out/'README.md'),
         worker_handoff_sha256=sha(root/'worker_handoff.json'),release_verification_sha256=sha(root/'release_verification.json'),
         publication_manifest_sha256=sha(publish/'manifest.json'),primary_requests=4527,supervisor_review_pending=True))
-    # Append completion facts only after scoring, full-cohort clean parity,
-    # audits/reporting and verified owned release. Preserve shared dirty text.
-    stamp=datetime.datetime.now(datetime.timezone.utc).isoformat()
-    report_relative=str((out/'README.md').relative_to(CANONICAL))
-    lines=[f'\n\n## {stamp} — DiffusionGemma LongBench503 revision002 complete; ownGPUreleased\n',
-        f'Protocol{sha(root/"protocol.json")},source{p["source_commit"]};4527primary +4527clean full-cohort replays. '
-        'All503IDs/seed42/thinkingON/cap8192/common128K;230middle-truncated. '
-        'StageAfull503controls/mass completed before independentcount-onlyStageBcalibration. '
-        f'MassreferenceS_ref={100*reference["sparsity"]:.6f}%.\n',
-        'Correct/503 andactualGLOBALsparsity: '+ '; '.join(f'{r["arm"]} {r["correct"]}/503,{100*r["global_sparsity"]:.4f}%' for r in table)+'.\n',
-        'CleanFULLcohortspeedup ratios(FULLW/armW): '+ '; '.join(f'{r["arm"]} {r["cohort_speedup_vs_native_FULL"]:.4f}' for r in table)+'.\n',
-        'Allprimary independentofficialscoresagree;source/model/scorer/input/shard/reuse/mandatory/LOCAL/work/privacy/history/timing audits pass. '
-        'FP32thresholdboundary anddevelopment-order deviations remain disclosed;noFP64maskidentity/noninferiority/seedrobustness claim. '
-        'Failedattempts including oldfullD512illegaladdress/MPSrecovery preserved.\n',
-        f'Report:{report_relative};tables:{str((root/"tables/attempt001").relative_to(CANONICAL))};'
-        f'handoff:{str((root/"worker_handoff.json").relative_to(CANONICAL))}. '
-        f'Ownlease{reservation.name} released/restored{release["restored_compute_mode"]},freshGPUreceipt:{str((root/"release_verification.json").relative_to(CANONICAL))}. '
-        'Noowncomputationalworker;supervisor scientificreviewremains separate/pending.\n']
-    text=''.join(lines)
-    for shared in [CANONICAL/'HANDOFF.md',CANONICAL/'docs/DECISIONS.md',CANONICAL/'docs/RESULTS_LEDGER.md',root.parent/'WORKER_HANDOFF.md']:
-        with shared.open('a') as f:f.write(text)
 
 
 if __name__=='__main__':
