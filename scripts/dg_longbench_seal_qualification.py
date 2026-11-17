@@ -15,24 +15,24 @@ def main(development,out):
         path=development/relative;data=read(path)
         assert data['status']==status,(name,data['status'])
         evidence[name]=dict(path=str(path.relative_to(ROOT)),sha256=sha(path));return data
-    bind('queue','qualification_queue/attempt001/final_complete.json','pass_sequential_path_and_profile_jobs')
+    bind('queue','qualification_recovery/attempt001/final_complete.json','pass_recovered_runtime_paths')
     original_queue=development/'original_controls_queue/attempt001'
     while not (original_queue/'final_complete.json').exists():
         if (original_queue/'failure.json').exists():raise RuntimeError(('original frozen control failure',read(original_queue/'failure.json')))
         __import__('time').sleep(10)
     bind('original_controls','original_controls_queue/attempt001/final_complete.json','pass_three_original_frozen_controls')
-    baseline=development/'original_cumulative_profile/attempt001'
+    baseline=development/'original_cumulative_profile/attempt003'
     if not baseline.exists():
         with (out/'standalone_D512_profile.log').open('x') as f:
             result=subprocess.run([sys.executable,str(ROOT/'scripts/dg_longbench_cumulative_baseline.py'),str(baseline),
-                str(development.parent/'reservation/attempt001'),str(development/'methods_native/attempt003/private/real_state.pt')],
+                str(development.parent/'reservation/attempt002'),str(development/'methods_native/attempt003/private/real_state.pt')],
                 cwd=ROOT,stdout=f,stderr=subprocess.STDOUT)
         assert result.returncode==0,('standalone D512 profile failed',result.returncode)
-    bind('original_fullD512_standalone_profile','original_cumulative_profile/attempt001/final_complete.json','pass_standalone_D512_profile')
+    bind('original_fullD512_standalone_profile','original_cumulative_profile/attempt003/final_complete.json','pass_standalone_D512_profile')
     for mode,folder in [('FULL','final_paths_full'),('PIECEWISE','final_paths_piecewise')]:
-        for attempt in ['attempt001','attempt002']:
+        for attempt in ['attempt003','attempt004']:
             r=bind(mode+'_'+attempt,f'{folder}/{attempt}/final_complete.json','pass_final_paths')
-            assert r['cross_process']==(attempt=='attempt002') and r['audit_clean_exact']
+            assert r['cross_process']==(attempt=='attempt004') and r['audit_clean_exact']
     bind('partial_sampler','partial_sampler/attempt001/final_complete.json','pass_native_partial_sampler_invariance')
     bind('strided_consumer','fa4_strides/attempt001/final_complete.json','pass_operator_only')
     bind('independent_synthetic_full_geometry','long_masks/attempt003/final_complete.json','pass_full_geometry_independent_masks')
@@ -63,7 +63,7 @@ def main(development,out):
     # All numerical sources must match every final replay snapshot. Reporting
     # helpers can be completed after development without changing arithmetic.
     for folder in ['final_paths_full','final_paths_piecewise']:
-        for attempt in ['attempt001','attempt002']:
+        for attempt in ['attempt003','attempt004']:
             b=read(development/folder/attempt/'binding.json')
             candidates=[p for p in development.glob('development_sources*.json') if sha(p)==b['source_binding_sha256']]
             assert len(candidates)==1
@@ -78,7 +78,7 @@ def main(development,out):
     write(out/'cpu_tests.json',dict(exit_code=result.returncode,stdout=result.stdout,stderr=result.stderr));assert result.returncode==0
     retries=[];records=[]
     for folder in ['final_paths_full','final_paths_piecewise']:
-        for attempt in ['attempt001','attempt002']:
+        for attempt in ['attempt003','attempt004']:
             for path in (development/folder/attempt).glob('*.json'):
                 r=read(path)
                 if 'allocation_retries' in r:

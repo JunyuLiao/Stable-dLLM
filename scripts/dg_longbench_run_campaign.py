@@ -15,8 +15,8 @@ from scripts.dg_longbench_qualify import sha,write
 from scripts.gpu_reservation import environment,start_ticks,control
 
 
-def main(development,root,reservation):
-    coordinator=development/'campaign_coordinator/attempt001';coordinator.mkdir(parents=True,exist_ok=False)
+def main(development,root,reservation,coordinator_attempt):
+    coordinator=development/'campaign_coordinator'/coordinator_attempt;coordinator.mkdir(parents=True,exist_ok=False)
     write(coordinator/'identity.json',dict(pid=os.getpid(),start_ticks=start_ticks(os.getpid()),
         utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),development=str(development),
         final_root=str(root),primary_generation_authorized=True,execution_order='StageA -> mass work freeze -> independent StageB -> report/audit/release'))
@@ -30,14 +30,14 @@ def main(development,root,reservation):
         with (coordinator/'events.jsonl').open('a') as events:events.write(json.dumps(dict(event='exit',name=name,code=code,log_sha256=sha(log),utc=datetime.datetime.now(datetime.timezone.utc).isoformat()))+'\n')
         if code:raise RuntimeError((name,code,str(log.relative_to(development))))
     try:
-        queue=development/'qualification_queue/attempt001'
+        queue=development/'qualification_recovery/attempt001'
         while not (queue/'final_complete.json').exists():
             if (queue/'failure.json').exists():raise RuntimeError(('qualification failed',json.loads((queue/'failure.json').read_text())))
             time.sleep(15)
         lease=json.loads((reservation/'lease.json').read_text())
         clients=[int(x) for x in control('get_client_list '+str(lease['mps_server_pid']),env).split() if x.isdigit()]
         assert not [x for x in clients if x!=lease['keeper_pid']],'computational worker remains'
-        qualification=development/'final_qualification/attempt001'
+        qualification=development/'final_qualification/attempt002'
         run('seal_qualification',[ROOT/'scripts/dg_longbench_seal_qualification.py',development,qualification])
         run('freeze_final_protocol',[ROOT/'scripts/dg_longbench_freeze.py',development,root,reservation,qualification])
         # Prospectively commit the final protocol identity without private host
@@ -68,5 +68,5 @@ def main(development,root,reservation):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('development',type=Path);p.add_argument('root',type=Path);p.add_argument('reservation',type=Path)
-    a=p.parse_args();main(a.development.resolve(),a.root.resolve(),a.reservation.resolve())
+    p=argparse.ArgumentParser();p.add_argument('development',type=Path);p.add_argument('root',type=Path);p.add_argument('reservation',type=Path);p.add_argument('--coordinator-attempt',default='attempt001')
+    a=p.parse_args();main(a.development.resolve(),a.root.resolve(),a.reservation.resolve(),a.coordinator_attempt)

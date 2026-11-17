@@ -1,5 +1,6 @@
 """Original versus bounded D512 discovery on one native state, model absent."""
 import json
+import math
 import os
 from pathlib import Path
 import sys
@@ -14,8 +15,19 @@ def main(root,reservation,state):
     from experiments.diffusiongemma_fresh_20261113 import kernels as old
     from experiments.diffusiongemma_longbench_20261117 import kernels as new
     s=torch.load(state,map_location='cpu',weights_only=False)
-    q=s['q'].cuda();keys=s['k'].cuda();values=s['v'].cuda();n,h,_=q.shape;length=len(keys)
-    tiles=(length+63)//64;mandatory=(torch.arange(tiles,device='cuda')*64<s['current_end'])&((torch.arange(tiles,device='cuda')+1)*64>s['current_start'])
+    q=s['q'].cuda();n,h,_=q.shape
+    # The original kernel uses signed-int32 element offsets for its D512
+    # mean tensor. At this native128K state those offsets exceed INT32_MAX.
+    # Preserve that failed attempt; profile a clearly named32K substate and
+    # report the full-size requirement analytically, without modifying old code.
+    original_length=len(s['k']);length=min(original_length,32768)
+    keys=s['k'][:length].cuda();values=s['v'][:length].cuda()
+    tiles=(length+63)//64
+    mandatory=torch.zeros(tiles,device='cuda',dtype=torch.bool);mandatory[-5:]=True
+    write(root/'config.json',dict(profile_state='first32768 native prefix keys plus original current queries; synthetic last5mandatory support',
+        full_native_state_length=original_length,profile_keys=length,source_state_sha256=sha(state),
+        old_D512_max_element_index=h*((n+127)//128)*math.ceil(original_length/64)*128*512-1,
+        old_signed_int32_index_limit=2**31-1,full_old_execution_preserved_failed=True))
     nu=new.value_norm(values)[torch.arange(h,device='cuda')//8].repeat_interleave((n+127)//128)
     results={};masks={}
     try:
@@ -37,6 +49,9 @@ def main(root,reservation,state):
         write(root/'receipt.json',dict(status='pass_standalone_profile',results=results,
             mask_differences=int((masks['original_full_means']!=masks['bounded_fused']).sum()),
             original_means_bytes=h*((n+127)//128)*tiles*128*512*4,
+            full_native_original_means_bytes=h*((n+127)//128)*math.ceil(original_length/64)*128*512*4,
+            full_native_original_execution='failed_preserved_illegal_address; signedint32_offset_overflow_consistent_with_source; no CUDA-sanitizer proof',
+            profile_state_length=length,full_native_state_length=original_length,
             model_resident=False,native_state_sha256=sha(state),parameter=.05,accuracy_used=False,
             scope='standalone discovery only; original intermediate tensors may not fit alongside model; not native request latency',
             original_source_sha256=sha(ROOT/'experiments/diffusiongemma_fresh_20261113/kernels.py'),

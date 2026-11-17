@@ -31,7 +31,7 @@ def main(root):
     diagnostics={arm:read(root/'scoring'/arm/'attempt001/summary.json')['diagnostics'] for arm in STAGE_A+STAGE_B}
     development=(root/p['qualification']).resolve().parent.parent
     kernel_rows=[json.loads(l) for l in (development/'real_profile/attempt002/records.jsonl').read_text().splitlines()]
-    cumulative_profile=read(development/'original_cumulative_profile/attempt001/receipt.json')
+    cumulative_profile=read(development/'original_cumulative_profile/attempt003/receipt.json')
     for k in kernel_rows:
         totals=next(row for row in table if row['arm']==k['arm'])
         calls=totals['refresh_layer_calls']+totals['held_layer_calls']
@@ -91,7 +91,10 @@ def main(root):
     report+=['',f"The standalone original fullD512 discovery used {original['peak_extra_allocated_bytes']/1024**3:.3f}GiB "
         f"extra peak allocations versus {bounded['peak_extra_allocated_bytes']/1024**3:.3f}GiB for bounded fused discovery, "
         f"at {original['discovery_ms']:.3f} versus {bounded['discovery_ms']:.3f}ms on that native state. "
-        'This standalone comparison has no resident model. The original uses one discovery QK/PV pass; bounded discovery '
+        'This standalone comparison uses a32K prefix substate with no resident model. The original full-native-length '
+        'attempt failed with an illegal address; signed32-bit mean-tensor offsets exceed their limit at that size, '
+        'which is consistent with the source but has not been confirmed by CUDA-sanitizer. The failed original attempt '
+        'remains preserved. The original uses one discovery QK/PV pass; bounded discovery '
         'uses three QK and two fullD512 PV passes. Model-resident stress and allocation retries are qualified separately.','',
         'Detailed [CSV cohort totals](../../tables/attempt001/cohort.csv), '
         '[length/token-length/truncation strata](../../tables/attempt001/strata.csv), '
