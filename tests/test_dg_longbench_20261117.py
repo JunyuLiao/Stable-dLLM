@@ -57,3 +57,35 @@ def test_additional_mandatory_mass_ties(jt,mandatory):
     optional=[j for j in range(jt) if j not in mandatory]
     expected=torch.zeros_like(actual);expected[:,mandatory+optional[:128]]=True
     assert torch.equal(actual,expected)
+
+
+def test_count_only_weighting_and_nonmonotone_search():
+    from experiments.diffusiongemma_longbench_20261117.calibration import weighted_work,next_log_parameter,choose
+    rows=[dict(length=category,eligible=100,kept=kept) for category,kept in [('short',10),('medium',20),('long',30)] for _ in range(2)]
+    got=weighted_work(rows)
+    assert got['weighted_eligible']==50300
+    assert got['weighted_kept']==(180*10+215*20+108*30)
+    rows[0]['accuracy']=1.
+    with pytest.raises(ValueError):weighted_work(rows)
+    values=[.2,.9,.8,.1,.7,.95,.3]
+    points=[]
+    for v in values:
+        x=next_log_parameter(points,0.,.85);points.append(dict(log_parameter=x,sparsity=v))
+    x=next_log_parameter(points,0.,.85)
+    assert x not in {p['log_parameter'] for p in points}
+    tied=[dict(sparsity=.75),dict(sparsity=1.)]
+    assert choose(tied,.875) is tied[0] # deterministic equal-distance tie.
+
+
+def test_clean_gate_math_and_native_lifecycle_match_audit():
+    from experiments.diffusiongemma_longbench_20261117.runtime import Runtime
+    audit=Runtime('v2_cti_cgate_r4');clean=Runtime('v2_cti_cgate_r4');clean.audit=False
+    for phase,length,start,n in [('prefill',187,0,187),('denoise',315,187,128),('denoise',315,187,128),('commit',315,187,128),('denoise',443,315,128)]:
+        audit.before(phase,length,start,n);clean.before(phase,length,start,n)
+        assert (audit.canvas,audit.call,audit.phase)==(clean.canvas,clean.call,clean.phase)
+        if phase=='denoise':
+            a=torch.arange(256)%3==0;t=torch.arange(256);p=torch.linspace(.1,.99,256)
+            audit.gate.observe(a,t,p);assert clean.gate.observe(a,t,p,count=False)=={}
+            assert torch.equal(audit.gate.weights(n,'cpu'),clean.gate.weights(n,'cpu'))
+    metrics=clean.finish()['counts']
+    assert metrics==dict(N=3,C=2,committed_canvases=1)

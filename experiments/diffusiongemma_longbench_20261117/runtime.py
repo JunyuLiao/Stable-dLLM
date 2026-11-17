@@ -1,5 +1,5 @@
 """Fresh GLOBAL-only native routing and uniform four-call mask lifecycle."""
-import math,re
+import math,re,hashlib
 from collections import Counter,defaultdict
 import torch
 from experiments.diffusiongemma_fresh_20261113 import native
@@ -15,6 +15,17 @@ class Runtime:
     def reset(self,prompt_length):
         self.prompt_length=prompt_length;self.call=0;self.canvas=0;self.phase=None;self.maps={};self.entries=[];self.counts=Counter();self.events=[];self.tensor_counts=[];self.gate.clear();self.canvas_calls=[]
     def before(self,phase,length,query_start,nquery):
+        if not self.audit:
+            if phase=='denoise':
+                if self.phase!='denoise':
+                    if self.call:self.canvas_calls.append(self.call)
+                    self.canvas+=1;self.call=0;self.maps.clear();self.gate.clear()
+                self.call+=1;self.counts['N']+=1
+                self.length,self.current_start,self.current_end=length,query_start,query_start+nquery
+                self.gate.bind(query_start,nquery)
+            else:self.counts[phase+'_forwards']+=1
+            self.phase=phase
+            return
         if phase=='denoise':
             if self.phase!='denoise':
                 if self.call:self.canvas_calls.append(self.call)
@@ -40,8 +51,8 @@ class Runtime:
         self.phase=phase;self.counts[phase+'_forwards']+=1
     def after_sampler(self,accepted,top,prob):
         if not native.STATE.get('active') or self.phase!='denoise':return
-        data=self.gate.observe(accepted,top,prob)
-        self.tensor_counts.append(torch.stack(list(data.values())))
+        data=self.gate.observe(accepted,top,prob,count=self.audit)
+        if self.audit:self.tensor_counts.append(torch.stack(list(data.values())))
     def project(self,v,layer):
         if layer not in self.bank:
             gen=torch.Generator(device='cpu').manual_seed(1729+layer)
@@ -70,8 +81,8 @@ class Runtime:
                 nu=torch.ones(u,device=q.device)
                 if self.arm not in ('mass_prefix_k8192_r4','blasst_cti_r4'):
                     nu=v.float().square().sum(-1).mean(0).sqrt();nu=nu[torch.arange(16,device=q.device)//8].repeat_interleave(qb)
-                self.counts['discovery_qk_pairs']+=16*n*length
-                if values is not None:self.counts['full_pv_tokens' if self.arm=='cumulative_d512_r4' else 'projected_value_tokens']+=length*2
+                if self.audit:self.counts['discovery_qk_pairs']+=16*n*length
+                if self.audit and values is not None:self.counts['full_pv_tokens' if self.arm=='cumulative_d512_r4' else 'projected_value_tokens']+=length*2
                 if self.arm=='mass_prefix_k8192_r4':keep=kernels.mass_rank(stats,mapping)
                 elif self.arm=='cumulative_d512_r4':keep=kernels.cumulative_fused(q[:n],k,v,stats,nu,mapping,self.parameter,impl.scale)
                 elif self.arm=='blasst_cti_r4':keep=kernels.online(stats,nu,mapping,self.parameter-math.log(length),value=False)
@@ -82,24 +93,28 @@ class Runtime:
                         live=self.gate.weights(n,q.device);w=torch.ones((16,qb*128),device=q.device);w[:,:n]=live
                         w=w.reshape(u,128).contiguous()
                     keep=kernels.online(stats,nu,mapping,tau,w)
-            torch._assert_async((keep|~mapping[None,:]).all(),'mandatory current support missing')
+            if self.audit:torch._assert_async((keep|~mapping[None,:]).all(),'mandatory current support missing')
             entry=dict(keep=keep,layer=index,length=length,nquery=n,current_start=self.current_start,current_end=self.current_end,
                 first=0,history=0,held=0,mandatory=mapping,lists=kernels.make_lists(keep))
             entry['fa4_layout']=kernels.fa4_layout(cache,metadata.block_table[0],length,entry['lists'],n,16)
             if self.arm!='allkept_global_sparse_consumer':entry['fallback_units']=stats.fallback_units
-            if self.arm=='v2_cti_cgate_r4':
+            if self.audit and self.arm=='v2_cti_cgate_r4':
                 entry['voters']=stats.voters
                 entry['weights']=torch.stack((live.min(),live.max(),live.mean()))
-            if self.arm=='allkept_global_sparse_consumer':self.counts['discovery_qk_passes']+=0
-            else:self.counts['discovery_qk_passes']+=1
-            self.entries.append(entry);self.maps[signature]=entry
-            self.counts['refresh_layer_calls']+=1
-        else:entry=self.maps[signature];self.counts['held_layer_calls']+=1
-        entry['first' if refresh and self.call==1 else 'history' if refresh else 'held']+=1
+            if self.audit:
+                self.counts['discovery_qk_passes']+=int(self.arm!='allkept_global_sparse_consumer')
+                self.entries.append(entry);self.counts['refresh_layer_calls']+=1
+            self.maps[signature]=entry
+        else:
+            entry=self.maps[signature]
+            if self.audit:self.counts['held_layer_calls']+=1
+        if self.audit:entry['first' if refresh and self.call==1 else 'history' if refresh else 'held']+=1
         result=kernels.consume_paged_fa4(q[:n],cache,entry['fa4_layout'],length,impl.scale)
-        self.counts['consumer_paged_calls']+=1
-        self.counts['consumer_full_kv_gathers']+=0
-        if refresh and self.arm!='allkept_global_sparse_consumer':
+        if self.audit:
+            self.counts['consumer_paged_calls']+=1
+            self.counts['consumer_full_kv_gathers']+=0
+            self.counts['consumer_fa4_launches']+=1 if entry['fa4_layout'][3] else 2
+        if self.audit and refresh and self.arm!='allkept_global_sparse_consumer':
             self.counts['discovery_gather_kv_bytes']+=length*2*512*2*(1 if self.arm in ('mass_prefix_k8192_r4','blasst_cti_r4') else 2)
             if self.arm=='cumulative_d512_r4':
                 self.counts['discovery_qk_pairs']+=2*16*n*length
@@ -107,11 +122,17 @@ class Runtime:
                 self.counts['full_pv_tokens']+=2*length*2
         output[:n].copy_(result);return output
     def finish(self):
+        if not self.audit:
+            return dict(counts=dict(N=self.counts['N'],C=self.canvas,committed_canvases=self.counts['commit_forwards']),
+                canvas_call_histogram=dict(Counter(self.canvas_calls+([self.call] if self.call else []))))
+        support_hash=hashlib.sha256()
         allocation=defaultdict(lambda:dict(eligible=0,kept=0,calls=0));kept=0;kept_pairs=0
         def add(label,eligible,retained,calls):
             x=allocation[label];x['eligible']+=eligible*calls;x['kept']+=retained*calls;x['calls']+=calls
         for e in self.entries:
             mask=e['keep'].reshape(16,math.ceil(e['nquery']/128),-1).cpu();jt=mask.shape[-1]
+            support_hash.update(mask.numpy().tobytes())
+            support_hash.update(str((e['layer'],e['length'],e['current_start'],e['first'],e['history'],e['held'])).encode())
             must=e['mandatory'].cpu();total=int(mask.sum());opportunities=mask.numel()
             head_counts=mask.sum((1,2)).tolist();block_counts=mask.sum((0,2)).tolist()
             positions=defaultdict(list)
@@ -154,7 +175,7 @@ class Runtime:
         if self.tensor_counts:
             vals=torch.stack(self.tensor_counts).sum(0).tolist()
             self.counts.update(dict(zip(['accepted','renoised','top1_flips'],map(int,vals))))
-        result=dict(counts=dict(self.counts),allocation=dict(allocation),canvas_call_histogram=dict(Counter(self.canvas_calls+([self.call] if self.call else []))))
+        result=dict(support_sequence_sha256=support_hash.hexdigest(),counts=dict(self.counts),allocation=dict(allocation),canvas_call_histogram=dict(Counter(self.canvas_calls+([self.call] if self.call else []))))
         if self.entries:
             lengths=[e['length'] for e in self.entries]
             if self.arm=='blasst_cti_r4':result['lambda_range']=[math.exp(self.parameter)/max(lengths),math.exp(self.parameter)/min(lengths)]
@@ -164,7 +185,7 @@ class Runtime:
         return result
 
 
-def install(runtime):
+def install(runtime,observe_sampler=True):
     from vllm.model_executor.models import diffusion_gemma as dg
     from vllm.v1.attention.backends.flash_attn import FlashAttentionImpl
     from . import sampler
@@ -183,5 +204,5 @@ def install(runtime):
             if selected is not None:return selected
         return forward(self,layer,q,k,v,cache,metadata,output,*args,**kwargs)
     FlashAttentionImpl.forward=attention
-    receipt['sampler_observer']=sampler.install(runtime.after_sampler)
+    receipt['sampler_observer']=sampler.install(runtime.after_sampler) if observe_sampler else {'enabled':False,'native_sampler_unchanged':True}
     return receipt

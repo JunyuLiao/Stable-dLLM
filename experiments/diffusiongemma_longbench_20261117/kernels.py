@@ -293,13 +293,14 @@ def consume_paged_split(q,cache,table,length,lists,scale=1.,rows=32,splits=8):
 
 @tr.jit
 def _page_lists(CNT,IDX,TABLE,PAGES,LENS,H:tl.constexpr,QB:tl.constexpr,J:tl.constexpr,
-                HK:tl.constexpr,PS:tl.constexpr,SUBPS:tl.constexpr,L,WIDTH:tl.constexpr,B:tl.constexpr):
+                HK:tl.constexpr,PS:tl.constexpr,SUBPS:tl.constexpr,L,WIDTH:tl.constexpr,B:tl.constexpr,COMBINED:tl.constexpr):
     u=tl.program_id(0);x=tl.program_id(1)*B+tl.arange(0,B);count=tl.load(CNT+u)
     logical=x//(64//SUBPS);within=x%(64//SUBPS)
     tile=tl.load(IDX+u*J+logical,(logical<count)&(x<WIDTH),0)
     pos=tile*64+within*SUBPS;physical=tl.load(TABLE+pos//PS,(logical<count)&(pos<L)&(x<WIDTH),0)
     kvhead=(u//QB)//(H//HK)
-    mapped=(physical*HK+kvhead)*(PS//SUBPS)+(pos%PS)//SUBPS
+    if COMBINED:mapped=(physical*HK+kvhead)*(PS//SUBPS)+(pos%PS)//SUBPS
+    else:mapped=physical*(PS//SUBPS)+(pos%PS)//SUBPS
     tl.store(PAGES+u*WIDTH+x,mapped,x<WIDTH)
     if tl.program_id(1)==0:
         last=tl.load(IDX+u*J+tl.maximum(count-1,0),count>0,0)
@@ -313,10 +314,14 @@ def fa4_layout(cache,table,length,lists,n,h):
     width=jt*(64//subps)
     pages=torch.empty((u,width),device=cache.device,dtype=torch.int32)
     lengths=torch.empty(u,device=cache.device,dtype=torch.int32)
+    combined=cache.stride(1)==ps*cache.stride(2)
+    if not combined and cache.stride(2)!=cache.shape[1]*cache.stride(1):
+        raise ValueError('unsupported native cache strides')
     _page_lists[(u,tr.cdiv(width,256))](counts,indices,table,pages,lengths,h,tr.cdiv(n,128),jt,
-        cache.shape[1],ps,subps,length,width,256,num_warps=4)
-    cuq=torch.arange(u+1,device=cache.device,dtype=torch.int32)*128
-    return pages,lengths,cuq
+        cache.shape[1],ps,subps,length,width,256,combined,num_warps=4)
+    groups=1 if combined else cache.shape[1]
+    cuq=torch.arange(u//groups+1,device=cache.device,dtype=torch.int32)*128
+    return pages,lengths,cuq,combined
 
 
 def consume_paged_fa4(q,cache,layout,length,scale=1.):
@@ -326,17 +331,23 @@ def consume_paged_fa4(q,cache,layout,length,scale=1.):
     no block-sparse D512 interface (whose previous partial gate failed).
     """
     from vllm.vllm_flash_attn.cute.interface import flash_attn_varlen_func
-    n,h,d=q.shape;qb=tr.cdiv(n,128);pages,lengths,cuq=layout
+    n,h,d=q.shape;qb=tr.cdiv(n,128);pages,lengths,cuq,combined=layout
     # Each head/Q128 is one independent one-head attention sequence.
-    packed=torch.zeros((h,qb*128,d),device=q.device,dtype=q.dtype)
-    packed[:,:n]=q.transpose(0,1)
+    packed=q.transpose(0,1).contiguous() if n==qb*128 else torch.zeros((h,qb*128,d),device=q.device,dtype=q.dtype)
+    if n!=qb*128:packed[:,:n]=q.transpose(0,1)
     packed=packed.reshape(-1,1,d)
     subps=min(cache.shape[2],64)
-    alias=cache.view(-1,subps,1,2*d)
-    result=flash_attn_varlen_func(packed,alias[...,:d],alias[...,d:],cu_seqlens_q=cuq,
-        seqused_k=lengths,max_seqlen_q=128,max_seqlen_k=length,page_table=pages,
-        softmax_scale=scale,causal=False,pack_gqa=False)
-    if isinstance(result,tuple):result=result[0]
+    results=[];hk=cache.shape[1];groups=1 if combined else hk;units=h*qb//groups
+    alias=cache.view(-1,subps,1,2*d) if combined else cache.permute(0,2,1,3).view(-1,subps,hk,2*d)
+    # LBNHC keeps KV heads interleaved within each native page. Select each
+    # KV head through a strided view in its own call; no KV materialization.
+    for group in range(groups):
+        current=alias if combined else alias[:,:,group:group+1]
+        result=flash_attn_varlen_func(packed[group*units*128:(group+1)*units*128],current[...,:d],current[...,d:],cu_seqlens_q=cuq,
+            seqused_k=lengths[group*units:(group+1)*units],max_seqlen_q=128,max_seqlen_k=length,
+            page_table=pages[group*units:(group+1)*units],softmax_scale=scale,causal=False,pack_gqa=False)
+        results.append(result[0] if isinstance(result,tuple) else result)
+    result=torch.cat(results,0) if len(results)>1 else results[0]
     return result.reshape(h,qb*128,d)[:,:n].transpose(0,1).contiguous()
 
 
