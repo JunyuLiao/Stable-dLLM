@@ -12,15 +12,34 @@ GLOBAL=(5,11,17,23,29)
 
 class Runtime:
     def __init__(self,arm,parameter=0.):
-        self.arm,self.parameter=arm,parameter;self.gate=Gate();self.bank={};self.workspaces={};self.snapshot=None;self.audit=True;self.reset(0)
+        self.arm,self.parameter=arm,parameter;self.gate=Gate();self.bank={};self.workspaces={};self.derived_caches={};self.snapshot=None;self.audit=True;self.reset(0)
     def reset(self,prompt_length):
+        for cache in self.derived_caches.values():cache.invalidate()
         self.geometry=[];self.prompt_length=prompt_length;self.call=0;self.canvas=0;self.phase=None;self.maps={};self.entries=[];self.counts=Counter();self.events=[];self.tensor_counts=[];self.gate.clear();self.canvas_calls=[]
+    def retire_maps(self):
+        for entry in self.maps.values():
+            entry.pop('fa4_layout',None);entry.pop('lists',None)
+        self.maps.clear()
+    def derived(self,layer,q,needs_value,rank):
+        from .derived_cache import LayerCache
+        if layer not in self.derived_caches:
+            self.derived_caches[layer]=LayerCache(q.device,q.dtype,needs_value,rank==32)
+        cache=self.derived_caches[layer]
+        if needs_value and cache.v is None:
+            cache.v=torch.empty_like(cache.k);cache.squares=torch.empty((131072,2),device=q.device)
+            cache.invalidate()
+        if rank==32 and cache.projected is None:
+            cache.projected=torch.empty((131072,2,32),device=q.device);cache.invalidate()
+        if rank==32 and layer not in self.bank:
+            gen=torch.Generator(device='cpu').manual_seed(1729+layer)
+            self.bank[layer]=(torch.randn((2,512,32),generator=gen)/math.sqrt(32)).to(q.device)
+        return cache
     def before(self,phase,length,query_start,nquery):
         if not self.audit:
             if phase=='denoise':
                 if self.phase!='denoise':
                     if self.call:self.canvas_calls.append(self.call)
-                    self.canvas+=1;self.call=0;self.maps.clear();self.gate.clear()
+                    self.canvas+=1;self.call=0;self.retire_maps();self.gate.clear()
                 self.call+=1;self.counts['N']+=1
                 self.length,self.current_start,self.current_end=length,query_start,query_start+nquery
                 self.gate.bind(query_start,nquery)
@@ -31,7 +50,7 @@ class Runtime:
         if phase=='denoise':
             if self.phase!='denoise':
                 if self.call:self.canvas_calls.append(self.call)
-                self.canvas+=1;self.call=0;self.maps.clear();self.gate.clear()
+                self.canvas+=1;self.call=0;self.retire_maps();self.gate.clear()
             self.call+=1;self.counts['N']+=1
             self.length,self.current_start,self.current_end=length,query_start,query_start+nquery
             self.gate.bind(query_start,nquery)
@@ -60,17 +79,17 @@ class Runtime:
             gen=torch.Generator(device='cpu').manual_seed(1729+layer)
             self.bank[layer]=(torch.randn((2,512,32),generator=gen)/math.sqrt(32)).to(v.device)
         return kernels.project(v,self.bank[layer],self.workspace(v)['projected'])
-    def workspace(self,q,rank=0,with_value=True):
+    def workspace(self,q,rank=0,with_value=True,allocate_kv=True):
         key=(str(q.device),torch.cuda.current_stream(q.device).cuda_stream)
         if key not in self.workspaces:self.workspaces[key]={}
         w=self.workspaces[key];units=32;tiles=2048;scalars=units*tiles*128
-        if 'kv' not in w:
+        if allocate_kv and 'kv' not in w:
             w['kv']=[torch.empty((131072,2,512),device=q.device,dtype=q.dtype),None]
-        if with_value and w['kv'][1] is None:w['kv'][1]=torch.empty_like(w['kv'][0])
+        if allocate_kv and with_value and w['kv'][1] is None:w['kv'][1]=torch.empty_like(w['kv'][0])
         if 'stats' not in w:w['stats']=dict(lm=torch.empty(scalars,device=q.device),mx=torch.empty(scalars,device=q.device),mean=torch.empty(1,device=q.device))
         if rank==32 and w['stats']['mean'].numel()<scalars*32:
             w['stats']['mean']=torch.empty(scalars*32,device=q.device)
-        if rank==32 and 'projected' not in w:w['projected']=torch.empty((131072,2,32),device=q.device)
+        if allocate_kv and rank==32 and 'projected' not in w:w['projected']=torch.empty((131072,2,32),device=q.device)
         return w
     def attention(self,impl,layer,q,key,value,cache,metadata,output,*args,**kwargs):
         n=metadata.num_actual_tokens;index=int(re.search(r'layers\.(\d+)\.',layer.layer_name).group(1))
@@ -90,20 +109,21 @@ class Runtime:
             else:
                 needs_value=self.arm not in ('mass_prefix_k8192_r4','blasst_cti_r4')
                 rank=0 if self.arm in ('mass_prefix_k8192_r4','blasst_cti_r4','cumulative_d512_r4') else 32
-                workspace=self.workspace(q,rank,needs_value)
-                if k is None:k,v=kernels.gather(cache,metadata.block_table[0],length,512,with_value=needs_value,buffers=workspace['kv'])
-                values=None if self.arm in ('mass_prefix_k8192_r4','blasst_cti_r4','cumulative_d512_r4') else self.project(v,index)
+                workspace=self.workspace(q,rank,needs_value,allocate_kv=False)
+                derived=self.derived(index,q,needs_value,rank)
+                k,v,cached_nu,changed_start=derived.update(cache,metadata.block_table[0],length,self.current_start,self.canvas,self.bank.get(index))
+                values=derived.projected[:length] if rank==32 else None
                 discovery_rows=128 if rank==32 else 32
                 stats=kernels.statistics(q[:n],k,values,impl.scale,rows=discovery_rows,buffers=workspace['stats'])
                 nu=torch.ones(u,device=q.device)
                 if self.arm not in ('mass_prefix_k8192_r4','blasst_cti_r4'):
-                    nu=kernels.value_norm(v);nu=nu[torch.arange(16,device=q.device)//8].repeat_interleave(qb)
+                    nu=cached_nu;nu=nu[torch.arange(16,device=q.device)//8].repeat_interleave(qb)
                 if self.audit:
                     self.counts['discovery_qk_pairs']+=16*n*length
                     self.counts['discovery_qk_tile_iterations']+=u*jt*(128//discovery_rows)
                     self.counts['discovery_qk_ctas']+=u*jt*(128//discovery_rows)
                     self.counts['discovery_k_read_token_requests']+=u*(128//discovery_rows)*length
-                if self.audit and values is not None:self.counts['full_pv_tokens' if self.arm=='cumulative_d512_r4' else 'projected_value_tokens']+=length*2
+                if self.audit and values is not None:self.counts['projected_value_tokens']+=(length-changed_start)*2
                 if self.arm=='mass_prefix_k8192_r4':keep=mass_exact_top128(stats,mapping)
                 elif self.arm=='cumulative_d512_r4':keep=kernels.cumulative_fused(q[:n],k,v,stats,nu,mapping,self.parameter,impl.scale,rows_full=32,rows_cost=32)
                 elif self.arm=='blasst_cti_r4':keep=kernels.online(stats,nu,mapping,self.parameter-math.log(length),value=False,mandatory_interval=(self.current_start//64,math.ceil(self.current_end/64)),audit=self.audit)
@@ -116,7 +136,7 @@ class Runtime:
                     keep=kernels.online(stats,nu,mapping,tau,w,mandatory_interval=(self.current_start//64,math.ceil(self.current_end/64)),audit=self.audit)
             if self.audit:torch._assert_async((keep|~mapping[None,:]).all(),'mandatory current support missing')
             entry=dict(keep=keep,layer=index,length=length,nquery=n,current_start=self.current_start,current_end=self.current_end,
-                first=0,history=0,held=0,mandatory=mapping,lists=kernels.make_lists(keep))
+                canvas=self.canvas,first=0,history=0,held=0,mandatory=mapping,lists=kernels.make_lists(keep))
             entry['fa4_layout']=kernels.fa4_layout(cache,metadata.block_table[0],length,entry['lists'],n,16)
             if self.arm!='allkept_global_sparse_consumer':entry['fallback_units']=stats.fallback_units
             if self.audit and self.arm=='v2_cti_cgate_r4':
@@ -125,6 +145,8 @@ class Runtime:
             if self.audit:
                 self.counts['discovery_qk_passes']+=int(self.arm!='allkept_global_sparse_consumer')
                 self.entries.append(entry);self.counts['refresh_layer_calls']+=1
+            if signature in self.maps:
+                self.maps[signature].pop('fa4_layout',None);self.maps[signature].pop('lists',None)
             self.maps[signature]=entry
         else:
             entry=self.maps[signature]
@@ -136,7 +158,10 @@ class Runtime:
             self.counts['consumer_full_kv_gathers']+=0
             self.counts['consumer_fa4_launches']+=1 if entry['fa4_layout'][3] else 2
         if self.audit and refresh and self.arm!='allkept_global_sparse_consumer':
-            self.counts['discovery_gather_kv_bytes']+=length*2*512*2*(1 if self.arm in ('mass_prefix_k8192_r4','blasst_cti_r4') else 2)
+            self.counts['discovery_gather_kv_bytes']+=(length-changed_start)*2*512*2*(1 if derived.v is None else 2)
+            self.counts['derived_cache_updated_keys']+=length-changed_start
+            self.counts['derived_cache_reused_prefix_keys']+=changed_start
+            self.counts['derived_projection_updated_tokens']+=(length-changed_start)*2 if rank==32 else 0
             if self.arm=='cumulative_d512_r4':
                 self.counts['discovery_qk_pairs']+=2*16*n*length
                 self.counts['discovery_qk_passes']+=2
@@ -159,6 +184,11 @@ class Runtime:
             support_hash.update(mask.numpy().tobytes())
             support_hash.update(str((e['layer'],e['length'],e['current_start'],e['first'],e['history'],e['held'])).encode())
             must=e['mandatory'].cpu();total=int(mask.sum());opportunities=mask.numel()
+            if self.arm=='mass_prefix_k8192_r4':
+                expected=int(must.sum())+min(128,int((~must).sum()))
+                exceptional=e.get('fallback_units',torch.zeros(16*mask.shape[1],dtype=torch.bool)).cpu().view(16,mask.shape[1])
+                self.counts['mass_quota_violations']+=int(((mask.sum(-1)!=expected)&~exceptional).sum())
+                self.counts['mass_fallback_quota_exception_units']+=int(((mask.sum(-1)!=expected)&exceptional).sum())
             head_counts=mask.sum((1,2)).tolist();block_counts=mask.sum((0,2)).tolist()
             positions=defaultdict(list)
             rowcounts=torch.tensor([min(128,e['nquery']-b*128) for b in range(mask.shape[1])])
@@ -168,13 +198,14 @@ class Runtime:
                 pos=('current' if must[j] else 'prompt_only' if min((j+1)*64,e['length'])<=self.prompt_length
                      else 'mixed_prompt_generated' if j*64<self.prompt_length else 'generated_prefix')
                 positions[pos].append(j)
-            length=next((f'lt{x}' for x in (256,512,1024,2048,4096,8192,16384) if e['length']<x),'ge16384')
+            length=next((f'lt{x}' for x in (256,512,1024,2048,4096,8192,16384,32768,65536,98304,131072) if e['length']<x),'ge131072')
             for phase in ('first','history','held'):
                 calls=e[phase]
                 if not calls:continue
                 kept+=total*calls
                 kept_pairs+=entrypairs*calls
-                for label in (f'layer/{e["layer"]:02}',f'phase/{phase}',f'length/{length}'):
+                for label in (f'layer/{e["layer"]:02}',f'phase/{phase}',f'length/{length}',
+                              'canvas/first' if e['canvas']==1 else 'canvas/later'):
                     add(label,opportunities,total,calls)
                 for h,take in enumerate(head_counts):add(f'head/{h:02}',mask.shape[1]*jt,take,calls)
                 for b,take in enumerate(block_counts):add(f'qblock/{b}',16*jt,take,calls)
@@ -202,8 +233,8 @@ class Runtime:
             self.counts.update(dict(zip(['accepted','renoised','top1_flips'],map(int,vals))))
         from .work_accounting import aggregate
         self.counts.update(aggregate(self.geometry))
-        self.counts['consumer_padded_qk_pairs']=kept*128*64 if self.entries else self.counts['global_eligible']*128*64
-        self.counts['consumer_selected_tile_iterations']=kept*2 if self.entries else self.counts['global_eligible']*2
+        self.counts['consumer_padded_qk_pairs' if self.entries else 'native_mapped_Q128_KV64_pairs']=kept*128*64 if self.entries else self.counts['global_eligible']*128*64
+        if self.entries:self.counts['consumer_selected_tile_iterations']=kept*2
         result=dict(support_sequence_sha256=support_hash.hexdigest(),counts=dict(self.counts),allocation=dict(allocation),canvas_call_histogram=dict(Counter(self.canvas_calls+([self.call] if self.call else []))))
         if self.entries:
             lengths=[e['length'] for e in self.entries]

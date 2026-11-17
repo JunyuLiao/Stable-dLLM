@@ -56,10 +56,10 @@ def main(root,reservation,source_binding):
             rt.snapshot=None
         for arm,parameter in PARAMETERS.items():
             prior=None
-            for repeat in range(2):
+            for repeat in range(3):
                 rng=int.from_bytes(hashlib.sha256(f'dg_fresh|longbench_v2|{item["id"]}|42'.encode()).digest()[:4],'big')%(2**31)
                 random.seed(rng);np.random.seed(rng);torch.manual_seed(rng);torch.cuda.manual_seed_all(rng)
-                rt.arm=arm;rt.parameter=parameter;rt.reset(len(tokens));native.STATE.update(active=True,calls=[])
+                rt.arm=arm;rt.parameter=parameter;rt.audit=repeat!=2;rt.reset(len(tokens));native.STATE.update(active=True,calls=[])
                 rt.snapshot=snapshot if arm=='mass_prefix_k8192_r4' and repeat==0 else None
                 before=captures[0];retry_before=torch.cuda.memory_stats()['num_alloc_retries'];torch.cuda.reset_peak_memory_stats();start=time.perf_counter()
                 result=model.generate([{'prompt_token_ids':tokens}],SamplingParams(max_tokens=8192,temperature=1.),use_tqdm=False)[0].outputs[0]
@@ -72,13 +72,17 @@ def main(root,reservation,source_binding):
                 write(root/f'{arm}_repeat{repeat:03}.json',r)
                 assert r['allocation_retries']==0,('allocator retry',arm,repeat)
                 print(json.dumps(dict(arm=arm,repeat=repeat,N=r['counts']['N'],C=r['counts']['C'],T=r['T'],peak_bytes=r['peak_bytes'])),flush=True)
-                if prior is not None:
+                if repeat==1:
                     assert all(r[k]==prior[k] for k in ['output_sha256','T','finish_reason','counts','allocation','support_sequence_sha256']),('replay mismatch',arm)
+                    assert r['captures_inside']==0
+                if repeat==2:
+                    assert all(r[k]==prior[k] for k in ['output_sha256','T','finish_reason']),('clean trajectory mismatch',arm)
+                    assert all(value==prior['counts'][key] for key,value in r['counts'].items()),('clean counts mismatch',arm)
                     assert r['captures_inside']==0
                 prior=r
         write(root/'capture_receipt.json',dict(states=captured,timing_excluded=True,private_tensor_not_published=True))
-        write(root/'final_complete.json',dict(status='pass_six_methods_within_process_long_smoke',methods=6,requests=12,
-            cross_process_pending=True,clean_timing_pending=True,primary_generation=0,calibration=False))
+        write(root/'final_complete.json',dict(status='pass_six_methods_audit_clean_long_smoke',methods=6,requests=18,
+            cross_process_pending=True,clean_timing_pending=True,audit_free_trajectory_pass=True,primary_generation=0,calibration=False))
     except BaseException as e:
         write(root/'failure.json',dict(type=type(e).__name__,error=str(e),primary_generation=0,calibration=False))
         raise

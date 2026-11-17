@@ -43,3 +43,23 @@ def next_log_parameter(points,center,target):
 def choose(points,target):
     if not points or len(points)>10:raise ValueError('invalid candidate count')
     return min(enumerate(points),key=lambda pair:(abs(pair[1]['sparsity']-target),pair[0]))[1]
+
+
+def sample_interval(rows):
+    """Enumerate the stratified two-draw bootstrap (64 equally likely draws).
+
+    This only describes variability among the six chosen questions; it cannot
+    certify that their native trajectories represent the complete cohort.
+    """
+    import itertools
+    weighted_work(rows)
+    categories={category:[r for r in rows if r['length']==category] for category in WEIGHTS}
+    values=[]
+    choices=[(0,0),(0,1),(1,0),(1,1)]
+    for groups in itertools.product(choices,repeat=3):
+        sample=[]
+        for category,indices in zip(WEIGHTS,groups):sample.extend(categories[category][i] for i in indices)
+        values.append(weighted_work(sample)['sparsity'])
+    values.sort()
+    return dict(lower=values[1],upper=values[-2],resamples=64,
+                interpretation='six-question within-stratum bootstrap only; full-panel drift must be reported')
