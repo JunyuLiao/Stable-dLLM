@@ -113,6 +113,12 @@ def tables(root,out):
             local_dense_pairs=totals['denoise_local_pairs'],prefill_global_pairs=totals['prefill_global_pairs'],
             prefill_local_pairs=totals['prefill_local_pairs'],commit_global_pairs=totals['commit_global_pairs'],
             commit_local_pairs=totals['commit_local_pairs'])
+        overall_pairs=sum(totals[k] for k in ['global_eligible_pairs','denoise_local_pairs',
+            'prefill_global_pairs','prefill_local_pairs','commit_global_pairs','commit_local_pairs'])
+        entry.update(global_eligible_valid_pairs=totals['global_eligible_pairs'],global_kept_valid_pairs=totals['global_kept_pairs'],
+            overall_eligible_valid_pairs=overall_pairs,
+            overall_skipped_valid_pairs=totals['global_eligible_pairs']-totals['global_kept_pairs'],
+            overall_valid_pair_sparsity=(totals['global_eligible_pairs']-totals['global_kept_pairs'])/overall_pairs)
         table.append(entry);by_arm[arm]=dict(audit=audit,clean=clean,correctness=correctness)
         for label,subset in [('all',manifest),*[(c,[r for r in manifest if r['length']==c]) for c in ['short','medium','long']],
             ('truncated',[r for r in manifest if r['truncated']]),('untruncated',[r for r in manifest if not r['truncated']]),

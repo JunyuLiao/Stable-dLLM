@@ -76,7 +76,9 @@ def main(root):
         'Audit S is the sum of prepare-through-native-sampler CUDA denoising spans. It includes scheduling gaps and instrumentation; '
         'S/N is an amortized per-step quantity. CUDA spans are not GPU busy seconds. Separate discovery QK/PV passes, '
         'selected FA4 CTA work, duplicated GQA reads, derived-cache updates and dense scopes are retained in the records/tables. '
-        'No total-model savings are inferred from GLOBAL tile sparsity.','',
+        'The overall valid-pair denominator is GLOBAL denoising + LOCAL denoising + GLOBAL/LOCAL prefill + GLOBAL/LOCAL commit. '
+        'Its skipped numerator is eligible minus kept GLOBAL denoising pairs. This exact valid-pair opportunity measure '
+        'excludes CTA tail padding and discovery; those are counted separately. It is not total-model FLOP savings.','',
         'The implementation preserves native sampler mathematics and validated partial-canvas observations. '
         'FullD512 cumulative discovery uses bounded full-dimensional reductions, with three QK and two PV passes; '
         'its discovery can remain costly. Selected-page consumers read only retained live native pages. '
