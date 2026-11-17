@@ -1,3 +1,34 @@
+## 2026-11-17 — Fixed-prefix mass + dense refresh COMPLETE; H100 released
+
+Verified generation source79aeffe1; analysis/recovery sources throughf1ad0ee4.
+New source experiments/diffusiongemma_prefix_20261117; protocol597f6052 in
+results/diffusiongemma_prefix_dense_refresh_20261117/attempt001. Completed fresh
+d752f667 and supervisor review unchanged. Exactly two changes: fixed optional
+prefix30/2 KV64 tiles plus mandatory canvas, and dense refresh through the
+unchanged fresh D512 consumer with three held calls. No calibration/K tuning,
+sampler/runtime/LOCAL changes or October sparse implementation.
+
+AIME47/90 (52.22%),36.51% actual GLOBAL sparsity; HE158/164 (96.34%),49.80%.
+Fresh half-mass47/90 and149/164; nativeFULL47/90 and158/164; all-kept50/90
+and157/164. HE paired+5.49pp,[+1.22,+10.37],13wins/4losses; AIME0pp,
+[-11.11,+11.11],three seeds clustered byquestion. Previously examined exploratory
+joint intervention; no isolated-change, noninferiority or cohort speedup claim.
+
+All254requests/16shards,10CPU/48GPU checks,18exact historical replay requests,
+independent official rescore0differences and8clean timing cells pass; zero timed
+capture/JIT. Source/model/scorer/input/shard/privacy/fairness,4693protected
+files and17full checkpoint hashes pass. Refresh sparsity0;held50.70/70.99%;
+selected masks counted separately. Two analysis-helper failures preserved and
+recovered in new leaves; no generation/scoring reruns due to those errors.
+
+Report: results/diffusiongemma_prefix_dense_refresh_20261117/attempt001/final_report/attempt003/README.md.
+Portable evidence: publication/attempt002 (182sanitizedfiles), independent
+publication_audit/attempt002 under that attempt. Exact paths/hashes/limitations:
+worker_handoff.json, report_selection.json, analysis_failures.json. H100 release
+verified DEFAULT,0MiB,0processes,ECC0,lock available,MPS/keeper exited;4729.298s
+exclusive allocation. No own worker or pending GPU work. No automatic resume.
+Separate LongBench preparation/peer notes below remain preserved unchanged.
+
 ## 2026-11-16 18:04 UTC — Fresh DiffusionGemma study COMPLETE; H100 released
 
 All18panels/2286primaryrequests complete; independent canonical official

@@ -1,0 +1,21 @@
+{
+  "status": "frozen_before_report_recovery",
+  "edit": {
+    "original_source_sha256": "2c52c0eb0c1c6a64b8f05c5d698e2aa5d6765ad94434b7bf1fea2ffb232e5dd6",
+    "revised_source_sha256": "c80752dc944677646b977dc4d4187936ab3f9eff26c4c4307ca7efac18ee8377",
+    "edits": [
+      {
+        "old": "flat.append(dict(suite=suite,arm=arm,**{k:v for k,v in s.items() if not isinstance(v,dict)},**counts))",
+        "new": "flat.append(dict(dict(suite=suite,arm=arm,**{k:v for k,v in s.items() if not isinstance(v,dict)}),**counts))"
+      }
+    ],
+    "exact_reversible_edits": true
+  },
+  "original_source_sha256": "a004140075ebaae5942dad3c2f1f5c5ce25d54dfbefcd107b6e7636d61a6139a",
+  "source_sha256": "02ffd17eb3d0091bdbb350c64f6393fa65c6df6b63cf8b14b3133c541597b8b2",
+  "failure_sha256": "65f98209465fe804c3bf99f4840f714bcc897191f142e18a574ad67c958f313c",
+  "cause": "Duplicate N/C keys were passed as separate kwargs to dict() in CSV assembly. Values agree; merge into existing mapping instead.",
+  "scope": "report formatting only; no generation/scoring/kernel/sampler/calibration changes",
+  "old_partial_report": "final_report/attempt001",
+  "new_report": "final_report/attempt002"
+}

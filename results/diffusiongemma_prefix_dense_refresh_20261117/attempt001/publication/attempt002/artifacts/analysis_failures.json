@@ -1,0 +1,25 @@
+{
+  "scientific_results_unchanged": true,
+  "generation_failures": 0,
+  "qualification_failures": 0,
+  "replay_failures": 0,
+  "timing_failures": 0,
+  "failures": [
+    {
+      "scope": "report formatter",
+      "attempt": "final_report/attempt001",
+      "cause": "duplicate N/C keyword keys in dict assembly",
+      "recovery": "final_report/attempt002",
+      "source": "scripts/dg_prefix_report_recovery.py"
+    },
+    {
+      "scope": "supplemental audit helper",
+      "attempt": "final_checks/attempt001",
+      "cause": "local importlib import shadowed prior metadata lookup",
+      "recovery": "final_checks/attempt002",
+      "source": "scripts/dg_prefix_final_checks_recovery.py"
+    }
+  ],
+  "original_sources_and_partial_evidence_preserved": true,
+  "no_generation_or_scoring_reruns_due_to_failures": true
+}

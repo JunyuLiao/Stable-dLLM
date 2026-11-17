@@ -3260,3 +3260,29 @@ and `attempt004/publication_audit/attempt001/`. Complete worker marker
 Resource released18:02:11UTC2026-11-16, verifiedDEFAULT/0MiB/noGPUprocesses/
 UUIDlockfree; release `reservation/attempt003/released.json`. Supervisor
 independent scientific review pending.
+
+## DiffusionGemma fixed-prefix mass + dense refresh — 2026-11-17
+
+Complete254-request/16-shard exploratory follow-up, protocol597f6052,
+generation source79aeffe1, reviewed fresh baseline d752f667. Native/model/
+scorer/input/runtime fixed; no threshold calibration. Joint budget and
+refresh-output change; no October progress/sticky/carry reproduction.
+
+| Arm / task | Correct | Accuracy | Actual GLOBAL sparsity | N/request | Started C/request | Committed C/request | N/C | T/request | Stop / cap |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| mass_prefix_k1920_dense_refresh_r4 / AIME26 |47/90|52.22%|36.51%|300.68|23.28|22.28|12.92|5628.9|52/38|
+| mass_prefix_k128_dense_refresh_r4 / HumanEval |158/164|96.34%|49.80%|56.16|6.33|5.33|8.87|1238.7|163/1|
+
+Fresh half-mass47/90 and149/164; nativeFULL47/90 and158/164; all-kept50/90
+and157/164. HE paired+5.49pp[+1.22,+10.37],13wins/4losses; AIME0pp
+[-11.11,+11.11],three seeds clustered byproblem. No noninferiority or
+cohort speedup claim. Refresh actualsparsity0%;held50.70/70.99%; selected
+refresh masks50.71/71.14% are separate. Native started/committedC definitions.
+
+Source/model/input/scorer/shard/privacy/fairness/history audits pass;254/254
+independent official rescores agree,18control replays exact,8clean timing
+cells zero capture/JIT. Two analysis-helper failures preserved/recovered
+without generation/scoring reruns. H100 release verified. Evidence under
+results/diffusiongemma_prefix_dense_refresh_20261117/attempt001/: report
+final_report/attempt003/README.md, worker_handoff.json, final_complete.json,
+publication/attempt002/manifest.json and publication_audit/attempt002/audit.json.

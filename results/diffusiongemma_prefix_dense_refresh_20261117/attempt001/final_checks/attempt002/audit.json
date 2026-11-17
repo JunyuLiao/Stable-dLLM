@@ -1,0 +1,34 @@
+{
+  "status": "pass",
+  "requests": 254,
+  "logical_shards": 16,
+  "matched_replay_requests": 18,
+  "timing_cells": 8,
+  "timed_requests": 24,
+  "warm_timing_requests": 16,
+  "numeric_scorer_identity": {
+    "module": "experiments.diffusion_gemma_aime30.protocol",
+    "file": "experiments/diffusion_gemma_aime30/protocol.py",
+    "sha256": "dede7aa20037ae16761e2848cfa0a1897beab0fd49fd5f4f8278b627970465e5"
+  },
+  "packages": {
+    "torch": "2.13.0",
+    "vllm": "0.30.0",
+    "triton": "3.7.1",
+    "transformers": "5.12.1"
+  },
+  "upstream_hashes_exact": true,
+  "actual_token_counts_and_native48_cap_verified": true,
+  "five_global_attention_outputs_per_denoising_call": true,
+  "selected_and_consumed_support_accounting_exact": true,
+  "discovery_equals_full_refresh_qk_scan": true,
+  "optional_tiles_are_full64_key_prefix": true,
+  "exceptional_fallback_refresh_units": 0,
+  "geometry_invalidation_refresh_layer_calls": 0,
+  "health_checks": 6,
+  "max_health_gap_seconds": 900.456295,
+  "health_clients_all_identified": true,
+  "one_computational_worker_verified": true,
+  "source_sha256": "22fe024e3aedd558eeebefa05f54edbbd4e22f67ade93f8eba11b8bafe62dee6",
+  "root_protocol_sha256": "597f60524a08f5437001ab4337662a4b6fde1749d387a8dd111c01801c8b126f"
+}

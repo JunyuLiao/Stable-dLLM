@@ -1,0 +1,21 @@
+{
+  "source_sha256": "72f78498963621a064eef0753c79b0d51ed9650b6e9f4621942be34a688c8fc6",
+  "fresh_strict_timing_sha256": "1c2b7231806ff0a5f0ce0690615a6567040e4e41e6c71085cdfa08fdb6ef73d8",
+  "transformed_main_sha256": "5a62d8e0f3da6cb8ac9072d2a90abbbfc0a8ed88ddb2706164625a915908a07c",
+  "edits": [
+    {
+      "old": "from experiments.diffusiongemma_fresh_20261113 import native,runtime,sampler",
+      "new": "from experiments.diffusiongemma_fresh_20261113 import native,sampler\n from experiments.diffusiongemma_prefix_20261117 import runtime"
+    },
+    {
+      "old": "leaf=root/'panels'/suite/arm/'attempt001'",
+      "new": "leaf=(root if arm in NEW_ARMS else OLD)/'panels'/suite/arm/'attempt001'"
+    },
+    {
+      "old": "strip_audit(runtime.Runtime.attention,'route')",
+      "new": "strip_audit(runtime.Runtime.attention if arm in NEW_ARMS else runtime.FreshRuntime.attention,'route')"
+    }
+  ],
+  "reservation": "${REPO_ROOT}/results/diffusiongemma_prefix_dense_refresh_20261117/reservation/attempt001",
+  "scope": "fixed AIME29 or HE127 seed42; two warmups then three clean repeats, not full-cohort timing"
+}

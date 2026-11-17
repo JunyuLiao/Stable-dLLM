@@ -1,0 +1,27 @@
+{
+  "exclusive_H100_reservation_seconds": 4729.29812169075,
+  "exclusive_H100_reservation_hours": 1.3136939226918751,
+  "actual_GPU_busy_seconds": null,
+  "full_benchmark_request_spans": {
+    "aime26/mass_prefix_k1920_dense_refresh_r4": {
+      "requests": 90,
+      "instrumented_request_seconds": 756.8178293704987,
+      "cuda_request_span_seconds": 756.8134002685547,
+      "peak_allocated_bytes": 60019801088
+    },
+    "humaneval/mass_prefix_k128_dense_refresh_r4": {
+      "requests": 164,
+      "instrumented_request_seconds": 262.1076247692108,
+      "cuda_request_span_seconds": 262.1004420776367,
+      "peak_allocated_bytes": 60017663488
+    }
+  },
+  "replay_requests": 18,
+  "replay_request_wall_seconds": 23.896098613739014,
+  "clean_timing_requests": 40,
+  "timed_requests": 24,
+  "clean_timing_wall_seconds": 302.00422742404044,
+  "qualification_worker_seconds": 4.3662378787994385,
+  "definition": "Exclusive allocation duration includes idle coding/initialization/scoring/audits. CUDA request spans include host scheduling gaps and overlap the host spans of the same requests; do not add them or call them busy GPU seconds. llm.generate spans exclude engine initialization and post-request finish() metric aggregation.",
+  "release_verified": true
+}

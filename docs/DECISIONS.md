@@ -4851,3 +4851,13 @@ releasedlease18:02:11UTC; verifiedDEFAULT,0MiB,noGPUprocesses,zeroECC,
 UUIDlockavailable. Allownworkers/coordinators/keeper/MPSgone. No execution
 pending; supervisorscientificreview remainsseparate. Evidenceunder
 results/diffusiongemma_fresh_methods_20261113/attempt004/.
+
+## 2026-11-17 — Fixed-prefix mass ranking with dense refresh complete
+
+- New independent source79aeffe1, protocol597f6052, results/diffusiongemma_prefix_dense_refresh_20261117/attempt001. Based only on reviewed fresh d752f667; top30 AIME/top2 HE wholly-prefix KV64 tiles plus all mandatory current/boundary support. Dense refresh uses unchanged D512 consumer, followed by three held calls. No calibration, K adjustment, sampler/runtime/LOCAL changes or October selector.
+- AIME47/90,52.22%,actualGLOBAL36.51%; HE158/164,96.34%,49.80%. Fresh half-mass47/90 and149/164. HE paired+5.49pp95%[+1.22,+10.37],13wins/4losses; AIME0pp[-11.11,+11.11],question clusters. Previously examined exploratory cohorts, joint budget/refresh intervention, no isolated-cause/noninferiority claim.
+- Refresh actualsparsity0%, held50.70/70.99%; selected refresh masks50.71/71.14% are separate. Actual tiles/validkeys/QKpairs and first/subsequent canvases recorded. Mandatory boundary support does not consume quota; violations/fallbacks0. No matching-to50% adjustment.
+- New N/request300.68/56.16, startedC23.28/6.33, committedC22.28/5.33, pooledN/C12.92/8.87,T5628.9/1238.7. Stop/cap52/38 and163/1; one canvas reaches48 in each. HE160parsed substantivefunctions,3syntax,1no-final,0missing-entry/stubs;158pass.
+- Eight matched current-MPS fixed-request timing cells pass output/N/C/T/work replay and zero timedcapture/JIT. AIME29/HE127 seed42 new medians14.119060/1.723130s; FULL9.411743/1.012034, all-kept13.681552/1.436692, half-mass17.279516/.655099. Different native trajectories; no full-cohort speedup inference.
+- All254official scores independently reproduce;16shards,10CPU/48GPU cases,18historical replays,17checkpoint hashes,4693protected files, source/input/scorer/privacy/fairness audits pass. Two analysis-only Python failures preserved with new-leaf recovery, no generation/scoring reruns. Published182sanitizedfiles,8project-root path redactions.
+- H100 released after reporting/audits:DEFAULT,0MiB,0processes,ECC0,UUIDlockfree,ownedMPS/keeper exited;4729.298s exclusive allocation, not busyGPU seconds. Comprehensive final_report/attempt003 and worker_handoff.json under the new root; historical results/failed attempts/stopped scopes preserved.
