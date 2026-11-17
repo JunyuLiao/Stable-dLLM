@@ -58,6 +58,7 @@ def main(development,out):
         *list((ROOT/'experiments/diffusiongemma_longbench_20261117').glob('*.py')),
         *list((ROOT/'scripts').glob('dg_longbench*.py')),*list((ROOT/'tests').glob('test_dg_longbench*.py')),
         ROOT/'scripts/gpu_reservation.py',ROOT/'scripts/v31_official.py',
+        ROOT/'experiments/diffusion_gemma_aime26_modes/protocol.py',
         *list((ROOT/'experiments/diffusiongemma_fresh_20261113').glob('*.py'))]}
     # All numerical sources must match every final replay snapshot. Reporting
     # helpers can be completed after development without changing arithmetic.

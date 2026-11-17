@@ -32,6 +32,8 @@ def audit(root,arms,out):
     check(packages==p['packages'],'runtime packages',packages)
     site=Path(find_spec('vllm').origin).parent
     for name,digest in p['upstream_sources'].items():check(stream_sha(site/name)==digest,'upstream identity',name)
+    for name,digest in p['official_sources'].items():check(stream_sha(ROOT/'reference/LongBench'/name)==digest,'official scorer/template identity',name)
+    check(stream_sha(root/p['inputs']/'receipt.json')==p['input_receipt_sha256'],'input receipt binding')
     for arm in arms:
         manifest,records,leaves=collect(root,arm,'audit');_,clean,_=collect(root,arm,'clean')
         meta={r['id']:r for r in manifest};counts=Counter()

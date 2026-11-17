@@ -21,6 +21,7 @@ def main(development,root,reservation,qualification):
                   *list((ROOT/'scripts').glob('dg_longbench*.py')),
                   *list((ROOT/'tests').glob('test_dg_longbench*.py')),
                   ROOT/'scripts/gpu_reservation.py',ROOT/'scripts/v31_official.py',
+                  ROOT/'experiments/diffusion_gemma_aime26_modes/protocol.py',
                   *list((ROOT/'experiments/diffusiongemma_fresh_20261113').glob('*.py'))]
     sources={str(p.relative_to(ROOT)):sha(p) for p in source_paths}
     assert q['final_sources']==sources,'qualification source binding mismatch'
@@ -28,7 +29,7 @@ def main(development,root,reservation,qualification):
     root.mkdir(parents=True,exist_ok=False)
     model=json.loads((development/'model_runtime_identity.json').read_text())
     old=json.loads((ROOT/'results/diffusiongemma_fresh_methods_20261113/attempt004/protocol.json').read_text())
-    inputs=development/'inputs/attempt001';assert json.loads((inputs/'receipt.json').read_text())['requests']==503
+    inputs=development/'inputs/attempt001';input_receipt=json.loads((inputs/'receipt.json').read_text());assert input_receipt['requests']==503
     relative=lambda path:str(path.relative_to(ROOT))
     # Explicit path joins preserve the immutable development input manifest.
     input_relative=Path(__import__('os').path.relpath(inputs,root))
@@ -38,12 +39,18 @@ def main(development,root,reservation,qualification):
         sources=sources,model_path='/home/exouser/.cache/huggingface/hub/models--google--diffusiongemma-26B-A4B-it/snapshots/'+old['model_revision'],
         model_revision=old['model_revision'],model_files=old['model_files'],packages=model['packages'],upstream_sources=model['upstream_sources'],
         tokenizer_sha256=old['model_files']['tokenizer.json']['sha256'],inputs=str(input_relative),
+        input_receipt_sha256=sha(inputs/'receipt.json'),dataset_revision='2b48e494f2c7a2f0af81aae178e05c7e1dde0fe9',
+        dataset_sha256=input_receipt['dataset_sha256'],official_code_pin=input_receipt['official_pin'],official_sources=input_receipt['official_sources'],
+        gaussian_bank_sha256=old['gaussian_bank_sha256'],
+        gaussian_bank_construction='CPU torch.Generator seed1729+layer, float32[2,512,32] Normal(0,1)/sqrt32; sampler RNG untouched',
         input_manifest_sha256=sha(inputs/'manifest.json'),qualification=str(qualification_relative),
         qualification_sha256=sha(qualification/'final_complete.json'),reservation=relative(reservation),
         arms=list(STAGE_A+STAGE_B),expected_primary=4527,expected_clean_replays=4527,
         shards=8,seed=42,seed_law='int(sha256(dg_fresh|longbench_v2|id|42)[:4],big) %2**31',
         thinking=True,output_cap=8192,context_limit=131072,prompt_ceiling=122368,extra_headroom=512,
         max_canvases_native=True,canvas_length=256,max_calls_per_canvas=48,dtype='bfloat16',batch=1,
+        native_sampling=dict(entropy_bound=.1,confidence_threshold=.005,stability_threshold=1,t_min=.4,t_max=.8,
+            proposal_acceptance_renoising_self_conditioning_stopping='unchanged pinned native sampler',outer_sampling_temperature=1.),
         runtime=dict(backend='eager',native_FULL=True,native_PIECEWISE=True,FA4=True,persistent_int32_fix51994=True,private_MPS=True,
             kv_cache_bytes=6*1024**3,consumer_identity=q['consumer_identity'],native_sampler_unchanged=True),
         sparsity=dict(scope='GLOBAL5/11/17/23/29 denoising only',query_tile=128,key_tile=64,
