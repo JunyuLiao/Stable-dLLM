@@ -34,6 +34,7 @@ def main(root):
     cumulative_profile=read(development/'original_cumulative_profile/attempt001/receipt.json')
     write(out/'kernel_components.json',dict(native_common_state=kernel_rows,standalone_cumulative=cumulative_profile,
         profile_scope='prespecified unscored native state, development scalars; operator-only; final calibrated full-panel W reported separately'))
+    write(out/'qualification_receipt.json',read(root/p['qualification']/'receipt.json'))
     report=['# DiffusionGemma LongBench v2: revision002 full503 results','',
         'All503 official problems, seed42, thinkingON,8192 output-token cap, common131072 runtime tokens. '
         '230 prompts were middle-truncated with an intact chat wrapper and512 tokens of canvas/lookahead reserve. '
@@ -116,7 +117,8 @@ def main(root):
     # Publish a compact explicit allowlist; private IDs, raw completions/tensors
     # and local host paths are excluded from this portable evidence set.
     publish=root/'publication/attempt001';publish.mkdir(parents=True,exist_ok=False)
-    selected=[out/'README.md',out/'diagnostics.json',out/'kernel_components.json',root/'tables/attempt001/cohort.csv',root/'tables/attempt001/strata.csv',
+    selected=[out/'README.md',out/'diagnostics.json',out/'kernel_components.json',out/'qualification_receipt.json',root/'generation_source_freeze.json',
+        root/'tables/attempt001/cohort.csv',root/'tables/attempt001/strata.csv',
         root/'tables/attempt001/work_by_phase_canvas_support.csv',root/'tables/attempt001/totals.json',root/'tables/attempt001/paired_intervals.json',
         root/'reference_work.json',root/'cohort_audit/attempt001/receipt.json',root/'pipeline_complete.json',
         *[root/'calibration'/arm/name for arm in STAGE_B for name in ['protocol.json','selected.json','trials.jsonl','final_complete.json']],
