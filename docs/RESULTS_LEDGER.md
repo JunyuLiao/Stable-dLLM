@@ -3286,3 +3286,27 @@ without generation/scoring reruns. H100 release verified. Evidence under
 results/diffusiongemma_prefix_dense_refresh_20261117/attempt001/: report
 final_report/attempt003/README.md, worker_handoff.json, final_complete.json,
 publication/attempt002/manifest.json and publication_audit/attempt002/audit.json.
+
+## DiffusionGemma AIME26 K960 mass ranking — 2026-11-17
+
+Complete90requests/eightshards,source9fc261e7,protocol942aa35c;onebudgetchange
+from completedK1920toK960,15optionalprefixKV64tiles plusmandatorycanvas.
+Denserefresh/fullD512/r4/native/runtime/prompt/scorer settings unchanged.
+Count-onlyKselection,no accuracy-directed calibration/retuning.
+
+| Arm | Correct /90 | Accuracy | Actual GLOBAL sparsity | N/request | Started C/request | Committed C/request | N/C | T/request | Stop / cap |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| mass_prefix_k960_dense_refresh_r4 |45|50.00%|49.9562%|296.78|23.13|22.13|12.83|5591.8|51/39|
+
+Seeds42/43/44correct16/17/12;threecanvasesreach48calls. Refreshconsumer0%
+sparsity;held69.4448%;selectedrefreshmask69.4660%isnotconsumedrefreshwork.
+NativeFULL47/90,all-kept50/90,half-mass47/90,V2-CTI48/90,K192047/90.
+PairedK960minusK1920-2.22pp,question-cluster95%[-8.89,+4.44],4wins/6losses.
+Exploratorypreviouslyexaminedcohorts,no noninferiority/requestallocationclaim.
+
+Independentofficialrescore90/90agrees;10CPU/72CPU-CUDAchecks,9exacthistorical
+controlreplays,5cleantimingcells zero timedcapture/JIT. Allidentity/shard/
+privacy/fairness/historyaudits pass;17checkpoint hashes,5326protectedfiles
+unchanged. H100releaseverified. Evidence:results/diffusiongemma_mass_k960_20261117/
+attempt001/final_report/attempt001/README.md,worker_handoff.json,final_complete.json,
+publication/attempt002/manifest.json andpublication_audit/attempt002/audit.json.

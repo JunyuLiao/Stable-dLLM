@@ -1,0 +1,19 @@
+{
+  "status": "pass",
+  "requests": 3,
+  "protocol_sha256": "942aa35cc2abe1464e9a0f008f3e1d60d60cc2f9b5e1843da4a031500e7aed66",
+  "historical_record_sha256": "3516f81a9ef2731aa070ccb17d26f73cb88678400e5589898351580fe1a3cc98",
+  "integration": {
+    "mask_fix": "persistent int32 causal buffer; native in-place update",
+    "native_model_sha256": "748157602927082f5fd95f96bec5ac43b55d1e34a42094f0ab5e5ddc6acb0146",
+    "init_original_sha256": "4a52de161b7d97dca3b27b86e234bb66a513a3a29e0a41178757a14955422d54",
+    "sampler_observer": {
+      "original_source_sha256": "a623a3b30db3f0e70cb798d62cba7e6a4333861a7ad38931765e7c4d1045706d",
+      "observed_ast_sha256": "52878ff5e92f011e2f0465630c6b81177e8933a016cdfec786713810ade8f605",
+      "stripped_return_ast_identical": true,
+      "no_rng_added": true,
+      "probability": "native temperature-scaled, top-k/top-p filtered, softcapped model logits distribution",
+      "acceptance": "native eb_mask returned directly"
+    }
+  }
+}

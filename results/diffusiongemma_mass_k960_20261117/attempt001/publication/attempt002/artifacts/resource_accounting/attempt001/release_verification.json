@@ -1,0 +1,14 @@
+{
+  "status": "pass",
+  "utc": "2026-11-17T08:24:41.499870+00:00",
+  "restored_compute_mode": "DEFAULT",
+  "lease_status": "released",
+  "exclusive_H100_reservation_seconds": 3151.3515496253967,
+  "gpu_query": "GPU-1ef41b0c-39fa-fea6-ec30-392d06c5e0ee, NVIDIA H100 80GB HBM3, Default, 0, 0, 0",
+  "compute_processes": 0,
+  "advisory_lock_available": true,
+  "owned_keeper_and_MPS_server_exited": true,
+  "release_receipt_sha256": "acf1598cf939782d17de3ea576d85dc440cb33435dd41c6eea02063e8d6270a7",
+  "lease_sha256": "9463b26478e956cd7cf52ad2609454a67a35969953ec38d0a5517a97f910c348",
+  "scope": "Exclusive allocated resource duration includes coding/initialization/warmup/qualification/generation/scoring/timing/audits; not actual GPU busy seconds."
+}

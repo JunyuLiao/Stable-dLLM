@@ -1,0 +1,38 @@
+{
+  "status": "frozen_before_count_analysis",
+  "source_sha256": "c39649631fe2ceb28cdebeb48aad3920037ff0765bab30960ef0381ad6632faa",
+  "input_record_hashes": {
+    "results/diffusiongemma_prefix_dense_refresh_20261117/attempt001/panels/aime26/mass_prefix_k1920_dense_refresh_r4/attempt001/runs/shard000/attempt001/records.jsonl": "16e32f07cf3580a0601c2c11c269566ec71ed939cad0c6cc631b71dc1671e836",
+    "results/diffusiongemma_prefix_dense_refresh_20261117/attempt001/panels/aime26/mass_prefix_k1920_dense_refresh_r4/attempt001/runs/shard001/attempt001/records.jsonl": "0d21284f0892ff577981d5d62e66da622ecd1afe8d6f7fc0a2152f2829baf635",
+    "results/diffusiongemma_prefix_dense_refresh_20261117/attempt001/panels/aime26/mass_prefix_k1920_dense_refresh_r4/attempt001/runs/shard002/attempt001/records.jsonl": "d80e23b21194c4c7fb084ba0dad2f6fe8cd159c7fd390b41a51e840225fa89a0",
+    "results/diffusiongemma_prefix_dense_refresh_20261117/attempt001/panels/aime26/mass_prefix_k1920_dense_refresh_r4/attempt001/runs/shard003/attempt001/records.jsonl": "808160814deb92309ca6151c105b191a2a4ae50f24b48a848c59149994495688",
+    "results/diffusiongemma_prefix_dense_refresh_20261117/attempt001/panels/aime26/mass_prefix_k1920_dense_refresh_r4/attempt001/runs/shard004/attempt001/records.jsonl": "0e3a4db4a47aeeee25c6fb41a7d2b89cda16f5fb6df777fe233ce0a57b7ed3ac",
+    "results/diffusiongemma_prefix_dense_refresh_20261117/attempt001/panels/aime26/mass_prefix_k1920_dense_refresh_r4/attempt001/runs/shard005/attempt001/records.jsonl": "78e58e619e20ded933318a498987631a3d64555f79bee54885d5c9ca4edf4058",
+    "results/diffusiongemma_prefix_dense_refresh_20261117/attempt001/panels/aime26/mass_prefix_k1920_dense_refresh_r4/attempt001/runs/shard006/attempt001/records.jsonl": "8bdf2800070c62fa660a3cdc5a140649fdaff2e81a072352af2343efaf03f78b",
+    "results/diffusiongemma_prefix_dense_refresh_20261117/attempt001/panels/aime26/mass_prefix_k1920_dense_refresh_r4/attempt001/runs/shard007/attempt001/records.jsonl": "1642617481d8b5ca539505ae2a5fa5eb109436233344f02c6ba29c452a65b904",
+    "results/diffusiongemma_fresh_methods_20261113/attempt004/panels/aime26/allkept_global_sparse_consumer/attempt001/runs/shard000/attempt001/records.jsonl": "0d0c4870755c3715609ef6cdd11c0739bcbf9d4b32c3a50046804daa530803c3",
+    "results/diffusiongemma_fresh_methods_20261113/attempt004/panels/aime26/allkept_global_sparse_consumer/attempt001/runs/shard001/attempt001/records.jsonl": "063c1c8654e80c98a6a1e6cd6df375e77836e09b376b41e911324adc219471ba",
+    "results/diffusiongemma_fresh_methods_20261113/attempt004/panels/aime26/allkept_global_sparse_consumer/attempt001/runs/shard002/attempt001/records.jsonl": "9aab8b847ef85664abfac7e50135cd8eb25aa30c83ebf610c216768ad95ffd30",
+    "results/diffusiongemma_fresh_methods_20261113/attempt004/panels/aime26/allkept_global_sparse_consumer/attempt001/runs/shard003/attempt001/records.jsonl": "b726ff070bd1059d53ae73035baa1d540c9d8844da5b16c4a3a3a86f06fea8a5",
+    "results/diffusiongemma_fresh_methods_20261113/attempt004/panels/aime26/allkept_global_sparse_consumer/attempt001/runs/shard004/attempt001/records.jsonl": "6e40c433d25b69a79e5a565c6e240d21e0f33a5fcdf0f38a97accfbfec8af90d",
+    "results/diffusiongemma_fresh_methods_20261113/attempt004/panels/aime26/allkept_global_sparse_consumer/attempt001/runs/shard005/attempt001/records.jsonl": "f52889c12dd43e4332bf66b6e775eef0f3773861ba68d5c281ffbd638fa16cc7",
+    "results/diffusiongemma_fresh_methods_20261113/attempt004/panels/aime26/allkept_global_sparse_consumer/attempt001/runs/shard006/attempt001/records.jsonl": "a83c46f1dbce3f43d12a6e1f173552027c58feeaf7737deac142432b8b8809ef",
+    "results/diffusiongemma_fresh_methods_20261113/attempt004/panels/aime26/allkept_global_sparse_consumer/attempt001/runs/shard007/attempt001/records.jsonl": "fcbcd996e9da51e52eca676d56ab7b71603210411a32c8cbc6dcc1df8236e5c6"
+  },
+  "accuracy_used": false,
+  "GPU_used": false,
+  "new_generation": 0,
+  "method": "LP relaxation of unknown canvas call-count ordering; rigorous fixed-trajectory bounds from saved count constraints",
+  "target": "50% pooled GLOBAL denoising consumer tile sparsity including dense refresh and mandatory current/boundary tiles",
+  "budgets": [
+    768,
+    832,
+    896,
+    960,
+    1024,
+    1088,
+    1152,
+    1280,
+    1920
+  ]
+}

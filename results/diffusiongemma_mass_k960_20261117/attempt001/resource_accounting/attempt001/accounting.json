@@ -1,0 +1,17 @@
+{
+  "exclusive_H100_reservation_seconds": 3151.3515496253967,
+  "exclusive_H100_hours": 0.8753754304514991,
+  "actual_GPU_busy_seconds": null,
+  "full_panel_requests": 90,
+  "instrumented_generation_span_seconds": 748.3581547737122,
+  "CUDA_request_span_seconds": 748.3542618408203,
+  "peak_allocated_bytes": 60020652544,
+  "replay_requests": 9,
+  "replay_wall_seconds": 16.37397789955139,
+  "timing_requests": 25,
+  "timed_repeats": 15,
+  "timing_wall_seconds": 344.6579712743405,
+  "qualification_worker_seconds": 1.7179844379425049,
+  "definitions": "Reservation duration includes idle coding, engine initialization, warmup, checks, generation, scoring, timing and audits. Request and CUDA spans overlap and include scheduling gaps; neither is GPU busy time. Instrumented generation spans exclude finish() metric aggregation and engine initialization. Do not sum CPU wall spans with CUDA spans or infer speedup from tile sparsity.",
+  "release_verified": true
+}

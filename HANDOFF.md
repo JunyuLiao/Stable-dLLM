@@ -1,3 +1,34 @@
+## 2026-11-17 — AIME K960 mass ranking COMPLETE; H100 released
+
+Source9fc261e7,protocol942aa35c,new immutable root
+results/diffusiongemma_mass_k960_20261117/attempt001. K960 retains15optional
+KV64prefix tiles plus all mandatory current/boundary tiles. Only quota changes
+from completedK1920; dense refresh/fullD512/r4/native/runtime settings unchanged.
+All historical/failed/stopped scopes and separate LongBench assignment preserved.
+
+Official45/90(50.00%) at49.9562%actual pooledGLOBALconsumer sparsity; seeds42/
+43/44correct16/17/12. NativeFULL47/90,all-kept50/90,half-mass47/90,V2-CTI48/90,
+K192047/90. VersusK1920,-2.22pp,question-cluster95%[-8.89,+4.44],4wins/6losses.
+Previously examined exploratory cohorts; matched pooledwork does not establish
+matched requestallocation or noninferiority. No threshold calibration/Kretuning.
+Refresh0%sparse,held69.4448%,selected-refresh-mask69.4660% counted separately.
+N/request296.78,startedC23.13,committedC22.13,N/C12.83,T5591.8;stop/cap51/39,
+threecanvases reach48calls. Full totals/support/discovery work in reportCSV/JSON.
+
+All90 independent official rescores agree;8shards,10CPU/72CPU-CUDA cases,
+9historical control replays,5clean timing cells pass,zero timedcapture/JIT.
+Source/model/input/scorer/shard/budget/privacy/fairness/history audits pass;
+5326protected files,17checkpoint hashes unchanged;no failed new workers.
+AIME29seed42 cleanmedianK96013.515614s versusFULL9.418015,all-kept13.715948,
+half-mass17.465837,K192014.106740;distinct native trajectories,no cohort speedup.
+
+Report: results/diffusiongemma_mass_k960_20261117/attempt001/final_report/attempt001/README.md.
+Portable evidence:publication/attempt002/manifest.json,105sanitizedfiles,
+independentpublication_audit/attempt002. Exactpaths/hashes:worker_handoff.json,
+final_complete.json. H100 releaseverified DEFAULT,0MiB,0processes,ECC0,lockfree,
+ownedMPS/keeperexited;3151.352s exclusive allocation(.8754h),notGPUbusy seconds.
+No remaining own worker orGPUwork;final scientific review mayread frozenfiles.
+
 ## 2026-11-17 — Fixed-prefix mass + dense refresh COMPLETE; H100 released
 
 Verified generation source79aeffe1; analysis/recovery sources throughf1ad0ee4.

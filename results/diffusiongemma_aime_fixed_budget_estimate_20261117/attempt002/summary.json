@@ -1,0 +1,172 @@
+{
+  "prefix_k1920": {
+    "requests": 90,
+    "N": 27061,
+    "started_C": 2095,
+    "T_not_used": true,
+    "eligible_tiles": 267793760,
+    "held_eligible_tiles": 192847840,
+    "refresh_eligible_tiles": 74945920,
+    "refresh_work_fraction": 0.2798643254420865,
+    "required_held_sparsity_for_50pct": 0.6943136101498466,
+    "budgets": [
+      {
+        "K": 768,
+        "optional_prefix_tiles": 12,
+        "pooled_sparsity_lower_bound": 0.5303487932486738,
+        "pooled_sparsity_upper_bound": 0.5304868806457951,
+        "held_sparsity_lower_bound": 0.7364567705582027,
+        "held_sparsity_upper_bound": 0.7366485224766256
+      },
+      {
+        "K": 832,
+        "optional_prefix_tiles": 13,
+        "pooled_sparsity_lower_bound": 0.5200940840932323,
+        "pooled_sparsity_upper_bound": 0.5202829048412141,
+        "held_sparsity_lower_bound": 0.7222168022887002,
+        "held_sparsity_upper_bound": 0.722479003919105
+      },
+      {
+        "K": 896,
+        "optional_prefix_tiles": 14,
+        "pooled_sparsity_lower_bound": 0.5099340077147906,
+        "pooled_sparsity_upper_bound": 0.5102251881079378,
+        "held_sparsity_lower_bound": 0.7081082436692719,
+        "held_sparsity_upper_bound": 0.7085125846892139
+      },
+      {
+        "K": 960,
+        "optional_prefix_tiles": 15,
+        "pooled_sparsity_lower_bound": 0.4999395420113073,
+        "pooled_sparsity_upper_bound": 0.5004433338103198,
+        "held_sparsity_lower_bound": 0.6942296565410634,
+        "held_sparsity_upper_bound": 0.6949292355465359
+      },
+      {
+        "K": 1024,
+        "optional_prefix_tiles": 16,
+        "pooled_sparsity_lower_bound": 0.4900113132159433,
+        "pooled_sparsity_upper_bound": 0.4907945083889474,
+        "held_sparsity_lower_bound": 0.6804430477864577,
+        "held_sparsity_upper_bound": 0.6815306139224985
+      },
+      {
+        "K": 1088,
+        "optional_prefix_tiles": 17,
+        "pooled_sparsity_lower_bound": 0.48011730493994065,
+        "pooled_sparsity_upper_bound": 0.481166814601634,
+        "held_sparsity_lower_bound": 0.66670395857653,
+        "held_sparsity_upper_bound": 0.6681613362607249
+      },
+      {
+        "K": 1152,
+        "optional_prefix_tiles": 18,
+        "pooled_sparsity_lower_bound": 0.4703802600420291,
+        "pooled_sparsity_upper_bound": 0.47162748730372295,
+        "held_sparsity_lower_bound": 0.6531828329860098,
+        "held_sparsity_upper_bound": 0.6549147667114976
+      },
+      {
+        "K": 1280,
+        "optional_prefix_tiles": 20,
+        "pooled_sparsity_lower_bound": 0.4516301551926281,
+        "pooled_sparsity_upper_bound": 0.4529197311432413,
+        "held_sparsity_lower_bound": 0.6271459270086582,
+        "held_sparsity_upper_bound": 0.6289366672763236
+      },
+      {
+        "K": 1920,
+        "optional_prefix_tiles": 30,
+        "pooled_sparsity_lower_bound": 0.36511321249606415,
+        "pooled_sparsity_upper_bound": 0.36511321249606415,
+        "held_sparsity_lower_bound": 0.5070061453631007,
+        "held_sparsity_upper_bound": 0.5070061453631007
+      }
+    ]
+  },
+  "allkept": {
+    "requests": 90,
+    "N": 27168,
+    "started_C": 2079,
+    "T_not_used": true,
+    "eligible_tiles": 267570080,
+    "held_eligible_tiles": 192743360,
+    "refresh_eligible_tiles": 74826720,
+    "refresh_work_fraction": 0.2796527922703465,
+    "required_held_sparsity_for_50pct": 0.6941097218601979,
+    "budgets": [
+      {
+        "K": 768,
+        "optional_prefix_tiles": 12,
+        "pooled_sparsity_lower_bound": 0.529521520909499,
+        "pooled_sparsity_upper_bound": 0.5299397591867706,
+        "held_sparsity_lower_bound": 0.7350920711949627,
+        "held_sparsity_upper_bound": 0.7356726777035792
+      },
+      {
+        "K": 832,
+        "optional_prefix_tiles": 13,
+        "pooled_sparsity_lower_bound": 0.5191975037893123,
+        "pooled_sparsity_upper_bound": 0.5196968147669876,
+        "held_sparsity_lower_bound": 0.7207600698914173,
+        "held_sparsity_upper_bound": 0.7214532230990892
+      },
+      {
+        "K": 896,
+        "optional_prefix_tiles": 14,
+        "pooled_sparsity_lower_bound": 0.5089694536664554,
+        "pooled_sparsity_upper_bound": 0.509602885244435,
+        "held_sparsity_lower_bound": 0.7065612918395205,
+        "held_sparsity_upper_bound": 0.7074406338723382
+      },
+      {
+        "K": 960,
+        "optional_prefix_tiles": 15,
+        "pooled_sparsity_lower_bound": 0.49889036369841844,
+        "pooled_sparsity_upper_bound": 0.4998016925897496,
+        "held_sparsity_lower_bound": 0.6925693031708845,
+        "held_sparsity_upper_bound": 0.6938344276574545
+      },
+      {
+        "K": 1024,
+        "optional_prefix_tiles": 16,
+        "pooled_sparsity_lower_bound": 0.48887323624308016,
+        "pooled_sparsity_upper_bound": 0.4901458898778918,
+        "held_sparsity_lower_bound": 0.6786633320671583,
+        "held_sparsity_upper_bound": 0.6804300545881253
+      },
+      {
+        "K": 1088,
+        "optional_prefix_tiles": 17,
+        "pooled_sparsity_lower_bound": 0.4788886847325824,
+        "pooled_sparsity_upper_bound": 0.4805076234255874,
+        "held_sparsity_lower_bound": 0.6648025835234576,
+        "held_sparsity_upper_bound": 0.6670500256952784
+      },
+      {
+        "K": 1152,
+        "optional_prefix_tiles": 18,
+        "pooled_sparsity_lower_bound": 0.4690548079864679,
+        "pooled_sparsity_upper_bound": 0.4709568893555165,
+        "held_sparsity_lower_bound": 0.6511510046173515,
+        "held_sparsity_upper_bound": 0.6537915109574032
+      },
+      {
+        "K": 1280,
+        "optional_prefix_tiles": 20,
+        "pooled_sparsity_lower_bound": 0.45012611311464173,
+        "pooled_sparsity_upper_bound": 0.45220000049243353,
+        "held_sparsity_lower_bound": 0.6248738223520319,
+        "held_sparsity_upper_bound": 0.6277528331339688
+      },
+      {
+        "K": 1920,
+        "optional_prefix_tiles": 30,
+        "pooled_sparsity_lower_bound": 0.3624120174067257,
+        "pooled_sparsity_upper_bound": 0.36452239950982435,
+        "held_sparsity_lower_bound": 0.5031074092019511,
+        "held_sparsity_upper_bound": 0.5060370826711522
+      }
+    ]
+  }
+}

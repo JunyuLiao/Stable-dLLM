@@ -1,0 +1,102 @@
+{
+  "dense_full_native_fix51994": {
+    "delta": -0.022222222222222223,
+    "ci95": [
+      -0.1222222222222222,
+      0.06666666666666667
+    ],
+    "gains": 11,
+    "losses": 13,
+    "question_clusters": 30
+  },
+  "dense_piecewise_native": {
+    "delta": -0.022222222222222223,
+    "ci95": [
+      -0.1222222222222222,
+      0.06666666666666667
+    ],
+    "gains": 11,
+    "losses": 13,
+    "question_clusters": 30
+  },
+  "allkept_global_sparse_consumer": {
+    "delta": -0.05555555555555555,
+    "ci95": [
+      -0.13333333333333333,
+      0.02222222222222222
+    ],
+    "gains": 4,
+    "losses": 9,
+    "question_clusters": 30
+  },
+  "mass_top_half_r4": {
+    "delta": -0.022222222222222223,
+    "ci95": [
+      -0.12222222222222225,
+      0.08888888888888888
+    ],
+    "gains": 12,
+    "losses": 14,
+    "question_clusters": 30
+  },
+  "v2_cti_r4": {
+    "delta": -0.03333333333333333,
+    "ci95": [
+      -0.11111111111111112,
+      0.03333333333333334
+    ],
+    "gains": 8,
+    "losses": 11,
+    "question_clusters": 30
+  },
+  "blasst_cti_r4": {
+    "delta": -0.03333333333333334,
+    "ci95": [
+      -0.14444444444444443,
+      0.06666666666666667
+    ],
+    "gains": 8,
+    "losses": 11,
+    "question_clusters": 30
+  },
+  "v2_cti_length_r4": {
+    "delta": -0.1,
+    "ci95": [
+      -0.16666666666666663,
+      -0.04444444444444444
+    ],
+    "gains": 2,
+    "losses": 11,
+    "question_clusters": 30
+  },
+  "v2_cti_cgate_r4": {
+    "delta": -0.03333333333333333,
+    "ci95": [
+      -0.11111111111111112,
+      0.04444444444444444
+    ],
+    "gains": 8,
+    "losses": 11,
+    "question_clusters": 30
+  },
+  "cumulative_d512_r4": {
+    "delta": -0.08888888888888889,
+    "ci95": [
+      -0.2,
+      0.011111111111111112
+    ],
+    "gains": 6,
+    "losses": 14,
+    "question_clusters": 30
+  },
+  "mass_prefix_k1920_dense_refresh_r4": {
+    "delta": -0.022222222222222223,
+    "ci95": [
+      -0.08888888888888889,
+      0.04444444444444444
+    ],
+    "gains": 4,
+    "losses": 6,
+    "question_clusters": 30
+  }
+}

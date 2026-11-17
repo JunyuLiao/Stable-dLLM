@@ -1,0 +1,18 @@
+{
+  "original_source_sha256": "2674a5e6f42fd213bc52fa35ff693e27fda1a09810aadd9b021655b0b58a7514",
+  "transformed_source_sha256": "451e164537edaaaf56072289f79a0e30be6faa0c7d8c1c5d38ea507ec3d15ee2",
+  "edits": [
+    {
+      "old": "tests/test_dg_prefix_20261117.py",
+      "new": "tests/test_dg_prefix_k960_20261117.py"
+    },
+    {
+      "old": "experiments.diffusiongemma_prefix_20261117.runtime",
+      "new": "experiments.diffusiongemma_prefix_k960_20261117.runtime"
+    },
+    {
+      "old": "(128,1920)",
+      "new": "(128,960,1920)"
+    }
+  ]
+}

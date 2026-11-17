@@ -1,0 +1,35 @@
+{
+  "status": "frozen_before_generation",
+  "source_sha256": "38d74797b60fdb04beb47ade14a5caa0912077cf8d262188aea5ba9f8e740d28",
+  "root_protocol_sha256": "942aa35cc2abe1464e9a0f008f3e1d60d60cc2f9b5e1843da4a031500e7aed66",
+  "arm": "mass_top_half_r4",
+  "suite": "aime26",
+  "id": "aime26/29",
+  "seed": 42,
+  "cap": 8192,
+  "warm_repeats": 2,
+  "timed_repeats": 3,
+  "audit_removal": [
+    {
+      "kind": "gate",
+      "original_sha256": "5f4630e18823777f0b8e634bc3527f347fd6a5974db20f72b34c6f3a9213b234",
+      "removed": [
+        "Call(func=Name(id='dict', ctx=Load()), args=[], keywords=[keyword(arg='accepted', value=Call(func=Attribute(value=Name(id='accepted', ctx=Load()), attr='sum', ctx=Load()), args=[], keywords=[])), keyword(arg='renoised', value=Call(func=Attribute(value=UnaryOp(op=Invert(), operand=Name(id='accepted', ctx=Load())), attr='sum', ctx=Load()), args=[], keywords=[])), keyword(arg='top1_flips', value=Call(func=Attribute(value=Name(id='flip', ctx=Load()), attr='sum', ctx=Load()), args=[], keywords=[]))])"
+      ],
+      "retained_ast_sha256": "2c89dd2a7b14c4b8ac2eaa5cfa7605708f5e5a93751a6e05a428b022ffc80a31",
+      "scope": "only return statistics, audit weight/voter stores and asynchronous assertion; routing/sampler state math untouched"
+    },
+    {
+      "kind": "route",
+      "original_sha256": "9dca0f0fd3d02c872d844a92d61bef45e302724bb1b12cfae453e638fd3265c9",
+      "removed": [
+        "torch._assert_async(keep[:, mapping].all(), 'mandatory current support missing')",
+        "entry['voters'] = stats.voters",
+        "entry['weights'] = torch.stack((live.min(), live.max(), live.mean()))"
+      ],
+      "retained_ast_sha256": "01e91480c7cbdb9697390227168c4b905c71c25db42857d2aef563d5d4ed2804",
+      "scope": "only return statistics, audit weight/voter stores and asynchronous assertion; routing/sampler state math untouched"
+    }
+  ],
+  "sampler": "native unchanged"
+}

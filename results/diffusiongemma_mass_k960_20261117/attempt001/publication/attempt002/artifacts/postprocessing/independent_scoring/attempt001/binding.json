@@ -1,0 +1,26 @@
+{
+  "source_sha256": "38d74797b60fdb04beb47ade14a5caa0912077cf8d262188aea5ba9f8e740d28",
+  "decode": {
+    "root_protocol_sha256": "942aa35cc2abe1464e9a0f008f3e1d60d60cc2f9b5e1843da4a031500e7aed66",
+    "tokenizer_sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+    "tokenizers_version": "0.22.2",
+    "decoder": "checkpoint tokenizers.Tokenizer.decode(output_ids,skip_special_tokens=False)",
+    "reason": "vLLM display text strips special final-channel delimiters; token IDs preserve them",
+    "official_final_response_extraction_unchanged": true,
+    "official_scoring_math_unchanged": true,
+    "private_generations_and_output_ids_unchanged": true,
+    "accuracy_used_for_threshold_choice": false,
+    "source_sha256": "1c821fcb069f3bb3675e2f3709e05954c6b7afe39223ab32e8332588730dc304"
+  },
+  "numeric_identity": {
+    "module": "experiments.diffusion_gemma_aime30.protocol",
+    "file": "experiments/diffusion_gemma_aime30/protocol.py",
+    "sha256": "dede7aa20037ae16761e2848cfa0a1897beab0fd49fd5f4f8278b627970465e5"
+  },
+  "official_scorer_hashes": {
+    "aime26": "fa730a09481178e020725b810a7f235e4347ed10fec49c19ac9ec5efdbdd4b04",
+    "humaneval": "7a9e195cfcec3fa6ae6ec4b8a28f164749f95e12648536149ff8189002870104"
+  },
+  "protocol_sha256": "942aa35cc2abe1464e9a0f008f3e1d60d60cc2f9b5e1843da4a031500e7aed66",
+  "frozen_before_scoring": true
+}
