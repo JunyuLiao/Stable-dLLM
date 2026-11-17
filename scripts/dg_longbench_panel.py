@@ -76,7 +76,7 @@ def run(root,arm,shard,phase):
         assert len(tokens)+8192+512<=131072
         seed=actual_seed(row['id']);random.seed(seed);np.random.seed(seed);torch.manual_seed(seed);torch.cuda.manual_seed_all(seed)
         rt.audit=not clean;rt.reset(len(tokens));rt.timing_spans=[];native.STATE.update(active=True,calls=NoStore() if clean else [])
-        before=captures[0];jit_start=compiles[0]
+        before=captures[0];jit_start=compiles[0];retry_start=torch.cuda.memory_stats()['num_alloc_retries']
         from torch._dynamo.utils import counters
         jit_before=sum(counters['stats'].values())
         torch.cuda.synchronize();torch.cuda.reset_peak_memory_stats();start=time.perf_counter()
@@ -88,8 +88,10 @@ def run(root,arm,shard,phase):
         record=dict(id=row['id'],arm=arm,seed=42,rng_seed=seed,phase=phase,T=len(output),finish_reason=result.finish_reason,
             output_sha256=hashlib.sha256(json.dumps(output).encode()).hexdigest(),input_sha256=row['input_sha256'],
             protocol_sha256=sha(root/'protocol.json'),captures_inside=captures[0]-before,compiles_inside=compiles[0]-jit_start,
+            allocation_retries=torch.cuda.memory_stats()['num_alloc_retries']-retry_start,
             dynamo_stat_delta=sum(counters['stats'].values())-jit_before,peak_allocated_bytes=torch.cuda.max_memory_allocated(),
             clean_seconds=elapsed if clean else None,instrumented_seconds=None if clean else elapsed,**metrics)
+        assert record['allocation_retries']==0,'allocator retry; preserve failed attempt, no automatic retry'
         return record,output
     # Warm the complete upcoming request shapes before recording any latency.
     # A per-input unmeasured replay is mandatory for the clean pass.
@@ -111,6 +113,11 @@ def run(root,arm,shard,phase):
                     assert value==e['counts'].get(field,0),('work count replay',field)
                 generate(row,True) # warm clean-only specialization, never timed.
             repeats=3 if phase=='clean' and row['id'] in latency_ids else 1
+            if phase=='audit':
+                # Warm each input without writing records. This prevents the
+                # audit from accidentally treating first-time capture as a
+                # measured request; its full resource cost remains disclosed.
+                generate(row,False)
             for repeat in range(repeats):
                 r,tokens=generate(row,phase=='clean');r['repeat']=repeat
                 assert r['captures_inside']==0,'new request-time graph capture'

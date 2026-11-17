@@ -25,6 +25,7 @@ def audit(root,arms,out):
             check(r['input_sha256']==meta[id_]['input_sha256'],'input',arm,id_)
             check(0<=r['T']<=8192,'output cap',arm,id_)
             c=r['counts'];counts.update(c)
+            check(r.get('allocation_retries',-1)==0,'allocation retry',arm,id_)
             check(c['N']==sum(int(k)*v for k,v in r['canvas_call_histogram'].items()),'N histogram',arm,id_)
             check(c['C']==sum(r['canvas_call_histogram'].values()),'C histogram',arm,id_)
             check(all(1<=int(k)<=48 for k in r['canvas_call_histogram']),'native48',arm,id_)
