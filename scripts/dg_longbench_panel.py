@@ -84,7 +84,11 @@ def run(root,arm,shard,phase):
         torch.cuda.synchronize();elapsed=time.perf_counter()-start;native.STATE['active']=False
         # Post-request stores/accounting occur outside the clean timer.
         metrics=rt.finish();output=list(result.token_ids)
-        if not clean:metrics.update(timing_observer.finish(rt))
+        if not clean:
+            metrics.update(timing_observer.finish(rt))
+            from scripts.dg_longbench_component_accounting import work_model
+            metrics['component_work_model']=work_model(arm,rt.geometry,metrics['counts'])
+            metrics['component_work_definition']='source-level copy/read requests and valid PV pairs; includes GQA duplication; traffic models are not measured HBM bytes or total-model FLOPs'
         record=dict(id=row['id'],arm=arm,seed=42,rng_seed=seed,phase=phase,T=len(output),finish_reason=result.finish_reason,
             output_sha256=hashlib.sha256(json.dumps(output).encode()).hexdigest(),input_sha256=row['input_sha256'],
             protocol_sha256=sha(root/'protocol.json'),captures_inside=captures[0]-before,compiles_inside=compiles[0]-jit_start,
@@ -107,7 +111,7 @@ def run(root,arm,shard,phase):
             if phase=='clean':
                 # Dedicated untimed exact work replay precedes audit-free timing.
                 warm,_=generate(row,False);e=expected[row['id']]
-                for field in ['output_sha256','T','finish_reason','allocation','support_sequence_sha256']:
+                for field in ['output_sha256','T','finish_reason','allocation','support_sequence_sha256','component_work_model']:
                     assert warm[field]==e[field],('work replay mismatch',row['id'],field)
                 for field,value in warm['counts'].items():
                     assert value==e['counts'].get(field,0),('work count replay',field)

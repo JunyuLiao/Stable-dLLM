@@ -119,6 +119,10 @@ def tables(root,out):
             overall_eligible_valid_pairs=overall_pairs,
             overall_skipped_valid_pairs=totals['global_eligible_pairs']-totals['global_kept_pairs'],
             overall_valid_pair_sparsity=(totals['global_eligible_pairs']-totals['global_kept_pairs'])/overall_pairs)
+        component=Counter()
+        for r in audit.values():
+            component.update({k:v for k,v in r.get('component_work_model',{}).items() if not k.endswith('_dimension')})
+        entry.update(dict(component))
         table.append(entry);by_arm[arm]=dict(audit=audit,clean=clean,correctness=correctness)
         for label,subset in [('all',manifest),*[(c,[r for r in manifest if r['length']==c]) for c in ['short','medium','long']],
             ('truncated',[r for r in manifest if r['truncated']]),('untruncated',[r for r in manifest if not r['truncated']]),
@@ -142,8 +146,11 @@ def tables(root,out):
                 sparsity=1-kept/eligible if eligible else None))
     dense=table[0]['clean_full_cohort_seconds']
     for row in table:row['cohort_speedup_vs_native_FULL']=dense/row['clean_full_cohort_seconds']
+    columns=list(dict.fromkeys(key for row in table for key in row))
+    for row in table:
+        for key in columns:row.setdefault(key,None)
     with (out/'cohort.csv').open('x',newline='') as f:
-        w=csv.DictWriter(f,fieldnames=list(table[0]));w.writeheader();w.writerows(table)
+        w=csv.DictWriter(f,fieldnames=columns);w.writeheader();w.writerows(table)
     write(out/'totals.json',table)
     write(out/'strata.json',strata);write(out/'work_by_phase_canvas_support.json',work_rows)
     for name,values in [('strata.csv',strata),('work_by_phase_canvas_support.csv',work_rows)]:

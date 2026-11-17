@@ -73,7 +73,7 @@ def main(development,out):
                     assert bound[name]==digest,('numerical source changed after path gate',name)
     result=subprocess.run([sys.executable,'-m','pytest','-q',
         'tests/test_dg_longbench_harness.py','tests/test_dg_longbench_20261117.py','tests/test_dg_fresh_math.py',
-        'tests/test_dg_longbench_work_accounting.py','tests/test_dg_longbench_top128.py'],cwd=ROOT,
+        'tests/test_dg_longbench_work_accounting.py','tests/test_dg_longbench_top128.py','tests/test_dg_longbench_component_accounting.py'],cwd=ROOT,
         env=dict(__import__('os').environ,PYTHONPATH='src:.'),capture_output=True,text=True)
     write(out/'cpu_tests.json',dict(exit_code=result.returncode,stdout=result.stdout,stderr=result.stderr));assert result.returncode==0
     retries=[];records=[]
