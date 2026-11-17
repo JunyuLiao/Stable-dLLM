@@ -17,6 +17,16 @@ def main(root,out):
         base_report_sha256=c.sha(base/'README.md'),protocol_sha256=c.sha(root/'protocol.json'),
         no_generation_or_calibration=True))
     summary=c.read(base/'summary.json');timing=c.read(base/'timing_summary.json')
+    scopes=[]
+    for name,s in summary.items():
+        k=s['counts'];eligible=k['global_eligible']+k['local_eligible']
+        s['overall_denoising_tile_sparsity']=k['global_skipped']/eligible
+        scopes.append(dict(suite=name.split('/')[0],arm=name.split('/')[1],
+            global_eligible=k['global_eligible'],global_kept=k['global_kept'],global_skipped=k['global_skipped'],
+            global_mandatory=k['global_mandatory'],global_optional_eligible=k['global_optional_eligible'],global_optional_kept=k['global_optional_kept'],
+            local_eligible=k['local_eligible'],local_kept=k['local_kept'],local_skipped=0,
+            overall_eligible=eligible,overall_tile_sparsity=s['overall_denoising_tile_sparsity'],
+            **{x:k.get(x,0) for x in ('prefill_global_eligible','prefill_local_eligible','commit_global_eligible','commit_local_eligible')}))
     old=campaign.OLD/'postprocessing/attempt001/official_scoring/attempt001/scored_records.jsonl'
     new=root/'postprocessing/official_scoring/attempt001/scored_records.jsonl'
     records=lines(old)+lines(new);groups=defaultdict(list)
@@ -66,7 +76,12 @@ def main(root,out):
     text+='\n## Qualification, provenance and remaining limitations\n\nTen focused CPU tests and48 independent CPU/CUDA/consumer cases passed before generation. Eighteen predetermined control replays across both tasks and all three control paths match historical output/counts exactly. New masks obey their optional quota plus mandatory overlap; invalid-statistics fallback is counted separately. Full refresh always has zero consumer sparsity. No thresholds, count-target tuning, or accuracy-directed choices were used.\n\n'
     text+='Official canonical scoring and a fresh-process official rescore agree on all254 new requests. Sixteen new immutable shards are complete. Full source/model/input/scorer/runtime identities, joins, coverage, quotas, privacy and protected historical hashes are audited. Raw inputs, gold, token IDs and text remain private. Resource reservation and health/release receipts are linked in the worker handoff. This is a joint intervention and previously examined exploratory evaluation, with no claim to isolate either change, demonstrate general superiority/noninferiority, or infer speedup from sparsity.\n'
     (out/'README.md').write_text(text)
-    for name in ('summary.json','paired.json','accuracy_denoising_work.csv','consumer_work.csv','timing_summary.json'):
+    c.write(out/'summary.json',summary);c.write(out/'dense_and_overall_scope.json',scopes)
+    with (out/'dense_and_overall_scope.csv').open('x',newline='') as f:
+        writer=csv.DictWriter(f,fieldnames=list(scopes[0]));writer.writeheader();writer.writerows(scopes)
+    text+='\nThe overall denoising tile denominator is eligible GLOBAL plus mapped native LOCAL Q128/KV64 tiles; only GLOBAL tiles are skipped. GLOBAL values are D512 and LOCAL values D256, so this tile fraction is not a FLOP fraction. Dense prefill/commit GLOBAL/LOCAL tile counts and mandatory/optional GLOBAL accounting for every arm are in dense_and_overall_scope.csv. No skipped work is claimed for LOCAL, prefill or commit.\n'
+    (out/'README.md').write_text(text)
+    for name in ('paired.json','accuracy_denoising_work.csv','consumer_work.csv','timing_summary.json'):
         with (out/name).open('xb') as f:f.write((base/name).read_bytes())
     c.write(out/'final_complete.json',dict(status='complete_followup_report',
         source_sha256=c.sha(Path(__file__)),report_sha256=c.sha(out/'README.md'),
