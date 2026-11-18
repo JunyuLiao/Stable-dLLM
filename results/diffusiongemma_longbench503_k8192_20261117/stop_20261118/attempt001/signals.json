@@ -1,0 +1,48 @@
+{
+  "status": "verified_own_task_processes_signalled",
+  "signals": [
+    {
+      "pid": 961362,
+      "start_ticks": 118937146,
+      "script": "dg_longbench_monitor.py",
+      "signal": "SIGTERM",
+      "utc": "2026-11-18T15:43:08.514674+00:00"
+    },
+    {
+      "pid": 961773,
+      "start_ticks": 118946167,
+      "script": "dg_longbench_run_campaign.py",
+      "signal": "SIGTERM",
+      "utc": "2026-11-18T15:43:08.514762+00:00"
+    },
+    {
+      "pid": 966896,
+      "start_ticks": 119355991,
+      "script": "dg_longbench_pipeline.py",
+      "signal": "SIGTERM",
+      "utc": "2026-11-18T15:43:08.514838+00:00"
+    },
+    {
+      "pid": 974210,
+      "start_ticks": 119437530,
+      "script": "dg_longbench_document_completion.py",
+      "signal": "SIGTERM",
+      "utc": "2026-11-18T15:43:08.514909+00:00"
+    },
+    {
+      "pid": 1057473,
+      "start_ticks": 128712151,
+      "script": "dg_longbench_clean_watch_20261118.py",
+      "signal": "SIGTERM",
+      "utc": "2026-11-18T15:43:08.514973+00:00"
+    },
+    {
+      "pid": 1056604,
+      "start_ticks": 128689597,
+      "script": "dg_longbench_panel.py",
+      "signal": "SIGINT",
+      "utc": "2026-11-18T15:43:08.515065+00:00"
+    }
+  ],
+  "other_tasks_signalled": false
+}

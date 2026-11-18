@@ -1,0 +1,116 @@
+{
+  "status": "paused_explicit_user_request_resource_released",
+  "utc": "2026-11-18T15:44:58.211110+00:00",
+  "primary_root": "attempt002",
+  "source_freeze_commit": "a255497c",
+  "generation_source_commit": "f0b48064e9889e189646640773b973754ebf4cb5",
+  "protocol_sha256": "eaab869498a5c0767ba9bc00ed74b728238c07d4c93b78a4a08db436b7ea9b0b",
+  "execution_snapshot_receipt_sha256": "ed754a04dd44718ee170104667feb766a68a3a435124c57f076eff6842cea4e2",
+  "counts": {
+    "dense_full_native_fix51994": {
+      "audit": {
+        "saved_records": 503,
+        "complete_shards": 8
+      },
+      "clean": {
+        "saved_records": 63,
+        "complete_shards": 1
+      }
+    },
+    "dense_piecewise_native": {
+      "audit": {
+        "saved_records": 503,
+        "complete_shards": 8
+      },
+      "clean": {
+        "saved_records": 10,
+        "complete_shards": 0
+      }
+    },
+    "allkept_global_sparse_consumer": {
+      "audit": {
+        "saved_records": 503,
+        "complete_shards": 8
+      },
+      "clean": {
+        "saved_records": 0,
+        "complete_shards": 0
+      }
+    },
+    "mass_prefix_k8192_r4": {
+      "audit": {
+        "saved_records": 503,
+        "complete_shards": 8
+      },
+      "clean": {
+        "saved_records": 0,
+        "complete_shards": 0
+      }
+    },
+    "v2_cti_r4": {
+      "audit": {
+        "saved_records": 0,
+        "complete_shards": 0
+      },
+      "clean": {
+        "saved_records": 0,
+        "complete_shards": 0
+      }
+    },
+    "blasst_cti_r4": {
+      "audit": {
+        "saved_records": 0,
+        "complete_shards": 0
+      },
+      "clean": {
+        "saved_records": 0,
+        "complete_shards": 0
+      }
+    },
+    "v2_cti_length_r4": {
+      "audit": {
+        "saved_records": 0,
+        "complete_shards": 0
+      },
+      "clean": {
+        "saved_records": 0,
+        "complete_shards": 0
+      }
+    },
+    "v2_cti_cgate_r4": {
+      "audit": {
+        "saved_records": 0,
+        "complete_shards": 0
+      },
+      "clean": {
+        "saved_records": 0,
+        "complete_shards": 0
+      }
+    },
+    "cumulative_d512_r4": {
+      "audit": {
+        "saved_records": 0,
+        "complete_shards": 0
+      },
+      "clean": {
+        "saved_records": 0,
+        "complete_shards": 0
+      }
+    }
+  },
+  "complete_Stage_A_audit_requests": 2012,
+  "saved_clean_replays": 73,
+  "complete_clean_shards": 1,
+  "partial_clean_shard": "dense_piecewise_native/clean/shard001/attempt001",
+  "Stage_A_complete": false,
+  "reference_work_frozen": false,
+  "adaptive_calibration_started": false,
+  "adaptive_primary_requests": 0,
+  "official_supplemental_scoring_agreements": 2012,
+  "calibration_target_if_resumed": "full503 actual mass sparsity after required clean StageA completion; observed count91.1558457162%",
+  "no_clean_full_cohort_speedup_available": true,
+  "auto_resume_allowed": false,
+  "resumption_requires": "explicit user instruction, fresh reservation and new immutable continuation leaves; preserve interrupted timing attempt and exact new-runtime replay before joining",
+  "release_verification_sha256": "fdcea6d02f600edb5e26e52e7386548f45caa213a53ab0bb33a0443a9e4b17e0",
+  "shard_manifest_sha256": "0ad221741e670def174628e121e7406af45a2a9ce858dbd10b7518c7a600f54e"
+}
