@@ -1,0 +1,91 @@
+{
+  "scorer": {
+    "metrics_sha256": "6740467c17b8dc06b6b30f4f97e54ce8de81db0dd879f1538d0b6b5727f4bd5f",
+    "revision": "c3f5e3b4f87f97e048793bb510a3a6b19a46bf3a"
+  },
+  "seed": 42,
+  "split_overlap": 0,
+  "splits": {
+    "calibration": {
+      "archive_sha256": "b17225706ea86acb5727c592bd7959c22542cd2bb6b8c4827d40cb20109d7138",
+      "official_output_budgets": [
+        30,
+        32,
+        50,
+        120,
+        128
+      ],
+      "per_task": {
+        "cwe": 2,
+        "fwe": 2,
+        "niah_multikey_1": 2,
+        "niah_multikey_2": 2,
+        "niah_multikey_3": 2,
+        "niah_multiquery": 2,
+        "niah_multivalue": 2,
+        "niah_single_1": 2,
+        "niah_single_2": 2,
+        "niah_single_3": 2,
+        "qa_1": 2,
+        "qa_2": 2,
+        "vt": 2
+      },
+      "rows": 26,
+      "runner_index_sha256": "f499f9aee653a41e18c379e00800532e146323cffc6d9e3cf15ee91b0bdafc34"
+    },
+    "development": {
+      "archive_sha256": "91a5be09bcca281f79a50fb355901fedeb14ab5a57abcb0f5cbc514a32487783",
+      "official_output_budgets": [
+        30,
+        32,
+        50,
+        120,
+        128
+      ],
+      "per_task": {
+        "cwe": 1,
+        "fwe": 1,
+        "niah_multikey_1": 1,
+        "niah_multikey_2": 1,
+        "niah_multikey_3": 1,
+        "niah_multiquery": 1,
+        "niah_multivalue": 1,
+        "niah_single_1": 1,
+        "niah_single_2": 1,
+        "niah_single_3": 1,
+        "qa_1": 1,
+        "qa_2": 1,
+        "vt": 1
+      },
+      "rows": 13,
+      "runner_index_sha256": "c9f72cf0c17b01499d5f130e523bbf80788565a4b778f27f5bb31a31e6e0cb20"
+    },
+    "final": {
+      "archive_sha256": "c0d87ef6f81e07d04e13b34ab723a8680ac4965e650ed298c6bb0f839ef7cbfb",
+      "official_output_budgets": [
+        30,
+        32,
+        50,
+        120,
+        128
+      ],
+      "per_task": {
+        "cwe": 10,
+        "fwe": 10,
+        "niah_multikey_1": 10,
+        "niah_multikey_2": 10,
+        "niah_multikey_3": 10,
+        "niah_multiquery": 10,
+        "niah_multivalue": 10,
+        "niah_single_1": 10,
+        "niah_single_2": 10,
+        "niah_single_3": 10,
+        "qa_1": 10,
+        "qa_2": 10,
+        "vt": 10
+      },
+      "rows": 130,
+      "runner_index_sha256": "8c3ae4d0e00b46d24def95e3e6bee8f0de2e619b0367a6ab9df67d1cd0476798"
+    }
+  }
+}
