@@ -52,9 +52,13 @@ def stats(values):
     return {"mean": float(a.mean()), "median": float(np.median(a)), "p90": float(np.percentile(a, 90))}
 
 
-def grade(metric, prediction, answers):
-    processed = re.sub(r"[\x00-\x1f]", "\n", prediction.strip()).strip()
-    return metric([processed], [answers])
+def processed(prediction):
+    return re.sub(r"[\x00-\x1f]", "\n", prediction.strip()).strip()
+
+
+def item_credit(task_base, text, answers):
+    matches = [answer.lower() in text.lower() for answer in answers]
+    return 100 * (any(matches) if task_base == "qa" else mean(matches))
 
 
 def review(root, out, reference_only):
@@ -76,7 +80,7 @@ def review(root, out, reference_only):
         hashes.update(ha | hc | hr)
         data = defaultdict(list)
         total, spans, span_calls, alloc = Counter(), Counter(), Counter(), defaultdict(Counter)
-        scores = defaultdict(list)
+        task_rows = defaultdict(list)
         for entry in ids:
             key = entry["id"]
             a, c, g = audit[key], clean[key], raw[key]
@@ -106,9 +110,13 @@ def review(root, out, reference_only):
             decoded = tokenizer.decode(tokens, skip_special_tokens=False)
             independent = re.split(r"<turn\|>|<\|endoftext\|>|<eos>", decoded, maxsplit=1)[0]
             metric = metrics[entry["task_base"]]["metric_fn"]
-            s = grade(metric, independent, entry["outputs"])
-            require(s == grade(metric, g["prediction"], entry["outputs"]), f"{arm} token-decode scoring mismatch {key}")
-            scores[entry["task"]].append(s)
+            text = processed(independent)
+            answers = entry["outputs"]
+            s = item_credit(entry["task_base"], text, answers)
+            require(s == item_credit(entry["task_base"], processed(g["prediction"]), answers),
+                    f"{arm} token-decode scoring mismatch {key}")
+            require(abs(metric([text],[answers]) - s) < .005001, "per-item official scoring mismatch")
+            task_rows[entry["task"]].append((entry["task_base"],text,answers))
             for field,value in {"score": s, "W": c["clean_seconds"], "N": count["N"], "C": count["C"],
                                 "T": a["T"], "N_per_C": count["N"]/count["C"], "S_audit": a["S_seconds"],
                                 "sparsity": 1-count["global_kept"]/count["global_eligible"]}.items():
@@ -123,7 +131,11 @@ def review(root, out, reference_only):
         physical = total["global_eligible"]
         skips = physical - total["global_kept"]
         all_tiles = physical + total["local_eligible"] + sum(total[f"{p}_{s}_eligible"] for p in ("prefill","commit") for s in ("global","local"))
-        sums[arm] = dict(official_score=mean(map(mean,scores.values())), per_task={k:mean(v) for k,v in scores.items()},
+        per_task = {}
+        for task, samples in task_rows.items():
+            bases, texts, refs = zip(*samples)
+            per_task[task] = metrics[bases[0]]["metric_fn"](texts,refs)
+        sums[arm] = dict(official_score=mean(per_task.values()), per_task=per_task,
                          request_statistics={k:stats(v) for k,v in data.items()}, counts=total, allocation=alloc,
                          pooled_global_sparsity=skips/physical, pooled_overall_sparsity=skips/all_tiles,
                          overall_tile_opportunities=all_tiles, output_cap_requests=sum(data["output_cap"]),
@@ -147,7 +159,7 @@ def review(root, out, reference_only):
                 score_gains=int((score>0).sum()),score_losses=int((score<0).sum()))
     out.mkdir(parents=True,exist_ok=False)
     write(out/"analysis.json",dict(arms=sums, pairs=pairs, sources=hashes, scorer=scorer, primary_requests=130*len(arms),
-                                  uncertainty="10000 paired within-task bootstrap draws, seed42, unadjusted"))
+                                  uncertainty="10000 paired within-task bootstrap draws of unrounded item credits, seed42, unadjusted; official point scores round within each task"))
     table = ["| Arm | Score / 100 | GLOBAL skipped | N / request | N / canvas | T / request | Mean W (s) | p90 W (s) |",
              "|---|---:|---:|---:|---:|---:|---:|---:|"]
     for arm, item in sums.items():

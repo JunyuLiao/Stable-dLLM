@@ -104,12 +104,19 @@ def score(split, predictions, output):
         seen.add(key)
         r = rows[key]
         prediction = re.sub(r"[\x00-\x1f]", "\n", item["prediction"].strip()).strip()
-        value = metrics[r["task_base"]]["metric_fn"]([prediction], [r["outputs"]])
-        by_task[r["task"]].append(value)
+        by_task[r["task"]].append((r["task_base"], prediction, r["outputs"]))
     if seen != set(rows):
         raise ValueError("Incomplete prediction coverage")
-    per_task = {t: mean(scores) for t, scores in by_task.items()}
+    per_task, historical = {}, {}
+    for task, values in by_task.items():
+        bases, predictions_for_task, references = zip(*values)
+        if len(set(bases)) != 1:
+            raise ValueError(f"Mixed metrics for {task}")
+        metric = metrics[bases[0]]["metric_fn"]
+        per_task[task] = metric(predictions_for_task, references)
+        historical[task] = mean(metric([p], [r]) for p,r in zip(predictions_for_task, references))
     write(output, dict(n=len(seen), score_out_of_100=mean(per_task.values()), per_task=per_task,
+                       historical_singleton_rounded_macro=mean(historical.values()),
                        scorer=identity, prediction_file_sha256=digest(predictions.read_bytes())))
 
 
