@@ -1,0 +1,46 @@
+{
+  "C": 2,
+  "FA4_events": 240,
+  "N": 5,
+  "arm": "dense_full_fix51994",
+  "clean_W_ms": 218.6508181039244,
+  "commits": 1,
+  "denoising_global_kernel_fraction_of_clean_W_bounds": [
+    0.015117496603323585,
+    0.017402921393101817
+  ],
+  "denoising_global_kernel_sum_ms_bounds": [
+    3.305453,
+    3.805163
+  ],
+  "global_fa4_us_per_forward_in_trace_order": [
+    1208.216,
+    3223.312,
+    653.949,
+    655.612,
+    651.548,
+    654.459,
+    1151.258,
+    689.885
+  ],
+  "kind": "development, one request, matched clean denominator from a separate replay",
+  "local_fa4_us_per_forward_in_trace_order": [
+    2469.109,
+    2983.984,
+    1163.549,
+    1166.263,
+    1170.144,
+    1167.29,
+    1182.523,
+    1214.077
+  ],
+  "mapped_layers_per_forward": {
+    "global": 5,
+    "local": 25
+  },
+  "method": "Both prefill groups use eager FA4 kernels; remaining groups use the captured graph. Bound over all placements of the observed commit. CUDA event durations are profiled kernel time; comparison uses independent clean W. Excludes module overhead, routing, trajectory effects and other layers.",
+  "prefill_forwards": 2,
+  "primary_requests": 0,
+  "qualification": "attempt002",
+  "trace_sha256": "9711fb506def5094371e1b8c720066c68a14b9d45a490280aab8442e736c73c4"
+}

@@ -1,0 +1,47 @@
+{
+  "arms": {
+    "allkept_fa4": {
+      "leaves": {
+        "panels/allkept_fa4/audit/shard001/attempt001": "b25e79938db561ce99487a1aca700267c01bd54afdd56fc472b5efe011544a28",
+        "panels/allkept_fa4/audit/shard002/attempt001": "2707b77ff47f43acd4360a38d02f3395a50482c338d3aeed466e9af24510d719",
+        "panels/allkept_fa4/clean/shard001/attempt001": "b62e38c37eb75d28d5eed01cf778757bee43887f3c61d43d336357ed041ff17e",
+        "panels/allkept_fa4/clean/shard002/attempt001": "46db5cff44ca237dad0312d89053446142dbf75aa11420fb988a96e51fa7399f"
+      },
+      "requests": 130,
+      "score_sha256": "900e2fcd7023f1b53d5107ab8bd775ca33527ce87efa0c3806d672fd146a08f9"
+    },
+    "dense_full_fix51994": {
+      "leaves": {
+        "panels/dense_full_fix51994/audit/shard001/attempt001": "1cd4f9a88905227019c05d33228383758c0557663fb2421d4ea284684e8583c6",
+        "panels/dense_full_fix51994/audit/shard002/attempt001": "9afb9829c450c23f86e3bf5614c128a886a18e82f1381adef9c5edd282d2a6c9",
+        "panels/dense_full_fix51994/clean/shard001/attempt001": "62a958476885ba63deec9b009268205cc25b63ce7c7c073a0c92ffd7992412ed",
+        "panels/dense_full_fix51994/clean/shard002/attempt001": "8927afe964f1172fab36e4ec563a0da0c0a23c7141b88368f2e7c91fe57da7e2"
+      },
+      "requests": 130,
+      "score_sha256": "e587fd74ca424b1046534b013b4f1ce6471261721ae86807a7cb26607428d705"
+    },
+    "dense_piecewise": {
+      "leaves": {
+        "panels/dense_piecewise/audit/shard001/attempt001": "9d97088a332dc4416e958fbfbf80a25de4f4e1011e1a2b8bbedd2a62d1a6d4d1",
+        "panels/dense_piecewise/audit/shard002/attempt001": "2533a82862cbf77eec729a9879b0cb2b1d4c0597a5aa3fe3d866f74f1aef95b3",
+        "panels/dense_piecewise/clean/shard001/attempt001": "9e8db0a890ea55f980077203db58da62a2be1ecfda053448ff38e7a0dd3c6f64",
+        "panels/dense_piecewise/clean/shard002/attempt001": "fa26fd517b83dcf8853ee12a9c180f29bc1960d1da89d0faa742d15e1cf74c2c"
+      },
+      "requests": 130,
+      "score_sha256": "e587fd74ca424b1046534b013b4f1ce6471261721ae86807a7cb26607428d705"
+    },
+    "mass_keep30_global_r4": {
+      "leaves": {
+        "panels/mass_keep30_global_r4/audit/shard001/attempt001": "2c708f03234e7ebecf7566f041ddc72c771ca0447066e453ca725a349c3c5bb4",
+        "panels/mass_keep30_global_r4/audit/shard002/attempt001": "25c9aa18e76797a4c770c29f520d929b5d442e1a5747cc3184aef6101b3090a6",
+        "panels/mass_keep30_global_r4/clean/shard001/attempt001": "2cca6eefdb8fbf654fbbaf23b217f462ebdc81cbd85569b326d79acd05114c9f",
+        "panels/mass_keep30_global_r4/clean/shard002/attempt001": "6516c30d37d7aa728383033f6a375515db6a38445c4af0318e7e898558d79853"
+      },
+      "requests": 130,
+      "score_sha256": "be512a256326b8b36ccc370796a0ad27cc90d3a29e16309b4bcda878ef6755d7"
+    }
+  },
+  "independent_review_sha256": "8c52f79c682107fb57fe24fe9e089ca792cb3d99303f9dc3efd9b5d7d0f5667a",
+  "requests": 520,
+  "status": "complete_scored_audited_clean_timing"
+}

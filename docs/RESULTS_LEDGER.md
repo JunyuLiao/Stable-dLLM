@@ -3310,3 +3310,27 @@ privacy/fairness/historyaudits pass;17checkpoint hashes,5326protectedfiles
 unchanged. H100releaseverified. Evidence:results/diffusiongemma_mass_k960_20261117/
 attempt001/final_report/attempt001/README.md,worker_handoff.json,final_complete.json,
 publication/attempt002/manifest.json andpublication_audit/attempt002/audit.json.
+
+## 2026-11-20 (Hong Kong) — DiffusionGemma RULER4K130 GLOBAL-only panel complete
+
+Same 130 prompts, seed 42, 13 official tasks. Corrected native FULL and
+PIECEWISE matched 130/130 output hashes. All-kept paged FA4 matched FULL
+77/130. All arms passed independent scoring and audit/clean parity.
+The mass reference's actual pooled GLOBAL sparsity (69.54828%) bound the
+independent count-only calibrations on 26 separate prompts. Sparse arms
+used Q128×KV64 maps refreshed every four calls per canvas.
+
+| Arm | Official score / 100 | GLOBAL sparsity | Clean mean W (ms) | Denoising calls |
+|---|---:|---:|---:|---:|
+| Corrected native FULL | 90.00 | 0% | 217.52 | 657 |
+| Native PIECEWISE | 90.00 | 0% | 244.83 | 657 |
+| All-kept paged FA4 | 88.97 | 0% | 259.39 | 674 |
+| Exact mass ranking | 89.67 | 69.55% | 263.70 | 715 |
+| BLASST-CTI | 88.90 | 69.29% | 263.24 | 719 |
+| Gaussian32 V2-CTI | 88.64 | 68.83% | 262.93 | 685 |
+| Cumulative D512 | 88.21 | 69.66% | 280.71 | 686 |
+
+Source `3374d8a2`. 910 primary and 910 clean requests. Neither value-aware
+arm gained score over the sparse baselines. H100 release verified.
+[Report](../results/diffusiongemma_ruler4k130_global70_20261120/attempt001/final_report_attempt001/README.md) ·
+[Completion receipt](../results/diffusiongemma_ruler4k130_global70_20261120/attempt001/final_report_attempt001/final_complete.json).

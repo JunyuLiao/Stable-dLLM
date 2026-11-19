@@ -4871,3 +4871,18 @@ results/diffusiongemma_fresh_methods_20261113/attempt004/.
 - Current-MPSAIME29seed42cleanmedianK96013.515614s,N483,C33,T8192;nativeFULL9.418015,N460;all-kept13.715948,N508;half-mass17.465837,N641;K192014.106740,N515. Eachwarm2/timed3,exactoutput/N/C/T/work andzero timedcapture/JIT. Distinct native trajectories,onefixedquestion,no full-cohort speedup claim.
 - Independentofficialscore90/90agrees;8shards,10CPU/72independentCPU-CUDA/consumerchecks,9historicalreplays,5timingcells pass. Allsource/model/input/scorer/shard/budget/privacy/fairness/historyaudits pass,17checkpoint hashes and5326protectedfiles unchanged. No new failedworkers. Portable105sanitizedartifacts,zero pathredactions,independent exportaudit pass.
 - H100released afterreport/audits:DEFAULT,0MiB,0computeprocesses,ECC0,UUIDlockavailable,MPS/keeperexited;3151.351550sexclusiveallocation,notGPUbusytime. Reportfinal_report/attempt001/README.md andworker_handoff.json undernewroot;oldcompletedresults/failedattempts/stoppedscopes andconcurrentLongBenchworkpreserved.
+
+## 2026-11-20 (Hong Kong) — RULER4K GLOBAL-only value selector result
+
+At comparable pooled GLOBAL sparsity, exact mass ranking had the highest
+observed sparse score (89.67). V2-CTI reached 88.64 and used 685 denoising
+calls against mass's 715 and BLASST-CTI's 719, with comparable clean request
+latency across those three arms. Cumulative D512 scored 88.21. Its complete
+refresh averaged 2.507 ms per GLOBAL attention module, versus 0.943 ms for V2.
+The single-seed paired score intervals against both sparse controls include
+zero for both value methods. Record this as a completed limit of current
+GLOBAL-only R4 routing on RULER4K. A copy-reduced FA4 probe passed exact
+native V2 parity but left request latency effectively flat. Static-buffer
+graph replay reduced dispatch time only in the synthetic probe.
+
+[Complete experiment and evidence](../results/diffusiongemma_ruler4k130_global70_20261120/attempt001/final_report_attempt001/README.md).

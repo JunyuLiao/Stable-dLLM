@@ -1,3 +1,22 @@
+## 2026-11-20 (Hong Kong) — RULER4K130 GLOBAL-only completed
+
+Verified execution commit `3374d8a2`. Seven arms completed all 910 primary
+requests and 910 clean replays at seed 42. Official score / mean clean request
+latency in ms: corrected FULL 90.00 / 217.52, PIECEWISE 90.00 / 244.83,
+all-kept 88.97 / 259.39, mass ranking 89.67 / 263.70, BLASST-CTI 88.90 /
+263.24, V2-CTI 88.64 / 262.93, cumulative D512 88.21 / 280.71.
+The four sparse arms skipped 68.83–69.66% of GLOBAL consumer tiles.
+V2 used fewer denoising calls than the sparse baselines. Neither value-aware
+arm showed higher score than exact mass ranking or BLASST-CTI.
+
+Done: independent token rescoring, full source/threshold/work/clean audit,
+synthetic overhead probes and 13-prompt native V2 copy-reduction replay.
+Native buffer reuse moved mean request-median latency from 245.85 to 245.89
+ms with exact support/output/trajectory parity. GPU released in DEFAULT
+mode with zero clients, 0 MiB and zero uncorrected ECC errors. Running: none.
+Use the report for paired intervals, workload limits and phase accounting.
+[Completed record](results/diffusiongemma_ruler4k130_global70_20261120/attempt001/final_report_attempt001/README.md).
+
 ## 2026-11-17 — AIME K960 mass ranking COMPLETE; H100 released
 
 Source9fc261e7,protocol942aa35c,new immutable root
