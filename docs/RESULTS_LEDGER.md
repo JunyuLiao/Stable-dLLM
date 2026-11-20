@@ -1,5 +1,28 @@
 # Results ledger (verified results only)
 
+## LLaDA2.2-mini RULER4K130 value-aware near 96% denoising sparsity — 2026-11-20
+
+Execution source `3dde0f92`. Verified 1,040 native scored requests and 1,040
+clean replays on 130 previously examined prompts. Seed 42, one H100, all 20
+denoising layers, dense prefill and commit, shared four-call support reuse.
+
+| Arm | RULER / 100 | Pooled denoising skip | Mean seconds |
+|---|---:|---:|---:|
+| Dense Flash SDPA | 81.24 | 0.00% | 2.142 |
+| All-kept sparse FA4 | 81.63 | 0.00% | 2.176 |
+| Mass ranking | 66.71 | 95.50% | 2.428 |
+| BLASST-CTI | 79.64 | 95.59% | 2.150 |
+| V2-CTI | 81.45 | 95.15% | 2.204 |
+| Cumulative D128 | 77.32 | 95.33% | 2.380 |
+| C-gate V2-CTI | 79.78 | 95.57% | 2.212 |
+| Confidence V2-CTI | 79.37 | 95.67% | 2.242 |
+
+V2 exceeded mass by 14.74 points [10.38, 19.27] with mean request latency
+ratio 0.908 [0.871, 0.943]. All value-aware comparisons with BLASST-CTI
+include zero score difference. The H100 was released to its prior mode.
+[Report](../results/llada22_ruler4k130_value_s96_20261120/attempt001/publication/attempt001/README.md) ·
+[Verification](../results/llada22_ruler4k130_value_s96_20261120/attempt001/publication/attempt001/verification.json).
+
 ## LLaDA2.2-mini RULER4K130 high-sparsity baseline sweep — 2026-11-20
 
 780 verified requests on the same 130 prompts at seed 42, with all 20 native

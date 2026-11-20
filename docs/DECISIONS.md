@@ -1,5 +1,19 @@
 # Decisions and negative results (chronological)
 
+## 2026-11-20 — Compare value-aware and query-weighted selectors near 96% on LLaDA
+
+- Freeze 95.495805% measured denoising tile sparsity from the preceding
+  mass panel. Independently count-calibrate V2-CTI, cumulative D128,
+  native C-gate V2-CTI and prior-confidence V2-CTI. Rerun all four controls
+  for clean timing and verify their historical work and token hashes.
+- All value-aware arms beat mass ranking on the paired official score.
+  V2-CTI and the two query-weighted arms also had lower mean request time
+  than mass, with all three latency intervals below parity. No value-aware
+  score interval shows a clear gain over BLASST-CTI. The query-weighted arms
+  were 0.42 and 0.52 sparsity points sparser than unweighted V2-CTI. Their
+  lower point scores do not isolate the effect of row identity.
+  [Verified report](../results/llada22_ruler4k130_value_s96_20261120/attempt001/publication/attempt001/README.md).
+
 ## 2026-11-20 — Find shared high-sparsity accuracy degradation on LLaDA RULER4K130
 
 - Use a drop of at least 5.0 points versus the same-path all-kept sparse

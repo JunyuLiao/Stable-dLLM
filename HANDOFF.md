@@ -1,3 +1,17 @@
+## 2026-11-20 13:59 UTC — LLaDA RULER4K130 value-aware panel complete
+
+Frozen execution source `3dde0f92`. Verified 1,040 scored requests and 1,040
+clean replays. Fresh dense, all-kept, mass and BLASST controls replayed
+historical outputs, calls and work. V2-CTI at 95.15% scored 81.45 and ran
+at 2.204 s. It gained 14.74 points over mass with a mean W ratio of 0.908.
+Against BLASST-CTI the gain was 1.81 points with paired 95% interval
+[-0.69, +4.64]. C-gate and confidence variants scored 79.78 and 79.37 at
+95.57% and 95.67%, respectively. Both score intervals against BLASST
+include zero. Cumulative D128 scored 77.32 at 95.33%. No active worker.
+H100 released in Default mode with zero clients, memory use and ECC errors.
+[Report](results/llada22_ruler4k130_value_s96_20261120/attempt001/publication/attempt001/README.md) ·
+[Protocol](results/llada22_ruler4k130_value_s96_20261120/attempt001/protocol.json).
+
 ## 2026-11-20 10:49 UTC — LLaDA2.2-mini high-sparsity baseline sweep complete
 
 Execution source `9a5015a5`. The user selected a five-point accuracy loss

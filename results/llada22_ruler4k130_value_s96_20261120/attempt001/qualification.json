@@ -1,0 +1,246 @@
+{
+  "checks": [
+    {
+      "arm": "dense_flash",
+      "task": "niah_single_1",
+      "support_differences": 0,
+      "observed_calls": 0,
+      "eligible": 179840,
+      "kept": 179840,
+      "compiled": {
+        "triton": 0,
+        "cute": 0,
+        "capture": 0
+      }
+    },
+    {
+      "arm": "allkept_fa4",
+      "task": "niah_single_1",
+      "support_differences": 0,
+      "observed_calls": 0,
+      "eligible": 200000,
+      "kept": 200000,
+      "compiled": {
+        "triton": 0,
+        "cute": 0,
+        "capture": 0
+      }
+    },
+    {
+      "arm": "v2_cti_r4",
+      "task": "niah_single_1",
+      "support_differences": 0,
+      "observed_calls": 0,
+      "eligible": 179840,
+      "kept": 7599,
+      "compiled": {
+        "triton": 0,
+        "cute": 0,
+        "capture": 0
+      }
+    },
+    {
+      "arm": "cumulative_d128_r4",
+      "task": "niah_single_1",
+      "support_differences": 0,
+      "observed_calls": 0,
+      "eligible": 199040,
+      "kept": 6357,
+      "compiled": {
+        "triton": 0,
+        "cute": 0,
+        "capture": 0
+      }
+    },
+    {
+      "arm": "cgate_v2_cti_r4",
+      "task": "niah_single_1",
+      "support_differences": 0,
+      "observed_calls": 9,
+      "eligible": 179840,
+      "kept": 7755,
+      "compiled": {
+        "triton": 0,
+        "cute": 0,
+        "capture": 0
+      }
+    },
+    {
+      "arm": "confidence_v2_cti_r4",
+      "task": "niah_single_1",
+      "support_differences": 0,
+      "observed_calls": 10,
+      "eligible": 200000,
+      "kept": 9232,
+      "compiled": {
+        "triton": 0,
+        "cute": 0,
+        "capture": 0
+      }
+    },
+    {
+      "arm": "dense_flash",
+      "task": "cwe",
+      "support_differences": 0,
+      "observed_calls": 0,
+      "eligible": 878080,
+      "kept": 878080,
+      "compiled": {
+        "triton": 0,
+        "cute": 0,
+        "capture": 0
+      }
+    },
+    {
+      "arm": "allkept_fa4",
+      "task": "cwe",
+      "support_differences": 0,
+      "observed_calls": 0,
+      "eligible": 1296640,
+      "kept": 1296640,
+      "compiled": {
+        "triton": 0,
+        "cute": 0,
+        "capture": 0
+      }
+    },
+    {
+      "arm": "v2_cti_r4",
+      "task": "cwe",
+      "support_differences": 0,
+      "observed_calls": 0,
+      "eligible": 795200,
+      "kept": 37960,
+      "compiled": {
+        "triton": 0,
+        "cute": 0,
+        "capture": 0
+      }
+    },
+    {
+      "arm": "cumulative_d128_r4",
+      "task": "cwe",
+      "support_differences": 0,
+      "observed_calls": 0,
+      "eligible": 352000,
+      "kept": 14691,
+      "compiled": {
+        "triton": 0,
+        "cute": 0,
+        "capture": 0
+      }
+    },
+    {
+      "arm": "cgate_v2_cti_r4",
+      "task": "cwe",
+      "support_differences": 0,
+      "observed_calls": 37,
+      "eligible": 773440,
+      "kept": 35893,
+      "compiled": {
+        "triton": 0,
+        "cute": 0,
+        "capture": 0
+      }
+    },
+    {
+      "arm": "confidence_v2_cti_r4",
+      "task": "cwe",
+      "support_differences": 0,
+      "observed_calls": 30,
+      "eligible": 625600,
+      "kept": 32667,
+      "compiled": {
+        "triton": 0,
+        "cute": 0,
+        "capture": 0
+      }
+    },
+    {
+      "arm": "dense_flash",
+      "task": "qa_1",
+      "support_differences": 0,
+      "observed_calls": 0,
+      "eligible": 148800,
+      "kept": 148800,
+      "compiled": {
+        "triton": 0,
+        "cute": 0,
+        "capture": 0
+      }
+    },
+    {
+      "arm": "allkept_fa4",
+      "task": "qa_1",
+      "support_differences": 0,
+      "observed_calls": 0,
+      "eligible": 127680,
+      "kept": 127680,
+      "compiled": {
+        "triton": 0,
+        "cute": 0,
+        "capture": 0
+      }
+    },
+    {
+      "arm": "v2_cti_r4",
+      "task": "qa_1",
+      "support_differences": 0,
+      "observed_calls": 0,
+      "eligible": 127360,
+      "kept": 5098,
+      "compiled": {
+        "triton": 0,
+        "cute": 0,
+        "capture": 0
+      }
+    },
+    {
+      "arm": "cumulative_d128_r4",
+      "task": "qa_1",
+      "support_differences": 0,
+      "observed_calls": 0,
+      "eligible": 106240,
+      "kept": 4119,
+      "compiled": {
+        "triton": 0,
+        "cute": 0,
+        "capture": 0
+      }
+    },
+    {
+      "arm": "cgate_v2_cti_r4",
+      "task": "qa_1",
+      "support_differences": 0,
+      "observed_calls": 5,
+      "eligible": 106240,
+      "kept": 4442,
+      "compiled": {
+        "triton": 0,
+        "cute": 0,
+        "capture": 0
+      }
+    },
+    {
+      "arm": "confidence_v2_cti_r4",
+      "task": "qa_1",
+      "support_differences": 0,
+      "observed_calls": 6,
+      "eligible": 127360,
+      "kept": 5956,
+      "compiled": {
+        "triton": 0,
+        "cute": 0,
+        "capture": 0
+      }
+    }
+  ],
+  "observer": {
+    "original_sha256": "1863ca2aa4cb4acccb2f309e46975031d1ed044b321cc2f45402a33a433206bc",
+    "observed_ast_sha256": "30b2d3a24ea3150080bb94b89438aef2364b0d0e95f18f9bcc19d8e0578c00b8",
+    "callbacks": 2,
+    "stripped_ast_identical": true
+  },
+  "n": 18,
+  "protocol_sha256": "277387c0c469f2822651377078d12d333d842ffeb9d523df14f755e686d2135d"
+}
