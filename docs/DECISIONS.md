@@ -1,5 +1,19 @@
 # Decisions and negative results (chronological)
 
+## 2026-11-20 — Transfer RULER4K130 at 70% to LLaDA2.2-mini
+
+- Compare native Flash SDPA, dense and all-kept FA4, exact top-30%-keep mass,
+  BLASST-CTI, Gaussian32 V2-CTI and cumulative D128 across all 20 denoising
+  layers. Native prefill/commit stay dense. Freeze the measured mass rate
+  before separate count-only calibrations. Use the prior 130 prompts and
+  official caps, with held-out development and calibration splits.
+- The pinned native sampler preserves model-specific block32, editing,
+  anti-loop and stop behavior. Refresh arms use four-call support reuse after
+  each block or edit reset. The new kernels use only the 32 live query rows.
+  The threshold selector checks matched their same-state reference supports
+  on 39 development requests. Primary execution is source-bound at
+  `edd2be14`. See [the protocol](../results/llada22_ruler4k130_s70_20261120/attempt001/protocol.json).
+
 ## 2026-11-07 — Completed BLASST/CTI/C-gate follow-up conclusions
 
 - All18variant panels3261requests and approved180fresh TraDo AIME controls

@@ -1,3 +1,21 @@
+## 2026-11-20 08:01 UTC — LLaDA2.2-mini RULER4K130 primary started
+
+Verified execution commit `edd2be14`. The all-20-layer denoising study uses
+the same archived 130 prompts as the DiffusionGemma RULER4K130 panel, with
+LLaDA retokenization, official task caps, seed 42 and the pinned native sampler.
+The final split is separate from 13 development and 26 calibration prompts.
+
+Done: 91 development audit/clean pairs, 13 original native-forward replay
+checks and 39 same-state selector comparisons with identical support.
+Optimized discovery passed at the qualification points. The primary protocol
+is frozen and Stage A is running on the campaign's single reserved H100.
+Next: complete the dense Flash SDPA, dense FA4, all-kept FA4 and mass panels,
+bind measured mass work, calibrate BLASST-CTI, V2-CTI and cumulative D128 by
+counts, and verify official scores and synchronized replay timing. Publication
+and GPU release follow the complete run and final verification.
+[Protocol](results/llada22_ruler4k130_s70_20261120/attempt001/protocol.json) ·
+[Qualification](results/llada22_ruler4k130_s70_20261120/qualification/attempt003/final_complete.json).
+
 ## 2026-11-20 (Hong Kong) — RULER4K130 GLOBAL-only completed
 
 Verified execution commit `3374d8a2`. Seven arms completed all 910 primary
