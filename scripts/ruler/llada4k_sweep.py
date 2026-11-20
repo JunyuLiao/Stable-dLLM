@@ -24,7 +24,7 @@ PRIOR = base.STUDY / "attempt001"
 LEASE = STUDY / "reservation/attempt001"
 MASS = "mass_sweep_r4"
 BLASST = rt.BLASST
-CLEAR_DROP = 2.0
+CLEAR_DROP = 5.0
 CAL_TOL = .005
 MATCH_TOL = .010
 CAL_LIMIT = 9
@@ -67,10 +67,11 @@ def configure(a):
 
 
 def source_paths():
-    return base.source_paths() | {str(p.relative_to(ROOT)):sha(p) for p in (Path(__file__), STUDY/"README.md")}
+    return base.source_paths() | {str(p.relative_to(ROOT)):sha(p) for p in
+                                  (Path(__file__), STUDY/"README.md", STUDY/"FIVE_POINT_CRITERION.md")}
 
 
-def freeze(out):
+def freeze(out, first_attempt=None):
     prior = read(PRIOR/"protocol.json")
     assert base.identity() == prior["environment"]
     assert base.source_paths() == prior["sources"]
@@ -81,6 +82,18 @@ def freeze(out):
     for path,value in sources.items():
         if "/private/" not in path:
             assert digest(subprocess.check_output(["git","show",f"{commit}:{path}"])) == value, path
+    inherited = None
+    if first_attempt is not None:
+        before = read(first_attempt/"protocol.json")
+        assert before["source_commit"].startswith("d41f94dc")
+        assert before["environment"]==prior["environment"] and before["lease_sha256"]==sha(LEASE/"lease.json")
+        assert before["data"]==prior["data"] and before["input_receipt_sha256"]==prior["input_receipt_sha256"]
+        assert before["sampler"]==prior["sampler"] and before["model_scope"]==prior["model_scope"]
+        status = read(first_attempt/"superseded_policy.json")
+        assert status["status"]=="superseded" and status["complete_target"]==95
+        stage = first_attempt/"target_095p000"
+        inherited = dict(stage=str(stage.relative_to(ROOT)),stage_sha256=sha(stage/"final_complete.json"),
+                         old_protocol_sha256=sha(first_attempt/"protocol.json"))
     out.mkdir(parents=True, exist_ok=False)
     write(out/"protocol.json",dict(status="frozen",source_commit=commit,sources=sources,
           prior_protocol_sha256=sha(PRIOR/"protocol.json"), prior_report_sha256=sha(PRIOR/"final_review/summary.json"),
@@ -90,6 +103,7 @@ def freeze(out):
           cohort_requests=130, calibration_requests_per_candidate=26, clean_timing=False,
           calibration_tolerance=CAL_TOL, calibration_new_candidates_per_level=CAL_LIMIT,
           final_match_tolerance=MATCH_TOL, clear_drop_points=CLEAR_DROP,
+          clear_drop_uses_confidence_interval=False,inherited_initial_stage=inherited,
           plan=dict(initial=95,lower=85,upper=98,maximum="mandatory only",refinement_limit=REFINE_LIMIT,
                     refinement_width_points=REFINE_WIDTH),score_interval=dict(draws=10000,seed=42,stratified=True)))
 
@@ -245,11 +259,14 @@ class Scorer:
 
     def compare(self, current, reference):
         delta = current[1] - reference[1]
-        points = current[0]["score"]-reference[0]["score"]
+        a,b = current[0]["tasks"],reference[0]["tasks"]
+        # Official task scores have two decimals. Compare in exact units
+        # so a difference of exactly five points passes the cutoff.
+        points = sum(round(a[k]*100)-round(b[k]*100) for k in a)/(100*len(a))
         interval = np.percentile(delta[self.reps].mean(1),[2.5,97.5]).tolist()
         return dict(points=points, ci95=interval,
                     losses=int((delta<0).sum()),gains=int((delta>0).sum()),
-                    clear_drop=bool(points<=-CLEAR_DROP and interval[1]<0))
+                    clear_drop=bool(points<=-CLEAR_DROP))
 
 
 def candidate(known, target):
@@ -302,6 +319,28 @@ def calibrate(root,h,a,data,seen,mandatory=False):
     return best
 
 
+def inherit_stage(out, statement, seen):
+    source = ROOT/statement["stage"]
+    end = source/"final_complete.json"
+    assert sha(end)==statement["stage_sha256"] and read(end)["status"]=="complete"
+    assert sha(source.parent/"protocol.json")==statement["old_protocol_sha256"]
+    proof = read(end)
+    for name,marker in ((MASS,"mass_receipt_sha256"),(BLASST,"blasst_receipt_sha256"),
+                        ("calibration","calibration_sha256"),("reference_work.json","reference_sha256")):
+        obj = source/name
+        check = obj/"selected.json" if name=="calibration" else obj/"final_complete.json" if obj.is_dir() else obj
+        assert sha(check)==proof[marker]
+        (out/name).symlink_to(obj,target_is_directory=obj.is_dir())
+    for name in (MASS,BLASST):
+        assert read(out/name/"config.json")["protocol_sha256"]==statement["old_protocol_sha256"]
+    trial_file = out/"calibration/trials.jsonl"
+    if trial_file.exists():
+        for trial in rows(trial_file):
+            assert trial["parameter"] not in seen
+            seen[trial["parameter"]] = trial
+    return read(out/"calibration/selected.json")
+
+
 def search_target(results):
     if 95 not in results:
         return 95.
@@ -325,8 +364,7 @@ def write_report(root, references, results):
     fig = ["# LLaDA2.2-mini RULER4K baseline sparsity sweep","",
            "130 prompts at seed 42, with exact mass ranking and BLASST-CTI. "
            "The shared accuracy reference is the previous all-kept run on the same sparse FA4 path. "
-           "Scores use the official equal-task RULER macro. Clear loss requires at least 2.0 points down "
-           "and an upper paired 95% confidence bound below zero for both methods. "
+           "Scores use the official equal-task RULER macro. Clear loss requires at least 5.0 points down for both methods. "
            "Intervals are pointwise and the search reuses the same prompts. This is exploratory.","",
            "| Historical reference | RULER / 100 | Denoising sparsity |","|---|---:|---:|"]
     for name,v in references.items():
@@ -370,12 +408,21 @@ def execute(root):
     while (target := search_target(results)) is not None:
         out = root/f"target_{target:07.3f}".replace(".","p")
         out.mkdir()
-        mass = panel(root,out,h,a,data,MASS,target)
+        adopted = p["inherited_initial_stage"] if target==95 else None
+        if adopted:
+            selected = inherit_stage(out,adopted,seen)
+            mass,blasst = out/MASS,out/BLASST
+        else:
+            mass = panel(root,out,h,a,data,MASS,target)
         mass_records,mass_raw = load_panel(mass)
         pcounts = base.pooled([r["counts"] for r in mass_records.values()])
-        write(out/"reference_work.json",dict(**pcounts,n=130,mass_completion_sha256=sha(mass/"final_complete.json")))
-        selected = calibrate(out,h,a,data,seen,mandatory=target==100.)
-        blasst = panel(root,out,h,a,data,BLASST,selected["parameter"])
+        reference = dict(**pcounts,n=130,mass_completion_sha256=sha(mass/"final_complete.json"))
+        if adopted:
+            assert read(out/"reference_work.json")==reference
+        else:
+            write(out/"reference_work.json",reference)
+            selected = calibrate(out,h,a,data,seen,mandatory=target==100.)
+            blasst = panel(root,out,h,a,data,BLASST,selected["parameter"])
         current = {MASS:scorer.score(MASS,mass_records,mass_raw),BLASST:scorer.score(BLASST,*load_panel(blasst))}
         contrasts = {}
         for arm, prior_name in ((MASS,"mass 70%"),(BLASST,"BLASST 70%")):
@@ -409,6 +456,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action",choices=("freeze","execute"))
     parser.add_argument("out",type=Path)
+    parser.add_argument("--inherit-first",type=Path)
     args = parser.parse_args()
     os.umask(0o077)
-    (freeze if args.action=="freeze" else execute)(args.out.resolve())
+    if args.action=="freeze":
+        freeze(args.out.resolve(), args.inherit_first.resolve() if args.inherit_first else None)
+    else:
+        execute(args.out.resolve())

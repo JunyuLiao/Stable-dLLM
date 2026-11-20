@@ -69,6 +69,7 @@ def verify(root,out):
     assert end["status"]=="complete" and end["protocol_sha256"]==sha(root/"protocol.json")
     assert end["summary_sha256"]==sha(root/"summary.json") and end["report_sha256"]==sha(root/"summary.md")
     assert binding["sources"]==sweep.source_paths()
+    assert binding["clear_drop_points"]==5 and binding["clear_drop_uses_confidence_interval"] is False
     prior = sweep.verify_prior()
     assert binding["prior_protocol_sha256"]==sha(sweep.PRIOR/"protocol.json")
     assert binding["prior_report_sha256"]==sha(sweep.PRIOR/"final_review/summary.json")
@@ -92,6 +93,11 @@ def verify(root,out):
         target = float(key)
         assert sweep.search_target(reconstructed)==target
         stage = root/f"target_{target:07.3f}".replace(".","p")
+        adopted = binding["inherited_initial_stage"] if target==95 else None
+        if adopted:
+            original = sweep.ROOT/adopted["stage"]
+            assert sha(original/"final_complete.json")==adopted["stage_sha256"]
+            assert sha(original.parent/"protocol.json")==adopted["old_protocol_sha256"]
         proof = read(stage/"final_complete.json")
         assert proof["status"]=="complete" and sha(stage/"summary.json")==proof["summary_sha256"]
         assert read(stage/"summary.json")==result
@@ -102,7 +108,8 @@ def verify(root,out):
                 (rt.BLASST,selected["parameter"],"BLASST 70%","blasst")):
             loc=stage/arm
             assert sha(loc/"final_complete.json")==proof[f"{marker}_receipt_sha256"]
-            assert read(loc/"config.json")==dict(arm=arm,parameter=parameter,protocol_sha256=end["protocol_sha256"])
+            protocol_sha = adopted["old_protocol_sha256"] if adopted else end["protocol_sha256"]
+            assert read(loc/"config.json")==dict(arm=arm,parameter=parameter,protocol_sha256=protocol_sha)
             audit,raw=sweep.load_panel(loc)
             audit_quotas(audit,arm,target)
             scored=scorer.score(arm,audit,raw)
