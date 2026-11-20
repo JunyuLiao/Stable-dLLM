@@ -89,8 +89,8 @@ def verify(root,out):
     saved = read(root/"summary.json")
     assert saved["references"]=={k:v[0] for k,v in refs.items()}
     reconstructed, targets = {}, {}
-    for key,result in saved["targets"].items():
-        target = float(key)
+    for target_key,result in saved["targets"].items():
+        target = float(target_key)
         assert sweep.search_target(reconstructed)==target
         stage = root/f"target_{target:07.3f}".replace(".","p")
         adopted = binding["inherited_initial_stage"] if target==95 else None
@@ -126,7 +126,7 @@ def verify(root,out):
         assert diff==result["measured_gap"] and both==result["both_drop"]
         assert (both and diff<=binding["final_match_tolerance"])==result["joint_drop"]
         reconstructed[target] = result
-        targets[key] = sha(stage/"final_complete.json")
+        targets[target_key] = sha(stage/"final_complete.json")
     assert sweep.search_target(reconstructed) is None
     passing = [k for k,v in reconstructed.items() if v["joint_drop"]]
     assert (min(passing) if passing else None)==saved["lowest_tested_joint_target"]
