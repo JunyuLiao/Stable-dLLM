@@ -93,8 +93,8 @@ for key,t in q['optimized_refresh_mean_seconds'].items():
 lines += ['','Development CUDA event spans use the 13 separate development prompts. Each span covers discovery and selection at a refresh. '
 'Measured spans are diagnostic and exclude support packing and attention consumption. '
 'The main report retains these components and full attention-route spans separately from request timing.','',
-'[Frozen protocol](../protocol.json) · [Per-task, timing and work tables](../final_review/summary.json) · '
-'[Independent verification](../postprocessing/attempt001/verification.json) · [Completion](../final_complete.json)']
+'[Frozen protocol](../../protocol.json) · [Per-task, timing and work tables](../../final_review/summary.json) · '
+'[Independent verification](../../postprocessing/attempt001/verification.json) · [Completion](../../final_complete.json)']
 out.parent.mkdir(parents=True,exist_ok=True)
 with out.open('x') as f:
  f.write('\n'.join(lines)+'\n')
