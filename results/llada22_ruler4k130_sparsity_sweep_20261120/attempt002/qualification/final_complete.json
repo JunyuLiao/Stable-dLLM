@@ -1,0 +1,181 @@
+{
+  "status": "qualified",
+  "checks": [
+    {
+      "arm": "allkept_fa4",
+      "parameter": 0.0,
+      "task": "niah_single_1",
+      "replay": true
+    },
+    {
+      "arm": "mass_sweep_r4",
+      "parameter": 70.0,
+      "task": "niah_single_1",
+      "replay": true
+    },
+    {
+      "arm": "blasst_cti_r4",
+      "parameter": 7.0,
+      "task": "niah_single_1",
+      "replay": true
+    },
+    {
+      "arm": "mass_sweep_r4",
+      "parameter": 98.0,
+      "task": "niah_single_1",
+      "physical": {
+        "eligible_tiles": 99840,
+        "kept_tiles": 3200,
+        "sparsity": 0.967948717948718
+      }
+    },
+    {
+      "arm": "mass_sweep_r4",
+      "parameter": 100.0,
+      "task": "niah_single_1",
+      "physical": {
+        "eligible_tiles": 140160,
+        "kept_tiles": 2240,
+        "sparsity": 0.9840182648401826
+      }
+    },
+    {
+      "arm": "blasst_cti_r4",
+      "parameter": 9.0,
+      "task": "niah_single_1",
+      "physical": {
+        "eligible_tiles": 240320,
+        "kept_tiles": 8871,
+        "sparsity": 0.9630867177097204
+      }
+    },
+    {
+      "arm": "blasst_cti_r4",
+      "parameter": 1000000.0,
+      "task": "niah_single_1",
+      "physical": {
+        "eligible_tiles": 140160,
+        "kept_tiles": 2240,
+        "sparsity": 0.9840182648401826
+      }
+    },
+    {
+      "arm": "allkept_fa4",
+      "parameter": 0.0,
+      "task": "cwe",
+      "replay": true
+    },
+    {
+      "arm": "mass_sweep_r4",
+      "parameter": 70.0,
+      "task": "cwe",
+      "replay": true
+    },
+    {
+      "arm": "blasst_cti_r4",
+      "parameter": 7.0,
+      "task": "cwe",
+      "replay": true
+    },
+    {
+      "arm": "mass_sweep_r4",
+      "parameter": 98.0,
+      "task": "cwe",
+      "physical": {
+        "eligible_tiles": 856320,
+        "kept_tiles": 26240,
+        "sparsity": 0.9693572496263079
+      }
+    },
+    {
+      "arm": "mass_sweep_r4",
+      "parameter": 100.0,
+      "task": "cwe",
+      "physical": {
+        "eligible_tiles": 185600,
+        "kept_tiles": 2880,
+        "sparsity": 0.9844827586206897
+      }
+    },
+    {
+      "arm": "blasst_cti_r4",
+      "parameter": 9.0,
+      "task": "cwe",
+      "physical": {
+        "eligible_tiles": 165440,
+        "kept_tiles": 5823,
+        "sparsity": 0.9648029497098646
+      }
+    },
+    {
+      "arm": "blasst_cti_r4",
+      "parameter": 1000000.0,
+      "task": "cwe",
+      "physical": {
+        "eligible_tiles": 185600,
+        "kept_tiles": 2880,
+        "sparsity": 0.9844827586206897
+      }
+    },
+    {
+      "arm": "allkept_fa4",
+      "parameter": 0.0,
+      "task": "qa_1",
+      "replay": true
+    },
+    {
+      "arm": "mass_sweep_r4",
+      "parameter": 70.0,
+      "task": "qa_1",
+      "replay": true
+    },
+    {
+      "arm": "blasst_cti_r4",
+      "parameter": 7.0,
+      "task": "qa_1",
+      "replay": true
+    },
+    {
+      "arm": "mass_sweep_r4",
+      "parameter": 98.0,
+      "task": "qa_1",
+      "physical": {
+        "eligible_tiles": 191680,
+        "kept_tiles": 5760,
+        "sparsity": 0.9699499165275459
+      }
+    },
+    {
+      "arm": "mass_sweep_r4",
+      "parameter": 100.0,
+      "task": "qa_1",
+      "physical": {
+        "eligible_tiles": 149120,
+        "kept_tiles": 2240,
+        "sparsity": 0.9849785407725322
+      }
+    },
+    {
+      "arm": "blasst_cti_r4",
+      "parameter": 9.0,
+      "task": "qa_1",
+      "physical": {
+        "eligible_tiles": 148480,
+        "kept_tiles": 5292,
+        "sparsity": 0.9643588362068966
+      }
+    },
+    {
+      "arm": "blasst_cti_r4",
+      "parameter": 1000000.0,
+      "task": "qa_1",
+      "physical": {
+        "eligible_tiles": 149120,
+        "kept_tiles": 2240,
+        "sparsity": 0.9849785407725322
+      }
+    }
+  ],
+  "protocol_sha256": "e92e1b916fc185c357621af5df985288092b053b434f948f96a51776520f6f23",
+  "prior_development_sha256": "589d3d39a0a56a2349533fade15afdf278fdbda6f1515415580d17db0401f25a"
+}

@@ -1,3 +1,20 @@
+## 2026-11-20 10:49 UTC — LLaDA2.2-mini high-sparsity baseline sweep complete
+
+Execution source `9a5015a5`. The user selected a five-point accuracy loss
+relative to all-kept FA4 (81.63). Both baselines met it at nominal 98%.
+Mass scored 45.60 at 96.66% measured denoising sparsity. BLASST-CTI scored
+26.92 at 97.11%. At nominal 96.5%, mass scored 66.71 at 95.50% and
+BLASST-CTI scored 79.64 at 95.59%. The five-point threshold for both
+methods lies between the latter two tested settings if loss is monotone.
+
+Verification rescored all 780 native requests and checked quota and
+calibration receipts. The first setting carries forward the sealed
+measurement from the original stopping-rule attempt. The comparison used
+the previous 130 prompts; latency was outside the sweep. The private H100
+reservation was released in Default mode with zero clients and 0 MiB used.
+[Report](results/llada22_ruler4k130_sparsity_sweep_20261120/attempt002/summary.md) ·
+[Verification](results/llada22_ruler4k130_sparsity_sweep_20261120/attempt002/verification/attempt001/verification.json).
+
 ## 2026-11-20 09:33 UTC — LLaDA2.2-mini RULER4K130 complete
 
 Verified execution commit `edd2be14`. The same 130 archived prompts as the

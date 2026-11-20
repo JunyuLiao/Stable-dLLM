@@ -1,5 +1,23 @@
 # Results ledger (verified results only)
 
+## LLaDA2.2-mini RULER4K130 high-sparsity baseline sweep — 2026-11-20
+
+780 verified requests on the same 130 prompts at seed 42, with all 20 native
+denoising layers eligible and dense prefill and commit. All-kept sparse FA4
+scored 81.63. The minimum qualifying loss was 5.0 RULER points per method.
+
+| Nominal | Mass skip / score | BLASST-CTI skip / score | Both met cutoff |
+|---:|---:|---:|---|
+| 95% | 93.83% / 77.45 | 93.77% / 80.31 | No |
+| 96.5% | 95.50% / 66.71 | 95.59% / 79.64 | No |
+| 98% | 96.66% / 45.60 | 97.11% / 26.92 | Yes |
+
+The lowest tested joint setting lost 36.03 points for mass and 54.71 for
+BLASST-CTI. This accuracy sweep used the previously examined cohort and
+did not collect clean timing. Execution source `9a5015a5`.
+[Report](../results/llada22_ruler4k130_sparsity_sweep_20261120/attempt002/summary.md) ·
+[Verification](../results/llada22_ruler4k130_sparsity_sweep_20261120/attempt002/verification/attempt001/verification.json).
+
 ## LLaDA2.2-mini RULER4K130 at 70% denoising sparsity — 2026-11-20
 
 Frozen source `edd2be14`. One H100, seed 42, 130 prompts across 13 tasks,

@@ -1,5 +1,15 @@
 # Decisions and negative results (chronological)
 
+## 2026-11-20 — Find shared high-sparsity accuracy degradation on LLaDA RULER4K130
+
+- Use a drop of at least 5.0 points versus the same-path all-kept sparse
+  FA4 control for each baseline. Report paired intervals. Calibrate BLASST
+  by physical counts on 26 disjoint prompts after measuring each mass arm.
+- The first tested shared degradation point is nominal 98% with 96.66% mass
+  and 97.11% BLASST-CTI pooled denoising sparsity. At nominal 96.5%, only
+  mass crossed the threshold. All 780 requests passed verification. The
+  cohort search is exploratory. [Report](../results/llada22_ruler4k130_sparsity_sweep_20261120/attempt002/summary.md).
+
 ## 2026-11-20 — Transfer RULER4K130 at 70% to LLaDA2.2-mini
 
 - Compare native Flash SDPA, dense and all-kept FA4, exact top-30%-keep mass,

@@ -1,0 +1,569 @@
+{
+  "references": {
+    "all-kept FA4": {
+      "n": 130,
+      "score": 81.62846153846154,
+      "tasks": {
+        "cwe": 27.0,
+        "fwe": 86.67,
+        "niah_multikey_1": 100.0,
+        "niah_multikey_2": 100.0,
+        "niah_multikey_3": 100.0,
+        "niah_multiquery": 100.0,
+        "niah_multivalue": 97.5,
+        "niah_single_1": 100.0,
+        "niah_single_2": 100.0,
+        "niah_single_3": 100.0,
+        "qa_1": 70.0,
+        "qa_2": 80.0,
+        "vt": 0.0
+      },
+      "physical": {
+        "eligible_tiles": 22719040,
+        "kept_tiles": 22719040,
+        "sparsity": 0.0
+      },
+      "overall_sparsity": 0.0,
+      "mean_n": 9.138461538461538,
+      "mean_c": 2.4384615384615387,
+      "pooled_n_per_c": 3.7476340694006307,
+      "mean_t": 44.56923076923077,
+      "eoses": 110,
+      "output_caps": 20,
+      "safety_cap_canvases": 0
+    },
+    "dense Flash SDPA": {
+      "n": 130,
+      "score": 81.24384615384615,
+      "tasks": {
+        "cwe": 22.0,
+        "fwe": 86.67,
+        "niah_multikey_1": 100.0,
+        "niah_multikey_2": 100.0,
+        "niah_multikey_3": 100.0,
+        "niah_multiquery": 100.0,
+        "niah_multivalue": 97.5,
+        "niah_single_1": 100.0,
+        "niah_single_2": 100.0,
+        "niah_single_3": 100.0,
+        "qa_1": 70.0,
+        "qa_2": 80.0,
+        "vt": 0.0
+      },
+      "physical": {
+        "eligible_tiles": 22873920,
+        "kept_tiles": 22873920,
+        "sparsity": 0.0
+      },
+      "overall_sparsity": 0.0,
+      "mean_n": 9.192307692307692,
+      "mean_c": 2.4307692307692306,
+      "pooled_n_per_c": 3.7816455696202533,
+      "mean_t": 44.44615384615385,
+      "eoses": 110,
+      "output_caps": 20,
+      "safety_cap_canvases": 0
+    },
+    "mass 70%": {
+      "n": 130,
+      "score": 82.52538461538461,
+      "tasks": {
+        "cwe": 32.0,
+        "fwe": 83.33,
+        "niah_multikey_1": 100.0,
+        "niah_multikey_2": 100.0,
+        "niah_multikey_3": 100.0,
+        "niah_multiquery": 100.0,
+        "niah_multivalue": 97.5,
+        "niah_single_1": 100.0,
+        "niah_single_2": 100.0,
+        "niah_single_3": 100.0,
+        "qa_1": 80.0,
+        "qa_2": 80.0,
+        "vt": 0.0
+      },
+      "physical": {
+        "eligible_tiles": 21462720,
+        "kept_tiles": 6633920,
+        "sparsity": 0.6909096330753977
+      },
+      "overall_sparsity": 0.23330044102543449,
+      "mean_n": 8.646153846153846,
+      "mean_c": 2.423076923076923,
+      "pooled_n_per_c": 3.5682539682539685,
+      "mean_t": 44.276923076923076,
+      "eoses": 110,
+      "output_caps": 20,
+      "safety_cap_canvases": 0
+    },
+    "BLASST 70%": {
+      "n": 130,
+      "score": 81.39769230769231,
+      "tasks": {
+        "cwe": 24.0,
+        "fwe": 86.67,
+        "niah_multikey_1": 100.0,
+        "niah_multikey_2": 100.0,
+        "niah_multikey_3": 100.0,
+        "niah_multiquery": 100.0,
+        "niah_multivalue": 97.5,
+        "niah_single_1": 100.0,
+        "niah_single_2": 100.0,
+        "niah_single_3": 100.0,
+        "qa_1": 70.0,
+        "qa_2": 80.0,
+        "vt": 0.0
+      },
+      "physical": {
+        "eligible_tiles": 22266880,
+        "kept_tiles": 7096920,
+        "sparsity": 0.6812791015175903
+      },
+      "overall_sparsity": 0.23562512115232637,
+      "mean_n": 8.961538461538462,
+      "mean_c": 2.4307692307692306,
+      "pooled_n_per_c": 3.6867088607594938,
+      "mean_t": 44.46923076923077,
+      "eoses": 110,
+      "output_caps": 20,
+      "safety_cap_canvases": 0
+    }
+  },
+  "targets": {
+    "95.0": {
+      "mass_sweep_r4": {
+        "n": 130,
+        "score": 77.44846153846154,
+        "tasks": {
+          "cwe": 21.0,
+          "fwe": 73.33,
+          "niah_multikey_1": 100.0,
+          "niah_multikey_2": 100.0,
+          "niah_multikey_3": 90.0,
+          "niah_multiquery": 92.5,
+          "niah_multivalue": 70.0,
+          "niah_single_1": 100.0,
+          "niah_single_2": 100.0,
+          "niah_single_3": 100.0,
+          "qa_1": 80.0,
+          "qa_2": 80.0,
+          "vt": 0.0
+        },
+        "physical": {
+          "eligible_tiles": 22634560,
+          "kept_tiles": 1396160,
+          "sparsity": 0.9383173342004439
+        },
+        "overall_sparsity": 0.3279247408520015,
+        "mean_n": 9.161538461538461,
+        "mean_c": 2.4384615384615387,
+        "pooled_n_per_c": 3.7570977917981074,
+        "mean_t": 43.36923076923077,
+        "eoses": 110,
+        "output_caps": 20,
+        "safety_cap_canvases": 0,
+        "comparisons": {
+          "all-kept FA4": {
+            "points": -4.18,
+            "ci95": [
+              -6.653846153846154,
+              -1.6794871794871797
+            ],
+            "losses": 21,
+            "gains": 4,
+            "clear_drop": false
+          },
+          "dense Flash SDPA": {
+            "points": -3.7953846153846156,
+            "ci95": [
+              -6.256410256410256,
+              -1.2564102564102564
+            ],
+            "losses": 20,
+            "gains": 5,
+            "clear_drop": false
+          },
+          "own 70% setting": {
+            "points": -5.076923076923077,
+            "ci95": [
+              -7.269230769230769,
+              -3.128205128205128
+            ],
+            "losses": 21,
+            "gains": 2,
+            "clear_drop": true
+          }
+        }
+      },
+      "blasst_cti_r4": {
+        "n": 130,
+        "score": 80.3076923076923,
+        "tasks": {
+          "cwe": 19.0,
+          "fwe": 80.0,
+          "niah_multikey_1": 100.0,
+          "niah_multikey_2": 100.0,
+          "niah_multikey_3": 100.0,
+          "niah_multiquery": 100.0,
+          "niah_multivalue": 95.0,
+          "niah_single_1": 100.0,
+          "niah_single_2": 100.0,
+          "niah_single_3": 100.0,
+          "qa_1": 60.0,
+          "qa_2": 90.0,
+          "vt": 0.0
+        },
+        "physical": {
+          "eligible_tiles": 24079040,
+          "kept_tiles": 1501249,
+          "sparsity": 0.9376532868420003
+        },
+        "overall_sparsity": 0.34098336961984943,
+        "mean_n": 9.646153846153846,
+        "mean_c": 2.4384615384615387,
+        "pooled_n_per_c": 3.9558359621451102,
+        "mean_t": 43.97692307692308,
+        "eoses": 110,
+        "output_caps": 20,
+        "safety_cap_canvases": 0,
+        "comparisons": {
+          "all-kept FA4": {
+            "points": -1.3207692307692307,
+            "ci95": [
+              -4.410256410256411,
+              1.9102564102564101
+            ],
+            "losses": 10,
+            "gains": 4,
+            "clear_drop": false
+          },
+          "dense Flash SDPA": {
+            "points": -0.9361538461538461,
+            "ci95": [
+              -4.0256410256410255,
+              2.282051282051282
+            ],
+            "losses": 8,
+            "gains": 4,
+            "clear_drop": false
+          },
+          "own 70% setting": {
+            "points": -1.09,
+            "ci95": [
+              -4.141025641025641,
+              2.1153846153846154
+            ],
+            "losses": 9,
+            "gains": 4,
+            "clear_drop": false
+          }
+        }
+      },
+      "target": 95.0,
+      "measured_gap": 0.0006640473584436091,
+      "both_drop": false,
+      "joint_drop": false,
+      "calibration": {
+        "parameter": 7.706885,
+        "origin": "target_095p000",
+        "eligible_tiles": 4518400,
+        "kept_tiles": 281423,
+        "sparsity": 0.9377162269830028,
+        "target": 0.9383173342004439,
+        "accuracy_used": false,
+        "reference_sha256": "3db995bffa0f9841bae324d94a2226eba05f9bb0626f7e41a04ae8320a201582",
+        "new_candidates": 1,
+        "counts_sha256": "e9eeefe3491029a251f35b13968d9a6e03940d699abf19448cf032c8ef11e85f"
+      }
+    },
+    "98.0": {
+      "mass_sweep_r4": {
+        "n": 130,
+        "score": 45.60230769230769,
+        "tasks": {
+          "cwe": 0.0,
+          "fwe": 33.33,
+          "niah_multikey_1": 90.0,
+          "niah_multikey_2": 70.0,
+          "niah_multikey_3": 10.0,
+          "niah_multiquery": 40.0,
+          "niah_multivalue": 37.5,
+          "niah_single_1": 70.0,
+          "niah_single_2": 100.0,
+          "niah_single_3": 100.0,
+          "qa_1": 20.0,
+          "qa_2": 20.0,
+          "vt": 2.0
+        },
+        "physical": {
+          "eligible_tiles": 32874240,
+          "kept_tiles": 1099520,
+          "sparsity": 0.9665537515087801
+        },
+        "overall_sparsity": 0.4259327573929978,
+        "mean_n": 13.507692307692308,
+        "mean_c": 2.2846153846153845,
+        "pooled_n_per_c": 5.912457912457913,
+        "mean_t": 38.96923076923077,
+        "eoses": 118,
+        "output_caps": 12,
+        "safety_cap_canvases": 0,
+        "comparisons": {
+          "all-kept FA4": {
+            "points": -36.026153846153846,
+            "ci95": [
+              -41.44903846153847,
+              -30.58974358974359
+            ],
+            "losses": 65,
+            "gains": 1,
+            "clear_drop": true
+          },
+          "dense Flash SDPA": {
+            "points": -35.64153846153846,
+            "ci95": [
+              -41.08974358974359,
+              -30.217628205128207
+            ],
+            "losses": 65,
+            "gains": 1,
+            "clear_drop": true
+          },
+          "own 70% setting": {
+            "points": -36.92307692307692,
+            "ci95": [
+              -42.25673076923077,
+              -31.538141025641032
+            ],
+            "losses": 66,
+            "gains": 1,
+            "clear_drop": true
+          }
+        }
+      },
+      "blasst_cti_r4": {
+        "n": 130,
+        "score": 26.923076923076923,
+        "tasks": {
+          "cwe": 0.0,
+          "fwe": 20.0,
+          "niah_multikey_1": 70.0,
+          "niah_multikey_2": 60.0,
+          "niah_multikey_3": 0.0,
+          "niah_multiquery": 12.5,
+          "niah_multivalue": 27.5,
+          "niah_single_1": 20.0,
+          "niah_single_2": 90.0,
+          "niah_single_3": 0.0,
+          "qa_1": 10.0,
+          "qa_2": 40.0,
+          "vt": 0.0
+        },
+        "physical": {
+          "eligible_tiles": 24270400,
+          "kept_tiles": 702234,
+          "sparsity": 0.97106623706243
+        },
+        "overall_sparsity": 0.36249437067187723,
+        "mean_n": 10.069230769230769,
+        "mean_c": 1.8923076923076922,
+        "pooled_n_per_c": 5.321138211382114,
+        "mean_t": 22.384615384615383,
+        "eoses": 129,
+        "output_caps": 1,
+        "safety_cap_canvases": 0,
+        "comparisons": {
+          "all-kept FA4": {
+            "points": -54.70538461538462,
+            "ci95": [
+              -60.15384615384615,
+              -49.24326923076923
+            ],
+            "losses": 85,
+            "gains": 0,
+            "clear_drop": true
+          },
+          "dense Flash SDPA": {
+            "points": -54.32076923076923,
+            "ci95": [
+              -59.794871794871796,
+              -48.82019230769232
+            ],
+            "losses": 85,
+            "gains": 0,
+            "clear_drop": true
+          },
+          "own 70% setting": {
+            "points": -54.47461538461538,
+            "ci95": [
+              -59.94871794871795,
+              -49.0
+            ],
+            "losses": 85,
+            "gains": 0,
+            "clear_drop": true
+          }
+        }
+      },
+      "target": 98.0,
+      "measured_gap": 0.004512485553649914,
+      "both_drop": true,
+      "joint_drop": true,
+      "calibration": {
+        "index": 5,
+        "x": 11.0,
+        "parameter": 11.0,
+        "eligible_tiles": 4927040,
+        "kept_tiles": 142119,
+        "sparsity": 0.9711552981100214,
+        "origin": "prior_70pct_counts"
+      }
+    },
+    "96.5": {
+      "mass_sweep_r4": {
+        "n": 130,
+        "score": 66.70538461538462,
+        "tasks": {
+          "cwe": 13.0,
+          "fwe": 76.67,
+          "niah_multikey_1": 90.0,
+          "niah_multikey_2": 100.0,
+          "niah_multikey_3": 80.0,
+          "niah_multiquery": 60.0,
+          "niah_multivalue": 47.5,
+          "niah_single_1": 100.0,
+          "niah_single_2": 100.0,
+          "niah_single_3": 100.0,
+          "qa_1": 60.0,
+          "qa_2": 40.0,
+          "vt": 0.0
+        },
+        "physical": {
+          "eligible_tiles": 27004160,
+          "kept_tiles": 1216320,
+          "sparsity": 0.954958050907712
+        },
+        "overall_sparsity": 0.37335933989056863,
+        "mean_n": 11.092307692307692,
+        "mean_c": 2.4076923076923076,
+        "pooled_n_per_c": 4.60702875399361,
+        "mean_t": 42.83076923076923,
+        "eoses": 109,
+        "output_caps": 21,
+        "safety_cap_canvases": 0,
+        "comparisons": {
+          "all-kept FA4": {
+            "points": -14.923076923076923,
+            "ci95": [
+              -19.743589743589745,
+              -10.243589743589743
+            ],
+            "losses": 34,
+            "gains": 3,
+            "clear_drop": true
+          },
+          "dense Flash SDPA": {
+            "points": -14.538461538461538,
+            "ci95": [
+              -19.30801282051282,
+              -9.85865384615385
+            ],
+            "losses": 35,
+            "gains": 3,
+            "clear_drop": true
+          },
+          "own 70% setting": {
+            "points": -15.82,
+            "ci95": [
+              -20.30801282051282,
+              -11.435897435897436
+            ],
+            "losses": 35,
+            "gains": 1,
+            "clear_drop": true
+          }
+        }
+      },
+      "blasst_cti_r4": {
+        "n": 130,
+        "score": 79.64076923076924,
+        "tasks": {
+          "cwe": 22.0,
+          "fwe": 73.33,
+          "niah_multikey_1": 100.0,
+          "niah_multikey_2": 90.0,
+          "niah_multikey_3": 100.0,
+          "niah_multiquery": 100.0,
+          "niah_multivalue": 90.0,
+          "niah_single_1": 100.0,
+          "niah_single_2": 100.0,
+          "niah_single_3": 100.0,
+          "qa_1": 70.0,
+          "qa_2": 90.0,
+          "vt": 0.0
+        },
+        "physical": {
+          "eligible_tiles": 22449600,
+          "kept_tiles": 990589,
+          "sparsity": 0.9558749821823106
+        },
+        "overall_sparsity": 0.33312507140941067,
+        "mean_n": 9.046153846153846,
+        "mean_c": 2.376923076923077,
+        "pooled_n_per_c": 3.8058252427184467,
+        "mean_t": 42.3,
+        "eoses": 113,
+        "output_caps": 17,
+        "safety_cap_canvases": 0,
+        "comparisons": {
+          "all-kept FA4": {
+            "points": -1.9876923076923076,
+            "ci95": [
+              -5.256410256410256,
+              1.3717948717948714
+            ],
+            "losses": 14,
+            "gains": 7,
+            "clear_drop": false
+          },
+          "dense Flash SDPA": {
+            "points": -1.603076923076923,
+            "ci95": [
+              -4.833333333333334,
+              1.7307692307692308
+            ],
+            "losses": 14,
+            "gains": 7,
+            "clear_drop": false
+          },
+          "own 70% setting": {
+            "points": -1.756923076923077,
+            "ci95": [
+              -5.102884615384616,
+              1.6798076923076877
+            ],
+            "losses": 14,
+            "gains": 7,
+            "clear_drop": false
+          }
+        }
+      },
+      "target": 96.5,
+      "measured_gap": 0.0009169312745985758,
+      "both_drop": false,
+      "joint_drop": false,
+      "calibration": {
+        "parameter": 8.591741,
+        "origin": "target_096p500",
+        "eligible_tiles": 4930240,
+        "kept_tiles": 217004,
+        "sparsity": 0.9559851041734276
+      }
+    }
+  },
+  "lowest_tested_joint_target": 98.0,
+  "lower_nominal_bracket": 96.5,
+  "primary_requests": 780,
+  "n": 130,
+  "protocol_sha256": "e92e1b916fc185c357621af5df985288092b053b434f948f96a51776520f6f23"
+}
