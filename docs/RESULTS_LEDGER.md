@@ -1,5 +1,28 @@
 # Results ledger (verified results only)
 
+## LLaDA2.2-mini RULER4K130 accuracy curves — 2026-11-20
+
+Verified 36 cells and 4,680 scored generations at seed 42. Every cell uses
+130 previously examined prompts. The targets are 90%, 93%, 95%, 95.5%,
+96% and 97%, with all 20 denoising layers eligible and dense prefill/commit.
+The official score is the equal-task RULER macro. The all-kept FA4 score
+was 81.63. Source `a46df4eb` and continuation `9d70ad67`.
+
+| Method | 96% target, actual / score | 97% target, actual / score |
+|---|---:|---:|
+| Mass ranking | 96.14% / 51.12 | 97.05% / 33.87 |
+| BLASST-CTI | 96.10% / 71.03 | 97.11% / 26.92 |
+| V2-CTI | 95.90% / 76.28 | 96.87% / 52.77 |
+| Cumulative D128 | 96.13% / 68.44 | 97.07% / 58.00 |
+| C-gate V2-CTI | 96.10% / 74.74 | 97.00% / 50.19 |
+| Temporal T | 96.05% / 73.50 | 97.04% / 36.74 |
+
+Temporal T is the historical argmax-flip EMA ported to Gaussian32 V2-CTI.
+The plot and CSV retain achieved sparsity for all 36 cells. This sweep
+measured accuracy and physical work. The H100 reservation was released.
+[Figure and data](../results/llada22_ruler4k130_accuracy_curves_20261120/attempt002/publication/attempt001/README.md) ·
+[Verification](../results/llada22_ruler4k130_accuracy_curves_20261120/attempt002/publication/attempt001/final_complete.json).
+
 ## LLaDA2.2-mini RULER4K130 value-aware near 96% denoising sparsity — 2026-11-20
 
 Execution source `3dde0f92`. Verified 1,040 native scored requests and 1,040

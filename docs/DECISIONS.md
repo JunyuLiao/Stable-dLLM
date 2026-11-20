@@ -1,5 +1,15 @@
 # Decisions and negative results (chronological)
 
+## 2026-11-20 — Measure LLaDA RULER4K130 accuracy on a six-target sparsity grid
+
+- Set six targets from 90% through 97%. Calibrate on physical counts from
+  26 disjoint prompts and plot official accuracy at achieved denoising tile
+  sparsity. The largest final deviation from target was 0.49 percentage points.
+- Apply the historical temporal T argmax-flip EMA to the Gaussian32 V2-CTI
+  row risk before the head's maximum. All 36 method–target cells were
+  independently verified, with 31 generated for this sweep and five reused.
+  [Figure and data](../results/llada22_ruler4k130_accuracy_curves_20261120/attempt002/publication/attempt001/README.md).
+
 ## 2026-11-20 — Compare value-aware and query-weighted selectors near 96% on LLaDA
 
 - Freeze 95.495805% measured denoising tile sparsity from the preceding

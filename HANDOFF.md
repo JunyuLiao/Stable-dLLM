@@ -1,3 +1,20 @@
+## 2026-11-20 17:54 UTC — LLaDA RULER4K130 accuracy curves complete
+
+Frozen source `a46df4eb` and continuation `9d70ad67`. All 36 cells passed
+independent verification, covering 4,680 generations on the same 130 prompts.
+The grid uses targets 90, 93, 95, 95.5, 96 and 97%. The plot and CSV give
+achieved denoising tile sparsity. Temporal T ports the historical top-1
+flip EMA to Gaussian32 V2-CTI with unit initial weight.
+
+At the 96% target V2-CTI scored 76.28 at 95.90% achieved. At the 97%
+target cumulative D128 scored 58.00 at 97.07% achieved. The first worker
+exited during 97% mass generation. Its six sealed 95.5% cells and 97%
+mass calibration carried into attempt002. The GPU reservation was released
+in Default mode with zero compute clients and 0 MiB used. No active worker.
+[Figure and data](results/llada22_ruler4k130_accuracy_curves_20261120/attempt002/publication/attempt001/README.md) ·
+[Protocol](results/llada22_ruler4k130_accuracy_curves_20261120/attempt002/protocol.json) ·
+[Study](results/llada22_ruler4k130_accuracy_curves_20261120/README.md).
+
 ## 2026-11-20 13:59 UTC — LLaDA RULER4K130 value-aware panel complete
 
 Frozen execution source `3dde0f92`. Verified 1,040 scored requests and 1,040

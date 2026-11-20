@@ -1,0 +1,200 @@
+{
+  "checks": [
+    {
+      "method": "allkept_fa4",
+      "task": "niah_single_1",
+      "output_sha256": "c0d25368a24aa66f08a084f12731acac2162a8dd67c70c925b4bb5f3f1ec5827",
+      "N": 10,
+      "C": 2,
+      "observed": 0,
+      "support_parity": true
+    },
+    {
+      "method": "mass_sweep_r4",
+      "task": "niah_single_1",
+      "output_sha256": "51fc9b849b5bee8c28bc0dfc0b4628f39e711c08e0287709b51af2d1287124e7",
+      "N": 5,
+      "C": 2,
+      "observed": 0,
+      "support_parity": true
+    },
+    {
+      "method": "blasst_cti_r4",
+      "task": "niah_single_1",
+      "output_sha256": "c0d25368a24aa66f08a084f12731acac2162a8dd67c70c925b4bb5f3f1ec5827",
+      "N": 10,
+      "C": 2,
+      "observed": 0,
+      "support_parity": true
+    },
+    {
+      "method": "v2_cti_r4",
+      "task": "niah_single_1",
+      "output_sha256": "c0d25368a24aa66f08a084f12731acac2162a8dd67c70c925b4bb5f3f1ec5827",
+      "N": 9,
+      "C": 2,
+      "observed": 0,
+      "support_parity": true
+    },
+    {
+      "method": "cumulative_d128_r4",
+      "task": "niah_single_1",
+      "output_sha256": "96028db98bdb71a492e3930137546cc612b46207345787c995028f46ecc47dae",
+      "N": 10,
+      "C": 2,
+      "observed": 0,
+      "support_parity": true
+    },
+    {
+      "method": "cgate_v2_cti_r4",
+      "task": "niah_single_1",
+      "output_sha256": "c0d25368a24aa66f08a084f12731acac2162a8dd67c70c925b4bb5f3f1ec5827",
+      "N": 9,
+      "C": 2,
+      "observed": 9,
+      "support_parity": true
+    },
+    {
+      "method": "temporal_v2_cti_r4",
+      "task": "niah_single_1",
+      "output_sha256": "c0d25368a24aa66f08a084f12731acac2162a8dd67c70c925b4bb5f3f1ec5827",
+      "N": 9,
+      "C": 2,
+      "observed": 9,
+      "support_parity": true
+    },
+    {
+      "method": "allkept_fa4",
+      "task": "cwe",
+      "output_sha256": "93c97ca836456778f7157cba7272832ceff0819aaea45b32b4d8b6a2b608a2ce",
+      "N": 62,
+      "C": 5,
+      "observed": 0,
+      "support_parity": true
+    },
+    {
+      "method": "mass_sweep_r4",
+      "task": "cwe",
+      "output_sha256": "0c10ffb3690a859d44c7139a309cf491445ed63532e0f6fa312c43c8d52081db",
+      "N": 41,
+      "C": 5,
+      "observed": 0,
+      "support_parity": true
+    },
+    {
+      "method": "blasst_cti_r4",
+      "task": "cwe",
+      "output_sha256": "b4a3ddf8be5ab885299eaa53931e07d05f501d9c671d0e7c14c0c3352b11d3c4",
+      "N": 34,
+      "C": 5,
+      "observed": 0,
+      "support_parity": true
+    },
+    {
+      "method": "v2_cti_r4",
+      "task": "cwe",
+      "output_sha256": "4e7ec44d30304157f30f426b136a730793eab9c8aea528ca0bd62b2bdd2b3fd8",
+      "N": 38,
+      "C": 5,
+      "observed": 0,
+      "support_parity": true
+    },
+    {
+      "method": "cumulative_d128_r4",
+      "task": "cwe",
+      "output_sha256": "0d90605ffa4818c14ef1d21aa87dff5f9d45cab6ae568c83dd84317042a8a193",
+      "N": 17,
+      "C": 2,
+      "observed": 0,
+      "support_parity": true
+    },
+    {
+      "method": "cgate_v2_cti_r4",
+      "task": "cwe",
+      "output_sha256": "05db33b72dd0c7fc61616d5e371758f951875535cffd9050b71ed5e3817edb67",
+      "N": 38,
+      "C": 5,
+      "observed": 38,
+      "support_parity": true
+    },
+    {
+      "method": "temporal_v2_cti_r4",
+      "task": "cwe",
+      "output_sha256": "4eb9960519e6b0920d216d34066ef1feb8f95fc387b895879113352d4135228c",
+      "N": 29,
+      "C": 5,
+      "observed": 29,
+      "support_parity": true
+    },
+    {
+      "method": "allkept_fa4",
+      "task": "qa_1",
+      "output_sha256": "1709adce619c333a4a4dde3cc8fd09498226384d058e6ccb907952b5589159bd",
+      "N": 6,
+      "C": 2,
+      "observed": 0,
+      "support_parity": true
+    },
+    {
+      "method": "mass_sweep_r4",
+      "task": "qa_1",
+      "output_sha256": "1709adce619c333a4a4dde3cc8fd09498226384d058e6ccb907952b5589159bd",
+      "N": 7,
+      "C": 2,
+      "observed": 0,
+      "support_parity": true
+    },
+    {
+      "method": "blasst_cti_r4",
+      "task": "qa_1",
+      "output_sha256": "03523e0e66a9b8aaef55ac8c15c82eda402d2c7c71a206ac09d883495db5b3fd",
+      "N": 5,
+      "C": 2,
+      "observed": 0,
+      "support_parity": true
+    },
+    {
+      "method": "v2_cti_r4",
+      "task": "qa_1",
+      "output_sha256": "03523e0e66a9b8aaef55ac8c15c82eda402d2c7c71a206ac09d883495db5b3fd",
+      "N": 6,
+      "C": 2,
+      "observed": 0,
+      "support_parity": true
+    },
+    {
+      "method": "cumulative_d128_r4",
+      "task": "qa_1",
+      "output_sha256": "03523e0e66a9b8aaef55ac8c15c82eda402d2c7c71a206ac09d883495db5b3fd",
+      "N": 5,
+      "C": 2,
+      "observed": 0,
+      "support_parity": true
+    },
+    {
+      "method": "cgate_v2_cti_r4",
+      "task": "qa_1",
+      "output_sha256": "6673663bb2ea640f6883e87a9e2254bfc6d1d8fde1036831e9e2bbdff5dba939",
+      "N": 4,
+      "C": 1,
+      "observed": 4,
+      "support_parity": true
+    },
+    {
+      "method": "temporal_v2_cti_r4",
+      "task": "qa_1",
+      "output_sha256": "03523e0e66a9b8aaef55ac8c15c82eda402d2c7c71a206ac09d883495db5b3fd",
+      "N": 6,
+      "C": 2,
+      "observed": 6,
+      "support_parity": true
+    }
+  ],
+  "observer": {
+    "original_sha256": "1863ca2aa4cb4acccb2f309e46975031d1ed044b321cc2f45402a33a433206bc",
+    "observed_ast_sha256": "30b2d3a24ea3150080bb94b89438aef2364b0d0e95f18f9bcc19d8e0578c00b8",
+    "callbacks": 2,
+    "stripped_ast_identical": true
+  },
+  "protocol_sha256": "753d63f8f7ec30ea9e004aebb2236cbf05a3334e8dd42b58c407a6964b63e402"
+}
