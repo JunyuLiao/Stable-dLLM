@@ -1,0 +1,265 @@
+{
+  "status": "verified",
+  "requests": 910,
+  "clean_replays": 910,
+  "protocol_sha256": "c7c09b7f3bfbf7b29b4969f6a55c8d7ca6c08422c361644451d4e77ca1d1fe6b",
+  "complete_sha256": "d4ed51d23e48e41344d7d7fa17dd7972e1042fd6c10af1864468c4e833db1046",
+  "reference_sparsity": 0.6909096330753977,
+  "calibrations": {
+    "blasst_cti_r4": {
+      "parameter": 4.0,
+      "trials": 8,
+      "calibration_sparsity": 0.6864879362535612,
+      "final_sparsity": 0.6812791015175903,
+      "final_drift_pp": -0.5208834735970891
+    },
+    "v2_cti_r4": {
+      "parameter": 0.005114228896536605,
+      "trials": 10,
+      "calibration_sparsity": 0.69376751733294,
+      "final_sparsity": 0.6908541630535322,
+      "final_drift_pp": -0.2913354279407754
+    },
+    "cumulative_d128_r4": {
+      "parameter": 0.03475478869008902,
+      "trials": 7,
+      "calibration_sparsity": 0.6909323538298837,
+      "final_sparsity": 0.6915296064642393,
+      "final_drift_pp": 0.059725263435561615
+    }
+  },
+  "arms": {
+    "dense_flash": {
+      "output_hash_agreement_with_dense": 130,
+      "same_canvas_call_vector_as_dense": 130,
+      "clean_replays_discarded_for_compilation_or_capture": 0,
+      "value_width": 0,
+      "discovery_qk_pairs": 0,
+      "discovery_pv_pairs": 0
+    },
+    "dense_fa4": {
+      "output_hash_agreement_with_dense": 97,
+      "same_canvas_call_vector_as_dense": 83,
+      "clean_replays_discarded_for_compilation_or_capture": 0,
+      "value_width": 0,
+      "discovery_qk_pairs": 0,
+      "discovery_pv_pairs": 0
+    },
+    "allkept_fa4": {
+      "output_hash_agreement_with_dense": 96,
+      "same_canvas_call_vector_as_dense": 79,
+      "clean_replays_discarded_for_compilation_or_capture": 0,
+      "value_width": 0,
+      "discovery_qk_pairs": 0,
+      "discovery_pv_pairs": 0
+    },
+    "mass_top30_r4": {
+      "output_hash_agreement_with_dense": 87,
+      "same_canvas_call_vector_as_dense": 63,
+      "clean_replays_discarded_for_compilation_or_capture": 0,
+      "value_width": 0,
+      "discovery_qk_pairs": 17241866240,
+      "discovery_pv_pairs": 0
+    },
+    "blasst_cti_r4": {
+      "output_hash_agreement_with_dense": 92,
+      "same_canvas_call_vector_as_dense": 63,
+      "clean_replays_discarded_for_compilation_or_capture": 0,
+      "value_width": 0,
+      "discovery_qk_pairs": 17113415680,
+      "discovery_pv_pairs": 0
+    },
+    "v2_cti_r4": {
+      "output_hash_agreement_with_dense": 88,
+      "same_canvas_call_vector_as_dense": 68,
+      "clean_replays_discarded_for_compilation_or_capture": 0,
+      "value_width": 32,
+      "discovery_qk_pairs": 17158307840,
+      "discovery_pv_pairs": 17158307840
+    },
+    "cumulative_d128_r4": {
+      "output_hash_agreement_with_dense": 91,
+      "same_canvas_call_vector_as_dense": 70,
+      "clean_replays_discarded_for_compilation_or_capture": 0,
+      "value_width": 128,
+      "discovery_qk_pairs": 17185177600,
+      "discovery_pv_pairs": 17185177600
+    }
+  },
+  "paired_trajectories": {
+    "v2_cti_r4 vs dense_flash": {
+      "ties": {
+        "n": 125,
+        "mean_changes": {
+          "N": -0.216,
+          "C": 0,
+          "T": -0.144,
+          "W": 0.05445639476180077
+        }
+      },
+      "losses": {
+        "n": 2,
+        "mean_changes": {
+          "N": -1,
+          "C": 0,
+          "T": 0,
+          "W": 0.09286158543545753
+        }
+      },
+      "gains": {
+        "n": 3,
+        "mean_changes": {
+          "N": -3,
+          "C": 0,
+          "T": 0,
+          "W": 0.07932929306601484
+        }
+      }
+    },
+    "v2_cti_r4 vs mass_top30_r4": {
+      "ties": {
+        "n": 121,
+        "mean_changes": {
+          "N": 0.04132231404958678,
+          "C": 0.008264462809917356,
+          "T": 0.04132231404958678,
+          "W": 0.010241486001297954
+        }
+      },
+      "losses": {
+        "n": 6,
+        "mean_changes": {
+          "N": 5.666666666666667,
+          "C": 0,
+          "T": -0.16666666666666666,
+          "W": 0.48579235925960046
+        }
+      },
+      "gains": {
+        "n": 3,
+        "mean_changes": {
+          "N": -2,
+          "C": 0,
+          "T": 0,
+          "W": -0.20756118558347225
+        }
+      }
+    },
+    "v2_cti_r4 vs blasst_cti_r4": {
+      "ties": {
+        "n": 128,
+        "mean_changes": {
+          "N": -0.046875,
+          "C": 0,
+          "T": -0.1640625,
+          "W": 0.026381366022178554
+        }
+      },
+      "losses": {
+        "n": 1,
+        "mean_changes": {
+          "N": 2,
+          "C": 0,
+          "T": 0,
+          "W": 0.17607807205058634
+        }
+      },
+      "gains": {
+        "n": 1,
+        "mean_changes": {
+          "N": -4,
+          "C": 0,
+          "T": 0,
+          "W": -0.13181647611781955
+        }
+      }
+    },
+    "cumulative_d128_r4 vs dense_flash": {
+      "ties": {
+        "n": 124,
+        "mean_changes": {
+          "N": -0.1532258064516129,
+          "C": 0,
+          "T": 0.04838709677419355,
+          "W": 0.08552496120213501
+        }
+      },
+      "gains": {
+        "n": 5,
+        "mean_changes": {
+          "N": -5.8,
+          "C": 0,
+          "T": 0,
+          "W": -0.07566676563583315
+        }
+      },
+      "losses": {
+        "n": 1,
+        "mean_changes": {
+          "N": -1,
+          "C": 0,
+          "T": 8,
+          "W": 0.03930321102961898
+        }
+      }
+    },
+    "cumulative_d128_r4 vs mass_top30_r4": {
+      "ties": {
+        "n": 125,
+        "mean_changes": {
+          "N": 0.08,
+          "C": 0.008,
+          "T": 0.296,
+          "W": 0.040101646156981585
+        }
+      },
+      "losses": {
+        "n": 4,
+        "mean_changes": {
+          "N": 5.5,
+          "C": 0,
+          "T": -0.25,
+          "W": 0.644918394216802
+        }
+      },
+      "gains": {
+        "n": 1,
+        "mean_changes": {
+          "N": -10,
+          "C": 0,
+          "T": 0,
+          "W": -1.0257847649045289
+        }
+      }
+    },
+    "cumulative_d128_r4 vs blasst_cti_r4": {
+      "ties": {
+        "n": 124,
+        "mean_changes": {
+          "N": 0.008064516129032258,
+          "C": 0,
+          "T": 0.024193548387096774,
+          "W": 0.05545066334607621
+        }
+      },
+      "gains": {
+        "n": 3,
+        "mean_changes": {
+          "N": -5.666666666666667,
+          "C": 0,
+          "T": 0,
+          "W": -0.17683966869177917
+        }
+      },
+      "losses": {
+        "n": 3,
+        "mean_changes": {
+          "N": -1,
+          "C": 0,
+          "T": 2.6666666666666665,
+          "W": 0.037005791518216334
+        }
+      }
+    }
+  }
+}

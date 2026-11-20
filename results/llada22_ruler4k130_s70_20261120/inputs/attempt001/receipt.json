@@ -1,0 +1,74 @@
+{
+  "splits": {
+    "development": {
+      "n": 13,
+      "split_sha256": "3fd387ed7f4fabd24d9232886a6f69a6f8b3cf394e23fb3da414fbb12406420b",
+      "per_task": {
+        "niah_single_1": 1,
+        "niah_single_2": 1,
+        "niah_single_3": 1,
+        "niah_multikey_1": 1,
+        "niah_multikey_2": 1,
+        "niah_multikey_3": 1,
+        "niah_multivalue": 1,
+        "niah_multiquery": 1,
+        "vt": 1,
+        "cwe": 1,
+        "fwe": 1,
+        "qa_1": 1,
+        "qa_2": 1
+      },
+      "minimum_tokens": 2538,
+      "maximum_tokens": 4218
+    },
+    "calibration": {
+      "n": 26,
+      "split_sha256": "66be1a8f15de2b7077c4f642e747aa685f8841c8e5611c255c570c4b7bdbfd62",
+      "per_task": {
+        "niah_single_1": 2,
+        "niah_single_2": 2,
+        "niah_single_3": 2,
+        "niah_multikey_1": 2,
+        "niah_multikey_2": 2,
+        "niah_multikey_3": 2,
+        "niah_multivalue": 2,
+        "niah_multiquery": 2,
+        "vt": 2,
+        "cwe": 2,
+        "fwe": 2,
+        "qa_1": 2,
+        "qa_2": 2
+      },
+      "minimum_tokens": 2208,
+      "maximum_tokens": 4153
+    },
+    "final": {
+      "n": 130,
+      "split_sha256": "2903c74e04878de8c670ed53bbfaa52dfeb87eda591c40f7d558cd8904b1f4f4",
+      "per_task": {
+        "niah_single_1": 10,
+        "niah_single_2": 10,
+        "niah_single_3": 10,
+        "niah_multikey_1": 10,
+        "niah_multikey_2": 10,
+        "niah_multikey_3": 10,
+        "niah_multivalue": 10,
+        "niah_multiquery": 10,
+        "vt": 10,
+        "cwe": 10,
+        "fwe": 10,
+        "qa_1": 10,
+        "qa_2": 10
+      },
+      "minimum_tokens": 2161,
+      "maximum_tokens": 4197
+    }
+  },
+  "tokenizer_sha256": "d4bf00cd6e1a32509f5b7c6a0d81d330b861a172adbcbd8b882ad621ccbe56e1",
+  "template_sha256": "17fbfd9f15607136dfb070154885364413aa1af8fe8942dcf46b1c8a80c4fdf0",
+  "prompt_cue": "preserved in the archived prompt text",
+  "scorer": {
+    "revision": "c3f5e3b4f87f97e048793bb510a3a6b19a46bf3a",
+    "metrics_sha256": "6740467c17b8dc06b6b30f4f97e54ce8de81db0dd879f1538d0b6b5727f4bd5f"
+  }
+}

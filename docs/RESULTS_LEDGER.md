@@ -1,5 +1,29 @@
 # Results ledger (verified results only)
 
+## LLaDA2.2-mini RULER4K130 at 70% denoising sparsity — 2026-11-20
+
+Frozen source `edd2be14`. One H100, seed 42, 130 prompts across 13 tasks,
+native sampler and all 20 denoising layers. The score is the official
+equal-task RULER macro. End-to-end latency is the synchronized warmed mean.
+
+| Arm | RULER / 100 | Pooled denoising skip | Mean seconds |
+|---|---:|---:|---:|
+| Dense Flash SDPA | 81.24 | 0.00% | 2.114 |
+| Dense FA4 | 80.74 | 0.00% | 2.132 |
+| All-kept sparse FA4 | 81.63 | 0.00% | 2.145 |
+| Mass ranking | 82.53 | 69.09% | 2.143 |
+| BLASST-CTI | 81.40 | 68.13% | 2.143 |
+| Gaussian32 V2-CTI | 81.40 | 69.09% | 2.170 |
+| Cumulative D128 | 81.53 | 69.15% | 2.193 |
+
+All 910 scored and 910 clean requests passed token and trajectory replay.
+Clean timing had zero measured captures or JIT compilations. Value-aware
+paired score differences against mass and BLASST-CTI include zero in their
+95% intervals. The H100 was released with the original compute mode restored.
+[Report](../results/llada22_ruler4k130_s70_20261120/attempt001/publication/attempt001/README.md) ·
+[Verification](../results/llada22_ruler4k130_s70_20261120/attempt001/postprocessing/attempt001/verification.json) ·
+[Completion](../results/llada22_ruler4k130_s70_20261120/attempt001/final_complete.json).
+
 ## HumanEval baseline numerical reproducibility diagnostic — 2026-10-19
 
 Complete six-question diagnostic only; no corrected full164 accuracy or speedup

@@ -13,6 +13,12 @@
   The threshold selector checks matched their same-state reference supports
   on 39 development requests. Primary execution is source-bound at
   `edd2be14`. See [the protocol](../results/llada22_ruler4k130_s70_20261120/attempt001/protocol.json).
+- The complete panel gives no clear value-aware advantage over mass or
+  BLASST-CTI at these pooled operating points. Mass ranked first on official
+  score. All sparse settings met the 65–70% denoising tile range. Native
+  trajectories produced similar output lengths and calls per request, while
+  discovery and support packing consumed the saved sparse attention time.
+  See [the report](../results/llada22_ruler4k130_s70_20261120/attempt001/publication/attempt001/README.md).
 
 ## 2026-11-07 — Completed BLASST/CTI/C-gate follow-up conclusions
 

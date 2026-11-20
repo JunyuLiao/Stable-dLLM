@@ -1,18 +1,18 @@
-## 2026-11-20 08:01 UTC — LLaDA2.2-mini RULER4K130 primary started
+## 2026-11-20 09:33 UTC — LLaDA2.2-mini RULER4K130 complete
 
-Verified execution commit `edd2be14`. The all-20-layer denoising study uses
-the same archived 130 prompts as the DiffusionGemma RULER4K130 panel, with
-LLaDA retokenization, official task caps, seed 42 and the pinned native sampler.
-The final split is separate from 13 development and 26 calibration prompts.
+Verified execution commit `edd2be14`. The same 130 archived prompts as the
+DiffusionGemma panel were retokenized for LLaDA with official task caps and
+seed 42. All 20 denoising layers were eligible. Prefill and commit were dense.
 
-Done: 91 development audit/clean pairs, 13 original native-forward replay
-checks and 39 same-state selector comparisons with identical support.
-Optimized discovery passed at the qualification points. The primary protocol
-is frozen and Stage A is running on the campaign's single reserved H100.
-Next: complete the dense Flash SDPA, dense FA4, all-kept FA4 and mass panels,
-bind measured mass work, calibrate BLASST-CTI, V2-CTI and cumulative D128 by
-counts, and verify official scores and synchronized replay timing. Publication
-and GPU release follow the complete run and final verification.
+All 910 audit and 910 clean requests passed verification. Official score /
+mean clean seconds: dense Flash SDPA 81.24 / 2.114, dense FA4 80.74 / 2.132,
+all-kept FA4 81.63 / 2.145, mass 82.53 / 2.143, BLASST-CTI 81.40 / 2.143,
+V2-CTI 81.40 / 2.170, cumulative D128 81.53 / 2.193. The sparse arms skipped
+68.13–69.15% of denoising tiles and 23.33–23.81% of overall mapped tiles.
+Accuracy intervals include zero for both value-aware methods versus mass
+and BLASST-CTI. GPU restored to Default with zero clients, 0 MiB and zero
+uncorrected ECC errors. No active worker or follow-up launch.
+[Report](results/llada22_ruler4k130_s70_20261120/attempt001/publication/attempt001/README.md) ·
 [Protocol](results/llada22_ruler4k130_s70_20261120/attempt001/protocol.json) ·
 [Qualification](results/llada22_ruler4k130_s70_20261120/qualification/attempt003/final_complete.json).
 
