@@ -47,6 +47,17 @@ for arm in ('v2_cti_r4','cumulative_d128_r4'):
   f" | {p['paired_sparsity_absolute_gap_pp']:.2f} |")
 lines += ['','Intervals resample paired IDs within each of the 13 tasks using unrounded answer credit. '
 'Intervals are unadjusted and describe this cohort. W ratios divide paired aggregate mean request times.','',
+'| Method vs baseline | Item score change | n | Δ N | Δ C | Δ T | Δ W (ms) |',
+'|---|---|---:|---:|---:|---:|---:|']
+for contrast, groups in verified['paired_trajectories'].items():
+ arm, base=contrast.split(' vs ')
+ for group in ('gains','losses','ties'):
+  if group in groups:
+   row=groups[group]
+   t=row['mean_changes']
+   lines.append(f"| {labels[arm]} vs {labels[base]} | {group} | {row['n']} | {t['N']:+.2f}"
+   f" | {t['C']:+.2f} | {t['T']:+.2f} | {1000*t['W']:+.1f} |")
+lines += ['','Each group pairs the exact same prompts. Deltas are descriptive means within each item-credit group.','',
 '## Physical work and native trajectory','',
 '| Method | Denoise kept / eligible tiles (M) | Valid denoise pairs skipped | Discovery QK / PV pairs (B) | Held-call share | Mean S (ms) | Amortized S / N (ms) | EOS / cap requests |',
 '|---|---:|---:|---:|---:|---:|---:|---:|']

@@ -5,6 +5,7 @@ import math
 from pathlib import Path
 import statistics
 import sys
+import runpy
 
 ROOT = Path.cwd()
 sys.path[:0] = [str(ROOT), str(ROOT / 'scripts/ruler/global70')]
@@ -12,6 +13,8 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'scripts/ruler/global70')]
 from scripts.ruler.llada4k import inputs, next_point, pooled
 from scripts.ruler.llada4k_runtime import ARMS, ADAPTIVE, DENSE, FA4, ALL, MASS, BLASST
 from scripts.longbench_multimodel import read, rows, sha, write
+from cohort import cohort, METRICS, RULER
+from scripts.ruler.global70.review import processed
 
 
 def verify(run, out):
@@ -92,7 +95,7 @@ def verify(run, out):
     out.mkdir(parents=True, exist_ok=False)
     write(out/'verification.json',dict(status='verified',requests=910,clean_replays=910,
           protocol_sha256=root_hash, complete_sha256=sha(run/'final_complete.json'), reference_sparsity=reference['sparsity'],
-          calibrations=calibrations, arms=arms))
+          calibrations=calibrations, arms=arms,paired_trajectories=paired_trajectories(run)))
 
 
 def p_hash(review):
@@ -100,6 +103,38 @@ def p_hash(review):
     assert marker['status']=='complete'
     assert marker['summary_sha256']==sha(review/'summary.json')
     return marker['protocol_sha256']
+
+
+def paired_trajectories(run):
+    """Group identical prompts by the direction of official item-credit change."""
+    archive = {row['id']:row for row in cohort('final')}
+    metrics = runpy.run_path(str(RULER/METRICS))['TASKS']
+    samples = {}
+    for arm in (DENSE, MASS, BLASST, *ADAPTIVE[1:]):
+        base = run/'panels'/arm
+        scored = {}
+        for path in base.glob('shard*/attempt001/private/generations.jsonl'):
+            for row in rows(path):
+                source = archive[row['id']]
+                metric = metrics[source['task_base']]['metric_fn']
+                scored[row['id']] = metric([processed(row['prediction'])], [source['outputs']])
+        timed = {row['id']: row for path in base.glob('shard*/attempt001/clean.jsonl') for row in rows(path)}
+        assert set(scored) == set(timed) == set(archive)
+        samples[arm] = {key: {'score': score, 'N': timed[key]['counts']['denoising_forwards'],
+                         'C': timed[key]['counts']['canvases'], 'T': timed[key]['T'], 'W': timed[key]['seconds']}
+                        for key, score in scored.items()}
+    result = {}
+    for arm in ADAPTIVE[1:]:
+        for control in (DENSE, MASS, BLASST):
+            groups = defaultdict(list)
+            for key, item in samples[arm].items():
+                other = samples[control][key]
+                group = 'gains' if item['score']>other['score'] else 'losses' if item['score']<other['score'] else 'ties'
+                groups[group].append({k:item[k]-other[k] for k in ('N','C','T','W')})
+            result[f'{arm} vs {control}'] = {
+                group: {'n':len(records), 'mean_changes':{k:statistics.mean(row[k] for row in records) for k in records[0]}}
+                for group, records in groups.items()}
+    return result
 
 
 if __name__=='__main__':
