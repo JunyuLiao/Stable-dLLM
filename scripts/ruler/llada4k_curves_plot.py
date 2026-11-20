@@ -111,7 +111,7 @@ def draw_figure(points,dense,out,partial):
                          "axes.spines.top":False,"axes.spines.right":False,"pdf.fonttype":42,
                          "savefig.facecolor":"white"})
     fig,ax=plt.subplots(figsize=(9.2,5.5))
-    fig.subplots_adjust(left=.10,right=.98,bottom=.20,top=.83)
+    fig.subplots_adjust(left=.10,right=.98,bottom=.23,top=.83)
     fig.text(.10,.94,"LLaDA2.2-mini on RULER4K",fontsize=19,weight="bold",color="#172033")
     subtitle=f"130 prompts · seed 42 · all 20 denoising layers eligible"
     if partial:
@@ -140,8 +140,8 @@ def draw_figure(points,dense,out,partial):
     ax.xaxis.set_major_formatter(PercentFormatter(100,decimals=0))
     ax.grid(axis="y",color="#E1E6EC",lw=.65)
     ax.set_axisbelow(True)
-    ax.legend(handles=[*arcs,ref],loc="upper center",bbox_to_anchor=(.5,-.20),
-              ncol=4,frameon=False,columnspacing=1.5,handletextpad=.45)
+    fig.legend(handles=[*arcs,ref],loc="lower center",bbox_to_anchor=(.53,.035),
+               ncol=4,frameon=False,columnspacing=1.5,handletextpad=.45)
     for extension in ("png","pdf"):
         fig.savefig(out/f"accuracy_vs_sparsity.{extension}",dpi=240 if extension=="png" else None)
     plt.close(fig)
