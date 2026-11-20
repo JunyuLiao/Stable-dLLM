@@ -2,8 +2,10 @@
 import argparse
 from pathlib import Path
 from statistics import mean
+from collections import defaultdict
 
 from scripts.ruler import llada4k_value96 as study
+from scripts.ruler.global70.review import item_credit, processed
 from scripts.longbench_multimodel import read, rows, sha, write
 
 LABELS=dict(zip(study.ARMS,("Dense Flash SDPA","All-kept FA4","Mass ranking","BLASST-CTI","V2-CTI",
@@ -36,6 +38,8 @@ def verify(root,out):
     dense=summary["arms"][study.rt.DENSE]["statistics"]["W"]["mean"]
     all_kept=summary["arms"][study.rt.ALL]["score"]
     assert abs(all_kept-81.62846153846154)<1e-10
+    scorer=study.sweep.Scorer(study.ROOT/binding["data"])
+    traces={}
     lines=(report.read_text().replace("(summary.json)","(../../summary.json)").rstrip()+"\n\n").splitlines()
     lines += ["## Work and request latency","",
               "| Arm | Retained tile work (M) | Skipped tiles / all phases | QK / PV discovery (G pairs) | CUDA discovery + packing (ms/request) | Sparse or dense denoise consumer (ms/request) | Mean W / Flash |",
@@ -54,6 +58,17 @@ def verify(root,out):
         assert sum(r["counts"]["canvases"] for r in audit.values())==counts["canvases"]
         if arm in study.QUERY:
             assert counts["query_observed_calls"]==counts["denoising_forwards"]
+        generations={r["id"]:r for p in (root/"panels"/arm).glob("shard*/attempt001/private/generations.jsonl") for r in rows(p)}
+        assert generations.keys()==audit.keys()
+        traces[arm]={}
+        for key,r in audit.items():
+            source=scorer.archive[key]
+            text=processed(scorer.tokenizer.decode(generations[key]["tokens"],skip_special_tokens=True))
+            masks=r["counts"]
+            traces[arm][key]=dict(score=item_credit(source["task_base"],text,source["outputs"]),
+                                  N=masks["denoising_forwards"], C=masks["canvases"], T=r["T"],
+                                  W=clean[key]["seconds"], kept=masks["kept_tiles"],
+                                  sparsity=1-masks["kept_tiles"]/masks["eligible_tiles"])
         sel=sum(spans.get(k,0) for k in ("complete_discovery","support_compaction"))*1000/130
         attention=sum(spans.get(k,0) for k in ("consumer_refresh","consumer_held","dense_denoise_attention"))*1000/130
         lines.append(f"| {LABELS[arm]} | {v['physical']['kept_tiles']/1e6:.2f} | {v['overall_sparsity']:.2%} | "
@@ -61,6 +76,31 @@ def verify(root,out):
                      f"| {sel:.1f} | {attention:.1f} | {v['statistics']['W']['mean']/dense:.3f}× |")
     lines += ["", "Audit event spans are separate from clean timing. PV discovery uses D32 except for cumulative D128. "
               "Dense prefill and commit are included in request latency and in the overall tile denominator.", "",
+              "## Paired outcomes and trajectories", "",
+              "| Comparison | Item score | Count | Δ N | Δ C | Δ T | Δ W (ms) | Δ kept tiles / request |",
+              "|---|---|---:|---:|---:|---:|---:|---:|"]
+    paired={}
+    for arm in study.VALUE:
+        refs=(study.sweep.MASS,study.rt.BLASST,study.rt.V2) if arm in study.QUERY else (study.sweep.MASS,study.rt.BLASST)
+        for ref in refs:
+            name=f"{LABELS[arm]} vs {LABELS[ref]}"
+            groups=defaultdict(list)
+            gaps=[]
+            for key,a in traces[arm].items():
+                b=traces[ref][key]
+                group="higher" if a["score"]>b["score"] else "lower" if a["score"]<b["score"] else "same"
+                groups[group].append({k:a[k]-b[k] for k in ("N","C","T","W","kept")})
+                gaps.append(abs(a["sparsity"]-b["sparsity"]))
+            result={}
+            for group in ("higher","lower","same"):
+                values=groups[group]
+                if values:
+                    m={k:mean(x[k] for x in values) for k in values[0]}
+                    result[group]=dict(n=len(values),mean_change=m)
+                    lines.append(f"| {name} | {group} | {len(values)} | {m['N']:+.2f} | {m['C']:+.2f} | "
+                                 f"{m['T']:+.2f} | {m['W']*1000:+.1f} | {m['kept']:+.0f} |")
+            paired[name]=dict(groups=result,mean_absolute_request_sparsity_gap_pp=100*mean(gaps))
+    lines += ["", "Each row pairs the same prompts. These are descriptive differences within score groups.", "",
               "## Calibration and task scores", "",
               "| Arm | Threshold | Count-only calibration | Final gap to mass (pp) | Candidates |",
               "|---|---:|---:|---:|---:|"]
@@ -80,6 +120,7 @@ def verify(root,out):
     write(out/"verification.json",dict(status="verified",requests=1040,clean_replays=1040,
           protocol_sha256=sha(protocol),completion_sha256=sha(root/"final_complete.json"),
           publication_sha256=sha(out/"README.md")))
+    write(out/"paired_trajectories.json",paired)
 
 
 if __name__=="__main__":
