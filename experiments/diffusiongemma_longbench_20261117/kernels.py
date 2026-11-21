@@ -335,7 +335,7 @@ def fa4_layout(cache,table,length,lists,n,h):
     return pages,lengths,cuq,combined
 
 
-def consume_paged_fa4(q,cache,layout,length,scale=1.):
+def consume_paged_fa4(q,cache,layout,length,scale=1.,*,num_splits=1):
     """FA4 ordinary dense attention on a per-head selected page table.
 
     Selected pages alias the live native cache. No KV packing/gathering and
@@ -356,7 +356,8 @@ def consume_paged_fa4(q,cache,layout,length,scale=1.):
         current=alias if combined else alias[:,:,group:group+1]
         result=flash_attn_varlen_func(packed[group*units*128:(group+1)*units*128],current[...,:d],current[...,d:],cu_seqlens_q=cuq,
             seqused_k=lengths[group*units:(group+1)*units],max_seqlen_q=128,max_seqlen_k=length,
-            page_table=pages[group*units:(group+1)*units],softmax_scale=scale,causal=False,pack_gqa=False)
+            page_table=pages[group*units:(group+1)*units],softmax_scale=scale,causal=False,pack_gqa=False,
+            num_splits=num_splits)
         results.append(result[0] if isinstance(result,tuple) else result)
     result=torch.cat(results,0) if len(results)>1 else results[0]
     return result.reshape(h,qb*128,d)[:,:n].transpose(0,1).contiguous()
