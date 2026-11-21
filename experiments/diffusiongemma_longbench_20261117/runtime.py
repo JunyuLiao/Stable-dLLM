@@ -5,13 +5,14 @@ import torch
 from experiments.diffusiongemma_fresh_20261113 import native
 from . import kernels
 from .sampler import Gate
-from .selector_optimizations import mass_exact_top128
+from .selector_optimizations import mass_exact_prefix
 
 GLOBAL=(5,11,17,23,29)
 
 
 class Runtime:
-    def __init__(self,arm,parameter=0.):
+    def __init__(self,arm,parameter=0.,*,mass_optional_budget=128):
+        self.mass_optional_budget=mass_optional_budget
         self.arm,self.parameter=arm,parameter;self.gate=Gate();self.bank={};self.workspaces={};self.derived_caches={};self.snapshot=None;self.audit=True;self.reset(0)
     def reset(self,prompt_length):
         for cache in self.derived_caches.values():cache.invalidate()
@@ -124,7 +125,7 @@ class Runtime:
                     self.counts['discovery_qk_ctas']+=u*jt*(128//discovery_rows)
                     self.counts['discovery_k_read_token_requests']+=u*(128//discovery_rows)*length
                 if self.audit and values is not None:self.counts['projected_value_tokens']+=(length-changed_start)*2
-                if self.arm=='mass_prefix_k8192_r4':keep=mass_exact_top128(stats,mapping)
+                if self.arm=='mass_prefix_k8192_r4':keep=mass_exact_prefix(stats,mapping,self.mass_optional_budget)
                 elif self.arm=='cumulative_d512_r4':keep=kernels.cumulative_fused(q[:n],k,v,stats,nu,mapping,self.parameter,impl.scale,rows_full=32,rows_cost=32)
                 elif self.arm=='blasst_cti_r4':keep=kernels.online(stats,nu,mapping,self.parameter-math.log(length),value=False,mandatory_interval=(self.current_start//64,math.ceil(self.current_end/64)),audit=self.audit)
                 else:
@@ -185,7 +186,7 @@ class Runtime:
             support_hash.update(str((e['layer'],e['length'],e['current_start'],e['first'],e['history'],e['held'])).encode())
             must=e['mandatory'].cpu();total=int(mask.sum());opportunities=mask.numel()
             if self.arm=='mass_prefix_k8192_r4':
-                expected=int(must.sum())+min(128,int((~must).sum()))
+                expected=int(must.sum())+min(self.mass_optional_budget,int((~must).sum()))
                 exceptional=e.get('fallback_units',torch.zeros(16*mask.shape[1],dtype=torch.bool)).cpu().view(16,mask.shape[1])
                 self.counts['mass_quota_violations']+=int(((mask.sum(-1)!=expected)&~exceptional).sum())
                 self.counts['mass_fallback_quota_exception_units']+=int(((mask.sum(-1)!=expected)&exceptional).sum())
