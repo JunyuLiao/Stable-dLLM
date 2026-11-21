@@ -12,11 +12,11 @@ import triton.language as tl
 
 @tr.jit(do_not_specialize=['L','START'])
 def _copy(CACHE,TABLE,K,V,L,START,PS:tl.constexpr,HK:tl.constexpr,D:tl.constexpr,
-          C0:tl.constexpr,C1:tl.constexpr,C2:tl.constexpr,C3:tl.constexpr,VALUE:tl.constexpr,B:tl.constexpr):
+          C0:tl.constexpr,C1:tl.constexpr,C2:tl.constexpr,C3:tl.constexpr,VALUE:tl.constexpr,B:tl.constexpr,KEY:tl.constexpr):
     x=tl.program_id(0)*B+tl.arange(0,B);pos=START+x//(HK*D);h=(x//D)%HK;d=x%D
     page=tl.load(TABLE+pos//PS,pos<L,0);off=page*C0+h*C1+(pos%PS)*C2+d*C3
     ix=(pos*HK+h)*D+d
-    tl.store(K+ix,tl.load(CACHE+off,pos<L,0),pos<L)
+    if KEY:tl.store(K+ix,tl.load(CACHE+off,pos<L,0),pos<L)
     if VALUE:tl.store(V+ix,tl.load(CACHE+off+D*C3,pos<L,0),pos<L)
 
 
@@ -37,7 +37,7 @@ class LayerCache:
 
     def invalidate(self):self.canvas=None;self.previous_start=None;self.length=0
 
-    def update(self,cache,table,length,current_start,canvas,bank=None):
+    def update(self,cache,table,length,current_start,canvas,bank=None,*,copy_keys=True):
         if not 0<=current_start<=length<=131072:raise ValueError('invalid cache coordinates')
         if self.canvas is None:start=0
         elif self.canvas==canvas:
@@ -46,8 +46,9 @@ class LayerCache:
             if canvas!=self.canvas+1 or current_start<self.previous_start:raise ValueError('invalid canvas transition')
             start=self.previous_start
         source=self.k if self.v is None else self.v
-        _copy[(tr.cdiv((length-start)*2*512,1024),)](cache,table,self.k,source,length,start,
-            cache.shape[2],2,512,*cache.stride(),self.v is not None,1024,num_warps=4)
+        if copy_keys or self.v is not None:
+            _copy[(tr.cdiv((length-start)*2*512,1024),)](cache,table,self.k,source,length,start,
+                cache.shape[2],2,512,*cache.stride(),self.v is not None,1024,copy_keys,num_warps=4)
         if self.v is not None:
             _squares[(2,tr.cdiv(length-start,16))](self.v,self.squares,length,start,self.v.stride(0),self.v.stride(1),num_warps=4)
         if self.projected is not None:

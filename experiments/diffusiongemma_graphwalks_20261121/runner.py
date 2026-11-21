@@ -10,6 +10,7 @@ import subprocess
 import time
 
 from .prepare import CONTEXT, LOOKAHEAD_RESERVE, MAX_OUTPUT, digest, json_bytes, save
+from .native_splits import native_global_splits
 
 ARMS = {
     "dense_full_fix51994": "dense_full_native_fix51994",
@@ -41,7 +42,7 @@ def replay_key(record):
 
 
 class Worker:
-    def __init__(self, reservation, arm, parameter, budget):
+    def __init__(self, reservation, arm, parameter, budget, optimization=None):
         from scripts.gpu_reservation import control, environment
 
         client_environment = environment(reservation)
@@ -56,7 +57,11 @@ class Worker:
         self.arm = arm
         self.native = native
         self.timing = timing_observer
-        self.rt = runtime.Runtime(ARMS[arm], parameter, mass_optional_budget=budget)
+        choices = optimization or {}
+        self.rt = runtime.Runtime(ARMS[arm], parameter, mass_optional_budget=budget,
+                                  consumer_splits=native_global_splits,
+                                  page_native_refresh=choices.get("page_native_refresh", False),
+                                  cache_gate_weights=choices.get("cache_gate_weights", False))
         self.capture_count = 0
         self.jit_count = 0
         native_capture = torch.cuda.CUDAGraph.capture_begin
@@ -80,7 +85,10 @@ class Worker:
         if {int(pid) for pid in clients.split()} != {lease["keeper_pid"], os.getpid()}:
             raise RuntimeError("Unexpected MPS client")
         self.receipt.update(gpu_uuid=lease["gpu_uuid"], graph_captures_after_build=self.capture_count,
-                            global_layers=list(runtime.GLOBAL), local_dense=True)
+                            global_layers=list(runtime.GLOBAL), local_dense=True,
+                            sparse_kv_reduction="native_global_splits_dynamic_bidirectional",
+                            page_native_refresh=self.rt.page_native_refresh,
+                            cache_gate_weights=self.rt.cache_gate_weights)
 
     def request(self, row, tokens, clean, collect_spans=True):
         import numpy as np
@@ -115,6 +123,8 @@ class Worker:
         metrics = rt.finish()
         if not clean and collect_spans:
             metrics.update(self.timing.finish(rt))
+            from scripts.dg_longbench_component_accounting import work_model
+            metrics["component_work_model"] = work_model(ARMS[self.arm], rt.geometry, metrics["counts"])
         calls = rt.canvas_calls + ([rt.call] if rt.call else [])
         counts = metrics["counts"]
         if not calls or not all(1 <= n <= 48 for n in calls) or sum(calls) != counts["N"] or len(calls) != counts["C"]:
@@ -147,14 +157,50 @@ def assert_clean(record):
         raise ValueError("Clean request captured, compiled or retried allocation")
 
 
-def run(config_path, out):
-    config = json.loads(config_path.read_text())
+def request_phase(worker, row, tokens, phase, progress):
+    clean = phase in ("warmup", "clean")
+    start = time.monotonic()
+
+    def event(kind, **fields):
+        with progress.open("a") as stream:
+            stream.write(json.dumps(dict(id=row["id"], phase=phase, event=kind,
+                                         unix_seconds=time.time(), elapsed_seconds=time.monotonic() - start,
+                                         **fields)) + "\n")
+
+    event("start")
+    rt = worker.rt
+    previous = rt.before
+    if not clean:
+        def before(phase_name, length, query_start, nquery):
+            new_canvas = phase_name == "denoise" and rt.phase != "denoise"
+            previous(phase_name, length, query_start, nquery)
+            if new_canvas and (rt.canvas == 1 or rt.canvas % 8 == 0):
+                event("canvas", canvas=rt.canvas)
+        rt.before = before
+    try:
+        result = worker.request(row, tokens, clean=clean)
+    except Exception as exc:
+        event("error", exception=type(exc).__name__)
+        raise
+    finally:
+        if not clean:
+            rt.before = previous
+    event("end")
+    return result
+
+
+def verify_sources(config):
     head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     if head != config["source_commit"]:
         raise ValueError("Runner source does not match the protocol")
     for file, expected in config["source_hashes"].items():
         if digest(Path(file).read_bytes()) != expected:
             raise ValueError(f"Source drift in {file}")
+
+
+def run(config_path, out):
+    config = json.loads(config_path.read_text())
+    verify_sources(config)
     base = Path(config["prepared"])
     manifest = base / "private" / (config["split"] + ".json")
     rows = json.loads(manifest.read_text())
@@ -164,26 +210,28 @@ def run(config_path, out):
     os.umask(0o077)
     (out / "private").mkdir(parents=True, exist_ok=False)
     save(out / "config_binding.json", {"sha256": digest(config_path.read_bytes()), "expected_requests": len(config["ids"])})
-    worker = Worker(Path(config["reservation"]), config["arm"], config.get("parameter", 0.0), config.get("budget", 128))
+    worker = Worker(Path(config["reservation"]), config["arm"], config.get("parameter", 0.0),
+                    config.get("budget", 128), config.get("optimization"))
     save(out / "runtime_receipt.json", worker.receipt)
     for question in config["ids"]:
         row = selected[question]
         tokens = json.loads((base / "private" / (question + ".json")).read_text())
         if digest(json_bytes(tokens)) != row["input_sha256"] or len(tokens) + MAX_OUTPUT + LOOKAHEAD_RESERVE > CONTEXT:
             raise ValueError("Input changed or exceeds context")
-        audit, output = worker.request(row, tokens, clean=False)
+        progress = out / "progress.jsonl"
+        audit, output = request_phase(worker, row, tokens, "audit", progress)
         if audit["allocation_retries"]:
             raise ValueError("Audit request retried allocation")
         save(out / "private" / (question + ".json"), output)
         save(out / (question + "_audit.json"), audit)
         if config.get("clean"):
-            support_replay, _ = worker.request(row, tokens, clean=False)
+            support_replay, _ = request_phase(worker, row, tokens, "support_replay", progress)
             if (replay_key(support_replay) != replay_key(audit)
                     or support_replay["support_sequence_sha256"] != audit["support_sequence_sha256"]
                     or support_replay["counts"] != audit["counts"]):
                 raise ValueError("Audit support replay changed")
-            warm, _ = worker.request(row, tokens, clean=True)
-            clean, _ = worker.request(row, tokens, clean=True)
+            warm, _ = request_phase(worker, row, tokens, "warmup", progress)
+            clean, _ = request_phase(worker, row, tokens, "clean", progress)
             assert_clean(clean)
             if replay_key(audit) != replay_key(warm) or replay_key(audit) != replay_key(clean):
                 raise ValueError("Audit and clean native trajectories differ")

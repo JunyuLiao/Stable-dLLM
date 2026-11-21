@@ -34,11 +34,23 @@ def compare(worker, row, tokens, out):
         if layout[1].tolist() != [length] * len(keep):
             raise ValueError("Packed length differs from native KV length")
         splits = native_global_splits(impl, q, metadata)
+        # Validate the physical page mapping independently of list compaction.
+        page_size = min(64, cache.shape[2])
+        offsets = torch.arange(0, length, page_size, device=q.device)
+        physical = metadata.block_table[0, offsets // cache.shape[2]]
+        heads = torch.arange(len(keep), device=q.device) // math.ceil(n / 128) // 8
+        base = physical[None, :] * 2 + heads[:, None] if layout[3] else physical[None, :]
+        expected = base * (cache.shape[2] // page_size) + (offsets % cache.shape[2] // page_size)
+        if not (layout[0][:, :len(offsets)] == expected).all():
+            raise ValueError("Packed logical-to-physical page mapping changed")
         item = dict(layer=layer_id, canvas=rt.canvas, call=rt.call, n=n, length=length,
-                    native_splits=splits, metadata_splits=metadata.max_num_splits,
+                    resolved_split_count=splits, metadata_splits=metadata.max_num_splits,
                     cache_page_size=cache.shape[2], cache_stride=list(cache.stride()))
-        for label, count in (("legacy", 1), ("native_splits", splits)):
-            selected = kernels.consume_paged_fa4(q[:n], cache, layout, length, impl.scale, num_splits=count)
+        flags = torch.zeros(layout[2].numel() - 1, device=q.device, dtype=torch.int32)
+        for label, count, flag in (("legacy", 1, None), ("static_matched_splits", splits, None),
+                                   ("dynamic_matched_splits", splits, flags)):
+            selected = kernels.consume_paged_fa4(q[:n], cache, layout, length, impl.scale,
+                                                 num_splits=count, bidirectional_flags=flag)
             delta = (selected.float() - output[:n].float()).abs()
             item[label] = dict(unequal=int(delta.count_nonzero()), max_abs=float(delta.max()),
                                mean_abs=float(delta.mean()), elements=delta.numel())

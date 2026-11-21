@@ -11,11 +11,18 @@ GLOBAL=(5,11,17,23,29)
 
 
 class Runtime:
-    def __init__(self,arm,parameter=0.,*,mass_optional_budget=128):
+    def __init__(self,arm,parameter=0.,*,mass_optional_budget=128,consumer_splits=None,page_native_refresh=False,cache_gate_weights=False):
+        if page_native_refresh and arm=='cumulative_d512_r4':
+            raise ValueError("Cumulative D512 needs the contiguous keys")
         self.mass_optional_budget=mass_optional_budget
+        self.consumer_splits=consumer_splits
+        self.denoising_flags={}
+        self.page_native_refresh=page_native_refresh
+        self.cache_gate_weights=cache_gate_weights
         self.arm,self.parameter=arm,parameter;self.gate=Gate();self.bank={};self.workspaces={};self.derived_caches={};self.snapshot=None;self.audit=True;self.reset(0)
     def reset(self,prompt_length):
         for cache in self.derived_caches.values():cache.invalidate()
+        self.cached_gate_weights=None
         self.geometry=[];self.prompt_length=prompt_length;self.call=0;self.canvas=0;self.phase=None;self.maps={};self.entries=[];self.counts=Counter();self.events=[];self.tensor_counts=[];self.gate.clear();self.canvas_calls=[]
     def retire_maps(self):
         for entry in self.maps.values():
@@ -92,6 +99,18 @@ class Runtime:
             w['stats']['mean']=torch.empty(scalars*32,device=q.device)
         if allocate_kv and rank==32 and 'projected' not in w:w['projected']=torch.empty((131072,2,32),device=q.device)
         return w
+    def gate_weights(self,n,qb,device):
+        coordinate=(self.canvas,self.call,n,device)
+        entry=self.cached_gate_weights
+        if self.cache_gate_weights and entry is not None and coordinate==entry[0]:
+            return entry[1],entry[2]
+        live=self.gate.weights(n,device)
+        weights=torch.ones((16,qb*128),device=device)
+        weights[:,:n]=live
+        weights=weights.reshape(16*qb,128).contiguous()
+        if self.cache_gate_weights:self.cached_gate_weights=(coordinate,live,weights)
+        return live,weights
+
     def attention(self,impl,layer,q,key,value,cache,metadata,output,*args,**kwargs):
         n=metadata.num_actual_tokens;index=int(re.search(r'layers\.(\d+)\.',layer.layer_name).group(1))
         if self.phase!='denoise' or index not in GLOBAL or self.arm.startswith('dense_'):return None
@@ -112,10 +131,14 @@ class Runtime:
                 rank=0 if self.arm in ('mass_prefix_k8192_r4','blasst_cti_r4','cumulative_d512_r4') else 32
                 workspace=self.workspace(q,rank,needs_value,allocate_kv=False)
                 derived=self.derived(index,q,needs_value,rank)
-                k,v,cached_nu,changed_start=derived.update(cache,metadata.block_table[0],length,self.current_start,self.canvas,self.bank.get(index))
+                table=metadata.block_table[0]
+                k,v,cached_nu,changed_start=derived.update(cache,table,length,self.current_start,
+                    self.canvas,self.bank.get(index),copy_keys=not self.page_native_refresh)
                 values=derived.projected[:length] if rank==32 else None
                 discovery_rows=128 if rank==32 else 32
-                stats=kernels.statistics(q[:n],k,values,impl.scale,rows=discovery_rows,buffers=workspace['stats'])
+                stats=kernels.statistics(q[:n],cache if self.page_native_refresh else k,values,impl.scale,
+                    rows=discovery_rows,buffers=workspace['stats'],
+                    page_table=table if self.page_native_refresh else None,length=length)
                 nu=torch.ones(u,device=q.device)
                 if self.arm not in ('mass_prefix_k8192_r4','blasst_cti_r4'):
                     nu=cached_nu;nu=nu[torch.arange(16,device=q.device)//8].repeat_interleave(qb)
@@ -132,13 +155,13 @@ class Runtime:
                     tau=self.parameter*256/length if self.arm=='v2_cti_length_r4' else self.parameter
                     w=None
                     if self.arm=='v2_cti_cgate_r4':
-                        live=self.gate.weights(n,q.device);w=torch.ones((16,qb*128),device=q.device);w[:,:n]=live
-                        w=w.reshape(u,128).contiguous()
+                        live,w=self.gate_weights(n,qb,q.device)
                     keep=kernels.online(stats,nu,mapping,tau,w,mandatory_interval=(self.current_start//64,math.ceil(self.current_end/64)),audit=self.audit)
             if self.audit:torch._assert_async((keep|~mapping[None,:]).all(),'mandatory current support missing')
             entry=dict(keep=keep,layer=index,length=length,nquery=n,current_start=self.current_start,current_end=self.current_end,
                 canvas=self.canvas,first=0,history=0,held=0,mandatory=mapping,lists=kernels.make_lists(keep))
             entry['fa4_layout']=kernels.fa4_layout(cache,metadata.block_table[0],length,entry['lists'],n,16)
+            entry['num_splits']=self.consumer_splits(impl,q,metadata) if self.consumer_splits else 1
             if self.arm!='allkept_global_sparse_consumer':entry['fallback_units']=stats.fallback_units
             if self.audit and self.arm=='v2_cti_cgate_r4':
                 entry['voters']=stats.voters
@@ -153,13 +176,22 @@ class Runtime:
             entry=self.maps[signature]
             if self.audit:self.counts['held_layer_calls']+=1
         if self.audit:entry['first' if refresh and self.call==1 else 'history' if refresh else 'held']+=1
-        result=kernels.consume_paged_fa4(q[:n],cache,entry['fa4_layout'],length,impl.scale)
+        flags=None
+        if self.consumer_splits:
+            units=entry['fa4_layout'][2].numel()-1
+            flag_key=(q.device,units)
+            if flag_key not in self.denoising_flags:
+                self.denoising_flags[flag_key]=torch.zeros(units,device=q.device,dtype=torch.int32)
+            flags=self.denoising_flags[flag_key]
+        result=kernels.consume_paged_fa4(q[:n],cache,entry['fa4_layout'],length,impl.scale,
+            num_splits=entry['num_splits'],bidirectional_flags=flags)
         if self.audit:
+            if self.consumer_splits:self.counts[f"consumer_splits_{entry['num_splits']}_layer_calls"]+=1
             self.counts['consumer_paged_calls']+=1
             self.counts['consumer_full_kv_gathers']+=0
             self.counts['consumer_fa4_launches']+=1 if entry['fa4_layout'][3] else 2
         if self.audit and refresh and self.arm!='allkept_global_sparse_consumer':
-            self.counts['discovery_gather_kv_bytes']+=(length-changed_start)*2*512*2*(1 if derived.v is None else 2)
+            self.counts['discovery_gather_kv_bytes']+=(length-changed_start)*2*512*2*(int(not self.page_native_refresh)+int(derived.v is not None))
             self.counts['derived_cache_updated_keys']+=length-changed_start
             self.counts['derived_cache_reused_prefix_keys']+=changed_start
             self.counts['derived_projection_updated_tokens']+=(length-changed_start)*2 if rank==32 else 0

@@ -26,14 +26,20 @@ def gather(cache,table,length,dimension,with_value=True,buffers=None):
 
 
 @tr.jit(do_not_specialize=["L","JT"])
-def _stats(Q,K,V,LM,MEAN,MAX,N:tl.constexpr,L,H:tl.constexpr,HK:tl.constexpr,
+def _stats(Q,K,V,LM,MEAN,MAX,PAGES,N:tl.constexpr,L,H:tl.constexpr,HK:tl.constexpr,
            D:tl.constexpr,R:tl.constexpr,JT,QB:tl.constexpr,SCALE:tl.constexpr,
            QS0:tl.constexpr,QS1:tl.constexpr,KS0:tl.constexpr,KS1:tl.constexpr,VS0:tl.constexpr,VS1:tl.constexpr,
-           ROWS:tl.constexpr,WITH_VALUE:tl.constexpr,J0):
+           ROWS:tl.constexpr,WITH_VALUE:tl.constexpr,J0,PAGED:tl.constexpr,
+           PS:tl.constexpr,CS0:tl.constexpr,CS1:tl.constexpr,CS2:tl.constexpr,CS3:tl.constexpr):
     u=tl.program_id(0);j=tl.program_id(1);r0=tl.program_id(2)*ROWS
     h=u//QB;row=r0+tl.arange(0,ROWS);qr=(u%QB)*128+row;key=(j+J0)*64+tl.arange(0,64);d=tl.arange(0,D)
     q=tl.load(Q+qr[:,None]*QS0+h*QS1+d[None,:],qr[:,None]<N,0.)
-    k=tl.load(K+key[None,:]*KS0+(h//(H//HK))*KS1+d[:,None],key[None,:]<L,0.)
+    if PAGED:
+        page=tl.load(PAGES+key//PS,key<L,0)
+        offset=page*CS0+(h//(H//HK))*CS1+(key%PS)*CS2
+        k=tl.load(K+offset[None,:]+d[:,None]*CS3,key[None,:]<L,0.)
+    else:
+        k=tl.load(K+key[None,:]*KS0+(h//(H//HK))*KS1+d[:,None],key[None,:]<L,0.)
     s=tl.dot(q,k)*SCALE;s=tl.where((qr[:,None]<N)&(key[None,:]<L),s,-float('inf'))
     mx=tl.max(s,1);safe=tl.where(mx>-float('inf'),mx,0.);e=libdevice.exp(s-safe[:,None]);z=tl.sum(e,1)
     ix=(u*JT+j)*128+row
@@ -45,8 +51,15 @@ def _stats(Q,K,V,LM,MEAN,MAX,N:tl.constexpr,L,H:tl.constexpr,HK:tl.constexpr,
         tl.store(MEAN+ix[:,None]*R+rd[None,:],mu)
 
 
-def statistics(q,k,values,scale,rows=16,tile_start=0,tile_count=None,buffers=None):
-    n,h,d=q.shape;length,hk=k.shape[:2];jt=tr.cdiv(length,64)-tile_start if tile_count is None else tile_count;qb=tr.cdiv(n,128);u=h*qb
+def statistics(q,k,values,scale,rows=16,tile_start=0,tile_count=None,buffers=None,*,page_table=None,length=None):
+    n,h,d=q.shape
+    paged=page_table is not None
+    if paged and (length is None or k.ndim!=4):
+        raise ValueError("Paged statistics require a native cache and a logical KV length")
+    if not paged:
+        length=k.shape[0]
+    hk=k.shape[1]
+    jt=tr.cdiv(length,64)-tile_start if tile_count is None else tile_count;qb=tr.cdiv(n,128);u=h*qb
     rank=0 if values is None else values.shape[-1]
     if buffers is None:
         lm=torch.empty((u,jt,128),device=q.device,dtype=torch.float32);mx=torch.empty_like(lm)
@@ -56,8 +69,9 @@ def statistics(q,k,values,scale,rows=16,tile_start=0,tile_count=None,buffers=Non
         lm=buffers['lm'][:count].view(u,jt,128);mx=buffers['mx'][:count].view(u,jt,128)
         mean=buffers['mean'][:count*rank].view(u,jt,128,rank) if rank else buffers['mean'][:1]
     source=k if values is None else values
-    _stats[(u,jt,tr.cdiv(128,rows))](q,k,source,lm,mean,mx,n,length,h,hk,d,max(rank,1),jt,qb,scale,
-        q.stride(0),q.stride(1),k.stride(0),k.stride(1),source.stride(0),source.stride(1),rows,bool(rank),tile_start,
+    _stats[(u,jt,tr.cdiv(128,rows))](q,k,source,lm,mean,mx,k if not paged else page_table,n,length,h,hk,d,max(rank,1),jt,qb,scale,
+        q.stride(0),q.stride(1),k.stride(0),k.stride(1),source.stride(0),source.stride(1),rows,bool(rank),tile_start,paged,k.shape[2] if paged else 0,
+        *(k.stride() if paged else (0,0,0,0)),
         num_warps=8 if rows>=64 or rank==512 else 4,num_stages=1)
     return SimpleNamespace(lm=lm,mean=mean,maximum=mx,query_blocks=qb,rank=rank)
 
@@ -335,13 +349,13 @@ def fa4_layout(cache,table,length,lists,n,h):
     return pages,lengths,cuq,combined
 
 
-def consume_paged_fa4(q,cache,layout,length,scale=1.,*,num_splits=1):
+def consume_paged_fa4(q,cache,layout,length,scale=1.,*,num_splits=1,bidirectional_flags=None):
     """FA4 ordinary dense attention on a per-head selected page table.
 
     Selected pages alias the live native cache. No KV packing/gathering and
     no block-sparse D512 interface (whose previous partial gate failed).
     """
-    from vllm.vllm_flash_attn.cute.interface import flash_attn_varlen_func
+    from vllm.vllm_flash_attn.cute.interface import _flash_attn_fwd, flash_attn_varlen_func
     n,h,d=q.shape;qb=tr.cdiv(n,128);pages,lengths,cuq,combined=layout
     # Each head/Q128 is one independent one-head attention sequence.
     packed=q.transpose(0,1).contiguous() if n==qb*128 else torch.zeros((h,qb*128,d),device=q.device,dtype=q.dtype)
@@ -354,10 +368,20 @@ def consume_paged_fa4(q,cache,layout,length,scale=1.,*,num_splits=1):
     # KV head through a strided view in its own call; no KV materialization.
     for group in range(groups):
         current=alias if combined else alias[:,:,group:group+1]
-        result=flash_attn_varlen_func(packed[group*units*128:(group+1)*units*128],current[...,:d],current[...,d:],cu_seqlens_q=cuq,
-            seqused_k=lengths[group*units:(group+1)*units],max_seqlen_q=128,max_seqlen_k=length,
-            page_table=pages[group*units:(group+1)*units],softmax_scale=scale,causal=False,pack_gqa=False,
-            num_splits=num_splits)
+        query=packed[group*units*128:(group+1)*units*128]
+        options=dict(cu_seqlens_q=cuq,seqused_k=lengths[group*units:(group+1)*units],
+            max_seqlen_q=128,max_seqlen_k=length,page_table=pages[group*units:(group+1)*units],
+            softmax_scale=scale,pack_gqa=False,num_splits=num_splits)
+        if bidirectional_flags is None:
+            result=flash_attn_varlen_func(query,current[...,:d],current[...,d:],causal=False,**options)
+        else:
+            # The pinned native SM90 kernel partitions the full logical KV range
+            # in its dynamic bidirectional branch. Use that branch on each
+            # selected sequence with its own true retained length.
+            if bidirectional_flags.shape != (units,):
+                raise ValueError("Expected one native denoising flag per packed sequence")
+            result=_flash_attn_fwd(query,current[...,:d],current[...,d:],
+                causal=True,dynamic_causal=bidirectional_flags,**options)
         results.append(result[0] if isinstance(result,tuple) else result)
     result=torch.cat(results,0) if len(results)>1 else results[0]
     return result.reshape(h,qb*128,d)[:,:n].transpose(0,1).contiguous()
