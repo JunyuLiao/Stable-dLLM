@@ -259,20 +259,32 @@ def publish(panel, cells):
 
 
 def release(panel):
-    from scripts.gpu_reservation import apps, environment, run, write
+    from scripts.gpu_reservation import apps, environment, run, start_ticks, write
 
     publication = panel.root / "publication/attempt001/verification.json"
     verification = load(publication)
     from .accuracy import verify_files
     verify_files(publication.parent, verification["artifact_hashes"])
+    if file_hash(panel.root / "protocol.json") != verification["protocol_sha256"]:
+        raise ValueError("Published protocol checksum changed")
     reservation = panel.reservation
     lease = load(reservation / "lease.json")
     gpu = lease["gpu_uuid"]
-    environment(reservation)
-    write(reservation / "release_requested.json", {"utc": datetime.now(timezone.utc).isoformat()})
+    if lease["status"] == "held":
+        environment(reservation)
+        write(reservation / "release_requested.json", {"utc": datetime.now(timezone.utc).isoformat()})
+    elif lease["status"] != "released":
+        raise ValueError("Unexpected reservation status at release")
+    original_mode = lease["original_compute_mode"].replace("_", "").lower()
+    receipt_path = reservation / "released.json"
     expiry = time.monotonic() + 90
+    last_reading = None
     while time.monotonic() < expiry:
-        if (reservation / "released.json").is_file() and load(reservation / "lease.json")["status"] == "released":
+        if receipt_path.is_file() and load(reservation / "lease.json")["status"] == "released":
+            released = load(receipt_path)
+            restored_mode = released["restored_compute_mode"].replace("_", "").lower()
+            if released["status"] != "released" or restored_mode != original_mode:
+                raise ValueError("Holder release receipt disagrees with the lease")
             with Path(lease["advisory_lock"]).open("r+") as lock:
                 try:
                     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -284,19 +296,33 @@ def release(panel):
                                "--format=csv,noheader,nounits"]).stdout.strip()
                 mode, memory, ecc = [value.strip() for value in reading.split(",")]
                 clients = apps(gpu)
-            break
+                last_reading = {"mode": mode, "memory_MiB": int(memory),
+                                "uncorrected_ecc_errors": int(ecc), "active_compute_clients": clients}
+                if mode.replace("_", "").lower() == original_mode and not (clients or int(memory) or int(ecc)):
+                    break
         time.sleep(1)
     else:
-        raise RuntimeError("Owned H100 lease did not release")
-    if mode.replace("_", "").lower() != lease["original_compute_mode"].replace("_", "").lower() or clients or int(memory) or int(ecc):
-        raise ValueError("Released H100 differs from its required restored state")
+        raise RuntimeError(f"Owned H100 did not reach the restored idle state: {last_reading}")
+    for key in ("pid", "mps_server_pid", "keeper_pid"):
+        try:
+            ticks = start_ticks(lease[key])
+            state = Path(f"/proc/{lease[key]}/stat").read_text().split(") ", 1)[1][0]
+        except FileNotFoundError:
+            continue
+        tick_key = "pid_start_ticks" if key == "pid" else key.replace("_pid", "_start_ticks")
+        if ticks == lease[tick_key] and state != "Z":
+            raise RuntimeError(f"Reservation {key} is still live")
     release_receipt = panel.root / "gpu_release_verification.json"
-    seal_json(release_receipt, {"status": "restored_idle", "gpu_uuid": gpu, "mode": mode,
-                               "memory_MiB": int(memory), "active_compute_clients": clients,
-                               "uncorrected_ecc_errors": int(ecc), "worker_accounting": worker_allocation(panel.root),
-                               "release_receipt_sha256": file_hash(reservation / "released.json")})
+    result = {"status": "restored_idle", "gpu_uuid": gpu, **last_reading,
+              "worker_accounting": worker_allocation(panel.root),
+              "release_receipt_sha256": file_hash(receipt_path)}
+    if release_receipt.is_file():
+        if load(release_receipt) != result:
+            raise ValueError("Final readback differs from the recorded verification")
+    else:
+        seal_json(release_receipt, result)
     seal_json(panel.root / "final_complete.json", {
-        "status": "complete_accuracy_only_independently_rescored_released", "source_commit": panel.commit,
+        "status": "complete_accuracy_only_independently_rescored_released", "source_commit": verification["source_commit"],
         "requests": verification["requests"], "protocol_sha256": verification["protocol_sha256"],
         "publication_sha256": file_hash(publication), "release_sha256": file_hash(release_receipt),
     })

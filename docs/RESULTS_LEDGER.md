@@ -3422,3 +3422,21 @@ Source `3374d8a2`. 910 primary and 910 clean requests. Neither value-aware
 arm gained score over the sparse baselines. H100 release verified.
 [Report](../results/diffusiongemma_ruler4k130_global70_20261120/attempt001/final_report_attempt001/README.md) ·
 [Completion receipt](../results/diffusiongemma_ruler4k130_global70_20261120/attempt001/final_report_attempt001/final_complete.json).
+
+## 2026-11-22 — DiffusionGemma GraphWalks 45K development sweep complete
+
+Source `4f73e316`. The 30 paired development graphs yielded 570 independently
+rescored rows, with 506 new scored requests, 64 reused rows
+and 160 new count-only requests. LOCAL remained dense.
+Corrected FULL, PIECEWISE and all-kept matched exact trajectories on 30/30 graphs.
+All-kept macro F1 was 0.2652. BLASST-CTI first crossed the 0.05 F1-loss
+threshold at B=256 with F1 0.2030 and 68.71% GLOBAL sparsity. Exact mass
+first crossed at B=64 with F1 0.0656 and 92.78% sparsity. Neither baseline
+crossed the 20% mean-call inflation threshold. Both value methods had
+higher point F1 than exact mass at B=64 within 0.5 percentage points
+of achieved sparsity. Both paired 95% intervals include zero, and
+all four deterioration contrasts had a sparsity mismatch at an endpoint.
+The H100 returned to Default with zero compute clients, memory use and uncorrected ECC errors.
+The 62 unexposed 45K graphs remain in the confirmation reserve.
+
+[Verified report](../results/diffusiongemma_graphwalks_global_20261121/attempt003/publication/attempt001/summary.md) · [Completion](../results/diffusiongemma_graphwalks_global_20261121/attempt003/final_complete.json) · [Release verification](../results/diffusiongemma_graphwalks_global_20261121/attempt003/gpu_release_verification.json)
