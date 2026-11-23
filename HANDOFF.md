@@ -5632,3 +5632,11 @@ snapshot. Require `final_complete.json` before final multi-benchmark claims.
 2026-11-11 10:28UTC resource closure for online-value investigation: tested
 reservation release verified DEFAULT/0MiB/noGPUclients; publication/attempt001/
 resource_release.json. Main-agent CPU scientific review pending.
+
+## 2026-11-24 — Gate 0 host execution and partial closeout
+
+Gate 0 campaign `results/gate0_baseline_defect_20261123/` ran on the host-level H100 lease in reservation attempt002 after sandbox attempt001 was preserved with its `no new privileges` failure. Gate 0A completed corrected DiffusionGemma FULL, PIECEWISE and repaired all-kept controls on an exposed 45K BFS item with `FIX_51994=1` and the campaign-local `FA4_LOCAL_FIX`. The clean FULL request was 26.179 s for 682 denoising forwards and 51 canvases. The all-kept wrapper was 34.036 s with identical trajectory counts. The CUDA-graph microbench recorded 112 measured rows across D=128 and D=512. LLaDA2.2-mini loaded and completed a short 32-token native smoke. Its 120K smoke was retained as an OOM probe. The optional third model was deferred because no local DreamReasoner or Fast-dLLM v2 checkpoint was available.
+
+Gate 0B sealed control reuse and verified the selector-plugin contract for SparseD, MAGE, RISA-read-plan, Step-dLLM, Exact Mass, BLASST-CTI, V2-CTI and Cumulative Full-D. Native generation for the four newly named external plugins was not connected to the pinned production adapter in this attempt. Gate 0C completed a 22-snapshot shared-state projection audit with 3,520 aggregate rows. The H100 lease was released and verified in Default mode with 1 MiB driver baseline memory, zero compute clients and zero uncorrected ECC errors.
+
+The final report is `results/gate0_baseline_defect_20261123/final_report/attempt001/summary.md`. This is a partial Gate 0 closeout pending native external-plugin generations.

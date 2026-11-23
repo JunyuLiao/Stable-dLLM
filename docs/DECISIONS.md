@@ -4969,3 +4969,8 @@ The H100 returned to Default with zero compute clients, memory use and uncorrect
 At B=64 on all 50 graphs, V2-CTI beat BLASST-CTI by 0.1342 F1 at a 0.365 percentage-point sparsity gap. The pointwise paired 95% interval was [0.0032, 0.2693]. On the 31 previously untouched graphs the matched gap was 0.0770 with interval [-0.0985, 0.2567].
 
 [Verified BFS report](../results/diffusiongemma_graphwalks_global_20261121/attempt004/publication/attempt001/summary.md) · [Independent verification](../results/diffusiongemma_graphwalks_global_20261121/independent_review/attempt005/final_audit.json) · [Completion](../results/diffusiongemma_graphwalks_global_20261121/attempt004/final_complete.json)
+
+## [D-010] 2026-11-24 — Gate 0 locks the two-model portfolio and preserves the native-plugin boundary
+- **Decision:** Keep LLaDA2.2-mini and DiffusionGemma-26B-A4B as the Gate 1 portfolio. Use corrected DiffusionGemma FULL with `FIX_51994=1` and `FA4_LOCAL_FIX=1`, and retain PIECEWISE and repaired all-kept controls. Treat DiffusionGemma as the D=512 hybrid vehicle and LLaDA2.2-mini as the all-global headroom vehicle.
+- **Evidence:** Gate 0A host runs completed 45K corrected FULL, PIECEWISE and all-kept controls with identical native trajectories. The measured corrected FULL W was 26.179 s and all-kept W was 34.036 s on 682 denoising forwards. LLaDA2.2-mini completed a short native H100 smoke. The 120K smoke was preserved as an OOM probe. The optional third model had no local checkpoint within the timebox.
+- **Impact:** Gate 1 uses the two verified models and does not claim a third-model result. Native SparseD, MAGE, RISA-read-plan and Step-dLLM score cells remain pending because their production adapter wiring was not present in the Gate 0 attempt.

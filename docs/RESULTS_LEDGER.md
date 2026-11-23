@@ -3451,3 +3451,9 @@ The H100 returned to Default with zero compute clients, memory use and uncorrect
 At B=64 on all 50 graphs, V2-CTI beat BLASST-CTI by 0.1342 F1 at a 0.365 percentage-point sparsity gap. The pointwise paired 95% interval was [0.0032, 0.2693]. On the 31 previously untouched graphs the matched gap was 0.0770 with interval [-0.0985, 0.2567].
 
 [Verified BFS report](../results/diffusiongemma_graphwalks_global_20261121/attempt004/publication/attempt001/summary.md) · [Independent verification](../results/diffusiongemma_graphwalks_global_20261121/independent_review/attempt005/final_audit.json) · [Completion](../results/diffusiongemma_graphwalks_global_20261121/attempt004/final_complete.json)
+
+## 2026-11-24 — Gate 0 baseline and projection artifacts
+
+Campaign: `results/gate0_baseline_defect_20261123/`. Gate 0A measured corrected DiffusionGemma FULL, PIECEWISE and repaired all-kept controls on one exposed 45K BFS item under the host-level MPS lease. Clean W was 26.179 s, 29.431 s and 34.036 s respectively. All three arms used N=682 and C=51. Gate 0A also produced a 112-row CUDA-graph operator microbench covering D=128 and D=512. Gate 0C replayed 22 sealed Q/K/V snapshots with 3,520 aggregate projection rows. Gate 0B control reuse and selector contract tests passed. Native SparseD, MAGE, RISA-read-plan and Step-dLLM generations were not run in this attempt, so no external-plugin quality result is entered as complete.
+
+[Gate 0 report](../results/gate0_baseline_defect_20261123/final_report/attempt001/summary.md) · [Runtime receipt](../results/gate0_baseline_defect_20261123/gate0a_roofline/attempt001/runtime_binding_receipt.json) · [Projection summary](../results/gate0_baseline_defect_20261123/gate0c_analysis/attempt001/projection_summary.csv) · [GPU release verification](../results/gate0_baseline_defect_20261123/reservation/attempt002/gpu_release_verification.json)
