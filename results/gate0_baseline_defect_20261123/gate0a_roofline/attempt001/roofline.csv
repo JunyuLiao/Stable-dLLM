@@ -1,0 +1,11 @@
+model,batch,length_tokens,step_ms,global_attention_ms,global_share_pct,local_attention_ms,local_share_pct,other_ms,prefill_share_pct,arm,status,source
+llada22_mini,1,4096,4.96,,8.1,,,,,dense_full_cuda_graph,imported_historical,docs/LLADA_STATUS_20261005_CN.md
+llada22_mini,1,32768,5.74,,16.4,,,,,dense_full_cuda_graph,imported_historical,docs/LLADA_STATUS_20261005_CN.md
+llada22_mini,1,65536,6.27,,23.8,,,,,dense_full_cuda_graph,imported_historical,docs/LLADA_STATUS_20261005_CN.md
+llada22_mini,1,122880,7.19,,33.8,,,,,dense_full_cuda_graph,imported_historical,docs/LLADA_STATUS_20261005_CN.md
+llada22_mini,4,65536,6.27,,41.0,,,,,dense_full_cuda_graph,imported_historical,docs/LLADA_STATUS_20261005_CN.md
+llada22_mini,4,122880,7.19,,55.2,,,,,dense_full_cuda_graph,imported_historical,docs/LLADA_STATUS_20261005_CN.md
+llada22_mini,8,65536,6.27,,52.2,,,,,dense_full_cuda_graph,imported_historical,docs/LLADA_STATUS_20261005_CN.md
+diffusiongemma26b_a4b,1,44739,38.38560750702521,,18.61281023441383,,21.54895175758779,,,dense_full_fix51994,measured_gate0a,gate0a_dense_full_fix51994_gw611
+diffusiongemma26b_a4b,1,44739,43.154026149523574,,18.61281023441383,,21.54895175758779,,,dense_piecewise,measured_gate0a,gate0a_dense_piecewise_gw611
+diffusiongemma26b_a4b,1,44739,49.90658263506537,,18.61281023441383,,21.54895175758779,,,allkept_paged_fa4,measured_gate0a,gate0a_allkept_paged_fa4_gw611

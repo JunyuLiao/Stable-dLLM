@@ -1,0 +1,36 @@
+{
+  "status": "plugin_harness_verified_reuse_only",
+  "harness": "experiments/gate0_selector_harness.py",
+  "unit_tests": {
+    "gate0_selector_harness": "4 passed",
+    "sparsed_port": "5 passed",
+    "vllm_adapter_constructor": "blocked_by_preexisting_torch_stub_no_grad_mismatch"
+  },
+  "controls": {
+    "dense_equals_all_kept": true,
+    "mandatory_support_preserved": true,
+    "shape_stable": true
+  },
+  "plugins": [
+    "sparse_d",
+    "mage",
+    "risa_plan",
+    "step_dllm",
+    "exact_mass",
+    "blasst_cti",
+    "v2_cti",
+    "cumulative_full_d"
+  ],
+  "native_missing_arms": [
+    "sparse_d",
+    "mage",
+    "risa_plan",
+    "step_dllm"
+  ],
+  "reason": "native LLaDA adapter exposes only dense/allkept/mass/BLASST/V2 arms; reservation and model runtime were verified, but no new external-arm generation was launched in this Gate 0 attempt",
+  "sealed_imports": [
+    "llada22_ruler4k130",
+    "diffusiongemma_graphwalks45k_bfs"
+  ],
+  "unseen_confirmation_reserve_touched": false
+}

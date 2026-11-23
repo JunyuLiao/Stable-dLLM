@@ -1,0 +1,17 @@
+{
+  "status": "partial_closeout",
+  "phase_receipts": {
+    "0A": "results/gate0_baseline_defect_20261123/gate0a_roofline/attempt001/runtime_binding_receipt.json",
+    "0B": "results/gate0_baseline_defect_20261123/gate0b_sota/attempt001/selector_plugin_receipt.json",
+    "0C": "results/gate0_baseline_defect_20261123/gate0c_analysis/attempt001/projection_fidelity_receipt.json"
+  },
+  "h100_workers": {
+    "microbench": "complete",
+    "diffusiongemma_controls": "complete",
+    "llada_short_smoke": "complete",
+    "llada_long_smoke": "oom_preserved"
+  },
+  "native_external_plugins": "pending",
+  "raw_data_published": false,
+  "unseen_confirmation_reserve_touched": false
+}

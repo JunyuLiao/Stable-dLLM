@@ -1,0 +1,30 @@
+{
+  "status": "complete_with_deferrals",
+  "branch": "multi-models",
+  "head": "b5c2d60836e5e12b73068c2255d5e5b78e8f712d",
+  "fix_51994": true,
+  "fa4_local_fix": true,
+  "fa4_local_fix_sha256": "4f3df79dbd9ce1b28ba56669780330c18d07f8309ad01d8db0136e4d86d0554c",
+  "diffusiongemma_runtime": "vllm_overlay_0.30.0_flashattention4",
+  "diffusiongemma_controls": {
+    "full": "passed",
+    "piecewise": "passed",
+    "allkept": "passed"
+  },
+  "llada_runtime": {
+    "hf_model_load": "passed",
+    "native_short_smoke": "passed",
+    "cuda_available": true,
+    "device": "NVIDIA H100 80GB HBM3"
+  },
+  "sglang_full_graph": {
+    "available": false,
+    "reason": "sglang module unavailable in host interpreter; prior status documents FlashInfer FULL graph as required path"
+  },
+  "third_dense_model": {
+    "decision": "defer_to_gate2",
+    "candidate": "DreamReasoner-8B/Fast-dLLM-v2-7B",
+    "reason": "no local weights/config for either candidate within 0.5-day cap"
+  },
+  "unseen_confirmation_reserve_touched": false
+}

@@ -1,0 +1,18 @@
+{
+  "campaign": "gate0_baseline_defect_20261123",
+  "attempt": "attempt001",
+  "source_commit": "b5c2d60836e5e12b73068c2255d5e5b78e8f712d",
+  "reservation_attempt": "attempt002",
+  "phases": {
+    "0A": "measured_controls_and_microbench",
+    "0B": "sealed_reuse_and_plugin_contract",
+    "0C": "shared_state_projection_audit"
+  },
+  "native_external_plugins": [
+    "sparse_d",
+    "mage",
+    "risa_plan",
+    "step_dllm"
+  ],
+  "unseen_reserve_sealed": true
+}
