@@ -4958,3 +4958,14 @@ The H100 returned to Default with zero compute clients, memory use and uncorrect
 The 62 unexposed 45K graphs remain in the confirmation reserve.
 
 [Verified report](../results/diffusiongemma_graphwalks_global_20261121/attempt003/publication/attempt001/summary.md) · [Completion](../results/diffusiongemma_graphwalks_global_20261121/attempt003/final_complete.json) · [Release verification](../results/diffusiongemma_graphwalks_global_20261121/attempt003/gpu_release_verification.json)
+
+## 2026-11-23 — DiffusionGemma GraphWalks 45K BFS sweep complete
+
+Source `6247172d`. The 50-question BFS panel independently rescored all 800 rows across four methods and four budgets. It used 560 new scored generations, 240 imported development scores and six fresh control qualification generations. LOCAL, prefill and commit remained dense.
+The full cohort had 6 of 24 sparsity-matched pairs, and the 31 previously untouched questions had 2 of 24.
+V2-CTI had the highest F1 point estimate on the full cohort at B=512, with 0.5270 F1 and 42.03% achieved GLOBAL sparsity.
+C-gate V2-CTI had the highest F1 point estimate on the previously untouched subset at B=256, with 0.5677 F1 and 74.34% achieved GLOBAL sparsity.
+The H100 returned to Default with zero compute clients, memory use and uncorrected ECC errors.
+At B=64 on all 50 graphs, V2-CTI beat BLASST-CTI by 0.1342 F1 at a 0.365 percentage-point sparsity gap. The pointwise paired 95% interval was [0.0032, 0.2693]. On the 31 previously untouched graphs the matched gap was 0.0770 with interval [-0.0985, 0.2567].
+
+[Verified BFS report](../results/diffusiongemma_graphwalks_global_20261121/attempt004/publication/attempt001/summary.md) · [Independent verification](../results/diffusiongemma_graphwalks_global_20261121/independent_review/attempt005/final_audit.json) · [Completion](../results/diffusiongemma_graphwalks_global_20261121/attempt004/final_complete.json)
