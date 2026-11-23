@@ -71,4 +71,4 @@ Gate 2 must first connect and run the four missing native plugins on the fast st
 
 ## Provenance and limitations
 
-All outputs under this campaign are sanitized. Raw prompts, token IDs, generated text, and Q/K/V snapshots remain in prior private result directories and are not copied into this campaign. `reservation/attempt001` is preserved as the sandbox failure. `reservation/attempt002` is the host-level lease used for the real H100 workers. The report is a verified partial Gate 0 closeout because the four new external SOTA native generations and a fresh SGLang FULL-graph run remain pending.
+Published artifacts under this campaign are sanitized. Private run leaves retain raw generated records and are excluded from the commits. `reservation/attempt001` is preserved as the sandbox failure. `reservation/attempt002` is the host-level lease used for the real H100 workers. The report is a verified partial Gate 0 closeout because the four new external SOTA native generations and a fresh SGLang FULL-graph run remain pending.
