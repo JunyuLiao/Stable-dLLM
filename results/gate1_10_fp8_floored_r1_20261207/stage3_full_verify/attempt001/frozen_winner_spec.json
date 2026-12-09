@@ -1,0 +1,44 @@
+{
+ "frozen_utc": "2026-12-07T01:46:21Z",
+ "frozen_before": [
+  "any Stage 3 cell (jobs 240-256)",
+  "the Stage 2 FP8 accuracy results (lse/amax decided by the pre-registered cost rule)"
+ ],
+ "method": "Gate 1.10 floored R1 + exact bos_subtract with one-stage native-FP8 Q_probe discovery (amax), r = 4, FoldLists + FoldedSparse",
+ "arms": {
+  "llada": "f1:2:fl=q:bos=1:disc=fp8:qp=8:dm=amax",
+  "diffusiongemma": "f1:2:fl=q:bos=1:disc=fp8:qp=32:dm=amax"
+ },
+ "knobs": {
+  "cap": "2B per unit (k_max = min(optional, max(3, ceil(2B))))",
+  "floor": "floor(B / 4) per unit"
+ },
+ "fixed": {
+  "budget": "exact K = U * ceil(B), B = prefix budget of the panel skip target",
+  "refresh": "r = 4 (calls 1, 5, 9, ...)",
+  "discovery": "one-stage native FP8 e4m3 Q_probe (LLaDA 8 strided rows / head, DG 32 rows / Q128 block), per-tile amax, exact BF16 mandatory tiles",
+  "bos": "exact zero-copy BOS-0 fold in the consumer + bos_subtract in ranking",
+  "epsilon": "zero offline epsilon",
+  "consumer": "FoldLists + FoldedSparse (LLaDA live: inherited unsplit FA4 + exact BOS-0 merge); DG paged FA4 + exact BOS-0 merge"
+ },
+ "evidence": {
+  "floor": "RULER4K95 exact: fl=m 74.59% vs floor-0 (== fl=q at B=2) Gate 1.9 77.83%; fl=q == fl=m for B >= 4",
+  "discovery_mode": {
+   "rule": "results/gate1_10_fp8_floored_r1_20261207/stage2_floor_screen/attempt001/freeze_rule_preregistration.json",
+   "rule_sha256": "b77746eab3375ec72e0d381c7b0935b7ad8ab1a90f9140ae4872eac7e52ea2c6",
+   "primary_median_cost_lse_vs_amax": 0.0319,
+   "decision": "amax (cost condition b failed: +3.19% > +3%)"
+  },
+  "dg_b256": {
+   "f1_exact": 32.95,
+   "fm_exact": 47.96,
+   "n": 15,
+   "note": "Floored marginal (fm) clears the 44% DG B=256 target on exact discovery (+15.0 pp vs f1, CI [-10.7, +41.9], unpowered). f1 stays frozen: the directive freezes ONE method for both models, fm has no LLaDA evidence (Gate 1.9 HumanEval depends on residual ranking), and re-verifying fm on the LLaDA panels does not fit the GPU budget. fm is the leading Gate 1.11 / Gate 2 pre-registration candidate."
+  }
+ },
+ "deviations": [
+  "DG GW-45K lse arms not run (cost rule fixed amax before results; GPU budget)",
+  "RULER4K95/97 and LLaDA HumanEval-50 frozen-rule cells are screen-mode leaves (accuracy identical to a full-mode audit pass by the runners' replay-key assertion; no clean timing) to fit the 5.0 GPU-h cutoff",
+  "RULER32K95 and DG GW-45K B=64/256 frozen-rule cells are full-mode leaves generated in Stage 2 / Stage 3 queue order"
+ ]
+}

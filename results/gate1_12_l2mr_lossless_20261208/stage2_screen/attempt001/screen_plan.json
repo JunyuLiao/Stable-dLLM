@@ -1,0 +1,71 @@
+{
+ "arms": [
+  "l2u:2:dm=lse",
+  "l2u:2:dm=amax",
+  "l2x:2:dm=lse",
+  "l2x:2:dm=amax"
+ ],
+ "cohorts": "exposed development cohorts only (LLaDA RULER32K n=26, RULER4K n=130, HumanEval n=164; DG GW-45K n=15); Gate 2 reserves sealed",
+ "decision": "D-043",
+ "discovery": "afp8",
+ "forms": [
+  "l2_unit",
+  "l2_rowmax"
+ ],
+ "gate": "1.12",
+ "method": "parameter-free convex L2-MR: global top-K of L2 marginal-residual priorities, zero floor, cap 2B, exact bos_subtract, r = 4, zero offline epsilon, all query rows",
+ "rules": {
+  "refine": "Exactly one pre-logged refinement round, only if no arm is eligible after w4: the best Stage 2 arm (most bars met, then mean margin, then the survive tie-breaks) re-runs with a one-tile per-unit floor (':fl=1', the minimal non-zero floor; everything else unchanged) through the same four cells in the same order, stopping at the first missed bar. If it is eligible it is the winner; otherwise the winner is the best complete arm by (bars met, mean margin) and Stage 3 reports the honest result.",
+  "select": "Eligible = ran all four cells and met all four bars. Rank eligible arms by mean margin, then minimum margin, then lse before amax, then Stage 0 form order. lse is the default estimator: a top-ranked amax arm is chosen only if it clears every bar on both models AND is within 1.0 pp of its same-form lse partner on DG GW-45K B=256 and LLaDA RULER4K-97 (amax >= lse - 1.0 on each cell the lse partner ran); otherwise the next-ranked arm is considered.",
+  "survive": "After each wave an arm survives if it meets the bar of every Stage 2 cell it has run. If no arm survives, the two arms with the highest mean margin (accuracy - bar, over the cells run) continue, flagged no_arm_meets_bars, so the freeze has complete data. A wave runs at most max_arms survivors, ranked by mean margin, then minimum margin, then lse before amax, then the Stage 0 form order.",
+  "unified": "One arm (same name, selector, estimator, discovery, cap, floor) is frozen for LLaDA2.2-mini and DiffusionGemma-26B-A4B."
+ },
+ "stage0_decision": "results/gate1_12_l2mr_lossless_20261208/stage0_forensic/attempt001/stage0_decision.json",
+ "stage0_decision_sha256": "6be0aca8b52236271e388063f25e97b182c77283f04868d4d92880a77ebb2c08",
+ "waves": [
+  {
+   "bar": 89.5,
+   "kind": "ruler",
+   "max_arms": 4,
+   "mode": "full",
+   "model": "llada",
+   "panel": "ruler32k",
+   "point": 95,
+   "record_masks": 20,
+   "wave": "w1"
+  },
+  {
+   "bar": 72.0,
+   "kind": "ruler",
+   "max_arms": 4,
+   "mode": "screen",
+   "model": "llada",
+   "panel": "ruler4k",
+   "point": 97,
+   "record_masks": 20,
+   "wave": "w2"
+  },
+  {
+   "bar": 45.0,
+   "kind": "graphwalks",
+   "max_arms": 3,
+   "mode": "full",
+   "model": "dg",
+   "panel": "graphwalks45k",
+   "point": 256,
+   "record_masks": 20,
+   "wave": "w3"
+  },
+  {
+   "bar": 80.0,
+   "kind": "humaneval",
+   "max_arms": 3,
+   "mode": "full",
+   "model": "llada",
+   "panel": "humaneval",
+   "point": 50,
+   "record_masks": 0,
+   "wave": "w4"
+  }
+ ]
+}

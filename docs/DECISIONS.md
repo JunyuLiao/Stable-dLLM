@@ -4860,6 +4860,102 @@ no speedup/noninferiorityclaim. Resource release receipt will close this entry.
 reservation release verified DEFAULT/0MiB/noGPUclients; publication/attempt001/
 resource_release.json. Main-agent CPU scientific review pending.
 
+## 2026-11-11 — Independent main-agent review accepts scores with causal limits
+
+New review: `results/llada_online_v2_investigation_20261110/supervisor_review_20261111/attempt001/`.
+Recomputed all 879 focused/full official scores and 134 continuation scores:
+zero differences. Checked 96 shards, 38 exact shams, source/model-stat/input/
+scorer bindings, calibration and work joins, publication totals and 1492
+unchanged historical files. No new native generation; released GPU state
+verified live. Original worker report and evidence remain unchanged.
+
+Joint length+retained and scalar gating do not establish a general online
+improvement. The separate D128 cumulative method restores AIME16 but cannot
+isolate projection from its objective change. AIME02/04 remain unresolved;
+joint has a partial 1/3 repair on04. Correct the conceptual claim: original
+refresh and held outputs both use ordinary masked FA4, with preserve-mass
+state only in routing. Neither small mean attention-error differences nor
+near-equal pooled sparsity establish task-level mask superiority. Preserve
+query-identity, allocation, executed-history and reuse as distinct hypotheses.
+
+## 2026-11-13 — Fresh DiffusionGemma campaign handoff; independence and reuse resolved
+
+User reopens only DiffusionGemma AIME26/HumanEval for six methods: V31,
+V2-CTI, BLASST-CTI, length-adapted V2-CTI, native C-gated V2-CTI and a
+full-dimensional cumulative-bound selector. Explicit answers authorize
+reuse of validated native runtime, upstream FA4, prompts/scorers and GPU
+infrastructure, while sparse selectors/custom kernels are implemented freshly
+without reading/copying old sparse code. Uniform four-call reuse without
+sticky retention or cross-canvas carry is confirmed for all six arms.
+
+Worker handoff: `results/diffusiongemma_fresh_methods_20261113/WORKER_HANDOFF.md`.
+Checkpoint config was read directly: five GLOBAL layers, D512, 16 Q/2 KV
+heads; canvas256. Full-information selection must use D512, and all current
+canvas/boundary tiles are mandatory. Keep LOCAL/prefill/commit native dense.
+Retain established Gemma thinking ON and 8192 output caps, AIME30 x3seeds and
+HumanEval164 xseed42. Target 48–52% physical GLOBAL denoising tile sparsity,
+including mandatory support. Fresh FULL corrected dense, PIECEWISE dense and
+all-kept controls; optimize and qualify before final calibration/generation.
+
+Old stop guards/failed attempts remain immutable; the new instruction opens a
+new campaign rather than reviving old coordinators. Preparation read protocols,
+metadata and mathematical definitions, not old sparse source. No worker/model
+generation/reservation was launched. Live GPU ownership remains for the worker
+to verify. Detailed reporting, privacy, integrity and hand-back requirements
+are in the new brief; no new result is claimed.
+
+## 2026-11-13 — Fresh Gemma campaign qualified and running
+
+Final frozen root `results/diffusiongemma_fresh_methods_20261113/attempt002/`,
+protocol a97908fd; bound at58a65ea7. Fresh six selectors/customkernels from
+mathematicalbrief, uniformr4/no sticky/carry;GLOBAL5/11/17/23/29only,D512,
+all current/boundarytiles mandatory,LOCAL/prefill/commit native dense.
+Ninearms inclfreshFULL/PIECEWISE/allkept, AIME90+HE164=2286finalrequests,
+thinkingON8192caps. Serialcoordinator startedHumanEvaldenseFULL; no results
+orcalibrationaccuracy claimed yet. Worker mutable progress:
+`results/diffusiongemma_fresh_methods_20261113/WORKER_HANDOFF.md` section12.
+
+Materialruntimeamendment before finals: defaultnativeInductorfailed cross-
+process reproducibility despite sameRNG/canvas/weightfingerprints/layer0
+attention. NativeeagerFFN/logitsmatch; selectedmode3 backend=eager/customops
+all retainsactualFULL/PIECEWISEgraphs andFA4. Four native crossprocess traces,
+36method/controlrequests+18finalsourcereplays exact;newFULLsameoutput/N14as
+PIECEWISE andzero warmcaptures. Do notpoololdInductoraccuracy/timings.
+Native sampler/acceptance/re-noising/EOS/stoppingunchanged. D512upstream
+sparse-listbinding failedpartialmaskgate; newindependentTritonconsumer
+passes53operator+42adversarialchecks(.004gate), rows32/cachedheldlists
+profile-selected;allfailed/partialattemptspreserved. No previousproject
+sparse implementations read/copied/imported during this freshcampaign.
+
+Persistentreservation results/diffusiongemma_fresh_methods_20261113/reservation/
+attempt001 held, exclusive/privateMPS,automatic900shealth. Native private
+logitcapturefilledrootdisk duringdiagnosis;checksum-verifiedsecondaryvolume
+relocationpreservesoriginalprivatepaths; nohistoricalevidence removed.
+Prepared194taskprompts re-encodeexactwiththinking;gold/template/source/model
+bindings frozen. Next: all18panels withindependent6prompt countcalibrations,
+o final retuning; clean timing/commonstateoperator/scorer/source/shard/
+privacy/fairness/historyaudits,report,thenverifiedrelease. Othermodels and
+historicalGemma stopguardsremainunchanged; no remotepush.
+
+
+
+## 2026-11-13 15:12 UTC — Fresh Gemma scoring representation and geometry
+
+Before any official scoring, detected that native vLLM display strings strip
+final-channel special tokens required by the frozen extractor. Saved IDs
+preserve them. Canonical checkpoint decoding(skip_special_tokens=False)
+exactly equals native HF decoding for1476/1476 HE outputs; saved displays
+exactly equal stripped decoding for1476/1476. Preserve all raw evidence and
+restore only scorer text representation, with source-bound reversible wrappers
+in scoring-only postattempt002. Official extraction/numeric/functional scoring
+unchanged; no output generation, EOS, sampler, cap or threshold modification.
+No correctness used for calibration. Four synthetic boundary checks pass.
+Mandatory current256 canvas geometry leaves no optional first-canvas half-
+budget tile for162/164 HE inputs and30/30 AIME inputs. Native captures and
+completed-record mandatory counters agree. This constrains fine-grained mask
+comparisons; it is not proof of an accuracy mechanism. Final results pending.
+
+
 ## 2026-11-13 16:27 UTC — User pauses fresh Gemma and releases resource
 
 Explicit user stop/free instruction supersedes holding the H100 through final
@@ -4874,6 +4970,7 @@ shard/hash/release receipts. Resume only after explicit instruction, in new
 reservation/immutable continuation with numeric replay; do not append old
 partial runs or change their hashes. This is a user pause, not a completed
 campaign or automatic worker failure.
+
 
 ## 2026-11-16 18:04 UTC — Fresh DiffusionGemma continuation completed and audited
 
@@ -4906,6 +5003,77 @@ UUIDlockavailable. Allownworkers/coordinators/keeper/MPSgone. No execution
 pending; supervisorscientificreview remainsseparate. Evidenceunder
 results/diffusiongemma_fresh_methods_20261113/attempt004/.
 
+
+## 2026-11-17 — Independent supervisor review of fresh DiffusionGemma complete
+
+Reviewed completion commit `d752f667` on `multi-models`; no new model generation
+or CUDA evaluation. Independently reproduced all 2,286 primary and 164
+superseded official correctness values. Seven focused CPU tests pass. Verified
+full checkpoint/source/input/scorer/shard identities, 878 published artifacts,
+816 historical and 492 preserved files, and byte-identical C-gate 60+30 joins.
+Primary worker reports and completed campaigns remain unchanged.
+
+Length-adapted V2 leads observed AIME accuracy (54/90 versus BLASST 48/90)
+at 45.08% versus 45.05% GLOBAL sparsity. Independently checked prompt-length
+tertiles also match within 0.20 percentage points; gains are +1/+3/+2 correct.
+Individual-request sparsity still differs (mean absolute 2.90 points), and the
+paired question-clustered interval is [-4.44,+17.78] accuracy points. No
+superiority claim. Cumulative D512 is promising; C-gate's HumanEval 159/164
+at 67.84% sparsity is a distinct operating point, not a matched-50% result.
+The qualified eager compiler backend and separate all-kept consumer control
+remain essential qualifications; default Inductor drift is unresolved.
+
+Independent report: `results/diffusiongemma_supervisor_review_20261117/attempt001/README.md`.
+Machine-readable audits, paired contrasts, allocation and validity checks are
+alongside it. Full tables remain in diffusiongemma_result_tables_20261117.
+No clean full-cohort speedup demonstrated. H100 read-only check: DEFAULT,
+0 MiB, no compute processes; no reservation acquired. No experiment running
+or new launch authorized by this review. Supervisor scientific review complete.
+
+
+## 2026-11-17 — LongBench v2 readiness audit: fresh Gemma needs adaptation
+
+CPU/source-only audit; no new generation, reservation or sparse-source edits.
+All frozen project/upstream hashes still match; 12 existing CPU tests pass.
+The launcher remains AIME/HumanEval-only, max_model_len=12288. Pinned text
+config supports 262144 positions; a new experiment limit needs GPU qualification.
+Found a partial-canvas C-gate integration issue: native observer returns 256
+padded rows while Gate.weights asserts history length equals actual query rows.
+CPU reproduction passes 256 and raises for 128/255. Fix valid-row observation
+and accounting or guarantee full-canvas headroom, without changing native math.
+This boundary was avoided by completed short-prompt panels.
+Cumulative D512 materializes 16 GiB tile means at 128K plus same-size temporaries;
+streaming/chunking and new length/memory/operator gates are required before launch.
+Freeze explicit cohort, token limit, thinking/output policy, scorer and sparsity:
+fresh Gemma's thinking-on/8192/~50% differs from old LongBench128/K512/~98%.
+Prompt construction must explicitly set thinking and canonical final-channel
+scoring; do not import old sparse selectors or silently reuse benchmark thresholds.
+Evidence: results/diffusiongemma_longbench_readiness_20261117/attempt001/README.md.
+No new benchmark was launched; historical evidence remains unchanged.
+
+
+## 2026-11-17 — Full503 LongBench worker assignment prepared, revision002
+
+User authorizes all503 LongBench v2 items on fresh DiffusionGemma, six selectors
+plus native FULL/PIECEWISE/all-kept, with kernel optimization before final panels.
+Explicit clarified budget:128 optional prefix KV64 tiles (K8192) PLUS all
+mandatory current/boundary tiles. Stage A completes full503 controls/mass results
+and binds actual pooled mass sparsity; only then Stage B independently count-
+calibrates threshold methods to that measured target and runs full503 panels.
+No fixed50/85/98% target, no full-panel calibration trials or accuracy tuning.
+Uniformr4 selected-support refresh/held semantics remain; this does not import
+the other task's dense-refresh behavior. ThinkingON/8192 output and common128K
+with disclosed middle truncation; clean full-cohort timing required against FULL.
+
+Worker handoff: results/diffusiongemma_longbench503_k8192_20261117/WORKER_HANDOFF.md.
+Contract: docs/DIFFUSIONGEMMA_LONGBENCH503_K8192_20261117.md.
+Dispatch message: MESSAGE_TO_WORKER.md beside handoff; assignment.json and
+preparation_receipt.json bind revision002. Superseded initial preparation is
+archived. No worker spawned or new LongBench implementation/generation launched.
+The separate prefix/dense-refresh AIME/HumanEval task retains its reservation;
+new worker may prepare CPU files but must wait for verified release/handover.
+All running/completed experiments and frozen sources remain untouched.
+
 ## 2026-11-17 — Fixed-prefix mass ranking with dense refresh complete
 
 - New independent source79aeffe1, protocol597f6052, results/diffusiongemma_prefix_dense_refresh_20261117/attempt001. Based only on reviewed fresh d752f667; top30 AIME/top2 HE wholly-prefix KV64 tiles plus all mandatory current/boundary support. Dense refresh uses unchanged D512 consumer, followed by three held calls. No calibration, K adjustment, sampler/runtime/LOCAL changes or October selector.
@@ -4926,6 +5094,82 @@ results/diffusiongemma_fresh_methods_20261113/attempt004/.
 - Independentofficialscore90/90agrees;8shards,10CPU/72independentCPU-CUDA/consumerchecks,9historicalreplays,5timingcells pass. Allsource/model/input/scorer/shard/budget/privacy/fairness/historyaudits pass,17checkpoint hashes and5326protectedfiles unchanged. No new failedworkers. Portable105sanitizedartifacts,zero pathredactions,independent exportaudit pass.
 - H100released afterreport/audits:DEFAULT,0MiB,0computeprocesses,ECC0,UUIDlockavailable,MPS/keeperexited;3151.351550sexclusiveallocation,notGPUbusytime. Reportfinal_report/attempt001/README.md andworker_handoff.json undernewroot;oldcompletedresults/failedattempts/stoppedscopes andconcurrentLongBenchworkpreserved.
 
+
+## 2026-11-17 — LongBench revision002 development pickup (not a result panel)
+
+At source c80694a4, own reservation acquired only after host idle/UUID lock and
+prior release verification. New isolated source namespace,5687 protected-file
+inventory,503 frozen thinking-on prompt inputs (230 middle-truncated), cap8192
+and common128K retained. Real-row gate tests and tested paged/D512 operator
+gates pass. Native FULL initializes/repeats through122361 prompt+8192 output
+with exact within-path replay and historical short control agreement.
+New selected-page FA4 is a distinct consumer numerical identity; actual native
+integration and all required full-model/replay/work gates remain pending.
+Stage A primary generation/calibration remain zero; no reference sparsity or
+accuracy result. Complete qualification/optimization before any primary panel.
+
+
+## 2026-11-17 — Explicit native FP32 threshold-boundary adjudication before LongBench primary
+
+At development source78ade90a/80136103, strict native-state FP64 mask audit
+found oneC-gate tile difference(layer5/head5/qblock1/tile659), risk.0100000131059
+versus.01. OriginalCUDA,optimizedCUDA and independentCPUFP32 agree on skipping;
+all other inspected native head/block/method tiles agree withFP64. Preserve
+failed strict gate and diagnostic; retain existingFP32 >= threshold comparison
+without tolerance bands, mathematics orparameter changes. Do not claimFP64
+bit identity. No primary generation/calibration oraccuracy examination yet.
+Ninety native cache-content checks and18six-method integrated audit/clean
+smoke requests pass; final cross-process/clean gates still pending.
+
+
+## 2026-11-17 — Preserve originalD512 long-address failure and newMPS recovery
+
+Old fullD512 standalone122617-key native-state profile illegal-addressed;
+int32mean-offsetexceedsINT32_MAX,consistentwithsource,notsanitizerproved.
+MPSservice subsequentlyrejectednewclient807. Gracefulownlease001release
+restoredDEFAULT0MiB0clientsECC0;ownlease002acquiredafterverification.
+Alloldfailedattempts retained,no primary/calibrationoutputs. NewMPS allpath
+replay mandatory before finalprimaryfreeze. Safe32Ksubstateprofilepasses
+original/boundedidenticalmasks,8.039/.09375GiBextra,21.039/15.885ms,no model.
+No algorithmchange andnofull128Koldprofilepassclaim.
+
+
+## 2026-11-18 — LongBench full503 reference generation/scoring reviewed, timing pending
+
+All2012StageAauditrequests/32shards complete. SupplementalCPUcoverage/source/
+quota/mandatory/r4/LOCAL audit passes;independentcanonicalofficialrescore
+2012/2012agrees. FULL253/503,PIECEWISE253,allkept250,mass251;FULL/PIECEWISE
+outputhashes503/503same. Masskept2306134880/eligible26075244800,actualGLOBAL
+91.1558457162%includingmandatory/allcalls. Do notfreezeadaptivecalibration
+target untilrequiredStageAclean503replays/scoring/workaudits finish.
+No threshold oraccuracy-directedtuning;cleanFULLrunning,ownlease002held.
+Partialcompletion,notfinalpanels/latency/noninferiority. Supplementalreview
+underdiffusiongemma_longbench503_k8192_20261117/attempt002.
+
+
+## 2026-11-18 15:44 UTC — STOPPED AT USER REQUEST; GPU released
+
+The computational worker and all automatic coordinators/monitors stopped. Owned
+reservation 002 was released at 15:43:35 UTC. Verified DEFAULT mode, 0 MiB used,
+no compute processes, no uncorrected ECC errors, and an available UUID lock;
+the holder, private MPS server and keeper exited. Nothing will auto-resume.
+
+All 2,012 Stage A audit requests completed and were independently rescored:
+FULL 253/503, PIECEWISE 253/503, all-kept 250/503, mass ranking 251/503.
+Actual mass GLOBAL sparsity is 91.1558457162%, including mandatory support and all
+calls. Clean timing saved FULL 63 (one complete shard) and PIECEWISE 10 (partial
+shard); the other arms have none. All 73 saved clean records match audit outputs
+and trajectories, with zero timed capture/JIT/retry events. The interrupted
+request and KeyboardInterrupt evidence are preserved without a fabricated record.
+
+Stage A remains incomplete; the calibration target is unfrozen and no adaptive
+calibration or evaluation has started. There is no clean full-cohort latency or
+speedup claim. Any continuation requires explicit user instruction, a fresh lease
+and new immutable continuation leaves. Frozen evidence and failed attempts remain
+intact. Stop/setup checkpoint:
+results/diffusiongemma_longbench503_k8192_20261117/stop_20261118/attempt001/README.md.
+
+
 ## 2026-11-20 (Hong Kong) — RULER4K GLOBAL-only value selector result
 
 At comparable pooled GLOBAL sparsity, exact mass ranking had the highest
@@ -4940,6 +5184,23 @@ native V2 parity but left request latency effectively flat. Static-buffer
 graph replay reduced dispatch time only in the synthetic probe.
 
 [Complete experiment and evidence](../results/diffusiongemma_ruler4k130_global70_20261120/attempt001/final_report_attempt001/README.md).
+
+## 2026-11-21 — Match native FA4 arithmetic before GraphWalks sparsity comparisons
+
+GraphWalks all-kept now uses the native dynamic bidirectional reduction and
+native-resolved KV split count on the selected page tables. On 30 live GLOBAL
+states the original consumer changed 3,290,982 of 62,914,560 BF16 output
+elements. The repaired consumer matched every element. Corrected FULL,
+PIECEWISE and repaired all-kept returned identical tokens and ordered
+denoising trajectories on both qualification graphs, with official F1 of
+1.0 at 45K and 0.0 at 90K. With trajectories matched, all-kept still took
+1.31× and 1.29× the corresponding FULL clean request time. These are
+two development controls. The held-out quality and latency tests proceed
+under the repaired implementation.
+
+[Same-state evidence](../results/diffusiongemma_graphwalks_global_20261121/qualification/consumer_parity/attempt002/README.md) ·
+[Qualification acceptance](../results/diffusiongemma_graphwalks_global_20261121/qualification/attempt002/controls_complete.json)
+
 
 ## 2026-11-22 — DiffusionGemma GraphWalks 45K development sweep complete
 
@@ -4970,7 +5231,320 @@ At B=64 on all 50 graphs, V2-CTI beat BLASST-CTI by 0.1342 F1 at a 0.365 percent
 
 [Verified BFS report](../results/diffusiongemma_graphwalks_global_20261121/attempt004/publication/attempt001/summary.md) · [Independent verification](../results/diffusiongemma_graphwalks_global_20261121/independent_review/attempt005/final_audit.json) · [Completion](../results/diffusiongemma_graphwalks_global_20261121/attempt004/final_complete.json)
 
+## 2026-11-23 — GraphWalks follow-up stopped before runtime execution
+
+The fresh GraphWalks selector replay and 90K BFS pilot were bound in immutable attempt007 but could not launch. The sealed interpreter fingerprint is present, yet its `vllm` module is absent. A discoverable vLLM 0.26.0/Torch 2.11/Triton 3.6 environment fails the pinned vLLM 0.30.0/Torch 2.13.0/Triton 3.7 identity and was not substituted. The latest measured trade-off remains the independently rescored 45K panel. No 90K quality or latency claim is made.
+
+## 2026-11-23 — Recover the pinned GraphWalks import environment
+
+The bare interpreter reproduces attempt007's missing vLLM import. The
+original launch overlay restores the exact runtime identity from the
+sealed 45K sweep. The pinned vLLM extensions, DiffusionGemma model module
+and FA4 backend import with CUDA visible on the H100 host. Verify the
+same environment for the supervisor and its workers. A fresh lease
+still needs native control qualification before experimental requests.
+[Host preflight](../results/diffusiongemma_graphwalks_global_20261121/independent_review/attempt008/runtime_preflight.json) · [Worker instructions](../results/diffusiongemma_graphwalks_global_20261121/FOLLOWUP_WORKER_HANDOFF.md#bind-the-recovered-runtime-before-reserving-the-gpu)
+
+## 2026-11-23 — 90K BFS pilot is unmatched and replay remains pending
+
+The recovered overlay enabled a fresh lease and exact three-control qualification. Attempt012 completed 60 independently rescored 90K BFS pilot requests. Exact mass and BLASST were near the 74% target at 76.30% and 76.12% achieved GLOBAL skip. V2 and C-gate were 95.38% and 90.24%, so their quality comparisons are unmatched. V2 had a negative point F1 gap versus corrected FULL. C-gate was near corrected FULL point F1 but its paired interval included zero. No latency or confirmation claim is made. The native-state replay and clean timing remain pending.
+
+## 2026-11-23 — Native-state replay passed parity without a promoted refresh path
+
+Attempt013 replayed one archived BFS row at each of 45K and 90K for exact mass, BLASST-CTI, V2-CTI and C-gate. Contiguous and paged discovery summaries matched exactly and native support and trajectory parity held through the audited refresh states. Candidate/reference clean ratios were 1.0127/1.0097, 1.0134/1.0196, 1.0041/1.0113 and 1.0036/0.9976 respectively. No refresh path was promoted. The replay scope is diagnostic and smaller than the full prespecified six-question set. End-to-end clean timing remains pending.
+
 ## [D-010] 2026-11-24 — Gate 0 locks the two-model portfolio and preserves the native-plugin boundary
 - **Decision:** Keep LLaDA2.2-mini and DiffusionGemma-26B-A4B as the Gate 1 portfolio. Use corrected DiffusionGemma FULL with `FIX_51994=1` and `FA4_LOCAL_FIX=1`, and retain PIECEWISE and repaired all-kept controls. Treat DiffusionGemma as the D=512 hybrid vehicle and LLaDA2.2-mini as the all-global headroom vehicle.
 - **Evidence:** Gate 0A host runs completed 45K corrected FULL, PIECEWISE and all-kept controls with identical native trajectories. The measured corrected FULL W was 26.179 s and all-kept W was 34.036 s on 682 denoising forwards. LLaDA2.2-mini completed a short native H100 smoke. The 120K smoke was preserved as an OOM probe. The optional third model had no local checkpoint within the timebox.
 - **Impact:** Gate 1 uses the two verified models and does not claim a third-model result. Native SparseD, MAGE, RISA-read-plan and Step-dLLM score cells remain pending because their production adapter wiring was not present in the Gate 0 attempt.
+
+## [D-011] 2026-11-24 — Gate 0 Attempt 002 remains partial pending native external coverage
+- **Decision:** Accept the corrected H100 runtime, full-layer FA4 measurements, and mathematically corrected shared-state projection audit as verified Attempt 002 evidence. Do not mark Gate 0 complete while the four external selector families lack full native RULER and GraphWalks cells with clean replay parity.
+- **Evidence:** `results/gate0_baseline_defect_20261123/final_report/attempt002/summary.md`, `gate0a_roofline/attempt005/`, `gate0b_sota/attempt002/`, `gate0c_analysis/attempt002/`, and `reservation/attempt003/`.
+- **Impact:** Gate 1 planning may use the corrected runtime and diagnostic projection tables. External-plugin quality, paired intervals, and end-to-end comparisons remain pending.
+
+
+## [D-012] 2026-11-25 — Gate 0 Attempt 003 locks native external evidence and Full-D diagnostics
+- **Decision:** Accept the Attempt 003 native selector harness and completed native cells as Gate 0 evidence. Lock DiffusionGemma-26B-A4B and LLaDA2.2-mini for Gate 1. Use Full-D BF16 centroids with bounded boundary shortlists as the primary value representation. Keep projected-V and Core+Value as diagnostic ablations.
+- **Evidence:** `results/gate0_baseline_defect_20261123/final_report/attempt003/summary.md`, `gate0b_sota/attempt003/`, `gate0c_analysis/attempt003/`, `gate0a_roofline/attempt006/`, and `final_report/attempt003/gpu_release_verification.json`.
+- **Limits:** DiffusionGemma exposed rows await independent official rescoring. LLaDA native cells use the 13-row frozen development manifest. RULER32K and HumanEval/AIME follow-up cohorts were not launched because no pinned Gate 0 input runner was available. No speedup, noninferiority, or general accuracy claim follows.
+
+## 2026-11-27 — Close Gate 0 Option B Attempt 004 with official CPU scores
+
+Use the independently verified score joins from Attempt 004 for the 36
+external cells. The B1 reference is all-kept plus the sealed curve at each
+nominal sparsity. The B2 official CPU results replace the inline
+`no_final_response` outcomes for analysis. Preserve B2 Step-dLLM as the
+executed log-mass variant and record the identical MAGE sparse step 0 and
+RISA-plan output hashes at each HumanEval target. B4 pairs nominal seed
+labels by problem and retains each three-seed cluster in resampling.
+
+Report measured calls, canvases, output lengths and achieved skip alongside
+accuracy. Clean replay evidence is available for B1. The B2 replay W and
+B3/B4 audit W support descriptive accounting. The DiffusionGemma cap and
+RNG differences limit the matched-control interpretation of the score
+intervals.
+
+[Audit and closeout](../results/gate0_baseline_defect_20261123/final_report/attempt004/summary.md) ·
+[Source and scoring receipt](../results/gate0_baseline_defect_20261123/final_report/attempt004/receipt.json)
+
+## 2026-12-04 — Close Gate 1.6 with Gate 2 still sealed
+
+The three matched-discovery synthetic operator comparisons met the
+one-sided speed threshold. Retain the post-receipt allocator abort and
+measured support distributions when interpreting the result. The grouped
+D512 discovery passes the FP32 and legacy numerical tolerances and
+exceeds 4× discovery speedup at both long lengths.
+
+Only the two disjoint RULER4K scalar fits completed. Native validation
+and ablations remain pending. Gate 2 is No-Go on this evidence. The H100
+release was verified after orphaned MPS cleanup, 28 minutes after the
+14.5-hour hard deadline.
+
+[Closeout and source pins](../results/gate1_6_wave_jdtc_20261203/final_report/attempt001/summary.md)
+
+## 2026-12-05 — Close Gate 1.7 as Redesign
+
+- **Held tails are stale.** Every tail (Jensen, exact-LSE, ESTRA, FlashBlock residual) is computed
+  at the refresh call and reused on held calls 2–4. No tail form wins on all panels, so tail
+  compensation is dropped from the method claim.
+- **rc2 helps quality but not latency.** The commit-synchronized refresh at canvas call 2 is the
+  only robust quality fix (+5.85 / +6.28 pp at LLaDA RULER4K 97%). It raises the LLaDA refresh
+  fraction from about 0.33 to about 0.6.
+- **Latency baseline correction.** LLaDA latency claims must use the exact split-KV fold dense,
+  because FA4 `num_splits` is inert for its GQA layout. Against that baseline the Gate 1.6B
+  operator speedups reverse at ≥32K.
+- **Gate 2 decision.** W1 and W2 do not beat Exact Mass @2B in any cell. Gate 2 stays sealed.
+  Redesign targets: a cheap commit-time refresh, a split fused sparse consumer, and pre-registration.
+
+[Final report](../results/gate1_7_dllm_native_alg_20261205/final_report/attempt001/summary.md)
+
+## 2026-12-06 — Close Gate 1.8 as No-Go
+
+- **Fast kernels do not rescue rc2.** exp2 GQA discovery plus fused selection cut the LLaDA 32K
+  refresh from 73 to 50 µs, about one fused dense call. rc2 still refreshes about 61% of calls, so
+  W1 stays at about 0.92× dense at B=1.
+- **Equally optimized Exact Mass dominates at 4K.** With the same fused selector, packer and
+  consumer, EM@3B on the r4 schedule is cheaper than W1 at every LLaDA state. At B_lat it ties or
+  leads W1 (4K97 −3.69, 4K95 −0.47) with fewer calls.
+- **Latency comparisons must use identical packers.** The first final pass packed EM lists with the
+  legacy torch argsort when one split won. That reversed the 4K comparison; it was fixed and
+  re-measured before reporting.
+- **Transferred ε fails non-transductively.** It gives 66% skip on eval vs a 50% calibration target,
+  and HumanEval scores 57.32. A successor needs a pre-registered per-request budget rule.
+- **Gate 2 decision.** Seven of the eight GO criteria fail; only DG latency passes, at its lenient
+  threshold. Gate 2 stays sealed.
+
+[Final report](../results/gate1_8_commit_sync_fast_20261205/final_report/attempt001/summary.md)
+
+## 2026-12-06 — Close Gate 1.9 (sub-linear residual mass) as No-Go
+
+- **Branch gate: no sub-linear discovery.**
+  - The A1-FP8 coarse pool keeps ≥ 95% of R1 retained mass and has ≥ 0.90 needle coverage at x4 on LLaDA.
+  - But the coarse FP8 read plus top-M already costs as much as the exp2 exact discovery at 32K.
+  - The full A5 refresh chain is 1.07–1.94x fused SplitDense, and Direction B (dense with a per-tile summary)
+    is 1.97–3.06x.
+  - Exact discovery plus the held call alone is 0.54x dense at LLaDA 32K B = 1, so the LLaDA ≤ 0.50x target
+    is out of reach for any rule on this consumer.
+- **The exact per-layer residual budget (R1) fixes the ε transfer failure.**
+  - The selection rule: global top-K residual mass with K = U·ceil(B), cap 2B and no offline ε.
+  - Non-transductive LLaDA HumanEval-50 scores 81.10 at 46.1% skip, vs 57.32 for Gate 1.8 W1 at 66% skip.
+  - Skip is set by the budget, not transferred from calibration: 96.65 / 95.00 / 94.89% on RULER 4K97 /
+    4K95 / 32K95, and 46.1% on HumanEval against a 50% target, because short prompts always keep their
+    mandatory tiles.
+- **bos_subtract is the one knob that matters.**
+  - It ranks tile 0 without token 0's mass; the consumer's exact BOS-0 fold is unchanged.
+  - Gains: +2.25 at 4K97, +3.46 at 32K95, +17.29 on DG GW-45K B = 64 (n = 15, wide intervals).
+  - Retired by the screens:
+    - R2 (online cross-layer dual): −9.62 at 4K97.
+    - rc2 for R1: no gain at f 0.55.
+    - Cap 4B: −1.41.
+    - A5 sub-discovery: accuracy-neutral, not cheaper.
+- **R1 beats Exact Mass at equal budget, not at equal cost.**
+  - At the same B and skip, R1 + bos beats canonical EM@B by +28.88 at 4K97, +30.90 on DG GW-45K and +14.03
+    on HumanEval.
+  - But the winner's refresh costs 1.6x dense at 32K; the one-program R1 selector and the BOS logits add
+    34 µs over Gate 1.8's fused EM selector. So B_lat is ≥ 3B.
+  - At B_lat the same-discovery Sub-EM leads: 4K97 −3.83 [−7.74, −0.15], 4K95 −4.55 [−7.60, −1.60] (winner
+    minus Sub-EM).
+  - A successor must make R1 selection nearly free (the parallel fast path, built but unvalidated here) before
+    its budget advantage can show at equal latency.
+- **DG GW-45K B = 256 collapses (19.72 vs 48.29 for EM@B).** The masks are well formed. A mass-allocated
+  budget across units fails on this cell, as Gate 1.7 W2 did (19.78), while a uniform per-unit budget does
+  not. A successor must screen every budget it claims.
+- **Process.** The agent session was killed at 09:30Z. The persistent lease then sat idle for 4.9 GPU-h
+  (10:54–15:45Z), which forced a reduced Stage 3 and skipped Stage 3.5. The queue design kept every result
+  and failed attempt.
+- **Gate 2 decision.** NO-GO: all six criterion groups fail. Gate 2 reserves stay sealed.
+
+[Final report](../results/gate1_9_sublinear_rmass_20261206/final_report/attempt001/summary.md)
+
+## 2026-12-07 — Close Gate 1.10 (native-FP8 Q_probe + floored R1) as No-Go
+
+- **The FP8 Q_probe discovery is cheaper, but not enough.**
+  - One-stage native-FP8 e4m3 discovery: 21 µs vs 28 µs exact at LLaDA 32K B = 1, so 1.3–1.6× cheaper rather
+    than the projected 2.5–3.4×. The per-tile epilogue limits `_qprobe_scores` (about 1 TB/s), not HBM.
+  - LLaDA batched attention: 0.47–0.66× of fused SplitDense (target ≤ 0.45). DG 45K: 0.49× (target ≤ 0.40).
+- **Floor.** The ⌊B/4⌋ per-unit floor (`fl=q`) was frozen.
+  - `max(1, B//4)` lost −3.24 at 4K95, where B = 2. The two rules are identical for B ≥ 4.
+  - The floor lifted DG GW-45K B = 256 from 19.72 (Gate 1.9) to 32.95 on exact discovery and 46.24 with the
+    frozen FP8 rule (n = 15). The floored marginal scored 47.96 on exact discovery.
+- **lse vs amax.** The cost rule was pre-registered before any accuracy existed, and lse cost +3.19% (> 3%), so
+  amax was frozen. lse showed no consistent accuracy gain: −3.31 at 4K95, +1.91 at 4K97, −4.88 on HE and −3.46
+  at 32K95, all with CIs spanning 0.
+- **Q_probe subsampling breaks R1, not FP8.** The frozen 8-row probe loses −20.17 at 4K97 and −34.15 on
+  HumanEval vs exact discovery.
+  - The same probe ranks well enough for Sub-EM: HE FP8 Sub-EM@B scores 70.73.
+  - All-row FP8 probes (`qp=32`, diagnostic) recover exact accuracy: 4K97 72.15 (−1.37), HE 79.88 (−1.22).
+  - But qp32 costs 1.10–1.26× dense on this kernel.
+  - Retire subsampled-probe R1. A successor needs cheap all-row FP8 QK, or a ranking selector.
+- **E2E.** The full-model CUDA-graphed LLaDA2.2-mini decode step (cosine 0.9917 vs HF) has dense attention at only
+  12–42% of the step. The method reaches 1.04–1.21× batched (target ≥ 1.30×). Attention-only sparsity cannot
+  meet the E2E target at 32K–128K, B ≤ 8, on this model.
+- **SGLang 0.5.16** serves LLaDA2 natively through generic `RadixAttention` backends and has no block-sparse
+  hook (Option A).
+- **Gate 2 decision.** NO-GO: all six criterion groups fail. Gate 2 reserves stay sealed. 4.378 GPU-h, release
+  verified.
+
+[Final report](../results/gate1_10_fp8_floored_r1_20261207/final_report/attempt001/summary.md)
+
+## 2026-12-07 — Close Gate 1.11 (all-row native-FP8 WGMMA discovery + floored R1) as No-Go
+
+- **All-row FP8 discovery is now cheap.** The single-launch, all-query-row e4m3 WGMMA discovery
+  (`experiments/gate1_11_kernels.py`) is faster than exact BF16 discovery on real masks:
+  - LLaDA: 1.95–3.50× at 32K–128K, B = 1–8;
+  - DG: 2.21× at 45K and 2.59× at 128K.
+- **Root cause of the earlier kernels' cost.** Every Gate 1.6–1.10 discovery kernel compiled with tensor strides in
+  `do_not_specialize`. That blocks Triton's divisible-by-16 specialization, so no cp.async pipelining was ever
+  emitted (offline TTGIR check).
+  - Strides are length-independent multiples of 16, so letting them specialize keeps a single compile per launch
+    configuration.
+  - The v2 kernels are bitwise-equal to v1 (tested).
+- **Freeze.** The pre-registered rule plus addendum001 chose amax, then f1.
+  - lse gained +2.99 for f1 but lost 2.30 for fm, and the rule needs +2.0 for both ranks.
+  - Summed margin over HE-50, 4K97 and DG256: f1 −7.40 vs fm −15.87.
+  - The floored marginal ranking (`fm`) does not transfer to LLaDA: −5.86 vs f1 on 4K97, CI [−10.26, −1.63].
+- **Systems criteria pass.**
+  - Attention is strictly below fused SplitDense / paged FA4 and below EM@2B at every gated state: LLaDA B = 4/8
+    0.419–0.550; DG 0.441 and 0.272. DG 45K misses its ≤ 0.44 target by 0.001.
+  - E2E batched decode step: 1.247× at 8×64K and 1.315× at 4×128K, vs EM@2B 1.123× and 1.177×.
+- **Accuracy fails on 4 of 8 cells.**
+
+  | Cell | Score | Threshold |
+  |---|---|---|
+  | HE | 78.66 | 79.5 |
+  | 32K97 | 85.64 | 87.5 |
+  | 4K97 | 69.58 | 71.5 |
+  | DG GW-256 | 39.37 | 44.0 |
+
+  - HE beats FP8 Sub-EM@B by +6.10, but the CI is [−0.61, +12.80] (CI > 0 required).
+  - The LLaDA misses are each within noise of Gate 1.9's exact-discovery R1, but all lie 2.4–4.0 below it.
+- **Bootstrap caveat.** Two arithmetically equivalent all-row FP8 discoveries (Gate 1.10 qp32 and Gate 1.11)
+  differ by 2.58 on 4K97 with a CI that excludes 0. Item-bootstrap CIs understate trajectory-level variance, so
+  thresholds 1–2 points below the exact reference need repeated trajectories to verify.
+- **Gate 1.10 correction.** Gate 1.10's batched E2E passed `U × quota` per request, so its numbers reflect a
+  budget of about 2B. Gate 1.10's files are left unchanged.
+- **Gate 2 decision.** NO-GO. Gate 2 reserves stay sealed. 4.186 GPU-h, release verified.
+- **Next.** Keep the rule. Pre-register a powered accuracy check (seeds per item on 4K97, 32K97 and HE; a larger DG
+  GraphWalks cohort) before any selector change.
+
+[Final report](../results/gate1_11_finalize_fp8_allrow_20261207/final_report/attempt001/summary.md)
+
+
+## 2026-12-08 — Close Gate 1.11B (single-arm `f1_lse` verification) as No-Go
+
+- **Scope.** D-041 pre-registered one arm, `f1:2:fl=q:bos=1:disc=afp8:dm=lse`. It was run with the frozen Gate 1.11
+  code (kernel sha256 `e4fdf1e8…`, unchanged) on the eight exposed development cells, with matched same-discovery
+  FP8-LSE Sub-EM controls, own-mask latency and the batched 20-layer LLaDA E2E. 2.576 GPU-h; release verified.
+- **Interpretation, frozen before generation.** The per-state dense bounds of criterion 2 and the E2E bars of
+  criterion 5 are pass conditions; 0.88× EM@2B is a reported target. Under the D-039-style CI-only reading,
+  criterion 2 passes.
+- **Kernel hygiene closed.** 94/94 Gate 1.11 kernel + policy tests pass on the final launch tables `e4fdf1e8`,
+  including 0 recompiles across 5 unseen lengths and the one-graph refresh-chain captures.
+- **`lse` vs `amax` (paired, item bootstrap).**
+  - LLaDA: HE +0.61, 32K95 −5.00, 32K97 −1.92 [−3.08, −0.77], 4K95 −3.83, 4K97 +2.99.
+  - DG: HE +2.44, GW-256 +7.02, GW-64 −2.83.
+  - The two modes score identically on 75–92% of LLaDA items.
+  - The Gate 1.11 evidence for `lse` (4K97 +2.99) reproduces exactly, but does not generalize to the other LLaDA
+    cells.
+- **Cost of `lse`.** Discovery is about 30% slower than `amax`. LLaDA B = 4 attention is 0.619 (32K) and 0.518
+  (128K) vs dense; the `amax` chain on the same maps gives 0.569 and 0.477. E2E is 1.231× and 1.292×, vs 1.247× and
+  1.315× for `amax`.
+- **Determinism correction.** Rerunning the same arm reproduced RULER4K-97 item for item, so the LLaDA pipeline is
+  deterministic for a fixed kernel. The Gate 1.11 "trajectory variance" caveat (qp32 vs afp8, 2.58 points) reflects
+  numerically different discoveries rather than stochastic run-to-run noise. Repeated trajectories therefore need
+  distinct sampler seeds, not reruns.
+- **Gate 2 decision.** NO-GO. Gate 2 reserves stay sealed, and no third model was touched.
+- **Next.** Do not lock `f1_lse`. Any model-scoped discovery mode (`amax` LLaDA / `lse` DG), or an exact tile-0/BOS
+  hybrid, is a new arm with its own pre-registration.
+
+[Final report](../results/gate1_11b_verify_f1_lse_20261208/final_report/attempt001/summary.md)
+
+## 2026-12-08 — Close Gate 1.12 (unified convex L2-MR, D-043) as No-Go
+
+- **Scope.** One parameter-free convex L2-MR allocator for both LLaDA2.2-mini and DiffusionGemma-26B-A4B:
+  - minimize Σ_u R_u²;
+  - zero floor, cap 2B, exact `bos_subtract`, r = 4, ε = 0;
+  - FP8 all-row discovery with the frozen Gate 1.11 kernel `e4fdf1e8…`.
+  Stages 0-5 were run on the exposed development cohorts. 4.431 GPU-h; release verified.
+- **Stage 0 (FP8 forensic): keep the frozen discovery.**
+  - BOS-excluded scales + exact BF16 tile 0 cut RMSE by 1.5 % / 1.3 % (bar ≥ 20 %).
+  - Per-tile scales are worse on LLaDA (+15 % RMSE).
+  - FP32 accumulation equals WGMMA, so the residual error is quantization.
+  - Scale tricks are closed as a lever.
+- **Stage 1.** `select_l2mr` is within 1.05x of `select_floored_r1` for `l2_unit` and `l2_rowmax`. `l2_rowmean` costs
+  1.22x at DG B = 256 and was excluded by a pre-result amendment.
+- **Stage 2.** The screen was pre-registered (`screen_plan.json`). No arm met all bars:
+  - `l2x:2:dm=lse` passed 32K-95 (89.87) and HE-50 (80.49), but missed 4K-97 (67.82) and GW-256 (39.52).
+  - The single `fl=1` refinement scored 89.49 on 32K-95 against a bar of 89.5.
+  - `l2x:2:dm=lse` was frozen as the best complete arm.
+- **Stage 3.**
+  - 4 / 10 cells pass: 32K-95, 32K-97, HE-50 (threshold only) and DG HE-50.
+  - Significant loss vs `f1_lse` on 4K-97: −4.74 [−9.22, −0.41].
+  - Gains vs `f1_lse` on LLaDA 32K: +5.77 (32K-95) and +4.23 (32K-97).
+- **Negative result.** The Stage 0 E2 / needle-recall proxy predicted 4K-97 gains that did not appear in accuracy.
+  - On DG GW-256 both L2 arms run away to the 32,768-token cap on items f1 solves in under 3K tokens: 5 / 15 vs
+    1 / 15.
+  - Minimizing Σ R_u² with a zero floor is not a lossless allocator on these exposed cells.
+- **Gate 2 decision.** NO-GO (D-043 criteria 2-5 fail). Gate 2 reserves stay sealed, and no third model was touched.
+- **Next.** Do not lock L2-MR. A regime- or model-scoped hybrid with f1 would be a new, separately pre-registered
+  arm. The GW runaway rate is a cheap pre-screen worth adding.
+
+[Final report](../results/gate1_12_l2mr_lossless_20261208/final_report/attempt001/summary.md)
+
+## 2026-12-08 — Close Gate 1.13 (principled zero-floor allocation + fast lse, D-045) as No-Go
+
+- **Scope.** First-principles zero-floor, zero-cummin allocators (R1-Geo, Renorm-L1 / L2; R1-Rel, R1-Pow and the
+  `r1_gf_005` floor-like boost as diagnostics) plus a fast per-tile `lse` FP8 discovery, unified across LLaDA2.2-mini
+  and DiffusionGemma-26B-A4B. Stages 0-5 ran on the exposed development cohorts. 4.568 GPU-h; release verified.
+- **Pre-result amendment.** After the Stage 1B selector bench and before any Stage 0 result, Stage 0 candidates were
+  restricted to forms within the D-045 criterion-1 selector bound (≤ 1.05x `select_floored_r1` on every state).
+  This removed `r1_geo_unit` (1.056x) and both worst-row Renorm forms (1.125x; also 46 % rank-non-monotone), each
+  of which had won its Stage 0 family head-to-head, and R1-Rel (1.131x), which had lost 2–5 to R1-Geo anyway.
+- **Stage 1: fast lse adopted.** `lg2.approx.ftz.f32` plus an lse-specific launch table gives 1.120x geomean over the
+  frozen `e4fdf1e8` lse with 0.0 error on real events and 130 / 130 identical outputs on 4K-97. The FMA-polynomial
+  `exp2` is slower than the SFU on H100 (0.56–0.98x): Cody–Waite / poly-exp2 offload is closed as a lever for this
+  kernel.
+- **Stage 2.** No arm met all four bars. `geo:2:disc=fast` passed 4K-97 (71.79), 32K-95 (89.10) and HE-50 (81.71)
+  and failed GW-256 (33.07, 5 / 15 runaways). Both Renorm arms (86.4 / 86.8) and the `gf` probe (87.56) failed 32K-95.
+  Refinement skipped (the single miss is 10.9 pp, not narrow). `geo` frozen by route `no_arm_meets_all_bars`.
+- **Stage 3.** 5 / 10 cells pass every check: 32K-90 89.49, 32K-95 89.10 (= Sub-EM@B_lat), HE-50 81.71 (+6.71 vs
+  Sub-EM@B), DG HE-50 95.73, 4K-97 71.79 (+21.41 vs Sub-EM@B), GW-64 43.02. Failures: 4K-95 75.90 (−4.35 vs f1-amax,
+  significant), HE-35 79.88, 32K-97 87.18, GW-256 33.07.
+- **Stage 4.** Criteria 4 and 5 pass: own-mask attention 0.604–0.855x EM@2B on the criterion states; E2E 1.225x
+  (8x64K) / 1.291x (4x128K) at 95 % skip. Criterion 1 fails on the selector bound only: `r1_geo_row` reaches 1.063x
+  `select_floored_r1` at LLaDA 128K-95 B = 4 (1.046x in Stage 1).
+- **Negative results.**
+  - A zero floor fails on DG GW-256 for the second gate in a row: `geo` runs to the 32,768-token cap on items f1-lse
+    solves in under 3K tokens (5 / 15 vs 1 / 15), the same pattern as L2-MR. Rank-monotone residual normalization
+    does not replace the floor on DG.
+  - Static Stage 0 allocator metrics (Dsum, Rmax, zero_active, waste) ranked Renorm ahead of R1-Geo; live 32K-95 put
+    Renorm 2.3–2.7 pp below. Snapshot allocator metrics, like the Gate 1.12 needle-recall proxy, are not a usable
+    arm-selection proxy.
+- **Gate 2 decision.** NO-GO (D-045 criteria 1, 2, 3 fail; 4, 5 pass). Gate 2 reserves stay sealed, and no third model
+  was touched.
+- **Next.** Keep the fast-lse discovery as a lossless, independently adoptable speedup. Do not lock a zero-floor
+  allocator for DG. Any DG-specific floor or a model-scoped hybrid is a new, separately pre-registered arm. Add the GW
+  runaway rate as a pre-screen ahead of LLaDA-only waves.
+
+[Final report](../results/gate1_13_principled_alloc_fast_lse_20261208/final_report/attempt001/summary.md)

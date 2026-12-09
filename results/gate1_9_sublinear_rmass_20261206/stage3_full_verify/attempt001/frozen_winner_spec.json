@@ -1,0 +1,102 @@
+{
+  "arm": "r1:2:bos=1",
+  "arm_fields": {
+    "bos": true,
+    "budget": 1.0,
+    "cap": 2.0,
+    "disc": "exact",
+    "eps": null,
+    "epsilon_used": false,
+    "eta": 0.5,
+    "gate": "1.9",
+    "name": "r1:2:bos=1",
+    "pool": 4.0,
+    "probe": 8,
+    "rc2": "off",
+    "select": "r1",
+    "tail": "none",
+    "tiles": 0
+  },
+  "evidence": [
+    {
+      "kind": "ruler",
+      "leaf": "results/gate1_9_sublinear_rmass_20261206/stage2_rmass_screen/attempt001/s2a_ruler4k_97/r1_2_bos-1",
+      "n": 130,
+      "n_over_c": 4.939102564102564,
+      "refresh_fraction": 0.32316677482154443,
+      "score": 73.52538461538462,
+      "skip": 0.966483606111685
+    },
+    {
+      "kind": "ruler",
+      "leaf": "results/gate1_9_sublinear_rmass_20261206/stage2_rmass_screen/attempt001/s2a_ruler4k_95/r1_2_bos-1",
+      "n": 130,
+      "n_over_c": 3.9082278481012658,
+      "refresh_fraction": 0.34493927125506074,
+      "score": 77.83307692307693,
+      "skip": 0.9500223537859185
+    },
+    {
+      "kind": "humaneval",
+      "leaf": "results/gate1_9_sublinear_rmass_20261206/stage2_rmass_screen/attempt001/s2a_humaneval_50/r1_2_bos-1",
+      "n": 164,
+      "n_over_c": 3.514851485148515,
+      "refresh_fraction": 0.3670020120724346,
+      "score": 81.09756097560977,
+      "skip": 0.46068468679532604
+    },
+    {
+      "kind": "ruler",
+      "leaf": "results/gate1_9_sublinear_rmass_20261206/stage2_rmass_screen/attempt001/s2a_ruler32k_95/r1_2_bos-1",
+      "n": 26,
+      "n_over_c": 4.02,
+      "refresh_fraction": 0.35323383084577115,
+      "score": 89.48692307692308,
+      "skip": 0.94887993140627
+    },
+    {
+      "kind": "dg",
+      "leaf": "results/gate1_9_sublinear_rmass_20261206/stage2_rmass_screen/attempt001/s2a_dg_gw45k_64/r1_2_bos-1",
+      "n": 15,
+      "n_over_c": 9.76443057722309,
+      "refresh_fraction": 0.2896628854449593,
+      "score": 44.03160667251976,
+      "skip": 0.9222065077662267
+    }
+  ],
+  "fast_select": false,
+  "fixed": {
+    "consumer": "Gate 1.8 FoldLists + FoldedSparse (LLaDA) / paged FA4 (DG) with exact zero-copy BOS-0 fold; no tail compensation",
+    "discovery": "exact (Gate 1.8 exp2 GQA kernel / DG GQA kernel)",
+    "offline_epsilon": null,
+    "refresh": "r = 4 (calls 1, 5, 9, ...), maps held between refreshes",
+    "rule": "R1 residual mass: per-layer exact budget K = U * ceil(B) optional tiles, global top-K residual R_{u,r} = max_i(1 - p_mand,i - sum_{m<r} p_{i,pi(m)}) with unique 64-bit keys"
+  },
+  "frozen_utc": "2026-12-06T15:45:08.235040+00:00",
+  "gate": "1.9",
+  "knobs": [
+    "bos=1",
+    "cap=2"
+  ],
+  "note": "Frozen after Stage 2 (pre-registered rule: highest screen accuracy at the exact per-layer budget, <= 2 knobs). bos_subtract beats plain R1 on every screened panel (4K97 +2.24, HE50 +0.61, 32K95 +3.46, DG GW-45K B=64 +17.29); cap 4B, rc2 full refresh, R2 online dual control and A5 sub-discovery (pool x4) do not beat cap 2B / r4 / R1 / exact discovery. FAST_SELECT=False: Stage 3 uses the one-program R1 ranking kernel validated in every Stage 2 screen (the parallel fast path was not re-validated after a test-harness defect, 032z; disclosed as a latency handicap for the winner).",
+  "source_sha256": {
+    "experiments/gate1_9_common.py": "144f8192c3b9825fec1de8c9a7be55f369fa6258ae8810eb50209c5d1b00791d",
+    "experiments/gate1_9_dg_runner.py": "11e78d2ea033c36cd9ee8ef394cccc4bf4358dd1d78687c9335efe1868dd0db7",
+    "experiments/gate1_9_freeze.py": "7d286c6b6233c152fa6970090d168ee43a0b1d25053cb4079515b5aef6ebce17",
+    "experiments/gate1_9_kernels.py": "fdc53617408ecd3ef51249907ae03f2edd43ae0c75dc185f5040c811b744d206",
+    "experiments/gate1_9_latency.py": "e7df73f5e9ecc16483c6f2b30ddb35bd12bfa835b0a05ef42e6bbccef40b43bd",
+    "experiments/gate1_9_llada_runner.py": "ab04be73cd7b0be7384b544ebe5799548000a99d0df8890e4ec2b103bd59385e",
+    "experiments/gate1_9_pareto.py": "e5234f55aff145998a11dc89a109f98b264d3143786c5e6b8289084f308825b8",
+    "experiments/gate1_9_policy.py": "1e0cb48ad9aa1db118c08027b4e78bf99d8e2c8875db04cc695998856165f03b",
+    "experiments/gate1_9_proxy_screen.py": "d57b981f1efe312133c0b579a1bb4fa27785c57ba49b762dbc63dd3500b88fa9",
+    "experiments/gate1_9_receipts.py": "80b66746b2c007e6a1d8a43762fe80f81465f24fdd757ac9d4795c18de8005e8",
+    "experiments/gate1_9_release.py": "eb36168b52b275f2360349b77c5ba4c1d4334ee64612caa56570f72b5ebe84f2",
+    "experiments/gate1_9_report.py": "7ab379d23ace0048074886636686adf8e04ffd6c3682f00b9b8ea193e36b7d5f",
+    "experiments/gate1_9_screen_summary.py": "9b62b925a6e7ed0c7ed274ae347739aeacc389779695d40c61e3e18ed3cc0a88",
+    "experiments/gate1_9_select_bench.py": "789541ecd5bbb67fef454547c53a3ad1a94a0072d56f59dffceec9d45ac13389",
+    "experiments/gate1_9_snapshot.py": "1772d52b511cbcda56aa8f08f9eda9a4e68a69cab747d2f04dc1a5e3bb345b1b",
+    "experiments/gate1_9_stage1_gate.py": "3cf87ea28f652a6c2c5babc5027e91653ce80763e9db23271bce4ec277ba382f",
+    "tests/test_gate1_9_kernels.py": "3ca3b96ccc8c416eb84a5e911654c6d9499f59a334d0d819b90ec949d7b6d500",
+    "tests/test_gate1_9_policy.py": "ab2a4658224712fecd5beea1c63a85b83348e34c8ff96da93cc8f5968509a082"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "status": "verified",
+  "decision": "D-018",
+  "git_commit_at_execution": "e182b410941418e837ff5a9f45c76954079f1a30",
+  "frozen_runner_sha256": "193f4ce761e6bec97e515a376eba8b77e10abd6da75eb362a816aa4f02a7a6ee",
+  "scorer_sha256": "7a9e195cfcec3fa6ae6ec4b8a28f164749f95e12648536149ff8189002870104",
+  "dataset_sha256": "0c900f9e48cd8b311e9889b487802e393258409bfb7e37c917a5804bf637ba5b",
+  "upstream_code_sha256": {
+    "models/LLaDA/generate.py": "907a784e84da94e33e5965ed429f9c4547718fc25bb65bc1e8c37f7f12d839b5",
+    "models/LLaDA/modeling_llada.py": "b4e33eb84540269533e5ba1e7dcb84afa2a77cc1d8ce6d69b59d411af57eb376",
+    "models/LLaDA/configuration_llada.py": "c947a64d8b735affa69d5adeb416c83ce607c8925270884e4471ae11068e2bfe",
+    "models/LLaDA/SparseD_utils.py": "26c65b5b29c093ed65d831c42c90ce37a1396c9ff79a5e3c051a1c46e3113013"
+  },
+  "checkpoint_identity": {
+    "revision": "84346fd91ba60252d260022201ad6fc5a3468fb2",
+    "weights_blob_names": {
+      "model-00001-of-00006.safetensors": "cf6ceae71f03f0bbf6a371f2f8c482cd32effbae9a690557a36c3d852afbc658",
+      "model-00002-of-00006.safetensors": "78604a4959f8cc112975c7c96ac0170d581583e821a8454e2836b1ad6ca15f09",
+      "model-00003-of-00006.safetensors": "bca64b9ce41882c933ea92c1922a775482142751ae4232995ff170a711146fc4",
+      "model-00004-of-00006.safetensors": "18bd0b801ac72971f533b6d053b9585831e65e15666a291c9c6caa9728dfa12d",
+      "model-00005-of-00006.safetensors": "b30415116b9efd6733aad2c573b94fb4f7d60116a239e86f997649cbbad7a5db",
+      "model-00006-of-00006.safetensors": "3aa5e8d574e85c327c0f8a2b12e2ab2aa4b3b66db97dacd9b52cb20227441172"
+    },
+    "metadata_sha256": {
+      "config.json": "5f99fefe855fdb5100bb6cadb57bdb09fae723ad54811f95c00ecacf29d58a6a",
+      "model.safetensors.index.json": "529c88f26aebf7797ba124ceea1e0a574f5057b3b54132800c2a2e20e79d862c",
+      "special_tokens_map.json": "e9f1f0f6fa133da3169ae69b1969c51cced047a900050893d7a0711c6bd063aa",
+      "tokenizer.json": "f09aab25f02ff7f8e211886462903e22092001e6a41c6be5dd238c34ed0c2287",
+      "tokenizer_config.json": "b9a6102c39a4f42f47f0d63fc6cee58a2381199d90f2a4f39b3f6871f32b4119"
+    }
+  },
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 738
+  },
+  "approved_previous_receipt_sha256": "a8be1d370c494dac71a93024ba320b552ac2ee065e8446b59074c1332720a676",
+  "historical_artifacts_verified_unchanged": 77,
+  "release_marker_sha256": "93bc47c220b897e33a7262963e02804e9bc28a26297b28b6b03257e9d9bd1170",
+  "files_sha256": {
+    "final_report/attempt002/closeout.py": "720d0f0b7d3f682e1346ef586a46f099a35b2a5db3856f01bf06674de18b73ad",
+    "final_report/attempt002/gpu_release_verification.json": "e2fa5f22cd61e26314db9e53679c7dc82d2dbcdd1194701dc1e72f001c49d4e9",
+    "final_report/attempt002/summary.md": "0ec9600c6ba69fc2dfba0f35da20ec35c3a63af67d05742c63a693c8418a9c87",
+    "final_report/attempt002/validation_table.csv": "9ec693a03a505e676849f36e084b1d31cda9afdd6e18ae9a9646e435fc36553b",
+    "v1_llada15/attempt002/analyze_retention.py": "62e51639a17452d1ef8a9e5187b8d82983ab5cb1d4b8b7421d28c236c56d95a4",
+    "v1_llada15/attempt002/dense_llada15_rescore_receipt.json": "b5f3a1b9f5ee68804e06c9b89e97c611dae4d6da171e4ac1a48d8813134ff5ca",
+    "v1_llada15/attempt002/execution_binding.json": "5a4afa906a911d226de824fdd825dd5dcbd9e38d9721044b2feafcfd78a7fbb1",
+    "v1_llada15/attempt002/paper_spec.json": "07df3017dabe5dce7c04dbc8b878f625bc017d372f1038c23089f7824e6414a1",
+    "v1_llada15/attempt002/retention.json": "16658b27f3511c898e8abf5bd4f3dc9079cebacc026573c56be29cc60df0bebd",
+    "v1_llada15/attempt002/sparsed_official/final_complete.json": "b82a8981b9428ca651db933b73e0db72c284490352ace5f0a34826d906459f03",
+    "v1_llada15/attempt002/sparsed_official/records.jsonl": "d929bc8b69cb8ae8186bd01999a1de5264698d14c450a9c917abe41bd85f0934",
+    "v1_llada15/attempt002/sparsed_official_rescore_receipt.json": "b7804877dfbd7fedab3d4e1683cc122b607bcabeacb8ec98903fb02ccfecb06f",
+    "v1_llada15/attempt002/step_dllm_paper/final_complete.json": "c211931e1fe2f445cf743af4c4ad7d9c1ccc6dec38a3f0cd7dade5a93cdb4da3",
+    "v1_llada15/attempt002/step_dllm_paper/records.jsonl": "342456be024b094b0cb98a30fba6bd5309261986018f268d55d3a698d7a79cf5",
+    "v1_llada15/attempt002/step_dllm_paper_rescore_receipt.json": "f445851fe7290a02d1a57421b46983f24d995591c28a6b67f582298728fe500d",
+    "final_report/attempt002/final_complete.json": "4a2e4c5d9d5e753985fe0d1770a9bce63142b2c6fd0214ee78b7fb2e4742c0ff"
+  },
+  "privacy": {
+    "audited_files": 15,
+    "leaks": 0,
+    "excluded": "Untracked private inputs and generations, upstream checkout, and operational MPS metadata."
+  }
+}

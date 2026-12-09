@@ -1,0 +1,57 @@
+{
+  "current_sha256": {
+    "closeout.py": "e9b3112d17a308124a0b609611458b3148ef1141e85f84ae3bbb372a63d69c43",
+    "gate2_decision.json": "ad85564bb2728d379a93304667971ec60b7a0433c103fc0333f989f08f7542fc",
+    "gpu_release_verification.json": "145ff2e5e1937599c8aebe0b9eed763e9bc6db65bc82ff966db2d006e09ae7eb",
+    "paired_comparisons.json": "e2d843ada14e472c9fdf3c9c86deb9c5b70b5dfc9d8279f45dafbd79d04e12ca",
+    "pytest_receipt.json": "9e8da7c783d6f81ed75b118e65103c70eb424bee8daf75c7e61fad2526a0d72c",
+    "stage2_calibration.json": "b9381e5cfdc23a5dcdde1dac979c2b4ce0e6a6e7dacb38939665cbe15eb7d997",
+    "stage3_dev_matrix.csv": "d622090abfb42d7a3f5a0b7dbc6d683cb5d7c3878e4886d89965344f115bb354",
+    "stage4_ablations.csv": "32e14badd753103811bd99a8a89e6d4407d33c03f2e7b7cf743925134f9bd63a",
+    "summary.md": "e39d64b74651912cdbc24732e85aee1a2353b8c7985b4be0d677c80b03bb36d7"
+  },
+  "evidence_sha256": {
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/final_report/attempt001/receipt.json": "5d7441de031ea8369703018ff4f3684296ffbc5e2a46a30e8b4f848486c2373e",
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/reservation/attempt002/released.json": "a24d1ae6f2528c7cd396d34279bd5e267c5d74dfab615dc6ba1d5972cf8f2ef2",
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/reservation/attempt002/service_deadlines.txt": "4881dc8351b182c4bce2331d1dcea666cb0dc39249402419adb09ad72571db36",
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/stage1_kernels_r4/attempt001/benchmark_receipt.json": "0b5f227e2c231b4546ccf0e0ac29648e959f483f7b43967c49f5a08fb9b40d62",
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/stage1_kernels_r4/attempt001/gqa_binding.json": "6761c820818250a0d804c999d7a15d668d3755c2de0e9303cd42777d4b296ee7"
+  },
+  "native_cells_complete": 24,
+  "native_cells_expected": 24,
+  "source_sha256": {
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/final_report/attempt002/closeout.py": "e9b3112d17a308124a0b609611458b3148ef1141e85f84ae3bbb372a63d69c43",
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/reservation/attempt002/watchdog.py": "39a348cbd5448d0518dd5b82e18bf7f980e98e4632da0ecbe521e16b84a89b23",
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/stage2_calibration/attempt002/calibrate_graphwalks.py": "257901a4591fbd2b808c39a7a6dc4d44f3f026ed61cd9394b6f8ea17bdb0fdd7",
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/stage2_calibration/attempt002/continue_graphwalks.py": "b3d703e9db9d25133e772c870b615247a16d62609f996e54c70c19a58cf31f4e",
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/stage2_calibration/attempt002/wave_llada.py": "a40ad3e10e51a27bb5fd567868cf61d369e1cd0f898ecffa0ae2f9c45406f5a6",
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/stage3_exposed_dev/attempt002/archive_smoke.py": "7bc223b456716c0bdbe4e36401908e2fb7698aa1e67092331443f670e8a76008",
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/stage3_exposed_dev/attempt002/campaign.py": "9ab5f2c5586158226da0dd156defd9e1251e503fbe84d9fa5c1d4ecf7405f89d",
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/stage3_exposed_dev/attempt002/controller.py": "74d6192e772c8fa2905ad1f01df95e16b585acf75fafe8edd9706dfec1e6103a",
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/stage3_exposed_dev/attempt002/controller_with_archive_smokes.py": "8531c6d7f44a0eaec9dcee0b45231b4e182b9382e73bd7a09932bbf206583144",
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/stage3_exposed_dev/attempt002/ruler_control_smoke.py": "74fead832b7d1b90cb334c2c354f0892af499e1ddb8e5800f8d283cb18e96f61",
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/stage3_exposed_dev/attempt002/wave_dg.py": "1857b761d9a64a540e24331526b00b18d4b9c587313189b6d9c98a1c9d9ac81b",
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/stage4_ablations_profile/attempt002/matched_profile.py": "8dc38a43c1af0944ae727c6ef14f0fae405ec1fb25c882feb600225229203869",
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/stage4_ablations_profile/attempt002/no_bos.py": "a3f7bbb318b677957db7271dc5e16c20429722853f1274e63e9ba2ade53ad302",
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/stage4_ablations_profile/attempt002/real_masks.py": "0f9326370adb76a2d320b1a3acef6ba5ad5ef1f23fa34aa79a8860c411206ec9",
+    "Global_Supervisor/GATE1_6_OVERNIGHT_HANDOFF.md": "0cb81bf727e6eae611716f9999df211dd7f9f748fd905885777b86918ca5fe1c",
+    "experiments/gate1_5b_jdtc_kernels.py": "2fd164e654f97af956e655bec6c01af27b2c98107766f8b4d4a96f526e04c57c",
+    "experiments/gate1_6_dg_gqa_discovery.py": "283e54cae6a9ddcaec68406e609665016a5f7a64b853fd96705b892c3a545be1",
+    "experiments/gate1_6_wave_selector.py": "4d3898ea53a0d4a9d8c89139ea218aec9e42f5167b7576a50ea975da4b76dd41",
+    "scripts/gpu_reservation.py": "01914a8b6d016924bb866561915d00b664f95841049a579f8e80823060a57532"
+  },
+  "spec_sha256": "0b439897ca79c1e5f6740434537d25e96ad33680ee1ac248dc1de5fc14d854a1",
+  "stage1_sha256": {
+    "gpu_release_verification.json": "a9b636dac8b5913f164246fa3e3a40244e4debe3e03cdb5afdac2b352c216876",
+    "paired_comparisons.json": "9a63f4afbdf03e06375d66d95671d575a1261164f5bc357b12775840e9d6a435",
+    "pytest_receipt.json": "f931b3a885ae9cb34e22907da43ab2332918ccebffd2edbcf46e4dfe439720b6",
+    "receipt.json": "5d7441de031ea8369703018ff4f3684296ffbc5e2a46a30e8b4f848486c2373e",
+    "stage1_r4_operator.csv": "4c748cada8dc1095f32322b7234c82f427d1e99b85ca56949d353f778ea0b467",
+    "stage2_calibration.json": "bbdb10d66e9ecf5d6dac8b3a0e40a62f1434e1b859a2e5e94ada2b3e8aceaf2f",
+    "stage3_dev_matrix.csv": "a94a499de5a137e285c916c25ad3f196569c43443d950665dc2909d3b9cce738",
+    "stage4_ablations.csv": "4d357c21991a39533a80c46a4d76d7f4caa54003ffe042afab126599aa7806c6",
+    "summary.md": "b03f66f1ed5ee84a174d41f9f0cc3772e025d3d39e038001b5104661ebe1ce2e"
+  },
+  "status": "closed_partial",
+  "unseen_gate2_access": false
+}

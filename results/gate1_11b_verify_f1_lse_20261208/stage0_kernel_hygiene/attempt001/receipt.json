@@ -1,0 +1,70 @@
+{
+  "artifact_count": 2,
+  "artifacts": {
+    "kernel_tests.txt": {
+      "bytes": 6097,
+      "private": false,
+      "sha256": "5a0fd3c77b268e9fe3a4a8f11ef6fbd72028682b1df1d0bef37419ac95fc8b87"
+    },
+    "kernel_tests_junit.xml": {
+      "bytes": 13047,
+      "private": false,
+      "sha256": "3aa1e844f594b7c2aee6fdba53e38937a139cffe0bdd6c0b23af25cf0440778f"
+    }
+  },
+  "command": "pytest -q tests/test_gate1_11_kernels.py tests/test_gate1_11_policy.py",
+  "frozen_kernel_sha256": "e4fdf1e8e2c10324f4066791a68ccf9e01fb495ac0ff12f1ff768e30b5f2e668",
+  "gate": "1.11B",
+  "kernel_tests": {
+    "by_file": {
+      "test_gate1_11_kernels": {
+        "passed": 88
+      },
+      "test_gate1_11_policy": {
+        "passed": 6
+      }
+    },
+    "expected": 94,
+    "passed": true,
+    "passed_tests": 94,
+    "required": {
+      "test_cuda_dg_refresh_chain_one_graph": true,
+      "test_cuda_gate111_zero_recompile_unseen_lengths_and_graph_capture": true
+    },
+    "summary_line": "94 passed, 21 warnings in 128.90s (0:02:08)",
+    "total": 94
+  },
+  "privacy": {
+    "passed": true,
+    "private_dirs": {},
+    "private_dirs_not_0700": {},
+    "public_raw_text_findings": []
+  },
+  "source_sha256": {
+    "experiments/gate1_11_batched_e2e.py": "9f8cfc8d666f923a14e5527fa76b21e3b630e62c040be43be1beaaef8c3f283c",
+    "experiments/gate1_11_common.py": "d0ee2e7ca3dfa28d8e375befe6f5bdc574fa304e2842f4668935243615b2dd9f",
+    "experiments/gate1_11_dg_runner.py": "ee8d1800b2ac3dddbb1cd38517d663b21ed8f496b01762aa326441201538211d",
+    "experiments/gate1_11_kernels.py": "e4fdf1e8e2c10324f4066791a68ccf9e01fb495ac0ff12f1ff768e30b5f2e668",
+    "experiments/gate1_11_kernels_v1.py": "3fb9a01f80db2d16fcdb1dc9ac2fcb554cb7ff9f0687179e28bd93b3b6eddea2",
+    "experiments/gate1_11_latency.py": "8623887ed4bd34abfe4d58d30337a6e77b403724bc47645ffafda17c7c24f051",
+    "experiments/gate1_11_llada_runner.py": "2590aabe048ecc537d2b58b5e870ae75be90223d6067a7fb1d17b6ed0ab8132e",
+    "experiments/gate1_11_policy.py": "310f3bdcc39ac14373d108f5fbb89c1449dff644d6688132f8a2dbaa61fae1a4",
+    "experiments/gate1_11_receipts.py": "159d60489de028512c746697b3e30ad459a02c1c6730d0773d301a5591290ef3",
+    "experiments/gate1_11_release.py": "f3275865d74497d278c75b401375827bf14062449cfecdc96bcc30cfd96bf714",
+    "experiments/gate1_11_report.py": "368d387767175369925485bdec60d8568d59202aba145df3efc03b62b3d475a5",
+    "experiments/gate1_11_tune.py": "29b7ccc9417ca8ec2b751ace35061f8f674c0b961714d434cad92e3e104ce041",
+    "experiments/gate1_11b_batched_e2e.py": "1ea3e03e193d8c3d733c08a35d96458bed25a93ae64b92a04372060555b414ec",
+    "experiments/gate1_11b_common.py": "97f29ada2570a8fe9d224e6be6530b367316441f3c891b1e7bf0202d1b83ecd9",
+    "experiments/gate1_11b_dg_runner.py": "88f566d327be4a156fa142f229db41b609e619a0eebcda7e06201cfa5c4c8117",
+    "experiments/gate1_11b_latency.py": "81246e133dd92cfa8f313e3ed20fafc57a503e4fdc11962cf6328119581ff779",
+    "experiments/gate1_11b_llada_runner.py": "21feda5bba1d699e986299ceb4db1aa17e6ff162f86f78f1257c00f45f12733f",
+    "experiments/gate1_11b_receipts.py": "faa685586120845db0c4a37b1398684e44bf2221d82ee68ca046f278b4cd42e9",
+    "experiments/gate1_11b_release.py": "35c095d5db19e1fd80c4c5dad0c42e7864a61b7943c3e803ecb976dbb9a010b4",
+    "experiments/gate1_11b_report.py": "b74a4e37f031f09453f39b9488982c84caa980f85a4a127850b39b153898c1b6",
+    "tests/test_gate1_11_kernels.py": "f4db85deb3de52f813a4bb688fffebd44199e46feb2eaa88d394778c83db9b4f",
+    "tests/test_gate1_11_policy.py": "a1651ab41789bd4d38dd79c6b9d480214b9f1cadd0141f62d85b397b9a8483a5",
+    "tests/test_gate1_11b_wrappers.py": "c44826aad7304bb5f8322fea746b16b7bcccd74c465677ce11320764383c4ac8"
+  },
+  "stage": "results/gate1_11b_verify_f1_lse_20261208/stage0_kernel_hygiene/attempt001",
+  "utc": "2026-12-08T00:28:13.420345+00:00"
+}

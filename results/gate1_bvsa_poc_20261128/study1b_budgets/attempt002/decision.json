@@ -1,0 +1,244 @@
+{
+  "status": "escalate_1b",
+  "winner": "uniform",
+  "selector": "bvsa_shortlist_2b_alpha3",
+  "axes_kept": [],
+  "anchor_candidates": [],
+  "selected_specs": [
+    {
+      "selector": "bvsa_shortlist_2b",
+      "alpha": 0.3,
+      "benchmark": "ruler4k",
+      "target": 0.95,
+      "budget_skip": 0.95892,
+      "label": "uniform",
+      "allocation": "uniform",
+      "lease_sha256": "ea056ac0624c7c95aaaa9973459da53b6263bf1cbdd957a54f9a5b2a1eb3f8be",
+      "source_sha256": {
+        "experiments/gate1_budget_calibration.py": "66d85903be40d4a1bfb72d0718740b152a0f5fd5baa57302c52578c9c89dfc02",
+        "experiments/gate1_bvsa_allocation.py": "8c4b69c0686ea72547a167d01be8d1c75cce6c0a21516f550e0a79412d565dfc",
+        "experiments/gate1_bvsa_anchors.py": "e79b6e675a1f13223f92e00842541dc23ddd0cbbae27335d25e02fe56d674f99",
+        "experiments/gate1_bvsa_head.py": "e90ce50edaec037ca133168e2a2c4f33271f57c0e3317293455ac821861effb6",
+        "experiments/gate1_bvsa_kernels.py": "f7c3f1dd042af8c24d8a6d84aaa3aadbe24a178127e5fe1f817c5b309006caab",
+        "experiments/gate1_bvsa_length.py": "3a335e0e3a507103a3d72552938887684fd668e2c64bf7bb4a24413ab4921a4f",
+        "experiments/gate1_bvsa_runtime.py": "5c2ff699824eebedc44aae3b1465e505eb63df231ad4ddd9d41dbd05ec0606d4",
+        "experiments/gate1_bvsa_selectors.py": "77e2e5e5c067bb5345d6980083523b14c7eef2520c2e8709e343fd227d411856",
+        "experiments/gate1_continue.py": "ada7898330a7a3a63002a7ab322d2f439d22641db7c398e2a18cba327ff0ce24",
+        "experiments/gate1_llada_budget_runtime.py": "eeda15c43be043851bcb7420914ecf2d87d8ade718e670ccdcb20b380b1c8d65",
+        "experiments/gate1_llada_progress.py": "e0fca0d908ac27996c21338e0f2e353238a626956228c8ab021b3d517b5a752b",
+        "experiments/gate1_native_policy.py": "4689389aa6c4697534ea247f0c4f12acd09aecc709cfb572fb0bbfa9c4bf7f69",
+        "experiments/gate1_policy_matrix.py": "4ac24b396006630c98e8d79ba643c7435f956c39660ddf53ac37d151054c2282",
+        "experiments/gate1_study1a.py": "c7a93b6e9f77e222dc43012713da799eb6c9e81dae91d340ddd8fb961affb9b3",
+        "experiments/gate0_llada_external_runner.py": "38560926015db728840182d6d3fc6090e9d0a6743504d6e348adca2d42877a3f",
+        "experiments/gate0_llada_suite_runner.py": "34e9f3cf3e23a6498ccf5bf158c62149d8d38d3a4dc7e70ad527107c9019ce74",
+        "scripts/ruler/llada4k.py": "8b880f6f704ded0a2b89cee6ad14ea15ae64f80d3479624cf2ee44710b782a48",
+        "scripts/ruler/llada4k_runtime.py": "3108a006524d9b75cbf2d61e7bc2beef31b422cdfa169eb67083fdbd1241598d",
+        "scripts/llada_value_compile_gate.py": "08be456f4daff49c2dc7c3f9abfde5838d78d9ba019c408e53aba836fec16cc4",
+        "experiments/gate1_work_matching.py": "0ac4633d885ae52c85d6b7ce4c9613995a598b845c5ec7fae7062912c1c64050"
+      }
+    },
+    {
+      "selector": "bvsa_shortlist_2b",
+      "alpha": 0.3,
+      "benchmark": "ruler4k",
+      "target": 0.97,
+      "budget_skip": 0.9805,
+      "label": "uniform",
+      "allocation": "uniform",
+      "lease_sha256": "ea056ac0624c7c95aaaa9973459da53b6263bf1cbdd957a54f9a5b2a1eb3f8be",
+      "source_sha256": {
+        "experiments/gate1_budget_calibration.py": "66d85903be40d4a1bfb72d0718740b152a0f5fd5baa57302c52578c9c89dfc02",
+        "experiments/gate1_bvsa_allocation.py": "8c4b69c0686ea72547a167d01be8d1c75cce6c0a21516f550e0a79412d565dfc",
+        "experiments/gate1_bvsa_anchors.py": "e79b6e675a1f13223f92e00842541dc23ddd0cbbae27335d25e02fe56d674f99",
+        "experiments/gate1_bvsa_head.py": "e90ce50edaec037ca133168e2a2c4f33271f57c0e3317293455ac821861effb6",
+        "experiments/gate1_bvsa_kernels.py": "f7c3f1dd042af8c24d8a6d84aaa3aadbe24a178127e5fe1f817c5b309006caab",
+        "experiments/gate1_bvsa_length.py": "3a335e0e3a507103a3d72552938887684fd668e2c64bf7bb4a24413ab4921a4f",
+        "experiments/gate1_bvsa_runtime.py": "5c2ff699824eebedc44aae3b1465e505eb63df231ad4ddd9d41dbd05ec0606d4",
+        "experiments/gate1_bvsa_selectors.py": "77e2e5e5c067bb5345d6980083523b14c7eef2520c2e8709e343fd227d411856",
+        "experiments/gate1_continue.py": "ada7898330a7a3a63002a7ab322d2f439d22641db7c398e2a18cba327ff0ce24",
+        "experiments/gate1_llada_budget_runtime.py": "eeda15c43be043851bcb7420914ecf2d87d8ade718e670ccdcb20b380b1c8d65",
+        "experiments/gate1_llada_progress.py": "e0fca0d908ac27996c21338e0f2e353238a626956228c8ab021b3d517b5a752b",
+        "experiments/gate1_native_policy.py": "4689389aa6c4697534ea247f0c4f12acd09aecc709cfb572fb0bbfa9c4bf7f69",
+        "experiments/gate1_policy_matrix.py": "4ac24b396006630c98e8d79ba643c7435f956c39660ddf53ac37d151054c2282",
+        "experiments/gate1_study1a.py": "c7a93b6e9f77e222dc43012713da799eb6c9e81dae91d340ddd8fb961affb9b3",
+        "experiments/gate0_llada_external_runner.py": "38560926015db728840182d6d3fc6090e9d0a6743504d6e348adca2d42877a3f",
+        "experiments/gate0_llada_suite_runner.py": "34e9f3cf3e23a6498ccf5bf158c62149d8d38d3a4dc7e70ad527107c9019ce74",
+        "scripts/ruler/llada4k.py": "8b880f6f704ded0a2b89cee6ad14ea15ae64f80d3479624cf2ee44710b782a48",
+        "scripts/ruler/llada4k_runtime.py": "3108a006524d9b75cbf2d61e7bc2beef31b422cdfa169eb67083fdbd1241598d",
+        "scripts/llada_value_compile_gate.py": "08be456f4daff49c2dc7c3f9abfde5838d78d9ba019c408e53aba836fec16cc4",
+        "experiments/gate1_work_matching.py": "0ac4633d885ae52c85d6b7ce4c9613995a598b845c5ec7fae7062912c1c64050"
+      }
+    },
+    {
+      "selector": "bvsa_shortlist_2b",
+      "alpha": 0.3,
+      "benchmark": "humaneval",
+      "target": 0.5,
+      "budget_skip": 0.5941176470588235,
+      "label": "uniform",
+      "allocation": "uniform",
+      "lease_sha256": "ea056ac0624c7c95aaaa9973459da53b6263bf1cbdd957a54f9a5b2a1eb3f8be",
+      "source_sha256": {
+        "experiments/gate1_budget_calibration.py": "66d85903be40d4a1bfb72d0718740b152a0f5fd5baa57302c52578c9c89dfc02",
+        "experiments/gate1_bvsa_allocation.py": "8c4b69c0686ea72547a167d01be8d1c75cce6c0a21516f550e0a79412d565dfc",
+        "experiments/gate1_bvsa_anchors.py": "e79b6e675a1f13223f92e00842541dc23ddd0cbbae27335d25e02fe56d674f99",
+        "experiments/gate1_bvsa_head.py": "e90ce50edaec037ca133168e2a2c4f33271f57c0e3317293455ac821861effb6",
+        "experiments/gate1_bvsa_kernels.py": "f7c3f1dd042af8c24d8a6d84aaa3aadbe24a178127e5fe1f817c5b309006caab",
+        "experiments/gate1_bvsa_length.py": "3a335e0e3a507103a3d72552938887684fd668e2c64bf7bb4a24413ab4921a4f",
+        "experiments/gate1_bvsa_runtime.py": "5c2ff699824eebedc44aae3b1465e505eb63df231ad4ddd9d41dbd05ec0606d4",
+        "experiments/gate1_bvsa_selectors.py": "77e2e5e5c067bb5345d6980083523b14c7eef2520c2e8709e343fd227d411856",
+        "experiments/gate1_continue.py": "ada7898330a7a3a63002a7ab322d2f439d22641db7c398e2a18cba327ff0ce24",
+        "experiments/gate1_llada_budget_runtime.py": "eeda15c43be043851bcb7420914ecf2d87d8ade718e670ccdcb20b380b1c8d65",
+        "experiments/gate1_llada_progress.py": "e0fca0d908ac27996c21338e0f2e353238a626956228c8ab021b3d517b5a752b",
+        "experiments/gate1_native_policy.py": "4689389aa6c4697534ea247f0c4f12acd09aecc709cfb572fb0bbfa9c4bf7f69",
+        "experiments/gate1_policy_matrix.py": "4ac24b396006630c98e8d79ba643c7435f956c39660ddf53ac37d151054c2282",
+        "experiments/gate1_study1a.py": "c7a93b6e9f77e222dc43012713da799eb6c9e81dae91d340ddd8fb961affb9b3",
+        "experiments/gate0_llada_external_runner.py": "38560926015db728840182d6d3fc6090e9d0a6743504d6e348adca2d42877a3f",
+        "experiments/gate0_llada_suite_runner.py": "34e9f3cf3e23a6498ccf5bf158c62149d8d38d3a4dc7e70ad527107c9019ce74",
+        "scripts/ruler/llada4k.py": "8b880f6f704ded0a2b89cee6ad14ea15ae64f80d3479624cf2ee44710b782a48",
+        "scripts/ruler/llada4k_runtime.py": "3108a006524d9b75cbf2d61e7bc2beef31b422cdfa169eb67083fdbd1241598d",
+        "scripts/llada_value_compile_gate.py": "08be456f4daff49c2dc7c3f9abfde5838d78d9ba019c408e53aba836fec16cc4",
+        "experiments/gate1_work_matching.py": "0ac4633d885ae52c85d6b7ce4c9613995a598b845c5ec7fae7062912c1c64050"
+      },
+      "work_match_path": "work_matching/humaneval50"
+    },
+    {
+      "selector": "bvsa_shortlist_2b",
+      "alpha": 0.3,
+      "benchmark": "humaneval",
+      "target": 0.7,
+      "budget_skip": 0.9999989999999965,
+      "label": "uniform",
+      "allocation": "uniform",
+      "lease_sha256": "ea056ac0624c7c95aaaa9973459da53b6263bf1cbdd957a54f9a5b2a1eb3f8be",
+      "source_sha256": {
+        "experiments/gate1_budget_calibration.py": "66d85903be40d4a1bfb72d0718740b152a0f5fd5baa57302c52578c9c89dfc02",
+        "experiments/gate1_bvsa_allocation.py": "8c4b69c0686ea72547a167d01be8d1c75cce6c0a21516f550e0a79412d565dfc",
+        "experiments/gate1_bvsa_anchors.py": "e79b6e675a1f13223f92e00842541dc23ddd0cbbae27335d25e02fe56d674f99",
+        "experiments/gate1_bvsa_head.py": "e90ce50edaec037ca133168e2a2c4f33271f57c0e3317293455ac821861effb6",
+        "experiments/gate1_bvsa_kernels.py": "f7c3f1dd042af8c24d8a6d84aaa3aadbe24a178127e5fe1f817c5b309006caab",
+        "experiments/gate1_bvsa_length.py": "3a335e0e3a507103a3d72552938887684fd668e2c64bf7bb4a24413ab4921a4f",
+        "experiments/gate1_bvsa_runtime.py": "5c2ff699824eebedc44aae3b1465e505eb63df231ad4ddd9d41dbd05ec0606d4",
+        "experiments/gate1_bvsa_selectors.py": "77e2e5e5c067bb5345d6980083523b14c7eef2520c2e8709e343fd227d411856",
+        "experiments/gate1_continue.py": "ada7898330a7a3a63002a7ab322d2f439d22641db7c398e2a18cba327ff0ce24",
+        "experiments/gate1_llada_budget_runtime.py": "eeda15c43be043851bcb7420914ecf2d87d8ade718e670ccdcb20b380b1c8d65",
+        "experiments/gate1_llada_progress.py": "e0fca0d908ac27996c21338e0f2e353238a626956228c8ab021b3d517b5a752b",
+        "experiments/gate1_native_policy.py": "4689389aa6c4697534ea247f0c4f12acd09aecc709cfb572fb0bbfa9c4bf7f69",
+        "experiments/gate1_policy_matrix.py": "4ac24b396006630c98e8d79ba643c7435f956c39660ddf53ac37d151054c2282",
+        "experiments/gate1_study1a.py": "c7a93b6e9f77e222dc43012713da799eb6c9e81dae91d340ddd8fb961affb9b3",
+        "experiments/gate0_llada_external_runner.py": "38560926015db728840182d6d3fc6090e9d0a6743504d6e348adca2d42877a3f",
+        "experiments/gate0_llada_suite_runner.py": "34e9f3cf3e23a6498ccf5bf158c62149d8d38d3a4dc7e70ad527107c9019ce74",
+        "scripts/ruler/llada4k.py": "8b880f6f704ded0a2b89cee6ad14ea15ae64f80d3479624cf2ee44710b782a48",
+        "scripts/ruler/llada4k_runtime.py": "3108a006524d9b75cbf2d61e7bc2beef31b422cdfa169eb67083fdbd1241598d",
+        "scripts/llada_value_compile_gate.py": "08be456f4daff49c2dc7c3f9abfde5838d78d9ba019c408e53aba836fec16cc4",
+        "experiments/gate1_work_matching.py": "0ac4633d885ae52c85d6b7ce4c9613995a598b845c5ec7fae7062912c1c64050"
+      }
+    }
+  ],
+  "humaneval_50_bar": false,
+  "ruler_joint_bar": false,
+  "exit_comparisons": {
+    "uniform": {
+      "humaneval_50_bar": false,
+      "ruler_joint_bar": false,
+      "qk_comparisons": [
+        {
+          "arm": "sparse_d",
+          "target": 0.95,
+          "skip_gap_pp": 25.745840227482958,
+          "equal_skip": false,
+          "candidate_skip_pct": 94.99416067367386,
+          "official_delta_pp": -4.243076923076927
+        },
+        {
+          "arm": "mage_sparse_s0",
+          "target": 0.95,
+          "skip_gap_pp": 1.1564136054582548,
+          "equal_skip": false,
+          "candidate_skip_pct": 94.99416067367386,
+          "official_delta_pp": -0.16615384615384698
+        },
+        {
+          "arm": "risa_plan",
+          "target": 0.95,
+          "skip_gap_pp": 1.1564136054582548,
+          "equal_skip": false,
+          "candidate_skip_pct": 94.99416067367386,
+          "official_delta_pp": -0.16615384615384698
+        },
+        {
+          "arm": "step_dllm",
+          "target": 0.95,
+          "skip_gap_pp": 1.1840791824329528,
+          "equal_skip": false,
+          "candidate_skip_pct": 94.99416067367386,
+          "official_delta_pp": 3.256923076923073
+        },
+        {
+          "arm": "mass",
+          "target": 0.95,
+          "skip_gap_pp": 0.008964768366951148,
+          "equal_skip": true,
+          "candidate_skip_pct": 94.99416067367386,
+          "official_delta_pp": 0.038461538461532996
+        },
+        {
+          "arm": "blasst_cti",
+          "target": 0.95,
+          "skip_gap_pp": 0.09429869618766418,
+          "equal_skip": true,
+          "candidate_skip_pct": 94.99416067367386,
+          "official_delta_pp": -6.115384615384613
+        },
+        {
+          "arm": "sparse_d",
+          "target": 0.97,
+          "skip_gap_pp": 18.49514402767808,
+          "equal_skip": false,
+          "candidate_skip_pct": 96.58122568507436,
+          "official_delta_pp": 6.74307692307692
+        },
+        {
+          "arm": "mage_sparse_s0",
+          "target": 0.97,
+          "skip_gap_pp": -0.007325370487876626,
+          "equal_skip": true,
+          "candidate_skip_pct": 96.58122568507436,
+          "official_delta_pp": 34.61538461538461
+        },
+        {
+          "arm": "risa_plan",
+          "target": 0.97,
+          "skip_gap_pp": -0.007325370487876626,
+          "equal_skip": true,
+          "candidate_skip_pct": 96.58122568507436,
+          "official_delta_pp": 34.61538461538461
+        },
+        {
+          "arm": "step_dllm",
+          "target": 0.97,
+          "skip_gap_pp": 0.018030127072293567,
+          "equal_skip": true,
+          "candidate_skip_pct": 96.58122568507436,
+          "official_delta_pp": 2.063846153846157
+        },
+        {
+          "arm": "mass",
+          "target": 0.97,
+          "skip_gap_pp": -0.46443994411308154,
+          "equal_skip": true,
+          "candidate_skip_pct": 96.58122568507436,
+          "official_delta_pp": 20.46153846153846
+        },
+        {
+          "arm": "blasst_cti",
+          "target": 0.97,
+          "skip_gap_pp": -0.5253980211686411,
+          "equal_skip": false,
+          "candidate_skip_pct": 96.58122568507436,
+          "official_delta_pp": 27.41
+        }
+      ]
+    }
+  }
+}

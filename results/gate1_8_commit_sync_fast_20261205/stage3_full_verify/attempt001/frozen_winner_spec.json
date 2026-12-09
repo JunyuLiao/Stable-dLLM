@@ -1,0 +1,53 @@
+{
+  "arm": "wave:frozen:2:rc2=full",
+  "decision": "Pre-registered winner rule (exploration_log.md, 23:31Z): no commit-sync variant (rc2-pool 4B/8B, carry-c2, cap 1.5B) stayed within 1.0 point of W1 on both RULER4K97 and RULER32K95; W1's rule is frozen on the Gate 1.8 kernels. exp2 discovery frozen by the pre-committed rule (faster at 5/5 tuned states).",
+  "epsilon": {
+    "dg_graphwalks45k_256": 0.3828125,
+    "dg_graphwalks45k_64": 0.78125,
+    "dg_humaneval_50": 0.1875,
+    "llada_humaneval_50": "non-transductive: skip-only bisection (6 steps) on calibration_code.json + calibration_code_contextmatched001.json, zero prompt overlap with humaneval.json asserted; no HumanEval prompt or score used",
+    "llada_ruler32k_95": 0.125,
+    "llada_ruler32k_97": 0.25,
+    "llada_ruler4k_95": 0.5,
+    "llada_ruler4k_97": 0.875
+  },
+  "epsilon_source": {
+    "frozen_spec": "results/gate1_6_wave_jdtc_20261203/stage2_calibration/attempt002/frozen_wave_jdtc_spec.json",
+    "frozen_spec_sha256": "0b439897ca79c1e5f6740434537d25e96ad33680ee1ac248dc1de5fc14d854a1"
+  },
+  "frozen_utc": "2026-12-06T00:00:02.155964+00:00",
+  "kernels": {
+    "baseline": "gate1_8_kernels.SplitDenseFused (identical fused split combine), best split count per state",
+    "disc_config": "results/gate1_8_commit_sync_fast_20261205/stage1_kernels_latency/attempt001/disc_config.json",
+    "disc_config_sha256": "ac2a4f0ad1b328cd6d259983e13ee29c19af55509163d23010ab50ab297095ff",
+    "discovery": "gate1_8_kernels.llada_gqa_exact_discovery(fast=True): 4:1 GQA-grouped exp2 exact tile log-mass; launch per work bucket from disc_config.json (DG: Gate 1.6 qualified GQA discovery)",
+    "live_consumer": "LLaDA: unsplit FA4 block-sparse + bos_merge_v2 (Gate 1.7 live path); DG: Gate 1.7 paged path",
+    "runner_flag": "--kernels v2 --disc-config <disc_config.json>",
+    "selection": "gate1_8_kernels.select_fused (2 launches <= 256 tiles at 4 warps; 3 launches above at 8 warps)",
+    "timed_consumer": "gate1_8_kernels.FoldedSparse (FA4 folded splits + fused_split_merge with exact BOS-0); max abs vs FP32 < 1e-3 (unit test)"
+  },
+  "name": "wave_qk_bos0_rc2_g18k",
+  "provenance": {
+    "cross_step_reuse": "the held-map cross-step reuse machinery descends from the inherited baseline created by Yuhan; Wave selection, BOS-0, rc2 and the Gate 1.8 kernels are separate variants of this study",
+    "rc2": "Gate 1.7 W1 (wave_qk_bos0_rc2)",
+    "wave_rule": "Gate 1.6 Wave-JTC selection (frozen)"
+  },
+  "rule": {
+    "bos": "exact zero-copy BOS-0: when tile 0 is not kept, the BOS key is merged exactly (LSE fold); no tail compensation (D-033)",
+    "knob_count": 2,
+    "knobs": {
+      "cap": "2B",
+      "eps": "per panel: Gate 1.6 frozen skip-only rule (RULER, DG) or the non-transductive code-pool calibration (LLaDA HumanEval 50)"
+    },
+    "refresh": "full exact discovery + selection at canvas calls 1, 2, 5, 9, ... (rc2 + period 4); held map otherwise",
+    "selection": "Wave-QK: per unit, rank optional KV64 tiles by max-row exact probability (ties to the lower tile), keep the shortest prefix whose worst live row reaches cumulative exact mass 1 - eps (mandatory current-block tile included), capped at cap = min(optional, max(3, ceil(2 B))); B = prefix budget at the panel's target skip"
+  },
+  "stage2_evidence": {
+    "results/gate1_8_commit_sync_fast_20261205/stage1_kernels_latency/attempt001/tune_attempt001/tune.json": "18290a4ff586db847e216e6c49f5986c5d0ccde4430413a4cbf019b904249ff6",
+    "results/gate1_8_commit_sync_fast_20261205/stage1_kernels_latency/attempt001/tune_attempt002/tune.json": "878dd5811b15283337ee534c0f95782ab75dfffaef3dd5726559c98e22552494",
+    "results/gate1_8_commit_sync_fast_20261205/stage2_commit_sync/attempt001/s2_ruler32k_95_comparisons.json": "685294f84dc566481b0f2508e69a3297b842a7648aed05eb3d819c369a12fb93",
+    "results/gate1_8_commit_sync_fast_20261205/stage2_commit_sync/attempt001/s2_ruler4k_97_comparisons.json": "bcb9c6fed8062ffb39225689cf9e169e43dd3e1d31166760492fee616d91dc2c",
+    "results/gate1_8_commit_sync_fast_20261205/stage2_commit_sync/attempt001/stage2a_diagnostics.json": "aaca7ba29f65473f3fbcc2fd3cbd210dc78ca7e672f5dfde576f42ec00d56e51"
+  },
+  "status": "frozen before any Stage 3 generation"
+}

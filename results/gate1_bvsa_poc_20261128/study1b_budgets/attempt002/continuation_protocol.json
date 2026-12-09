@@ -1,0 +1,41 @@
+{
+  "status": "frozen_pending_step1",
+  "source_sha256": {
+    "experiments/gate1_budget_calibration.py": "34200f27f5c4b6f1571dca203881ef3a58ea4f4df21f85bd0ddeec688ce99943",
+    "experiments/gate1_bvsa_allocation.py": "a03f96be3ebaf4f50a186fc6c45723355b3c9af79ae77a16b407b2b9e0d7d565",
+    "experiments/gate1_bvsa_anchors.py": "e79b6e675a1f13223f92e00842541dc23ddd0cbbae27335d25e02fe56d674f99",
+    "experiments/gate1_bvsa_head.py": "e90ce50edaec037ca133168e2a2c4f33271f57c0e3317293455ac821861effb6",
+    "experiments/gate1_bvsa_kernels.py": "f7c3f1dd042af8c24d8a6d84aaa3aadbe24a178127e5fe1f817c5b309006caab",
+    "experiments/gate1_bvsa_length.py": "3a335e0e3a507103a3d72552938887684fd668e2c64bf7bb4a24413ab4921a4f",
+    "experiments/gate1_bvsa_runtime.py": "5c2ff699824eebedc44aae3b1465e505eb63df231ad4ddd9d41dbd05ec0606d4",
+    "experiments/gate1_bvsa_selectors.py": "77e2e5e5c067bb5345d6980083523b14c7eef2520c2e8709e343fd227d411856",
+    "experiments/gate1_continue.py": "649b917f2dcde97f2adceb5890e90895d578d6ee363ec8ea27c380517c8fcd36",
+    "experiments/gate1_llada_budget_runtime.py": "69821713d43eb1d601d39a451b23e063d5c4b869e007150d2e561750041e0ba9",
+    "experiments/gate1_llada_progress.py": "e0fca0d908ac27996c21338e0f2e353238a626956228c8ab021b3d517b5a752b",
+    "experiments/gate1_native_policy.py": "3bcdb282dd43d582a23f4eb32e6a02e80561553f270d431384f4906687537204",
+    "experiments/gate1_policy_matrix.py": "6a47254dc86229f2eef92e17b2a1f763ec3911f9996c318934bd249080e1c0dc",
+    "experiments/gate1_study1a.py": "c7a93b6e9f77e222dc43012713da799eb6c9e81dae91d340ddd8fb961affb9b3",
+    "experiments/gate0_llada_external_runner.py": "38560926015db728840182d6d3fc6090e9d0a6743504d6e348adca2d42877a3f",
+    "experiments/gate0_llada_suite_runner.py": "34e9f3cf3e23a6498ccf5bf158c62149d8d38d3a4dc7e70ad527107c9019ce74",
+    "scripts/ruler/llada4k.py": "8b880f6f704ded0a2b89cee6ad14ea15ae64f80d3479624cf2ee44710b782a48",
+    "scripts/ruler/llada4k_runtime.py": "3108a006524d9b75cbf2d61e7bc2beef31b422cdfa169eb67083fdbd1241598d",
+    "scripts/llada_value_compile_gate.py": "08be456f4daff49c2dc7c3f9abfde5838d78d9ba019c408e53aba836fec16cc4"
+  },
+  "lease_sha256": "ea056ac0624c7c95aaaa9973459da53b6263bf1cbdd957a54f9a5b2a1eb3f8be",
+  "supervisor_contract_sha256": "57571db494c7644e94e895d87f4d43d0cdbf9c2206aa71a3df4e207439507f40",
+  "prior_calibration_receipt_sha256": "790e0d404e633d7ed17173d61e54d5c1015d3654085f3ff07f602fef08e26e72",
+  "pytest": {
+    "passed": 29,
+    "log_sha256": "b3fba86447ad15bfd9195006c74221481a55dc9fe2db111701062646475e9b2c"
+  },
+  "remaining_gpu_hours_upper": 24,
+  "escalation_gpu_hours": 45,
+  "keep_threshold_pp": 1.5,
+  "skip_match_tolerance_pp": 0.5,
+  "meaningful_N_per_C": "95% paired upper bound below 0.97",
+  "fixed_humaneval50_length": {
+    "floor": 2,
+    "effective_skip": 0.78125
+  },
+  "conditional_collision": "Tile 0 takes the only protected slot when both conditions fire"
+}

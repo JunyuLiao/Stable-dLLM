@@ -1,0 +1,122 @@
+{
+  "artifact_count": 12,
+  "artifacts": {
+    "fast_lse_adoption.json": {
+      "bytes": 10602,
+      "private": false,
+      "sha256": "60c0f232a59930821f6f13be419ff6bf39ff8cecc68168365616fface512a489"
+    },
+    "fast_lse_bench.json": {
+      "bytes": 121989,
+      "private": false,
+      "sha256": "a56161bdfc39c3b361c68bee1ad4863ea59d8104353bf8fb0af7d6953d8c82bd"
+    },
+    "kernel_tests.txt": {
+      "bytes": 6150,
+      "private": false,
+      "sha256": "c4e05e243014399ed8acb04ab994328a1b807f14ef8c57aa91cef20b71692e8e"
+    },
+    "kernel_tests_interpreter.txt": {
+      "bytes": 127,
+      "private": false,
+      "sha256": "2c4fc9063262c54e3dc4402c2bb8ade709036de98ed6079026fbb4b605068d60"
+    },
+    "kernel_tests_interpreter_junit.xml": {
+      "bytes": 4846,
+      "private": false,
+      "sha256": "6ef3b1c02184cf67e96c46c675fe8041b61d6f7f467c54771c37826339dd96cd"
+    },
+    "kernel_tests_junit.xml": {
+      "bytes": 53156,
+      "private": false,
+      "sha256": "028bfc0d940edd8197edaea4665ff3f817cc93665a3f3925f088e748f7408f22"
+    },
+    "kernel_tests_run1_failed.txt": {
+      "bytes": 9420,
+      "private": false,
+      "sha256": "be4997966073d13f58799ab39f9d7f07a7a5b8b00ca3a2983426593d610dc4d6"
+    },
+    "kernel_tests_run1_failed_junit.xml": {
+      "bytes": 56162,
+      "private": false,
+      "sha256": "5ef34bd65939b9c55875ef507cf78c11a5ccd955703bd0fe328b16b3052ec387"
+    },
+    "kernel_tests_run2.txt": {
+      "bytes": 6150,
+      "private": false,
+      "sha256": "47c1b7aa9ae1103cbc115c0d63df3f664bcef6e1b76dfe016c882479b3e6b041"
+    },
+    "kernel_tests_run2_junit.xml": {
+      "bytes": 53034,
+      "private": false,
+      "sha256": "327155d2424319e906cd2e79b08774a9277bf81c42e4897299536d5f93a7b17a"
+    },
+    "ptx_audit.json": {
+      "bytes": 60839,
+      "private": false,
+      "sha256": "8a0baf8cb53fd83f00f20469203ef41b12746a7c4413c5ab3d3aae4091674113"
+    },
+    "selector_bench.json": {
+      "bytes": 15862,
+      "private": false,
+      "sha256": "eed6dbf09e969014253836c3aa794744c97416c405398b7012eda46b657ea30d"
+    }
+  },
+  "command": "pytest -q tests/test_gate1_13_kernels.py tests/test_gate1_13_policy.py",
+  "frozen_g111_kernel_sha256": "e4fdf1e8e2c10324f4066791a68ccf9e01fb495ac0ff12f1ff768e30b5f2e668",
+  "gate": "1.13",
+  "kernel_tests": {
+    "cuda_passed": 173,
+    "cuda_tests": 173,
+    "failed": [],
+    "interpreter_tests_passed_on_cpu": 34,
+    "passed": true,
+    "passed_tests": 343,
+    "required": {
+      "test_cuda_dg_refresh_chain_one_graph": true,
+      "test_cuda_gate113_zero_recompile_unseen_lengths": true,
+      "test_cuda_llada_refresh_chain_one_graph": true
+    },
+    "summary_line": "309 passed, 34 skipped, 21 warnings in 25.01s",
+    "total": 343
+  },
+  "privacy": {
+    "passed": true,
+    "private_dirs": {},
+    "private_dirs_not_0700": {},
+    "public_raw_text_findings": []
+  },
+  "source_sha256": {
+    "experiments/gate1_11_batched_e2e.py": "9f8cfc8d666f923a14e5527fa76b21e3b630e62c040be43be1beaaef8c3f283c",
+    "experiments/gate1_11_common.py": "d0ee2e7ca3dfa28d8e375befe6f5bdc574fa304e2842f4668935243615b2dd9f",
+    "experiments/gate1_11_dg_runner.py": "ee8d1800b2ac3dddbb1cd38517d663b21ed8f496b01762aa326441201538211d",
+    "experiments/gate1_11_kernels.py": "e4fdf1e8e2c10324f4066791a68ccf9e01fb495ac0ff12f1ff768e30b5f2e668",
+    "experiments/gate1_11_kernels_v1.py": "3fb9a01f80db2d16fcdb1dc9ac2fcb554cb7ff9f0687179e28bd93b3b6eddea2",
+    "experiments/gate1_11_latency.py": "8623887ed4bd34abfe4d58d30337a6e77b403724bc47645ffafda17c7c24f051",
+    "experiments/gate1_11_llada_runner.py": "2590aabe048ecc537d2b58b5e870ae75be90223d6067a7fb1d17b6ed0ab8132e",
+    "experiments/gate1_11_policy.py": "310f3bdcc39ac14373d108f5fbb89c1449dff644d6688132f8a2dbaa61fae1a4",
+    "experiments/gate1_11_receipts.py": "159d60489de028512c746697b3e30ad459a02c1c6730d0773d301a5591290ef3",
+    "experiments/gate1_11_release.py": "f3275865d74497d278c75b401375827bf14062449cfecdc96bcc30cfd96bf714",
+    "experiments/gate1_11_report.py": "368d387767175369925485bdec60d8568d59202aba145df3efc03b62b3d475a5",
+    "experiments/gate1_11_tune.py": "29b7ccc9417ca8ec2b751ace35061f8f674c0b961714d434cad92e3e104ce041",
+    "experiments/gate1_13_batched_e2e.py": "79f2ccded997e55e523313a706b62df0f85f0759a4f2c34838b6e2c1bb7a21fb",
+    "experiments/gate1_13_common.py": "c25d22aa109100374d7aa8de0b7b43c877d8dc0aee467e8491d951ed8e183e90",
+    "experiments/gate1_13_dg_runner.py": "44090e2e09aa3c92c174f502b0c3b17fb8851a36c2cfc1dd99b87bdbe533d967",
+    "experiments/gate1_13_kernels.py": "146f175093389c1414be5d37347a3ed98a8ebd98521fac789813fea28a52593c",
+    "experiments/gate1_13_latency.py": "e1a80c8d32f69b0f3b026941d6884bdfc074c2e4089bc98d0174a453bdac81dd",
+    "experiments/gate1_13_llada_runner.py": "59c213995bf079cdd297e5ca50b7db212db58ae6b05d43c8a8dcf0a4b85bc40a",
+    "experiments/gate1_13_policy.py": "42a4da0f18f15ee7fa16756d1241ea3a322e1799d740a4df053d7ecfddfd3a7d",
+    "experiments/gate1_13_receipts.py": "73b3f63c3e3c9ca47ebc0fdf47a778e8342555e29e41394e68c3a012ae71b55c",
+    "experiments/gate1_13_release.py": "f59ee4a9a0d59962dc46c1649fa9f6299daaa58e851850546cda3d636fedd0af",
+    "experiments/gate1_13_report.py": "fbbbef4cd2de042893f948a17c2625765a2b99141ebdb4c4635e588541db15d7",
+    "experiments/gate1_13_screen.py": "3bf73d46c6d52a2767f7724605c9474080cf025856c5562d6b533fc7d2a38a41",
+    "experiments/gate1_13_stage0.py": "4d5f30fdd5c730b5b5ae0c3e3cd7cda85143b455291c60abf0f4af3fc8557201",
+    "experiments/gate1_13_stage1_bench.py": "5c169c7bef5a026afdb0ff03ae253877c7beef97d646c88758cd6bd86d6d6207",
+    "tests/test_gate1_11_kernels.py": "f4db85deb3de52f813a4bb688fffebd44199e46feb2eaa88d394778c83db9b4f",
+    "tests/test_gate1_11_policy.py": "a1651ab41789bd4d38dd79c6b9d480214b9f1cadd0141f62d85b397b9a8483a5",
+    "tests/test_gate1_13_kernels.py": "5d66f6fb8b49056b9083cf80044176c07aad68c8c5dd1df38150c1daf2dbae03",
+    "tests/test_gate1_13_policy.py": "846b73ff18f9265d505183990e4c42f24f7316ce388b05cfef2b5e5a0f38c4e3"
+  },
+  "stage": "results/gate1_13_principled_alloc_fast_lse_20261208/stage1_kernels/attempt001",
+  "utc": "2026-12-08T17:55:52.674898+00:00"
+}

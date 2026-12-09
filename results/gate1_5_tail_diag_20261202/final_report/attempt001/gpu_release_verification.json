@@ -1,0 +1,12 @@
+{
+  "status": "not_acquired",
+  "reservation_root": "/home/exouser/ljy/dlm/results/gate1_5_tail_diag_20261202/reservation/attempt001",
+  "gpu_uuid": "GPU-1ef41b0c-39fa-fea6-ec30-392d06c5e0ee",
+  "compute_mode": "unverified",
+  "memory_mib": "unverified",
+  "compute_clients": "unverified",
+  "ecc_errors": "unverified",
+  "reason": "GPU execution blocked: pinned Torch reports zero CUDA devices and nvidia-smi cannot communicate with the driver",
+  "nvidia_smi": "NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver.",
+  "note": "No reservation was acquired, so no release action was possible or necessary."
+}

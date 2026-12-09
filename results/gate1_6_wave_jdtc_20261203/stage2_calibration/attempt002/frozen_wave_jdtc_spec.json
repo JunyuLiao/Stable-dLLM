@@ -1,0 +1,111 @@
+{
+  "calibration_uses_scores": false,
+  "cap": "min(L_opt, max(3, 2 * B_ref))",
+  "dg_graphwalks45k": {
+    "256": {
+      "B_ref": 256,
+      "achieved_skip": 0.6447152273833543,
+      "epsilon": 0.3828125,
+      "matched": true
+    },
+    "64": {
+      "B_ref": 64,
+      "achieved_skip": 0.9258661825387404,
+      "epsilon": 0.78125,
+      "matched": true
+    }
+  },
+  "dg_he_policy": "LLaDA HumanEval epsilon applied directly to DiffusionGemma",
+  "dg_humaneval": {
+    "50": {
+      "B_ref_skip": 0.5,
+      "achieved_skip": 0.5004754218869853,
+      "epsilon": 0.1875,
+      "matched": true
+    },
+    "70": {
+      "B_ref_skip": 0.7,
+      "achieved_skip": 0.700270069762599,
+      "epsilon": 0.5,
+      "matched": true
+    }
+  },
+  "evidence": {
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/final_report/attempt001/stage2_calibration.json": "bbdb10d66e9ecf5d6dac8b3a0e40a62f1434e1b859a2e5e94ada2b3e8aceaf2f",
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/stage1_kernels_r4/attempt001/benchmark_receipt.json": "0b5f227e2c231b4546ccf0e0ac29648e959f483f7b43967c49f5a08fb9b40d62",
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/stage1_kernels_r4/attempt001/gqa_binding.json": "6761c820818250a0d804c999d7a15d668d3755c2de0e9303cd42777d4b296ee7",
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/stage2_calibration/attempt002/graphwalks45k/calibration.json": "6b8243fb77ef6c5776535fb456d1b241a2c90449c557a883df2973fa8b4c465d",
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/stage2_calibration/attempt002/graphwalks45k_refinement/calibration.json": "eab1733b0161f8784ef34dffad3908db9a5486ceee05d2fd507d8332d8ddb094",
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/stage2_calibration/attempt002/humaneval/calibration.json": "8d669158468625d7a5d2fa20dc7539a9009ef21326554ea0ebf17fcec52f3999",
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/stage2_calibration/attempt002/transfer_ruler32k/transfer.json": "c3b77bac4cdea73309c457d8b65ef404f6de81a263dd5b140dda6ae2b9172069"
+  },
+  "llada_humaneval": {
+    "50": {
+      "B_ref_skip": 0.5,
+      "achieved_skip": 0.5004754218869853,
+      "epsilon": 0.1875,
+      "matched": true
+    },
+    "70": {
+      "B_ref_skip": 0.7,
+      "achieved_skip": 0.700270069762599,
+      "epsilon": 0.5,
+      "matched": true
+    }
+  },
+  "llada_ruler32k": {
+    "90": {
+      "B_ref_skip": 0.9,
+      "achieved_skip": 0.8993599317260508,
+      "epsilon": 0.09375,
+      "matched": true,
+      "transferred": false,
+      "zero_shot_skip": 0.9736018498601849
+    },
+    "95": {
+      "B_ref_skip": 0.95,
+      "achieved_skip": 0.9471347259062777,
+      "epsilon": 0.125,
+      "matched": true,
+      "transferred": false,
+      "zero_shot_skip": 0.9761903294911656
+    },
+    "97": {
+      "B_ref_skip": 0.97,
+      "achieved_skip": 0.9735834574644158,
+      "epsilon": 0.25,
+      "matched": true,
+      "transferred": false,
+      "zero_shot_skip": 0.9830916486917378
+    }
+  },
+  "llada_ruler4k": {
+    "95": {
+      "B_ref_skip": 0.95892,
+      "achieved_skip": 0.9504110891756549,
+      "epsilon": 0.5,
+      "matched": true
+    },
+    "97": {
+      "B_ref_skip": 0.9805,
+      "achieved_skip": 0.9704238145446256,
+      "epsilon": 0.875,
+      "matched": true
+    }
+  },
+  "refresh": 4,
+  "selection": "worst-row mass top-k clipped prefix",
+  "status": "frozen",
+  "worker_sources": {
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/stage2_calibration/attempt002/calibrate_graphwalks.py": "257901a4591fbd2b808c39a7a6dc4d44f3f026ed61cd9394b6f8ea17bdb0fdd7",
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/stage2_calibration/attempt002/continue_graphwalks.py": "b3d703e9db9d25133e772c870b615247a16d62609f996e54c70c19a58cf31f4e",
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/stage2_calibration/attempt002/wave_llada.py": "a40ad3e10e51a27bb5fd567868cf61d369e1cd0f898ecffa0ae2f9c45406f5a6",
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/stage3_exposed_dev/attempt002/campaign.py": "9ab5f2c5586158226da0dd156defd9e1251e503fbe84d9fa5c1d4ecf7405f89d",
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/stage3_exposed_dev/attempt002/wave_dg.py": "1857b761d9a64a540e24331526b00b18d4b9c587313189b6d9c98a1c9d9ac81b",
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/stage4_ablations_profile/attempt002/no_bos.py": "a3f7bbb318b677957db7271dc5e16c20429722853f1274e63e9ba2ade53ad302",
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/stage4_ablations_profile/attempt002/real_masks.py": "0f9326370adb76a2d320b1a3acef6ba5ad5ef1f23fa34aa79a8860c411206ec9",
+    "experiments/gate1_5b_jdtc_kernels.py": "2fd164e654f97af956e655bec6c01af27b2c98107766f8b4d4a96f526e04c57c",
+    "experiments/gate1_6_dg_gqa_discovery.py": "283e54cae6a9ddcaec68406e609665016a5f7a64b853fd96705b892c3a545be1",
+    "experiments/gate1_6_wave_selector.py": "4d3898ea53a0d4a9d8c89139ea218aec9e42f5167b7576a50ea975da4b76dd41"
+  }
+}

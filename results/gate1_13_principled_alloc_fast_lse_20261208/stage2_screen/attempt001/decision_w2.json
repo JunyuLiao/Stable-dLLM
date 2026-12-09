@@ -1,0 +1,95 @@
+{
+ "arms": [
+  "geo:2:disc=fast",
+  "rl1:2:disc=fast",
+  "rl2:2:disc=fast",
+  "gf:2:disc=fast"
+ ],
+ "detail": {
+  "flag": null,
+  "scores": {
+   "geo:2:disc=fast": {
+    "fp": true,
+    "mean": 0.2948717948717956,
+    "mean_accuracy": 71.7948717948718,
+    "met": 1,
+    "min": 0.2948717948717956,
+    "order": 0,
+    "ran": 1
+   },
+   "gf:2:disc=fast": {
+    "fp": false,
+    "mean": 1.0641025641025692,
+    "mean_accuracy": 72.56410256410257,
+    "met": 1,
+    "min": 1.0641025641025692,
+    "order": 3,
+    "ran": 1
+   },
+   "rl1:2:disc=fast": {
+    "fp": true,
+    "mean": -1.012820512820511,
+    "mean_accuracy": 70.48717948717949,
+    "met": 0,
+    "min": -1.012820512820511,
+    "order": 1,
+    "ran": 1
+   },
+   "rl2:2:disc=fast": {
+    "fp": true,
+    "mean": 1.5897435897435912,
+    "mean_accuracy": 73.08974358974359,
+    "met": 1,
+    "min": 1.5897435897435912,
+    "order": 2,
+    "ran": 1
+   }
+  },
+  "survivors": [
+   "geo:2:disc=fast",
+   "rl1:2:disc=fast",
+   "rl2:2:disc=fast",
+   "gf:2:disc=fast"
+  ]
+ },
+ "results": {
+  "geo:2:disc=fast": {
+   "w1": {
+    "N_over_C": 4.770700636942675,
+    "accuracy": 71.7948717948718,
+    "dir": "results/gate1_13_principled_alloc_fast_lse_20261208/stage2_screen/attempt001/w1_llada_ruler4k_97/geo_2_disc-fast",
+    "n": 130,
+    "skip": 0.9664640630421886
+   }
+  },
+  "gf:2:disc=fast": {
+   "w1": {
+    "N_over_C": 4.89622641509434,
+    "accuracy": 72.56410256410257,
+    "dir": "results/gate1_13_principled_alloc_fast_lse_20261208/stage2_screen/attempt001/w1_llada_ruler4k_97/gf_2_disc-fast",
+    "n": 130,
+    "skip": 0.9666298745137542
+   }
+  },
+  "rl1:2:disc=fast": {
+   "w1": {
+    "N_over_C": 4.942492012779553,
+    "accuracy": 70.48717948717949,
+    "dir": "results/gate1_13_principled_alloc_fast_lse_20261208/stage2_screen/attempt001/w1_llada_ruler4k_97/rl1_2_disc-fast",
+    "n": 130,
+    "skip": 0.9664636129116174
+   }
+  },
+  "rl2:2:disc=fast": {
+   "w1": {
+    "N_over_C": 5.17981072555205,
+    "accuracy": 73.08974358974359,
+    "dir": "results/gate1_13_principled_alloc_fast_lse_20261208/stage2_screen/attempt001/w1_llada_ruler4k_97/rl2_2_disc-fast",
+    "n": 130,
+    "skip": 0.9663165668335111
+   }
+  }
+ },
+ "screen_plan_sha256": "876bfcfc813c6b1ae3dd8deadba30f6efb60df9c3e6b7bca3040036e5f0fcd4d",
+ "wave": "w2"
+}

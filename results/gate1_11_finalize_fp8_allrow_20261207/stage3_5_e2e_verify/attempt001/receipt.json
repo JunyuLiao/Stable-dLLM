@@ -1,0 +1,54 @@
+{
+  "artifact_count": 5,
+  "artifacts": {
+    "batched_e2e_verify.csv": {
+      "bytes": 4073,
+      "private": false,
+      "sha256": "10b541e180a5f6b6c48e85182eb34df349ec6fdc2bf2dc52c1e0b40de3868f52"
+    },
+    "batched_e2e_verify.json": {
+      "bytes": 20336,
+      "private": false,
+      "sha256": "7e22d8815aff446a374de613cec3b633931227615569b440da6abf156a31daff"
+    },
+    "parity_smoke/batched_e2e_verify.csv": {
+      "bytes": 1170,
+      "private": false,
+      "sha256": "2d100745a300db775614c4c951286dad13ef763ce0945fcea62fa4bb4e86f3e8"
+    },
+    "parity_smoke/batched_e2e_verify.json": {
+      "bytes": 8816,
+      "private": false,
+      "sha256": "57ea307ca69065bfd60e25bf2295cf3c1cce2d9911f1f32aa7ebb7e403d59a06"
+    },
+    "parity_smoke/e2e_parity.json": {
+      "bytes": 1937,
+      "private": false,
+      "sha256": "93de0df485b381097b17e4cc9c7e20a2e5d0826eb025c1e5540519389494c783"
+    }
+  },
+  "privacy": {
+    "passed": true,
+    "private_dirs": {},
+    "private_dirs_not_0700": {},
+    "public_raw_text_findings": []
+  },
+  "source_sha256": {
+    "experiments/gate1_11_batched_e2e.py": "9f8cfc8d666f923a14e5527fa76b21e3b630e62c040be43be1beaaef8c3f283c",
+    "experiments/gate1_11_common.py": "d0ee2e7ca3dfa28d8e375befe6f5bdc574fa304e2842f4668935243615b2dd9f",
+    "experiments/gate1_11_dg_runner.py": "ee8d1800b2ac3dddbb1cd38517d663b21ed8f496b01762aa326441201538211d",
+    "experiments/gate1_11_kernels.py": "e4fdf1e8e2c10324f4066791a68ccf9e01fb495ac0ff12f1ff768e30b5f2e668",
+    "experiments/gate1_11_kernels_v1.py": "3fb9a01f80db2d16fcdb1dc9ac2fcb554cb7ff9f0687179e28bd93b3b6eddea2",
+    "experiments/gate1_11_latency.py": "8623887ed4bd34abfe4d58d30337a6e77b403724bc47645ffafda17c7c24f051",
+    "experiments/gate1_11_llada_runner.py": "2590aabe048ecc537d2b58b5e870ae75be90223d6067a7fb1d17b6ed0ab8132e",
+    "experiments/gate1_11_policy.py": "310f3bdcc39ac14373d108f5fbb89c1449dff644d6688132f8a2dbaa61fae1a4",
+    "experiments/gate1_11_receipts.py": "159d60489de028512c746697b3e30ad459a02c1c6730d0773d301a5591290ef3",
+    "experiments/gate1_11_release.py": "f3275865d74497d278c75b401375827bf14062449cfecdc96bcc30cfd96bf714",
+    "experiments/gate1_11_report.py": "368d387767175369925485bdec60d8568d59202aba145df3efc03b62b3d475a5",
+    "experiments/gate1_11_tune.py": "29b7ccc9417ca8ec2b751ace35061f8f674c0b961714d434cad92e3e104ce041",
+    "tests/test_gate1_11_kernels.py": "f4db85deb3de52f813a4bb688fffebd44199e46feb2eaa88d394778c83db9b4f",
+    "tests/test_gate1_11_policy.py": "a1651ab41789bd4d38dd79c6b9d480214b9f1cadd0141f62d85b397b9a8483a5"
+  },
+  "stage": "results/gate1_11_finalize_fp8_allrow_20261207/stage3_5_e2e_verify/attempt001",
+  "utc": "2026-12-07T13:43:37.371542+00:00"
+}

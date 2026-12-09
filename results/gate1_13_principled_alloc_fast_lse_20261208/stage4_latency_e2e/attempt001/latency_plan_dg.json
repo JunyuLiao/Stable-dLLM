@@ -1,0 +1,26 @@
+{
+ "_note": "Gate 1.13 own-mask latency of the frozen arm geo:2:disc=fast; em_leaf entries as the Gate 1.11 stage1_plan.json (canonical EM refresh histograms); 128K states are planted-stress geometries with the frozen rule's own maps",
+ "dg_128k_stress": {
+  "budget": 102,
+  "em_leaf": "results/gate1_7_dllm_native_alg_20261205/stage1_attribution_latency/attempt001/dg_graphwalks45k_64_blat/uniformx_1.28125_plain",
+  "kind": "stress",
+  "length": 131072,
+  "model": "dg",
+  "seed": 11,
+  "winner_leaf": "results/gate1_13_principled_alloc_fast_lse_20261208/stage3_full_verify/attempt001/dg_graphwalks45k_64/geo_2_disc-fast"
+ },
+ "dg_gw45k_256": {
+  "em_leaf": "results/gate1_7_dllm_native_alg_20261205/stage1_attribution_latency/attempt001/dg_graphwalks45k_64_blat/uniformx_1.28125_plain",
+  "kind": "real",
+  "masks": "results/gate1_13_principled_alloc_fast_lse_20261208/stage2_screen/attempt001/w3_dg_graphwalks45k_256/geo_2_disc-fast",
+  "model": "dg",
+  "winner_leaf": "results/gate1_13_principled_alloc_fast_lse_20261208/stage2_screen/attempt001/w3_dg_graphwalks45k_256/geo_2_disc-fast"
+ },
+ "dg_gw45k_64": {
+  "em_leaf": "results/gate1_7_dllm_native_alg_20261205/stage1_attribution_latency/attempt001/dg_graphwalks45k_64_blat/uniformx_1.28125_plain",
+  "kind": "real",
+  "masks": "results/gate1_13_principled_alloc_fast_lse_20261208/stage3_full_verify/attempt001/dg_graphwalks45k_64/geo_2_disc-fast",
+  "model": "dg",
+  "winner_leaf": "results/gate1_13_principled_alloc_fast_lse_20261208/stage3_full_verify/attempt001/dg_graphwalks45k_64/geo_2_disc-fast"
+ }
+}

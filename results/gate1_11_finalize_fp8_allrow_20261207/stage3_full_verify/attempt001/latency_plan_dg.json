@@ -1,0 +1,19 @@
+{
+ "dg_gw45k_64": {
+  "model": "dg",
+  "kind": "real",
+  "masks": "results/gate1_11_finalize_fp8_allrow_20261207/stage2_f1_vs_fm/attempt001/s2_dg_gw45k_64/f1_2_fl-q_bos-1_disc-afp8_dm-amax",
+  "winner_leaf": "results/gate1_11_finalize_fp8_allrow_20261207/stage2_f1_vs_fm/attempt001/s2_dg_gw45k_64/f1_2_fl-q_bos-1_disc-afp8_dm-amax",
+  "em_leaf": "results/gate1_7_dllm_native_alg_20261205/stage1_attribution_latency/attempt001/dg_graphwalks45k_64_blat/uniformx_1.28125_plain"
+ },
+ "dg_128k_stress": {
+  "model": "dg",
+  "kind": "stress",
+  "length": 131072,
+  "budget": 102,
+  "seed": 11,
+  "winner_leaf": "results/gate1_11_finalize_fp8_allrow_20261207/stage2_f1_vs_fm/attempt001/s2_dg_gw45k_64/f1_2_fl-q_bos-1_disc-afp8_dm-amax",
+  "em_leaf": "results/gate1_7_dllm_native_alg_20261205/stage1_attribution_latency/attempt001/dg_graphwalks45k_64_blat/uniformx_1.28125_plain"
+ },
+ "_note": "Stage 3: frozen rule on its own Stage 2 recorded GW-45K B=64 maps and refresh histograms; 128K planted-stress maps from the frozen rule."
+}

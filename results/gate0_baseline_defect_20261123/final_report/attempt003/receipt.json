@@ -1,0 +1,27 @@
+{
+  "status": "complete",
+  "created_utc": "2026-11-25T21:31:33.885860+00:00",
+  "tests": {
+    "gate0_selector_tests": "9 passed",
+    "py_compile": "passed"
+  },
+  "artifacts": {
+    "baseline_matrix": "../gate0b_sota/attempt003/baseline_matrix.csv",
+    "clean_timing_probe": "../gate0b_sota/attempt003/clean_timing_probe.csv",
+    "external_summary": "../gate0b_sota/attempt003/gate0b_external_summary.json",
+    "projection_summary": "../gate0c_analysis/attempt003/projection_summary.csv",
+    "microbench": "../gate0a_roofline/attempt006/microbench_centroid_gemm.csv"
+  },
+  "quality_status": "LLaDA official score available on 13-row development manifest. Attempt003 DiffusionGemma exposed rows require independent official rescore before quality claims.",
+  "gpu_release_verification": "gpu_release_verification.json",
+  "source_hashes": {
+    "experiments/gate0_sota_selectors.py": "a97652b0e8e51b0251e4be110e3c4b460295e67fb7b9e097369d7a925901bd7c",
+    "experiments/gate0_llada_external_runner.py": "8b4de24793fb6195b31406ec34031a62be02134be3d8d75d7f20a4dcba66348c",
+    "experiments/gate0_sota_diffusiongemma_runtime.py": "a311a030f55c6eb13f5f791f39dbb32bd3e658fc65fdf35063d5bf0946f7f5aa",
+    "experiments/gate0_diffusiongemma_runner.py": "78952cc7e1b22fb86bfa62d728d549d09aa54cfa7522025132742965b18e05ae",
+    "scripts/gate0_projection_audit.py": "f2b4b32713a3bacbb354879147c1132f16940bc76eb3b246ab951597c3008201",
+    "scripts/gate0_centroid_gemm.py": "88117c098f3b018d661854c3af74642149054fbeec937a080c65b97ff73f08ff",
+    "tests/test_gate0_sota_selectors.py": "34b6b614ed13c116a60065da74a43a2d43370b6cf08af5cf0cb220e1bf0a9ac1",
+    "tests/test_gate0_selector_harness.py": "a995ab2542aee8755bcf7e34514c3dfe4b3d073804eb28ce6edd2bbe5c6ea952"
+  }
+}

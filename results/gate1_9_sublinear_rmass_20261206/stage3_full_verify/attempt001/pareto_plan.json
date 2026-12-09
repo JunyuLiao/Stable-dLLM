@@ -1,0 +1,50 @@
+{
+ "llada_ruler4k_97": {
+  "model": "llada",
+  "kind": "real",
+  "masks": "results/gate1_9_sublinear_rmass_20261206/stage2_rmass_screen/attempt001/s2a_ruler4k_97/r1_2_bos-1",
+  "winner_leaf": "results/gate1_9_sublinear_rmass_20261206/stage2_rmass_screen/attempt001/s2a_ruler4k_97/r1_2_bos-1",
+  "em_leaf": "results/gate1_8_commit_sync_fast_20261205/stage3_full_verify/attempt001/llada_ruler4k_97_em_blat_fairpack/uniform_3",
+  "subem_leaf": "results/gate1_9_sublinear_rmass_20261206/stage2_rmass_screen/attempt001/s2a_ruler4k_97_ctrl/em_1"
+ },
+ "llada_ruler4k_95": {
+  "model": "llada",
+  "kind": "real",
+  "masks": "results/gate1_9_sublinear_rmass_20261206/stage2_rmass_screen/attempt001/s2a_ruler4k_95/r1_2_bos-1",
+  "winner_leaf": "results/gate1_9_sublinear_rmass_20261206/stage2_rmass_screen/attempt001/s2a_ruler4k_95/r1_2_bos-1",
+  "em_leaf": "results/gate1_8_commit_sync_fast_20261205/stage3_full_verify/attempt001/llada_ruler4k_95_em_blat_fairpack/uniform_6"
+ },
+ "llada_ruler32k_95": {
+  "model": "llada",
+  "kind": "real",
+  "masks": "results/gate1_9_sublinear_rmass_20261206/stage2_rmass_screen/attempt001/s2a_ruler32k_95/r1_2_bos-1",
+  "winner_leaf": "results/gate1_9_sublinear_rmass_20261206/stage2_rmass_screen/attempt001/s2a_ruler32k_95/r1_2_bos-1",
+  "em_leaf": "results/gate1_8_commit_sync_fast_20261205/stage3_full_verify/attempt001/llada_ruler32k_95_em_blat_retry001/uniform_78"
+ },
+ "llada_128k_stress": {
+  "model": "llada",
+  "kind": "stress",
+  "length": 131072,
+  "budget": 102,
+  "seed": 11,
+  "winner_leaf": "results/gate1_9_sublinear_rmass_20261206/stage2_rmass_screen/attempt001/s2a_ruler32k_95/r1_2_bos-1",
+  "em_leaf": "results/gate1_8_commit_sync_fast_20261205/stage3_full_verify/attempt001/llada_ruler32k_95_em_blat_retry001/uniform_78"
+ },
+ "dg_gw45k_64": {
+  "model": "dg",
+  "kind": "real",
+  "masks": "results/gate1_9_sublinear_rmass_20261206/stage2_rmass_screen/attempt001/s2a_dg_gw45k_64/r1_2_bos-1",
+  "winner_leaf": "results/gate1_9_sublinear_rmass_20261206/stage2_rmass_screen/attempt001/s2a_dg_gw45k_64/r1_2_bos-1",
+  "em_leaf": "results/gate1_7_dllm_native_alg_20261205/stage1_attribution_latency/attempt001/dg_graphwalks45k_64_blat/uniformx_1.28125_plain"
+ },
+ "dg_128k_stress": {
+  "model": "dg",
+  "kind": "stress",
+  "length": 131072,
+  "budget": 102,
+  "seed": 11,
+  "winner_leaf": "results/gate1_9_sublinear_rmass_20261206/stage2_rmass_screen/attempt001/s2a_dg_gw45k_64/r1_2_bos-1",
+  "em_leaf": "results/gate1_7_dllm_native_alg_20261205/stage1_attribution_latency/attempt001/dg_graphwalks45k_64_blat/uniformx_1.28125_plain"
+ },
+ "_note": "Winner maps / refresh histograms: Stage 2 screens of the frozen rule r1:2:bos=1 (same code path; FAST_SELECT=False). Canonical EM histograms: Gate 1.8 live EM@B_lat leaves (LLaDA) and the Gate 1.7 DG EM@B_lat leaf; Sub-EM histograms: the same-discovery em:1 screen at 4K97, else the canonical EM histograms. Stress states as Gate 1.8 (length 131072, budget 102, seed 11)."
+}

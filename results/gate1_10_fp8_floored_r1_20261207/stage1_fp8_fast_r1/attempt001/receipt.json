@@ -1,0 +1,133 @@
+{
+  "artifact_count": 21,
+  "artifacts": {
+    "kernel_profile/kernel_attribution.csv": {
+      "bytes": 4262,
+      "private": false,
+      "sha256": "909397363b482a8a09c519633d6b0115acbcf38611c9a2470516d61a6d36e1d4"
+    },
+    "kernel_tests.txt": {
+      "bytes": 6006,
+      "private": false,
+      "sha256": "4df6d1050b00d3ab7e950b1a210d82e3fa57a512a36e5dee09ebe8f2f4e1a9bd"
+    },
+    "kernel_tests_junit.xml": {
+      "bytes": 8937,
+      "private": false,
+      "sha256": "64bf7a008cf16f0718fb1af0b448e96fd2c51d099c70dad91243d52e19b6e4d1"
+    },
+    "kernel_tests_try001_failed.txt": {
+      "bytes": 1862,
+      "private": false,
+      "sha256": "d6f8bb97a018abb6aa416b58a9618c5b8cc92ad14c1a4ed786d441b0f5910358"
+    },
+    "kernel_tests_try002_failed.txt": {
+      "bytes": 30472,
+      "private": false,
+      "sha256": "3b91f8a6e550be6e58a0e65a4ff3d32aadac24546db890eeaf6203ab7dfb6a50"
+    },
+    "latency_dg/latency_components_dg.csv": {
+      "bytes": 4406,
+      "private": false,
+      "sha256": "0e910871588bee5ebc42883ced5a795dc33b59dc08febedf0c8a5bee3ba0b1cd"
+    },
+    "latency_dg/receipt_dg.json": {
+      "bytes": 1999,
+      "private": false,
+      "sha256": "1831d44a99aabc0ef213389bfcced5984b517e8dd4be1ce2388dace6d46ccc89"
+    },
+    "latency_dg/state_dg_128k_stress_b1.json": {
+      "bytes": 9966,
+      "private": false,
+      "sha256": "a02a3279374d449567c5f7a649fb344b98b7d3046c078864855d90b6faee8960"
+    },
+    "latency_dg/state_dg_gw45k_64_b1.json": {
+      "bytes": 10959,
+      "private": false,
+      "sha256": "7463e99cdf6f28c98ee18f1d8aa524672433b000078790ee87acbbd599e5dbf2"
+    },
+    "latency_llada.log": {
+      "bytes": 4573,
+      "private": false,
+      "sha256": "9f3054048de90f50da8f1902d56daa89905cf0ecc7bd799711501e2c3cfaddff"
+    },
+    "latency_llada/latency_components_llada.csv": {
+      "bytes": 43428,
+      "private": false,
+      "sha256": "ab622a7449b29e11a24dcf92ef7d35339843dbd7889ab6c932a7f0fac8b5c42c"
+    },
+    "latency_llada/receipt_llada.json": {
+      "bytes": 2249,
+      "private": false,
+      "sha256": "50a05bac5de7c494f1a18001497b2dad9304eb16540c020b3194e1e6477c1a64"
+    },
+    "latency_llada/state_llada_128k_stress_b1.json": {
+      "bytes": 13492,
+      "private": false,
+      "sha256": "a068aad88ffbfdc2593742ab4ce7c40ffe6b882462a3b2c7439f4a211678998c"
+    },
+    "latency_llada/state_llada_128k_stress_b4.json": {
+      "bytes": 13507,
+      "private": false,
+      "sha256": "547241322b81373042690a65ff5f4c64b5d20704707e3a1b32904b4846795e04"
+    },
+    "latency_llada/state_llada_128k_stress_b8.json": {
+      "bytes": 13467,
+      "private": false,
+      "sha256": "7ace44b6f384648f05bf3dec189444f0687f1d86123e946f0eb762bc9c67697e"
+    },
+    "latency_llada/state_llada_ruler32k_95_b1.json": {
+      "bytes": 15600,
+      "private": false,
+      "sha256": "841c40cd9be61d3193a9e733e3c83f350de015203665842f591ba2838b40dc94"
+    },
+    "latency_llada/state_llada_ruler32k_95_b4.json": {
+      "bytes": 15586,
+      "private": false,
+      "sha256": "c7168f9627bf4db13ea4c4050c24a4251f4b49742154453002fb2a5f2e39ec2a"
+    },
+    "latency_llada/state_llada_ruler32k_95_b8.json": {
+      "bytes": 15589,
+      "private": false,
+      "sha256": "b8009366c04a57086458d1bd6a1ce80922447d84b7460e9c67be190498e9c09e"
+    },
+    "latency_llada/state_llada_ruler4k_95_b1.json": {
+      "bytes": 20534,
+      "private": false,
+      "sha256": "c6860b9f25c036bcbb0dc1630bd954034884a253919b5abe9a44b6c26ba80483"
+    },
+    "latency_llada_try001_failed/run.log": {
+      "bytes": 4241,
+      "private": false,
+      "sha256": "d26f549bec01c8952cc893d029d627aa2270fb9c2c5b5bb62e2b9e4741fc3001"
+    },
+    "stage1_plan.json": {
+      "bytes": 2440,
+      "private": false,
+      "sha256": "83e6854f69d21636bf04a76341fbd0cb2c2595f48e3e3c11c1ca18a200fa89cf"
+    }
+  },
+  "privacy": {
+    "passed": true,
+    "private_dirs": {},
+    "private_dirs_not_0700": {},
+    "public_raw_text_findings": []
+  },
+  "source_sha256": {
+    "experiments/gate1_10_batched_e2e.py": "0045041f6c4a2f17df6e65558e1ff32bec8c38050f141aa40d1f401ca0f04cdd",
+    "experiments/gate1_10_common.py": "58602df8ee337ed7b50a528d5ab40fc739b24a99eb98d768aa2c1185a5040aef",
+    "experiments/gate1_10_dg_runner.py": "df7823cc2bdeb361a75f5cd35dd1fb1047b2ce0d3a47cf40c314376c4593aac8",
+    "experiments/gate1_10_kernel_profile.py": "e1c51fffb1bb4af6fc09acd114dcccd93a041a7f85c4cc50469fb35d209df426",
+    "experiments/gate1_10_kernels.py": "192b490398299bb1a1821a11c5488fad20cf2c4031af054a9f5210a5e7906a44",
+    "experiments/gate1_10_latency.py": "8b49faeb42460d3eadc40e70d168f734088002b152ffb8a108ea18e0d3cdb722",
+    "experiments/gate1_10_llada_runner.py": "fe4f25fd4821eed10ac97f61da16e421a8a9449e2db4f202793178aad6c33866",
+    "experiments/gate1_10_policy.py": "e08cefdaceeed89414063fc4696ec73edde411f27a1f380ce6d14550362151a8",
+    "experiments/gate1_10_receipts.py": "5a5602ad664485e2102f7a4978a3b6beb3fdc21078af42bea16993f41b07e28a",
+    "experiments/gate1_10_release.py": "e3465db0bf723bc89909d2269160ee0098191cdd19c674c4e4dac001fa77d86a",
+    "experiments/gate1_10_report.py": "39ec1950ee06d57ffb11443b46df5e6f0da1f24a2ab27495bc81efb0a765ca40",
+    "tests/test_gate1_10_kernels.py": "4a180065cc26a5c4cc1451712d1ed747e2f5c7337b5d99da291c083a3ce045c7",
+    "tests/test_gate1_10_policy.py": "a0c85cc63c8759961029df71706f1aa59d0b728216da39f993c0287f828f5297"
+  },
+  "stage": "results/gate1_10_fp8_floored_r1_20261207/stage1_fp8_fast_r1/attempt001",
+  "utc": "2026-12-07T04:54:07.419863+00:00"
+}

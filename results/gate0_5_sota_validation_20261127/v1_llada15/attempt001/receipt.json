@@ -1,0 +1,12 @@
+{
+  "status": "verified_dense_candidate_diagnosis",
+  "campaign_receipt_sha256": "a8be1d370c494dac71a93024ba320b552ac2ee065e8446b59074c1332720a676",
+  "dense_harness_diagnosis_sha256": "ff121a341abe663437c250193f42cbc0fc727195f8dca8b61a7e627d885a4c05",
+  "dense_harness_diagnosis_source_sha256": "ff3e712c7d1d82e521ed9334097abd0e66deaac0fd46e91ce2d1ff07ea60c25c",
+  "candidate_pass_at_1": 0.5060975609756098,
+  "delta_pp_vs_sparse_d_table": 9.759756097560974,
+  "delta_pp_vs_step_dllm_table": 10.369756097560973,
+  "source_and_data_binding_sha256": "b68b76b8175c256d9250efbc937a079f89b022548d0c3a294a05de5b18824f4b",
+  "v1_sparsity_measurement": "Logical and FlexAttention BlockMask granularity counts computed from saved supports and category-weighted valid query/key extents. No hardware instruction or memory-traffic counter was measured.",
+  "v1_status": "Reproduction threshold unmet. Full sparse arms stopped at dense discrepancy. Two-task upstream SparseD and Step-dLLM hardware qualifications remain diagnostic."
+}

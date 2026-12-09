@@ -1,0 +1,823 @@
+{
+ "families": {
+  "R1-Geo": {
+   "detail": [
+    {
+     "a": 41.72364174869783,
+     "b": 41.99240553283673,
+     "cell": "llada_ruler4k|4k97",
+     "metric": "Dsum",
+     "winner": null
+    },
+    {
+     "a": 0.783926483619719,
+     "b": 0.7866031703939393,
+     "cell": "llada_ruler4k|4k97",
+     "metric": "Rmax",
+     "winner": null
+    },
+    {
+     "a": 80.91484380416435,
+     "b": 80.8631053769811,
+     "cell": "dg_graphwalks45k|gw64",
+     "metric": "Dsum",
+     "winner": null
+    },
+    {
+     "a": 19.61500043008733,
+     "b": 19.546094304294655,
+     "cell": "dg_graphwalks45k|gw256",
+     "metric": "Dsum",
+     "winner": null
+    },
+    {
+     "a": 0.000545404963185165,
+     "b": 0.0002727024815925825,
+     "cell": "dg_graphwalks45k|gw256",
+     "metric": "zero_active",
+     "winner": "r1_geo_unit"
+    },
+    {
+     "a": 0.5072678113504876,
+     "b": 0.4995835062687249,
+     "cell": "dg_graphwalks45k|gw256",
+     "metric": "max_rel_erasure",
+     "winner": "r1_geo_unit"
+    },
+    {
+     "a": 0.04507337526205451,
+     "b": 0.04169287211740042,
+     "cell": "llada_ruler32k|32k95",
+     "metric": "waste_below_005",
+     "winner": "r1_geo_unit"
+    },
+    {
+     "a": 0.026236749116607772,
+     "b": 0.021775618374558305,
+     "cell": "llada_ruler32k|32k97",
+     "metric": "waste_below_005",
+     "winner": "r1_geo_unit"
+    },
+    {
+     "a": 0.9992732558139535,
+     "b": 0.9992732558139535,
+     "cell": "llada_ruler32k|32k95",
+     "metric": "needle_recall",
+     "winner": null
+    }
+   ],
+   "flag": null,
+   "selected": "r1_geo_row",
+   "selector_eligible": {
+    "r1_geo_row": true,
+    "r1_geo_unit": false
+   },
+   "selector_worst_ratio": {
+    "r1_geo_row": 1.0464093035877702,
+    "r1_geo_unit": 1.0562175403441854
+   },
+   "variants": [
+    "r1_geo_row",
+    "r1_geo_unit"
+   ],
+   "wins": {
+    "r1_geo_row": 0,
+    "r1_geo_unit": 4
+   }
+  },
+  "Renorm-L1": {
+   "detail": [
+    {
+     "a": 41.29338001605426,
+     "b": 39.74936466643395,
+     "cell": "llada_ruler4k|4k97",
+     "metric": "Dsum",
+     "winner": "renorm_l1_wrow"
+    },
+    {
+     "a": 0.7835857060111555,
+     "b": 0.7930273525895079,
+     "cell": "llada_ruler4k|4k97",
+     "metric": "Rmax",
+     "winner": "renorm_l1_unit"
+    },
+    {
+     "a": 80.34501056055838,
+     "b": 71.30979692380448,
+     "cell": "dg_graphwalks45k|gw64",
+     "metric": "Dsum",
+     "winner": "renorm_l1_wrow"
+    },
+    {
+     "a": 19.82994879337563,
+     "b": 17.94484949765089,
+     "cell": "dg_graphwalks45k|gw256",
+     "metric": "Dsum",
+     "winner": "renorm_l1_wrow"
+    },
+    {
+     "a": 0.0,
+     "b": 0.0,
+     "cell": "dg_graphwalks45k|gw256",
+     "metric": "zero_active",
+     "winner": null
+    },
+    {
+     "a": 0.6265737094327871,
+     "b": 0.5834569508620968,
+     "cell": "dg_graphwalks45k|gw256",
+     "metric": "max_rel_erasure",
+     "winner": "renorm_l1_wrow"
+    },
+    {
+     "a": 0.070020964360587,
+     "b": 0.07426624737945493,
+     "cell": "llada_ruler32k|32k95",
+     "metric": "waste_below_005",
+     "winner": "renorm_l1_unit"
+    },
+    {
+     "a": 0.04907243816254417,
+     "b": 0.05017667844522968,
+     "cell": "llada_ruler32k|32k97",
+     "metric": "waste_below_005",
+     "winner": "renorm_l1_unit"
+    },
+    {
+     "a": 1.0,
+     "b": 0.998546511627907,
+     "cell": "llada_ruler32k|32k95",
+     "metric": "needle_recall",
+     "winner": null
+    }
+   ],
+   "flag": null,
+   "selected": "renorm_l1_unit",
+   "selector_eligible": {
+    "renorm_l1_unit": true,
+    "renorm_l1_wrow": false
+   },
+   "selector_worst_ratio": {
+    "renorm_l1_unit": 1.0065993384272007,
+    "renorm_l1_wrow": 1.1254084418434422
+   },
+   "variants": [
+    "renorm_l1_unit",
+    "renorm_l1_wrow"
+   ],
+   "wins": {
+    "renorm_l1_unit": 3,
+    "renorm_l1_wrow": 4
+   }
+  },
+  "Renorm-L2": {
+   "detail": [
+    {
+     "a": 41.66537467277486,
+     "b": 40.36548063024251,
+     "cell": "llada_ruler4k|4k97",
+     "metric": "Dsum",
+     "winner": "renorm_l2_wrow"
+    },
+    {
+     "a": 0.7775013654685033,
+     "b": 0.7791708433514904,
+     "cell": "llada_ruler4k|4k97",
+     "metric": "Rmax",
+     "winner": null
+    },
+    {
+     "a": 79.50047376458916,
+     "b": 71.36885242915761,
+     "cell": "dg_graphwalks45k|gw64",
+     "metric": "Dsum",
+     "winner": "renorm_l2_wrow"
+    },
+    {
+     "a": 19.482965825802367,
+     "b": 17.870962445549758,
+     "cell": "dg_graphwalks45k|gw256",
+     "metric": "Dsum",
+     "winner": "renorm_l2_wrow"
+    },
+    {
+     "a": 0.0,
+     "b": 0.0,
+     "cell": "dg_graphwalks45k|gw256",
+     "metric": "zero_active",
+     "winner": null
+    },
+    {
+     "a": 0.6031535364205958,
+     "b": 0.5684703779307305,
+     "cell": "dg_graphwalks45k|gw256",
+     "metric": "max_rel_erasure",
+     "winner": "renorm_l2_wrow"
+    },
+    {
+     "a": 0.04585953878406709,
+     "b": 0.04984276729559749,
+     "cell": "llada_ruler32k|32k95",
+     "metric": "waste_below_005",
+     "winner": "renorm_l2_unit"
+    },
+    {
+     "a": 0.02765017667844523,
+     "b": 0.030079505300353356,
+     "cell": "llada_ruler32k|32k97",
+     "metric": "waste_below_005",
+     "winner": "renorm_l2_unit"
+    },
+    {
+     "a": 1.0,
+     "b": 0.998546511627907,
+     "cell": "llada_ruler32k|32k95",
+     "metric": "needle_recall",
+     "winner": null
+    }
+   ],
+   "flag": null,
+   "selected": "renorm_l2_unit",
+   "selector_eligible": {
+    "renorm_l2_unit": true,
+    "renorm_l2_wrow": false
+   },
+   "selector_worst_ratio": {
+    "renorm_l2_unit": 1.0064825083809785,
+    "renorm_l2_wrow": 1.1260170324216487
+   },
+   "variants": [
+    "renorm_l2_unit",
+    "renorm_l2_wrow"
+   ],
+   "wins": {
+    "renorm_l2_unit": 2,
+    "renorm_l2_wrow": 4
+   }
+  }
+ },
+ "mechanism_probe": "r1_gf_005",
+ "monotonicity_fp8_lse": {
+  "r1_geo_row": {
+   "pairs": 4977600,
+   "rate": 0.0,
+   "violations": 0
+  },
+  "r1_geo_unit": {
+   "pairs": 4977600,
+   "rate": 0.0,
+   "violations": 0
+  },
+  "r1_gf_005": {
+   "pairs": 4977600,
+   "rate": 0.0,
+   "violations": 0
+  },
+  "r1_pow_row_025": {
+   "pairs": 4977600,
+   "rate": 0.0,
+   "violations": 0
+  },
+  "r1_pow_row_075": {
+   "pairs": 4977600,
+   "rate": 0.0,
+   "violations": 0
+  },
+  "r1_pow_unit_025": {
+   "pairs": 4977600,
+   "rate": 0.0,
+   "violations": 0
+  },
+  "r1_pow_unit_075": {
+   "pairs": 4977600,
+   "rate": 0.0,
+   "violations": 0
+  },
+  "r1_rel_01": {
+   "pairs": 4977600,
+   "rate": 0.003751607200257152,
+   "violations": 18674
+  },
+  "r1_rel_02": {
+   "pairs": 4977600,
+   "rate": 0.0013801832208293152,
+   "violations": 6870
+  },
+  "renorm_l15_unit": {
+   "pairs": 4977600,
+   "rate": 0.0,
+   "violations": 0
+  },
+  "renorm_l15_wrow": {
+   "pairs": 4977600,
+   "rate": 0.4664840485374478,
+   "violations": 2321971
+  },
+  "renorm_l1_unit": {
+   "pairs": 4977600,
+   "rate": 0.0,
+   "violations": 0
+  },
+  "renorm_l1_wrow": {
+   "pairs": 4977600,
+   "rate": 0.4690409032465445,
+   "violations": 2334698
+  },
+  "renorm_l2_unit": {
+   "pairs": 4977600,
+   "rate": 0.0,
+   "violations": 0
+  },
+  "renorm_l2_wrow": {
+   "pairs": 4977600,
+   "rate": 0.4639139344262295,
+   "violations": 2309178
+  }
+ },
+ "note": "Stage 2 screens stage2_forms (first-principles, zero floor, zero cummin) plus r1_gf_005 strictly as the diagnostic mechanism probe (pre-registered selection_rule).",
+ "primary_metrics": [
+  [
+   "llada_ruler4k|4k97",
+   "Dsum",
+   "min"
+  ],
+  [
+   "llada_ruler4k|4k97",
+   "Rmax",
+   "min"
+  ],
+  [
+   "dg_graphwalks45k|gw64",
+   "Dsum",
+   "min"
+  ],
+  [
+   "dg_graphwalks45k|gw256",
+   "Dsum",
+   "min"
+  ],
+  [
+   "dg_graphwalks45k|gw256",
+   "zero_active",
+   "min"
+  ],
+  [
+   "dg_graphwalks45k|gw256",
+   "max_rel_erasure",
+   "min"
+  ],
+  [
+   "llada_ruler32k|32k95",
+   "waste_below_005",
+   "min"
+  ],
+  [
+   "llada_ruler32k|32k97",
+   "waste_below_005",
+   "min"
+  ],
+  [
+   "llada_ruler32k|32k95",
+   "needle_recall",
+   "max"
+  ]
+ ],
+ "primary_summary": {
+  "dg_graphwalks45k|gw256|Dsum": {
+   "f1_flq": 19.488538168463062,
+   "l2_rowmax": 20.446685594372163,
+   "r1_fl0": 19.47245806227786,
+   "r1_geo_row": 19.61500043008733,
+   "r1_geo_unit": 19.546094304294655,
+   "r1_gf_005": 19.47299986429531,
+   "r1_pow_row_025": 19.50930677853453,
+   "r1_pow_row_075": 19.870674471441692,
+   "r1_pow_unit_025": 19.48716199698856,
+   "r1_pow_unit_075": 19.67305946659719,
+   "r1_rel_01": 19.990584867496505,
+   "r1_rel_02": 19.841523827149018,
+   "renorm_l15_unit": 19.58055169114403,
+   "renorm_l15_wrow": 17.794065782526424,
+   "renorm_l1_unit": 19.82994879337563,
+   "renorm_l1_wrow": 17.94484949765089,
+   "renorm_l2_unit": 19.482965825802367,
+   "renorm_l2_wrow": 17.870962445549758
+  },
+  "dg_graphwalks45k|gw256|max_rel_erasure": {
+   "f1_flq": 0.534002953698619,
+   "l2_rowmax": 0.6599944188826586,
+   "r1_fl0": 0.6107353431821035,
+   "r1_geo_row": 0.5072678113504876,
+   "r1_geo_unit": 0.4995835062687249,
+   "r1_gf_005": 0.5334128095905654,
+   "r1_pow_row_025": 0.568787772455834,
+   "r1_pow_row_075": 0.45138269967239647,
+   "r1_pow_unit_025": 0.5657358093649848,
+   "r1_pow_unit_075": 0.44153463030448287,
+   "r1_rel_01": 0.45217470791120745,
+   "r1_rel_02": 0.47380398522799494,
+   "renorm_l15_unit": 0.6104749583593675,
+   "renorm_l15_wrow": 0.5712444223147113,
+   "renorm_l1_unit": 0.6265737094327871,
+   "renorm_l1_wrow": 0.5834569508620968,
+   "renorm_l2_unit": 0.6031535364205958,
+   "renorm_l2_wrow": 0.5684703779307305
+  },
+  "dg_graphwalks45k|gw256|zero_active": {
+   "f1_flq": 0.0,
+   "l2_rowmax": 0.0,
+   "r1_fl0": 0.00872647941096264,
+   "r1_geo_row": 0.000545404963185165,
+   "r1_geo_unit": 0.0002727024815925825,
+   "r1_gf_005": 0.0,
+   "r1_pow_row_025": 0.004090537223888737,
+   "r1_pow_row_075": 0.0,
+   "r1_pow_unit_025": 0.003817834742296155,
+   "r1_pow_unit_075": 0.0,
+   "r1_rel_01": 0.0,
+   "r1_rel_02": 0.0,
+   "renorm_l15_unit": 0.0,
+   "renorm_l15_wrow": 0.0,
+   "renorm_l1_unit": 0.0,
+   "renorm_l1_wrow": 0.0,
+   "renorm_l2_unit": 0.0,
+   "renorm_l2_wrow": 0.0
+  },
+  "dg_graphwalks45k|gw64|Dsum": {
+   "f1_flq": 79.98910201903219,
+   "l2_rowmax": 93.70887049481522,
+   "r1_fl0": 81.40428838894971,
+   "r1_geo_row": 80.91484380416435,
+   "r1_geo_unit": 80.8631053769811,
+   "r1_gf_005": 79.96461048566229,
+   "r1_pow_row_025": 80.95849582406986,
+   "r1_pow_row_075": 81.44324212857433,
+   "r1_pow_unit_025": 80.98362249597695,
+   "r1_pow_unit_075": 81.09912418253057,
+   "r1_rel_01": 82.21150940386643,
+   "r1_rel_02": 81.65847313245874,
+   "renorm_l15_unit": 79.73093184733443,
+   "renorm_l15_wrow": 70.86872541866533,
+   "renorm_l1_unit": 80.34501056055838,
+   "renorm_l1_wrow": 71.30979692380448,
+   "renorm_l2_unit": 79.50047376458916,
+   "renorm_l2_wrow": 71.36885242915761
+  },
+  "llada_ruler32k|32k95|needle_recall": {
+   "f1_flq": 1.0,
+   "l2_rowmax": 1.0,
+   "r1_fl0": 0.9876453488372093,
+   "r1_geo_row": 0.9992732558139535,
+   "r1_geo_unit": 0.9992732558139535,
+   "r1_gf_005": 1.0,
+   "r1_pow_row_025": 0.9949127906976745,
+   "r1_pow_row_075": 1.0,
+   "r1_pow_unit_025": 0.9949127906976745,
+   "r1_pow_unit_075": 1.0,
+   "r1_rel_01": 0.9796511627906976,
+   "r1_rel_02": 1.0,
+   "renorm_l15_unit": 1.0,
+   "renorm_l15_wrow": 0.998546511627907,
+   "renorm_l1_unit": 1.0,
+   "renorm_l1_wrow": 0.998546511627907,
+   "renorm_l2_unit": 1.0,
+   "renorm_l2_wrow": 0.998546511627907
+  },
+  "llada_ruler32k|32k95|waste_below_005": {
+   "f1_flq": 0.05157232704402516,
+   "l2_rowmax": 0.052515723270440254,
+   "r1_fl0": 0.03571802935010482,
+   "r1_geo_row": 0.04507337526205451,
+   "r1_geo_unit": 0.04169287211740042,
+   "r1_gf_005": 0.03689727463312369,
+   "r1_pow_row_025": 0.037526205450733756,
+   "r1_pow_row_075": 0.06475366876310272,
+   "r1_pow_unit_025": 0.036556603773584904,
+   "r1_pow_unit_075": 0.050655136268343816,
+   "r1_rel_01": 0.12887840670859538,
+   "r1_rel_02": 0.07083333333333333,
+   "renorm_l15_unit": 0.052568134171907754,
+   "renorm_l15_wrow": 0.05749475890985325,
+   "renorm_l1_unit": 0.070020964360587,
+   "renorm_l1_wrow": 0.07426624737945493,
+   "renorm_l2_unit": 0.04585953878406709,
+   "renorm_l2_wrow": 0.04984276729559749
+  },
+  "llada_ruler32k|32k97|waste_below_005": {
+   "f1_flq": 0.025530035335689046,
+   "l2_rowmax": 0.03242049469964664,
+   "r1_fl0": 0.017491166077738516,
+   "r1_geo_row": 0.026236749116607772,
+   "r1_geo_unit": 0.021775618374558305,
+   "r1_gf_005": 0.018330388692579504,
+   "r1_pow_row_025": 0.01974381625441696,
+   "r1_pow_row_075": 0.04615724381625442,
+   "r1_pow_unit_025": 0.01872791519434629,
+   "r1_pow_unit_075": 0.02950530035335689,
+   "r1_rel_01": 0.10989399293286219,
+   "r1_rel_02": 0.052871024734982335,
+   "renorm_l15_unit": 0.03462897526501767,
+   "renorm_l15_wrow": 0.036793286219081275,
+   "renorm_l1_unit": 0.04907243816254417,
+   "renorm_l1_wrow": 0.05017667844522968,
+   "renorm_l2_unit": 0.02765017667844523,
+   "renorm_l2_wrow": 0.030079505300353356
+  },
+  "llada_ruler4k|4k97|Dsum": {
+   "f1_flq": 41.89556182290059,
+   "l2_rowmax": 70.71954063381632,
+   "r1_fl0": 41.89556182290059,
+   "r1_geo_row": 41.72364174869783,
+   "r1_geo_unit": 41.99240553283673,
+   "r1_gf_005": 41.89556182290059,
+   "r1_pow_row_025": 41.7231268429338,
+   "r1_pow_row_075": 43.1007878731548,
+   "r1_pow_unit_025": 41.797242852827885,
+   "r1_pow_unit_075": 43.456412476810286,
+   "r1_rel_01": 47.43716019587997,
+   "r1_rel_02": 44.48382889505586,
+   "renorm_l15_unit": 41.544630759724626,
+   "renorm_l15_wrow": 39.90866201630274,
+   "renorm_l1_unit": 41.29338001605426,
+   "renorm_l1_wrow": 39.74936466643395,
+   "renorm_l2_unit": 41.66537467277486,
+   "renorm_l2_wrow": 40.36548063024251
+  },
+  "llada_ruler4k|4k97|Rmax": {
+   "f1_flq": 0.7758948778926561,
+   "l2_rowmax": 0.8170921824728788,
+   "r1_fl0": 0.7758948778926561,
+   "r1_geo_row": 0.783926483619719,
+   "r1_geo_unit": 0.7866031703939393,
+   "r1_gf_005": 0.7758948778926561,
+   "r1_pow_row_025": 0.777363383045876,
+   "r1_pow_row_075": 0.7988124824681267,
+   "r1_pow_unit_025": 0.77796092335419,
+   "r1_pow_unit_075": 0.8037734607943352,
+   "r1_rel_01": 0.8163055513726448,
+   "r1_rel_02": 0.8022726237732115,
+   "renorm_l15_unit": 0.7780061800604148,
+   "renorm_l15_wrow": 0.782215902540743,
+   "renorm_l1_unit": 0.7835857060111555,
+   "renorm_l1_wrow": 0.7930273525895079,
+   "renorm_l2_unit": 0.7775013654685033,
+   "renorm_l2_wrow": 0.7791708433514904
+  }
+ },
+ "r1_rel": {
+  "best": "r1_rel_02",
+  "rel01_vs_rel02": {
+   "detail": [
+    {
+     "a": 47.43716019587997,
+     "b": 44.48382889505586,
+     "cell": "llada_ruler4k|4k97",
+     "metric": "Dsum",
+     "winner": "r1_rel_02"
+    },
+    {
+     "a": 0.8163055513726448,
+     "b": 0.8022726237732115,
+     "cell": "llada_ruler4k|4k97",
+     "metric": "Rmax",
+     "winner": "r1_rel_02"
+    },
+    {
+     "a": 82.21150940386643,
+     "b": 81.65847313245874,
+     "cell": "dg_graphwalks45k|gw64",
+     "metric": "Dsum",
+     "winner": null
+    },
+    {
+     "a": 19.990584867496505,
+     "b": 19.841523827149018,
+     "cell": "dg_graphwalks45k|gw256",
+     "metric": "Dsum",
+     "winner": null
+    },
+    {
+     "a": 0.0,
+     "b": 0.0,
+     "cell": "dg_graphwalks45k|gw256",
+     "metric": "zero_active",
+     "winner": null
+    },
+    {
+     "a": 0.45217470791120745,
+     "b": 0.47380398522799494,
+     "cell": "dg_graphwalks45k|gw256",
+     "metric": "max_rel_erasure",
+     "winner": "r1_rel_01"
+    },
+    {
+     "a": 0.12887840670859538,
+     "b": 0.07083333333333333,
+     "cell": "llada_ruler32k|32k95",
+     "metric": "waste_below_005",
+     "winner": "r1_rel_02"
+    },
+    {
+     "a": 0.10989399293286219,
+     "b": 0.052871024734982335,
+     "cell": "llada_ruler32k|32k97",
+     "metric": "waste_below_005",
+     "winner": "r1_rel_02"
+    },
+    {
+     "a": 0.9796511627906976,
+     "b": 1.0,
+     "cell": "llada_ruler32k|32k95",
+     "metric": "needle_recall",
+     "winner": "r1_rel_02"
+    }
+   ],
+   "wins": [
+    1,
+    5
+   ]
+  },
+  "selector_eligible": false,
+  "selector_worst_ratio": 1.131014171118544,
+  "vs_selected_geo": {
+   "beats_on_every_primary": false,
+   "detail": [
+    {
+     "a": 44.48382889505586,
+     "b": 41.72364174869783,
+     "cell": "llada_ruler4k|4k97",
+     "metric": "Dsum",
+     "winner": "r1_geo_row"
+    },
+    {
+     "a": 0.8022726237732115,
+     "b": 0.783926483619719,
+     "cell": "llada_ruler4k|4k97",
+     "metric": "Rmax",
+     "winner": "r1_geo_row"
+    },
+    {
+     "a": 81.65847313245874,
+     "b": 80.91484380416435,
+     "cell": "dg_graphwalks45k|gw64",
+     "metric": "Dsum",
+     "winner": null
+    },
+    {
+     "a": 19.841523827149018,
+     "b": 19.61500043008733,
+     "cell": "dg_graphwalks45k|gw256",
+     "metric": "Dsum",
+     "winner": "r1_geo_row"
+    },
+    {
+     "a": 0.0,
+     "b": 0.000545404963185165,
+     "cell": "dg_graphwalks45k|gw256",
+     "metric": "zero_active",
+     "winner": "r1_rel_02"
+    },
+    {
+     "a": 0.47380398522799494,
+     "b": 0.5072678113504876,
+     "cell": "dg_graphwalks45k|gw256",
+     "metric": "max_rel_erasure",
+     "winner": "r1_rel_02"
+    },
+    {
+     "a": 0.07083333333333333,
+     "b": 0.04507337526205451,
+     "cell": "llada_ruler32k|32k95",
+     "metric": "waste_below_005",
+     "winner": "r1_geo_row"
+    },
+    {
+     "a": 0.052871024734982335,
+     "b": 0.026236749116607772,
+     "cell": "llada_ruler32k|32k97",
+     "metric": "waste_below_005",
+     "winner": "r1_geo_row"
+    },
+    {
+     "a": 1.0,
+     "b": 0.9992732558139535,
+     "cell": "llada_ruler32k|32k95",
+     "metric": "needle_recall",
+     "winner": null
+    }
+   ],
+   "wins": [
+    2,
+    5
+   ]
+  }
+ },
+ "renorm_head_to_head": {
+  "detail": [
+   {
+    "a": 41.29338001605426,
+    "b": 41.66537467277486,
+    "cell": "llada_ruler4k|4k97",
+    "metric": "Dsum",
+    "winner": null
+   },
+   {
+    "a": 0.7835857060111555,
+    "b": 0.7775013654685033,
+    "cell": "llada_ruler4k|4k97",
+    "metric": "Rmax",
+    "winner": null
+   },
+   {
+    "a": 80.34501056055838,
+    "b": 79.50047376458916,
+    "cell": "dg_graphwalks45k|gw64",
+    "metric": "Dsum",
+    "winner": "renorm_l2_unit"
+   },
+   {
+    "a": 19.82994879337563,
+    "b": 19.482965825802367,
+    "cell": "dg_graphwalks45k|gw256",
+    "metric": "Dsum",
+    "winner": "renorm_l2_unit"
+   },
+   {
+    "a": 0.0,
+    "b": 0.0,
+    "cell": "dg_graphwalks45k|gw256",
+    "metric": "zero_active",
+    "winner": null
+   },
+   {
+    "a": 0.6265737094327871,
+    "b": 0.6031535364205958,
+    "cell": "dg_graphwalks45k|gw256",
+    "metric": "max_rel_erasure",
+    "winner": "renorm_l2_unit"
+   },
+   {
+    "a": 0.070020964360587,
+    "b": 0.04585953878406709,
+    "cell": "llada_ruler32k|32k95",
+    "metric": "waste_below_005",
+    "winner": "renorm_l2_unit"
+   },
+   {
+    "a": 0.04907243816254417,
+    "b": 0.02765017667844523,
+    "cell": "llada_ruler32k|32k97",
+    "metric": "waste_below_005",
+    "winner": "renorm_l2_unit"
+   },
+   {
+    "a": 1.0,
+    "b": 1.0,
+    "cell": "llada_ruler32k|32k95",
+    "metric": "needle_recall",
+    "winner": null
+   }
+  ],
+  "weakest": "Renorm-L1",
+  "wins": {
+   "renorm_l1_unit": 0,
+   "renorm_l2_unit": 5
+  }
+ },
+ "selection_rule": {
+  "canonical": {
+   "R1-Geo": "r1_geo_row",
+   "Renorm-L1": "renorm_l1_unit",
+   "Renorm-L2": "renorm_l2_unit"
+  },
+  "description": "Pre-registered before any Stage 0 result. Metrics are the PRIMARY list (the 3 validated failure metrics: stability Dsum/Rmax on LLaDA RULER4K-97 and DG GW-45K B=64/256; active-head starvation zero_active and max_rel_erasure on DG GW-45K B=256; over-allocation waste_below_005 on LLaDA RULER32K-95/97 and needle_recall on RULER32K-95), each the per-event mean on the production fp8_lse discovery. Variant A beats B on a metric if it is better by more than 1% relative (|a-b| > 0.01 * max(|a|,|b|)); otherwise tie. (1) Per first-principles family (R1-Geo: row vs unit; Renorm-L1 and Renorm-L2: unit vs worst-row) the variant with more metric wins in the head-to-head is selected; a tie keeps the canonical variant (r1_geo_row, renorm_l1_unit, renorm_l2_unit). (2) R1-Rel (c = 0.1 vs 0.2 by the same head-to-head, tie -> 0.1) replaces the weaker of the selected Renorm-L1 / Renorm-L2 variants (fewer wins in their head-to-head; tie -> the one with the larger RULER4K-97 Dsum) ONLY if it beats the selected R1-Geo variant on every PRIMARY metric (both models). (3) Stage 2 arms = the 3 selected first-principles variants (or 2 + R1-Rel) plus r1_gf_005 strictly as the diagnostic mechanism probe.",
+  "margin": 0.01,
+  "selector_bound": 1.05,
+  "selector_eligibility": "Amendment pre-registered after the Stage 1B selector bench and before any Stage 0 result (D-045 criterion 1 makes the selector bound a hard GO requirement): a form is eligible only if its select_principled time is <= 1.05x select_floored_r1 on every Stage 1B state (selector_bench.json worst_ratio_vs_r1). The cost of a form depends only on its kernel mode (constants beta / c / tau / q do not change the code path), so an unbenched form takes the worst benched ratio of its mode. (1') The family head-to-head is restricted to the eligible variants; if exactly one variant is eligible it is selected; if none is, the canonical variant is kept and flagged selector_bound_violated. (2') R1-Rel can replace a Renorm form only if it is eligible. The Stage 1B 1.03x target is reported per form, not used for selection."
+ },
+ "selector_bench": "results/gate1_13_principled_alloc_fast_lse_20261208/stage1_kernels/attempt001/selector_bench.json",
+ "selector_bench_sha256": "eed6dbf09e969014253836c3aa794744c97416c405398b7012eda46b657ea30d",
+ "selector_worst_ratio": {
+  "r1": null,
+  "r1_geo_row": 1.0464093035877702,
+  "r1_geo_unit": 1.0562175403441854,
+  "r1_gf_005": 1.0044225735951204,
+  "r1_pow_row_025": 1.0464093035877702,
+  "r1_pow_row_075": 1.0464093035877702,
+  "r1_pow_unit_025": 1.0562175403441854,
+  "r1_pow_unit_075": 1.0562175403441854,
+  "r1_rel_01": 1.131014171118544,
+  "r1_rel_02": 1.131014171118544,
+  "renorm_l15_unit": 1.012236002028427,
+  "renorm_l15_wrow": 1.1260170324216487,
+  "renorm_l1_unit": 1.0065993384272007,
+  "renorm_l1_wrow": 1.1254084418434422,
+  "renorm_l2_unit": 1.0064825083809785,
+  "renorm_l2_wrow": 1.1260170324216487
+ },
+ "stage2_forms": [
+  "r1_geo_row",
+  "renorm_l1_unit",
+  "renorm_l2_unit"
+ ]
+}

@@ -1,0 +1,210 @@
+{
+  "method": "BVSA-FullD",
+  "policy": {
+    "selector": "bvsa_shortlist_2b",
+    "alpha": 0.3,
+    "allocation": "alloc_head_p_tight",
+    "anchor": null,
+    "refresh": "refresh_r4",
+    "delta": null
+  },
+  "operating_points": {
+    "95": {
+      "budget_skip": 0.95892,
+      "length": {
+        "effective_skip": 0.9920634920634921,
+        "floor": 2,
+        "extrapolate_after": 128,
+        "nominal_skip": 0.95
+      },
+      "phase_or_layer": {
+        "layer1": true,
+        "layer_errors": [
+          0.04638075770898944,
+          0.03548001857208354,
+          0.04266198404088971,
+          0.04678474442057666,
+          0.044011716974810475,
+          0.059252720281836535,
+          0.1273506385762067,
+          0.037421260738656634,
+          0.131080058647231,
+          0.1860812815527121,
+          0.08659391590793218,
+          0.13209694482031323,
+          0.12409204772363107,
+          0.1405037427099333,
+          0.10953850429948597,
+          0.12236818214434952,
+          0.11636571881050865,
+          0.07766116390536938,
+          0.09769835065872896,
+          0.08756111925911336
+        ]
+      }
+    },
+    "97": {
+      "budget_skip": 0.9805,
+      "length": {
+        "effective_skip": 1.0,
+        "floor": 1,
+        "extrapolate_after": 128,
+        "nominal_skip": 0.97
+      },
+      "phase_or_layer": {
+        "layer1": true,
+        "layer_errors": [
+          0.04638075770898944,
+          0.03548001857208354,
+          0.04266198404088971,
+          0.04678474442057666,
+          0.044011716974810475,
+          0.059252720281836535,
+          0.1273506385762067,
+          0.037421260738656634,
+          0.131080058647231,
+          0.1860812815527121,
+          0.08659391590793218,
+          0.13209694482031323,
+          0.12409204772363107,
+          0.1405037427099333,
+          0.10953850429948597,
+          0.12236818214434952,
+          0.11636571881050865,
+          0.07766116390536938,
+          0.09769835065872896,
+          0.08756111925911336
+        ]
+      }
+    },
+    "50": {
+      "budget_skip": 0.5624999999375015,
+      "length": {
+        "effective_skip": 0.9285714285714286,
+        "floor": 2,
+        "extrapolate_after": 32,
+        "nominal_skip": 0.5
+      },
+      "phase_or_layer": {
+        "layer1": true,
+        "layer_errors": [
+          0.04638075770898944,
+          0.03548001857208354,
+          0.04266198404088971,
+          0.04678474442057666,
+          0.044011716974810475,
+          0.059252720281836535,
+          0.1273506385762067,
+          0.037421260738656634,
+          0.131080058647231,
+          0.1860812815527121,
+          0.08659391590793218,
+          0.13209694482031323,
+          0.12409204772363107,
+          0.1405037427099333,
+          0.10953850429948597,
+          0.12236818214434952,
+          0.11636571881050865,
+          0.07766116390536938,
+          0.09769835065872896,
+          0.08756111925911336
+        ]
+      }
+    },
+    "70": {
+      "budget_skip": 0.9999989999999965,
+      "length": {
+        "effective_skip": 0.9166666666666667,
+        "floor": 1,
+        "extrapolate_after": 32,
+        "nominal_skip": 0.7
+      },
+      "phase_or_layer": {
+        "layer1": true,
+        "layer_errors": [
+          0.04638075770898944,
+          0.03548001857208354,
+          0.04266198404088971,
+          0.04678474442057666,
+          0.044011716974810475,
+          0.059252720281836535,
+          0.1273506385762067,
+          0.037421260738656634,
+          0.131080058647231,
+          0.1860812815527121,
+          0.08659391590793218,
+          0.13209694482031323,
+          0.12409204772363107,
+          0.1405037427099333,
+          0.10953850429948597,
+          0.12236818214434952,
+          0.11636571881050865,
+          0.07766116390536938,
+          0.09769835065872896,
+          0.08756111925911336
+        ]
+      }
+    }
+  },
+  "binding": "Operating point depends on requested skip and native prefix length. Off-grid targets use the nearest calibrated floor, phase tiers and layer weights with the requested budget ratio. Use the requested ratio beyond the calibrated prefix range.",
+  "graphwalks_fixed_budget": "Fixed B replaces the length-law quota for the candidate and its controls. Allocation may redistribute that pooled quota.",
+  "phase_signal": {
+    "llada": "unmasked canvas fraction",
+    "diffusiongemma": "accepted canvas fraction"
+  },
+  "layer_transfer": "Uniform DiffusionGemma GLOBAL layer quotas without target-model calibration",
+  "per_task_retuning": false,
+  "source_commit": "e182b410941418e837ff5a9f45c76954079f1a30",
+  "source_sha256": {
+    "experiments/diffusiongemma_graphwalks_20261121/native_splits.py": "e57d507d2bf21358a0d0154d5d4c4d9dcb8a4b65a315624badfd6af0e421de50",
+    "experiments/diffusiongemma_graphwalks_20261121/rescore.py": "96859c351bdd87c336d2525989b7aefdce3982876341c08575456bf5f7831203",
+    "experiments/diffusiongemma_graphwalks_20261121/runner.py": "3beb414ee1528926b9e674822e9c5a0a874cd349b3106b203ad3465210aec909",
+    "experiments/diffusiongemma_longbench_20261117/kernels.py": "fb7ad9937c6dabc205db73fc5b5a2c5d6946c5a8c11620b0d966266b503e6a8b",
+    "experiments/diffusiongemma_longbench_20261117/runtime.py": "46a3fc4a2b8f7da2bd261bd8928c8e7d05edd195cb43ecb01e0b92b77d4e63a0",
+    "experiments/gate0_diffusiongemma_runner.py": "f8b42e71ec1ef51b323e025cdffb10aead0bf721940d17db857cb69012243973",
+    "experiments/gate0_llada_external_runner.py": "38560926015db728840182d6d3fc6090e9d0a6743504d6e348adca2d42877a3f",
+    "experiments/gate0_llada_suite_runner.py": "34e9f3cf3e23a6498ccf5bf158c62149d8d38d3a4dc7e70ad527107c9019ce74",
+    "experiments/gate0_sota_diffusiongemma_runtime.py": "e4f89d9df006d9da68d39a8303674abe0bcf6987221cef4bf71741e77241f5b8",
+    "experiments/gate1_budget_calibration.py": "66d85903be40d4a1bfb72d0718740b152a0f5fd5baa57302c52578c9c89dfc02",
+    "experiments/gate1_bvsa_allocation.py": "3afdf1fbcc88d124d96a47988ba88e3c505266d1626f2ae01f8c0e4d1ddfca19",
+    "experiments/gate1_bvsa_anchors.py": "e79b6e675a1f13223f92e00842541dc23ddd0cbbae27335d25e02fe56d674f99",
+    "experiments/gate1_bvsa_head.py": "a7d7d4509bc7bb64d0bcb9ae28d943f251ece11631a368fe3217055ec7fbd922",
+    "experiments/gate1_bvsa_kernels.py": "f7c3f1dd042af8c24d8a6d84aaa3aadbe24a178127e5fe1f817c5b309006caab",
+    "experiments/gate1_bvsa_length.py": "447b048c68be98b183bb4daec17f6a84eeaa01ef7a5cba0b1040d65ad8b1acea",
+    "experiments/gate1_bvsa_runtime.py": "5c2ff699824eebedc44aae3b1465e505eb63df231ad4ddd9d41dbd05ec0606d4",
+    "experiments/gate1_bvsa_selectors.py": "da04cc1fe3b19b9733390af4980486e72499a19a5fcca508a663cd1c33b297e8",
+    "experiments/gate1_closeout.py": "d107310ed0261631cdc7e91b172030eb89f2ee3d487f4fdc965daba73951c37b",
+    "experiments/gate1_continue.py": "ada7898330a7a3a63002a7ab322d2f439d22641db7c398e2a18cba327ff0ce24",
+    "experiments/gate1_convergence.py": "38fb0f339f3a56c827d713da8acb232db0c6cdc691d3102ef77015f431d32ff0",
+    "experiments/gate1_convergence_report.py": "c3fb17847d033e30e458fb91abad1ce39d28986ea787fa16488f6d2429a63bef",
+    "experiments/gate1_dg_loto.py": "161322cfa5017e04cab7f3354323f0789917ce2ab06fb0db20f1b6bd909cd34e",
+    "experiments/gate1_dg_policy.py": "67e0382f228765dcf7c8f4e50ff910937be977d3bebf9b1ef049e15e225d532c",
+    "experiments/gate1_dg_vdir.py": "8429be24eae09d6cbe7e4f246afb45d0f86a1012a9bba5dd37774329b45bfc15",
+    "experiments/gate1_diffusiongemma_cell.py": "e1bf2a310ed95167bc8152b8d89ba6261d7ba49ca97decaf11f750158f277661",
+    "experiments/gate1_followthrough.py": "2748b5d52d9ff0cd7f2e5feacc51efcde750788c44728a3047cf85895b86791e",
+    "experiments/gate1_freeze_audit.py": "244fc9dd7fc1366e6924a83387fd573a3ee65a57e27dc79592f6aaf84d13e062",
+    "experiments/gate1_freeze_matrix.py": "ba9d0fab6bf20a357970725d6344813c84f650198a407ca6b6eabcf987d3d195",
+    "experiments/gate1_frozen_policy.py": "034edf698b5c434a8cdc21db7206f52b0dbefba7b62e4d524a9cfda8c2011843",
+    "experiments/gate1_llada_budget_runtime.py": "451fe3af4758268e11d1f027ed49fc53d93a8fff842f83072145afe0342cd7f5",
+    "experiments/gate1_llada_progress.py": "e0fca0d908ac27996c21338e0f2e353238a626956228c8ab021b3d517b5a752b",
+    "experiments/gate1_native_policy.py": "4689389aa6c4697534ea247f0c4f12acd09aecc709cfb572fb0bbfa9c4bf7f69",
+    "experiments/gate1_pause_report.py": "1204f21479232902a99cc785084ee93496d08337a98acaa469c92a9bb59fc570",
+    "experiments/gate1_policy_matrix.py": "e9a1f74b42a601abdddb7c88f6abfd7cbe562517a959b5b99f1193ff924ce438",
+    "experiments/gate1_publish.py": "a636f138c8d7b17fb6eb31756ea55090222b74ce87fe0f831de232ad5f4d3b7a",
+    "experiments/gate1_ruler32k.py": "0702ffda88fda6284bb1ffa108b7ed627fae9318009d7cc9f5c663149ec63b0d",
+    "experiments/gate1_study1a.py": "c7a93b6e9f77e222dc43012713da799eb6c9e81dae91d340ddd8fb961affb9b3",
+    "experiments/gate1_unified.py": "94dee563da846bfa00b3ae7aeec6673f73673631a9a19e90606bfc1540875a43",
+    "experiments/gate1_vdir.py": "8a88982db4fc2449e75d1b955e58f0d76cafadfc0e1d7c7803308c541ccb750c",
+    "experiments/gate1_work_matching.py": "0ac4633d885ae52c85d6b7ce4c9613995a598b845c5ec7fae7062912c1c64050",
+    "scripts/ruler/llada4k.py": "8b880f6f704ded0a2b89cee6ad14ea15ae64f80d3479624cf2ee44710b782a48",
+    "scripts/ruler/llada4k_runtime.py": "3108a006524d9b75cbf2d61e7bc2beef31b422cdfa169eb67083fdbd1241598d",
+    "scripts/v31_official.py": "fa730a09481178e020725b810a7f235e4347ed10fec49c19ac9ec5efdbdd4b04"
+  },
+  "prior_audit_sha256": {
+    "1b": "5708cda6fca6f5f9bce757611bf954110f64b3ad8a9b29b9f17d4138502758d2",
+    "1c": "b743e03746cb7a657352c2d4114fb54463c1433090aa218eb2cf37f82e3ba5a1",
+    "baseline_selection": "7f3d5bad2e59160d104434474af16df8db21692b321e9647455dc0b14d5b0736",
+    "d024": "14c689159d7ec622596d501e3a6892a78f198236ffd0246191f6bea21fb07b8f"
+  },
+  "lease_sha256": "ea056ac0624c7c95aaaa9973459da53b6263bf1cbdd957a54f9a5b2a1eb3f8be"
+}

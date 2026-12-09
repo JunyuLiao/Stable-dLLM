@@ -1,0 +1,96 @@
+{
+  "model_id": "GSAI-ML/LLaDA-1.5",
+  "model_cache_revision": "84346fd91ba60252d260022201ad6fc5a3468fb2",
+  "cached_weight_shards": 6,
+  "cached_weight_bytes": 16031197144,
+  "expected_tasks": 164,
+  "modeling": "full-sequence bidirectional attention with semi-autoregressive remasking and no prefix KV cache",
+  "papers": {
+    "sparse_d": {
+      "url": "https://arxiv.org/pdf/2509.24014v1",
+      "pdf_sha256": "940372b94fa33c185c878b29416995a11421adc67dd7723e8ace49c87eff7dee",
+      "table": "Table 1 (scores), Table 3 (generation), \u00a74.1 (attention), Algorithm 1",
+      "published_pass_at_1_percent": {
+        "dense": 40.85,
+        "sparsed_50_percent_keep": 40.85
+      },
+      "dataset": "HumanEval",
+      "zero_shot": true,
+      "batch_size": 1,
+      "steps": 512,
+      "gen_length": 512,
+      "block_length": 32,
+      "attention_block_size": 32,
+      "select_keep_ratio": 0.5,
+      "skip_dense_warmup_ratio": 0.2,
+      "repo": "https://github.com/INV-WZQ/SparseD",
+      "repo_commit": "52155b4aa78368695f96744cade06d2e0865d085",
+      "repo_demo_settings": {
+        "remasking": "low_confidence",
+        "temperature": 0,
+        "cfg_scale": 0,
+        "chat_template": "user role with generation prompt",
+        "seed_set": false
+      },
+      "repo_anchor_convention": "zero-based int(steps * skip) + 1, inclusive dense; for 512 steps, anchor 103 and 104 dense calls",
+      "unpublished": [
+        "exact HumanEval prompt wrapper",
+        "task code extraction and evaluation harness revision",
+        "seed"
+      ],
+      "notes": "Official repository has generation code and demo prompts. The demo defaults to 128 steps/tokens, which Table 3 overrides. Upstream source uses separate selection on the suffix and full sequence at the anchor."
+    },
+    "step_dllm": {
+      "url": "https://arxiv.org/pdf/2611.01320v1",
+      "pdf_sha256": "bd221bfa8143e14ea4a8a55369ba1bd0b79e631921977feea492374331994ce2",
+      "table": "Table 1; \u00a74 and Algorithm 1; \u00a75.1; Appendix F",
+      "published_pass_at_1_percent": {
+        "dense": 40.24,
+        "50": {
+          "sparsed": 42.68,
+          "step_dllm": 42.68
+        },
+        "80": {
+          "sparsed": 36.59,
+          "step_dllm": 38.41
+        },
+        "90": {
+          "sparsed": 30.49,
+          "step_dllm": 34.76
+        },
+        "95": {
+          "sparsed": 20.12,
+          "step_dllm": 23.17
+        }
+      },
+      "selected_nominal_skip_percent": 90,
+      "block_length": 32,
+      "attention_block_size": 16,
+      "refresh_ratio": 0.2,
+      "anchor_schedule": "step 1 and s \u2261 1 (mod \u0394), \u0394=0.2*S with integer spacing; dense output at anchors",
+      "k_min": 1,
+      "selection": "Per query tile, rank scaled raw QK maxima over all heads and key tiles, take H*floor((1-rho)*Nb) globally, then retain max(head wins,1) top tiles per head. Flooring is additive.",
+      "sparsed_comparator_dense_warmup_ratio": 0.05,
+      "dense_warmup": "No separate warmup stated for Step-dLLM",
+      "gen_length": null,
+      "steps": null,
+      "remasking": null,
+      "seed": null,
+      "prompt_format": null,
+      "scorer": null,
+      "official_repo": null,
+      "unpublished": [
+        "HumanEval gen_length",
+        "HumanEval steps",
+        "integer anchor rounding convention",
+        "remasking",
+        "sampling parameters",
+        "HumanEval prompt wrapper, harness and scorer revision",
+        "seed"
+      ],
+      "notes": "The 256 steps in the abstract refer to the 8K latency experiment. No official code link was found in the PDF or author publication listings. The V2 call%4 schedule and budget-preserving floor-first allocation are local port conventions."
+    }
+  },
+  "reproduction_tolerance_pp": 2,
+  "execution_status": "published_parameters_frozen_with_undisclosed_fields"
+}

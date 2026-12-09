@@ -1,0 +1,319 @@
+{
+  "built_utc": "2026-12-04T21:57:45.862883+00:00",
+  "captures": {
+    "dg/graphwalks45k/256": {
+      "capture": 0,
+      "cute": 0,
+      "rows": 15,
+      "triton": 0
+    },
+    "dg/graphwalks45k/64/wave_static_no_bos0": {
+      "capture": 0,
+      "cute": 0,
+      "rows": 15,
+      "triton": 0
+    },
+    "llada/humaneval/50": {
+      "capture": 0,
+      "cute": 0,
+      "rows": 164,
+      "triton": 0
+    },
+    "llada/ruler32k/95": {
+      "capture": 0,
+      "cute": 0,
+      "rows": 26,
+      "triton": 0
+    },
+    "llada/ruler32k/97": {
+      "capture": 0,
+      "cute": 0,
+      "rows": 26,
+      "triton": 0
+    },
+    "llada/ruler4k/95": {
+      "capture": 0,
+      "cute": 0,
+      "rows": 130,
+      "triton": 0
+    },
+    "llada/ruler4k/97/wave_static_no_bos0": {
+      "capture": 0,
+      "cute": 0,
+      "rows": 130,
+      "triton": 0
+    }
+  },
+  "ci_verdict": "NOT CLEARED",
+  "criteria": [
+    {
+      "checks": [
+        {
+          "bar": "llada22_mini 131072 legacy discovery: 0.696x Exact Mass @2B (upper95 0.697); 7.58x faster than dense FA4",
+          "ci": true,
+          "point": true
+        },
+        {
+          "bar": "diffusiongemma 46080 legacy discovery: 0.911x Exact Mass @2B (upper95 0.914); 1.26x faster than dense FA4",
+          "ci": true,
+          "point": true
+        },
+        {
+          "bar": "diffusiongemma 46080 gqa discovery: 0.846x Exact Mass @2B (upper95 0.850); 2.27x faster than dense FA4",
+          "ci": true,
+          "point": true
+        },
+        {
+          "bar": "diffusiongemma 131072 legacy discovery: 0.949x Exact Mass @2B (upper95 0.952); 1.53x faster than dense FA4",
+          "ci": true,
+          "point": true
+        },
+        {
+          "bar": "diffusiongemma 131072 gqa discovery: 0.889x Exact Mass @2B (upper95 0.893); 3.38x faster than dense FA4",
+          "ci": true,
+          "point": true
+        }
+      ],
+      "ci_supported": true,
+      "id": 1,
+      "name": "H100 operator speed (attempt001 Stage 1, imported)",
+      "passed": true
+    },
+    {
+      "checks": [
+        {
+          "bar": "RULER4K 95%: Wave-JTC \u2212 Exact Mass @2B = +0.18 pp, CI [-2.44, +2.78]; bar \u2265 \u22122.00",
+          "ci": false,
+          "point": true
+        },
+        {
+          "bar": "RULER4K 95%: N/C 3.821 vs 1.05 \u00d7 all-kept 3.935; ratio CI [0.964, 1.080]",
+          "ci": false,
+          "point": true
+        },
+        {
+          "bar": "RULER4K 97%: Wave-JTC \u2212 exact_mass_b (equal-skip Exact Mass @ B) = +22.65 pp, CI [+15.69, +29.35]; beats cleanly",
+          "ci": true,
+          "point": true
+        },
+        {
+          "bar": "RULER4K 97%: Wave-JTC \u2212 bvsa_fulld (Gate 1 BVSA, 60.79%) = +6.50 pp, CI [-0.63, +13.91]; beats cleanly",
+          "ci": false,
+          "point": true
+        }
+      ],
+      "ci_supported": false,
+      "id": 2,
+      "name": "LLaDA RULER4K 95% and 97%",
+      "passed": true
+    },
+    {
+      "checks": [
+        {
+          "bar": "Realized 164-task GLOBAL skip 49.837% inside 50.1 \u00b1 0.5",
+          "ci": null,
+          "point": true
+        },
+        {
+          "bar": "pass@1 79.88% vs BLASST-CTI 78.05%: +1.83 pp, CI [-3.66, +7.32]; strictly beats",
+          "ci": false,
+          "point": true
+        },
+        {
+          "bar": "N/C 3.363 vs 1.03 \u00d7 all-kept 3.688; ratio CI [0.848, 1.016]",
+          "ci": true,
+          "point": true
+        },
+        {
+          "bar": "No length heuristic: one \u03b5, wave cap 2 \u00d7 B_ref",
+          "ci": null,
+          "point": true
+        }
+      ],
+      "ci_supported": false,
+      "id": 3,
+      "name": "LLaDA HumanEval at matched BLASST-CTI skip",
+      "passed": true
+    },
+    {
+      "checks": [
+        {
+          "bar": "RULER32K 95%: Wave-JTC \u2212 exact_mass_b = +6.15 pp, CI [-0.77, +13.08]; clearly beats",
+          "ci": false,
+          "point": true
+        },
+        {
+          "bar": "RULER32K 95%: Wave-JTC \u2212 bvsa_fulld = +5.00 pp, CI [-2.69, +12.69]; clearly beats",
+          "ci": false,
+          "point": true
+        },
+        {
+          "bar": "RULER32K 95%: Wave-JTC \u2212 Exact Mass @2B = -2.31 pp, CI [-4.62, +0.00]; bar \u2265 \u22122.50",
+          "ci": false,
+          "point": true
+        },
+        {
+          "bar": "RULER32K 97%: Wave-JTC \u2212 exact_mass_b = +5.38 pp, CI [+1.54, +9.23]; clearly beats",
+          "ci": true,
+          "point": true
+        },
+        {
+          "bar": "RULER32K 97%: Wave-JTC \u2212 bvsa_fulld = +7.31 pp, CI [-0.38, +15.00]; clearly beats",
+          "ci": false,
+          "point": true
+        },
+        {
+          "bar": "RULER32K 97%: Wave-JTC \u2212 Exact Mass @2B = +1.15 pp, CI [-2.31, +4.62]; bar \u2265 \u22122.50",
+          "ci": true,
+          "point": true
+        }
+      ],
+      "ci_supported": false,
+      "id": 4,
+      "name": "LLaDA RULER32K 95% and 97%",
+      "passed": true
+    },
+    {
+      "checks": [
+        {
+          "bar": "GW-45K B=64: Wave-JTC \u2212 Exact Mass @2B = +7.75 pp, CI [-12.46, +29.69]; matches/beats",
+          "ci": false,
+          "point": true
+        },
+        {
+          "bar": "GW-45K B=64: Wave-JTC \u2212 dense = +2.82 pp, CI [-23.95, +29.04]; approaches (\u2265 \u22125)",
+          "ci": false,
+          "point": true
+        },
+        {
+          "bar": "GW-45K B=64: N/C 11.229 vs 1.05 \u00d7 dense 15.679; ratio CI [0.488, 1.275]",
+          "ci": false,
+          "point": true
+        },
+        {
+          "bar": "GW-45K B=256: Wave-JTC \u2212 Exact Mass @2B = -0.65 pp, CI [-20.12, +18.99]; matches/beats",
+          "ci": false,
+          "point": false
+        },
+        {
+          "bar": "GW-45K B=256: Wave-JTC \u2212 dense = -6.25 pp, CI [-40.12, +27.26]; approaches (\u2265 \u22125)",
+          "ci": false,
+          "point": false
+        },
+        {
+          "bar": "GW-45K B=256: N/C 9.698 vs 1.05 \u00d7 dense 15.679; ratio CI [0.446, 0.990]",
+          "ci": true,
+          "point": true
+        }
+      ],
+      "ci_supported": false,
+      "id": 5,
+      "name": "DiffusionGemma GW-45K B=64 and B=256",
+      "passed": false
+    },
+    {
+      "checks": [
+        {
+          "bar": "Raw-text keys in public files: 0",
+          "ci": null,
+          "point": true
+        },
+        {
+          "bar": "Every private directory has mode 0700",
+          "ci": null,
+          "point": true
+        },
+        {
+          "bar": "Timed captures + compiles over 506 new clean replays: 0",
+          "ci": null,
+          "point": true
+        },
+        {
+          "bar": "H100 release verified: Default, 0 MiB, 0 compute clients, ECC 0, 1.824 GPU-h < 2.2",
+          "ci": null,
+          "point": true
+        }
+      ],
+      "ci_supported": true,
+      "id": 6,
+      "name": "Privacy, timed captures and clean release",
+      "passed": true
+    }
+  ],
+  "evidence_cells": {
+    "dg/graphwalks45k/256": "results/gate1_6b_wave_jtc_freeze_20261204/cells/attempt001/dg_graphwalks45k_256_wave_static_bos0",
+    "dg/graphwalks45k/64": "results/gate1_6_wave_jdtc_20261203/stage3_exposed_dev/attempt002/dg_graphwalks45k_64_wave_static_bos0",
+    "llada/humaneval/50": "results/gate1_6b_wave_jtc_freeze_20261204/cells/attempt001/llada_humaneval_50_wave_static_bos0",
+    "llada/ruler32k/95": "results/gate1_6b_wave_jtc_freeze_20261204/cells/attempt001/llada_ruler32k_95_wave_static_bos0",
+    "llada/ruler32k/97": "results/gate1_6b_wave_jtc_freeze_20261204/cells/attempt001/llada_ruler32k_97_wave_static_bos0",
+    "llada/ruler4k/95": "results/gate1_6b_wave_jtc_freeze_20261204/cells/attempt001/llada_ruler4k_95_wave_static_bos0",
+    "llada/ruler4k/97": "results/gate1_6_wave_jdtc_20261203/stage3_exposed_dev/attempt002/llada_ruler4k_97_wave_static_bos0"
+  },
+  "files_sha256": {
+    "bos_ablation.csv": "667c985e8703f4f184b84357e649d8c7e5c8738f85e8c1d34f455a8fa9309989",
+    "drift_overshoot.csv": "4408113e96ab24a134abc926eaf56e1ffafbec1ac94acaac2bf390405a541a1f",
+    "paired_comparisons.json": "e6d4e02358dd7f917f290ad612b560fff301a3d93516e4fdf4e0e095f15332cd",
+    "summary.md": "9579c7b9f76cd9b7a45312812475f964f26a97c8cad7c7b0d832b169a96b6772",
+    "wave_jtc_dev_matrix.csv": "5e746a6454218affd01fa38a3c4c438ed2a6da0833c4daee7c87a7844816bb07"
+  },
+  "gate2_reserves_accessed": false,
+  "new_markers_sha256": {
+    "cells/attempt001/dg_graphwalks45k_256_wave_static_bos0/final_complete.json": "88d452e2e9c76dd1b0b43b0a8a44aedbc774ff0ba5dcda0a849e929eccbd43c5",
+    "cells/attempt001/dg_graphwalks45k_64_wave_static_no_bos0/final_complete.json": "3e80f93c3cf20781fd7b0ea986175cabd1d4fe189c9ccbed4d8e36c1d579804b",
+    "cells/attempt001/llada_humaneval_50_wave_static_bos0/final_complete.json": "9da506710adabec01df2f500c14d063ab85ac36f53ac7efcb484283b93aa7d8e",
+    "cells/attempt001/llada_humaneval_skip_lock/lock.json": "c9f65f3c4b0a3ecf78811bd88e144121c56b9cf03ee0bef3bec82f30ea82aa6f",
+    "cells/attempt001/llada_ruler32k_95_wave_static_bos0/final_complete.json": "4fc3629aef25d65e7db534a413ad6ce28c20de1f578a6772d47e3ebbd181b06b",
+    "cells/attempt001/llada_ruler32k_97_wave_static_bos0/final_complete.json": "3dda89744a3d682c1771c8e6e39f8f2fda222470a4804c4cc5e2b53f7f225fe8",
+    "cells/attempt001/llada_ruler4k_95_wave_static_bos0/final_complete.json": "32a324bac5eabce2c56b49b57c8dd44248e21ba50ccb4b17c0eb0796dcce8bfa",
+    "cells/attempt001/llada_ruler4k_97_wave_static_no_bos0/final_complete.json": "56b1afddeac0d872e1ca71a55c006577fe58a6193380081adfafe9aa29076d6d",
+    "diagnostics/attempt001/dg_graphwalks45k_64_drift_diag_gw605.json": "ba068c62bd43cbec44015c301b83c150781e6470b13fd96843beb756357158ca",
+    "diagnostics/attempt001/drift_overshoot.json": "3b686ee0e9089edafb290f009951d98700856bb97cde02bdd13ee4aa6e54e53f"
+  },
+  "privacy": {
+    "private_dir_modes": {
+      "cells/attempt001/dg_graphwalks45k_256_wave_static_bos0/private": "0o700",
+      "cells/attempt001/dg_graphwalks45k_64_wave_static_no_bos0/private": "0o700",
+      "cells/attempt001/llada_humaneval_50_wave_static_bos0/private": "0o700",
+      "cells/attempt001/llada_humaneval_skip_lock/private": "0o700",
+      "cells/attempt001/llada_ruler32k_95_wave_static_bos0/private": "0o700",
+      "cells/attempt001/llada_ruler32k_97_wave_static_bos0/private": "0o700",
+      "cells/attempt001/llada_ruler4k_95_wave_static_bos0/private": "0o700",
+      "cells/attempt001/llada_ruler4k_97_wave_static_no_bos0/private": "0o700",
+      "cells/attempt001/private": "0o700",
+      "diagnostics/attempt001/dg_graphwalks45k_64_drift_diag_gw605/private": "0o700",
+      "diagnostics/attempt001/private": "0o700",
+      "final_report/attempt001/private": "0o700",
+      "reservation/attempt001/private": "0o700"
+    },
+    "private_dirs_0700": true,
+    "raw_text_keys_in_public_files": []
+  },
+  "reused_attempt002_sha256": {
+    "gate1_6_wave_jdtc_20261203/final_report/attempt001/receipt.json": "5d7441de031ea8369703018ff4f3684296ffbc5e2a46a30e8b4f848486c2373e",
+    "gate1_6_wave_jdtc_20261203/final_report/attempt001/stage1_r4_operator.csv": "4c748cada8dc1095f32322b7234c82f427d1e99b85ca56949d353f778ea0b467",
+    "gate1_6_wave_jdtc_20261203/final_report/attempt002/final_complete.json": "966a1a2f827d436293ac93b7c110dd4fb805c0e9c517ebaf36035243b5478716",
+    "gate1_6_wave_jdtc_20261203/final_report/attempt002/paired_comparisons.json": "e2d843ada14e472c9fdf3c9c86deb9c5b70b5dfc9d8279f45dafbd79d04e12ca",
+    "gate1_6_wave_jdtc_20261203/final_report/attempt002/receipt.json": "0fff2b8616c7a0c48e5a4a23b51a9313f06346db2cfb6d0e5b1ec9fdad8ebeb5",
+    "gate1_6_wave_jdtc_20261203/stage2_calibration/attempt002/frozen_wave_jdtc_spec.json": "0b439897ca79c1e5f6740434537d25e96ad33680ee1ac248dc1de5fc14d854a1",
+    "gate1_6_wave_jdtc_20261203/stage3_exposed_dev/attempt002/dg_graphwalks45k_64_wave_static_bos0/final_complete.json": "bf13c3100a4b50ce11c4e0f6fab91a556531e11d7d69edd06c24a8e0f0feb07f",
+    "gate1_6_wave_jdtc_20261203/stage3_exposed_dev/attempt002/llada_ruler4k_97_wave_static_bos0/final_complete.json": "05b0fba379263c3bc2c2345f3f7d873f7841f2cb8856bb3a1de8a6cd742385c8"
+  },
+  "source_sha256": {
+    "experiments/gate1_6b_freeze.py": "3837b3b342136e78c8cd3bf252116ef1ff5de58789f191325b4258d12e736cd9",
+    "results/gate1_6b_wave_jtc_freeze_20261204/cells/attempt001/controller.py": "9aa97421d77aacacd0c531ca54ab82e2007de51c2437130018ad94775cdb1e57",
+    "results/gate1_6b_wave_jtc_freeze_20261204/cells/attempt001/events.jsonl": "23013a8c0bac19b811f7f472c02142410c4fd67b40b73598edd6af98c6f790f3",
+    "results/gate1_6b_wave_jtc_freeze_20261204/cells/attempt001/freeze_amendment_001.json": "ea4ab8126db44ab6892314c0f8f95bc6a167ece1bdce09cbced8c3e85a4b4138",
+    "results/gate1_6b_wave_jtc_freeze_20261204/cells/attempt001/freeze_common.py": "07ff929767beacb4ded9b28566f0618f82c39c71cb9d9d93c9e4a5345952d7ad",
+    "results/gate1_6b_wave_jtc_freeze_20261204/cells/attempt001/freeze_dg.py": "8a6dcedd22dc59d71f5412274d288511164dbd60ecd208447b1df43e55958ee8",
+    "results/gate1_6b_wave_jtc_freeze_20261204/cells/attempt001/freeze_llada.py": "09cf2969b8b0efdb965c14792012c8b0e9255c501d36d80b083476131b0fedb2",
+    "results/gate1_6b_wave_jtc_freeze_20261204/cells/attempt001/freeze_protocol.json": "981c37ce6e4c340e497eb39902b5b0d373e48ecb05e9120aad2793d1be8e48c1",
+    "results/gate1_6b_wave_jtc_freeze_20261204/cells/attempt001/he_skip_lock_protocol.json": "e8ffa681ea10084576a56925013d52a6bb0657c07655352dc48a00d3af12c227",
+    "results/gate1_6b_wave_jtc_freeze_20261204/cells/attempt001/wave_jtc_dg.diff": "37f8a0825e4a4975364c3779db002753a96994a5ab858e079321b15b800df2e4",
+    "results/gate1_6b_wave_jtc_freeze_20261204/cells/attempt001/wave_jtc_dg.py": "b47321f8d47fdbe1c96f44855c28a9dcbb34f6341ff829c386b4e50fe6172721",
+    "results/gate1_6b_wave_jtc_freeze_20261204/final_report/attempt001/closeout.py": "74adb19a236b426c9c7334f4b232cbda8af69077d72d74f283b8ab9e3a76819c",
+    "results/gate1_6b_wave_jtc_freeze_20261204/reservation/attempt001/lease.json": "f50103869f4e18eb2f7522fbd632677b41978ee0a9ebaeac12b776abd063d805",
+    "results/gate1_6b_wave_jtc_freeze_20261204/reservation/attempt001/released.json": "b63e3f2bc0a3a99e33e78de9f4bc968a0de07410c7d56a136c7c98f30e29356e",
+    "tests/test_gate1_6b_freeze.py": "dc3523bd6dbbbe3fde6e1253822cf06049f9d3f80e2383f7aa7fe2a3a2209a87"
+  },
+  "verdict": "NOT CLEARED"
+}

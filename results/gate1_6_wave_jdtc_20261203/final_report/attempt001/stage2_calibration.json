@@ -1,0 +1,59 @@
+{
+  "completed_native_requests": 48,
+  "frozen_stage3_spec": false,
+  "graphwalks45k": {
+    "expected_calibration_graphs": 3,
+    "prepared_runner": true,
+    "status": "not_run"
+  },
+  "humaneval": {
+    "blocker": "A 16-task official HumanEval slice overlaps the full 164-task evaluation.",
+    "expected_calibration_tasks": 16,
+    "status": "not_run"
+  },
+  "ruler4k": {
+    "binding_sha256": "f3d3c31e8b934b09ea022d05ac9a2773a6ece601e7da694687c4a260e9c3f597",
+    "checkpoint_sha256": "d24843452ae9582d4626ad7d2edffd2a3bc3733388fd22a23e1e805773652f79",
+    "panel": "llada_ruler4k",
+    "points": [
+      {
+        "eligible": 1661440,
+        "epsilon": 0.5,
+        "error_pp": 0.041108917565491065,
+        "kept": 82389,
+        "mean_score": 72.22222222222221,
+        "requests": 12,
+        "skip": 0.9504110891756549,
+        "status": "pass",
+        "target_skip": 0.95,
+        "trials": 1,
+        "uniform_reference": 0.95892
+      },
+      {
+        "eligible": 2807360,
+        "epsilon": 0.875,
+        "error_pp": 0.04238145446255892,
+        "kept": 83031,
+        "mean_score": 65.27777777777779,
+        "requests": 12,
+        "skip": 0.9704238145446256,
+        "status": "pass",
+        "target_skip": 0.97,
+        "trials": 3,
+        "uniform_reference": 0.9805
+      }
+    ],
+    "status": "complete"
+  },
+  "status": "partial",
+  "zero_calibration_transfer": [
+    {
+      "panel": "llada_humaneval",
+      "status": "not_run"
+    },
+    {
+      "panel": "llada_ruler32k",
+      "status": "not_run"
+    }
+  ]
+}

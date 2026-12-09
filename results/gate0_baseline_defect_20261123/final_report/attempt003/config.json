@@ -1,0 +1,30 @@
+{
+  "campaign": "gate0_baseline_defect_20261123",
+  "attempt": "attempt003",
+  "status": "complete",
+  "created_utc": "2026-11-25T21:31:33.885860+00:00",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "gpu_uuid": "GPU-1ef41b0c-39fa-fea6-ec30-392d06c5e0ee",
+  "runtime": {
+    "diffusiongemma": "pinned vLLM FA4 with FIX_51994=1 and FA4_LOCAL_FIX=1",
+    "llada": "pinned HF/FA4 runtime",
+    "mps_reservation": "attempt004"
+  },
+  "coverage": {
+    "diffusiongemma_graphwalks": "15 exposed 45K BFS graphs at B256 and B64 for sparse_d, mage, risa_plan, step_dllm",
+    "llada_ruler4k": "13-row frozen development manifest at 70%, 95%, 97% for all four selectors",
+    "projection_audit": "15 real 45K snapshots, 700+ tiles, 4 skip regimes",
+    "microbench": "32 H100 GEMM rows"
+  },
+  "sealed_reserves": "untouched. No confirmation split or raw prompt/generation artifact was used.",
+  "source_hashes": {
+    "experiments/gate0_sota_selectors.py": "a97652b0e8e51b0251e4be110e3c4b460295e67fb7b9e097369d7a925901bd7c",
+    "experiments/gate0_llada_external_runner.py": "8b4de24793fb6195b31406ec34031a62be02134be3d8d75d7f20a4dcba66348c",
+    "experiments/gate0_sota_diffusiongemma_runtime.py": "a311a030f55c6eb13f5f791f39dbb32bd3e658fc65fdf35063d5bf0946f7f5aa",
+    "experiments/gate0_diffusiongemma_runner.py": "78952cc7e1b22fb86bfa62d728d549d09aa54cfa7522025132742965b18e05ae",
+    "scripts/gate0_projection_audit.py": "f2b4b32713a3bacbb354879147c1132f16940bc76eb3b246ab951597c3008201",
+    "scripts/gate0_centroid_gemm.py": "88117c098f3b018d661854c3af74642149054fbeec937a080c65b97ff73f08ff",
+    "tests/test_gate0_sota_selectors.py": "34b6b614ed13c116a60065da74a43a2d43370b6cf08af5cf0cb220e1bf0a9ac1",
+    "tests/test_gate0_selector_harness.py": "a995ab2542aee8755bcf7e34514c3dfe4b3d073804eb28ce6edd2bbe5c6ea952"
+  }
+}

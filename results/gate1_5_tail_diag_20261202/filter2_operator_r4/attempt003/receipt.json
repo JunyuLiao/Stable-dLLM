@@ -1,0 +1,45 @@
+{
+  "status": "complete",
+  "geometry": [
+    {
+      "model": "llada22_mini",
+      "length": 131072,
+      "ops": 12,
+      "untimed": {
+        "triton": 0,
+        "cute": 2,
+        "capture": 12
+      },
+      "native_splits": null
+    },
+    {
+      "model": "diffusiongemma",
+      "length": 46080,
+      "ops": 28,
+      "untimed": {
+        "triton": 0,
+        "cute": 4,
+        "capture": 28
+      },
+      "native_splits": 2
+    },
+    {
+      "model": "diffusiongemma",
+      "length": 131072,
+      "ops": 28,
+      "untimed": {
+        "triton": 0,
+        "cute": 0,
+        "capture": 28
+      },
+      "native_splits": 2
+    }
+  ],
+  "source_sha256": "a4a69e3d139288cf2f7ea6df586b79b49c7c209708bf80b6d4fa757d9d0e7190",
+  "filter1_gate_sha256": "aed2325d49b6a2e55c6de0b2ca7d22c2334dfb057b4ff9bc3f27cd10c34c070d",
+  "timed_captures": 0,
+  "timed_compiles": 0,
+  "torch": "2.13.0+cu130",
+  "fa4_local_fix_sha256": "4f3df79dbd9ce1b28ba56669780330c18d07f8309ad01d8db0136e4d86d0554c",
+  "method": "24 randomized interleaved rounds, 8 CUDA graph replays per event, 10000 paired round bootstraps"
+}

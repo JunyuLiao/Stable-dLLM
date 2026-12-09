@@ -1,0 +1,99 @@
+{
+ "arms": [
+  "geo:2:disc=fast",
+  "rl1:2:disc=fast",
+  "rl2:2:disc=fast",
+  "gf:2:disc=fast"
+ ],
+ "cohorts": "exposed development cohorts only (LLaDA RULER4K n=130, RULER32K n=26, HumanEval n=164; DG GW-45K n=15); Gate 2 reserves sealed; no third model",
+ "decision": "D-045",
+ "discovery": "fast lse (Gate 1.13 kernel, adopted)",
+ "fast_lse_adopted": true,
+ "fast_lse_adoption_sha256": "60c0f232a59930821f6f13be419ff6bf39ff8cecc68168365616fface512a489",
+ "first_principles_arms": [
+  "geo:2:disc=fast",
+  "rl1:2:disc=fast",
+  "rl2:2:disc=fast"
+ ],
+ "forms": [
+  "r1_geo_row",
+  "renorm_l1_unit",
+  "renorm_l2_unit"
+ ],
+ "gate": "1.13",
+ "method": "first-principles zero-floor zero-cummin allocation: global top-K of the form's priorities per request-layer, cap 2B, exact bos_subtract, r = 4, zero offline epsilon, all query rows",
+ "narrow_gap": {
+  "w1": {
+   "pp": 2.0
+  },
+  "w2": {
+   "pp": 2.0
+  },
+  "w3": {
+   "pp": 3.0,
+   "runaways": 3
+  },
+  "w4": {
+   "pp": 2.0
+  }
+ },
+ "probe_arm": "gf:2:disc=fast",
+ "rules": {
+  "eligible": "Eligible = ran W1-W4 and met all 4 bars (W1 >= 71.5, W2 >= 89.0, W3 >= 44.0 with <= 2/15 runaways, W4 >= 79.5).",
+  "freeze": "PI mandate: (1) the best eligible first-principles arm (main or refinement) by mean margin, minimum margin, Stage 0 order; (2) else r1_gf_005 if eligible, unless a first-principles arm that ran all 4 cells trails it by <= 0.5 pp mean accuracy (then that first-principles arm, labeled); (3) else the best arm that ran all 4 cells by (bars met, first-principles first, mean margin), labeled no_arm_meets_all_bars. r1_gf_005 is labeled a diagnostic engineering patch whenever frozen.",
+  "margin": "margin = accuracy - bar of the cell (W1 bar 71.5); mean margin over the cells an arm ran; ties: minimum margin, then Stage 0 form order (r1_gf_005 last).",
+  "parity": "If fast lse was adopted (Stage 2 arms use disc=fast), the frozen winner also runs on LLaDA RULER4K-97 (screen) with the frozen e4fdf1e8 lse discovery (dm=lse, disc=afp8) as the zero-drift parity check.",
+  "refine": "Wave 2 (at most one pre-logged refinement point, only if no first-principles arm is eligible after W4): the best first-principles arm by (bars met, mean margin) whose run cells show exactly one missed bar with a narrow gap (<= 2 pp; W3: <= 3 pp and <= 3/15 runaways). R1-Geo (beta = 1/2) -> R1-Pow beta = 3/4 if the miss is W3 (DG active-head starvation: more normalisation), else beta = 1/4 (closer to R1), same row / unit variant. Renorm-L1 / Renorm-L2 -> Renorm-L1.5 (same unit / worst-row variant) only if the other Renorm arm met the missed bar (it brackets the optimum); otherwise (and for R1-Rel) no refinement. The refinement runs the missed cell first, then the other cells in wave order, and stops at the first missed bar.",
+  "survive": "Fast-fail order W1 (LLaDA RULER4K-97 screen) -> W2 (RULER32K-95 full) -> W3 (DG GW-45K B=256 full) -> W4 (LLaDA HumanEval-50 full). An arm survives a wave if it ran it and: W1 >= 70.0 (the pruning threshold; the W1 bar 71.5 still counts for eligibility), W2 >= 89.0, W3 >= 44.0 with <= 2/15 runaways (T at the 32,768-token cap). W1 runs the 3 Stage 0 first-principles arms + r1_gf_005. W2 runs every W1 survivor. W3 runs up to 3 first-principles survivors of W1-W2 (by mean margin) plus r1_gf_005 if it survived. W4 runs the top 2 survivors of W1-W3 (first-principles before r1_gf_005, then mean margin). Whenever fewer arms survive than a wave needs to reach a decision (0 for W2 / W3, < 2 for W4), the best remaining arms by (bars met, mean margin) fill the wave, flagged no_arm_meets_bars, so the freeze has complete data.",
+  "unified": "One arm (same name, form, discovery, cap, zero floor, zero cummin) is frozen for LLaDA2.2-mini and DiffusionGemma-26B-A4B."
+ },
+ "runaway_definition": "T >= 32768 (finish at the output cap)",
+ "stage0_decision": "results/gate1_13_principled_alloc_fast_lse_20261208/stage0_forensic/attempt001/stage0_decision.json",
+ "stage0_decision_sha256": "f3237d0de400c731cf91a7d5ce15a11c00a06aae8577cf04143e5861a5b57c73",
+ "waves": [
+  {
+   "bar": 71.5,
+   "cell": "llada/ruler4k/97",
+   "kind": "ruler",
+   "max_arms": 4,
+   "mode": "screen",
+   "prune": 70.0,
+   "record_masks": 20,
+   "runaway_max": null,
+   "wave": "w1"
+  },
+  {
+   "bar": 89.0,
+   "cell": "llada/ruler32k/95",
+   "kind": "ruler",
+   "max_arms": 4,
+   "mode": "full",
+   "prune": 89.0,
+   "record_masks": 20,
+   "runaway_max": null,
+   "wave": "w2"
+  },
+  {
+   "bar": 44.0,
+   "cell": "dg/graphwalks45k/256",
+   "kind": "graphwalks",
+   "max_arms": 4,
+   "mode": "full",
+   "prune": 44.0,
+   "record_masks": 20,
+   "runaway_max": 2,
+   "wave": "w3"
+  },
+  {
+   "bar": 79.5,
+   "cell": "llada/humaneval/50",
+   "kind": "humaneval",
+   "max_arms": 2,
+   "mode": "full",
+   "prune": 79.5,
+   "record_masks": 0,
+   "runaway_max": null,
+   "wave": "w4"
+  }
+ ]
+}

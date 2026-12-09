@@ -1,0 +1,31 @@
+{
+  "status": "frozen_waiting_for_study1a",
+  "scope": "length axis only, 26 disjoint count-only samples per setting",
+  "source_sha256": {
+    "results/gate1_bvsa_poc_20261128/study1b_budgets/attempt001/after_study1a.py": "d68723b6fe05c2b9d64e7252c70cc0632990427ca957f119870783f7d4333ede",
+    "results/gate1_bvsa_poc_20261128/study1b_budgets/attempt001/calibrate_length.py": "178a956d303796e60ee8f5a83f4b8160a578e499403f3255c3df82b38634929e",
+    "experiments/gate1_bvsa_allocation.py": "c5f52b5e75599db636f5417f645cfeee5601a29e03f06f260e9844ebe0491bcc",
+    "experiments/gate1_bvsa_length.py": "7be4f952de0092991d527db2d958fe1795dfd100a9cadb47c8389914adf4218c",
+    "experiments/gate0_llada_external_runner.py": "6c48f4bec84909862159ee0b5ffe9418d47df460914bc60a80584fd74da91acc",
+    "experiments/gate0_llada_suite_runner.py": "34e9f3cf3e23a6498ccf5bf158c62149d8d38d3a4dc7e70ad527107c9019ce74"
+  },
+  "inputs_sha256": "790e0d404e633d7ed17173d61e54d5c1015d3654085f3ff07f602fef08e26e72",
+  "cells": [
+    {
+      "benchmark": "ruler4k",
+      "target": 0.95,
+      "budget_skip": 0.95892
+    },
+    {
+      "benchmark": "humaneval",
+      "target": 0.5,
+      "budget_skip": 0.5
+    },
+    {
+      "benchmark": "humaneval",
+      "target": 0.7,
+      "budget_skip": 0.7
+    }
+  ],
+  "ruler4k_s97_geometry_sha256": "c8a236f60248513e5d2bf447c10a9d611b096bb4100016c14b7aab33e01d5287"
+}

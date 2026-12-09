@@ -1,0 +1,29 @@
+{
+  "status": "complete_with_filter1_unrun",
+  "created_utc": "2026-12-02T17:36:36.908232+00:00",
+  "branch": "multi-models",
+  "source_commit": "e182b410941418e837ff5a9f45c76954079f1a30",
+  "public_files": {
+    "filter1_causal_flips.csv": "24094c16a79dffb0a7192ab54e11b84af672a756fa653885d5ec09d44ebe392d",
+    "filter1_estimator_metrics.csv": "24094c16a79dffb0a7192ab54e11b84af672a756fa653885d5ec09d44ebe392d",
+    "filter1_screener_metrics.csv": "24094c16a79dffb0a7192ab54e11b84af672a756fa653885d5ec09d44ebe392d",
+    "filter1_trajectory_dev.csv": "24094c16a79dffb0a7192ab54e11b84af672a756fa653885d5ec09d44ebe392d",
+    "filter2_r4_operator.csv": "73eeb16b203d5a3e252408d3759ec8261d8d4542eb911cc0eb78eb962c1d684b",
+    "gpu_release_verification.json": "0256c087c555b79ea32c519a1b49d23964cf82c8208a7a16a04897e5b27fa92e",
+    "pytest_receipt.json": "7d24c6f844cc2ab08c35b534efa04fd2408d932282872a2505948ef69dd08614",
+    "stage0_fa4_lse_parity.csv": "9cc7512749215490421074854d27a98fd5749a4888c43cd6ee91d0fbe55d3e1d",
+    "summary.md": "97340c1b2c4fdcb2a174c9fa74822dd4a7a867ee36daccf182c2b9b3381b9202"
+  },
+  "source_files": {
+    "experiments/gate1_5_tail_comp.py": "bd493f0717b0106d6d00b01947b6e04e9135c15e0be9b4e12d171233c9b1143b",
+    "tests/test_gate1_5_tail_comp.py": "b76c6ee9885f8c50b527d0726c29a64b3aa6f85053167dacbf5396fae9a64eea",
+    "scripts/gate1_5_fa4_parity.py": "25cb0b5770eea92be36b25c6e7f54885f1ded24768b4c5064b51b3c9374e9928",
+    "scripts/gate1_5_gw_operator_controls.py": "cbb500cf660afa347395607662f50f71b3c736f8faf850857b16aa7da6c5814b"
+  },
+  "privacy": {
+    "prompts": 0,
+    "gold_answers": 0,
+    "token_ids": 0,
+    "raw_completions": 0
+  }
+}

@@ -1,0 +1,89 @@
+{
+ "frozen_utc": "2026-12-07T11:58:11Z",
+ "frozen_before": [
+  "any wave-2 confirmation panel (RULER32K-95, RULER4K-95, DG GW-45K B=64)",
+  "any Stage 3 cell (RULER32K-97, DG HumanEval-50) and Sub-EM@B_lat control",
+  "Stage 3.5 E2E"
+ ],
+ "method": "Gate 1.11 single-launch all-row native-FP8 discovery (per-tile amax) + floored R1 residual ranking + exact bos_subtract + FoldLists / FoldedSparse with the exact zero-copy BOS-0 fold, r = 4",
+ "arms": {
+  "llada": "f1:2:fl=q:bos=1:disc=afp8:dm=amax",
+  "diffusiongemma": "f1:2:fl=q:bos=1:disc=afp8:dm=amax"
+ },
+ "knobs": {
+  "cap": "2B per unit (k_max = min(optional, max(3, ceil(2B))))",
+  "floor": "floor(B / 4) per unit"
+ },
+ "fixed": {
+  "budget": "exact K = U * ceil(B), B = prefix budget of the panel skip target",
+  "refresh": "r = 4 (calls 1, 5, 9, ...)",
+  "discovery": "all query rows (LLaDA 4 heads x 32 rows per KV head; DG 128 rows per Q128 unit), e4m3 keys with fixed first-build per-(KV head, channel) scales, in-CTA per-row query quantization, one launch per refresh, per-tile amax, exact BF16 mandatory tiles",
+  "bos": "exact zero-copy BOS-0 fold in the consumer + bos_subtract in ranking",
+  "epsilon": "zero offline epsilon",
+  "consumer": "FoldLists + FoldedSparse (LLaDA); DG paged FA4 + exact BOS-0 merge"
+ },
+ "decision": {
+  "rule": "stage2_f1_vs_fm/attempt001/freeze_rule_preregistration.json",
+  "rule_sha256": "a90d5fee9a036f75e7b2e4804ebb1c41100907c8b81fc89ea85aa5c73b093772",
+  "addendum": "stage2_f1_vs_fm/attempt001/freeze_rule_addendum001.json",
+  "addendum_sha256": "eb9458b523e9bbf971271a0ef274c0a7aff67568ca317085af2cbde2607078d3",
+  "step1": "stage2_f1_vs_fm/attempt001/freeze_decision_step1.json",
+  "step1_sha256": "d052792bca6a93002dbb5cad1f8f2758aaa2432103ff05f52df0f45acf00cb1a",
+  "step2": {
+   "acc": {
+    "f1|llada/humaneval/50": 78.65853658536585,
+    "fm|llada/humaneval/50": 79.8780487804878,
+    "f1|llada/ruler4k/97": 69.57692307692308,
+    "fm|llada/ruler4k/97": 63.71794871794872,
+    "f1|dg/graphwalks45k/256": 39.36751831338217,
+    "fm|dg/graphwalks45k/256": 35.53398537609722
+   },
+   "margin": {
+    "f1": -7.397022024328898,
+    "fm": -15.870017125466255
+   },
+   "collapse": {
+    "f1": [
+     "llada/humaneval/50",
+     "llada/ruler4k/97",
+     "dg/graphwalks45k/256"
+    ],
+    "fm": [
+     "llada/ruler4k/97",
+     "dg/graphwalks45k/256"
+    ]
+   },
+   "pick": "f1",
+   "why": "margin sum f1 -7.40 vs fm -15.87 (diff 8.47; |diff| <= 1 -> fm)",
+   "skip": {
+    "f1|llada/humaneval/50": 0.4574038177218517,
+    "fm|llada/humaneval/50": 0.4599270051333788,
+    "f1|llada/ruler4k/97": 0.9662551341771546,
+    "fm|llada/ruler4k/97": 0.9662584095221667,
+    "f1|dg/graphwalks45k/256": 0.7138456840129774,
+    "fm|dg/graphwalks45k/256": 0.7054521529230666
+   },
+   "nc": {
+    "f1|llada/humaneval/50": 3.457787481804949,
+    "fm|llada/humaneval/50": 3.5775862068965516,
+    "f1|llada/ruler4k/97": 4.776271186440678,
+    "fm|llada/ruler4k/97": 4.906354515050167,
+    "f1|dg/graphwalks45k/256": 11.470042194092827,
+    "fm|dg/graphwalks45k/256": 16.95956607495069
+   }
+  }
+ },
+ "source_sha256": {
+  "experiments/gate1_11_kernels.py": "e4fdf1e8e2c10324f4066791a68ccf9e01fb495ac0ff12f1ff768e30b5f2e668",
+  "experiments/gate1_11_policy.py": "310f3bdcc39ac14373d108f5fbb89c1449dff644d6688132f8a2dbaa61fae1a4",
+  "experiments/gate1_11_llada_runner.py": "2590aabe048ecc537d2b58b5e870ae75be90223d6067a7fb1d17b6ed0ab8132e",
+  "experiments/gate1_11_dg_runner.py": "ee8d1800b2ac3dddbb1cd38517d663b21ed8f496b01762aa326441201538211d",
+  "experiments/gate1_11_common.py": "d0ee2e7ca3dfa28d8e375befe6f5bdc574fa304e2842f4668935243615b2dd9f",
+  "experiments/gate1_10_kernels.py": "192b490398299bb1a1821a11c5488fad20cf2c4031af054a9f5210a5e7906a44",
+  "experiments/gate1_10_policy.py": "e08cefdaceeed89414063fc4696ec73edde411f27a1f380ce6d14550362151a8"
+ },
+ "deviations": [
+  "RULER4K-95/97 frozen-rule cells are screen-mode leaves (accuracy identical to a full-mode audit pass by the runners' replay-key assertion; no clean timing), as the directive allows",
+  "Stage 2 job 100 (DG GW-45K B=256 fm) ran kernel revision v1; every later job runs v2 (bitwise-equal outputs, tests/test_gate1_11_kernels.py::test_cuda_v2_pipelined_revision_is_bitwise_equal_to_v1)"
+ ]
+}

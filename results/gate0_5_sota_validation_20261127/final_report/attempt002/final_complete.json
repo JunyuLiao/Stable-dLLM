@@ -1,0 +1,18 @@
+{
+  "status": "complete_d018_relative_retention",
+  "track_v1_requests_per_arm": 164,
+  "track_v1_completed_sparse_arms": [
+    "sparsed_official",
+    "step_dllm_paper"
+  ],
+  "track_v1_dense_anchor_correct": 83,
+  "track_v2_independently_rescored_cells": 8,
+  "track_v3_evidence_status": "complete_available_evidence",
+  "gpu_release": "verified",
+  "files_sha256": {
+    "summary.md": "0ec9600c6ba69fc2dfba0f35da20ec35c3a63af67d05742c63a693c8418a9c87",
+    "validation_table.csv": "9ec693a03a505e676849f36e084b1d31cda9afdd6e18ae9a9646e435fc36553b",
+    "gpu_release_verification.json": "e2fa5f22cd61e26314db9e53679c7dc82d2dbcdd1194701dc1e72f001c49d4e9"
+  },
+  "retention_sha256": "16658b27f3511c898e8abf5bd4f3dc9079cebacc026573c56be29cc60df0bebd"
+}

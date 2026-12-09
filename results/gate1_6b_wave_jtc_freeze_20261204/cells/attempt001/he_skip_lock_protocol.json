@@ -1,0 +1,58 @@
+{
+  "anchor_full_skip": [
+    [
+      0.1875,
+      0.45043543549780674
+    ],
+    [
+      0.5,
+      0.6157689898807964
+    ]
+  ],
+  "anchors": {
+    "a": {
+      "budget_skip": 0.5,
+      "epsilon": 0.1875,
+      "full_skip": 0.45043543549780674,
+      "records": "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/stage3_exposed_dev/attempt002/llada_humaneval_50_wave_jdtc_retry001/records.jsonl",
+      "records_sha256": "1511fa9b9f240f8df9e08e8a397a817056362710977357f2d2dc7824c4210055"
+    },
+    "b": {
+      "budget_skip": 0.7,
+      "epsilon": 0.5,
+      "full_skip": 0.6157689898807964,
+      "records": "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/stage3_exposed_dev/attempt002/llada_humaneval_70_wave_jdtc/records.jsonl",
+      "records_sha256": "760822ca504b4f4b2ba8e5bd85fa23875b1cc474485844e97a8b283ed49120b6"
+    }
+  },
+  "arm": "wave_static_bos0",
+  "budget_skip": 0.5,
+  "epsilon_bounds": [
+    0.1875,
+    0.5
+  ],
+  "lock_rule": "Lock the trial whose predicted 164-task skip is closest to target_skip.",
+  "max_trials": 3,
+  "min_seconds_left": 4200,
+  "offline_subset_bias_pp": {
+    "eps_0_1875": 3.981,
+    "eps_0_5": 5.02,
+    "note": "stride-5 subset minus full panel, attempt002 wave_jdtc tile counts"
+  },
+  "pass_at_1_read": false,
+  "predictor": "Fit one weight lam on the subset so that per-task tile counts interpolated between anchor A and anchor B reproduce the measured subset skip; report the eligible-weighted 164-task skip at lam. Next epsilon: piecewise-linear inverse through the anchor full-panel points and earlier predictions.",
+  "purpose": "Score-blind epsilon lock for LLaDA HumanEval Wave-JTC at the BLASST-CTI physical GLOBAL skip (50.098%)",
+  "reads": [
+    "counts.kept_tiles",
+    "counts.eligible_tiles"
+  ],
+  "realized_acceptance_window": [
+    0.496,
+    0.506
+  ],
+  "start_epsilon": 0.28,
+  "stop_tolerance": 0.0015,
+  "subset_requests": 32,
+  "subset_rule": "one-based ordinal divisible by 5 in the frozen 164-task order",
+  "target_skip": 0.501
+}

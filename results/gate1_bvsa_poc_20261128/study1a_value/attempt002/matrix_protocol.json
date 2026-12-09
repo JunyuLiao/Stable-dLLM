@@ -1,0 +1,70 @@
+{
+  "status": "frozen",
+  "source_base": "e182b410",
+  "continuation_sha256": "57571db494c7644e94e895d87f4d43d0cdbf9c2206aa71a3df4e207439507f40",
+  "prior_audit_sha256": "689f820739b9796b53ac10ed16da8fa5af38811736e4dadad64b8ee769c08b4a",
+  "lease_sha256": "ea056ac0624c7c95aaaa9973459da53b6263bf1cbdd957a54f9a5b2a1eb3f8be",
+  "source_sha256": {
+    "experiments/gate1_bvsa_selectors.py": "77e2e5e5c067bb5345d6980083523b14c7eef2520c2e8709e343fd227d411856",
+    "experiments/gate1_bvsa_kernels.py": "f7c3f1dd042af8c24d8a6d84aaa3aadbe24a178127e5fe1f817c5b309006caab",
+    "experiments/gate1_bvsa_runtime.py": "5c2ff699824eebedc44aae3b1465e505eb63df231ad4ddd9d41dbd05ec0606d4",
+    "experiments/gate1_study1a.py": "c7a93b6e9f77e222dc43012713da799eb6c9e81dae91d340ddd8fb961affb9b3",
+    "experiments/gate0_llada_external_runner.py": "38560926015db728840182d6d3fc6090e9d0a6743504d6e348adca2d42877a3f",
+    "experiments/gate0_llada_suite_runner.py": "34e9f3cf3e23a6498ccf5bf158c62149d8d38d3a4dc7e70ad527107c9019ce74",
+    "tests/test_gate1_loto.py": "e7edf8f5674ea62dd95bb740325cace47ec9c91400322cf3e24004fb80bd5a74",
+    "results/gate1_bvsa_poc_20261128/study1a_value/attempt002/run_matrix.py": "c98e7b245d6ec2b2475161429f1a33818814b881ae9b7fdd469eb1d3427f3565"
+  },
+  "cells": [
+    {
+      "benchmark": "ruler4k",
+      "target": 0.95,
+      "budget_skip": 0.95892,
+      "selector": "bvsa_loto_2b",
+      "alpha": 0,
+      "label": "bvsa_loto_2b"
+    },
+    {
+      "benchmark": "ruler4k",
+      "target": 0.95,
+      "budget_skip": 0.95892,
+      "selector": "bvsa_loto_2b_selfref",
+      "alpha": 0,
+      "label": "bvsa_loto_2b_selfref"
+    },
+    {
+      "benchmark": "ruler4k",
+      "target": 0.97,
+      "budget_skip": 0.9805,
+      "selector": "bvsa_loto_2b",
+      "alpha": 0,
+      "label": "bvsa_loto_2b"
+    },
+    {
+      "benchmark": "ruler4k",
+      "target": 0.97,
+      "budget_skip": 0.9805,
+      "selector": "bvsa_loto_2b_selfref",
+      "alpha": 0,
+      "label": "bvsa_loto_2b_selfref"
+    },
+    {
+      "benchmark": "humaneval",
+      "target": 0.5,
+      "budget_skip": 0.5,
+      "selector": "bvsa_loto_2b",
+      "alpha": 0,
+      "label": "bvsa_loto_2b"
+    },
+    {
+      "benchmark": "humaneval",
+      "target": 0.7,
+      "budget_skip": 0.7,
+      "selector": "bvsa_loto_2b",
+      "alpha": 0,
+      "label": "bvsa_loto_2b"
+    }
+  ],
+  "selfref_tolerance_pp": 0.5,
+  "anchor_diagnostic": "same states, shared PV, audit only",
+  "gpu_budget_hours": 2
+}

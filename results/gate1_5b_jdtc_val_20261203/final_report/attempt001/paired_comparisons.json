@@ -1,0 +1,2032 @@
+{
+  "method": "paired draws within RULER task or GraphWalks length-bin/problem type; HumanEval item pairs",
+  "draws": 10000,
+  "bonus_winner": null,
+  "comparisons": {
+    "graphwalks45k/b64/jdtc_exact/dense_full": {
+      "candidate": "jdtc_exact",
+      "control": "dense_full",
+      "n": 15,
+      "draws": 10000,
+      "strata": {
+        "45k/bfs": 15
+      },
+      "official_delta_pp": -7.617276218312483,
+      "score_ci95_pp": [
+        -35.2363238373601,
+        20.001771400735137
+      ],
+      "N_ratio_ci95": [
+        0.46639460835348323,
+        1.474983900856018
+      ],
+      "C_ratio_ci95": [
+        0.8712737835821986,
+        1.7843384638153026
+      ],
+      "N_per_C_ratio_ci95": [
+        0.4044175080473179,
+        1.0065861680035437
+      ],
+      "T_delta_mean_ci95": [
+        -3109.4866666666667,
+        11541.173333333332
+      ],
+      "clean_W_ratio_ci95": [
+        0.6343188080396346,
+        1.6563683571364924
+      ],
+      "clean_S_ratio_ci95": null,
+      "relative_early_eos_regressions": 0,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "9e10540fc2953b2bd3aeeb2c20954ff8b4b2127b58df7475c125208c59d2919f",
+      "control_marker_sha256": "73ccb2ab3e7fd95b546942e2a18f79a1ee751aa98d38777f8a007c44f02354e1"
+    },
+    "graphwalks45k/b64/jdtc_exact/allkept_fa4": {
+      "candidate": "jdtc_exact",
+      "control": "allkept_fa4",
+      "n": 15,
+      "draws": 10000,
+      "strata": {
+        "45k/bfs": 15
+      },
+      "official_delta_pp": -7.617276218312483,
+      "score_ci95_pp": [
+        -35.2363238373601,
+        20.001771400735137
+      ],
+      "N_ratio_ci95": [
+        0.46639460835348323,
+        1.474983900856018
+      ],
+      "C_ratio_ci95": [
+        0.8712737835821986,
+        1.7843384638153026
+      ],
+      "N_per_C_ratio_ci95": [
+        0.4044175080473179,
+        1.0065861680035437
+      ],
+      "T_delta_mean_ci95": [
+        -3109.4866666666667,
+        11541.173333333332
+      ],
+      "clean_W_ratio_ci95": [
+        0.42053975535956595,
+        1.1729467403110494
+      ],
+      "clean_S_ratio_ci95": null,
+      "relative_early_eos_regressions": 0,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "9e10540fc2953b2bd3aeeb2c20954ff8b4b2127b58df7475c125208c59d2919f",
+      "control_marker_sha256": "13d02d2474a1d37ee4c5b887d81d9bb570ccbc7c14edf9950a5686ae9c47a97a"
+    },
+    "graphwalks45k/b64/jdtc_exact/exact_mass_b": {
+      "candidate": "jdtc_exact",
+      "control": "exact_mass_b",
+      "n": 15,
+      "draws": 10000,
+      "strata": {
+        "45k/bfs": 15
+      },
+      "official_delta_pp": 32.30109949238279,
+      "score_ci95_pp": [
+        0.033141461712890674,
+        59.887005649717516
+      ],
+      "N_ratio_ci95": [
+        0.475421031586914,
+        1.0049123304983927
+      ],
+      "C_ratio_ci95": [
+        0.6207860099570152,
+        1.0189738883573893
+      ],
+      "N_per_C_ratio_ci95": [
+        0.5761641153967825,
+        1.1623565776042522
+      ],
+      "T_delta_mean_ci95": [
+        -11657.971666666666,
+        538.935
+      ],
+      "clean_W_ratio_ci95": [
+        0.5567597915896667,
+        1.0120994119395679
+      ],
+      "clean_S_ratio_ci95": null,
+      "relative_early_eos_regressions": 0,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "9e10540fc2953b2bd3aeeb2c20954ff8b4b2127b58df7475c125208c59d2919f",
+      "control_marker_sha256": "3af562e1a931fb425da6fb5599eef4b9d82873b1e00c4d5d2bf1b0138ff04435"
+    },
+    "graphwalks45k/b64/jdtc_exact/exact_mass_2b": {
+      "candidate": "jdtc_exact",
+      "control": "exact_mass_2b",
+      "n": 15,
+      "draws": 10000,
+      "strata": {
+        "45k/bfs": 15
+      },
+      "official_delta_pp": -2.6884632955502994,
+      "score_ci95_pp": [
+        -29.242591846762778,
+        24.763296892187498
+      ],
+      "N_ratio_ci95": [
+        1.082277027555218,
+        1.4382946298192847
+      ],
+      "C_ratio_ci95": [
+        1.1003142096402516,
+        1.6540104325770968
+      ],
+      "N_per_C_ratio_ci95": [
+        0.80805712939225,
+        1.0658645901467108
+      ],
+      "T_delta_mean_ci95": [
+        2000.515,
+        9958.378333333332
+      ],
+      "clean_W_ratio_ci95": [
+        1.0679678838987468,
+        1.4020010702502328
+      ],
+      "clean_S_ratio_ci95": null,
+      "relative_early_eos_regressions": 0,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "9e10540fc2953b2bd3aeeb2c20954ff8b4b2127b58df7475c125208c59d2919f",
+      "control_marker_sha256": "7b2a6c33f84248d52dab7be2aad036b31d7f1b9832ab7aa896f0aa8cd55192d0"
+    },
+    "graphwalks45k/b64/jdtc_exact/bvsa_fulld": {
+      "candidate": "jdtc_exact",
+      "control": "bvsa_fulld",
+      "n": 15,
+      "draws": 10000,
+      "strata": {
+        "45k/bfs": 15
+      },
+      "official_delta_pp": 10.219620573131472,
+      "score_ci95_pp": [
+        -21.980002779034255,
+        43.30207954542091
+      ],
+      "N_ratio_ci95": [
+        0.42247615890305434,
+        0.8829462144102423
+      ],
+      "C_ratio_ci95": [
+        0.8168177172269859,
+        1.3213450668037
+      ],
+      "N_per_C_ratio_ci95": [
+        0.4858361477247307,
+        0.7119365253190408
+      ],
+      "T_delta_mean_ci95": [
+        -4482.95,
+        6541.5949999999975
+      ],
+      "clean_W_ratio_ci95": [
+        0.4213837577637693,
+        0.8081393436005515
+      ],
+      "clean_S_ratio_ci95": null,
+      "relative_early_eos_regressions": 1,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "9e10540fc2953b2bd3aeeb2c20954ff8b4b2127b58df7475c125208c59d2919f",
+      "control_marker_sha256": "ff1dc8a19cbe572a764fb1a984c9fd9557de24e3247d24f2f70581ae9c50db26"
+    },
+    "graphwalks45k/b64/jdtc_exact/jdtc_env": {
+      "candidate": "jdtc_exact",
+      "control": "jdtc_env",
+      "n": 15,
+      "draws": 10000,
+      "strata": {
+        "45k/bfs": 15
+      },
+      "official_delta_pp": 22.573208335920203,
+      "score_ci95_pp": [
+        -10.647130647130652,
+        54.78466919144885
+      ],
+      "N_ratio_ci95": [
+        0.3935573621011152,
+        1.5265621728735164
+      ],
+      "C_ratio_ci95": [
+        1.4431744710031347,
+        4.110161387450319
+      ],
+      "N_per_C_ratio_ci95": [
+        0.23971651917201198,
+        0.4221004305513929
+      ],
+      "T_delta_mean_ci95": [
+        6355.68,
+        20761.846666666665
+      ],
+      "clean_W_ratio_ci95": [
+        0.5884723014166179,
+        1.8371483177817358
+      ],
+      "clean_S_ratio_ci95": [
+        0.5742287209657874,
+        1.9275952917114803
+      ],
+      "relative_early_eos_regressions": 0,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "9e10540fc2953b2bd3aeeb2c20954ff8b4b2127b58df7475c125208c59d2919f",
+      "control_marker_sha256": "ed55e41c887db775f8e11cf470ce541e0280a54261a3d092101c7852f738dadf"
+    },
+    "graphwalks45k/b64/jdtc_exact/static_tail_bos0_exact": {
+      "candidate": "jdtc_exact",
+      "control": "static_tail_bos0_exact",
+      "n": 15,
+      "draws": 10000,
+      "strata": {
+        "45k/bfs": 15
+      },
+      "official_delta_pp": 2.800656641273612,
+      "score_ci95_pp": [
+        -20.181348500114566,
+        26.736752136752123
+      ],
+      "N_ratio_ci95": [
+        0.8489635377852963,
+        1.2978712367471654
+      ],
+      "C_ratio_ci95": [
+        0.8526156007574369,
+        1.4585166495318667
+      ],
+      "N_per_C_ratio_ci95": [
+        0.7980456426808404,
+        1.0900531413688646
+      ],
+      "T_delta_mean_ci95": [
+        -3510.6516666666666,
+        8333.379999999997
+      ],
+      "clean_W_ratio_ci95": [
+        0.8917210331770387,
+        1.3195746032867721
+      ],
+      "clean_S_ratio_ci95": [
+        0.8848344546139021,
+        1.3405189706097806
+      ],
+      "relative_early_eos_regressions": 1,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "9e10540fc2953b2bd3aeeb2c20954ff8b4b2127b58df7475c125208c59d2919f",
+      "control_marker_sha256": "c422903ec21a3dce1b98b1331502d17c42422fffec65e3eb5c7cc6cc05ddb838"
+    },
+    "graphwalks45k/b64/jdtc_env/dense_full": {
+      "candidate": "jdtc_env",
+      "control": "dense_full",
+      "n": 15,
+      "draws": 10000,
+      "strata": {
+        "45k/bfs": 15
+      },
+      "official_delta_pp": -30.190484554232686,
+      "score_ci95_pp": [
+        -59.2039313837417,
+        0.0
+      ],
+      "N_ratio_ci95": [
+        0.4008066599029908,
+        2.9615520263114834
+      ],
+      "C_ratio_ci95": [
+        0.29085143437481936,
+        0.9114416563305028
+      ],
+      "N_per_C_ratio_ci95": [
+        1.2270559359671622,
+        3.6818620849888517
+      ],
+      "T_delta_mean_ci95": [
+        -17207.50833333333,
+        -1397.9650000000015
+      ],
+      "clean_W_ratio_ci95": [
+        0.4318937043526337,
+        2.2776920987563916
+      ],
+      "clean_S_ratio_ci95": null,
+      "relative_early_eos_regressions": 2,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "ed55e41c887db775f8e11cf470ce541e0280a54261a3d092101c7852f738dadf",
+      "control_marker_sha256": "73ccb2ab3e7fd95b546942e2a18f79a1ee751aa98d38777f8a007c44f02354e1"
+    },
+    "graphwalks45k/b64/jdtc_env/allkept_fa4": {
+      "candidate": "jdtc_env",
+      "control": "allkept_fa4",
+      "n": 15,
+      "draws": 10000,
+      "strata": {
+        "45k/bfs": 15
+      },
+      "official_delta_pp": -30.190484554232686,
+      "score_ci95_pp": [
+        -59.2039313837417,
+        0.0
+      ],
+      "N_ratio_ci95": [
+        0.4008066599029908,
+        2.9615520263114834
+      ],
+      "C_ratio_ci95": [
+        0.29085143437481936,
+        0.9114416563305028
+      ],
+      "N_per_C_ratio_ci95": [
+        1.2270559359671622,
+        3.6818620849888517
+      ],
+      "T_delta_mean_ci95": [
+        -17207.50833333333,
+        -1397.9650000000015
+      ],
+      "clean_W_ratio_ci95": [
+        0.28753961794300104,
+        1.6049935529686703
+      ],
+      "clean_S_ratio_ci95": null,
+      "relative_early_eos_regressions": 2,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "ed55e41c887db775f8e11cf470ce541e0280a54261a3d092101c7852f738dadf",
+      "control_marker_sha256": "13d02d2474a1d37ee4c5b887d81d9bb570ccbc7c14edf9950a5686ae9c47a97a"
+    },
+    "graphwalks45k/b64/jdtc_env/exact_mass_b": {
+      "candidate": "jdtc_env",
+      "control": "exact_mass_b",
+      "n": 15,
+      "draws": 10000,
+      "strata": {
+        "45k/bfs": 15
+      },
+      "official_delta_pp": 9.727891156462585,
+      "score_ci95_pp": [
+        -12.92517006802721,
+        33.333333333333336
+      ],
+      "N_ratio_ci95": [
+        0.3938834629489656,
+        2.2035414310160735
+      ],
+      "C_ratio_ci95": [
+        0.19628559479907234,
+        0.5964949502198065
+      ],
+      "N_per_C_ratio_ci95": [
+        1.8616836918307442,
+        4.096009968550368
+      ],
+      "T_delta_mean_ci95": [
+        -25785.196666666667,
+        -10309.728333333334
+      ],
+      "clean_W_ratio_ci95": [
+        0.36169591552690744,
+        1.5168338190114041
+      ],
+      "clean_S_ratio_ci95": null,
+      "relative_early_eos_regressions": 1,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "ed55e41c887db775f8e11cf470ce541e0280a54261a3d092101c7852f738dadf",
+      "control_marker_sha256": "3af562e1a931fb425da6fb5599eef4b9d82873b1e00c4d5d2bf1b0138ff04435"
+    },
+    "graphwalks45k/b64/jdtc_env/exact_mass_2b": {
+      "candidate": "jdtc_env",
+      "control": "exact_mass_2b",
+      "n": 15,
+      "draws": 10000,
+      "strata": {
+        "45k/bfs": 15
+      },
+      "official_delta_pp": -25.261671631470502,
+      "score_ci95_pp": [
+        -51.43968080490688,
+        1.7862723885082374
+      ],
+      "N_ratio_ci95": [
+        0.7801253533337785,
+        3.322409730638206
+      ],
+      "C_ratio_ci95": [
+        0.31424086172546756,
+        0.9475323200559049
+      ],
+      "N_per_C_ratio_ci95": [
+        2.160479902494728,
+        3.9983196770330878
+      ],
+      "T_delta_mean_ci95": [
+        -15239.373333333333,
+        -809.8066666666684
+      ],
+      "clean_W_ratio_ci95": [
+        0.633732628130755,
+        2.162805643046387
+      ],
+      "clean_S_ratio_ci95": null,
+      "relative_early_eos_regressions": 5,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "ed55e41c887db775f8e11cf470ce541e0280a54261a3d092101c7852f738dadf",
+      "control_marker_sha256": "7b2a6c33f84248d52dab7be2aad036b31d7f1b9832ab7aa896f0aa8cd55192d0"
+    },
+    "graphwalks45k/b64/jdtc_env/bvsa_fulld": {
+      "candidate": "jdtc_env",
+      "control": "bvsa_fulld",
+      "n": 15,
+      "draws": 10000,
+      "strata": {
+        "45k/bfs": 15
+      },
+      "official_delta_pp": -12.353587762788731,
+      "score_ci95_pp": [
+        -41.13832199546485,
+        17.580154886813467
+      ],
+      "N_ratio_ci95": [
+        0.39260928297719017,
+        1.6762514888717566
+      ],
+      "C_ratio_ci95": [
+        0.2689932855221459,
+        0.7034430144082888
+      ],
+      "N_per_C_ratio_ci95": [
+        1.2748805867686783,
+        2.7329298212973514
+      ],
+      "T_delta_mean_ci95": [
+        -18296.366666666665,
+        -6017.406666666667
+      ],
+      "clean_W_ratio_ci95": [
+        0.3141085283035604,
+        1.0602901674079495
+      ],
+      "clean_S_ratio_ci95": null,
+      "relative_early_eos_regressions": 3,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "ed55e41c887db775f8e11cf470ce541e0280a54261a3d092101c7852f738dadf",
+      "control_marker_sha256": "ff1dc8a19cbe572a764fb1a984c9fd9557de24e3247d24f2f70581ae9c50db26"
+    },
+    "graphwalks45k/b64/jdtc_env/jdtc_exact": {
+      "candidate": "jdtc_env",
+      "control": "jdtc_exact",
+      "n": 15,
+      "draws": 10000,
+      "strata": {
+        "45k/bfs": 15
+      },
+      "official_delta_pp": -22.573208335920203,
+      "score_ci95_pp": [
+        -54.78466919144887,
+        10.647130647130652
+      ],
+      "N_ratio_ci95": [
+        0.6550666756008978,
+        2.5409256599492287
+      ],
+      "C_ratio_ci95": [
+        0.24329944894103156,
+        0.6929169141385332
+      ],
+      "N_per_C_ratio_ci95": [
+        2.3691044372100136,
+        4.171594029363468
+      ],
+      "T_delta_mean_ci95": [
+        -20761.846666666665,
+        -6355.680000000003
+      ],
+      "clean_W_ratio_ci95": [
+        0.5443218658285471,
+        1.6993153557546539
+      ],
+      "clean_S_ratio_ci95": [
+        0.5187810991353811,
+        1.7414663591344017
+      ],
+      "relative_early_eos_regressions": 2,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "ed55e41c887db775f8e11cf470ce541e0280a54261a3d092101c7852f738dadf",
+      "control_marker_sha256": "9e10540fc2953b2bd3aeeb2c20954ff8b4b2127b58df7475c125208c59d2919f"
+    },
+    "graphwalks45k/b64/jdtc_env/static_tail_bos0_exact": {
+      "candidate": "jdtc_env",
+      "control": "static_tail_bos0_exact",
+      "n": 15,
+      "draws": 10000,
+      "strata": {
+        "45k/bfs": 15
+      },
+      "official_delta_pp": -19.77255169464659,
+      "score_ci95_pp": [
+        -45.734597182115806,
+        6.419766956933058
+      ],
+      "N_ratio_ci95": [
+        0.6978741889173056,
+        2.747916703711616
+      ],
+      "C_ratio_ci95": [
+        0.27473876544179227,
+        0.7948639890802585
+      ],
+      "N_per_C_ratio_ci95": [
+        2.124479699506,
+        4.159007905347114
+      ],
+      "T_delta_mean_ci95": [
+        -18093.773333333334,
+        -3678.9316666666678
+      ],
+      "clean_W_ratio_ci95": [
+        0.5975644885823369,
+        1.8903827715901182
+      ],
+      "clean_S_ratio_ci95": [
+        0.5743659377383202,
+        1.9508427757542448
+      ],
+      "relative_early_eos_regressions": 4,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "ed55e41c887db775f8e11cf470ce541e0280a54261a3d092101c7852f738dadf",
+      "control_marker_sha256": "c422903ec21a3dce1b98b1331502d17c42422fffec65e3eb5c7cc6cc05ddb838"
+    },
+    "graphwalks45k/b64/static_tail_bos0_exact/dense_full": {
+      "candidate": "static_tail_bos0_exact",
+      "control": "dense_full",
+      "n": 15,
+      "draws": 10000,
+      "strata": {
+        "45k/bfs": 15
+      },
+      "official_delta_pp": -10.417932859586095,
+      "score_ci95_pp": [
+        -40.704321500581344,
+        21.522658765490608
+      ],
+      "N_ratio_ci95": [
+        0.3944422331706638,
+        1.425741969505611
+      ],
+      "C_ratio_ci95": [
+        0.7860111435878699,
+        1.6099943449908987
+      ],
+      "N_per_C_ratio_ci95": [
+        0.4242727488328562,
+        1.101122536767093
+      ],
+      "T_delta_mean_ci95": [
+        -4918.716666666667,
+        9130.34666666666
+      ],
+      "clean_W_ratio_ci95": [
+        0.5266547362563329,
+        1.5474497583312834
+      ],
+      "clean_S_ratio_ci95": null,
+      "relative_early_eos_regressions": 1,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "c422903ec21a3dce1b98b1331502d17c42422fffec65e3eb5c7cc6cc05ddb838",
+      "control_marker_sha256": "73ccb2ab3e7fd95b546942e2a18f79a1ee751aa98d38777f8a007c44f02354e1"
+    },
+    "graphwalks45k/b64/static_tail_bos0_exact/allkept_fa4": {
+      "candidate": "static_tail_bos0_exact",
+      "control": "allkept_fa4",
+      "n": 15,
+      "draws": 10000,
+      "strata": {
+        "45k/bfs": 15
+      },
+      "official_delta_pp": -10.417932859586095,
+      "score_ci95_pp": [
+        -40.704321500581344,
+        21.522658765490608
+      ],
+      "N_ratio_ci95": [
+        0.3944422331706638,
+        1.425741969505611
+      ],
+      "C_ratio_ci95": [
+        0.7860111435878699,
+        1.6099943449908987
+      ],
+      "N_per_C_ratio_ci95": [
+        0.4242727488328562,
+        1.101122536767093
+      ],
+      "T_delta_mean_ci95": [
+        -4918.716666666667,
+        9130.34666666666
+      ],
+      "clean_W_ratio_ci95": [
+        0.3489119446624771,
+        1.0958777631128942
+      ],
+      "clean_S_ratio_ci95": null,
+      "relative_early_eos_regressions": 1,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "c422903ec21a3dce1b98b1331502d17c42422fffec65e3eb5c7cc6cc05ddb838",
+      "control_marker_sha256": "13d02d2474a1d37ee4c5b887d81d9bb570ccbc7c14edf9950a5686ae9c47a97a"
+    },
+    "graphwalks45k/b64/static_tail_bos0_exact/exact_mass_b": {
+      "candidate": "static_tail_bos0_exact",
+      "control": "exact_mass_b",
+      "n": 15,
+      "draws": 10000,
+      "strata": {
+        "45k/bfs": 15
+      },
+      "official_delta_pp": 29.500442851109177,
+      "score_ci95_pp": [
+        9.465208244446,
+        52.482447992497356
+      ],
+      "N_ratio_ci95": [
+        0.42995410155611036,
+        0.9555949155987534
+      ],
+      "C_ratio_ci95": [
+        0.5541070846352397,
+        0.9149639529059883
+      ],
+      "N_per_C_ratio_ci95": [
+        0.6449485536212913,
+        1.2547761807614133
+      ],
+      "T_delta_mean_ci95": [
+        -13579.446666666667,
+        -2332.1266666666666
+      ],
+      "clean_W_ratio_ci95": [
+        0.4890813642940168,
+        0.9298753946324685
+      ],
+      "clean_S_ratio_ci95": null,
+      "relative_early_eos_regressions": 0,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "c422903ec21a3dce1b98b1331502d17c42422fffec65e3eb5c7cc6cc05ddb838",
+      "control_marker_sha256": "3af562e1a931fb425da6fb5599eef4b9d82873b1e00c4d5d2bf1b0138ff04435"
+    },
+    "graphwalks45k/b64/static_tail_bos0_exact/exact_mass_2b": {
+      "candidate": "static_tail_bos0_exact",
+      "control": "exact_mass_2b",
+      "n": 15,
+      "draws": 10000,
+      "strata": {
+        "45k/bfs": 15
+      },
+      "official_delta_pp": -5.489119936823911,
+      "score_ci95_pp": [
+        -21.033310325433952,
+        4.534708460835908
+      ],
+      "N_ratio_ci95": [
+        0.9606027072568561,
+        1.4675327454929767
+      ],
+      "C_ratio_ci95": [
+        0.9951069097955222,
+        1.5000290697674414
+      ],
+      "N_per_C_ratio_ci95": [
+        0.8273581331232979,
+        1.2084024685654866
+      ],
+      "T_delta_mean_ci95": [
+        -105.78999999999995,
+        7455.821666666667
+      ],
+      "clean_W_ratio_ci95": [
+        0.9453991737083811,
+        1.3499830938857185
+      ],
+      "clean_S_ratio_ci95": null,
+      "relative_early_eos_regressions": 0,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "c422903ec21a3dce1b98b1331502d17c42422fffec65e3eb5c7cc6cc05ddb838",
+      "control_marker_sha256": "7b2a6c33f84248d52dab7be2aad036b31d7f1b9832ab7aa896f0aa8cd55192d0"
+    },
+    "graphwalks45k/b64/static_tail_bos0_exact/bvsa_fulld": {
+      "candidate": "static_tail_bos0_exact",
+      "control": "bvsa_fulld",
+      "n": 15,
+      "draws": 10000,
+      "strata": {
+        "45k/bfs": 15
+      },
+      "official_delta_pp": 7.41896393185786,
+      "score_ci95_pp": [
+        -13.007088289544397,
+        28.00520051124318
+      ],
+      "N_ratio_ci95": [
+        0.44627028942568187,
+        0.7496399327843166
+      ],
+      "C_ratio_ci95": [
+        0.7267402155051821,
+        1.1647829637467795
+      ],
+      "N_per_C_ratio_ci95": [
+        0.5310012764105004,
+        0.7217252864480233
+      ],
+      "T_delta_mean_ci95": [
+        -6779.275,
+        3483.8999999999974
+      ],
+      "clean_W_ratio_ci95": [
+        0.41490764923174617,
+        0.6874559923844247
+      ],
+      "clean_S_ratio_ci95": null,
+      "relative_early_eos_regressions": 1,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "c422903ec21a3dce1b98b1331502d17c42422fffec65e3eb5c7cc6cc05ddb838",
+      "control_marker_sha256": "ff1dc8a19cbe572a764fb1a984c9fd9557de24e3247d24f2f70581ae9c50db26"
+    },
+    "graphwalks45k/b64/static_tail_bos0_exact/jdtc_exact": {
+      "candidate": "static_tail_bos0_exact",
+      "control": "jdtc_exact",
+      "n": 15,
+      "draws": 10000,
+      "strata": {
+        "45k/bfs": 15
+      },
+      "official_delta_pp": -2.800656641273612,
+      "score_ci95_pp": [
+        -26.736752136752145,
+        20.181348500114566
+      ],
+      "N_ratio_ci95": [
+        0.7704924584968548,
+        1.1779068908407144
+      ],
+      "C_ratio_ci95": [
+        0.6856281008502555,
+        1.172861489876783
+      ],
+      "N_per_C_ratio_ci95": [
+        0.917386466964105,
+        1.2530611632257105
+      ],
+      "T_delta_mean_ci95": [
+        -8333.38,
+        3510.651666666665
+      ],
+      "clean_W_ratio_ci95": [
+        0.757819980400731,
+        1.1214269530981258
+      ],
+      "clean_S_ratio_ci95": [
+        0.745979745103113,
+        1.1301549093562757
+      ],
+      "relative_early_eos_regressions": 2,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "c422903ec21a3dce1b98b1331502d17c42422fffec65e3eb5c7cc6cc05ddb838",
+      "control_marker_sha256": "9e10540fc2953b2bd3aeeb2c20954ff8b4b2127b58df7475c125208c59d2919f"
+    },
+    "graphwalks45k/b64/static_tail_bos0_exact/jdtc_env": {
+      "candidate": "static_tail_bos0_exact",
+      "control": "jdtc_env",
+      "n": 15,
+      "draws": 10000,
+      "strata": {
+        "45k/bfs": 15
+      },
+      "official_delta_pp": 19.77255169464659,
+      "score_ci95_pp": [
+        -6.419766956933096,
+        45.734597182115806
+      ],
+      "N_ratio_ci95": [
+        0.36391204983307546,
+        1.4329230338329497
+      ],
+      "C_ratio_ci95": [
+        1.2580768811341332,
+        3.6398212634377525
+      ],
+      "N_per_C_ratio_ci95": [
+        0.24044195707448504,
+        0.47070349531247313
+      ],
+      "T_delta_mean_ci95": [
+        3678.931666666667,
+        18093.773333333334
+      ],
+      "clean_W_ratio_ci95": [
+        0.5289934019641817,
+        1.673459553759924
+      ],
+      "clean_S_ratio_ci95": [
+        0.5125989715174466,
+        1.7410503210978931
+      ],
+      "relative_early_eos_regressions": 0,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "c422903ec21a3dce1b98b1331502d17c42422fffec65e3eb5c7cc6cc05ddb838",
+      "control_marker_sha256": "ed55e41c887db775f8e11cf470ce541e0280a54261a3d092101c7852f738dadf"
+    },
+    "ruler4k/s97/jdtc_exact/exact_mass_b": {
+      "candidate": "jdtc_exact",
+      "control": "exact_mass_b",
+      "n": 130,
+      "draws": 10000,
+      "strata": {
+        "cwe": 10,
+        "fwe": 10,
+        "niah_multikey_1": 10,
+        "niah_multikey_2": 10,
+        "niah_multikey_3": 10,
+        "niah_multiquery": 10,
+        "niah_multivalue": 10,
+        "niah_single_1": 10,
+        "niah_single_2": 10,
+        "niah_single_3": 10,
+        "qa_1": 10,
+        "qa_2": 10,
+        "vt": 10
+      },
+      "official_delta_pp": 7.987692307692306,
+      "score_ci95_pp": [
+        1.4615384615384668,
+        14.641730769230755
+      ],
+      "N_ratio_ci95": [
+        0.912856395253691,
+        1.1694102015347732
+      ],
+      "C_ratio_ci95": [
+        0.9934640522875817,
+        1.0769230769230769
+      ],
+      "N_per_C_ratio_ci95": [
+        0.9025916904884025,
+        1.1093381442822792
+      ],
+      "T_delta_mean_ci95": [
+        -0.5,
+        5.2309615384615356
+      ],
+      "clean_W_ratio_ci95": [
+        0.9415263660379397,
+        1.0873543426141048
+      ],
+      "clean_S_ratio_ci95": [
+        0.9417003328733008,
+        1.0880203316257984
+      ],
+      "relative_early_eos_regressions": 2,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "7e4cb4323b88630da9a78b9f431d31bb813bb3caf85cd46c2b7dc95fda25f1cd",
+      "control_marker_sha256": "b5a990f1e4a150df2e29249f4133f5b5101e3d881a2eedc82f4482fd2aa2bbcb"
+    },
+    "ruler4k/s97/jdtc_exact/exact_mass_2b": {
+      "candidate": "jdtc_exact",
+      "control": "exact_mass_2b",
+      "n": 130,
+      "draws": 10000,
+      "strata": {
+        "cwe": 10,
+        "fwe": 10,
+        "niah_multikey_1": 10,
+        "niah_multikey_2": 10,
+        "niah_multikey_3": 10,
+        "niah_multiquery": 10,
+        "niah_multivalue": 10,
+        "niah_single_1": 10,
+        "niah_single_2": 10,
+        "niah_single_3": 10,
+        "qa_1": 10,
+        "qa_2": 10,
+        "vt": 10
+      },
+      "official_delta_pp": -19.846153846153854,
+      "score_ci95_pp": [
+        -26.39694230769231,
+        -13.384307692307699
+      ],
+      "N_ratio_ci95": [
+        1.284681817222902,
+        1.5785271924829156
+      ],
+      "C_ratio_ci95": [
+        0.940809968847352,
+        1.0031446540880504
+      ],
+      "N_per_C_ratio_ci95": [
+        1.3510446586504994,
+        1.5943826101160181
+      ],
+      "T_delta_mean_ci95": [
+        -3.9384615384615387,
+        0.4307692307692308
+      ],
+      "clean_W_ratio_ci95": [
+        1.135163261784841,
+        1.2721123042918576
+      ],
+      "clean_S_ratio_ci95": [
+        1.135890420543747,
+        1.2733414398701248
+      ],
+      "relative_early_eos_regressions": 9,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "7e4cb4323b88630da9a78b9f431d31bb813bb3caf85cd46c2b7dc95fda25f1cd",
+      "control_marker_sha256": "bd03d0ca98ff4beb377f09c6532ebc57f4bc390e6e2f32d0c62f60711462e918"
+    },
+    "ruler4k/s97/jdtc_exact/bvsa_fulld": {
+      "candidate": "jdtc_exact",
+      "control": "bvsa_fulld",
+      "n": 130,
+      "draws": 10000,
+      "strata": {
+        "cwe": 10,
+        "fwe": 10,
+        "niah_multikey_1": 10,
+        "niah_multikey_2": 10,
+        "niah_multikey_3": 10,
+        "niah_multiquery": 10,
+        "niah_multivalue": 10,
+        "niah_single_1": 10,
+        "niah_single_2": 10,
+        "niah_single_3": 10,
+        "qa_1": 10,
+        "qa_2": 10,
+        "vt": 10
+      },
+      "official_delta_pp": -8.166153846153847,
+      "score_ci95_pp": [
+        -15.718769230769245,
+        -0.6281346153846186
+      ],
+      "N_ratio_ci95": [
+        0.9846660531325709,
+        1.289856931700923
+      ],
+      "C_ratio_ci95": [
+        0.9834983498349835,
+        1.075085324232082
+      ],
+      "N_per_C_ratio_ci95": [
+        0.9862887479906594,
+        1.2253145137739976
+      ],
+      "T_delta_mean_ci95": [
+        -0.2232692307692306,
+        6.030961538461535
+      ],
+      "clean_W_ratio_ci95": [
+        1.009973475430359,
+        1.1770358760839634
+      ],
+      "clean_S_ratio_ci95": [
+        1.009911220491649,
+        1.1774691500421897
+      ],
+      "relative_early_eos_regressions": 7,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "7e4cb4323b88630da9a78b9f431d31bb813bb3caf85cd46c2b7dc95fda25f1cd",
+      "control_marker_sha256": "81768b47ac10bf6c052b73277adff130b5d87196f9a293f137d0884354ea8e66"
+    },
+    "ruler4k/s97/jdtc_exact/allkept_fa4": {
+      "candidate": "jdtc_exact",
+      "control": "allkept_fa4",
+      "n": 130,
+      "draws": 10000,
+      "strata": {
+        "cwe": 10,
+        "fwe": 10,
+        "niah_multikey_1": 10,
+        "niah_multikey_2": 10,
+        "niah_multikey_3": 10,
+        "niah_multiquery": 10,
+        "niah_multivalue": 10,
+        "niah_single_1": 10,
+        "niah_single_2": 10,
+        "niah_single_3": 10,
+        "qa_1": 10,
+        "qa_2": 10,
+        "vt": 10
+      },
+      "official_delta_pp": -29.0,
+      "score_ci95_pp": [
+        -35.11571153846155,
+        -23.089980769230767
+      ],
+      "N_ratio_ci95": [
+        1.4077750206782464,
+        1.7103059056391468
+      ],
+      "C_ratio_ci95": [
+        0.9501557632398754,
+        1.0062305295950156
+      ],
+      "N_per_C_ratio_ci95": [
+        1.4602329162924292,
+        1.7262051342783022
+      ],
+      "T_delta_mean_ci95": [
+        -4.569423076923076,
+        -0.4228846153846182
+      ],
+      "clean_W_ratio_ci95": [
+        1.214139403277492,
+        1.351969969906324
+      ],
+      "clean_S_ratio_ci95": [
+        1.2144748590608205,
+        1.3527772957705018
+      ],
+      "relative_early_eos_regressions": 9,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "7e4cb4323b88630da9a78b9f431d31bb813bb3caf85cd46c2b7dc95fda25f1cd",
+      "control_marker_sha256": "12c6c70f60718c5450add0fda8ee2650750ecaba74aa45fa334f9fe264a99218"
+    },
+    "ruler4k/s97/jdtc_exact/jdtc_env": {
+      "candidate": "jdtc_exact",
+      "control": "jdtc_env",
+      "n": 130,
+      "draws": 10000,
+      "strata": {
+        "cwe": 10,
+        "fwe": 10,
+        "niah_multikey_1": 10,
+        "niah_multikey_2": 10,
+        "niah_multikey_3": 10,
+        "niah_multiquery": 10,
+        "niah_multivalue": 10,
+        "niah_single_1": 10,
+        "niah_single_2": 10,
+        "niah_single_3": 10,
+        "qa_1": 10,
+        "qa_2": 10,
+        "vt": 10
+      },
+      "official_delta_pp": 38.70538461538462,
+      "score_ci95_pp": [
+        32.46123076923077,
+        44.66692307692308
+      ],
+      "N_ratio_ci95": [
+        0.7055913894643088,
+        0.8785549633078485
+      ],
+      "C_ratio_ci95": [
+        1.0638297872340425,
+        1.143884892086331
+      ],
+      "N_per_C_ratio_ci95": [
+        0.6508686062210688,
+        0.7822058171195874
+      ],
+      "T_delta_mean_ci95": [
+        6.292307692307692,
+        10.592499999999998
+      ],
+      "clean_W_ratio_ci95": [
+        0.8204741278713582,
+        0.935942561846942
+      ],
+      "clean_S_ratio_ci95": [
+        0.8199323450449169,
+        0.9356946378136092
+      ],
+      "relative_early_eos_regressions": 0,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "7e4cb4323b88630da9a78b9f431d31bb813bb3caf85cd46c2b7dc95fda25f1cd",
+      "control_marker_sha256": "0710e9c56cd3668b9357ff44c2073bf6cfc1edc8063602bc356daee7136c3726"
+    },
+    "ruler4k/s97/jdtc_exact/static_tail_bos0_exact": {
+      "candidate": "jdtc_exact",
+      "control": "static_tail_bos0_exact",
+      "n": 130,
+      "draws": 10000,
+      "strata": {
+        "cwe": 10,
+        "fwe": 10,
+        "niah_multikey_1": 10,
+        "niah_multikey_2": 10,
+        "niah_multikey_3": 10,
+        "niah_multiquery": 10,
+        "niah_multivalue": 10,
+        "niah_single_1": 10,
+        "niah_single_2": 10,
+        "niah_single_3": 10,
+        "qa_1": 10,
+        "qa_2": 10,
+        "vt": 10
+      },
+      "official_delta_pp": 0.872307692307686,
+      "score_ci95_pp": [
+        -2.4738461538461465,
+        4.346153846153847
+      ],
+      "N_ratio_ci95": [
+        0.8677132329863195,
+        1.0357004439188338
+      ],
+      "C_ratio_ci95": [
+        0.95625,
+        1.0157232704402517
+      ],
+      "N_per_C_ratio_ci95": [
+        0.8952188069054641,
+        1.0362285353250447
+      ],
+      "T_delta_mean_ci95": [
+        -2.5615384615384613,
+        1.5846153846153845
+      ],
+      "clean_W_ratio_ci95": [
+        0.9077120853048194,
+        1.004460097543033
+      ],
+      "clean_S_ratio_ci95": [
+        0.9071853100844682,
+        1.0041580648713362
+      ],
+      "relative_early_eos_regressions": 2,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "7e4cb4323b88630da9a78b9f431d31bb813bb3caf85cd46c2b7dc95fda25f1cd",
+      "control_marker_sha256": "98aee3790da8cd8d029e0a3f787d7e69e85ae6bc5ba307e577f414a1dd9b2953"
+    },
+    "ruler4k/s97/jdtc_env/exact_mass_b": {
+      "candidate": "jdtc_env",
+      "control": "exact_mass_b",
+      "n": 130,
+      "draws": 10000,
+      "strata": {
+        "cwe": 10,
+        "fwe": 10,
+        "niah_multikey_1": 10,
+        "niah_multikey_2": 10,
+        "niah_multikey_3": 10,
+        "niah_multiquery": 10,
+        "niah_multivalue": 10,
+        "niah_single_1": 10,
+        "niah_single_2": 10,
+        "niah_single_3": 10,
+        "qa_1": 10,
+        "qa_2": 10,
+        "vt": 10
+      },
+      "official_delta_pp": -30.717692307692307,
+      "score_ci95_pp": [
+        -37.23076923076923,
+        -24.102000000000004
+      ],
+      "N_ratio_ci95": [
+        1.164496751968504,
+        1.4899451537078858
+      ],
+      "C_ratio_ci95": [
+        0.8957654723127035,
+        0.9825783972125436
+      ],
+      "N_per_C_ratio_ci95": [
+        1.2705860630323798,
+        1.548985813903955
+      ],
+      "T_delta_mean_ci95": [
+        -9.123076923076923,
+        -2.9615384615384617
+      ],
+      "clean_W_ratio_ci95": [
+        1.0747147936632786,
+        1.2457362975487858
+      ],
+      "clean_S_ratio_ci95": [
+        1.0753870968894417,
+        1.2470475157379046
+      ],
+      "relative_early_eos_regressions": 17,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "0710e9c56cd3668b9357ff44c2073bf6cfc1edc8063602bc356daee7136c3726",
+      "control_marker_sha256": "b5a990f1e4a150df2e29249f4133f5b5101e3d881a2eedc82f4482fd2aa2bbcb"
+    },
+    "ruler4k/s97/jdtc_env/exact_mass_2b": {
+      "candidate": "jdtc_env",
+      "control": "exact_mass_2b",
+      "n": 130,
+      "draws": 10000,
+      "strata": {
+        "cwe": 10,
+        "fwe": 10,
+        "niah_multikey_1": 10,
+        "niah_multikey_2": 10,
+        "niah_multikey_3": 10,
+        "niah_multiquery": 10,
+        "niah_multivalue": 10,
+        "niah_single_1": 10,
+        "niah_single_2": 10,
+        "niah_single_3": 10,
+        "qa_1": 10,
+        "qa_2": 10,
+        "vt": 10
+      },
+      "official_delta_pp": -58.55153846153847,
+      "score_ci95_pp": [
+        -63.5,
+        -53.48769230769231
+      ],
+      "N_ratio_ci95": [
+        1.647233595293713,
+        1.9912784802939483
+      ],
+      "C_ratio_ci95": [
+        0.8512658227848101,
+        0.9113924050632911
+      ],
+      "N_per_C_ratio_ci95": [
+        1.898303355007156,
+        2.23019860582172
+      ],
+      "T_delta_mean_ci95": [
+        -12.161730769230768,
+        -8.223076923076922
+      ],
+      "clean_W_ratio_ci95": [
+        1.2970970902744277,
+        1.4501554295799333
+      ],
+      "clean_S_ratio_ci95": [
+        1.2984838409162,
+        1.4521629013140427
+      ],
+      "relative_early_eos_regressions": 24,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "0710e9c56cd3668b9357ff44c2073bf6cfc1edc8063602bc356daee7136c3726",
+      "control_marker_sha256": "bd03d0ca98ff4beb377f09c6532ebc57f4bc390e6e2f32d0c62f60711462e918"
+    },
+    "ruler4k/s97/jdtc_env/bvsa_fulld": {
+      "candidate": "jdtc_env",
+      "control": "bvsa_fulld",
+      "n": 130,
+      "draws": 10000,
+      "strata": {
+        "cwe": 10,
+        "fwe": 10,
+        "niah_multikey_1": 10,
+        "niah_multikey_2": 10,
+        "niah_multikey_3": 10,
+        "niah_multiquery": 10,
+        "niah_multivalue": 10,
+        "niah_single_1": 10,
+        "niah_single_2": 10,
+        "niah_single_3": 10,
+        "qa_1": 10,
+        "qa_2": 10,
+        "vt": 10
+      },
+      "official_delta_pp": -46.871538461538464,
+      "score_ci95_pp": [
+        -53.949230769230766,
+        -39.627692307692314
+      ],
+      "N_ratio_ci95": [
+        1.2914480984789012,
+        1.5957565331073023
+      ],
+      "C_ratio_ci95": [
+        0.8859934853420195,
+        0.9796610169491525
+      ],
+      "N_per_C_ratio_ci95": [
+        1.4159345423637395,
+        1.675717187114063
+      ],
+      "T_delta_mean_ci95": [
+        -8.746153846153845,
+        -2.0846153846153848
+      ],
+      "clean_W_ratio_ci95": [
+        1.1687365504312242,
+        1.3273770449391422
+      ],
+      "clean_S_ratio_ci95": [
+        1.1692618115506852,
+        1.328399184999739
+      ],
+      "relative_early_eos_regressions": 19,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "0710e9c56cd3668b9357ff44c2073bf6cfc1edc8063602bc356daee7136c3726",
+      "control_marker_sha256": "81768b47ac10bf6c052b73277adff130b5d87196f9a293f137d0884354ea8e66"
+    },
+    "ruler4k/s97/jdtc_env/allkept_fa4": {
+      "candidate": "jdtc_env",
+      "control": "allkept_fa4",
+      "n": 130,
+      "draws": 10000,
+      "strata": {
+        "cwe": 10,
+        "fwe": 10,
+        "niah_multikey_1": 10,
+        "niah_multikey_2": 10,
+        "niah_multikey_3": 10,
+        "niah_multiquery": 10,
+        "niah_multivalue": 10,
+        "niah_single_1": 10,
+        "niah_single_2": 10,
+        "niah_single_3": 10,
+        "qa_1": 10,
+        "qa_2": 10,
+        "vt": 10
+      },
+      "official_delta_pp": -67.70538461538462,
+      "score_ci95_pp": [
+        -72.20538461538462,
+        -63.14046153846155
+      ],
+      "N_ratio_ci95": [
+        1.8073694718254176,
+        2.1546927282368213
+      ],
+      "C_ratio_ci95": [
+        0.859375,
+        0.9148264984227129
+      ],
+      "N_per_C_ratio_ci95": [
+        2.062683453655933,
+        2.398413904572113
+      ],
+      "T_delta_mean_ci95": [
+        -12.815384615384616,
+        -9.069230769230769
+      ],
+      "clean_W_ratio_ci95": [
+        1.3866719690922698,
+        1.5403732938545662
+      ],
+      "clean_S_ratio_ci95": [
+        1.3876682480655467,
+        1.5419234479075288
+      ],
+      "relative_early_eos_regressions": 29,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "0710e9c56cd3668b9357ff44c2073bf6cfc1edc8063602bc356daee7136c3726",
+      "control_marker_sha256": "12c6c70f60718c5450add0fda8ee2650750ecaba74aa45fa334f9fe264a99218"
+    },
+    "ruler4k/s97/jdtc_env/jdtc_exact": {
+      "candidate": "jdtc_env",
+      "control": "jdtc_exact",
+      "n": 130,
+      "draws": 10000,
+      "strata": {
+        "cwe": 10,
+        "fwe": 10,
+        "niah_multikey_1": 10,
+        "niah_multikey_2": 10,
+        "niah_multikey_3": 10,
+        "niah_multiquery": 10,
+        "niah_multivalue": 10,
+        "niah_single_1": 10,
+        "niah_single_2": 10,
+        "niah_single_3": 10,
+        "qa_1": 10,
+        "qa_2": 10,
+        "vt": 10
+      },
+      "official_delta_pp": -38.70538461538462,
+      "score_ci95_pp": [
+        -44.66692307692308,
+        -32.461230769230774
+      ],
+      "N_ratio_ci95": [
+        1.1382327148527647,
+        1.417250855829421
+      ],
+      "C_ratio_ci95": [
+        0.8742138364779874,
+        0.94
+      ],
+      "N_per_C_ratio_ci95": [
+        1.2784359028951986,
+        1.5364084094841794
+      ],
+      "T_delta_mean_ci95": [
+        -10.5925,
+        -6.292307692307692
+      ],
+      "clean_W_ratio_ci95": [
+        1.0684416338842575,
+        1.218807474978851
+      ],
+      "clean_S_ratio_ci95": [
+        1.0687247309098202,
+        1.219612820552479
+      ],
+      "relative_early_eos_regressions": 18,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "0710e9c56cd3668b9357ff44c2073bf6cfc1edc8063602bc356daee7136c3726",
+      "control_marker_sha256": "7e4cb4323b88630da9a78b9f431d31bb813bb3caf85cd46c2b7dc95fda25f1cd"
+    },
+    "ruler4k/s97/jdtc_env/static_tail_bos0_exact": {
+      "candidate": "jdtc_env",
+      "control": "static_tail_bos0_exact",
+      "n": 130,
+      "draws": 10000,
+      "strata": {
+        "cwe": 10,
+        "fwe": 10,
+        "niah_multikey_1": 10,
+        "niah_multikey_2": 10,
+        "niah_multikey_3": 10,
+        "niah_multiquery": 10,
+        "niah_multivalue": 10,
+        "niah_single_1": 10,
+        "niah_single_2": 10,
+        "niah_single_3": 10,
+        "qa_1": 10,
+        "qa_2": 10,
+        "vt": 10
+      },
+      "official_delta_pp": -37.83307692307693,
+      "score_ci95_pp": [
+        -44.20463461538462,
+        -31.14151923076923
+      ],
+      "N_ratio_ci95": [
+        1.081093409059429,
+        1.3521423589998791
+      ],
+      "C_ratio_ci95": [
+        0.8606811145510835,
+        0.9245945320931188
+      ],
+      "N_per_C_ratio_ci95": [
+        1.2270263383186546,
+        1.498403584828627
+      ],
+      "T_delta_mean_ci95": [
+        -11.407884615384615,
+        -6.58442307692308
+      ],
+      "clean_W_ratio_ci95": [
+        1.020856177975711,
+        1.1682569944546968
+      ],
+      "clean_S_ratio_ci95": [
+        1.0206182128385832,
+        1.1684855110074435
+      ],
+      "relative_early_eos_regressions": 19,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "0710e9c56cd3668b9357ff44c2073bf6cfc1edc8063602bc356daee7136c3726",
+      "control_marker_sha256": "98aee3790da8cd8d029e0a3f787d7e69e85ae6bc5ba307e577f414a1dd9b2953"
+    },
+    "ruler4k/s97/static_tail_bos0_exact/exact_mass_b": {
+      "candidate": "static_tail_bos0_exact",
+      "control": "exact_mass_b",
+      "n": 130,
+      "draws": 10000,
+      "strata": {
+        "cwe": 10,
+        "fwe": 10,
+        "niah_multikey_1": 10,
+        "niah_multikey_2": 10,
+        "niah_multikey_3": 10,
+        "niah_multiquery": 10,
+        "niah_multivalue": 10,
+        "niah_single_1": 10,
+        "niah_single_2": 10,
+        "niah_single_3": 10,
+        "qa_1": 10,
+        "qa_2": 10,
+        "vt": 10
+      },
+      "official_delta_pp": 7.11538461538462,
+      "score_ci95_pp": [
+        0.5896730769230737,
+        13.756153846153843
+      ],
+      "N_ratio_ci95": [
+        0.978528965616249,
+        1.2168091112957757
+      ],
+      "C_ratio_ci95": [
+        1.006472491909385,
+        1.0982456140350878
+      ],
+      "N_per_C_ratio_ci95": [
+        0.9467667661927291,
+        1.1376140134058255
+      ],
+      "T_delta_mean_ci95": [
+        -0.43865384615384595,
+        6.192499999999997
+      ],
+      "clean_W_ratio_ci95": [
+        0.9954247565623267,
+        1.1307380959588271
+      ],
+      "clean_S_ratio_ci95": [
+        0.9960583206137268,
+        1.1318940197422933
+      ],
+      "relative_early_eos_regressions": 4,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "98aee3790da8cd8d029e0a3f787d7e69e85ae6bc5ba307e577f414a1dd9b2953",
+      "control_marker_sha256": "b5a990f1e4a150df2e29249f4133f5b5101e3d881a2eedc82f4482fd2aa2bbcb"
+    },
+    "ruler4k/s97/static_tail_bos0_exact/exact_mass_2b": {
+      "candidate": "static_tail_bos0_exact",
+      "control": "exact_mass_2b",
+      "n": 130,
+      "draws": 10000,
+      "strata": {
+        "cwe": 10,
+        "fwe": 10,
+        "niah_multikey_1": 10,
+        "niah_multikey_2": 10,
+        "niah_multikey_3": 10,
+        "niah_multiquery": 10,
+        "niah_multivalue": 10,
+        "niah_single_1": 10,
+        "niah_single_2": 10,
+        "niah_single_3": 10,
+        "qa_1": 10,
+        "qa_2": 10,
+        "vt": 10
+      },
+      "official_delta_pp": -20.71846153846154,
+      "score_ci95_pp": [
+        -27.384942307692324,
+        -14.16659615384616
+      ],
+      "N_ratio_ci95": [
+        1.3247637027632537,
+        1.692012420981486
+      ],
+      "C_ratio_ci95": [
+        0.9529743597326551,
+        1.0220125786163523
+      ],
+      "N_per_C_ratio_ci95": [
+        1.3791328396624123,
+        1.6699522490062253
+      ],
+      "T_delta_mean_ci95": [
+        -3.7153846153846155,
+        1.1076923076923078
+      ],
+      "clean_W_ratio_ci95": [
+        1.1728362845471796,
+        1.34434479339246
+      ],
+      "clean_S_ratio_ci95": [
+        1.1740508075397031,
+        1.3462690446738954
+      ],
+      "relative_early_eos_regressions": 8,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "98aee3790da8cd8d029e0a3f787d7e69e85ae6bc5ba307e577f414a1dd9b2953",
+      "control_marker_sha256": "bd03d0ca98ff4beb377f09c6532ebc57f4bc390e6e2f32d0c62f60711462e918"
+    },
+    "ruler4k/s97/static_tail_bos0_exact/bvsa_fulld": {
+      "candidate": "static_tail_bos0_exact",
+      "control": "bvsa_fulld",
+      "n": 130,
+      "draws": 10000,
+      "strata": {
+        "cwe": 10,
+        "fwe": 10,
+        "niah_multikey_1": 10,
+        "niah_multikey_2": 10,
+        "niah_multikey_3": 10,
+        "niah_multiquery": 10,
+        "niah_multivalue": 10,
+        "niah_single_1": 10,
+        "niah_single_2": 10,
+        "niah_single_3": 10,
+        "qa_1": 10,
+        "qa_2": 10,
+        "vt": 10
+      },
+      "official_delta_pp": -9.038461538461533,
+      "score_ci95_pp": [
+        -16.871538461538464,
+        -1.115384615384627
+      ],
+      "N_ratio_ci95": [
+        1.0243306947505209,
+        1.3713920134983126
+      ],
+      "C_ratio_ci95": [
+        0.9936305732484076,
+        1.0947368421052632
+      ],
+      "N_per_C_ratio_ci95": [
+        1.015606435536616,
+        1.2690221948584604
+      ],
+      "T_delta_mean_ci95": [
+        -0.06923076923076923,
+        6.769423076923074
+      ],
+      "clean_W_ratio_ci95": [
+        1.0477286370359344,
+        1.239987232287477
+      ],
+      "clean_S_ratio_ci95": [
+        1.0480846445537222,
+        1.2410092438786728
+      ],
+      "relative_early_eos_regressions": 7,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "98aee3790da8cd8d029e0a3f787d7e69e85ae6bc5ba307e577f414a1dd9b2953",
+      "control_marker_sha256": "81768b47ac10bf6c052b73277adff130b5d87196f9a293f137d0884354ea8e66"
+    },
+    "ruler4k/s97/static_tail_bos0_exact/allkept_fa4": {
+      "candidate": "static_tail_bos0_exact",
+      "control": "allkept_fa4",
+      "n": 130,
+      "draws": 10000,
+      "strata": {
+        "cwe": 10,
+        "fwe": 10,
+        "niah_multikey_1": 10,
+        "niah_multikey_2": 10,
+        "niah_multikey_3": 10,
+        "niah_multiquery": 10,
+        "niah_multivalue": 10,
+        "niah_single_1": 10,
+        "niah_single_2": 10,
+        "niah_single_3": 10,
+        "qa_1": 10,
+        "qa_2": 10,
+        "vt": 10
+      },
+      "official_delta_pp": -29.872307692307686,
+      "score_ci95_pp": [
+        -36.30769230769232,
+        -23.67923076923077
+      ],
+      "N_ratio_ci95": [
+        1.4702543782908168,
+        1.8119315443443151
+      ],
+      "C_ratio_ci95": [
+        0.9612641807240802,
+        1.0256410256410255
+      ],
+      "N_per_C_ratio_ci95": [
+        1.506968236898137,
+        1.7943426817646075
+      ],
+      "T_delta_mean_ci95": [
+        -4.376923076923077,
+        0.2692307692307692
+      ],
+      "clean_W_ratio_ci95": [
+        1.262887841108267,
+        1.4207284544801295
+      ],
+      "clean_S_ratio_ci95": [
+        1.2637717088523885,
+        1.4221503261237343
+      ],
+      "relative_early_eos_regressions": 9,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "98aee3790da8cd8d029e0a3f787d7e69e85ae6bc5ba307e577f414a1dd9b2953",
+      "control_marker_sha256": "12c6c70f60718c5450add0fda8ee2650750ecaba74aa45fa334f9fe264a99218"
+    },
+    "ruler4k/s97/static_tail_bos0_exact/jdtc_exact": {
+      "candidate": "static_tail_bos0_exact",
+      "control": "jdtc_exact",
+      "n": 130,
+      "draws": 10000,
+      "strata": {
+        "cwe": 10,
+        "fwe": 10,
+        "niah_multikey_1": 10,
+        "niah_multikey_2": 10,
+        "niah_multikey_3": 10,
+        "niah_multiquery": 10,
+        "niah_multivalue": 10,
+        "niah_single_1": 10,
+        "niah_single_2": 10,
+        "niah_single_3": 10,
+        "qa_1": 10,
+        "qa_2": 10,
+        "vt": 10
+      },
+      "official_delta_pp": -0.872307692307686,
+      "score_ci95_pp": [
+        -4.346153846153847,
+        2.4738461538461465
+      ],
+      "N_ratio_ci95": [
+        0.9655301460440899,
+        1.1524544769256335
+      ],
+      "C_ratio_ci95": [
+        0.9845201238390093,
+        1.0457516339869282
+      ],
+      "N_per_C_ratio_ci95": [
+        0.9650380837234016,
+        1.1170453438933592
+      ],
+      "T_delta_mean_ci95": [
+        -1.5846153846153845,
+        2.5615384615384613
+      ],
+      "clean_W_ratio_ci95": [
+        0.9955597066971121,
+        1.1016709111385126
+      ],
+      "clean_S_ratio_ci95": [
+        0.9958591531277946,
+        1.1023106183559475
+      ],
+      "relative_early_eos_regressions": 1,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "98aee3790da8cd8d029e0a3f787d7e69e85ae6bc5ba307e577f414a1dd9b2953",
+      "control_marker_sha256": "7e4cb4323b88630da9a78b9f431d31bb813bb3caf85cd46c2b7dc95fda25f1cd"
+    },
+    "ruler4k/s97/static_tail_bos0_exact/jdtc_env": {
+      "candidate": "static_tail_bos0_exact",
+      "control": "jdtc_env",
+      "n": 130,
+      "draws": 10000,
+      "strata": {
+        "cwe": 10,
+        "fwe": 10,
+        "niah_multikey_1": 10,
+        "niah_multikey_2": 10,
+        "niah_multikey_3": 10,
+        "niah_multiquery": 10,
+        "niah_multivalue": 10,
+        "niah_single_1": 10,
+        "niah_single_2": 10,
+        "niah_single_3": 10,
+        "qa_1": 10,
+        "qa_2": 10,
+        "vt": 10
+      },
+      "official_delta_pp": 37.83307692307693,
+      "score_ci95_pp": [
+        31.14151923076923,
+        44.20463461538462
+      ],
+      "N_ratio_ci95": [
+        0.739567097610174,
+        0.9249894520064852
+      ],
+      "C_ratio_ci95": [
+        1.0815551749008294,
+        1.1618705035971224
+      ],
+      "N_per_C_ratio_ci95": [
+        0.6673769404491953,
+        0.8149784322397216
+      ],
+      "T_delta_mean_ci95": [
+        6.584423076923077,
+        11.407884615384614
+      ],
+      "clean_W_ratio_ci95": [
+        0.8559760436811236,
+        0.9795699155215183
+      ],
+      "clean_S_ratio_ci95": [
+        0.8558086435110892,
+        0.9797983099086696
+      ],
+      "relative_early_eos_regressions": 0,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "98aee3790da8cd8d029e0a3f787d7e69e85ae6bc5ba307e577f414a1dd9b2953",
+      "control_marker_sha256": "0710e9c56cd3668b9357ff44c2073bf6cfc1edc8063602bc356daee7136c3726"
+    },
+    "ruler4k/s95/jdtc_exact/exact_mass_b": {
+      "candidate": "jdtc_exact",
+      "control": "exact_mass_b",
+      "n": 130,
+      "draws": 10000,
+      "strata": {
+        "cwe": 10,
+        "fwe": 10,
+        "niah_multikey_1": 10,
+        "niah_multikey_2": 10,
+        "niah_multikey_3": 10,
+        "niah_multiquery": 10,
+        "niah_multivalue": 10,
+        "niah_single_1": 10,
+        "niah_single_2": 10,
+        "niah_single_3": 10,
+        "qa_1": 10,
+        "qa_2": 10,
+        "vt": 10
+      },
+      "official_delta_pp": -0.7438461538461496,
+      "score_ci95_pp": [
+        -5.5772307692308,
+        4.000307692307688
+      ],
+      "N_ratio_ci95": [
+        0.9251789934331605,
+        1.0698052913473082
+      ],
+      "C_ratio_ci95": [
+        0.9809508644222019,
+        1.0
+      ],
+      "N_per_C_ratio_ci95": [
+        0.94028499786942,
+        1.074712709123168
+      ],
+      "T_delta_mean_ci95": [
+        -0.9461538461538461,
+        0.35384615384615387
+      ],
+      "clean_W_ratio_ci95": [
+        1.0158162844589256,
+        1.0893029561487644
+      ],
+      "clean_S_ratio_ci95": [
+        1.016057699676477,
+        1.0898385174827996
+      ],
+      "relative_early_eos_regressions": 0,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "5fad99e496aeb8988331cd55fda161aeeeb699a5b6b46e3b10bc9050b3313cd5",
+      "control_marker_sha256": "4b346303115dd3907f00ace6e6fa1dc7f5bb7f061c474b582beaa687be285e44"
+    },
+    "ruler4k/s95/jdtc_exact/exact_mass_2b": {
+      "candidate": "jdtc_exact",
+      "control": "exact_mass_2b",
+      "n": 130,
+      "draws": 10000,
+      "strata": {
+        "cwe": 10,
+        "fwe": 10,
+        "niah_multikey_1": 10,
+        "niah_multikey_2": 10,
+        "niah_multikey_3": 10,
+        "niah_multiquery": 10,
+        "niah_multivalue": 10,
+        "niah_single_1": 10,
+        "niah_single_2": 10,
+        "niah_single_3": 10,
+        "qa_1": 10,
+        "qa_2": 10,
+        "vt": 10
+      },
+      "official_delta_pp": -10.090000000000003,
+      "score_ci95_pp": [
+        -14.846480769230777,
+        -5.628461538461536
+      ],
+      "N_ratio_ci95": [
+        1.0286594294547498,
+        1.2071143288084463
+      ],
+      "C_ratio_ci95": [
+        0.9873817034700315,
+        1.0063897763578276
+      ],
+      "N_per_C_ratio_ci95": [
+        1.0319118528307634,
+        1.211807749980785
+      ],
+      "T_delta_mean_ci95": [
+        -1.023076923076923,
+        0.13846153846153847
+      ],
+      "clean_W_ratio_ci95": [
+        1.0676911973563334,
+        1.1491744553061218
+      ],
+      "clean_S_ratio_ci95": [
+        1.0681341640729336,
+        1.1499609785857152
+      ],
+      "relative_early_eos_regressions": 1,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "5fad99e496aeb8988331cd55fda161aeeeb699a5b6b46e3b10bc9050b3313cd5",
+      "control_marker_sha256": "62c8884c3ddff7a0078415ce853e3fe8ca0cf8d4f26030829331fc1971cff4aa"
+    },
+    "ruler4k/s95/jdtc_exact/bvsa_fulld": {
+      "candidate": "jdtc_exact",
+      "control": "bvsa_fulld",
+      "n": 130,
+      "draws": 10000,
+      "strata": {
+        "cwe": 10,
+        "fwe": 10,
+        "niah_multikey_1": 10,
+        "niah_multikey_2": 10,
+        "niah_multikey_3": 10,
+        "niah_multiquery": 10,
+        "niah_multivalue": 10,
+        "niah_single_1": 10,
+        "niah_single_2": 10,
+        "niah_single_3": 10,
+        "qa_1": 10,
+        "qa_2": 10,
+        "vt": 10
+      },
+      "official_delta_pp": -9.769230769230774,
+      "score_ci95_pp": [
+        -14.872615384615392,
+        -4.807692307692307
+      ],
+      "N_ratio_ci95": [
+        1.0041083791066083,
+        1.1595923826512613
+      ],
+      "C_ratio_ci95": [
+        0.9778481012658228,
+        1.0031746031746032
+      ],
+      "N_per_C_ratio_ci95": [
+        1.0175223714342154,
+        1.1674157215865104
+      ],
+      "T_delta_mean_ci95": [
+        -1.8153846153846154,
+        -0.2230769230769231
+      ],
+      "clean_W_ratio_ci95": [
+        1.0462661257031627,
+        1.1193744888363242
+      ],
+      "clean_S_ratio_ci95": [
+        1.0463301924727904,
+        1.119697599045592
+      ],
+      "relative_early_eos_regressions": 2,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "5fad99e496aeb8988331cd55fda161aeeeb699a5b6b46e3b10bc9050b3313cd5",
+      "control_marker_sha256": "337e9dd6469e04b5082b23254f70b091505505f83d07a1078baf5285aeb3de55"
+    },
+    "ruler4k/s95/jdtc_exact/allkept_fa4": {
+      "candidate": "jdtc_exact",
+      "control": "allkept_fa4",
+      "n": 130,
+      "draws": 10000,
+      "strata": {
+        "cwe": 10,
+        "fwe": 10,
+        "niah_multikey_1": 10,
+        "niah_multikey_2": 10,
+        "niah_multikey_3": 10,
+        "niah_multiquery": 10,
+        "niah_multivalue": 10,
+        "niah_single_1": 10,
+        "niah_single_2": 10,
+        "niah_single_3": 10,
+        "qa_1": 10,
+        "qa_2": 10,
+        "vt": 10
+      },
+      "official_delta_pp": -11.436153846153843,
+      "score_ci95_pp": [
+        -16.603384615384627,
+        -6.486923076923077
+      ],
+      "N_ratio_ci95": [
+        1.0215309024367059,
+        1.1672328918679546
+      ],
+      "C_ratio_ci95": [
+        0.984708307536444,
+        1.0063897763578276
+      ],
+      "N_per_C_ratio_ci95": [
+        1.0251895249735368,
+        1.1699170751543508
+      ],
+      "T_delta_mean_ci95": [
+        -1.676923076923077,
+        -0.5461538461538461
+      ],
+      "clean_W_ratio_ci95": [
+        1.059410026856296,
+        1.1261211009546384
+      ],
+      "clean_S_ratio_ci95": [
+        1.0593285325991477,
+        1.1262340668307464
+      ],
+      "relative_early_eos_regressions": 2,
+      "paired_input_sha256": true,
+      "candidate_marker_sha256": "5fad99e496aeb8988331cd55fda161aeeeb699a5b6b46e3b10bc9050b3313cd5",
+      "control_marker_sha256": "12c6c70f60718c5450add0fda8ee2650750ecaba74aa45fa334f9fe264a99218"
+    }
+  }
+}

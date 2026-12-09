@@ -1,0 +1,87 @@
+{
+  "artifact_count": 5,
+  "artifacts": {
+    "kernel_tests.txt": {
+      "bytes": 5937,
+      "private": false,
+      "sha256": "fd55bd7f171a2aedf30e19f41fccb863cd13ff3b92894396e2115e664c06c1ec"
+    },
+    "kernel_tests_interpreter.txt": {
+      "bytes": 115,
+      "private": false,
+      "sha256": "29bb3f5de7059384f463eae1e95c736d616c777edcd14e1ca37893aa384bbcf7"
+    },
+    "kernel_tests_interpreter_junit.xml": {
+      "bytes": 1058,
+      "private": false,
+      "sha256": "4d1df4b4adc23aacacef7d98bc2790e50f28bbb244785d4381cbdbe0c27d6e94"
+    },
+    "kernel_tests_junit.xml": {
+      "bytes": 23437,
+      "private": false,
+      "sha256": "90ee270dfd4f20cc3dec2c1828296f55d642c7001666517ee14dc2f94a2ec289"
+    },
+    "selector_bench.json": {
+      "bytes": 5196,
+      "private": false,
+      "sha256": "b03ba5fcbb58c2e825536206c867661e5a7dc22fc6a401efb35ca7681a4c922a"
+    }
+  },
+  "command": "pytest -q tests/test_gate1_12_kernels.py tests/test_gate1_12_policy.py",
+  "frozen_g111_kernel_sha256": "e4fdf1e8e2c10324f4066791a68ccf9e01fb495ac0ff12f1ff768e30b5f2e668",
+  "gate": "1.12",
+  "kernel_tests": {
+    "cuda_passed": 103,
+    "cuda_tests": 103,
+    "failed": [],
+    "interpreter_tests_passed_on_cpu": 6,
+    "passed": true,
+    "passed_tests": 171,
+    "required": {
+      "test_cuda_dg_refresh_chain_one_graph": true,
+      "test_cuda_gate112_zero_recompile_unseen_lengths": true,
+      "test_cuda_llada_refresh_chain_one_graph": true
+    },
+    "summary_line": "165 passed, 6 skipped, 21 warnings in 120.46s (0:02:00)",
+    "total": 171
+  },
+  "privacy": {
+    "passed": true,
+    "private_dirs": {},
+    "private_dirs_not_0700": {},
+    "public_raw_text_findings": []
+  },
+  "source_sha256": {
+    "experiments/gate1_11_batched_e2e.py": "9f8cfc8d666f923a14e5527fa76b21e3b630e62c040be43be1beaaef8c3f283c",
+    "experiments/gate1_11_common.py": "d0ee2e7ca3dfa28d8e375befe6f5bdc574fa304e2842f4668935243615b2dd9f",
+    "experiments/gate1_11_dg_runner.py": "ee8d1800b2ac3dddbb1cd38517d663b21ed8f496b01762aa326441201538211d",
+    "experiments/gate1_11_kernels.py": "e4fdf1e8e2c10324f4066791a68ccf9e01fb495ac0ff12f1ff768e30b5f2e668",
+    "experiments/gate1_11_kernels_v1.py": "3fb9a01f80db2d16fcdb1dc9ac2fcb554cb7ff9f0687179e28bd93b3b6eddea2",
+    "experiments/gate1_11_latency.py": "8623887ed4bd34abfe4d58d30337a6e77b403724bc47645ffafda17c7c24f051",
+    "experiments/gate1_11_llada_runner.py": "2590aabe048ecc537d2b58b5e870ae75be90223d6067a7fb1d17b6ed0ab8132e",
+    "experiments/gate1_11_policy.py": "310f3bdcc39ac14373d108f5fbb89c1449dff644d6688132f8a2dbaa61fae1a4",
+    "experiments/gate1_11_receipts.py": "159d60489de028512c746697b3e30ad459a02c1c6730d0773d301a5591290ef3",
+    "experiments/gate1_11_release.py": "f3275865d74497d278c75b401375827bf14062449cfecdc96bcc30cfd96bf714",
+    "experiments/gate1_11_report.py": "368d387767175369925485bdec60d8568d59202aba145df3efc03b62b3d475a5",
+    "experiments/gate1_11_tune.py": "29b7ccc9417ca8ec2b751ace35061f8f674c0b961714d434cad92e3e104ce041",
+    "experiments/gate1_12_batched_e2e.py": "70c490af9028aca768ca272c3baf9124fda0781e27892c063cb6eda74448b796",
+    "experiments/gate1_12_common.py": "155be69da649ce9ff46daf744ad69cbf10b0aa7ab01662cb5487e34582778d8e",
+    "experiments/gate1_12_dg_runner.py": "d79b2562b83b5cac0e905ba08a7954b084f6a0425543478968c0f6ec0aa817dd",
+    "experiments/gate1_12_kernels.py": "34519c1e3c84a63d941e84e6b649e1010cbddd8b939eafa7f441e348e65517ca",
+    "experiments/gate1_12_latency.py": "bf8d31562dedbde147d4cfc37868a2c2b05f2904a4400097cc11bc46844aa0c0",
+    "experiments/gate1_12_llada_runner.py": "cc796b11ef79a90b59a70818c6a5bde079fb0622aa5e908b4c3f42085e4bfc66",
+    "experiments/gate1_12_policy.py": "032f61f7f4cc23f04f52f039a4de01b452062e4df72614eb733d3d818a5df1e1",
+    "experiments/gate1_12_receipts.py": "76d57221e1c7574669aed9ce18b5d60216719e148b047d2cca3c47e0cba14435",
+    "experiments/gate1_12_release.py": "601ba8179b73bfc68c440f978e04a0d54fca085fb4847f12625856e874a948e5",
+    "experiments/gate1_12_report.py": "72773f92658b8de7cb9871870a8e24c6c27b434909013ef8ee144d96ae28ee58",
+    "experiments/gate1_12_screen.py": "022a5f0e370d55e9fcc3ab7f4263db330b904d072bfb8dbaca9ad83bf31563cc",
+    "experiments/gate1_12_stage0.py": "b0a925b466dfb9f9d22f23867989053ac76c5eabb86b89b7e31ab784bc53d593",
+    "experiments/gate1_12_stage1_bench.py": "59d76eacb840454fb079ac0bceff5c4764db05669115e946fd760a5b3fef879a",
+    "tests/test_gate1_11_kernels.py": "f4db85deb3de52f813a4bb688fffebd44199e46feb2eaa88d394778c83db9b4f",
+    "tests/test_gate1_11_policy.py": "a1651ab41789bd4d38dd79c6b9d480214b9f1cadd0141f62d85b397b9a8483a5",
+    "tests/test_gate1_12_kernels.py": "b747ff5f06dff6fb4fe62f03063e3d304bd2955111f74b379359a8a6b8481ea2",
+    "tests/test_gate1_12_policy.py": "c58babbdef17254c7e9d4da4da3305c283c5b3c32706f9524198fd75ecf6e0a3"
+  },
+  "stage": "results/gate1_12_l2mr_lossless_20261208/stage1_kernels/attempt001",
+  "utc": "2026-12-08T09:04:58.378004+00:00"
+}

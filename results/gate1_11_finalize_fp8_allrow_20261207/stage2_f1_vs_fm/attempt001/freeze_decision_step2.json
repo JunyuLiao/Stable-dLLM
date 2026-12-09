@@ -1,0 +1,43 @@
+{
+ "acc": {
+  "f1|llada/humaneval/50": 78.65853658536585,
+  "fm|llada/humaneval/50": 79.8780487804878,
+  "f1|llada/ruler4k/97": 69.57692307692308,
+  "fm|llada/ruler4k/97": 63.71794871794872,
+  "f1|dg/graphwalks45k/256": 39.36751831338217,
+  "fm|dg/graphwalks45k/256": 35.53398537609722
+ },
+ "margin": {
+  "f1": -7.397022024328898,
+  "fm": -15.870017125466255
+ },
+ "collapse": {
+  "f1": [
+   "llada/humaneval/50",
+   "llada/ruler4k/97",
+   "dg/graphwalks45k/256"
+  ],
+  "fm": [
+   "llada/ruler4k/97",
+   "dg/graphwalks45k/256"
+  ]
+ },
+ "pick": "f1",
+ "why": "margin sum f1 -7.40 vs fm -15.87 (diff 8.47; |diff| <= 1 -> fm)",
+ "skip": {
+  "f1|llada/humaneval/50": 0.4574038177218517,
+  "fm|llada/humaneval/50": 0.4599270051333788,
+  "f1|llada/ruler4k/97": 0.9662551341771546,
+  "fm|llada/ruler4k/97": 0.9662584095221667,
+  "f1|dg/graphwalks45k/256": 0.7138456840129774,
+  "fm|dg/graphwalks45k/256": 0.7054521529230666
+ },
+ "nc": {
+  "f1|llada/humaneval/50": 3.457787481804949,
+  "fm|llada/humaneval/50": 3.5775862068965516,
+  "f1|llada/ruler4k/97": 4.776271186440678,
+  "fm|llada/ruler4k/97": 4.906354515050167,
+  "f1|dg/graphwalks45k/256": 11.470042194092827,
+  "fm|dg/graphwalks45k/256": 16.95956607495069
+ }
+}

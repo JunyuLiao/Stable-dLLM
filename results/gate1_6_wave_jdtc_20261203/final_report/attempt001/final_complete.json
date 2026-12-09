@@ -1,0 +1,25 @@
+{
+  "campaign_complete": false,
+  "closeout_complete": true,
+  "files": {
+    "gpu_release_verification.json": "a9b636dac8b5913f164246fa3e3a40244e4debe3e03cdb5afdac2b352c216876",
+    "paired_comparisons.json": "9a63f4afbdf03e06375d66d95671d575a1261164f5bc357b12775840e9d6a435",
+    "pytest_receipt.json": "f931b3a885ae9cb34e22907da43ab2332918ccebffd2edbcf46e4dfe439720b6",
+    "receipt.json": "5d7441de031ea8369703018ff4f3684296ffbc5e2a46a30e8b4f848486c2373e",
+    "stage1_r4_operator.csv": "4c748cada8dc1095f32322b7234c82f427d1e99b85ca56949d353f778ea0b467",
+    "stage2_calibration.json": "bbdb10d66e9ecf5d6dac8b3a0e40a62f1434e1b859a2e5e94ada2b3e8aceaf2f",
+    "stage3_dev_matrix.csv": "a94a499de5a137e285c916c25ad3f196569c43443d950665dc2909d3b9cce738",
+    "stage4_ablations.csv": "4d357c21991a39533a80c46a4d76d7f4caa54003ffe042afab126599aa7806c6",
+    "summary.md": "b03f66f1ed5ee84a174d41f9f0cc3772e025d3d39e038001b5104661ebe1ce2e"
+  },
+  "gate2_recommendation": "no_go",
+  "gpu_release_verified": true,
+  "hard_cap_met": false,
+  "stages": {
+    "1": "operator_measurements_recovered_exit_134",
+    "2": "partial",
+    "3": "not_run",
+    "4": "not_run"
+  },
+  "status": "closed_partial"
+}

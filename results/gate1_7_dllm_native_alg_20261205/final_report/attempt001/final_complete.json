@@ -1,0 +1,35 @@
+{
+  "completed_utc": "2026-12-05T20:30:03.376151+00:00",
+  "files": {
+    "exploration_log.md": "75ea588c41598c8fa278393762e2076278f701d9b76900a510f63e72f806127c",
+    "gpu_release_verification.json": "beec2c6cb116e43f084d0f581447ed78169f88e134b20ca57be049bb7a8ff4ce",
+    "paired_comparisons.json": "350646e93b6b705a8213b48cd9a04c362c1726b2b3e30463806f0dfc695406e5",
+    "real_mask_latency_pareto.csv": "e334801b388f32903e4dbc8b3ba2613f45c6eba9b43b5156c42068fa0b7adc5b",
+    "receipt.json": "914bc10946105c7f95e21e94968e0a5f3c9bd29b8b2fc7673e39a6d3a13bc448",
+    "stage3_matrix.csv": "5c64ffa9b5abf06aefeb93850bd95acf2f1342ae1bad68b819107126baeed43c",
+    "summary.md": "7f830eb33a01b89fe59d5abe0c7465b991b559fdb503dfec837e11ed8860741d"
+  },
+  "frozen_winner_spec_sha256": "08346a73e058929692d25196d01c5bd84efaec6244216cd09fac61e4703d675f",
+  "gate2_reserves_accessed": false,
+  "git": "nothing committed",
+  "gpu_hours": 11.501150041666666,
+  "hard_cap_hours": 13.5,
+  "hard_cap_met": true,
+  "privacy_passed": true,
+  "release_status": "verified",
+  "released_utc": "2026-12-05T20:25:03.012292+00:00",
+  "stage_receipts": {
+    "stage0_hygiene/attempt001": "be76452c2bf04da081c053da662fab3ad54a8829db6a80aab37701095ac68b36",
+    "stage1_attribution_latency/attempt001": "894d5847d5f4908b040174678d6311a0f23a88c0057823b0cbdc8f258eee9460",
+    "stage2_exploration/attempt001": "1f06636f1e980d03f3ac882ca15b6ee768dc3f76d8874cc747b49dca8e074d6c",
+    "stage3_full_verify/attempt001": "59b95f658bc351132e8876fe6c3a2f9220efbd2b43cdb079d6eea048d88ddaed"
+  },
+  "status": "complete",
+  "study_artifacts": 5460,
+  "verdict": "REDESIGN",
+  "winners": {
+    "W1": "wave:frozen:2:none:rc2",
+    "W2": "budget:mass:2:estra_var:rc2"
+  },
+  "worker_cutoff_hours": 13.0
+}

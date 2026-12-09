@@ -1,0 +1,12 @@
+ablation,model,panel,point,expected_requests,status,reason,official_score_pct,N_per_C,latency_us
+no_bos0,llada22_mini,ruler4k,s97,130,not_run,Stage 3 never started and Stage 4 reservation window expired,,,
+no_bos0,diffusiongemma,graphwalks45k,b64,15,not_run,Stage 3 never started and Stage 4 reservation window expired,,,
+wave_cap_1_5b,llada22_mini,ruler4k,s97,130,not_run,Stage 3 never started and Stage 4 reservation window expired,,,
+wave_cap_2b,llada22_mini,ruler4k,s97,130,not_run,Stage 3 never started and Stage 4 reservation window expired,,,
+wave_cap_4b,llada22_mini,ruler4k,s97,130,not_run,Stage 3 never started and Stage 4 reservation window expired,,,
+wave_cap_unbounded,llada22_mini,ruler4k,s97,130,not_run,Stage 3 never started and Stage 4 reservation window expired,,,
+wave_cap_1_5b,llada22_mini,r4_operator,128k,,not_run,Stage 3 never started and Stage 4 reservation window expired,,,
+wave_cap_2b,llada22_mini,r4_operator,128k,,not_run,Stage 3 never started and Stage 4 reservation window expired,,,
+wave_cap_4b,llada22_mini,r4_operator,128k,,not_run,Stage 3 never started and Stage 4 reservation window expired,,,
+wave_cap_unbounded,llada22_mini,r4_operator,128k,,not_run,Stage 3 never started and Stage 4 reservation window expired,,,
+profile_e2e,diffusiongemma,graphwalks45k,one_exposed_graph,1,not_run,Stage 3 never started and Stage 4 reservation window expired,,,

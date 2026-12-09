@@ -1,0 +1,316 @@
+{
+  "status": "complete",
+  "decision": "no_go",
+  "head": "e182b410941418e837ff5a9f45c76954079f1a30",
+  "output_sha256": {
+    "filter1_estimator_metrics.csv": "46ed846a634c116aa713d14dd2acfc116ccbd146b2220444cfe1c26cb8756987",
+    "filter1_screener_metrics.csv": "a0d1f70436e08c78277f67ebbc62cc1d06fbf6160cd014f239e99c91a905e2c7",
+    "filter1_causal_flips.csv": "96783d13e7fc0531216b52d38f6f2a389afd221b28b1323d1ffbc4c7fe5a278b",
+    "filter1_trajectory_dev.csv": "3e8f0ef1647d53c206cfe76624a1d706ca2733b4d2a34020422de811eec334fa",
+    "filter2_r4_operator.csv": "0e3e915b32be32636d8fb7e0adac43876019a35a81003e9ccfbc4a51a16c9ac6",
+    "pytest_receipt.json": "e7ae0fde9d5ddc3278bce50aaf2084401257420148cfd20f730459653c58aca0",
+    "gpu_release_verification.json": "99ba4c962c18a4e3f66c26ac4992b828027379cfd36e878aa8b452c3db8ed051",
+    "coverage.json": "353dbcf08c97d0069ca233753d4a0ad5ce272454630b4994770b2b7e2a501087",
+    "summary.md": "76d465e23ee36ac92c106f793d889f621c8092647ae918ae44b77d3741ec39d4"
+  },
+  "source_sha256": {
+    "Global_Supervisor/GATE1_5_DIAGNOSTIC_HANDOFF.md": "6af4105445b43fdff33697ae06ab627eb1486c7eeee062486eec76110965db9b",
+    "Global_Supervisor/DECISION_LOG.md": "f2391c7f5c23b7e96a98d62212788e4b525e7571bea6c819686a7dcc4a6a3e89",
+    "experiments/gate1_5_tail_comp.py": "bd493f0717b0106d6d00b01947b6e04e9135c15e0be9b4e12d171233c9b1143b",
+    "experiments/gate1_bvsa_selectors.py": "da04cc1fe3b19b9733390af4980486e72499a19a5fcca508a663cd1c33b297e8",
+    "scripts/gpu_reservation.py": "01914a8b6d016924bb866561915d00b664f95841049a579f8e80823060a57532",
+    "scripts/ruler/llada4k.py": "8b880f6f704ded0a2b89cee6ad14ea15ae64f80d3479624cf2ee44710b782a48",
+    "experiments/gate0_diffusiongemma_runner.py": "f8b42e71ec1ef51b323e025cdffb10aead0bf721940d17db857cb69012243973",
+    "scripts/llada_value_compile_gate.py": "08be456f4daff49c2dc7c3f9abfde5838d78d9ba019c408e53aba836fec16cc4",
+    "filter1_state_causal/attempt003/llada.py": "53b4758dc2ba78bc610ed335362b276ef38f4d88c12946fba36e698eaae39df2",
+    "filter1_state_causal/attempt003/diffusiongemma.py": "001da3d9d5723295eee3f35554d3f0b08da3775e7852a965dbf26e7b04203af1",
+    "filter1_state_causal/attempt003/diagnostic.py": "7a026e1139bf2f2c03e681a022211e32a85ed4b79aae03067cd2ff519422551c",
+    "filter1_state_causal/attempt003/cohorts.py": "7748ab709ad1629800ffe98f0c5d568ff508fd277f7f8314c468f090a73f7972",
+    "filter1_state_causal/attempt003/gate.py": "9d28555b55fa4cdea489d48c0824796587cd83dc930c734f5ccd529312c0fbfb",
+    "filter1_state_causal/attempt003/diffusiongemma_bos.py": "08fc3aa76730ecb5b6652401125a5636d42e368ab3071211a3b8dae20c6ae172",
+    "filter1_state_causal/attempt003/tail.py": "5629a4de4058e4cd1dca8e6926f12f062dcb47ec96998e403dd6ced909e6f69a",
+    "filter1_state_causal/attempt003/test_live_math.py": "d0e15cc8a27c4ccab3d32d8af860066180472c0b99d7858233b063d45ee77ad7",
+    "filter2_operator_r4/attempt003/benchmark.py": "a4a69e3d139288cf2f7ea6df586b79b49c7c209708bf80b6d4fa757d9d0e7190",
+    "final_report/attempt003/verify_release.py": "9934e57735c3746bad82262845b6dbed4d0fc53b837cdb87302044699d136be7",
+    "final_report/attempt003/closeout.py": "e25f34752cb7b30326b231937d35cc21e8ce427db4105051993c1bca11c658f3"
+  },
+  "config_sha256": "869151a731081c7bcc9fe66b1cb5eeff86eaff497dee27b4924cee635c03ce6d",
+  "public_artifact_sha256": {
+    "filter1_state_causal/attempt003/llada.py": "53b4758dc2ba78bc610ed335362b276ef38f4d88c12946fba36e698eaae39df2",
+    "filter1_state_causal/attempt003/cohort_draft001.json": "e05992a14f645c9bc11fd8631f3896525280c27b59e2fcb63d87ad37d036da11",
+    "filter1_state_causal/attempt003/filter1_screener_metrics.csv": "a0d1f70436e08c78277f67ebbc62cc1d06fbf6160cd014f239e99c91a905e2c7",
+    "filter1_state_causal/attempt003/filter1_causal_flips.csv": "96783d13e7fc0531216b52d38f6f2a389afd221b28b1323d1ffbc4c7fe5a278b",
+    "filter1_state_causal/attempt003/filter1_estimator_metrics.csv": "46ed846a634c116aa713d14dd2acfc116ccbd146b2220444cfe1c26cb8756987",
+    "filter1_state_causal/attempt003/diffusiongemma.py": "001da3d9d5723295eee3f35554d3f0b08da3775e7852a965dbf26e7b04203af1",
+    "filter1_state_causal/attempt003/config.json": "869151a731081c7bcc9fe66b1cb5eeff86eaff497dee27b4924cee635c03ce6d",
+    "filter1_state_causal/attempt003/diagnostic.py": "7a026e1139bf2f2c03e681a022211e32a85ed4b79aae03067cd2ff519422551c",
+    "filter1_state_causal/attempt003/cohorts.py": "7748ab709ad1629800ffe98f0c5d568ff508fd277f7f8314c468f090a73f7972",
+    "filter1_state_causal/attempt003/gate.json": "aed2325d49b6a2e55c6de0b2ca7d22c2334dfb057b4ff9bc3f27cd10c34c070d",
+    "filter1_state_causal/attempt003/filter1_trajectory_dev.csv": "3e8f0ef1647d53c206cfe76624a1d706ca2733b4d2a34020422de811eec334fa",
+    "filter1_state_causal/attempt003/cohort_draft002.json": "049a29f4dd0411fe8cb83a1897f0f8e0f8d0582a02cabc6d7222fe8e386fc55c",
+    "filter1_state_causal/attempt003/gate.py": "9d28555b55fa4cdea489d48c0824796587cd83dc930c734f5ccd529312c0fbfb",
+    "filter1_state_causal/attempt003/diffusiongemma_bos.py": "08fc3aa76730ecb5b6652401125a5636d42e368ab3071211a3b8dae20c6ae172",
+    "filter1_state_causal/attempt003/tail.py": "5629a4de4058e4cd1dca8e6926f12f062dcb47ec96998e403dd6ced909e6f69a",
+    "filter1_state_causal/attempt003/test_live_math.py": "d0e15cc8a27c4ccab3d32d8af860066180472c0b99d7858233b063d45ee77ad7",
+    "filter1_state_causal/attempt003/llada_retry001/complete.json": "af01c72e36820c9e5aff5d655dc62f98b34821b502dcdebfd399b222df4758f7",
+    "filter1_state_causal/attempt003/diffusiongemma_retry002/gw-605_pure_prune_b.json": "a21addce13ba00011fe835c237c0197d5afd387762e7553798daa5dbee6119e2",
+    "filter1_state_causal/attempt003/diffusiongemma_retry002/gw-639_static_tail_exact.json": "15901decdee2822913b22955238ae60ce511e0c1f867e34887d60f8765637295",
+    "filter1_state_causal/attempt003/diffusiongemma_retry002/gw-605_drift_tail_exact.json": "5a75eeabd7b18d4a13f35e814c5c946f026a91f60ac2efe8c2a890ce81bbdc67",
+    "filter1_state_causal/attempt003/diffusiongemma_retry002/gw-611_dense.json": "8e3231bac0179f8a40f7271ac09af3ab54a1b677b8933b6752ddf8e8cce32114",
+    "filter1_state_causal/attempt003/diffusiongemma_retry002/gw-605_exact_mass_2b.json": "b9c24e68dc5c6044a92541cdc469821f1e89734fa27b4db63e109f2ff00d345b",
+    "filter1_state_causal/attempt003/diffusiongemma_retry002/runtime.json": "6a47aeca321f4e9db69a85014d91846ed539584de0c183809bcfea72f430b985",
+    "filter1_state_causal/attempt003/diffusiongemma_retry002/gw-639_drift_tail_exact.json": "21d5e7e6ae6e3accdd5cd2ee422796624f0bfa753af9eea937e5357ce242aae0",
+    "filter1_state_causal/attempt003/diffusiongemma_retry002/gw-611_exact_mass_2b.json": "025fbb113cd238e73df24edb01d0d3c74c0dd813c27c045ed52184cf89efaece",
+    "filter1_state_causal/attempt003/diffusiongemma_retry002/gw-639_dense.json": "d4a7c7c2cd064b9fc6e6d29907293a5051945ed4bec69b28db3ec5c4b50f5915",
+    "filter1_state_causal/attempt003/diffusiongemma_retry002/gw-605_dense.json": "4035ef421f7aa0780f74f9211fb5cf7c45c778006ead220c31740bcf7b7e4e72",
+    "filter1_state_causal/attempt003/diffusiongemma_retry002/gw-639_exact_mass_2b.json": "ba5dca4c373439ff6995f729669a09b08c75a3eafbe296cb5a8b2d2c3858506e",
+    "filter1_state_causal/attempt003/diffusiongemma_retry002/gw-611_static_tail_exact.json": "fa3b4eb0ca17f9435a099073262c229817f26e73fec9a5621ab2e715eecea207",
+    "filter1_state_causal/attempt003/diffusiongemma_retry002/gw-605_static_tail_exact.json": "24a64ff0e0b937801492dce7d0612d40151f9b34c6cd408730074c625d52b1a6",
+    "filter1_state_causal/attempt003/diffusiongemma_retry002/gw-611_pure_prune_b.json": "6e051fc87385af0ab7d8f0d54ce712cedcf00e90277739f4b95d9e2a81b754f7",
+    "filter1_state_causal/attempt003/diffusiongemma_retry002/complete.json": "e5cb2c2257c1b845187d0df8dfb27fe997848aff49818884fbe50eaeb0d12d6e",
+    "filter1_state_causal/attempt003/diffusiongemma_retry002/gw-611_drift_tail_exact.json": "f27e9e742f9effcc8b57c45b390cb5518b6f04bc4103add98710ca0ae32d773f",
+    "filter1_state_causal/attempt003/diffusiongemma_retry002/gw-639_pure_prune_b.json": "4c32c00b968aa55f1e43d109611bb8b2545e04681f7e547785d5d9b90b3d543d",
+    "filter1_state_causal/attempt003/diffusiongemma_retry001/runtime.json": "6a47aeca321f4e9db69a85014d91846ed539584de0c183809bcfea72f430b985",
+    "filter1_state_causal/attempt003/diffusiongemma_bos/gw-611_dense.json": "8e3231bac0179f8a40f7271ac09af3ab54a1b677b8933b6752ddf8e8cce32114",
+    "filter1_state_causal/attempt003/diffusiongemma_bos/gw-639_drift_tail_meankey_bos0.json": "aee19e126923d5d5b97012b887606c8cf94e681630f19f11caa4eec832280031",
+    "filter1_state_causal/attempt003/diffusiongemma_bos/runtime.json": "6a47aeca321f4e9db69a85014d91846ed539584de0c183809bcfea72f430b985",
+    "filter1_state_causal/attempt003/diffusiongemma_bos/gw-639_dense.json": "d4a7c7c2cd064b9fc6e6d29907293a5051945ed4bec69b28db3ec5c4b50f5915",
+    "filter1_state_causal/attempt003/diffusiongemma_bos/gw-611_drift_tail_meankey_bos0.json": "ef0444dccca19437d056481aed6b7adfdde7e51dd6ecf8913fadd1abe4419739",
+    "filter1_state_causal/attempt003/diffusiongemma_bos/gw-605_dense.json": "4035ef421f7aa0780f74f9211fb5cf7c45c778006ead220c31740bcf7b7e4e72",
+    "filter1_state_causal/attempt003/diffusiongemma_bos/gw-605_drift_tail_meankey_bos0.json": "275388e541aa4c0c4f0f072b2f4a4b3d326783a134e3cbdb764e98fab370e92b",
+    "filter1_state_causal/attempt003/diffusiongemma_bos/complete.json": "e5cb2c2257c1b845187d0df8dfb27fe997848aff49818884fbe50eaeb0d12d6e",
+    "filter2_operator_r4/attempt003/benchmark.py": "a4a69e3d139288cf2f7ea6df586b79b49c7c209708bf80b6d4fa757d9d0e7190",
+    "filter2_operator_r4/attempt003/filter2_r4_operator.csv": "0e3e915b32be32636d8fb7e0adac43876019a35a81003e9ccfbc4a51a16c9ac6",
+    "filter2_operator_r4/attempt003/filter2_samples.csv": "f2f1dc2fc4c645c70620e1f24f4ea0a341d8d079976523a76234f00dfc75cb96",
+    "filter2_operator_r4/attempt003/receipt.json": "7ed03183ee61591ef868660d6139cd5a044ce23e03ecc6db6abebac746531793",
+    "reservation/attempt003/lease.json": "72af94dd69258dbdfdb6792831e438276b02dc8fac48416cf9bb30a0398162c9",
+    "reservation/attempt003/release_requested.json": "d6b6c53fe4703b4281d855d83e73a12e0453513b0469991fe941e67f80a8f74e",
+    "reservation/attempt003/released.json": "ecb645e0dd7876693ef8693a977b25fe5240b4b546a5fd22e26e3fdbbe65d16c"
+  },
+  "live_filter1_results": {
+    "llada22_mini": {
+      "projected_baseline": 15.084482969413733,
+      "plain_flip_rate": 0.12792687726886884,
+      "tail": {
+        "static_tail_exact": {
+          "projected_ratio_vs_prune": 1.0260967366251568,
+          "flip_rate": 0.20443111897584856,
+          "advance": false
+        },
+        "drift_tail_exact": {
+          "projected_ratio_vs_prune": 0.9074785813594133,
+          "flip_rate": 0.20172841627314586,
+          "advance": false
+        },
+        "static_tail_meankey": {
+          "projected_ratio_vs_prune": 0.9363658767303219,
+          "flip_rate": null,
+          "advance": false
+        },
+        "drift_tail_meankey": {
+          "projected_ratio_vs_prune": 0.921477387248906,
+          "flip_rate": null,
+          "advance": false
+        },
+        "drift_tail_meankey_bos0": {
+          "projected_ratio_vs_prune": 0.8151726763835943,
+          "flip_rate": 0.13305716198816964,
+          "advance": false
+        }
+      },
+      "drift": {
+        "exact": {
+          "static_proj": 19.704316993246294,
+          "drift_proj": 15.867668146042163,
+          "static_mass": 0.14269317908089524,
+          "drift_mass": 0.07458334216296603,
+          "advance": true
+        },
+        "meankey": {
+          "static_proj": 15.97083716846134,
+          "drift_proj": 15.490997305774515,
+          "static_mass": 0.1645345273292345,
+          "drift_mass": 0.1576521364377056,
+          "advance": true
+        }
+      },
+      "screeners": {
+        "meankey_plain": {
+          "tail_arm": "drift_tail_meankey_bos0",
+          "projected_ratio_vs_exact": 1.3864227839406615,
+          "worst_item_projected_ratio": 1.6736507169142036,
+          "minimum_item_recall": 0.30625,
+          "within_threshold": false
+        },
+        "meankey_radius": {
+          "tail_arm": "drift_tail_meankey_bos0",
+          "projected_ratio_vs_exact": 1.1579009676846692,
+          "worst_item_projected_ratio": 1.4633147334149743,
+          "minimum_item_recall": 0.6489583333333333,
+          "within_threshold": true
+        },
+        "key_minmax_envelope": {
+          "tail_arm": "drift_tail_meankey_bos0",
+          "projected_ratio_vs_exact": 1.1723948807983569,
+          "worst_item_projected_ratio": 1.4936692778822858,
+          "minimum_item_recall": 0.621875,
+          "within_threshold": true
+        },
+        "key_minmax_envelope_bos0": {
+          "tail_arm": "drift_tail_meankey_bos0",
+          "projected_ratio_vs_exact": 1.1838442350891967,
+          "worst_item_projected_ratio": 1.533500836990333,
+          "minimum_item_recall": 0.5375,
+          "within_threshold": true
+        }
+      },
+      "estimator_items": 10,
+      "causal_items": 10,
+      "trajectory_items": 10
+    },
+    "diffusiongemma": {
+      "projected_baseline": 19.982320812013416,
+      "plain_flip_rate": 0.021918402777777776,
+      "tail": {
+        "static_tail_exact": {
+          "projected_ratio_vs_prune": 0.8393858099511328,
+          "flip_rate": 0.1052517361111111,
+          "advance": false
+        },
+        "drift_tail_exact": {
+          "projected_ratio_vs_prune": 0.779840178026211,
+          "flip_rate": 0.023871527777777776,
+          "advance": false
+        },
+        "static_tail_meankey": {
+          "projected_ratio_vs_prune": 0.7564479813575409,
+          "flip_rate": null,
+          "advance": false
+        },
+        "drift_tail_meankey": {
+          "projected_ratio_vs_prune": 0.7103204027761877,
+          "flip_rate": null,
+          "advance": false
+        },
+        "drift_tail_meankey_bos0": {
+          "projected_ratio_vs_prune": 0.7101192882710768,
+          "flip_rate": 0.015842013888888888,
+          "advance": true
+        }
+      },
+      "drift": {
+        "exact": {
+          "static_proj": 17.509105926089816,
+          "drift_proj": 15.922626032652678,
+          "static_mass": 0.14421089105308055,
+          "drift_mass": 0.10822201187687892,
+          "advance": true
+        },
+        "meankey": {
+          "static_proj": 15.998263608084786,
+          "drift_proj": 14.769282176759509,
+          "static_mass": 0.22775408366212138,
+          "drift_mass": 0.2337659532825152,
+          "advance": false
+        }
+      },
+      "screeners": {
+        "meankey_plain": {
+          "tail_arm": "drift_tail_meankey_bos0",
+          "projected_ratio_vs_exact": 1.2200349466247258,
+          "worst_item_projected_ratio": 1.2338783177839088,
+          "minimum_item_recall": 0.5846028645833333,
+          "within_threshold": false
+        },
+        "meankey_radius": {
+          "tail_arm": "drift_tail_meankey_bos0",
+          "projected_ratio_vs_exact": 1.448578728711549,
+          "worst_item_projected_ratio": 1.45968901225615,
+          "minimum_item_recall": 0.3302408854166667,
+          "within_threshold": false
+        },
+        "key_minmax_envelope": {
+          "tail_arm": "drift_tail_meankey_bos0",
+          "projected_ratio_vs_exact": 1.2086104984012973,
+          "worst_item_projected_ratio": 1.2259301067541815,
+          "minimum_item_recall": 0.45143229166666665,
+          "within_threshold": false
+        },
+        "key_minmax_envelope_bos0": {
+          "tail_arm": "drift_tail_meankey_bos0",
+          "projected_ratio_vs_exact": 1.2242219963187448,
+          "worst_item_projected_ratio": 1.240632149003371,
+          "minimum_item_recall": 0.45123697916666666,
+          "within_threshold": false
+        }
+      },
+      "estimator_items": 3,
+      "causal_items": 3,
+      "trajectory_items": 3
+    }
+  },
+  "coverage": {
+    "llada22_mini": {
+      "items": 10,
+      "measured_items": 10,
+      "measured_windows": 20,
+      "full_windows": 10,
+      "short_windows": 10,
+      "planned_windows": 20,
+      "causal_rows": 150,
+      "causal_t3_rows": 50,
+      "actual_states": 848,
+      "dense_archived_exact": 10,
+      "dense_current": 10,
+      "trajectory_arms": {
+        "dense": 10,
+        "drift_tail_exact": 10,
+        "drift_tail_meankey_bos0": 10,
+        "exact_mass_2b": 10,
+        "pure_prune_b": 10,
+        "static_tail_exact": 10
+      }
+    },
+    "diffusiongemma": {
+      "items": 3,
+      "measured_items": 3,
+      "measured_windows": 9,
+      "full_windows": 9,
+      "short_windows": 0,
+      "planned_windows": 9,
+      "causal_rows": 90,
+      "causal_t3_rows": 45,
+      "actual_states": 180,
+      "dense_archived_exact": 3,
+      "dense_current": 3,
+      "trajectory_arms": {
+        "dense": 3,
+        "drift_tail_exact": 3,
+        "drift_tail_meankey_bos0": 3,
+        "exact_mass_2b": 3,
+        "pure_prune_b": 3,
+        "static_tail_exact": 3
+      }
+    }
+  },
+  "gpu_released": true,
+  "gpu_seconds": 2238.8892738819122,
+  "unseen_requests": 0,
+  "privacy": {
+    "private_directory_modes": {
+      "filter1_state_causal/attempt003/private": "0o700",
+      "filter1_state_causal/attempt003/llada_retry001/private": "0o700",
+      "filter1_state_causal/attempt003/diffusiongemma_retry002/private": "0o700",
+      "filter1_state_causal/attempt003/diffusiongemma/private": "0o700",
+      "filter1_state_causal/attempt003/diffusiongemma_retry001/private": "0o700",
+      "filter1_state_causal/attempt003/llada/private": "0o700",
+      "filter1_state_causal/attempt003/diffusiongemma_bos/private": "0o700",
+      "filter2_operator_r4/attempt003/private": "0o700",
+      "reservation/attempt003/private": "0o700"
+    },
+    "forbidden_public_field_count": 0
+  },
+  "stage0_repeated": false,
+  "timed_captures": 0,
+  "timed_compiles": 0
+}

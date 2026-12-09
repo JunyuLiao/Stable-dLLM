@@ -1,0 +1,156 @@
+{
+  "comparisons": {
+    "primary": [
+      "W - wave_static_bos0 (Wave-JTC)",
+      "W - exact_mass_b",
+      "W - exact_mass_2b",
+      "W - allkept_fa4/dense_full"
+    ],
+    "statistics": "paired stratified bootstrap, 10,000 draws, seed 1729; RULER strata = task; nonsignificance is not noninferiority"
+  },
+  "environment": {
+    "dg_flags": {
+      "FA4_LOCAL_FIX": 1,
+      "FIX_51994": 1
+    },
+    "python": "/home/exouser/miniconda3/envs/ljy_dlm/bin/python",
+    "pythonpath": "/home/exouser/dyh/v31_env_20261005/lib/python3.12/site-packages:/home/exouser/ljy/dlm"
+  },
+  "frozen_utc": "2026-12-05T16:04:44.243599+00:00",
+  "latency": {
+    "arms": [
+      "dense split-KV",
+      "exact_mass_b",
+      "exact_mass_b_lat",
+      "exact_mass_2b",
+      "wave_qk_bos0",
+      "wave_static_bos0_v2",
+      "budget:a0:2:estra_var",
+      "W1",
+      "W2"
+    ],
+    "dense": "best of FA4 native num_splits {1,2,4,8,16} and exact split-KV fold {2,4,8,16,32} (LLaDA); FA4 paged num_splits (DG)",
+    "pareto": "real recorded masks of each arm, r=4 cycles with CUDA graphs, randomized interleaved rounds; amortized per-call cost = call + refresh_fraction x refresh, refresh fraction from each arm's audit"
+  },
+  "lease_started_utc": "2026-12-05T08:54:58Z",
+  "matrix": [
+    {
+      "model": "llada22_mini",
+      "n": 130,
+      "panel": "ruler4k",
+      "target": 95
+    },
+    {
+      "model": "llada22_mini",
+      "n": 130,
+      "panel": "ruler4k",
+      "target": 97
+    },
+    {
+      "model": "llada22_mini",
+      "n": 164,
+      "note": "zero transductive fitting for W2; W1 uses the frozen (transductive) HE epsilon",
+      "panel": "humaneval",
+      "target": 50
+    },
+    {
+      "model": "llada22_mini",
+      "n": 26,
+      "panel": "ruler32k",
+      "target": 95
+    },
+    {
+      "model": "llada22_mini",
+      "n": 26,
+      "panel": "ruler32k",
+      "target": 97
+    },
+    {
+      "model": "diffusiongemma",
+      "n": 15,
+      "panel": "graphwalks45k",
+      "point": 64
+    },
+    {
+      "model": "diffusiongemma",
+      "n": 15,
+      "panel": "graphwalks45k",
+      "point": 256
+    },
+    {
+      "model": "diffusiongemma",
+      "n": 164,
+      "panel": "humaneval",
+      "point": 50
+    }
+  ],
+  "mode": "full: audit pass + warm-up + clean timed replay; Gate() counters must show 0 timed captures/compiles",
+  "references": {
+    "dg": "archived dense_full / Exact Mass @B/@2B / frozen Wave-JTC (frozen kernels; DG implementation-noise floor ~\u00b120 pp at n=15) plus Gate 1.7 v2 Wave-JTC/QK on GW-45K B=64",
+    "llada": "archived cells via Gate 1.6B closeout loaders (all-kept FA4, Exact Mass @B/@2B, frozen Wave-JTC); bit-reproduced in Gate 1.7 (EM@2B 130/130, Wave-JTC v2 130/130)"
+  },
+  "selection_evidence": {
+    "killed": [
+      "budget:a2 (16.18 at 97%)",
+      "mean-row aggregation (39.23 at 97%)",
+      "budget:a1 (62.50)",
+      "exact_lse tail",
+      "B1 committed-row masking (refuted by diagnostic)"
+    ],
+    "pre_registered_risk": "ESTRA tail collapsed on DG GW-45K B=64 in Stage 1 with Wave selection (13.67 vs 47.80); W2 may fail on DG.",
+    "ruler32k_95": {
+      "budget:mass:2:estra_var (no rc2)": 89.87,
+      "wave:frozen:2:none:rc2": 89.87,
+      "wave_static_bos0_v2": 87.95
+    },
+    "ruler4k_97": {
+      "capmass2b_estra_rc2": 73.58,
+      "exact_mass_2b": 72.47,
+      "exact_mass_b": 44.64,
+      "wave_qk_bos0_rc2": 73.14,
+      "wave_static_bos0_v2": 67.29
+    },
+    "source": "stage2_exploration/attempt001 screen audits + stage1 (exposed dev cohorts, screening passes)"
+  },
+  "sources_sha256": {
+    "experiments/gate1_7_analysis.py": "61bf15996b1cab41d9b227c07874844f34bb495434ccd0ce53fb4a78c1d45b95",
+    "experiments/gate1_7_dg_runner.py": "1377d5556c49a8af502633a9ce24696f456d86782f6fdd23fece6c7d88e15157",
+    "experiments/gate1_7_dllm_kernels.py": "3da84f6ab195748f5cda2538278ac0c340aa902a4e0dbcf2b0268bd814069d4c",
+    "experiments/gate1_7_latency.py": "88194bf9d69fc45524ebaeb5f956fd9417ba44530b415eec1b1467dd927126d1",
+    "experiments/gate1_7_llada_runner.py": "14bdfb22825b3c7c4d0c528862a15223a8cd9324e6a955084efca03114b3d5ca",
+    "experiments/gate1_7_parity_probe.py": "4c73e52dd628153da2faae280aa4e37ecac9002f57f843ff970fa6830aa8ccfb",
+    "experiments/gate1_7_policy.py": "5ef24b088f4ad1e8a0453c7a3769df65147230b4b34fc95acfde9de2f1320185",
+    "experiments/gate1_7_receipts.py": "6d7000a967005d27245c807749785d03a21d695985f4f7dc00f0b1566bf464cc",
+    "experiments/gate1_7_split_dense.py": "8832209b5ebf3875f90507b79d0061b9d1bd74d7dc2de8a8165fe804925de479",
+    "experiments/gate1_7_split_probe.py": "73e6e839bc51570d26cc2515d8d8dc5a2df6d8aa9d379fea9ac6b74cb28a31f5",
+    "tests/test_gate1_7_kernels.py": "c96cca4c9c2ca632f54440595201d69bf8c52641977759561411ad11927e4a09",
+    "tests/test_gate1_7_policy.py": "45a39aca358b8d84625f58310d68679063f1abdc28755eda31e4ba9913a283bd"
+  },
+  "status": "frozen",
+  "winners": [
+    {
+      "arm": "wave:frozen:2:none:rc2",
+      "calibration": "frozen Gate 1.6 epsilon table (LLaDA HumanEval epsilon skip-locked on a HumanEval subset: transductive, disclosed)",
+      "definition": "Gate 1.6 Wave selection (worst-row cumulative mass, frozen per-panel epsilon, cap min(opt, max(3, ceil(2B)))) on exact discovery log-mass; no tail; exact BOS-0 fold; refresh at canvas calls 1, 5, 9, ... plus a commit-synchronized refresh at call 2 (Idea B3).",
+      "knobs": {
+        "refresh_at": [
+          2
+        ]
+      },
+      "name": "wave_qk_bos0_rc2"
+    },
+    {
+      "arm": "budget:mass:2:estra_var:rc2",
+      "calibration": "none (B from the target skip only)",
+      "definition": "Zero-calibration capped exact budget (Idea C1): global top-(U*B) (unit, tile) pairs by exact discovery mass with per-unit cap max(3, ceil(2B)); exact skip equal to Exact Mass @B; ESTRA variance-corrected tail a + 0.5 s^2 q^T diag(Var k) q clamped <= exact log-mass; exact BOS-0 fold; refresh at calls 1, 5, 9, ... plus call 2.",
+      "knobs": {
+        "refresh_at": [
+          2
+        ],
+        "tail": "estra_var"
+      },
+      "name": "capmass2b_estra_rc2"
+    }
+  ],
+  "worker_cutoff_utc": "2026-12-05T21:54:58Z"
+}

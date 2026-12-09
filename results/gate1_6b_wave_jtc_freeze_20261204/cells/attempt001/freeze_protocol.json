@@ -1,0 +1,82 @@
+{
+  "cache_note": "Performance caches only. Timed clean replays still require zero captures and compiles.",
+  "caches_seeded_from": [
+    "results/gate1_6_wave_jdtc_20261203/reservation/attempt002/private/{triton,hf_modules}",
+    "results/gate1_6_wave_jdtc_20261203/stage3_exposed_dev/attempt002/private/{triton,vllm,inductor,hf_modules,cuda}"
+  ],
+  "diagnostic_graph": "gw-605 (gw-611 excluded: wave_jdtc also scored 100% there)",
+  "frozen_spec_sha256": "0b439897ca79c1e5f6740434537d25e96ad33680ee1ac248dc1de5fc14d854a1",
+  "gate2_reserves_accessed": false,
+  "git_head": "e182b410941418e837ff5a9f45c76954079f1a30",
+  "hard_cap_gpu_hours": 2.2,
+  "method": "wave_static_bos0 (Wave-JTC): wave-clipped support + static Jensen tail + exact zero-copy BOS-0, drift=False, refresh 4",
+  "pytest_cpu": {
+    "log_sha256": "a6875cf491cc53ae2a3634e90010ff4d4997992a3bc2d12129244435224992c3",
+    "summary": "16 passed, 36 skipped in 1.53s"
+  },
+  "source_sha256": {
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/stage2_calibration/attempt002/calibrate_graphwalks.py": "257901a4591fbd2b808c39a7a6dc4d44f3f026ed61cd9394b6f8ea17bdb0fdd7",
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/stage2_calibration/attempt002/continue_graphwalks.py": "b3d703e9db9d25133e772c870b615247a16d62609f996e54c70c19a58cf31f4e",
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/stage2_calibration/attempt002/wave_llada.py": "a40ad3e10e51a27bb5fd567868cf61d369e1cd0f898ecffa0ae2f9c45406f5a6",
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/stage3_exposed_dev/attempt002/campaign.py": "9ab5f2c5586158226da0dd156defd9e1251e503fbe84d9fa5c1d4ecf7405f89d",
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/stage3_exposed_dev/attempt002/wave_dg.py": "1857b761d9a64a540e24331526b00b18d4b9c587313189b6d9c98a1c9d9ac81b",
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/stage4_ablations_profile/attempt002/no_bos.py": "a3f7bbb318b677957db7271dc5e16c20429722853f1274e63e9ba2ade53ad302",
+    "/home/exouser/ljy/dlm/results/gate1_6_wave_jdtc_20261203/stage4_ablations_profile/attempt002/real_masks.py": "0f9326370adb76a2d320b1a3acef6ba5ad5ef1f23fa34aa79a8860c411206ec9",
+    "Global_Supervisor/GATE1_6B_FREEZE_HANDOFF.md": "91601a10d5897a642169051fa1ed96a8f7976a9a6a2e20b79e85322b38f45f21",
+    "experiments/gate1_5b_jdtc_kernels.py": "2fd164e654f97af956e655bec6c01af27b2c98107766f8b4d4a96f526e04c57c",
+    "experiments/gate1_6_dg_gqa_discovery.py": "283e54cae6a9ddcaec68406e609665016a5f7a64b853fd96705b892c3a545be1",
+    "experiments/gate1_6_wave_selector.py": "4d3898ea53a0d4a9d8c89139ea218aec9e42f5167b7576a50ea975da4b76dd41",
+    "experiments/gate1_6b_freeze.py": "3837b3b342136e78c8cd3bf252116ef1ff5de58789f191325b4258d12e736cd9",
+    "results/gate1_6_wave_jdtc_20261203/stage2_calibration/attempt002/frozen_wave_jdtc_spec.json": "0b439897ca79c1e5f6740434537d25e96ad33680ee1ac248dc1de5fc14d854a1",
+    "results/gate1_6b_wave_jtc_freeze_20261204/cells/attempt001/controller.py": "9aa97421d77aacacd0c531ca54ab82e2007de51c2437130018ad94775cdb1e57",
+    "results/gate1_6b_wave_jtc_freeze_20261204/cells/attempt001/freeze_common.py": "07ff929767beacb4ded9b28566f0618f82c39c71cb9d9d93c9e4a5345952d7ad",
+    "results/gate1_6b_wave_jtc_freeze_20261204/cells/attempt001/freeze_dg.py": "8a6dcedd22dc59d71f5412274d288511164dbd60ecd208447b1df43e55958ee8",
+    "results/gate1_6b_wave_jtc_freeze_20261204/cells/attempt001/freeze_llada.py": "09cf2969b8b0efdb965c14792012c8b0e9255c501d36d80b083476131b0fedb2",
+    "results/gate1_6b_wave_jtc_freeze_20261204/cells/attempt001/he_skip_lock_protocol.json": "e8ffa681ea10084576a56925013d52a6bb0657c07655352dc48a00d3af12c227",
+    "results/gate1_6b_wave_jtc_freeze_20261204/cells/attempt001/wave_jtc_dg.diff": "d0345a0949149c72d7eda7ebd2cd110491bbe8071cf6f30914fd475035a10f40",
+    "results/gate1_6b_wave_jtc_freeze_20261204/cells/attempt001/wave_jtc_dg.py": "609b986c26fce40c072b84af6f10b894c1ac2c5c3c226443c09ebc8c66494e0c",
+    "scripts/gpu_reservation.py": "01914a8b6d016924bb866561915d00b664f95841049a579f8e80823060a57532",
+    "tests/test_gate1_6b_freeze.py": "dc3523bd6dbbbe3fde6e1253822cf06049f9d3f80e2383f7aa7fe2a3a2209a87"
+  },
+  "status": "frozen_before_lease",
+  "steps": [
+    {
+      "estimate_minutes": 9.5,
+      "label": "llada_ruler32k_95_wave_static_bos0"
+    },
+    {
+      "estimate_minutes": 9.5,
+      "label": "llada_ruler32k_97_wave_static_bos0"
+    },
+    {
+      "estimate_minutes": 25.0,
+      "label": "dg_graphwalks45k_256_wave_static_bos0"
+    },
+    {
+      "estimate_minutes": 8.0,
+      "label": "llada_humaneval_skip_lock"
+    },
+    {
+      "estimate_minutes": 25.5,
+      "label": "llada_humaneval_50_wave_static_bos0"
+    },
+    {
+      "estimate_minutes": 10.5,
+      "label": "llada_ruler4k_95_wave_static_bos0"
+    },
+    {
+      "estimate_minutes": 4.5,
+      "label": "dg_graphwalks45k_64_drift_diag_gw605"
+    },
+    {
+      "estimate_minutes": 20.5,
+      "label": "dg_graphwalks45k_64_wave_static_no_bos0"
+    },
+    {
+      "estimate_minutes": 12.5,
+      "label": "llada_ruler4k_97_wave_static_no_bos0"
+    }
+  ],
+  "stop_lease_hours": 2.15,
+  "study": "gate1_6b_wave_jtc_freeze_20261204"
+}

@@ -1,0 +1,201 @@
+{
+  "branch": "none",
+  "branch_a": {
+    "dg_128k_note": "no DG coarse kernel was built: LLaDA already fails the refresh bound",
+    "needle_ok_by_pool": {
+      "x4": false,
+      "x8": true
+    },
+    "recall_mass_ok": true,
+    "refresh_ok": false,
+    "refresh_ratio": {
+      "llada_128k_b1": 1.9375437974974634,
+      "llada_128k_b8": 1.0687554646635327,
+      "llada_32k_b1": 1.8742785087847715,
+      "llada_32k_b8": 1.1483231015384028
+    },
+    "relaxed_ok": false
+  },
+  "branch_b": {
+    "dense_summary_ratio": {
+      "llada_128k_b1": 2.545624605882043,
+      "llada_128k_b8": 3.0643851584063033,
+      "llada_32k_b1": 1.9738496343313376,
+      "llada_32k_b8": 2.8396885199013444
+    },
+    "note": "Triton split-KV dense-with-summary probe; the same kernel without the summary store is also slower than SplitDenseFused, so B would need an FA4-integrated variant",
+    "ok": false
+  },
+  "definitions": "(stated before reading the latency results; the recall screen had been read):\nretained mass = pool-restricted R1 retained mass / full-discovery R1 retained mass (mean over events,\n``mass_ratio_r1_of_means`` of the A5 pool screen at the stated pool multiple); needle recall = coverage of the\nexact top-B (Exact Mass) set by the coarse pool on needle tasks (``em_pool_coverage``, needle scope; DG has no\nneedle scope and uses all events); refresh = the full A5 chain (coarse + top-M + pool discovery + R1 select +\npack) / ``SplitDenseFused`` (paired round medians).",
+  "dg_latency": {
+    "dg_128k": {
+      "disc_exact": {
+        "ci_hi": 0.44573377734267394,
+        "ci_lo": 0.4284918175128709,
+        "ratio": 0.4398470810963622
+      },
+      "pooldisc_x4": {
+        "ci_hi": 0.05907759183641399,
+        "ci_lo": 0.05643173910358357,
+        "ratio": 0.058068393498395335
+      },
+      "pooldisc_x8": {
+        "ci_hi": 0.1195040604590481,
+        "ci_lo": 0.11448859166610126,
+        "ratio": 0.11760109470611714
+      }
+    },
+    "dg_45k": {
+      "disc_exact": {
+        "ci_hi": 0.44613514674959975,
+        "ci_lo": 0.43583925874154317,
+        "ratio": 0.44268665060191953
+      },
+      "pooldisc_x4": {
+        "ci_hi": 0.1659372331547802,
+        "ci_lo": 0.16207749205273103,
+        "ratio": 0.1645166642410578
+      },
+      "pooldisc_x8": {
+        "ci_hi": 0.3371104616652497,
+        "ci_lo": 0.3302178560394598,
+        "ratio": 0.3344738253433726
+      }
+    }
+  },
+  "fallback": "Neither branch passes. Higher headroom: Direction A's chain is made of Triton components that can be tuned (coarse read at ~1/3 of HBM bandwidth), while Direction B needs FA4 surgery. Stage 2 keeps the residual-mass rule on exact discovery as the primary arm and screens the A5 sub-linear discovery (Sub-EM / R1-sub) for the same-discovery comparisons; the latency verdict is expected to be NO-GO.",
+  "latency": {
+    "llada_128k_b1": {
+      "a5_a1_x4_r1": 2.557208973476629,
+      "a5_a1_x8_r1": 2.887990429847392,
+      "a5_best_any": 1.9375437974974634,
+      "coarse_choice": [
+        16,
+        1,
+        4,
+        3
+      ],
+      "dense_us": 118.91840100288391,
+      "dirB_dense_summary": 2.545624605882043,
+      "dirB_refresh_r1": 3.5761798151760016,
+      "exact_em_g18": 1.3095904471295632,
+      "exact_r1": 1.8420563939095984,
+      "source": "results/gate1_9_sublinear_rmass_20261206/stage1_discovery/attempt001/latency_v2_retry001/state_llada_128k_b1.json"
+    },
+    "llada_128k_b4": {
+      "a5_a1_x4_r1": 1.831240164339169,
+      "a5_a1_x8_r1": 2.1572091593117326,
+      "a5_best_any": 1.39773572874351,
+      "coarse_choice": [
+        8,
+        1
+      ],
+      "dense_us": 369.70880031585693,
+      "dirB_dense_summary": 2.9438476024993308,
+      "dirB_refresh_r1": 3.75062745413905,
+      "exact_em_g18": 1.1623331988324281,
+      "exact_r1": 1.7833538008156598,
+      "source": "results/gate1_9_sublinear_rmass_20261206/stage1_discovery/attempt001/latency/state_llada_128k_b4.json"
+    },
+    "llada_128k_b8": {
+      "a5_a1_x4_r1": 1.2415022934542888,
+      "a5_a1_x8_r1": 1.5304296411829594,
+      "a5_best_any": 1.0687554646635327,
+      "coarse_choice": [
+        16,
+        1,
+        4,
+        3
+      ],
+      "dense_us": 702.9200077056885,
+      "dirB_dense_summary": 3.0643851584063033,
+      "dirB_refresh_r1": 3.239861122162827,
+      "exact_em_g18": 1.1126523703708378,
+      "exact_r1": 1.1507130205129112,
+      "source": "results/gate1_9_sublinear_rmass_20261206/stage1_discovery/attempt001/latency_v2_retry001/state_llada_128k_b8.json"
+    },
+    "llada_32k_b1": {
+      "a5_a1_x4_r1": 2.1720568691459192,
+      "a5_a1_x8_r1": 2.4128591164762834,
+      "a5_best_any": 1.8742785087847715,
+      "coarse_choice": [
+        8,
+        1,
+        4,
+        3
+      ],
+      "dense_us": 49.62079972028732,
+      "dirB_dense_summary": 1.9738496343313376,
+      "dirB_refresh_r1": 2.9086512579371355,
+      "exact_em_g18": 0.7838970953564351,
+      "exact_r1": 1.4470383518536287,
+      "source": "results/gate1_9_sublinear_rmass_20261206/stage1_discovery/attempt001/latency_v2_retry001/state_llada_32k_b1.json"
+    },
+    "llada_32k_b4": {
+      "a5_a1_x4_r1": 1.491832148253411,
+      "a5_a1_x8_r1": 1.7636154631246899,
+      "a5_best_any": 1.3098951761358317,
+      "coarse_choice": [
+        16,
+        1
+      ],
+      "dense_us": 112.636798620224,
+      "dirB_dense_summary": 2.557089712037988,
+      "dirB_refresh_r1": 3.0071450876179844,
+      "exact_em_g18": 0.9912355821479226,
+      "exact_r1": 1.3128640099688216,
+      "source": "results/gate1_9_sublinear_rmass_20261206/stage1_discovery/attempt001/latency/state_llada_32k_b4.json"
+    },
+    "llada_32k_b8": {
+      "a5_a1_x4_r1": 1.331348955603611,
+      "a5_a1_x8_r1": 1.545936923975636,
+      "a5_best_any": 1.1483231015384028,
+      "coarse_choice": [
+        16,
+        1,
+        4,
+        3
+      ],
+      "dense_us": 195.11999487876892,
+      "dirB_dense_summary": 2.8396885199013444,
+      "dirB_refresh_r1": 3.0808036106632564,
+      "exact_em_g18": 1.0474292853891056,
+      "exact_r1": 1.2085363188931668,
+      "source": "results/gate1_9_sublinear_rmass_20261206/stage1_discovery/attempt001/latency_v2_retry001/state_llada_32k_b8.json"
+    },
+    "llada_4k_b1": {
+      "a5_a1_x4_r1": 1.757293858820227,
+      "a5_a1_x8_r1": 1.753981658327151,
+      "a5_best_any": 1.6517265745873704,
+      "coarse_choice": [
+        8,
+        1
+      ],
+      "dense_us": 22.704000025987625,
+      "dirB_dense_summary": 1.4047920714061228,
+      "dirB_refresh_r1": 1.8436926999110321,
+      "exact_em_g18": 0.630937275752833,
+      "exact_r1": 0.7764622691461199,
+      "source": "results/gate1_9_sublinear_rmass_20261206/stage1_discovery/attempt001/latency/state_llada_4k_b1.json"
+    }
+  },
+  "recall": {
+    "x4": {
+      "dg_45k_mass_ratio": 1.0162037495979068,
+      "dg_45k_recall_all": 0.88390625,
+      "llada_32k_mass_ratio": 1.0028110438021116,
+      "llada_32k_needle_recall": 0.9152017511819538,
+      "llada_4k_mass_ratio": 1.00350590462329,
+      "llada_4k_needle_recall": 0.999671052631579
+    },
+    "x8": {
+      "dg_45k_mass_ratio": 1.0062185577512,
+      "dg_45k_recall_all": 0.978623046875,
+      "llada_32k_mass_ratio": 1.0017015980944393,
+      "llada_32k_needle_recall": 0.9806892671083149,
+      "llada_4k_mass_ratio": 1.00350590462329,
+      "llada_4k_needle_recall": 0.999671052631579
+    }
+  },
+  "rule": "* Branch A if a proxy reaches >= 95% retained mass on LLaDA 4K / 32K and DG 45K, >= 90% needle recall, and\n  refresh <= 0.30x dense at LLaDA 32K / 128K (B = 1, 8) and <= 0.20x at DG 128K;\n* otherwise Branch B if the fused dense-with-summary costs <= 1.25x dense;\n* if a relaxed (<= 0.40x) A proxy clearly beats B, document both and choose the higher-headroom option."
+}

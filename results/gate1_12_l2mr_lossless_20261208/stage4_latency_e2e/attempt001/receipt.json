@@ -1,0 +1,194 @@
+{
+  "artifact_count": 28,
+  "artifacts": {
+    "batched_e2e_90/batched_e2e_verify.csv": {
+      "bytes": 4070,
+      "private": false,
+      "sha256": "b82ab1d449e163061007c767b6cb69845e161feda50784b9b1b45fe6dc1cbff1"
+    },
+    "batched_e2e_90/batched_e2e_verify.json": {
+      "bytes": 20098,
+      "private": false,
+      "sha256": "c2014c531cd2c173a8334c122ad3410214ef2bca07f8fbedad0c844c6801bcac"
+    },
+    "batched_e2e_90/gate112_e2e_receipt.json": {
+      "bytes": 1862,
+      "private": false,
+      "sha256": "c4f68b0acbf526d40132b7092bb56420175048452b52b936dfc87e0e0d366390"
+    },
+    "batched_e2e_95/batched_e2e_verify.csv": {
+      "bytes": 4076,
+      "private": false,
+      "sha256": "d90bdc37908d71befc06ac2f0e46fc731e4809bdcc52b2c1e8d3cd3db319d68e"
+    },
+    "batched_e2e_95/batched_e2e_verify.json": {
+      "bytes": 20085,
+      "private": false,
+      "sha256": "58db93eb79a72967304f43271f30279ad01adda7ae66780751a208b4c69c9ab8"
+    },
+    "batched_e2e_95/gate112_e2e_receipt.json": {
+      "bytes": 1861,
+      "private": false,
+      "sha256": "d3623b94dd9aad0ae2323fd3fd08e732c941e606291a129d820bbece7a22c5ea"
+    },
+    "latency_dg/latency_components_dg.csv": {
+      "bytes": 7654,
+      "private": false,
+      "sha256": "ae2f3cfe52ff238848f920efddbd0e319256721ae383d0e70a3ffae9a6e394bf"
+    },
+    "latency_dg/receipt_dg.json": {
+      "bytes": 2620,
+      "private": false,
+      "sha256": "c3f0cec822fbef6fec05b8df312d4ea549a97e3e8c2963a29cd51fd99f533489"
+    },
+    "latency_dg/state_dg_128k_stress_b1.json": {
+      "bytes": 10706,
+      "private": false,
+      "sha256": "a5e70a9468aa7c60f0dc8b41d9bc702ff86485f1e4b27ddf329f2bbc4dc309b8"
+    },
+    "latency_dg/state_dg_gw45k_256_b1.json": {
+      "bytes": 11815,
+      "private": false,
+      "sha256": "1d817b9dfe796c7d0d6e765cce619cef0c4f1123bfae29981500d34809f87e2d"
+    },
+    "latency_dg/state_dg_gw45k_64_b1.json": {
+      "bytes": 11769,
+      "private": false,
+      "sha256": "f17f2d22b5e7b3aeab6d321f74cda271de33d11df8b7a2bab55086526e9bb42d"
+    },
+    "latency_llada/latency_components_llada.csv": {
+      "bytes": 82571,
+      "private": false,
+      "sha256": "102f05766fea0f2cd30567fbadda57aa21710a0349c6d46e4bb7f576402e194c"
+    },
+    "latency_llada/receipt_llada.json": {
+      "bytes": 3414,
+      "private": false,
+      "sha256": "e96cecd55c257dece5d08dad1fba5491462b1666c56f427df66feac6ec80752f"
+    },
+    "latency_llada/state_llada_128k_90_b1.json": {
+      "bytes": 14160,
+      "private": false,
+      "sha256": "83e0b246dfd3f980884c7849fbfc52cc9968092b808b38888ed4b99f2bc5b4b7"
+    },
+    "latency_llada/state_llada_128k_90_b4.json": {
+      "bytes": 14209,
+      "private": false,
+      "sha256": "bb0225322620ba7f9a1c6f389632857ccc326822f71fd40d8ec2f8363cfd2c8f"
+    },
+    "latency_llada/state_llada_128k_90_b8.json": {
+      "bytes": 14176,
+      "private": false,
+      "sha256": "9c6ebe3f22752256f468596b329d203134951bcb4fd3e4f2583c08685e6cacee"
+    },
+    "latency_llada/state_llada_128k_95_b1.json": {
+      "bytes": 14161,
+      "private": false,
+      "sha256": "8f836594f4c9c01b00ab4925c02c2a0a746bef30f567297858f403106e22872d"
+    },
+    "latency_llada/state_llada_128k_95_b4.json": {
+      "bytes": 14143,
+      "private": false,
+      "sha256": "b4296ea3f18ae6b534d80c51bd6141556831ebaec77f4f4d80ab25fbb48071f5"
+    },
+    "latency_llada/state_llada_128k_95_b8.json": {
+      "bytes": 14146,
+      "private": false,
+      "sha256": "f74912a9d1aa57841190f4cec2d070088cf35294036ec7b8c2e8cb226a15255f"
+    },
+    "latency_llada/state_llada_ruler32k_90_b1.json": {
+      "bytes": 16269,
+      "private": false,
+      "sha256": "6db40e2e35ee2efa2de03c2c872d7899b1acce8b2de07adea5c99d4b523d481d"
+    },
+    "latency_llada/state_llada_ruler32k_90_b4.json": {
+      "bytes": 16250,
+      "private": false,
+      "sha256": "c3a063ab303404a5fcdde540905907741798a373fd364e4843471894d47f7c6e"
+    },
+    "latency_llada/state_llada_ruler32k_90_b8.json": {
+      "bytes": 16288,
+      "private": false,
+      "sha256": "ff1f7826f7f6a98239c04e2e2d7ec961d8d0fe9e0fd276f203611e23ca6a265d"
+    },
+    "latency_llada/state_llada_ruler32k_95_b1.json": {
+      "bytes": 16169,
+      "private": false,
+      "sha256": "28bddd2ca55947efaf675ccc09894b0ad6df89aaa495c78e90dd88369c4a718e"
+    },
+    "latency_llada/state_llada_ruler32k_95_b4.json": {
+      "bytes": 16152,
+      "private": false,
+      "sha256": "892f9b34dfb7fef7842c3f247ab6ee27e9164b7a4b9d5dc1ef76a54d1ce51f47"
+    },
+    "latency_llada/state_llada_ruler32k_95_b8.json": {
+      "bytes": 16166,
+      "private": false,
+      "sha256": "28f05845d53d4a23f53dd9d0464c6453391a594d1e0c5ec8f16d7fd67eac8e74"
+    },
+    "latency_llada/state_llada_ruler4k_95_b1.json": {
+      "bytes": 21161,
+      "private": false,
+      "sha256": "e84deda59929cb28665c2c36345f40baa8fb266254fd9c57f126f260f06a4738"
+    },
+    "latency_plan_dg.json": {
+      "bytes": 1489,
+      "private": false,
+      "sha256": "029631c35b0240cd90cb8e5f9b4557258d39885954deeb7e98215d98d48cf49e"
+    },
+    "latency_plan_llada.json": {
+      "bytes": 2264,
+      "private": false,
+      "sha256": "e812163489634ff396782a490b77e5421c09f53585052de526d3231124cf6150"
+    }
+  },
+  "frozen_g111_kernel_sha256": "e4fdf1e8e2c10324f4066791a68ccf9e01fb495ac0ff12f1ff768e30b5f2e668",
+  "gate": "1.12",
+  "privacy": {
+    "passed": true,
+    "private_dirs": {},
+    "private_dirs_not_0700": {},
+    "public_raw_text_findings": []
+  },
+  "privacy_reviewed": {
+    "excepted_reviewed": [],
+    "passed": true,
+    "private_dirs_not_0700": {},
+    "raw_gate1_7_passed": true,
+    "residual_findings": [],
+    "rule": "field-name scan of gate1_7_receipts.privacy_scan; exceptions only via gate1_12_receipts.REVIEWED (value must equal the pre-registered source constant)"
+  },
+  "source_sha256": {
+    "experiments/gate1_11_batched_e2e.py": "9f8cfc8d666f923a14e5527fa76b21e3b630e62c040be43be1beaaef8c3f283c",
+    "experiments/gate1_11_common.py": "d0ee2e7ca3dfa28d8e375befe6f5bdc574fa304e2842f4668935243615b2dd9f",
+    "experiments/gate1_11_dg_runner.py": "ee8d1800b2ac3dddbb1cd38517d663b21ed8f496b01762aa326441201538211d",
+    "experiments/gate1_11_kernels.py": "e4fdf1e8e2c10324f4066791a68ccf9e01fb495ac0ff12f1ff768e30b5f2e668",
+    "experiments/gate1_11_kernels_v1.py": "3fb9a01f80db2d16fcdb1dc9ac2fcb554cb7ff9f0687179e28bd93b3b6eddea2",
+    "experiments/gate1_11_latency.py": "8623887ed4bd34abfe4d58d30337a6e77b403724bc47645ffafda17c7c24f051",
+    "experiments/gate1_11_llada_runner.py": "2590aabe048ecc537d2b58b5e870ae75be90223d6067a7fb1d17b6ed0ab8132e",
+    "experiments/gate1_11_policy.py": "310f3bdcc39ac14373d108f5fbb89c1449dff644d6688132f8a2dbaa61fae1a4",
+    "experiments/gate1_11_receipts.py": "159d60489de028512c746697b3e30ad459a02c1c6730d0773d301a5591290ef3",
+    "experiments/gate1_11_release.py": "f3275865d74497d278c75b401375827bf14062449cfecdc96bcc30cfd96bf714",
+    "experiments/gate1_11_report.py": "368d387767175369925485bdec60d8568d59202aba145df3efc03b62b3d475a5",
+    "experiments/gate1_11_tune.py": "29b7ccc9417ca8ec2b751ace35061f8f674c0b961714d434cad92e3e104ce041",
+    "experiments/gate1_12_batched_e2e.py": "70c490af9028aca768ca272c3baf9124fda0781e27892c063cb6eda74448b796",
+    "experiments/gate1_12_common.py": "155be69da649ce9ff46daf744ad69cbf10b0aa7ab01662cb5487e34582778d8e",
+    "experiments/gate1_12_dg_runner.py": "d79b2562b83b5cac0e905ba08a7954b084f6a0425543478968c0f6ec0aa817dd",
+    "experiments/gate1_12_kernels.py": "34519c1e3c84a63d941e84e6b649e1010cbddd8b939eafa7f441e348e65517ca",
+    "experiments/gate1_12_latency.py": "bf8d31562dedbde147d4cfc37868a2c2b05f2904a4400097cc11bc46844aa0c0",
+    "experiments/gate1_12_llada_runner.py": "cc796b11ef79a90b59a70818c6a5bde079fb0622aa5e908b4c3f42085e4bfc66",
+    "experiments/gate1_12_policy.py": "032f61f7f4cc23f04f52f039a4de01b452062e4df72614eb733d3d818a5df1e1",
+    "experiments/gate1_12_receipts.py": "0c9bda50d70de24ed32152a28455185499c4994d4c28f09dbdf2d54c0afd81b6",
+    "experiments/gate1_12_release.py": "601ba8179b73bfc68c440f978e04a0d54fca085fb4847f12625856e874a948e5",
+    "experiments/gate1_12_report.py": "399295dbbbc43ee54a449ec8097081da845c4f16da942c48c1b48a2c20ef3ac2",
+    "experiments/gate1_12_screen.py": "022a5f0e370d55e9fcc3ab7f4263db330b904d072bfb8dbaca9ad83bf31563cc",
+    "experiments/gate1_12_stage0.py": "83cb1312f5eabe2435d3d82775c10e9dba41138182b6514fc88e4e74724b2f37",
+    "experiments/gate1_12_stage1_bench.py": "59d76eacb840454fb079ac0bceff5c4764db05669115e946fd760a5b3fef879a",
+    "tests/test_gate1_11_kernels.py": "f4db85deb3de52f813a4bb688fffebd44199e46feb2eaa88d394778c83db9b4f",
+    "tests/test_gate1_11_policy.py": "a1651ab41789bd4d38dd79c6b9d480214b9f1cadd0141f62d85b397b9a8483a5",
+    "tests/test_gate1_12_kernels.py": "b747ff5f06dff6fb4fe62f03063e3d304bd2955111f74b379359a8a6b8481ea2",
+    "tests/test_gate1_12_policy.py": "c58babbdef17254c7e9d4da4da3305c283c5b3c32706f9524198fd75ecf6e0a3"
+  },
+  "stage": "results/gate1_12_l2mr_lossless_20261208/stage4_latency_e2e/attempt001",
+  "utc": "2026-12-08T13:27:41.328373+00:00"
+}

@@ -1,0 +1,3 @@
+model,d,heads,kv_heads,rows,length,scale,num_splits,fa4_lse_shape,lse_max_abs_err_ln_scaled,lse_p99_abs_err_ln_scaled,out_max_abs_err,raw_scale_change_max,probe_scale,probe_lse_max_abs_err,probe_scaled_vs_raw_max,lse_convention,softmax_scale_absorbed,status
+llada22_mini,128,16,4,32,4096,0.08838834764831845,0,"[1, 16, 32]",1.9073486328125e-06,9.5367431640625e-07,0.0,3.62396240234375e-05,1448.1546878700494,1.9073486328125e-06,0.777252197265625,natural_log_forward,True,passed
+diffusiongemma,512,16,2,256,4096,1.0,0,"[1, 16, 256]",1.9073486328125e-06,1.9073486328125e-06,0.0,0.0,11585.237502960395,1.9073486328125e-06,0.6538410186767578,natural_log_forward,True,passed

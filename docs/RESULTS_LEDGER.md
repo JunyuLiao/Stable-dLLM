@@ -3300,6 +3300,15 @@ unequalwork,notageneralfix. AIME02/04causeunresolved. FP32neartotalmass
 identityfailurepreserved, independentFP64mathreferencepassdoesnotrelaxnative
 FP32consumer gate. Othermodels/benchmarks/stoppedscopes untouched.
 
+2026-11-11 independent supervisor verification: all 879 focused/full scores
+and 134 continuation scores recomputed with the official scorers; zero
+differences. Published full-panel aggregates and paired gain/loss counts,
+96 shards, source/input/calibration joins and 1492 historical hashes verified.
+Review/report: `results/llada_online_v2_investigation_20261110/supervisor_review_20261111/attempt001/`.
+No new generation or change to the result family. Numerical acceptance does
+not establish a unique AIME failure cause or general online-method improvement.
+
+
 ## 2026-11-16 18:04 UTC — Fresh DiffusionGemma six-method study (complete, exploratory)
 
 Root `results/diffusiongemma_fresh_methods_20261113/attempt004/`, protocol
@@ -3348,6 +3357,33 @@ and `attempt004/publication_audit/attempt001/`. Complete worker marker
 Resource released18:02:11UTC2026-11-16, verifiedDEFAULT/0MiB/noGPUprocesses/
 UUIDlockfree; release `reservation/attempt003/released.json`. Supervisor
 independent scientific review pending.
+
+
+## 2026-11-17 — Independent supervisor review of fresh DiffusionGemma complete
+
+Reviewed completion commit `d752f667` on `multi-models`; no new model generation
+or CUDA evaluation. Independently reproduced all 2,286 primary and 164
+superseded official correctness values. Seven focused CPU tests pass. Verified
+full checkpoint/source/input/scorer/shard identities, 878 published artifacts,
+816 historical and 492 preserved files, and byte-identical C-gate 60+30 joins.
+Primary worker reports and completed campaigns remain unchanged.
+
+Length-adapted V2 leads observed AIME accuracy (54/90 versus BLASST 48/90)
+at 45.08% versus 45.05% GLOBAL sparsity. Independently checked prompt-length
+tertiles also match within 0.20 percentage points; gains are +1/+3/+2 correct.
+Individual-request sparsity still differs (mean absolute 2.90 points), and the
+paired question-clustered interval is [-4.44,+17.78] accuracy points. No
+superiority claim. Cumulative D512 is promising; C-gate's HumanEval 159/164
+at 67.84% sparsity is a distinct operating point, not a matched-50% result.
+The qualified eager compiler backend and separate all-kept consumer control
+remain essential qualifications; default Inductor drift is unresolved.
+
+Independent report: `results/diffusiongemma_supervisor_review_20261117/attempt001/README.md`.
+Machine-readable audits, paired contrasts, allocation and validity checks are
+alongside it. Full tables remain in diffusiongemma_result_tables_20261117.
+No clean full-cohort speedup demonstrated. H100 read-only check: DEFAULT,
+0 MiB, no compute processes; no reservation acquired. No experiment running
+or new launch authorized by this review. Supervisor scientific review complete.
 
 ## DiffusionGemma fixed-prefix mass + dense refresh — 2026-11-17
 
@@ -3423,6 +3459,7 @@ arm gained score over the sparse baselines. H100 release verified.
 [Report](../results/diffusiongemma_ruler4k130_global70_20261120/attempt001/final_report_attempt001/README.md) ·
 [Completion receipt](../results/diffusiongemma_ruler4k130_global70_20261120/attempt001/final_report_attempt001/final_complete.json).
 
+
 ## 2026-11-22 — DiffusionGemma GraphWalks 45K development sweep complete
 
 Source `4f73e316`. The 30 paired development graphs yielded 570 independently
@@ -3457,3 +3494,293 @@ At B=64 on all 50 graphs, V2-CTI beat BLASST-CTI by 0.1342 F1 at a 0.365 percent
 Campaign: `results/gate0_baseline_defect_20261123/`. Gate 0A measured corrected DiffusionGemma FULL, PIECEWISE and repaired all-kept controls on one exposed 45K BFS item under the host-level MPS lease. Clean W was 26.179 s, 29.431 s and 34.036 s respectively. All three arms used N=682 and C=51. Gate 0A also produced a 112-row CUDA-graph operator microbench covering D=128 and D=512. Gate 0C replayed 22 sealed Q/K/V snapshots with 3,520 aggregate projection rows. Gate 0B control reuse and selector contract tests passed. Native SparseD, MAGE, RISA-read-plan and Step-dLLM generations were not run in this attempt, so no external-plugin quality result is entered as complete.
 
 [Gate 0 report](../results/gate0_baseline_defect_20261123/final_report/attempt001/summary.md) · [Runtime receipt](../results/gate0_baseline_defect_20261123/gate0a_roofline/attempt001/runtime_binding_receipt.json) · [Projection summary](../results/gate0_baseline_defect_20261123/gate0c_analysis/attempt001/projection_summary.csv) · [GPU release verification](../results/gate0_baseline_defect_20261123/reservation/attempt002/gpu_release_verification.json)
+
+## 2026-11-24 — Gate 0 Attempt 002 corrected runtime and projection audit
+
+Attempt 002 is a verified partial campaign under `results/gate0_baseline_defect_20261123/`. It contains host H100 FULL, PIECEWISE and all-kept DiffusionGemma controls on exposed 45K and 90K BFS graphs, a 416-row full-layer FA4 CUDA-graph microbench, a 30-snapshot Full-D versus Projected-V audit, and sanitized selector-plugin receipts. Native external SparseD, MAGE, RISA-read-plan and Step-dLLM full coverage is pending, so this entry is diagnostic and does not support a complete Gate 0 claim.
+
+
+## 2026-11-25 — Gate 0 Attempt 003 native external coverage and projection audit
+
+Attempt 003 completed all four external selector ports on 15 exposed DiffusionGemma GraphWalks 45K BFS graphs at B256 and B64. Audit, support replay, warmup and clean files are complete. Achieved physical skip at B256 was 69.45% SparseD, 81.02% MAGE, 79.18% RISA-plan and 80.54% Step-dLLM. At B64 it was 83.90%, 94.63%, 94.51% and 94.71%. These rows await independent official rescoring and are not quality claims.
+
+LLaDA2.2-mini ran SparseD, MAGE, RISA-plan and Step-dLLM on the frozen 13-row development manifest at 70%, 95% and 97%. The 97% cells show severe trajectory/quality collapse for MAGE, RISA-plan and Step-dLLM. Gate 0C used 15 real 45K snapshots and produced 46,080 sanitized rows. At 95% skip, Full-D centroid recall was 87.45% versus 84.61%, 85.32% and 86.09% for r=16/32/64. With a 2B shortlist, Full-D recall was 98.62% versus 92.38% and 94.16% for projected r=32/64. The 32-row H100 GEMM identity microbench does not establish a net end-to-end projected-V advantage.
+
+[Attempt 003 report](../results/gate0_baseline_defect_20261123/final_report/attempt003/summary.md) · [Baseline matrix](../results/gate0_baseline_defect_20261123/gate0b_sota/attempt003/baseline_matrix.csv) · [Projection summary](../results/gate0_baseline_defect_20261123/gate0c_analysis/attempt003/projection_summary.csv) · [GPU release verification](../results/gate0_baseline_defect_20261123/final_report/attempt003/gpu_release_verification.json)
+
+## 2026-11-27 — Gate 0 Option B Attempt 004 verified
+
+The 36 external cells cover 1,560 LLaDA2.2-mini RULER4K requests, 1,312
+LLaDA2.2-mini HumanEval requests, 1,312 DiffusionGemma HumanEval requests
+and 720 DiffusionGemma AIME26 requests. All 44 generation shards passed
+integrity verification. The closeout reports official scores, physical
+work and native trajectories against 33 sealed control rows with 204 paired
+intervals. The receipt binds generation, scoring, and tokenizer identities.
+The driver verified H100 release before CPU scoring.
+
+At nominal 97% RULER skip, MAGE sparse step 0 and RISA-plan scored 19.72 at
+96.59% achieved skip and 7.28 calls per canvas. The all-kept control
+scored 81.63 at 3.75 calls per canvas. At nominal 70% LLaDA HumanEval skip
+the same two arms matched on all output hashes and passed 16/164, at 7.43
+calls per canvas versus 3.58 all-kept. DiffusionGemma AIME26 Step-dLLM
+measured 22.99 and 24.45 calls per canvas at the two targets. The external
+and sealed DiffusionGemma runs differ in cap and RNG derivation. The
+DiffusionGemma timings are instrumented.
+
+[Attempt 004 report](../results/gate0_baseline_defect_20261123/final_report/attempt004/summary.md) ·
+[Baseline matrix](../results/gate0_baseline_defect_20261123/final_report/attempt004/baseline_matrix.csv) ·
+[Completion marker](../results/gate0_baseline_defect_20261123/final_report/attempt004/final_complete.json)
+
+## 2026-12-06 — Gate 1.9 sub-linear residual mass (development cohorts, NO-GO)
+
+This entry records a frozen-winner verification on the exposed development cohorts only; no Gate 2 reserve
+was opened.
+
+**Method.** The winner `r1:2:bos=1` uses:
+* R1 residual-mass selection with an exact per-layer budget;
+* cap 2B and r4 refresh;
+* bos_subtract;
+* exact discovery, zero offline ε, and the exact BOS-0 fold.
+
+**Accuracy.** Full mode with clean timing, official scorers, and a 10,000-draw paired stratified bootstrap
+(seed 1729).
+
+| Cell (n) | Score | Skip | Reference |
+|---|---|---|---|
+| LLaDA RULER4K 97 (130) | 73.53 | 96.65% | all-kept 81.63 |
+| LLaDA RULER4K 95 (130) | 77.83 | 95.00% | — |
+| LLaDA RULER32K 95 (26) | 89.49 | — | — |
+| LLaDA RULER32K 97 (26) | 89.10 | — | — |
+| LLaDA HumanEval-50, non-transductive (164) | 81.10 | 46.1% | — |
+| DG GW-45K B = 64 (15) | 44.03 | — | dense 53.05 |
+| DG GW-45K B = 256 (15) | 19.72 | — | dense 53.05 |
+| DG HumanEval-50 (164) | 95.73 | — | — |
+
+**Paired comparisons** (winner minus reference):
+* vs the same-discovery Exact Mass at the latency-matched budget:
+  * 4K97: −3.83 [−7.68, −0.10];
+  * 4K95: −4.55 [−7.64, −1.58].
+* vs Sub-EM at the same budget:
+  * HumanEval: +13.41 [+6.10, +20.73].
+
+**Latency.** Amortized real-mask cost vs fused SplitDense:
+* LLaDA batch 1: 0.90 at 32K and 1.05 at 128K.
+* LLaDA batch 4/8: 0.67–0.75.
+* DG: 0.52 at 45K and 0.36 at 128K.
+
+**Resources.** The H100 was released at 10.443 GPU-h: Default, 0 MiB, 0 clients, 0 ECC.
+
+[Report](../results/gate1_9_sublinear_rmass_20261206/final_report/attempt001/summary.md) ·
+[GO/NO-GO](../results/gate1_9_sublinear_rmass_20261206/final_report/attempt001/go_no_go.json) ·
+[Receipt](../results/gate1_9_sublinear_rmass_20261206/final_report/attempt001/receipt.json)
+
+## 2026-12-07 — Gate 1.10 native-FP8 Q_probe + floored R1 (development cohorts, NO-GO)
+
+This entry records a frozen-winner verification on the exposed development cohorts only; no Gate 2 reserve
+was opened.
+
+**Method.** The winner `f1:2:fl=q:bos=1:disc=fp8:dm=amax` uses:
+* floored R1 with floor ⌊B/4⌋, cap 2B and r4 refresh;
+* bos_subtract and the exact BOS-0 fold;
+* one-stage native-FP8 Q_probe discovery: 8 rows per head on LLaDA, 32 per Q128 block on DG, per-tile amax;
+* FoldLists + FoldedSparse.
+
+**Accuracy.** Official scorers and a 10,000-draw paired stratified bootstrap (seed 1729). RULER4K and LLaDA HE
+are screen-mode leaves; the rest are full mode with clean timing.
+
+| Cell (n) | Score | Skip | Reference (winner minus reference) |
+|---|---|---|---|
+| LLaDA RULER4K 95 (130) | 76.14 | 95.0% | FP8 Sub-EM@B 68.37: +7.77 [+2.59, +12.87] |
+| LLaDA RULER4K 97 (130) | 53.36 | 96.6% | exact R1 + bos 73.53: −20.17 [−25.45, −14.71] |
+| LLaDA RULER32K 95 (26) | 89.10 | 94.9% | FP8 Sub-EM@B_lat 88.72: +0.38 [−0.77, +1.54] |
+| LLaDA RULER32K 97 (26) | 84.74 | 96.9% | exact R1 + bos 89.10: −4.36 [−9.49, +0.77] |
+| LLaDA HumanEval-50, non-transductive (164) | 46.95 | 45.8% | FP8 Sub-EM@B 70.73: −23.78 [−32.93, −14.02] |
+| DG GW-45K B = 64 (15) | 34.86 | 92.3% | FP8 Sub-EM@B_lat 47.52: −12.66 [−44.57, +19.44] |
+| DG GW-45K B = 256 (15) | 46.24 | 71.9% | canonical EM@B 48.29: −2.05 [−21.61, +18.31] |
+| DG HumanEval-50 (164) | 95.12 | 47.3% | dense 94.51: +0.61 [−3.05, +4.88] |
+
+**Latency.** Amortized real-mask cost on the method's own maps:
+* LLaDA B = 4 / 8: 0.553–0.662 / 0.472–0.573 at 32K–128K.
+* LLaDA B = 1: 0.68–0.81.
+* DG: 0.494 at 45K and 0.311 at 128K.
+* Full-model E2E batched decode step: 1.04–1.21×.
+
+**Resources.** The H100 was released at 4.378 GPU-h: Default, 0 MiB, 0 clients, 0 ECC.
+
+[Report](../results/gate1_10_fp8_floored_r1_20261207/final_report/attempt001/summary.md) ·
+[GO/NO-GO](../results/gate1_10_fp8_floored_r1_20261207/final_report/attempt001/go_no_go.json) ·
+[Receipt](../results/gate1_10_fp8_floored_r1_20261207/final_report/attempt001/receipt.json)
+
+## 2026-12-07 — Gate 1.11 all-row native-FP8 discovery + floored R1 (development cohorts, NO-GO)
+
+This entry records a frozen-winner verification on the exposed development cohorts only. No Gate 2 reserve was
+opened.
+
+**Method.** The winner `f1:2:fl=q:bos=1:disc=afp8:dm=amax`, the same arm on both models, uses:
+* single-launch all-row native-FP8 e4m3 WGMMA discovery with per-tile amax and exact BF16 mandatory tiles;
+* floored R1, with floor ⌊B/4⌋, cap 2B and r4 refresh;
+* bos_subtract and the exact zero-copy BOS-0 fold;
+* FoldLists + FoldedSparse.
+
+**Accuracy.** Official scorers and a 10,000-draw paired stratified bootstrap (seed 1729). The RULER4K cells are
+screen-mode leaves; the rest are full mode with clean timing.
+
+| Cell (n) | Score | Skip | Reference (winner minus reference) |
+|---|---|---|---|
+| LLaDA RULER4K 95 (130) | 80.24 | 95.0% | FP8 Sub-EM@B 71.81: +8.44 [+3.67, +13.24] |
+| LLaDA RULER4K 97 (130) | 69.58 | 96.6% | FP8 Sub-EM@B 46.12: +23.46 [+17.83, +29.30]; exact R1 + bos 73.53: −3.95 [−8.44, +0.40] |
+| LLaDA RULER32K 95 (26) | 89.10 | 94.9% | FP8 Sub-EM@B_lat 87.18: +1.92 [−0.77, +4.62] |
+| LLaDA RULER32K 97 (26) | 85.64 | 96.9% | exact R1 + bos 89.10: −3.46 [−8.08, +1.15] |
+| LLaDA HumanEval-50, non-transductive (164) | 78.66 | 45.7% | FP8 Sub-EM@B 72.56: +6.10 [−0.61, +12.80] |
+| DG GW-45K B = 64 (15) | 45.92 | 92.5% | FP8 Sub-EM@B_lat 22.61: +23.32 [+0.76, +49.29] |
+| DG GW-45K B = 256 (15) | 39.37 | 71.4% | canonical EM@B 48.29: −8.93 [−32.31, +12.73] |
+| DG HumanEval-50 (164) | 95.12 | 46.6% | dense 94.51: +0.61 [−3.66, +4.88] |
+
+**Latency.** Amortized real-mask cost on the method's own maps, vs fused SplitDense / paged FA4:
+* LLaDA 32K B = 1/4/8: 0.757 / 0.550 / 0.478.
+* LLaDA 128K B = 1/4/8: 0.702 / 0.445 / 0.419.
+* DG: 0.441 at 45K and 0.272 at 128K.
+* Discovery is 1.95–3.50× faster than exact.
+* Full-model E2E batched decode step: 1.247× at 8×64K and 1.315× at 4×128K (EM@2B: 1.123× and 1.177×).
+
+**Resources.** The H100 was released at 4.186 GPU-h: Default, 0 MiB, 0 clients, 0 ECC.
+
+[Report](../results/gate1_11_finalize_fp8_allrow_20261207/final_report/attempt001/summary.md) ·
+[GO/NO-GO](../results/gate1_11_finalize_fp8_allrow_20261207/final_report/attempt001/go_no_go.json) ·
+[Receipt](../results/gate1_11_finalize_fp8_allrow_20261207/final_report/attempt001/receipt.json)
+
+
+## 2026-12-08 — Gate 1.11B single-arm `f1_lse` verification (development cohorts, NO-GO)
+
+This entry records a pre-registered single-arm verification on the exposed development cohorts only. No Gate 2
+reserve was opened, and no third model was used.
+
+**Method.** `f1:2:fl=q:bos=1:disc=afp8:dm=lse` uses:
+* single-launch all-row native-FP8 e4m3 WGMMA discovery with per-tile `lse` (frozen kernel `e4fdf1e8…`);
+* floored R1, with floor ⌊B/4⌋, cap 2B and r4 refresh;
+* `bos_subtract` and the exact zero-copy BOS-0 fold;
+* FoldLists + FoldedSparse;
+* zero offline ε.
+
+**Accuracy.** Official scorers and a 10,000-draw paired stratified bootstrap (seed 1729). The RULER4K cells are
+screen-mode leaves; the rest are full mode with clean timing.
+
+| Cell (n) | Score | Skip | Reference (f1_lse minus reference) |
+|---|---|---|---|
+| LLaDA HumanEval-50, non-transductive (164) | 79.27 | 46.1% | FP8-LSE Sub-EM@B 75.00: +4.27 [−2.44, +10.98]; `f1_amax` 78.66: +0.61 |
+| LLaDA RULER32K 95 (26) | 84.10 | 94.9% | FP8-LSE Sub-EM@B_lat (65) 89.87: −5.77 [−11.54, 0.00]; `f1_amax` 89.10: −5.00 |
+| LLaDA RULER32K 97 (26) | 83.72 | 96.9% | `f1_amax` 85.64: −1.92 [−3.08, −0.77]; exact R1 89.10: −5.38 [−10.00, −0.77] |
+| LLaDA RULER4K 95 (130) | 76.41 | 95.0% | FP8-LSE Sub-EM@B 72.00: +4.41 [−0.13, +9.06]; `f1_amax` 80.24: −3.83 |
+| LLaDA RULER4K 97 (130) | 72.56 | 96.7% | FP8-LSE Sub-EM@B 50.38: +22.18 [+15.85, +28.64]; `f1_amax` 69.58: +2.99 |
+| DG HumanEval-50 (164) | 97.56 | 46.8% | `f1_amax` 95.12: +2.44 [−0.61, +6.10] |
+| DG GW-45K B = 256 (15) | 46.38 | 70.1% | no-floor exact R1 19.72: +26.67 [+6.56, +53.16]; `f1_amax` 39.37: +7.02 |
+| DG GW-45K B = 64 (15) | 43.09 | 92.4% | FP8-LSE Sub-EM@B_lat (96) 39.68: +3.41 [−16.70, +23.25]; `f1_amax` 45.92: −2.83 |
+
+**Latency.** Amortized real-mask cost on the method's own maps, vs fused SplitDense / paged FA4:
+* LLaDA 32K B = 1/4/8: 0.796 / 0.619 / 0.559.
+* LLaDA 128K B = 1/4/8: 0.773 / 0.518 / 0.467.
+* DG: 0.444 at 45K and 0.287 at 128K.
+* Every primary state is ≤ 0.85× EM@2B.
+* `lse` discovery is 1.43–2.42× faster than exact (LLaDA) and 1.74–2.00× faster (DG).
+* Full-model E2E batched decode step: 1.231× at 8×64K and 1.292× at 4×128K (EM@2B: 1.119× and 1.171×).
+
+**Resources.** The H100 was released at 2.576 GPU-h: Default, 0 MiB, 0 clients, 0 ECC.
+
+[Report](../results/gate1_11b_verify_f1_lse_20261208/final_report/attempt001/summary.md) ·
+[GO/NO-GO](../results/gate1_11b_verify_f1_lse_20261208/final_report/attempt001/go_no_go.json) ·
+[Receipt](../results/gate1_11b_verify_f1_lse_20261208/final_report/attempt001/receipt.json)
+
+## 2026-12-08 — Gate 1.12 unified convex L2-MR selector (development cohorts, NO-GO)
+
+This is a pre-registered screen plus a full verification of one unified arm, on the exposed development cohorts only.
+No Gate 2 reserve was opened, and no third model was used.
+
+**Method.** `l2x:2:dm=lse` is the parameter-free convex L2 minimum-residual allocator:
+
+- objective Σ_u R_u²;
+- `l2_rowmax` marginal max_i p(2R − p), cummin-enveloped;
+- global top-K, cap 2B, zero floor;
+- exact `bos_subtract`, r = 4, ε = 0, no query subsampling;
+- all-row native-FP8 e4m3 discovery with per-tile `lse` (frozen Gate 1.11 kernel `e4fdf1e8…`).
+
+It was chosen by route `best_complete_no_arm_meets_all_bars`: no Stage 2 arm met all four bars, and the single
+`fl=1` refinement scored 89.49 against the 32K-95 bar of 89.5.
+
+**Accuracy.** Official scorers and a 10,000-draw paired stratified bootstrap (seed 1729). The RULER4K cells are
+screen-mode leaves.
+
+| Cell (n) | Score | Threshold | Skip | Winner minus reference |
+|---|---|---|---|---|
+| LLaDA RULER32K 90 (26) | 88.33 | 89.5 | 89.9% | all-kept FA4 90.26: −1.92 [−4.62, +0.77] |
+| LLaDA RULER32K 95 (26) | 89.87 | 89.0 ✓ | 94.9% | `f1_lse` 84.10: +5.77 [0.00, +11.54]; FP8-LSE Sub-EM@B_lat (52) 89.10: +0.77 [−0.77, +2.31] |
+| LLaDA RULER32K 97 (26) | 87.95 | 87.5 ✓ | 96.9% | `f1_lse` 83.72: +4.23 [−0.38, +8.85]; exact R1 89.10: −1.15 [−3.08, +0.77] |
+| LLaDA RULER4K 95 (130) | 76.44 | 79.5 | 95.0% | `f1_lse` 76.41: +0.03 [−3.62, +3.69]; Sub-EM@B 72.00: +4.44 [−0.05, +9.05] |
+| LLaDA RULER4K 97 (130) | 67.82 | 71.5 | 96.6% | `f1_lse` 72.56: **−4.74 [−9.22, −0.41]**; Sub-EM@B 50.38: +17.44 [+11.03, +23.91] |
+| LLaDA HumanEval-35 (164) | 81.71 | 82.5 | 28.3% | FP8-LSE Sub-EM@B 78.05: +3.66 [−2.44, +9.76] |
+| LLaDA HumanEval-50 (164) | 80.49 | 79.5 ✓ | 45.9% | Sub-EM@B 75.00: +5.49 [−1.83, +12.80] (CI lower bound > 0 not met); `f1_lse` 79.27: +1.22 |
+| DG HumanEval-50 (164) | 96.95 | 94.5 ✓ | 46.7% | `f1_lse` 97.56: −0.61 [−3.66, +1.83] |
+| DG GW-45K B = 256 (15) | 39.52 | 44.0 | 71.2% | `f1_lse` 46.38: −6.86 [−27.27, +13.44] |
+| DG GW-45K B = 64 (15) | 36.91 | 42.0 | 92.4% | `f1_lse` 43.09: −6.18 [−26.14, +13.91]; Sub-EM@B_lat (96) 39.68: −2.77 |
+
+**Latency.** Amortized real-mask cost on the method's own maps, vs dense:
+
+- LLaDA 32K-95 B = 1/4/8: 0.785 / 0.593 / 0.550.
+- LLaDA 128K-95 B = 1/4/8: 0.757 / 0.510 / 0.461.
+- DG GW-64: 0.462. DG GW-256: 1.266 (above dense). DG 128K stress: 0.312.
+- `select_l2mr` is ≤ 1.021x `select_floored_r1`.
+- Batched 20-layer LLaDA E2E at 95 % skip: 1.214x at 8x64K and 1.244x at 4x128K. The bar for the latter is 1.25x.
+
+**Resources.** The H100 was released at 4.431 GPU-h: Default, 0 MiB, 0 clients, 0 ECC.
+
+[Report](../results/gate1_12_l2mr_lossless_20261208/final_report/attempt001/summary.md) ·
+[GO/NO-GO](../results/gate1_12_l2mr_lossless_20261208/final_report/attempt001/go_no_go.json) ·
+[Receipt](../results/gate1_12_l2mr_lossless_20261208/final_report/attempt001/receipt.json)
+
+## 2026-12-08 — Gate 1.13 principled zero-floor allocator + fast lse (development cohorts, NO-GO)
+
+This is a pre-registered Stage 0 forensic audit, kernel stage, screen and full verification of one unified arm, on
+the exposed development cohorts only. No Gate 2 reserve was opened, and no third model was used.
+
+**Method.** `geo:2:disc=fast` is the first-principles R1-Geo allocator:
+
+- per-tile score max_i R_{i,r} / R0_i^{1/2} (Gate 1.9 residual R, R0 = 1 − mandatory mass), monotone in rank, so
+  prefix-closed with no cummin;
+- global top-K, cap 2B, zero floor, exact BOS fix, ε = 0, no query subsampling;
+- all-row native-FP8 e4m3 discovery with per-tile `lse` from the adopted fast-lse kernel (`lg2.approx.ftz.f32`, SFU
+  `ex2`, lse launch table); numerically identical to the frozen `e4fdf1e8` lse on all 485 analyzed Stage 0 events.
+
+It was chosen by route `no_arm_meets_all_bars`: no Stage 2 arm (`geo`, `rl1`, `rl2`, probe `gf`) met all four bars;
+`geo` was the only arm that completed all four (it failed GW-256), and the refinement was skipped (miss not narrow).
+
+**Accuracy.** Official scorers and a 10,000-draw paired stratified bootstrap (seed 1729). The RULER4K cells are
+screen-mode leaves. Sub-EM controls use the same fast-lse discovery (`fsem:1`).
+
+| Cell (n) | Score | Threshold | Skip | Winner minus reference |
+|---|---|---|---|---|
+| LLaDA RULER32K 90 (26) | 89.49 | 89.0 ✓ | 89.9% | all-kept FA4 90.26: −0.77 [−0.77, −0.77]; L2-MR 88.33: +1.15 [−1.54, +3.85] |
+| LLaDA RULER32K 95 (26) | 89.10 | 89.0 ✓ | 94.9% | `f1_lse` 84.10: +5.00 [−0.77, +10.77]; Sub-EM@B_lat (78, grid top) 89.10: 0.00 [−0.77, +0.77] |
+| LLaDA RULER32K 97 (26) | 87.18 | 87.5 | 96.9% | `f1_lse` 83.72: +3.46 [−0.77, +7.69]; exact R1 89.10: **−1.92 [−3.08, −0.77]** |
+| LLaDA RULER4K 95 (130) | 75.90 | 78.0 | 95.0% | `f1_amax` 80.24: **−4.35 [−7.69, −1.26]**; Sub-EM@B 72.00: +3.90 [−0.69, +8.63] |
+| LLaDA RULER4K 97 (130) | 71.79 | 71.5 ✓ | 96.7% | L2-MR 67.82: **+3.97 [+0.21, +7.97]**; `f1_lse` 72.56: −0.77 [−4.71, +3.23]; Sub-EM@B 50.38: +21.41 [+14.97, +27.90] |
+| LLaDA HumanEval-35 (164) | 79.88 | 82.0 | 28.3% | Sub-EM@B 78.05: +1.83 [−4.27, +7.93]; all-kept FA4 84.15: −4.27 [−9.15, +0.61] |
+| LLaDA HumanEval-50 (164) | 81.71 | 79.5 ✓ | 45.7% | Sub-EM@B 75.00: +6.71 [0.00, +13.41]; `f1_lse` 79.27: +2.44 [−3.05, +7.93] |
+| DG HumanEval-50 (164) | 95.73 | 94.5 ✓ | 47.0% | `f1_lse` 97.56: −1.83 [−4.88, +0.61] |
+| DG GW-45K B = 256 (15) | 33.07 | 44.0 | 72.3% | `f1_lse` 46.38: −13.31 [−39.52, +12.90]; 5 / 15 runaways (bar ≤ 2) |
+| DG GW-45K B = 64 (15) | 43.02 | 42.0 ✓ | 92.3% | `f1_lse` 43.09: −0.07 [−26.43, +26.49]; Sub-EM@B_lat (96) 39.74: +3.29 [−23.29, +29.71] |
+
+**Latency.** Amortized real-mask cost on the method's own maps, vs dense:
+
+- LLaDA 32K-95 B = 1/4/8: 0.803 / 0.635 / 0.523 (EM@2B 0.692 / 0.752 / 0.717).
+- LLaDA 128K-95 B = 1/4/8: 0.777 / 0.527 / 0.475 (EM@2B 0.854 / 0.771 / 0.786).
+- DG GW-64: 0.446. DG GW-256: 1.081 (above dense; EM@2B 1.536). DG 128K stress: 0.284.
+- Fast-lse discovery vs exact: 1.65–2.58x (LLaDA 32K / 128K), 1.81x (DG 45K), 2.26x (DG 128K); vs the frozen
+  `e4fdf1e8` lse: Stage 1 geomean 1.120x, own-mask states 1.02–1.28x; 130 / 130 identical outputs on 4K-97.
+- `select_principled` (`r1_geo_row`) is ≤ 1.046x `select_floored_r1` in Stage 1 but 1.063x at LLaDA 128K-95 B = 4 in
+  Stage 4 (criterion bound 1.05x).
+- Batched 20-layer LLaDA E2E at 95 % skip: 1.225x at 8x64K and 1.291x at 4x128K (EM@2B 1.106x / 1.153x).
+
+**Resources.** The H100 was released at 4.568 GPU-h: Default, 0 MiB, 0 clients, 0 ECC.
+
+[Report](../results/gate1_13_principled_alloc_fast_lse_20261208/final_report/attempt001/summary.md) ·
+[GO/NO-GO](../results/gate1_13_principled_alloc_fast_lse_20261208/final_report/attempt001/go_no_go.json) ·
+[Receipt](../results/gate1_13_principled_alloc_fast_lse_20261208/final_report/attempt001/receipt.json)

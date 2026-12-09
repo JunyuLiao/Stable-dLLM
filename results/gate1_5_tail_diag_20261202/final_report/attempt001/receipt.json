@@ -1,0 +1,28 @@
+{
+  "status": "blocked_infrastructure",
+  "created_utc": "2026-12-02T09:54:39.917861+00:00",
+  "branch": "multi-models",
+  "source_commit": "e182b410941418e837ff5a9f45c76954079f1a30",
+  "public_files": {
+    "filter1_causal_flips.csv": "cceab5d39c63e15ca274015c93fc1fc2b17486c418d17fe1412b032f5a269b77",
+    "filter1_estimator_metrics.csv": "cceab5d39c63e15ca274015c93fc1fc2b17486c418d17fe1412b032f5a269b77",
+    "filter1_screener_metrics.csv": "cceab5d39c63e15ca274015c93fc1fc2b17486c418d17fe1412b032f5a269b77",
+    "filter1_trajectory_dev.csv": "cceab5d39c63e15ca274015c93fc1fc2b17486c418d17fe1412b032f5a269b77",
+    "filter2_r4_operator.csv": "cceab5d39c63e15ca274015c93fc1fc2b17486c418d17fe1412b032f5a269b77",
+    "final_complete.json": "863f904c95df4a956539cde3997321be6ec2bdb94742a96b8d4aa77f609719ea",
+    "gpu_release_verification.json": "3e3e51d2daa48d0d1e61fc62ce2e0ab74dbac5385714ae94e4f881737fc4739b",
+    "pytest_receipt.json": "d970c767e8f8c133f4c02fa460465ca0b87aa909c2f6d61e703f1464245e940a",
+    "summary.md": "5d57d53693ee911c199e72db507e721eb6a1573c113c80bcd61c56e2ad12063a"
+  },
+  "source_files": {
+    "experiments/gate1_5_tail_comp.py": "bd493f0717b0106d6d00b01947b6e04e9135c15e0be9b4e12d171233c9b1143b",
+    "tests/test_gate1_5_tail_comp.py": "b76c6ee9885f8c50b527d0726c29a64b3aa6f85053167dacbf5396fae9a64eea",
+    "scripts/gate1_5_stage0.py": "2dc5f1a5eb1af70def3ab2b12dd74363c48c793741b8f98bd40f8f32f0183cd2"
+  },
+  "privacy": {
+    "prompts": 0,
+    "gold_answers": 0,
+    "token_ids": 0,
+    "raw_completions": 0
+  }
+}

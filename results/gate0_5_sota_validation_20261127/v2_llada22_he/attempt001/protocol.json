@@ -1,0 +1,55 @@
+{
+  "branch": "multi-models",
+  "base_git_commit": "e182b410",
+  "requests_per_cell": 164,
+  "seed": 42,
+  "targets": [
+    0.5,
+    0.7
+  ],
+  "arms": [
+    "mage_sparse_s0",
+    "sparse_d",
+    "step_dllm",
+    "step_dllm_dense_anchor"
+  ],
+  "generation_cap": 1024,
+  "native_generation": {
+    "block_length": 32,
+    "steps": 32,
+    "threshold": 0.5,
+    "editing_threshold": 0.0,
+    "max_post_steps": 16,
+    "temperature": 0.0,
+    "eos_early_stop": true
+  },
+  "model": "LLaDA2.2-mini",
+  "consumer": "pinned SM90 FA4 sparse_lists, dense_plain at dense anchors",
+  "mps": true,
+  "bootstrap_replicates": 10000,
+  "bootstrap_seed": 738,
+  "scorer": "canonical specials-stripped chat score with think-block handling and official isolated functional tests",
+  "dataset_sha256": "0c900f9e48cd8b311e9889b487802e393258409bfb7e37c917a5804bf637ba5b",
+  "source_sha256": {
+    "experiments/gate0_llada_suite_runner.py": "084dd428c17853d589986c88d0f64754d491dff7132465797a48a60d820d1c25",
+    "experiments/gate0_sota_selectors.py": "7d2dc4181ecbba93c4b67d9b15dd769de2b0190c4f5ff604871c81db361d50cf",
+    "tests/test_gate0_sota_selectors.py": "8bd5e1cb81f3b590ea50d03bb8f61847782c8ce75e97278ed102257f08fe3197",
+    "experiments/llada22_ruler4k_20261120/kernels.py": "135f114ef29beddaffb4979fcd23e0b8844245e403c0c3cd5cd7b85f6ffeaa09",
+    "experiments/numerical_qk_reuse/multi_model_runtime.py": "561b9d8c5c5c036e984dbe29040289906e500f45457ec7759e13ff28fbe7d71e",
+    "experiments/numerical_qk_reuse/multi_model_attention.py": "1e9741b4804a1495b11b716974e1667e3be03032917e545ea5dfebd974bad14b",
+    "experiments/numerical_qk_reuse/v27_fa4.py": "cd1fcff886aeeb7802a041180ab3d3b19c8987be254899b8b70195de90af0afd",
+    "experiments/numerical_qk_reuse/v31_value_kernels.py": "abd2b963693031f6cd34955f050f3c218a7932e1e5873b9163142fa626b493d0",
+    "scripts/v27_humaneval.py": "7a9e195cfcec3fa6ae6ec4b8a28f164749f95e12648536149ff8189002870104",
+    "scripts/multi_model_score.py": "25a06fa0875cd4559f39b75b2d210b935f7f9ddb778cedfb95368b27748ee28a",
+    "scripts/dg_fresh_score.py": "1529e907d8ef61074635c3597246c1b7490925a0b5a0fa348309e81095737b3e",
+    "scripts/llada_value_compile_gate.py": "08be456f4daff49c2dc7c3f9abfde5838d78d9ba019c408e53aba836fec16cc4",
+    "scripts/gpu_reservation.py": "01914a8b6d016924bb866561915d00b664f95841049a579f8e80823060a57532"
+  },
+  "runtime": {
+    "python": "3.12.13",
+    "torch": "2.13.0+cu130",
+    "transformers": "5.12.1",
+    "triton": "3.7.1",
+    "package_overlay": "v31_env_20261005"
+  }
+}

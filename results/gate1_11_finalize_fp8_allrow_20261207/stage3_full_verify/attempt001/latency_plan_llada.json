@@ -1,0 +1,26 @@
+{
+ "llada_ruler32k_95": {
+  "model": "llada",
+  "kind": "real",
+  "masks": "results/gate1_11_finalize_fp8_allrow_20261207/stage2_f1_vs_fm/attempt001/s2_ruler32k_95/f1_2_fl-q_bos-1_disc-afp8_dm-amax",
+  "winner_leaf": "results/gate1_11_finalize_fp8_allrow_20261207/stage2_f1_vs_fm/attempt001/s2_ruler32k_95/f1_2_fl-q_bos-1_disc-afp8_dm-amax",
+  "em_leaf": "results/gate1_8_commit_sync_fast_20261205/stage3_full_verify/attempt001/llada_ruler32k_95_em_blat_retry001/uniform_78"
+ },
+ "llada_128k_stress": {
+  "model": "llada",
+  "kind": "stress",
+  "length": 131072,
+  "budget": 102,
+  "seed": 11,
+  "winner_leaf": "results/gate1_11_finalize_fp8_allrow_20261207/stage2_f1_vs_fm/attempt001/s2_ruler32k_95/f1_2_fl-q_bos-1_disc-afp8_dm-amax",
+  "em_leaf": "results/gate1_8_commit_sync_fast_20261205/stage3_full_verify/attempt001/llada_ruler32k_95_em_blat_retry001/uniform_78"
+ },
+ "llada_ruler4k_95": {
+  "model": "llada",
+  "kind": "real",
+  "masks": "results/gate1_11_finalize_fp8_allrow_20261207/stage2_f1_vs_fm/attempt001/s2_ruler4k_95/f1_2_fl-q_bos-1_disc-afp8_dm-amax",
+  "winner_leaf": "results/gate1_11_finalize_fp8_allrow_20261207/stage2_f1_vs_fm/attempt001/s2_ruler4k_95/f1_2_fl-q_bos-1_disc-afp8_dm-amax",
+  "em_leaf": "results/gate1_8_commit_sync_fast_20261205/stage3_full_verify/attempt001/llada_ruler4k_95_em_blat_fairpack/uniform_6"
+ },
+ "_note": "Stage 3: frozen rule on its own Stage 2 recorded 32K95 / 4K95 maps and refresh histograms; 128K planted-stress maps from the frozen rule (32K95 histogram); EM histograms as Stage 1."
+}

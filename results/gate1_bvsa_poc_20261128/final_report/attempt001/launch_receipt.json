@@ -1,0 +1,46 @@
+{
+  "status": "preflight_complete_study1a_running",
+  "base_commit": "e182b410941418e837ff5a9f45c76954079f1a30",
+  "source_sha256": {
+    "experiments/gate1_bvsa_allocation.py": "c5f52b5e75599db636f5417f645cfeee5601a29e03f06f260e9844ebe0491bcc",
+    "experiments/gate1_bvsa_kernels.py": "c5dcb35233a89ca9b6eaaae5889a23cb049bf7799930b9a0bc9856699ae2605d",
+    "experiments/gate1_bvsa_length.py": "7be4f952de0092991d527db2d958fe1795dfd100a9cadb47c8389914adf4218c",
+    "experiments/gate1_bvsa_runtime.py": "13ddd6fdcc24a753c1b7017eda4d13496e1120031193586549f8e69909abc961",
+    "experiments/gate1_bvsa_selectors.py": "bfe64f4ee884ed1eb3a26922a77eea389d01dc0a7b3adf85f2282e1e498a7d74",
+    "experiments/gate1_llada_progress.py": "75893bc29c2994d20309dab6386c467c07a0e935d8d884439d373ad95a66e6c6",
+    "experiments/gate1_study1a.py": "829edd8636c9d66315b1e7626981277252ce92a801db3639e6dcc1921a007b13",
+    "tests/test_gate1_bvsa_allocation.py": "ba604d3706172ebcc502a9b4f7ee59937bdba2db4f352f59da05860f083f859e",
+    "tests/test_gate1_bvsa_length.py": "732414ccda13417f4aab74839efb398b717f1c1701828a284d20d33ea3ca3ecf",
+    "tests/test_gate1_bvsa_selectors.py": "0c36dfe3193147dbaee220886472ed581d11649351887348eb3d7fd3d37e848a",
+    "tests/test_gate1_llada_progress.py": "9f9ac16700c581e9aa4b1376682ad5cf1699901acd89dd8b883ca6919ceb5b54",
+    "scripts/gate1_bvsa_microbench.py": "3e756a178ed3ffb4f600b7e3be2e054d76f2613379257864021e118b7f9b1e2e",
+    "experiments/gate0_llada_external_runner.py": "6c48f4bec84909862159ee0b5ffe9418d47df460914bc60a80584fd74da91acc",
+    "experiments/gate0_llada_suite_runner.py": "34e9f3cf3e23a6498ccf5bf158c62149d8d38d3a4dc7e70ad527107c9019ce74",
+    "experiments/gate0_diffusiongemma_runner.py": "7f50fa1687652b341611eeac36b8839a716361cc46fea1fd517b93a184519d62",
+    "experiments/gate0_sota_diffusiongemma_runtime.py": "63d2ab8fdcace87ba292892d3f1aa8a46998e22c28ecd258da2b75efe13c8a00",
+    "results/gate1_bvsa_poc_20261128/study1a_value/attempt001/audit_matrix.py": "ac803ab9f779f92579e69af177be0db0f26a155531bf56a68514450164d218ae",
+    "results/gate1_bvsa_poc_20261128/study1a_value/attempt001/run_matrix.py": "c98e7b245d6ec2b2475161429f1a33818814b881ae9b7fdd469eb1d3427f3565",
+    "results/gate1_bvsa_poc_20261128/study1b_budgets/attempt001/calibrate_length.py": "178a956d303796e60ee8f5a83f4b8160a578e499403f3255c3df82b38634929e"
+  },
+  "artifact_sha256": {
+    "microbench/attempt001/preflight_receipt.json": "2483e313d22bb3a30b4ce711eaec8009fe3e21b9c0f00cc8e4981f614e3986c3",
+    "microbench/attempt001/microbench_receipt.json": "f703ccbfc92ee55279701d55411d8a3a2e7653716fa5cb414222fc4165a4cba9",
+    "microbench/attempt001/bvsa_microbench.csv": "2a25fdcec8d1e05d13bda80f34086837a8c804a861f067ed454aafed47afef73",
+    "study1a_value/attempt001/matrix_protocol.json": "26fcde7e50e046cd0fde31df2dd55c2979ef276acf81efb3f4c58b825efd652c",
+    "study1a_value/attempt001/model_data_scorer_receipt.json": "4f8d930155b37730f92d2fda4262870ce7b69bf8db7a1372eceff21b3d8c54e2",
+    "study1a_value/attempt001/checkpoints/ruler4k_s95_value_norm/audit_receipt.json": "a4c45a415771fb39807855fead45820baba69aeea07823a95176a0bb19500c10",
+    "study1b_budgets/attempt001/allocation_unit_receipt.json": "c0fae0c1b7f3e44bada8943ab981ed663d0756d5136ed848217f2e2629a651dd",
+    "study1b_budgets/attempt001/native_progress_hook_receipt.json": "5023e3a3341057721ca13f0306493b7e5ccca8f17eed36ad705544c992c544a5",
+    "study1b_budgets/attempt001/calibration_input_receipt.json": "790e0d404e633d7ed17173d61e54d5c1015d3654085f3ff07f602fef08e26e72",
+    "study1d_freeze/attempt001/ruler32k_capacity_receipt.json": "4b538df61956b36c6da6d081bc845ab02791b05978777a9c96b293337750e7c0",
+    "final_report/attempt001/preflight_and_launch.md": "faee693fffc615e96912d60d0cee5f19e86901c07bff67f7991095148aa20597",
+    "final_report/attempt001/gate3_readiness.md": "eaf65ffe6e6a93945878a62dcc1052798362f533279c5f548da6b9b41d930557",
+    "final_report/attempt001/microbench_summary.csv": "7e9fb1b7c4c6651be4b0585cdd16cc37c5a42a330c82cb56c189dd0ff257b2e4"
+  },
+  "publication_privacy_scan": {
+    "artifacts": 13,
+    "forbidden_field_hits": 0,
+    "private_gitignore_checks": 3
+  },
+  "git_staging_available": false
+}

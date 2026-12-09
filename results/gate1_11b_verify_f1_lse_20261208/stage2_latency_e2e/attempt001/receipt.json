@@ -1,0 +1,125 @@
+{
+  "artifact_count": 17,
+  "artifacts": {
+    "batched_e2e_lse/batched_e2e_verify.csv": {
+      "bytes": 4067,
+      "private": false,
+      "sha256": "ab376e05d4ee342ec45eb49cabdb29b3a7c849eadba285bc65ec12669df0c8f5"
+    },
+    "batched_e2e_lse/batched_e2e_verify.json": {
+      "bytes": 20124,
+      "private": false,
+      "sha256": "a5c0b88fdabdbd6fe3f5ad8eb5df2423d74cf4ef44378a534bfc6aa4757cb2a7"
+    },
+    "latency_dg/latency_components_dg.csv": {
+      "bytes": 5337,
+      "private": false,
+      "sha256": "438a72ba4bf55781605f5e0f829411af21f86de511595f302659791d0a59c152"
+    },
+    "latency_dg/receipt_dg.json": {
+      "bytes": 2110,
+      "private": false,
+      "sha256": "3097cade374790bc31fde86ca80d069dcebf26cfcf9fd4e6c678ab4b3182367b"
+    },
+    "latency_dg/state_dg_128k_stress_b1.json": {
+      "bytes": 11682,
+      "private": false,
+      "sha256": "eed89d18f8fc1702ded3bd1cfe8a09eba78f37570b799de0d5737896af471aa3"
+    },
+    "latency_dg/state_dg_gw45k_64_b1.json": {
+      "bytes": 12689,
+      "private": false,
+      "sha256": "1e7f78ced812ae4d1bd19353cd8c7c2f8cba80ff95fb33c58384aa0499f6eb07"
+    },
+    "latency_llada/latency_components_llada.csv": {
+      "bytes": 46046,
+      "private": false,
+      "sha256": "c86a28a0ccbee7da11d263eddfa47641652e23b0f951167882cecc26a56525d5"
+    },
+    "latency_llada/receipt_llada.json": {
+      "bytes": 2364,
+      "private": false,
+      "sha256": "4693aafd925dded12a25bdf77611308f96e27d59f186643d46e10f6424c8cd0f"
+    },
+    "latency_llada/state_llada_128k_stress_b1.json": {
+      "bytes": 15117,
+      "private": false,
+      "sha256": "4ad8394e2b21484b3072b5939cc54923156286116e95ccbfac7d55643018c865"
+    },
+    "latency_llada/state_llada_128k_stress_b4.json": {
+      "bytes": 15099,
+      "private": false,
+      "sha256": "1d56835b2d153f8677c2a7c96671f4c88f7a460bf00b71911f2166b3b18d8b9f"
+    },
+    "latency_llada/state_llada_128k_stress_b8.json": {
+      "bytes": 15108,
+      "private": false,
+      "sha256": "ddeff840a1b8834b3225213290aad2b1fd393dfdae726e2a72011b5372629c54"
+    },
+    "latency_llada/state_llada_ruler32k_95_b1.json": {
+      "bytes": 17106,
+      "private": false,
+      "sha256": "8eefc00b7531bc8f5d1f7fcae4c7b153e5bf35c8a1e21c08651c6f4a4ad9038a"
+    },
+    "latency_llada/state_llada_ruler32k_95_b4.json": {
+      "bytes": 17097,
+      "private": false,
+      "sha256": "ee26778d6d13a9e11b1c2658617126f90417c8004ec1a87d43939ac6cad514e9"
+    },
+    "latency_llada/state_llada_ruler32k_95_b8.json": {
+      "bytes": 17103,
+      "private": false,
+      "sha256": "836c71edbe080a9bb32c4ee8c448fc0a4044682a967be94ce594c3e13821a670"
+    },
+    "latency_llada/state_llada_ruler4k_95_b1.json": {
+      "bytes": 22127,
+      "private": false,
+      "sha256": "fbc8ecf1f73280947efef39705db1fe95908d977750872a255d5d95cc3749673"
+    },
+    "latency_plan_dg.json": {
+      "bytes": 1101,
+      "private": false,
+      "sha256": "3093a5faa10efd8613298075b7e8d71d1ed95a61acb3a17f87b826a8fbdf3de7"
+    },
+    "latency_plan_llada.json": {
+      "bytes": 1556,
+      "private": false,
+      "sha256": "e269c45cd5f86c4a5295b95f479da97a8b51a836c271298a7157653949a0a11a"
+    }
+  },
+  "frozen_kernel_sha256": "e4fdf1e8e2c10324f4066791a68ccf9e01fb495ac0ff12f1ff768e30b5f2e668",
+  "gate": "1.11B",
+  "privacy": {
+    "passed": true,
+    "private_dirs": {},
+    "private_dirs_not_0700": {},
+    "public_raw_text_findings": []
+  },
+  "source_sha256": {
+    "experiments/gate1_11_batched_e2e.py": "9f8cfc8d666f923a14e5527fa76b21e3b630e62c040be43be1beaaef8c3f283c",
+    "experiments/gate1_11_common.py": "d0ee2e7ca3dfa28d8e375befe6f5bdc574fa304e2842f4668935243615b2dd9f",
+    "experiments/gate1_11_dg_runner.py": "ee8d1800b2ac3dddbb1cd38517d663b21ed8f496b01762aa326441201538211d",
+    "experiments/gate1_11_kernels.py": "e4fdf1e8e2c10324f4066791a68ccf9e01fb495ac0ff12f1ff768e30b5f2e668",
+    "experiments/gate1_11_kernels_v1.py": "3fb9a01f80db2d16fcdb1dc9ac2fcb554cb7ff9f0687179e28bd93b3b6eddea2",
+    "experiments/gate1_11_latency.py": "8623887ed4bd34abfe4d58d30337a6e77b403724bc47645ffafda17c7c24f051",
+    "experiments/gate1_11_llada_runner.py": "2590aabe048ecc537d2b58b5e870ae75be90223d6067a7fb1d17b6ed0ab8132e",
+    "experiments/gate1_11_policy.py": "310f3bdcc39ac14373d108f5fbb89c1449dff644d6688132f8a2dbaa61fae1a4",
+    "experiments/gate1_11_receipts.py": "159d60489de028512c746697b3e30ad459a02c1c6730d0773d301a5591290ef3",
+    "experiments/gate1_11_release.py": "f3275865d74497d278c75b401375827bf14062449cfecdc96bcc30cfd96bf714",
+    "experiments/gate1_11_report.py": "368d387767175369925485bdec60d8568d59202aba145df3efc03b62b3d475a5",
+    "experiments/gate1_11_tune.py": "29b7ccc9417ca8ec2b751ace35061f8f674c0b961714d434cad92e3e104ce041",
+    "experiments/gate1_11b_batched_e2e.py": "1ea3e03e193d8c3d733c08a35d96458bed25a93ae64b92a04372060555b414ec",
+    "experiments/gate1_11b_common.py": "97f29ada2570a8fe9d224e6be6530b367316441f3c891b1e7bf0202d1b83ecd9",
+    "experiments/gate1_11b_dg_runner.py": "88f566d327be4a156fa142f229db41b609e619a0eebcda7e06201cfa5c4c8117",
+    "experiments/gate1_11b_latency.py": "81246e133dd92cfa8f313e3ed20fafc57a503e4fdc11962cf6328119581ff779",
+    "experiments/gate1_11b_llada_runner.py": "21feda5bba1d699e986299ceb4db1aa17e6ff162f86f78f1257c00f45f12733f",
+    "experiments/gate1_11b_receipts.py": "faa685586120845db0c4a37b1398684e44bf2221d82ee68ca046f278b4cd42e9",
+    "experiments/gate1_11b_release.py": "35c095d5db19e1fd80c4c5dad0c42e7864a61b7943c3e803ecb976dbb9a010b4",
+    "experiments/gate1_11b_report.py": "e2ac214ad5d900259066e9229a376f4fa25f940868b061b4a471b1aeaa7814d7",
+    "tests/test_gate1_11_kernels.py": "f4db85deb3de52f813a4bb688fffebd44199e46feb2eaa88d394778c83db9b4f",
+    "tests/test_gate1_11_policy.py": "a1651ab41789bd4d38dd79c6b9d480214b9f1cadd0141f62d85b397b9a8483a5",
+    "tests/test_gate1_11b_wrappers.py": "633cb20e6f1944e5661cebf4dba4ea669595f74f9ccdc42e3a81cf94fbf36c6e"
+  },
+  "stage": "results/gate1_11b_verify_f1_lse_20261208/stage2_latency_e2e/attempt001",
+  "utc": "2026-12-08T03:01:23.612755+00:00"
+}

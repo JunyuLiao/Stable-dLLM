@@ -1,0 +1,16 @@
+arm,component,dense_ref_held_us,dense_ref_r4_us,dense_ref_refresh_us,head_dim,held_us,length,mandatory_tiles,mass_2b_held_us,mass_2b_r4_us,mass_2b_refresh_us,model,native_splits,optional_B,r4_total_us,reason,refbench_optional_B,refresh_us,replay_captures,replay_compiles,selfref_held_us,selfref_r4_amortizes_vs_mass_2b,selfref_r4_us,selfref_refresh_us,status,timed_captures,timed_compiles
+,,9.914,219.336,189.594,128,,4096,1,9.757,118.727,89.456,llada22_mini,,,,,3,,0,0,9.87,False,239.462,209.852,,,
+,,34.035,764.209,662.104,128,,32768,1,43.954,355.967,224.105,llada22_mini,,,,,25,,0,0,33.965,False,543.397,441.502,,,
+,,58.11,1242.267,1067.937,128,,65536,1,85.229,568.286,312.599,llada22_mini,,,,,51,,0,0,58.335,False,765.413,590.408,,,
+,,108.059,2275.234,1951.057,128,,131072,1,163.906,1012.795,521.077,llada22_mini,,,,,102,,0,0,107.996,False,1228.945,904.957,,,
+,,63.084,776.685,587.433,512,,4096,4,64.187,513.284,320.723,diffusiongemma,2,,,,1,,0,0,62.075,False,759.265,573.04,,,
+,,162.601,4097.576,3609.773,512,,32768,4,212.989,2602.571,1963.604,diffusiongemma,2,,,,22,,0,0,162.573,False,3488.977,3001.258,,,
+,,253.805,7834.401,7072.986,512,,65536,4,383.726,4944.612,3793.434,diffusiongemma,2,,,,48,,0,0,254.781,False,6533.255,5768.912,,,
+,,418.538,15312.142,14056.528,512,,131072,4,719.677,9688.29,7529.259,diffusiongemma,2,,,,99,,0,0,419.438,False,12646.434,11388.12,,,
+dense_fa4,complete_call,,,,,,46080,,,,,diffusiongemma,,64,1839.272,,,,,,,,,,measured,0,0
+exact_mass_b,,,,,,483.856,46080,,,,,diffusiongemma,2,64,4376.506,,,2924.938,,,,,,,measured,0,0
+exact_mass_2b,,,,,,871.681,46080,,,,,diffusiongemma,2,128,5959.084,,,3344.041,,,,,,,measured,0,0
+dense_fa4,complete_call,,,,,,131072,,,,,diffusiongemma,,102,5212.449,,,,,,,,,,measured,0,0
+exact_mass_b,,,,,,734.954,131072,,,,,diffusiongemma,2,102,9749.915,,,7545.053,,,,,,,measured,0,0
+exact_mass_2b,,,,,,1374.092,131072,,,,,diffusiongemma,2,204,12323.925,,,8201.649,,,,,,,measured,0,0
+tail_compensation_estimators,,,,,,,,,,,,,,,,Filter 1 survivor was not established because the prescribed exposed state cohort was unavailable.,,,,,,,,,not_run,,

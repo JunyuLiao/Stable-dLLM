@@ -1,0 +1,207 @@
+{
+ "cells": [
+  {
+   "cell": "llada/ruler4k/95",
+   "kind": "ruler",
+   "winner": "results/gate1_10_fp8_floored_r1_20261207/stage2_floor_screen/attempt001/s2b_ruler4k_95/f1_2_fl-q_bos-1_disc-fp8_qp-8_dm-amax",
+   "gate110": {
+    "lse_screen": "results/gate1_10_fp8_floored_r1_20261207/stage2_floor_screen/attempt001/s2b_ruler4k_95/f1_2_fl-q_bos-1_disc-fp8_qp-8_dm-lse",
+    "exact_flm_screen": "results/gate1_10_fp8_floored_r1_20261207/stage2_floor_screen/attempt001/s2a_ruler4k_95/f1_2_fl-m_bos-1",
+    "fp8_subem_b_screen": "results/gate1_10_fp8_floored_r1_20261207/stage3_full_verify/attempt001/llada_ruler4k_95_ctrl/sem_1_disc-fp8_qp-8_dm-amax"
+   },
+   "prior": {
+    "g19_exact_r1_bos": "results/gate1_9_sublinear_rmass_20261206/stage3_full_verify/attempt001/llada_ruler4k_95/r1_2_bos-1",
+    "g19_subem_blat6_exact": "results/gate1_9_sublinear_rmass_20261206/stage3_full_verify/attempt001/llada_ruler4k_95_ctrl/em_1_n-6",
+    "w1_g18": "results/gate1_8_commit_sync_fast_20261205/stage3_full_verify/attempt001/llada_ruler4k_95/wave_frozen_2_rc2-full",
+    "em1_live_g18": "results/gate1_8_commit_sync_fast_20261205/stage3_full_verify/attempt001/llada_ruler4k_95_em_blat/uniform_1",
+    "em_blat6_g18": "results/gate1_8_commit_sync_fast_20261205/stage3_full_verify/attempt001/llada_ruler4k_95_em_blat_fairpack/uniform_6"
+   },
+   "archive": [
+    "wave_static_bos0",
+    "exact_mass_b",
+    "exact_mass_2b",
+    "allkept_fa4"
+   ],
+   "threshold": 79.0,
+   "powered": true,
+   "nc_ref": null,
+   "skip_band": null
+  },
+  {
+   "cell": "llada/ruler4k/97",
+   "kind": "ruler",
+   "winner": "results/gate1_10_fp8_floored_r1_20261207/stage2_floor_screen/attempt001/s2b_ruler4k_97/f1_2_fl-q_bos-1_disc-fp8_qp-8_dm-amax",
+   "gate110": {
+    "lse_screen": "results/gate1_10_fp8_floored_r1_20261207/stage2_floor_screen/attempt001/s2b_ruler4k_97/f1_2_fl-q_bos-1_disc-fp8_qp-8_dm-lse",
+    "fp8_subem_b_screen": "results/gate1_10_fp8_floored_r1_20261207/stage3_full_verify/attempt001/llada_ruler4k_97_ctrl/sem_1_disc-fp8_qp-8_dm-amax",
+    "diag_qp32_screen": "results/gate1_10_fp8_floored_r1_20261207/stage3_full_verify/attempt001/diag_ruler4k_97_qp32/f1_2_fl-q_bos-1_disc-fp8_qp-32_dm-amax"
+   },
+   "prior": {
+    "g19_exact_r1_bos": "results/gate1_9_sublinear_rmass_20261206/stage3_full_verify/attempt001/llada_ruler4k_97/r1_2_bos-1",
+    "g19_subem_blat3_exact": "results/gate1_9_sublinear_rmass_20261206/stage3_full_verify/attempt001/llada_ruler4k_97_ctrl/em_1_n-3",
+    "w1_g18": "results/gate1_8_commit_sync_fast_20261205/stage3_full_verify/attempt001/llada_ruler4k_97/wave_frozen_2_rc2-full",
+    "em1_live_g18": "results/gate1_8_commit_sync_fast_20261205/stage3_full_verify/attempt001/llada_ruler4k_97_em_blat_tie/uniform_1",
+    "em_blat3_g18": "results/gate1_8_commit_sync_fast_20261205/stage3_full_verify/attempt001/llada_ruler4k_97_em_blat_fairpack/uniform_3"
+   },
+   "archive": [
+    "wave_static_bos0",
+    "exact_mass_b",
+    "exact_mass_2b",
+    "allkept_fa4"
+   ],
+   "threshold": 72.0,
+   "powered": true,
+   "nc_ref": null,
+   "skip_band": null
+  },
+  {
+   "cell": "llada/humaneval/50",
+   "kind": "humaneval",
+   "winner": "results/gate1_10_fp8_floored_r1_20261207/stage2_floor_screen/attempt001/s2b_humaneval_50/f1_2_fl-q_bos-1_disc-fp8_qp-8_dm-amax",
+   "gate110": {
+    "lse_screen": "results/gate1_10_fp8_floored_r1_20261207/stage2_floor_screen/attempt001/s2b_humaneval_50/f1_2_fl-q_bos-1_disc-fp8_qp-8_dm-lse",
+    "fp8_subem_b_screen": "results/gate1_10_fp8_floored_r1_20261207/stage3_full_verify/attempt001/llada_humaneval_50_ctrl/sem_1_disc-fp8_qp-8_dm-amax",
+    "diag_qp32_screen": "results/gate1_10_fp8_floored_r1_20261207/stage3_full_verify/attempt001/diag_humaneval_50_qp32/f1_2_fl-q_bos-1_disc-fp8_qp-32_dm-amax"
+   },
+   "prior": {
+    "g19_exact_r1_bos": "results/gate1_9_sublinear_rmass_20261206/stage3_full_verify/attempt001/llada_humaneval_50/r1_2_bos-1",
+    "g19_subem_b_exact": "results/gate1_9_sublinear_rmass_20261206/stage3_full_verify/attempt001/llada_humaneval_50_ctrl/em_1",
+    "w1_g18_nontransductive": "results/gate1_8_commit_sync_fast_20261205/stage3_full_verify/attempt001/llada_humaneval_50/wave_frozen_2_rc2-full"
+   },
+   "archive": [
+    "wave_static_bos0",
+    "exact_mass_b",
+    "exact_mass_2b",
+    "allkept_fa4"
+   ],
+   "threshold": 80.0,
+   "powered": true,
+   "nc_ref": "allkept_fa4",
+   "skip_band": [
+    0.44,
+    0.53
+   ],
+   "must_beat_ci": "fp8_subem_b_screen"
+  },
+  {
+   "cell": "llada/ruler32k/95",
+   "kind": "ruler",
+   "winner": "results/gate1_10_fp8_floored_r1_20261207/stage2_floor_screen/attempt001/s2b_ruler32k_95/f1_2_fl-q_bos-1_disc-fp8_qp-8_dm-amax",
+   "gate110": {
+    "lse_full": "results/gate1_10_fp8_floored_r1_20261207/stage2_floor_screen/attempt001/s2b_ruler32k_95/f1_2_fl-q_bos-1_disc-fp8_qp-8_dm-lse",
+    "fp8_subem_blat65_screen": "results/gate1_10_fp8_floored_r1_20261207/stage3_full_verify/attempt001/llada_ruler32k_95_ctrl/sem_1_disc-fp8_qp-8_dm-amax_n-65"
+   },
+   "prior": {
+    "g19_exact_r1_bos": "results/gate1_9_sublinear_rmass_20261206/stage3_full_verify/attempt001/llada_ruler32k_95/r1_2_bos-1",
+    "g19_subem_blat65_exact": "results/gate1_9_sublinear_rmass_20261206/stage3_full_verify/attempt001/llada_ruler32k_95_ctrl/em_1_n-65",
+    "w1_g18": "results/gate1_8_commit_sync_fast_20261205/stage3_full_verify/attempt001/llada_ruler32k_95/wave_frozen_2_rc2-full",
+    "em_blat78_g18": "results/gate1_8_commit_sync_fast_20261205/stage3_full_verify/attempt001/llada_ruler32k_95_em_blat_retry001/uniform_78"
+   },
+   "archive": [
+    "wave_static_bos0",
+    "exact_mass_b",
+    "exact_mass_2b",
+    "allkept_fa4"
+   ],
+   "threshold": 89.0,
+   "powered": false,
+   "nc_ref": "allkept_fa4",
+   "skip_band": null,
+   "sub_em_blat": "fp8_subem_blat65_screen"
+  },
+  {
+   "cell": "llada/ruler32k/97",
+   "kind": "ruler",
+   "winner": "results/gate1_10_fp8_floored_r1_20261207/stage3_full_verify/attempt001/llada_ruler32k_97/f1_2_fl-q_bos-1_disc-fp8_qp-8_dm-amax",
+   "prior": {
+    "g19_exact_r1_bos": "results/gate1_9_sublinear_rmass_20261206/stage3_full_verify/attempt001/llada_ruler32k_97/r1_2_bos-1",
+    "w1_g18": "results/gate1_8_commit_sync_fast_20261205/stage3_full_verify/attempt001/llada_ruler32k_97/wave_frozen_2_rc2-full"
+   },
+   "archive": [
+    "wave_static_bos0",
+    "exact_mass_b",
+    "exact_mass_2b",
+    "allkept_fa4"
+   ],
+   "threshold": 87.5,
+   "powered": false,
+   "nc_ref": null,
+   "skip_band": null,
+   "gate110": {}
+  },
+  {
+   "cell": "dg/graphwalks45k/64",
+   "kind": "graphwalks",
+   "winner": "results/gate1_10_fp8_floored_r1_20261207/stage3_full_verify/attempt001/dg_graphwalks45k_64/f1_2_fl-q_bos-1_disc-fp8_qp-32_dm-amax",
+   "gate110": {
+    "fp8_subem_blat96_screen": "results/gate1_10_fp8_floored_r1_20261207/stage3_full_verify/attempt001/dg_graphwalks45k_64_ctrl/sem_1_disc-fp8_qp-32_dm-amax_n-96"
+   },
+   "prior": {
+    "g19_exact_r1_bos": "results/gate1_9_sublinear_rmass_20261206/stage3_full_verify/attempt001/dg_graphwalks45k_64/r1_2_bos-1",
+    "g19_subem_blat96_exact": "results/gate1_9_sublinear_rmass_20261206/stage3_full_verify/attempt001/dg_graphwalks45k_64_ctrl/em_1_n-96",
+    "g19_em_blat128_live": "results/gate1_9_sublinear_rmass_20261206/stage3_full_verify/attempt001/dg_graphwalks45k_64_ctrl/uniform_128",
+    "w1_g18": "results/gate1_8_commit_sync_fast_20261205/stage3_full_verify/attempt001/dg_graphwalks45k_64/wave_frozen_2_rc2-full"
+   },
+   "archive": [
+    "wave_static_bos0",
+    "exact_mass_b",
+    "exact_mass_2b",
+    "dense_full"
+   ],
+   "threshold": 42.0,
+   "powered": false,
+   "nc_ref": null,
+   "skip_band": null,
+   "sub_em_blat": "fp8_subem_blat96_screen"
+  },
+  {
+   "cell": "dg/graphwalks45k/256",
+   "kind": "graphwalks",
+   "winner": "results/gate1_10_fp8_floored_r1_20261207/stage3_full_verify/attempt001/dg_graphwalks45k_256/f1_2_fl-q_bos-1_disc-fp8_qp-32_dm-amax",
+   "gate110": {
+    "exact_f1_screen": "results/gate1_10_fp8_floored_r1_20261207/stage2_floor_screen/attempt001/s2a_dg_gw45k_256_retry001/f1_2_fl-q_bos-1",
+    "exact_fm_screen": "results/gate1_10_fp8_floored_r1_20261207/stage2_floor_screen/attempt001/s2a_dg_gw45k_256_marginal/fm_2_fl-q_bos-1"
+   },
+   "prior": {
+    "g19_exact_r1_bos": "results/gate1_9_sublinear_rmass_20261206/stage3_full_verify/attempt001/dg_graphwalks45k_256/r1_2_bos-1",
+    "w1_g18": "results/gate1_8_commit_sync_fast_20261205/stage3_full_verify/attempt001/dg_graphwalks45k_256/wave_frozen_2_rc2-full"
+   },
+   "archive": [
+    "wave_static_bos0",
+    "exact_mass_b",
+    "exact_mass_2b",
+    "dense_full"
+   ],
+   "threshold": 44.0,
+   "powered": false,
+   "nc_ref": null,
+   "skip_band": null
+  },
+  {
+   "cell": "dg/humaneval/50",
+   "kind": "dg_humaneval",
+   "winner": "results/gate1_10_fp8_floored_r1_20261207/stage3_full_verify/attempt001/dg_humaneval_50/f1_2_fl-q_bos-1_disc-fp8_qp-32_dm-amax",
+   "prior": {
+    "g19_exact_r1_bos": "results/gate1_9_sublinear_rmass_20261206/stage3_full_verify/attempt001/dg_humaneval_50/r1_2_bos-1",
+    "w1_g18": "results/gate1_8_commit_sync_fast_20261205/stage3_full_verify/attempt001/dg_humaneval_50/wave_frozen_2_rc2-full"
+   },
+   "archive": [
+    "exact_mass_2b",
+    "dense_full",
+    "allkept_fa4"
+   ],
+   "threshold": 94.5,
+   "powered": true,
+   "nc_ref": null,
+   "skip_band": null,
+   "gate110": {}
+  }
+ ],
+ "pareto": [
+  "results/gate1_10_fp8_floored_r1_20261207/stage3_full_verify/attempt001/latency_llada_32k95",
+  "results/gate1_10_fp8_floored_r1_20261207/stage3_full_verify/attempt001/latency_llada_32k97_4k95",
+  "results/gate1_10_fp8_floored_r1_20261207/stage3_full_verify/attempt001/latency_dg"
+ ],
+ "e2e": "results/gate1_10_fp8_floored_r1_20261207/stage3_5_batched_e2e/attempt001/e2e_try001",
+ "note": "Winner = frozen rule f1:2:fl=q:bos=1:disc=fp8:dm=amax (Q_probe 8 LLaDA / 32 DG). RULER4K and LLaDA HumanEval winner leaves are screen mode (no clean timing); prior / archive references are Gate 1.6-1.9 leaves on the same exposed cohorts and harness."
+}

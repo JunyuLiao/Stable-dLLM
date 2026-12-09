@@ -1,0 +1,430 @@
+{
+ "arm": {
+  "bos": true,
+  "budget": 1.0,
+  "cap": 2.0,
+  "disc": "afp8",
+  "discovery": "all-row native FP8 e4m3, single launch (frozen Gate 1.11 kernel)",
+  "dmode": "lse",
+  "eps": null,
+  "epsilon_used": false,
+  "floor": "0",
+  "floor_used": 0,
+  "gate": "1.12",
+  "name": "l2x:2:dm=lse",
+  "probe": 0,
+  "query_subsampling": false,
+  "rank": "l2_rowmax",
+  "rc2": "off",
+  "select": "l2x",
+  "tail": "none",
+  "tiles": 0
+ },
+ "controls": [
+  {
+   "arm": "sem:1:disc=afp8:dm=lse",
+   "cell": "llada/humaneval/50",
+   "kind": "humaneval",
+   "mode": "screen",
+   "model": "llada",
+   "name": "subem_b",
+   "optional": false,
+   "out": "results/gate1_12_l2mr_lossless_20261208/stage3_full_verify/attempt001/llada_humaneval_50_ctrl",
+   "panel": "humaneval",
+   "point": 50,
+   "reuse": "results/gate1_11b_verify_f1_lse_20261208/stage1_verify_accuracy/attempt001/llada_humaneval_50_ctrl/sem_1_disc-afp8_dm-lse",
+   "reuse_note": "Gate 1.11B same-discovery FP8-LSE Sub-EM@B leaf (frozen kernel e4fdf1e8, same discovery and budget)"
+  },
+  {
+   "arm": "sem:1:disc=afp8:dm=lse",
+   "cell": "llada/ruler4k/95",
+   "kind": "ruler",
+   "mode": "screen",
+   "model": "llada",
+   "name": "subem_b",
+   "optional": false,
+   "out": "results/gate1_12_l2mr_lossless_20261208/stage3_full_verify/attempt001/llada_ruler4k_95_ctrl",
+   "panel": "ruler4k",
+   "point": 95,
+   "reuse": "results/gate1_11b_verify_f1_lse_20261208/stage1_verify_accuracy/attempt001/llada_ruler4k_95_ctrl/sem_1_disc-afp8_dm-lse",
+   "reuse_note": "Gate 1.11B same-discovery FP8-LSE Sub-EM@B leaf (frozen kernel e4fdf1e8, same discovery and budget)"
+  },
+  {
+   "arm": "sem:1:disc=afp8:dm=lse",
+   "cell": "llada/ruler4k/97",
+   "kind": "ruler",
+   "mode": "screen",
+   "model": "llada",
+   "name": "subem_b",
+   "optional": false,
+   "out": "results/gate1_12_l2mr_lossless_20261208/stage3_full_verify/attempt001/llada_ruler4k_97_ctrl",
+   "panel": "ruler4k",
+   "point": 97,
+   "reuse": "results/gate1_11b_verify_f1_lse_20261208/stage1_verify_accuracy/attempt001/llada_ruler4k_97_ctrl/sem_1_disc-afp8_dm-lse",
+   "reuse_note": "Gate 1.11B same-discovery FP8-LSE Sub-EM@B leaf (frozen kernel e4fdf1e8, same discovery and budget)"
+  },
+  {
+   "arm": "sem:1:disc=afp8:dm=lse",
+   "cell": "llada/humaneval/35",
+   "kind": "humaneval",
+   "mode": "screen",
+   "model": "llada",
+   "name": "subem_b",
+   "optional": true,
+   "out": "results/gate1_12_l2mr_lossless_20261208/stage3_full_verify/attempt001/llada_humaneval_35_ctrl",
+   "panel": "humaneval",
+   "point": 35
+  },
+  {
+   "arm": "sem:1:disc=afp8:dm=lse:n=<b_lat>",
+   "b_lat_rule": "b_lat.subem of the frozen arm's own-mask B = 1 latency state (fallback: smallest grid budget, labeled)",
+   "cell": "llada/ruler32k/95",
+   "kind": "ruler",
+   "mode": "screen",
+   "model": "llada",
+   "name": "subem_blat",
+   "out": "results/gate1_12_l2mr_lossless_20261208/stage3_full_verify/attempt001/llada_ruler32k_95_ctrl",
+   "panel": "ruler32k",
+   "point": 95,
+   "reuse_candidate": "results/gate1_11b_verify_f1_lse_20261208/stage1_verify_accuracy/attempt001/llada_ruler32k_95_ctrl/sem_1_disc-afp8_dm-lse_n-65",
+   "reuse_if_b_lat": 65
+  },
+  {
+   "arm": "sem:1:disc=afp8:dm=lse:n=<b_lat>",
+   "b_lat_rule": "b_lat.subem of the frozen arm's own-mask B = 1 latency state (fallback: smallest grid budget, labeled)",
+   "cell": "dg/graphwalks45k/64",
+   "kind": "graphwalks",
+   "mode": "screen",
+   "model": "dg",
+   "name": "subem_blat",
+   "out": "results/gate1_12_l2mr_lossless_20261208/stage3_full_verify/attempt001/dg_graphwalks45k_64_ctrl",
+   "panel": "graphwalks45k",
+   "point": 64,
+   "reuse_candidate": "results/gate1_11b_verify_f1_lse_20261208/stage1_verify_accuracy/attempt001/dg_graphwalks45k_64_ctrl/sem_1_disc-afp8_dm-lse_n-96",
+   "reuse_if_b_lat": 96
+  }
+ ],
+ "decision": "D-043",
+ "gate": "1.12",
+ "kernel_sha256": {
+  "experiments/gate1_11_kernels.py": "e4fdf1e8e2c10324f4066791a68ccf9e01fb495ac0ff12f1ff768e30b5f2e668",
+  "experiments/gate1_12_kernels.py": "34519c1e3c84a63d941e84e6b649e1010cbddd8b939eafa7f441e348e65517ca"
+ },
+ "models": [
+  "LLaDA2.2-mini",
+  "DiffusionGemma-26B-A4B"
+ ],
+ "note": "Stage 2 cells are exposed development cohorts; reusing the frozen arm's Stage 2 leaves in Stage 3 is deterministic replay (same code, arm, panel, mode), labeled per cell.",
+ "route": "best_complete_no_arm_meets_all_bars",
+ "rules": {
+  "refine": "Exactly one pre-logged refinement round, only if no arm is eligible after w4: the best Stage 2 arm (most bars met, then mean margin, then the survive tie-breaks) re-runs with a one-tile per-unit floor (':fl=1', the minimal non-zero floor; everything else unchanged) through the same four cells in the same order, stopping at the first missed bar. If it is eligible it is the winner; otherwise the winner is the best complete arm by (bars met, mean margin) and Stage 3 reports the honest result.",
+  "select": "Eligible = ran all four cells and met all four bars. Rank eligible arms by mean margin, then minimum margin, then lse before amax, then Stage 0 form order. lse is the default estimator: a top-ranked amax arm is chosen only if it clears every bar on both models AND is within 1.0 pp of its same-form lse partner on DG GW-45K B=256 and LLaDA RULER4K-97 (amax >= lse - 1.0 on each cell the lse partner ran); otherwise the next-ranked arm is considered.",
+  "survive": "After each wave an arm survives if it meets the bar of every Stage 2 cell it has run. If no arm survives, the two arms with the highest mean margin (accuracy - bar, over the cells run) continue, flagged no_arm_meets_bars, so the freeze has complete data. A wave runs at most max_arms survivors, ranked by mean margin, then minimum margin, then lse before amax, then the Stage 0 form order.",
+  "unified": "One arm (same name, selector, estimator, discovery, cap, floor) is frozen for LLaDA2.2-mini and DiffusionGemma-26B-A4B."
+ },
+ "screen_plan_sha256": "d7f6404d8cf165da180934d5dd6ac4fab137ef4c212bc45742a482fca57f24fa",
+ "selection": {
+  "route": "best_complete_no_arm_meets_all_bars",
+  "scores": {
+   "l2u:2:dm=amax": {
+    "all_met": false,
+    "form_rank": 0,
+    "lse": false,
+    "mean": -7.2333258054802805,
+    "met": 2,
+    "min": -19.19753086419753,
+    "ran": 4
+   },
+   "l2u:2:dm=lse": {
+    "all_met": false,
+    "form_rank": 0,
+    "lse": true,
+    "mean": -1.5512820512820582,
+    "met": 0,
+    "min": -1.5512820512820582,
+    "ran": 1
+   },
+   "l2x:2:dm=amax": {
+    "all_met": false,
+    "form_rank": 1,
+    "lse": false,
+    "mean": -1.1666666666666714,
+    "met": 0,
+    "min": -1.1666666666666714,
+    "ran": 1
+   },
+   "l2x:2:dm=lse": {
+    "all_met": false,
+    "form_rank": 1,
+    "lse": true,
+    "mean": -2.198731225564927,
+    "met": 2,
+    "min": -5.475037472616165,
+    "ran": 4
+   },
+   "l2x:2:dm=lse:fl=1": {
+    "all_met": false,
+    "form_rank": 1,
+    "lse": true,
+    "mean": -0.01282051282052521,
+    "met": 0,
+    "min": -0.01282051282052521,
+    "ran": 1
+   }
+  }
+ },
+ "stage0_decision_sha256": "6be0aca8b52236271e388063f25e97b182c77283f04868d4d92880a77ebb2c08",
+ "stage2_results": {
+  "l2u:2:dm=amax": {
+   "w1": {
+    "accuracy": 89.87179487179486,
+    "dir": "results/gate1_12_l2mr_lossless_20261208/stage2_screen/attempt001/w1_llada_ruler32k_95/l2u_2_dm-amax"
+   },
+   "w2": {
+    "accuracy": 60.794871794871796,
+    "dir": "results/gate1_12_l2mr_lossless_20261208/stage2_screen/attempt001/w2_llada_ruler4k_97/l2u_2_dm-amax"
+   },
+   "w3": {
+    "accuracy": 25.80246913580247,
+    "dir": "results/gate1_12_l2mr_lossless_20261208/stage2_screen/attempt001/w3_dg_graphwalks45k_256/l2u_2_dm-amax"
+   },
+   "w4": {
+    "accuracy": 81.09756097560975,
+    "dir": "results/gate1_12_l2mr_lossless_20261208/stage2_screen/attempt001/w4_llada_humaneval_50/l2u_2_dm-amax"
+   }
+  },
+  "l2u:2:dm=lse": {
+   "w1": {
+    "accuracy": 87.94871794871794,
+    "dir": "results/gate1_12_l2mr_lossless_20261208/stage2_screen/attempt001/w1_llada_ruler32k_95/l2u_2_dm-lse"
+   }
+  },
+  "l2x:2:dm=amax": {
+   "w1": {
+    "accuracy": 88.33333333333333,
+    "dir": "results/gate1_12_l2mr_lossless_20261208/stage2_screen/attempt001/w1_llada_ruler32k_95/l2x_2_dm-amax"
+   }
+  },
+  "l2x:2:dm=lse": {
+   "w1": {
+    "accuracy": 89.87179487179486,
+    "dir": "results/gate1_12_l2mr_lossless_20261208/stage2_screen/attempt001/w1_llada_ruler32k_95/l2x_2_dm-lse"
+   },
+   "w2": {
+    "accuracy": 67.82051282051282,
+    "dir": "results/gate1_12_l2mr_lossless_20261208/stage2_screen/attempt001/w2_llada_ruler4k_97/l2x_2_dm-lse"
+   },
+   "w3": {
+    "accuracy": 39.524962527383835,
+    "dir": "results/gate1_12_l2mr_lossless_20261208/stage2_screen/attempt001/w3_dg_graphwalks45k_256/l2x_2_dm-lse"
+   },
+   "w4": {
+    "accuracy": 80.48780487804878,
+    "dir": "results/gate1_12_l2mr_lossless_20261208/stage2_screen/attempt001/w4_llada_humaneval_50/l2x_2_dm-lse"
+   }
+  },
+  "l2x:2:dm=lse:fl=1": {
+   "w1": {
+    "accuracy": 89.48717948717947,
+    "dir": "results/gate1_12_l2mr_lossless_20261208/stage2_screen/attempt001/r1_llada_ruler32k_95/l2x_2_dm-lse_fl-1"
+   }
+  }
+ },
+ "stage3_cells": [
+  {
+   "cell": "llada/ruler32k/90",
+   "kind": "ruler",
+   "mode": "full",
+   "model": "llada",
+   "out": "results/gate1_12_l2mr_lossless_20261208/stage3_full_verify/attempt001/llada_ruler32k_90",
+   "panel": "ruler32k",
+   "point": 90,
+   "record_masks": 20,
+   "regime": "A"
+  },
+  {
+   "cell": "llada/ruler32k/95",
+   "kind": "ruler",
+   "mode": "full",
+   "model": "llada",
+   "out": "results/gate1_12_l2mr_lossless_20261208/stage3_full_verify/attempt001/llada_ruler32k_95",
+   "panel": "ruler32k",
+   "point": 95,
+   "record_masks": 20,
+   "regime": "A",
+   "reuse": "results/gate1_12_l2mr_lossless_20261208/stage2_screen/attempt001/w1_llada_ruler32k_95/l2x_2_dm-lse",
+   "reuse_note": "Stage 2 leaf of the frozen arm (same deterministic arm, panel, mode and mask recording)"
+  },
+  {
+   "cell": "llada/ruler4k/95",
+   "kind": "ruler",
+   "mode": "screen",
+   "model": "llada",
+   "out": "results/gate1_12_l2mr_lossless_20261208/stage3_full_verify/attempt001/llada_ruler4k_95",
+   "panel": "ruler4k",
+   "point": 95,
+   "record_masks": 20,
+   "regime": "A"
+  },
+  {
+   "cell": "llada/humaneval/35",
+   "kind": "humaneval",
+   "mode": "full",
+   "model": "llada",
+   "out": "results/gate1_12_l2mr_lossless_20261208/stage3_full_verify/attempt001/llada_humaneval_35",
+   "panel": "humaneval",
+   "point": 35,
+   "record_masks": 0,
+   "regime": "A"
+  },
+  {
+   "cell": "llada/humaneval/50",
+   "kind": "humaneval",
+   "mode": "full",
+   "model": "llada",
+   "out": "results/gate1_12_l2mr_lossless_20261208/stage3_full_verify/attempt001/llada_humaneval_50",
+   "panel": "humaneval",
+   "point": 50,
+   "record_masks": 0,
+   "regime": "A",
+   "reuse": "results/gate1_12_l2mr_lossless_20261208/stage2_screen/attempt001/w4_llada_humaneval_50/l2x_2_dm-lse",
+   "reuse_note": "Stage 2 leaf of the frozen arm (same deterministic arm, panel, mode and mask recording)"
+  },
+  {
+   "cell": "dg/humaneval/50",
+   "kind": "dg_humaneval",
+   "mode": "full",
+   "model": "dg",
+   "out": "results/gate1_12_l2mr_lossless_20261208/stage3_full_verify/attempt001/dg_humaneval_50",
+   "panel": "humaneval",
+   "point": 50,
+   "record_masks": 0,
+   "regime": "A"
+  },
+  {
+   "cell": "dg/graphwalks45k/256",
+   "kind": "graphwalks",
+   "mode": "full",
+   "model": "dg",
+   "out": "results/gate1_12_l2mr_lossless_20261208/stage3_full_verify/attempt001/dg_graphwalks45k_256",
+   "panel": "graphwalks45k",
+   "point": 256,
+   "record_masks": 20,
+   "regime": "A",
+   "reuse": "results/gate1_12_l2mr_lossless_20261208/stage2_screen/attempt001/w3_dg_graphwalks45k_256/l2x_2_dm-lse",
+   "reuse_note": "Stage 2 leaf of the frozen arm (same deterministic arm, panel, mode and mask recording)"
+  },
+  {
+   "cell": "llada/ruler32k/97",
+   "kind": "ruler",
+   "mode": "full",
+   "model": "llada",
+   "out": "results/gate1_12_l2mr_lossless_20261208/stage3_full_verify/attempt001/llada_ruler32k_97",
+   "panel": "ruler32k",
+   "point": 97,
+   "record_masks": 0,
+   "regime": "B"
+  },
+  {
+   "cell": "llada/ruler4k/97",
+   "kind": "ruler",
+   "mode": "screen",
+   "model": "llada",
+   "out": "results/gate1_12_l2mr_lossless_20261208/stage3_full_verify/attempt001/llada_ruler4k_97",
+   "panel": "ruler4k",
+   "point": 97,
+   "record_masks": 20,
+   "regime": "B",
+   "reuse": "results/gate1_12_l2mr_lossless_20261208/stage2_screen/attempt001/w2_llada_ruler4k_97/l2x_2_dm-lse",
+   "reuse_note": "Stage 2 leaf of the frozen arm (same deterministic arm, panel, mode and mask recording)"
+  },
+  {
+   "cell": "dg/graphwalks45k/64",
+   "kind": "graphwalks",
+   "mode": "full",
+   "model": "dg",
+   "out": "results/gate1_12_l2mr_lossless_20261208/stage3_full_verify/attempt001/dg_graphwalks45k_64",
+   "panel": "graphwalks45k",
+   "point": 64,
+   "record_masks": 20,
+   "regime": "B"
+  }
+ ],
+ "stage4": {
+  "dg_states": {
+   "dg_128k_stress": {
+    "budget": 102,
+    "length": 131072,
+    "stress": true
+   },
+   "dg_gw45k_256": {
+    "masks": "dg/graphwalks45k/256"
+   },
+   "dg_gw45k_64": {
+    "masks": "dg/graphwalks45k/64"
+   }
+  },
+  "e2e": {
+   "configs": [
+    "1x32768",
+    "4x32768",
+    "8x32768",
+    "4x65536",
+    "8x65536",
+    "1x131072",
+    "4x131072"
+   ],
+   "skip_parity": true,
+   "skips": [
+    0.95,
+    0.9
+   ]
+  },
+  "llada_states": {
+   "llada_128k_90": {
+    "batches": [
+     1,
+     4,
+     8
+    ],
+    "budget": 204,
+    "length": 131072,
+    "stress": true
+   },
+   "llada_128k_95": {
+    "batches": [
+     1,
+     4,
+     8
+    ],
+    "budget": 102,
+    "length": 131072,
+    "stress": true
+   },
+   "llada_ruler32k_90": {
+    "batches": [
+     1,
+     4,
+     8
+    ],
+    "masks": "llada/ruler32k/90"
+   },
+   "llada_ruler32k_95": {
+    "batches": [
+     1,
+     4,
+     8
+    ],
+    "masks": "llada/ruler32k/95"
+   },
+   "llada_ruler4k_95": {
+    "batches": [
+     1
+    ],
+    "masks": "llada/ruler4k/95"
+   }
+  }
+ },
+ "unified": true,
+ "winner": "l2x:2:dm=lse"
+}

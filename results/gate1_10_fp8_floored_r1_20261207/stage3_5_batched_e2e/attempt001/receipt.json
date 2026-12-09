@@ -1,0 +1,43 @@
+{
+  "artifact_count": 3,
+  "artifacts": {
+    "e2e_try001/batched_e2e_probe.csv": {
+      "bytes": 4630,
+      "private": false,
+      "sha256": "0bdb493793d69b12ce5599685cab7f91aa0606f8fc391c324ba04d683d02ce84"
+    },
+    "e2e_try001/batched_e2e_probe.json": {
+      "bytes": 21809,
+      "private": false,
+      "sha256": "1aba528b2ebc8e29e192c09b7843b65623299ae783ed2175627cc913dd487d72"
+    },
+    "sglang_check.json": {
+      "bytes": 2215,
+      "private": false,
+      "sha256": "b119ffcd7d2c86987aca114c4d18f8eaaf1a6ada1bcddb1a5441097b74c27206"
+    }
+  },
+  "privacy": {
+    "passed": true,
+    "private_dirs": {},
+    "private_dirs_not_0700": {},
+    "public_raw_text_findings": []
+  },
+  "source_sha256": {
+    "experiments/gate1_10_batched_e2e.py": "0045041f6c4a2f17df6e65558e1ff32bec8c38050f141aa40d1f401ca0f04cdd",
+    "experiments/gate1_10_common.py": "58602df8ee337ed7b50a528d5ab40fc739b24a99eb98d768aa2c1185a5040aef",
+    "experiments/gate1_10_dg_runner.py": "df7823cc2bdeb361a75f5cd35dd1fb1047b2ce0d3a47cf40c314376c4593aac8",
+    "experiments/gate1_10_kernel_profile.py": "e1c51fffb1bb4af6fc09acd114dcccd93a041a7f85c4cc50469fb35d209df426",
+    "experiments/gate1_10_kernels.py": "192b490398299bb1a1821a11c5488fad20cf2c4031af054a9f5210a5e7906a44",
+    "experiments/gate1_10_latency.py": "8b49faeb42460d3eadc40e70d168f734088002b152ffb8a108ea18e0d3cdb722",
+    "experiments/gate1_10_llada_runner.py": "fe4f25fd4821eed10ac97f61da16e421a8a9449e2db4f202793178aad6c33866",
+    "experiments/gate1_10_policy.py": "e08cefdaceeed89414063fc4696ec73edde411f27a1f380ce6d14550362151a8",
+    "experiments/gate1_10_receipts.py": "5a5602ad664485e2102f7a4978a3b6beb3fdc21078af42bea16993f41b07e28a",
+    "experiments/gate1_10_release.py": "e3465db0bf723bc89909d2269160ee0098191cdd19c674c4e4dac001fa77d86a",
+    "experiments/gate1_10_report.py": "39ec1950ee06d57ffb11443b46df5e6f0da1f24a2ab27495bc81efb0a765ca40",
+    "tests/test_gate1_10_kernels.py": "4a180065cc26a5c4cc1451712d1ed747e2f5c7337b5d99da291c083a3ce045c7",
+    "tests/test_gate1_10_policy.py": "a0c85cc63c8759961029df71706f1aa59d0b728216da39f993c0287f828f5297"
+  },
+  "stage": "results/gate1_10_fp8_floored_r1_20261207/stage3_5_batched_e2e/attempt001",
+  "utc": "2026-12-07T04:54:07.934303+00:00"
+}

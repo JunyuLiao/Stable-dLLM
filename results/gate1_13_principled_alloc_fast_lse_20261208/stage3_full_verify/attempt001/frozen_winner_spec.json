@@ -1,0 +1,453 @@
+{
+ "arm": {
+  "bos": true,
+  "budget": 1.0,
+  "cap": 2.0,
+  "cummin_used": false,
+  "disc": "fast",
+  "discovery": "all-row native FP8 e4m3, single launch, Gate 1.13 fast lse (lg2.approx + FMA-poly exp2)",
+  "dmode": "lse",
+  "eps": null,
+  "epsilon_used": false,
+  "first_principles": true,
+  "floor": "0",
+  "floor_used": 0,
+  "gate": "1.13",
+  "name": "geo:2:disc=fast",
+  "probe": 0,
+  "query_subsampling": false,
+  "rank": "r1_geo_row",
+  "rc2": "off",
+  "select": "geo",
+  "tail": "none",
+  "tiles": 0
+ },
+ "controls": [
+  {
+   "arm": "fsem:1",
+   "cell": "llada/humaneval/50",
+   "kind": "humaneval",
+   "mode": "screen",
+   "model": "llada",
+   "name": "subem_b",
+   "optional": false,
+   "out": "results/gate1_13_principled_alloc_fast_lse_20261208/stage3_full_verify/attempt001/llada_humaneval_50_ctrl",
+   "panel": "humaneval",
+   "point": 50
+  },
+  {
+   "arm": "fsem:1",
+   "cell": "llada/ruler4k/95",
+   "kind": "ruler",
+   "mode": "screen",
+   "model": "llada",
+   "name": "subem_b",
+   "optional": false,
+   "out": "results/gate1_13_principled_alloc_fast_lse_20261208/stage3_full_verify/attempt001/llada_ruler4k_95_ctrl",
+   "panel": "ruler4k",
+   "point": 95
+  },
+  {
+   "arm": "fsem:1",
+   "cell": "llada/ruler4k/97",
+   "kind": "ruler",
+   "mode": "screen",
+   "model": "llada",
+   "name": "subem_b",
+   "optional": false,
+   "out": "results/gate1_13_principled_alloc_fast_lse_20261208/stage3_full_verify/attempt001/llada_ruler4k_97_ctrl",
+   "panel": "ruler4k",
+   "point": 97
+  },
+  {
+   "arm": "fsem:1",
+   "cell": "llada/humaneval/35",
+   "kind": "humaneval",
+   "mode": "screen",
+   "model": "llada",
+   "name": "subem_b",
+   "optional": true,
+   "out": "results/gate1_13_principled_alloc_fast_lse_20261208/stage3_full_verify/attempt001/llada_humaneval_35_ctrl",
+   "panel": "humaneval",
+   "point": 35
+  },
+  {
+   "arm": "fsem:1:n=<b_lat>",
+   "b_lat_rule": "b_lat.subem of the frozen arm's own-mask B = 1 latency state (fallback: smallest grid budget, labeled)",
+   "cell": "llada/ruler32k/95",
+   "kind": "ruler",
+   "mode": "screen",
+   "model": "llada",
+   "name": "subem_blat",
+   "out": "results/gate1_13_principled_alloc_fast_lse_20261208/stage3_full_verify/attempt001/llada_ruler32k_95_ctrl",
+   "panel": "ruler32k",
+   "point": 95
+  },
+  {
+   "arm": "fsem:1:n=<b_lat>",
+   "b_lat_rule": "b_lat.subem of the frozen arm's own-mask B = 1 latency state (fallback: smallest grid budget, labeled)",
+   "cell": "dg/graphwalks45k/64",
+   "kind": "graphwalks",
+   "mode": "screen",
+   "model": "dg",
+   "name": "subem_blat",
+   "out": "results/gate1_13_principled_alloc_fast_lse_20261208/stage3_full_verify/attempt001/dg_graphwalks45k_64_ctrl",
+   "panel": "graphwalks45k",
+   "point": 64
+  }
+ ],
+ "decision": "D-045",
+ "fast_lse_adopted": true,
+ "first_principles": true,
+ "gate": "1.13",
+ "kernel_sha256": {
+  "experiments/gate1_11_kernels.py": "e4fdf1e8e2c10324f4066791a68ccf9e01fb495ac0ff12f1ff768e30b5f2e668",
+  "experiments/gate1_13_kernels.py": "146f175093389c1414be5d37347a3ed98a8ebd98521fac789813fea28a52593c"
+ },
+ "label": "first-principles zero-floor zero-cummin allocator",
+ "models": [
+  "LLaDA2.2-mini",
+  "DiffusionGemma-26B-A4B"
+ ],
+ "note": "Stage 2 cells are exposed development cohorts; reusing the frozen arm's Stage 2 leaves in Stage 3 is deterministic replay (same code, arm, panel, mode), labeled per cell.",
+ "parity_check": {
+  "arm": "geo:2:dm=lse",
+  "cell": "llada/ruler4k/97",
+  "compare_to": "results/gate1_13_principled_alloc_fast_lse_20261208/stage2_screen/attempt001/w1_llada_ruler4k_97/geo_2_disc-fast",
+  "mode": "screen",
+  "out": "results/gate1_13_principled_alloc_fast_lse_20261208/stage2_screen/attempt001/parity_llada_ruler4k_97",
+  "record_masks": 0
+ },
+ "route": "no_arm_meets_all_bars",
+ "rules": {
+  "eligible": "Eligible = ran W1-W4 and met all 4 bars (W1 >= 71.5, W2 >= 89.0, W3 >= 44.0 with <= 2/15 runaways, W4 >= 79.5).",
+  "freeze": "PI mandate: (1) the best eligible first-principles arm (main or refinement) by mean margin, minimum margin, Stage 0 order; (2) else r1_gf_005 if eligible, unless a first-principles arm that ran all 4 cells trails it by <= 0.5 pp mean accuracy (then that first-principles arm, labeled); (3) else the best arm that ran all 4 cells by (bars met, first-principles first, mean margin), labeled no_arm_meets_all_bars. r1_gf_005 is labeled a diagnostic engineering patch whenever frozen.",
+  "margin": "margin = accuracy - bar of the cell (W1 bar 71.5); mean margin over the cells an arm ran; ties: minimum margin, then Stage 0 form order (r1_gf_005 last).",
+  "parity": "If fast lse was adopted (Stage 2 arms use disc=fast), the frozen winner also runs on LLaDA RULER4K-97 (screen) with the frozen e4fdf1e8 lse discovery (dm=lse, disc=afp8) as the zero-drift parity check.",
+  "refine": "Wave 2 (at most one pre-logged refinement point, only if no first-principles arm is eligible after W4): the best first-principles arm by (bars met, mean margin) whose run cells show exactly one missed bar with a narrow gap (<= 2 pp; W3: <= 3 pp and <= 3/15 runaways). R1-Geo (beta = 1/2) -> R1-Pow beta = 3/4 if the miss is W3 (DG active-head starvation: more normalisation), else beta = 1/4 (closer to R1), same row / unit variant. Renorm-L1 / Renorm-L2 -> Renorm-L1.5 (same unit / worst-row variant) only if the other Renorm arm met the missed bar (it brackets the optimum); otherwise (and for R1-Rel) no refinement. The refinement runs the missed cell first, then the other cells in wave order, and stops at the first missed bar.",
+  "survive": "Fast-fail order W1 (LLaDA RULER4K-97 screen) -> W2 (RULER32K-95 full) -> W3 (DG GW-45K B=256 full) -> W4 (LLaDA HumanEval-50 full). An arm survives a wave if it ran it and: W1 >= 70.0 (the pruning threshold; the W1 bar 71.5 still counts for eligibility), W2 >= 89.0, W3 >= 44.0 with <= 2/15 runaways (T at the 32,768-token cap). W1 runs the 3 Stage 0 first-principles arms + r1_gf_005. W2 runs every W1 survivor. W3 runs up to 3 first-principles survivors of W1-W2 (by mean margin) plus r1_gf_005 if it survived. W4 runs the top 2 survivors of W1-W3 (first-principles before r1_gf_005, then mean margin). Whenever fewer arms survive than a wave needs to reach a decision (0 for W2 / W3, < 2 for W4), the best remaining arms by (bars met, mean margin) fill the wave, flagged no_arm_meets_bars, so the freeze has complete data.",
+  "unified": "One arm (same name, form, discovery, cap, zero floor, zero cummin) is frozen for LLaDA2.2-mini and DiffusionGemma-26B-A4B."
+ },
+ "screen_plan_sha256": "876bfcfc813c6b1ae3dd8deadba30f6efb60df9c3e6b7bca3040036e5f0fcd4d",
+ "selection": {
+  "eligible": [],
+  "route": "no_arm_meets_all_bars",
+  "scores": {
+   "geo:2:disc=fast": {
+    "fp": true,
+    "mean": -2.080323597056905,
+    "mean_accuracy": 68.9196764029431,
+    "met": 3,
+    "min": -10.926047358834246,
+    "order": 0,
+    "ran": 4
+   },
+   "gf:2:disc=fast": {
+    "fp": false,
+    "mean": -0.1858974358974379,
+    "mean_accuracy": 80.06410256410257,
+    "met": 1,
+    "min": -1.435897435897445,
+    "order": 3,
+    "ran": 2
+   },
+   "rl1:2:disc=fast": {
+    "fp": true,
+    "mean": -1.801282051282051,
+    "mean_accuracy": 78.44871794871796,
+    "met": 0,
+    "min": -2.589743589743591,
+    "order": 1,
+    "ran": 2
+   },
+   "rl2:2:disc=fast": {
+    "fp": true,
+    "mean": -0.3076923076923066,
+    "mean_accuracy": 79.9423076923077,
+    "met": 1,
+    "min": -2.2051282051282044,
+    "order": 2,
+    "ran": 2
+   }
+  }
+ },
+ "stage0_decision_sha256": "f3237d0de400c731cf91a7d5ce15a11c00a06aae8577cf04143e5861a5b57c73",
+ "stage2_results": {
+  "geo:2:disc=fast": {
+   "w1": {
+    "N_over_C": 4.770700636942675,
+    "accuracy": 71.7948717948718,
+    "dir": "results/gate1_13_principled_alloc_fast_lse_20261208/stage2_screen/attempt001/w1_llada_ruler4k_97/geo_2_disc-fast",
+    "n": 130,
+    "skip": 0.9664640630421886
+   },
+   "w2": {
+    "N_over_C": 3.82,
+    "accuracy": 89.1025641025641,
+    "dir": "results/gate1_13_principled_alloc_fast_lse_20261208/stage2_screen/attempt001/w2_llada_ruler32k_95/geo_2_disc-fast",
+    "n": 26,
+    "skip": 0.9488672333094638
+   },
+   "w3": {
+    "N_over_C": 18.665064102564102,
+    "accuracy": 33.073952641165754,
+    "dir": "results/gate1_13_principled_alloc_fast_lse_20261208/stage2_screen/attempt001/w3_dg_graphwalks45k_256/geo_2_disc-fast",
+    "n": 15,
+    "runaways": 5,
+    "skip": 0.7233889934212837
+   },
+   "w4": {
+    "N_over_C": 3.447782546494993,
+    "accuracy": 81.70731707317073,
+    "dir": "results/gate1_13_principled_alloc_fast_lse_20261208/stage2_screen/attempt001/w4_llada_humaneval_50/geo_2_disc-fast",
+    "n": 164,
+    "skip": 0.4571714110706341
+   }
+  },
+  "gf:2:disc=fast": {
+   "w1": {
+    "N_over_C": 4.89622641509434,
+    "accuracy": 72.56410256410257,
+    "dir": "results/gate1_13_principled_alloc_fast_lse_20261208/stage2_screen/attempt001/w1_llada_ruler4k_97/gf_2_disc-fast",
+    "n": 130,
+    "skip": 0.9666298745137542
+   },
+   "w2": {
+    "N_over_C": 3.92,
+    "accuracy": 87.56410256410255,
+    "dir": "results/gate1_13_principled_alloc_fast_lse_20261208/stage2_screen/attempt001/w2_llada_ruler32k_95/gf_2_disc-fast",
+    "n": 26,
+    "skip": 0.948881207931599
+   }
+  },
+  "rl1:2:disc=fast": {
+   "w1": {
+    "N_over_C": 4.942492012779553,
+    "accuracy": 70.48717948717949,
+    "dir": "results/gate1_13_principled_alloc_fast_lse_20261208/stage2_screen/attempt001/w1_llada_ruler4k_97/rl1_2_disc-fast",
+    "n": 130,
+    "skip": 0.9664636129116174
+   },
+   "w2": {
+    "N_over_C": 3.8823529411764706,
+    "accuracy": 86.41025641025641,
+    "dir": "results/gate1_13_principled_alloc_fast_lse_20261208/stage2_screen/attempt001/w2_llada_ruler32k_95/rl1_2_disc-fast",
+    "n": 26,
+    "skip": 0.9488825558722064
+   }
+  },
+  "rl2:2:disc=fast": {
+   "w1": {
+    "N_over_C": 5.17981072555205,
+    "accuracy": 73.08974358974359,
+    "dir": "results/gate1_13_principled_alloc_fast_lse_20261208/stage2_screen/attempt001/w1_llada_ruler4k_97/rl2_2_disc-fast",
+    "n": 130,
+    "skip": 0.9663165668335111
+   },
+   "w2": {
+    "N_over_C": 3.94,
+    "accuracy": 86.7948717948718,
+    "dir": "results/gate1_13_principled_alloc_fast_lse_20261208/stage2_screen/attempt001/w2_llada_ruler32k_95/rl2_2_disc-fast",
+    "n": 26,
+    "skip": 0.9488694706746934
+   }
+  }
+ },
+ "stage3_cells": [
+  {
+   "cell": "llada/ruler32k/90",
+   "kind": "ruler",
+   "mode": "full",
+   "model": "llada",
+   "out": "results/gate1_13_principled_alloc_fast_lse_20261208/stage3_full_verify/attempt001/llada_ruler32k_90",
+   "panel": "ruler32k",
+   "point": 90,
+   "record_masks": 20,
+   "regime": "A"
+  },
+  {
+   "cell": "llada/ruler32k/95",
+   "kind": "ruler",
+   "mode": "full",
+   "model": "llada",
+   "out": "results/gate1_13_principled_alloc_fast_lse_20261208/stage3_full_verify/attempt001/llada_ruler32k_95",
+   "panel": "ruler32k",
+   "point": 95,
+   "record_masks": 20,
+   "regime": "A",
+   "reuse": "results/gate1_13_principled_alloc_fast_lse_20261208/stage2_screen/attempt001/w2_llada_ruler32k_95/geo_2_disc-fast",
+   "reuse_note": "Stage 2 leaf of the frozen arm (same deterministic arm, panel, mode and mask recording)"
+  },
+  {
+   "cell": "llada/ruler4k/95",
+   "kind": "ruler",
+   "mode": "screen",
+   "model": "llada",
+   "out": "results/gate1_13_principled_alloc_fast_lse_20261208/stage3_full_verify/attempt001/llada_ruler4k_95",
+   "panel": "ruler4k",
+   "point": 95,
+   "record_masks": 20,
+   "regime": "A"
+  },
+  {
+   "cell": "llada/humaneval/35",
+   "kind": "humaneval",
+   "mode": "full",
+   "model": "llada",
+   "out": "results/gate1_13_principled_alloc_fast_lse_20261208/stage3_full_verify/attempt001/llada_humaneval_35",
+   "panel": "humaneval",
+   "point": 35,
+   "record_masks": 0,
+   "regime": "A"
+  },
+  {
+   "cell": "llada/humaneval/50",
+   "kind": "humaneval",
+   "mode": "full",
+   "model": "llada",
+   "out": "results/gate1_13_principled_alloc_fast_lse_20261208/stage3_full_verify/attempt001/llada_humaneval_50",
+   "panel": "humaneval",
+   "point": 50,
+   "record_masks": 0,
+   "regime": "A",
+   "reuse": "results/gate1_13_principled_alloc_fast_lse_20261208/stage2_screen/attempt001/w4_llada_humaneval_50/geo_2_disc-fast",
+   "reuse_note": "Stage 2 leaf of the frozen arm (same deterministic arm, panel, mode and mask recording)"
+  },
+  {
+   "cell": "dg/humaneval/50",
+   "kind": "dg_humaneval",
+   "mode": "full",
+   "model": "dg",
+   "out": "results/gate1_13_principled_alloc_fast_lse_20261208/stage3_full_verify/attempt001/dg_humaneval_50",
+   "panel": "humaneval",
+   "point": 50,
+   "record_masks": 0,
+   "regime": "A"
+  },
+  {
+   "cell": "dg/graphwalks45k/256",
+   "kind": "graphwalks",
+   "mode": "full",
+   "model": "dg",
+   "out": "results/gate1_13_principled_alloc_fast_lse_20261208/stage3_full_verify/attempt001/dg_graphwalks45k_256",
+   "panel": "graphwalks45k",
+   "point": 256,
+   "record_masks": 20,
+   "regime": "A",
+   "reuse": "results/gate1_13_principled_alloc_fast_lse_20261208/stage2_screen/attempt001/w3_dg_graphwalks45k_256/geo_2_disc-fast",
+   "reuse_note": "Stage 2 leaf of the frozen arm (same deterministic arm, panel, mode and mask recording)"
+  },
+  {
+   "cell": "llada/ruler32k/97",
+   "kind": "ruler",
+   "mode": "full",
+   "model": "llada",
+   "out": "results/gate1_13_principled_alloc_fast_lse_20261208/stage3_full_verify/attempt001/llada_ruler32k_97",
+   "panel": "ruler32k",
+   "point": 97,
+   "record_masks": 0,
+   "regime": "B"
+  },
+  {
+   "cell": "llada/ruler4k/97",
+   "kind": "ruler",
+   "mode": "screen",
+   "model": "llada",
+   "out": "results/gate1_13_principled_alloc_fast_lse_20261208/stage3_full_verify/attempt001/llada_ruler4k_97",
+   "panel": "ruler4k",
+   "point": 97,
+   "record_masks": 20,
+   "regime": "B",
+   "reuse": "results/gate1_13_principled_alloc_fast_lse_20261208/stage2_screen/attempt001/w1_llada_ruler4k_97/geo_2_disc-fast",
+   "reuse_note": "Stage 2 leaf of the frozen arm (same deterministic arm, panel, mode and mask recording)"
+  },
+  {
+   "cell": "dg/graphwalks45k/64",
+   "kind": "graphwalks",
+   "mode": "full",
+   "model": "dg",
+   "out": "results/gate1_13_principled_alloc_fast_lse_20261208/stage3_full_verify/attempt001/dg_graphwalks45k_64",
+   "panel": "graphwalks45k",
+   "point": 64,
+   "record_masks": 20,
+   "regime": "B"
+  }
+ ],
+ "stage4": {
+  "dg_states": {
+   "dg_128k_stress": {
+    "budget": 102,
+    "length": 131072,
+    "stress": true
+   },
+   "dg_gw45k_256": {
+    "masks": "dg/graphwalks45k/256"
+   },
+   "dg_gw45k_64": {
+    "masks": "dg/graphwalks45k/64"
+   }
+  },
+  "e2e": {
+   "configs": [
+    "1x32768",
+    "4x32768",
+    "8x32768",
+    "4x65536",
+    "8x65536",
+    "1x131072",
+    "4x131072"
+   ],
+   "skip_parity": true,
+   "skips": [
+    0.95,
+    0.9
+   ]
+  },
+  "llada_states": {
+   "llada_128k_90": {
+    "batches": [
+     1,
+     4,
+     8
+    ],
+    "budget": 204,
+    "length": 131072,
+    "stress": true
+   },
+   "llada_128k_95": {
+    "batches": [
+     1,
+     4,
+     8
+    ],
+    "budget": 102,
+    "length": 131072,
+    "stress": true
+   },
+   "llada_ruler32k_90": {
+    "batches": [
+     1,
+     4,
+     8
+    ],
+    "masks": "llada/ruler32k/90"
+   },
+   "llada_ruler32k_95": {
+    "batches": [
+     1,
+     4,
+     8
+    ],
+    "masks": "llada/ruler32k/95"
+   },
+   "llada_ruler4k_95": {
+    "batches": [
+     1
+    ],
+    "masks": "llada/ruler4k/95"
+   }
+  }
+ },
+ "unified": true,
+ "winner": "geo:2:disc=fast"
+}

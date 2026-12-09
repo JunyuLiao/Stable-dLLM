@@ -1,3 +1,439 @@
+## 2026-12-08 — Gate 1.13 closed: principled zero-floor allocator + fast lse (D-045) NO-GO, Gate 2 still sealed
+
+Source base `e182b410`. The Gate 1.13 code is uncommitted: `experiments/gate1_13_*.py` (kernels with
+`select_principled` and the fast-lse discovery, policy, runners, Stage 0 forensic, Stage 1 bench, screen, latency,
+E2E routing, report, receipts, release) and `tests/test_gate1_13_*.py` (309 H100 tests incl. 173 CUDA, plus 34
+interpreter tests on CPU). Prior gate code and `Global_Supervisor/` are imported read-only. The frozen Gate 1.11
+kernel `e4fdf1e8…` is unchanged and asserted. Directive: D-045.
+
+**Arm frozen:** `geo:2:disc=fast`.
+- R1-Geo: score max_i R / R0^{1/2} on the Gate 1.9 residual; rank-monotone, prefix-closed, no cummin.
+- Zero floor, cap 2B, exact BOS fix, ε = 0; all-row FP8 discovery with the adopted fast lse.
+- Unified across LLaDA2.2-mini and DG-26B-A4B.
+- Route `no_arm_meets_all_bars`: it passed 4K-97, 32K-95 and HE-50 in Stage 2 and failed GW-256. The Renorm-L1 / L2
+  arms and the `gf` probe failed 32K-95. No refinement: the miss was not narrow.
+
+**Verdict: NO-GO.**
+
+| D-045 criterion | Result |
+|---|---|
+| 1. Unified first-principles arm, clean kernels, selector ≤ 1.05x, discovery ≥ 1.5x | **fail**: everything passes (100 % tests, 0 recompiles, one-graph chains, 0 timed captures, 0 privacy findings, discovery 1.64–2.61x) except the selector: 1.063x `select_floored_r1` at LLaDA 128K-95 B = 4 |
+| 2. Regime A accuracy | **fail**: passes 32K90 89.49, 32K95 89.10, HE50 81.71 (+6.71 vs Sub-EM@B), DG HE 95.73; fails 4K95 75.90 (78.0), HE35 79.88 (82.0), GW-256 33.07 with 5 / 15 runaways (44.0, ≤ 2) |
+| 3. Regime B accuracy | **fail**: passes 4K97 71.79 (+21.41 vs Sub-EM@B), GW-64 43.02; fails 32K97 87.18 (87.5) |
+| 4. Attention vs dense and EM@2B | **pass**: 0.604–0.855x EM@2B, CI_hi < 1 on every criterion state |
+| 5. Batched E2E | **pass**: 95 % 8x64K 1.225x, 4x128K 1.291x, beats EM@2B; 90 % positive at both |
+
+**Key findings:**
+* **Fast lse is a free, exactly lossless 1.12x discovery speedup.** `lg2.approx.ftz` agrees bitwise with
+  libdevice log2 on real data, with 130 / 130 identical outputs. The FMA-polynomial `exp2` is slower than the SFU on
+  H100. It can be adopted independently of the allocator.
+* **A zero floor fails on DG GW-256 again.** `geo` runs to the token cap on items `f1_lse` solves in under 3K
+  tokens (5 / 15 vs 1 / 15), as L2-MR did in Gate 1.12.
+* **R1-Geo vs prior arms.** It is +3.97 [+0.21, +7.97] over L2-MR on 4K-97, but −4.35 [−7.69, −1.26] vs `f1_amax`
+  on 4K-95, and misses 32K-97 by 0.32.
+* **Static Stage 0 allocator metrics favoured Renorm**, which then lost 2.3–2.7 pp on live 32K-95. Do not select
+  arms with snapshot proxies.
+* **Pre-result amendment.** The selector bound was applied to Stage 0 candidates before any Stage 0 result. It removed
+  `r1_geo_unit`, the worst-row Renorm forms and R1-Rel.
+
+**Next:**
+* Keep fast lse. Do not lock a zero-floor allocator for DG; a DG floor or a model-scoped hybrid needs a new
+  pre-registration.
+* Put a GW runaway pre-screen before the LLaDA-only waves.
+* Gate 2 stays sealed.
+
+The H100 was released at **4.568 GPU-h**: Default, 0 MiB, 0 clients, 0 ECC. The queue ran 44 jobs (45 runs; the one
+failure, an infeasible test launch config, is retained). It was drained with `queue/STOP`.
+[Report](results/gate1_13_principled_alloc_fast_lse_20261208/final_report/attempt001/summary.md)
+
+## 2026-12-08 — Gate 1.12 closed: unified convex L2-MR (D-043) NO-GO, Gate 2 still sealed
+
+Source base `e182b410`. The Gate 1.12 code is uncommitted: `experiments/gate1_12_*.py` (selector, policy, runners,
+Stage 0 forensic, screen, latency, E2E routing, report, receipts, release) and `tests/test_gate1_12_*.py` (62 CPU +
+103 CUDA tests). Prior gate code is imported read-only. The frozen Gate 1.11 kernel `e4fdf1e8…` is unchanged and
+asserted. Directive: D-043.
+
+**Arm frozen:** `l2x:2:dm=lse`.
+- Parameter-free convex L2-MR: minimize Σ_u R_u², `l2_rowmax` marginal, cap 2B, zero floor.
+- Exact `bos_subtract`, r = 4, ε = 0, FP8-lse all-row discovery.
+- Unified across LLaDA2.2-mini and DG-26B-A4B.
+- Route `best_complete_no_arm_meets_all_bars`: no Stage 2 arm met all four bars, and the one `fl=1` refinement
+  scored 89.49 against a 32K-95 bar of 89.5.
+
+**Verdict: NO-GO.**
+
+| D-043 criterion | Result |
+|---|---|
+| 1. Unified, clean kernels, discovery ≥ 1.4x exact | **pass**: 171 / 171 tests (103 CUDA, 0 recompiles on 5 unseen lengths, one-graph chains); selector ≤ 1.021x `select_floored_r1` |
+| 2. Lossless headline accuracy | **fail**: passes 32K95 89.87, HE50 80.49 (threshold only), DG HE 96.95; fails 32K90 88.33 (89.5), 4K95 76.44 (79.5), HE35 81.71 (82.5), GW-256 39.52 (44.0) |
+| 3. Extreme sparsity | **fail**: passes 32K97 87.95; fails 4K97 67.82 (71.5), GW-64 36.91 (42.0) |
+| 4. Attention vs dense and EM@2B | **fail**: DG GW-256 is 1.266x dense; EM@2B target 0.88 missed on DG 128K (0.914) and GW-64 (0.887) |
+| 5. Batched E2E | **fail**: 95 % 8x64K 1.214x (pass), 4x128K 1.244x (bar 1.25) |
+
+**Key findings:**
+* **Stage 0: FP8 scale refinements do not help.** BOS-excluded scales + exact tile 0 cut RMSE by about 1.5 %
+  (bar 20 %). Per-tile scales worsen LLaDA by 15 %. FP32 accumulation changes nothing. The frozen discovery is kept.
+* **L2-MR vs `f1_lse`.**
+  - Gains on LLaDA 32K: +5.77 at 32K95, +4.23 at 32K97.
+  - Significant loss on 4K97: −4.74 [−9.22, −0.41], at identical budget geometry.
+  - On DG GW-256 both L2 arms run away to the 32,768-token cap on items f1 solves in under 3K tokens (5 / 15 vs
+    1 / 15).
+* **The Stage 0 E2 / needle-recall proxy predicted 4K97 gains that did not materialize.** Do not use it as a
+  selection proxy.
+* The labeled DG HumanEval Stage 0 capture failed at the inherited verifier (partial snapshots used). The
+  privacy-scan false positive on the `stage0_decision.json` rule text is handled by a mechanical reviewed exception.
+
+**Next:**
+* Do not lock L2-MR. Keep Gate 2 sealed.
+* A regime- or model-scoped f1 / L2 hybrid would be a new pre-registered arm, suggested only by exposed cells.
+* Add the GW runaway rate (T at the cap) as a cheap pre-screen.
+
+The H100 was released at **4.431 GPU-h**: Default, 0 MiB, 0 clients, 0 ECC. The queue ran 39 jobs: 38 succeeded and
+1 failed (labeled). It was drained gracefully with `queue/STOP`.
+[Report](results/gate1_12_l2mr_lossless_20261208/final_report/attempt001/summary.md)
+
+## 2026-12-08 — Gate 1.11B closed: `f1_lse` single-arm verification NO-GO, Gate 2 still sealed
+
+Source base `e182b410`. The Gate 1.11B code is uncommitted: thin wrappers `experiments/gate1_11b_*.py` that import
+the frozen Gate 1.11 code unchanged (`gate1_11_kernels.py` sha256 `e4fdf1e8…`, asserted everywhere), with tests in
+`tests/test_gate1_11b_wrappers.py` (20 CPU tests). Directive: D-041 (`Global_Supervisor/GATE1_11B_F1_LSE_HANDOFF.md`).
+
+**Arm under test:** `f1:2:fl=q:bos=1:disc=afp8:dm=lse`, Gate 1.11's frozen method with per-tile `lse` instead of
+`amax`. Matched control: same-discovery FP8-LSE Sub-EM (`sem:1:disc=afp8:dm=lse`, at B and at the own-mask B_lat).
+Cells, thresholds and criterion interpretation were frozen before the lease
+(`stage1_verify_accuracy/attempt001/frozen_verification_spec.json`).
+
+**Verdict: NO-GO.**
+
+| D-041 criterion | Result |
+|---|---|
+| 1. 94/94 kernel tests on `e4fdf1e8`, `lse` discovery ≥ 1.4× exact | **pass** (incl. 0 recompiles on 5 unseen lengths; this closes the Gate 1.11 caveat) |
+| 2. Attention ≤ per-state dense bound and < EM@2B | **fail**: LLaDA 32K B = 4 is 0.619 (bound 0.60); 128K B = 4 is 0.518 (bound 0.50) |
+| 3. Accuracy thresholds | **fail**: LLaDA HE 79.27 (79.5), 32K95 84.10 (89.0), 32K97 83.72 (87.5), 4K95 76.41 (77.5). Passes: 4K97 72.56, DG HE 97.56, GW-256 46.38, GW-64 43.09 |
+| 4. Same-discovery FP8-LSE Sub-EM | **fail**: HE +4.27 [−2.44, +10.98]; 4K95 +4.41 [−0.13, +9.06]; 32K95 −5.77 vs Sub-EM@65 |
+| 5. Batched E2E ≥ 1.15× / ≥ 1.25× and < EM@2B | **pass**: 1.231× (8×64K) and 1.292× (4×128K); method / EM@2B 0.909 and 0.907 |
+
+**Key findings:**
+* `lse` is not the LLaDA fix. Against Gate 1.11 `f1_amax` it scores +2.99 on 4K97 (the cell that selected it) and
+  +0.61 on HE. It loses −5.00 on 32K95, −3.83 on 4K95 and −1.92 [−3.08, −0.77] on 32K97, the last significant.
+  On LLaDA, `f1_lse` is below Gate 1.9 exact R1 on all 5 cells.
+* On DG, `lse` passes every threshold: HE +2.44, GW-256 +7.02 and GW-64 −2.83 vs `amax`, all CIs including 0.
+  The floor removes starvation collapse: GW-256 is +26.67 [+6.56, +53.16] vs no-floor R1.
+* `lse` discovery is about 30% slower than `amax` (1.78× vs 2.54× exact at LLaDA 32K B = 4). That is what pushes
+  LLaDA B = 4 attention above the D-041 bounds.
+* **Correction to the Gate 1.11 variance caveat.** The same arm rerun gives item-for-item identical RULER4K-97
+  results (paired diff exactly 0). The LLaDA pipeline is deterministic for a fixed kernel, so Gate 1.11's 2.58-point
+  qp32-vs-afp8 gap came from numerically different discoveries, not stochastic trajectory noise.
+
+**Next:**
+* Do not lock `f1_lse`. Keep Gate 2 sealed.
+* A model-scoped discovery mode (`amax` on LLaDA, `lse` on DG) would be a new, separately pre-registered arm; the
+  split is suggested only by exposed panels.
+* Alternatively, investigate the remaining FP8-vs-exact gap on LLaDA directly.
+
+The H100 was released at **2.576 GPU-h**: Default, 0 MiB, 0 clients, 0 ECC. 17 queue jobs, 0 failed, graceful
+`queue/STOP`.
+[Report](results/gate1_11b_verify_f1_lse_20261208/final_report/attempt001/summary.md)
+
+## 2026-12-07 — Gate 1.11 closed: NO-GO, Gate 2 still sealed
+
+Source base `e182b410`. The Gate 1.11 code is uncommitted, in `experiments/gate1_11_*.py` with tests in
+`tests/test_gate1_11_*.py`; SHA-256 hashes are in the stage receipts and the frozen spec.
+
+**Frozen method:** `f1:2:fl=q:bos=1:disc=afp8:dm=amax`.
+* Single-launch all-row native-FP8 e4m3 WGMMA discovery: every query row, per-tile amax, exact BF16 mandatory
+  tiles.
+* Floored R1: floor ⌊B/4⌋, cap 2B, r4.
+* Exact bos_subtract, the zero-copy BOS-0 fold, FoldLists + FoldedSparse, zero offline ε.
+* The pre-registered rule plus addendum001 chose amax, then f1. The summed margin was f1 −7.40 vs fm −15.87.
+
+**Status:** D-039 criteria 1, 2 and 4 pass; both criterion-3 groups fail.
+
+| Cell | Score | Target | Pass |
+|---|---|---|---|
+| RULER32K95 | 89.10 | 89.0 | yes; ≥ FP8 Sub-EM@B_lat, +1.92 |
+| RULER4K95 | 80.24 | 77.5 | yes |
+| DG HE | 95.12 | 94.5 | yes |
+| DG GW-64 | 45.92 | 42 | yes; ≥ Sub-EM@B_lat, +23.3 |
+| LLaDA HE | 78.66 | 79.5 | no; +6.10 vs FP8 Sub-EM@B, CI [−0.61, +12.80] |
+| 32K97 | 85.64 | 87.5 | no |
+| 4K97 | 69.58 | 71.5 | no |
+| DG GW-256 | 39.37 | 44 | no |
+
+Every LLaDA miss is within the paired CI of Gate 1.9's exact-discovery R1 (−2.4 to −4.0), but all point the same
+way.
+
+**Latency** (own real masks vs fused SplitDense / paged FA4; all strictly below dense and EM@2B):
+
+| State | Discovery vs exact | B = 1 | B = 4 | B = 8 |
+|---|---|---|---|---|
+| LLaDA 32K | 1.95–2.66× | 0.757 | 0.550 | 0.478 |
+| LLaDA 128K | 2.83–3.50× | 0.702 | 0.445 | 0.419 |
+| DG 45K | 2.21× | 0.441 | — | — |
+| DG 128K | 2.59× | 0.272 | — | — |
+
+DG 45K misses its ≤ 0.44 target by 0.001.
+
+**Key finding:** the Gate 1.6–1.10 Triton discovery kernels never pipelined, because `do_not_specialize` on tensor
+strides blocks Triton's divisible-by-16 specialization and therefore cp.async. Letting the strides specialize
+(they are length-independent) made all-row FP8 discovery 2–3.5× faster than exact.
+
+**Stage 3.5:**
+* Full 20-layer CUDA-graphed batched decode: method 1.247× at 8×64K and 1.315× at 4×128K, vs EM@2B 1.123× and
+  1.177×.
+* Parity on real prompts: cosine 0.9963, argmax 1.0. The random-token gap comes from MoE router near-ties.
+* Gate 1.10's E2E passed `U × quota` per request, so its batched numbers were measured at about 2B. Its published
+  files are left unchanged.
+
+**Next:**
+* Keep this exact rule.
+* Pre-register a powered accuracy check (repeated trajectories on 4K97, 32K97 and HE; a larger DG GraphWalks
+  cohort) to separate a ~2-point FP8 effect from trajectory noise. The item bootstrap understates run-to-run
+  variance: two arithmetically equivalent runs differ by 2.58 on 4K97 with a CI that excludes 0.
+* If the effect is real, try a budget-only change at 97% skip.
+
+**Caveat:** the kernel tests ran before the final launch-table retune; production clean replays recorded 0
+compiles. `results/<gate>/private_cache/` (Triton caches, mode 0700) is not gitignored.
+
+The H100 was released at **4.186 GPU-h**: Default, 0 MiB, 0 clients, 0 ECC.
+[Report](results/gate1_11_finalize_fp8_allrow_20261207/final_report/attempt001/summary.md)
+
+## 2026-12-07 — Gate 1.10 closed: NO-GO, Gate 2 still sealed
+
+Source base `e182b410`. The Gate 1.10 code is uncommitted, in `experiments/gate1_10_*.py` with tests in
+`tests/test_gate1_10_*.py`; SHA-256 hashes are in the stage receipts.
+
+**Frozen method:** `f1:2:fl=q:bos=1:disc=fp8:dm=amax`.
+* Floored R1: floor ⌊B/4⌋, cap 2B, r4.
+* Exact bos_subtract and the BOS-0 fold.
+* One-stage native-FP8 Q_probe discovery with per-tile amax: 8 rows per head on LLaDA, 32 rows per Q128 block
+  on DG.
+* The pre-registered rule chose amax, because lse cost +3.19% (limit +3%).
+
+**Status:** all six D-037 groups fail.
+
+| Cell | Score | Target | Pass |
+|---|---|---|---|
+| RULER32K95 | 89.10 | 89.0 | yes; matches FP8 Sub-EM@B_lat, +0.38 |
+| DG HE | 95.12 | 94.5 | yes |
+| DG GW-256 | 46.24 | 44 | yes |
+| 4K95 | 76.14 | 79 | no |
+| 4K97 | 53.36 | 72 | no |
+| LLaDA HE | 46.95 | 80 | no; −23.78 vs FP8 Sub-EM@B |
+| 32K97 | 84.74 | 87.5 | no |
+| DG GW-64 | 34.86 | 42 | no |
+
+**Latency** (own real masks vs fused SplitDense / paged FA4):
+
+| State | B = 1 | B = 4 | B = 8 |
+|---|---|---|---|
+| LLaDA 32K95 | 0.79 | 0.66 | 0.57 |
+| LLaDA 32K97 | 0.68 | 0.55 | 0.47 |
+| LLaDA 128K | 0.81 | 0.58 | 0.53 |
+| LLaDA 4K95 | 0.97 | — | — |
+| DG 45K | 0.49 | — | — |
+| DG 128K | 0.31 | — | — |
+
+FP8 discovery is only 1.3–1.6× cheaper than exact discovery, because the per-tile epilogue bounds it.
+
+**Stage 3.5:**
+* A full-model CUDA-graphed LLaDA2.2-mini decode-step engine is in `experiments/gate1_10_batched_e2e.py`. HF
+  parity: cosine 0.9917, argmax 29/32.
+* Batched decode-step speedup: 1.04–1.21×, vs 1.04–1.17× for EM@2B. Dense attention is 12–42% of the step;
+  MoE dominates. The ≥ 1.30× E2E target is infeasible for attention-only methods at these shapes.
+* SGLang 0.5.16 serves LLaDA2 natively but has no sparse hook.
+
+**Key diagnostic:** the LLaDA collapses come from Q_probe row subsampling, not FP8.
+* With all 32 rows as FP8 probes: 4K97 scores 72.15 and HE 79.88, both within noise of exact discovery.
+* But qp32 costs 1.10–1.26× dense on this kernel.
+
+**Next:**
+* Do not chase E2E with attention alone on LLaDA2.2-mini.
+* An R1 successor needs cheap all-row FP8 scoring, or a ranking selector that tolerates probes.
+* The floored marginal `fm` is the leading DG GW-256 candidate: 47.96 on exact discovery. Pre-register it with a
+  powered LLaDA check.
+
+The H100 was released at **4.378 GPU-h**: compute mode Default, 0 MiB, 0 clients, 0 ECC.
+[Report](results/gate1_10_fp8_floored_r1_20261207/final_report/attempt001/summary.md)
+
+## 2026-12-06 — Gate 1.9 closed: NO-GO, Gate 2 still sealed
+
+Source base `e182b410`. The Gate 1.9 code is uncommitted, in `experiments/gate1_9_*.py` with tests in
+`tests/test_gate1_9_*.py`; SHA-256 hashes are in the stage receipts.
+
+**Stage 1 found no sub-linear discovery that pays off.** The A1-FP8 coarse pool keeps R1 retained mass and
+needle coverage. But its read plus top-M costs as much as the exp2 exact discovery, so the A5 refresh chain is
+1.07–1.94x dense. The dense-with-summary alternative (Direction B) is 1.97–3.06x. The branch decision was
+"none".
+
+**Stage 2 froze `r1:2:bos=1`, one rule for both models.** The rule is R1 residual mass with an exact
+per-layer budget, cap 2B, bos_subtract, r4 and zero offline ε. bos_subtract wins every screen. R2, rc2, cap
+4B and A5 lose or tie.
+
+**Stage 3 reproduced the screens output for output** at 4K97 73.53, 4K95 77.83, 32K95 89.49, HE50 81.10
+(46.1% skip) and DG GW64 44.03. The new cells are DG HE50 95.73, 32K97 89.10 and DG GW256 **19.72** (a collapse: EM@B scores 48.29 at the same skip; this cell was not screened).
+
+All six GO criterion groups fail. Accuracy thresholds pass except RULER4K95, which scores 77.83 against 80.
+
+**Latency vs fused SplitDense (real masks):**
+
+| State | Batch 1 | Batch 4 | Batch 8 |
+|---|---|---|---|
+| LLaDA 4K97 | 0.93 | — | — |
+| LLaDA 4K95 | 0.98 | — | — |
+| LLaDA 32K95 | 0.90 | 0.75 | 0.67 |
+| LLaDA 128K | 1.05 | 0.75 | 0.69 |
+| DG 45K | 0.52 | — | — |
+| DG 128K | 0.36 | — | — |
+
+R1 beats Exact Mass at the same budget: +28.88 at 4K97, +13.41 vs Sub-EM@B on HE50, and +30.90 on DG GW64.
+Against canonical EM@B on DG GW256 it scores −28.58. It loses at the same cost: −3.83 [−7.74, −0.15] at 4K97 and −4.55 [−7.60, −1.60] at 4K95 vs the
+same-discovery Sub-EM@B_lat. The reason is that the R1 refresh costs 34 µs more than Gate 1.8's fused EM
+selector at 32K.
+
+The agent session was killed at 09:30Z. The lease then idled from 10:54 to 15:45Z (4.9 GPU-h), so Stage 3
+was reduced and Stage 3.5 was skipped.
+
+The H100 was released at 10.443 GPU-h: compute mode Default, 0 MiB, 0 compute clients, 0 ECC errors.
+
+Next:
+* Do not pursue sub-linear discovery or dense summaries on this consumer.
+* A successor must make R1 selection nearly free, by validating the built parallel fast path or fusing R1
+  into discovery, and re-measure B_lat.
+* Alternatively, R1 may only be worth it where attention dominates (DG) or at batch ≥ 4.
+
+[Final report](results/gate1_9_sublinear_rmass_20261206/final_report/attempt001/summary.md) ·
+[GO/NO-GO](results/gate1_9_sublinear_rmass_20261206/final_report/attempt001/go_no_go.json) ·
+[H100 verification](results/gate1_9_sublinear_rmass_20261206/final_report/attempt001/gpu_release_verification.json)
+
+## 2026-12-06 — Gate 1.8 closed: NO-GO, Gate 2 still sealed
+
+Source base `e182b410` (uncommitted Gate 1.8 code in `experiments/gate1_8_*.py`, tests in
+`tests/test_gate1_8_*.py`). Stage 1 built:
+- a 4:1 GQA exact discovery with an exp2 variant (0 recompiles);
+- a one-launch split/BOS-0 merge, which also serves as the fused SplitDense baseline;
+- pool discovery;
+- a fused Wave selector, bit-identical to `wave_select_v2`, whose fixed-count mode is the
+  same-kernel Exact Mass selector.
+
+No Stage 2B commit-sync variant (rc2-pool, carry-c2, cap 1.5B) passed the pre-registered rule.
+W1's rule was frozen on the new kernels.
+
+Stage 3 reproduces Gate 1.7 W1 output for output on all frozen-ε cells (RULER4K 97/95 73.14/80.36,
+RULER32K 95/97 89.87/86.41, DG GW-45K 64/256 39.64/46.18, DG HumanEval 94.51). Non-transductive
+LLaDA HumanEval fails: ε transfers to 66% skip, 57.32. W1 stays at 0.80–0.92× fused SplitDense at
+LLaDA B=1 (1.19× at 128K) and 0.84–1.01× batched. Same-kernel Exact Mass is cheaper even at 3B. At
+its B_lat it ties or leads W1 at 4K (W1 −3.69 at 4K97, −0.47 at 4K95) with fewer calls. DG W1 is
+0.49×/0.38×.
+
+A harness defect that penalized EM packing was found and fixed before any conclusion (050).
+
+The H100 was released at 3.757 GPU-h: Default, 0 MiB, 0 clients, 0 ECC.
+
+Next: do not pursue rc2 refreshes for latency. Any successor must beat EM@3B on the r4 schedule and
+replace transferred ε with a pre-registered per-request budget rule.
+
+[Final report](results/gate1_8_commit_sync_fast_20261205/final_report/attempt001/summary.md) ·
+[GO/NO-GO](results/gate1_8_commit_sync_fast_20261205/final_report/attempt001/go_no_go.json) ·
+[H100 verification](results/gate1_8_commit_sync_fast_20261205/final_report/attempt001/gpu_release_verification.json)
+
+## 2026-12-05 — Gate 1.7 closed: REDESIGN, Gate 2 still sealed
+
+Source base `e182b410` (uncommitted Gate 1.7 code in `experiments/gate1_7_*.py`, tests in
+`tests/test_gate1_7_*.py`). Two winners were frozen before Stage 3:
+- W1 `wave_qk_bos0_rc2`: Wave selection, no tail, BOS-0, plus a commit-synchronized refresh at
+  call 2.
+- W2 `capmass2b_estra_rc2`: zero-calibration capped exact budget, ESTRA tail, rc2.
+
+Both were verified in full mode on 8 exposed cells. Neither beats Exact Mass @2B. At LLaDA RULER4K
+97% both gain about 6 pp over Wave-JTC but stay 8 pp below all-kept. W2 collapses on DG GW-45K
+B=256 (19.78).
+
+Against a tuned exact split-KV dense, the LLaDA sparse path is at parity at 4K and slower at ≥32K.
+W2 is 2.8–3.3× dense. The Gate 1.6B "7.58× vs dense" claim is withdrawn: FA4 `num_splits` is
+inert for the LLaDA GQA layout. LLaDA attention is only 0.2–0.3% of S/N. DG W1 runs at 0.50×
+dense attention, but n=15 GraphWalks cannot rank methods (±20 pp implementation-noise floor).
+
+The H100 was released at 11.50 GPU-h: Default, 0 MiB, 0 clients, 0 ECC.
+
+Next: redesign around a cheap commit-time refresh and a split, fused sparse consumer. Drop tail
+compensation from the claim. Pre-register Gate 2 before opening any reserve.
+
+[Final report](results/gate1_7_dllm_native_alg_20261205/final_report/attempt001/summary.md) ·
+[H100 verification](results/gate1_7_dllm_native_alg_20261205/final_report/attempt001/gpu_release_verification.json)
+
+## 2026-12-04 — Gate 1.6 Wave-JDTC closed with partial calibration
+
+Source base `e182b410`. The H100 operator samples and source hashes were
+verified, including 10,000-draw ratio intervals. The numerical speed gate
+passed on the three synthetic geometries. The benchmark process aborted
+after writing its timing receipts. The LLaDA RULER4K disjoint calibration
+fit ε = 0.5 and 0.875 for the 95% and 97% targets. The rest of Stage 2,
+the native development matrix, and the mechanistic ablations are pending.
+Keep Gate 2 sealed.
+
+The H100 was restored to Default mode at 06:32 UTC, with 0 MiB use, zero
+compute clients, and zero ECC errors. Reservation wall time was 14.967
+hours, 28 minutes past the cap. The original holder had exited and its
+private MPS server required ownership-verified cleanup. A further GPU
+attempt requires a new reservation window, a host-side deadline, and a
+resolution of the disjoint HumanEval calibration cohort.
+
+[Partial closeout](results/gate1_6_wave_jdtc_20261203/final_report/attempt001/summary.md) ·
+[H100 verification](results/gate1_6_wave_jdtc_20261203/final_report/attempt001/gpu_release_verification.json)
+
+## 2026-11-23 — GraphWalks pinned runtime recovered
+
+Attempts 005–007 reached no model launches. The original package overlay
+on `PYTHONPATH` supplies vLLM 0.30.0, Torch 2.13.0+cu130 and Triton 3.7.1
+to the pinned interpreter. The full runtime identity matched the sealed
+45K execution at `6247172d`. Both vLLM extensions and the native model
+and FA4 modules imported on the H100 host, with one CUDA device visible.
+Use the documented launch environment and qualify the controls on a
+fresh lease in the next unused follow-up attempt. No model was launched
+during recovery.
+[Worker instructions](results/diffusiongemma_graphwalks_global_20261121/FOLLOWUP_WORKER_HANDOFF.md#bind-the-recovered-runtime-before-reserving-the-gpu) · [Host preflight](results/diffusiongemma_graphwalks_global_20261121/independent_review/attempt008/runtime_preflight.json)
+
+## 2026-11-23 — Worker handoff for GraphWalks selector replay and 90K pilot
+
+The approved follow-up starts from 45K source `6247172d` and results
+`b5c2d608`. Replay a small set of exposed 45K BFS questions on identical
+native states, then run a single count-calibrated 90K BFS point near 74%
+GLOBAL skip with LOCAL dense. The pilot has 12 graphs and five arms,
+or 60 scored requests plus calibration and qualification. Reserve the
+other 26 graphs for conditional confirmation. The handoff specifies
+paired clean timing against exact mass and corrected FULL for a viable
+candidate. No follow-up runs have started.
+[Worker instructions](results/diffusiongemma_graphwalks_global_20261121/FOLLOWUP_WORKER_HANDOFF.md)
+
+## 2026-11-23 — GraphWalks 45K selector diagnosis
+
+Execution source `6247172d`. Re-decoded and rescored all 800 BFS rows.
+At B512, C-gate skipped 7.47 pp more GLOBAL tiles than V2 and most of
+its −.0942 F1 gap came from missing final responses. At B256 and B128
+V2's point F1 trailed BLASST mainly on jointly parsed outputs, where
+both precision and recall were lower. The B128 pooled work match masked
+substantial per-layer reallocation and longer V2 denoising. A small
+shared-state, equal-count replay and a one-point 90K BFS pilot near 74%
+GLOBAL skip are proposed. The diagnosis was CPU-only.
+[Selector diagnosis and follow-up](results/diffusiongemma_graphwalks_global_20261121/independent_review/attempt007/README.md)
+
+## 2026-11-23 — Independent review of the completed GraphWalks 45K sweeps
+
+I independently rescored 1,130 distinct saved outputs covering all 1,370
+published entries in the 30-graph development and 50-graph BFS sweeps.
+The reported F1, work totals and paired intervals reproduce. The strongest
+V2 comparison was against BLASST at B=64. The F1 gap was +0.1342 on the
+mixed 50 BFS graphs and +0.0770 on the 31 previously untouched BFS graphs,
+where the pointwise interval includes zero. On those 31, V2 used 30% more
+GLOBAL consumer tiles and 31% more denoising calls than BLASST. Exact mass
+had the highest observed F1 and fewest consumed GLOBAL tiles at B=64.
+C-gate B=256 remains a candidate versus mass for higher F1 with less
+consumer work. Its interval includes zero and achieved sparsity differs.
+The remaining 45K reserve consists of 31 parent-finding graphs. Historical
+GPU release is verified by the sealed receipts. Both panels were accuracy only.
+[Independent review](results/diffusiongemma_graphwalks_global_20261121/independent_review/attempt006/README.md).
+
 ## 2026-11-23 — DiffusionGemma GraphWalks 45K BFS sweep complete
 
 Source `6247172d`. The 50-question BFS panel independently rescored all 800 rows across four methods and four budgets. It used 560 new scored generations, 240 imported development scores and six fresh control qualification generations. LOCAL, prefill and commit remained dense.
@@ -8,6 +444,21 @@ The H100 returned to Default with zero compute clients, memory use and uncorrect
 At B=64 on all 50 graphs, V2-CTI beat BLASST-CTI by 0.1342 F1 at a 0.365 percentage-point sparsity gap. The pointwise paired 95% interval was [0.0032, 0.2693]. On the 31 previously untouched graphs the matched gap was 0.0770 with interval [-0.0985, 0.2567].
 
 [Verified BFS report](results/diffusiongemma_graphwalks_global_20261121/attempt004/publication/attempt001/summary.md) · [Independent verification](results/diffusiongemma_graphwalks_global_20261121/independent_review/attempt005/final_audit.json) · [Completion](results/diffusiongemma_graphwalks_global_20261121/attempt004/final_complete.json)
+
+## 2026-11-22 18:18 UTC — GraphWalks 45K BFS sweep running
+
+Execution source `6247172d` extends the sealed `4f73e316` panel from
+results commit `45d71345`. The 50 original BFS questions are frozen in
+attempt004. All six native qualification requests matched their prior-lease
+controls. The coordinator independently decoded the 240 imported scores
+and began the 560 missing generations. One worker uses the fresh H100
+reservation attempt004. The coordinator will independently rescore and
+publish each cohort, then restore the original GPU mode.
+
+[Protocol](results/diffusiongemma_graphwalks_global_20261121/BFS_45K_PROTOCOL.md) ·
+[Cross-lease controls](results/diffusiongemma_graphwalks_global_20261121/attempt004/cross_lease.json) ·
+[Generation plan](results/diffusiongemma_graphwalks_global_20261121/attempt004/generation_plan.json) ·
+[Stage log](results/diffusiongemma_graphwalks_global_20261121/attempt004/events.jsonl)
 
 ## 2026-11-22 — DiffusionGemma GraphWalks 45K development sweep complete
 
@@ -26,6 +477,164 @@ The H100 returned to Default with zero compute clients, memory use and uncorrect
 The 62 unexposed 45K graphs remain in the confirmation reserve.
 
 [Verified report](results/diffusiongemma_graphwalks_global_20261121/attempt003/publication/attempt001/summary.md) · [Completion](results/diffusiongemma_graphwalks_global_20261121/attempt003/final_complete.json) · [Release verification](results/diffusiongemma_graphwalks_global_20261121/attempt003/gpu_release_verification.json)
+
+## 2026-11-22 05:52 UTC — GraphWalks 45K accuracy sweep cut over
+
+Accuracy attempt003 is active on multi-models at `4f73e316`, with the existing
+H100 reservation attempt003. The prior scheduler and its watchers stopped
+after the final 45K B=512 BLASST count worker sealed. The coordinator verified
+80 candidate scored imports, four mass targets and the sealed BLASST counts.
+The new BLASST fits determine final scored-row compatibility. Separate
+count-only calibration is running.
+
+The frozen matrix has 570 scored rows across 30 development graphs. There are
+15 BFS and 15 parent-finding graphs. The 62 remaining untouched 45K graphs are
+reserved for later confirmation. This panel uses one instrumented pass per
+missing row, preserves dense LOCAL work, and independently rescores saved
+outputs before releasing the GPU.
+
+[Protocol](results/diffusiongemma_graphwalks_global_20261121/ACCURACY_45K_PROTOCOL.md) ·
+[Cutover receipt](results/diffusiongemma_graphwalks_global_20261121/attempt003/cutover.json) ·
+[Preparation receipt](results/diffusiongemma_graphwalks_global_20261121/preparation/attempt003/rendered/receipt.json) ·
+[Stage log](results/diffusiongemma_graphwalks_global_20261121/attempt003/events.jsonl)
+
+## 2026-11-22 13:31 HKT — GraphWalks 45K accuracy-only worker assignment
+
+The next panel uses 30 paired 45K graphs, with 15 BFS and 15 parent-finding
+problems. Four sparse selectors run at B=512, 256, 128 and 64. The three
+controls run once per graph. The matrix has 570 scored generations. At the
+handoff checkpoint, 80 compatible rows would leave 490 new scored
+generations. Changing all three previously scored BLASST thresholds would
+raise that to 514. Count-only calibration is additional.
+
+The original coordinator was active at `89b5d1b6` under reservation
+attempt003, running 45K B=512 BLASST count calibration. The worker will
+preserve the completed trials and cut over to a fresh 45K attempt. The new
+panel is for development. Its 62 remaining untouched 45K graphs stay
+reserved for a later held-out comparison.
+[Worker handoff](results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md) ·
+[Existing stage log](results/diffusiongemma_graphwalks_global_20261121/attempt002/events.jsonl)
+
+## 2026-11-22 03:53 UTC — GraphWalks baseline discovery reached the B=512 extension
+
+The live attempt002 coordinator at `89b5d1b6` and reservation attempt003
+were verified from the host. Both value-aware refresh comparisons passed
+native parity. Page-native discovery increased median clean W by 0.05%
+and 0.51% for V2-CTI at 45K and 90K, and 0.31% and 0.48% for C-gate.
+All four sparse arms retained the reference refresh path.
+
+The 16 exposed development graphs had all-kept mean F1 0.250 and 1,334.375
+calls per request, weighting the four strata equally. BLASST-CTI crossed the
+0.05 F1-loss threshold at B=256 with a 0.125 loss. Exact mass first crossed
+at B=128 with a 0.0625 loss. Every initial budget had fewer macro-average
+calls than all-kept. The planned B=512 extension is running and the final
+mild/stressed pair is pending. The six completed BLASST calibrations missed
+the 0.5 percentage point matching tolerance by absolute gaps of 0.81–3.37
+percentage points. Confirmatory work matching will be checked on the
+untouched cohort. Independent CPU verification will audit the completed
+transition and rerun the official scorer over sealed confirmation tokens.
+
+[Refresh and calibration audit](results/diffusiongemma_graphwalks_global_20261121/independent_review/attempt003/baseline_checkpoint.json) ·
+[Initial development strata](results/diffusiongemma_graphwalks_global_20261121/independent_review/attempt003/initial_development/development_strata.csv) ·
+[Live coordinator](results/diffusiongemma_graphwalks_global_20261121/attempt002/events.jsonl).
+
+## 2026-11-21 17:44 HKT — GraphWalks worker takeover
+
+Campaign attempt002 is active at execution commit `89b5d1b6` under
+reservation attempt003. Repaired dense and all-kept controls, sparse
+qualification and sampled dense attention profiling passed. Mass and
+BLASST-CTI retained the reference refresh implementation after separately
+timed candidate comparisons. V2-CTI refresh qualification is running.
+The count-calibration split and held-out reserve are still sealed. The worker
+handoff defines the baseline stress crossing, matched-work validation,
+independent F1 and deployment criteria, and same-lease recovery.
+[Worker handoff](results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md) ·
+[Monitor and recover](results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md)
+
+## 2026-11-21 09:01 UTC — GraphWalks sparse qualification passed on the recovered H100
+
+Independent CPU verification reproduced all 14 native qualification scores from
+the saved output tokens. Repaired all-kept matched corrected FULL and PIECEWISE
+on both development graphs. Exact mass and BLASST-CTI passed page-native
+refresh parity under reservation 002. Both candidates increased median clean W
+in both length bins.
+
+The reservation 002 holder and keeper exited during BLASST. Its compute worker
+sealed both results, then the next V2 worker failed before model initialization.
+The orphaned private MPS service was shut down and the device restored to
+Default before acquiring reservation 003. All three controls passed fresh
+replay in qualification attempt003. Tokens, ordered canvas calls, and work
+matched the previous reservation on both graphs. Campaign attempt002 started
+at `89b5d1b6` and passed the sparse operator gate under a persistent host user
+service. All four sparse methods passed native qualification and independent
+rescoring. Dense attention profiling is running before refresh comparisons
+and calibration. The confirmation reserve remains sealed and both scientific
+endpoints remain pending.
+
+[Recovery](results/diffusiongemma_graphwalks_global_20261121/coordinator/attempt003/README.md) ·
+[Cross-reservation parity](results/diffusiongemma_graphwalks_global_20261121/coordinator/attempt003/cross_reservation_parity.json) ·
+[Native qualification](results/diffusiongemma_graphwalks_global_20261121/attempt002/qualification_complete.json) ·
+[Active campaign](results/diffusiongemma_graphwalks_global_20261121/attempt002/events.jsonl) ·
+[Independent qualification audit](results/diffusiongemma_graphwalks_global_20261121/independent_review/attempt002/README.md).
+
+## 2026-11-21 06:32 UTC — GraphWalks all-kept repair qualified and sparse campaign running
+
+The shared GraphWalks sparse consumer at `937e6ea8` now uses the pinned
+native FA4 dynamic bidirectional path and the split count resolved from
+native geometry. On 30 live GLOBAL states at 45K and 90K, the old consumer
+differed from the native output in 3,290,982 BF16 elements. The repaired path
+matched all 62,914,560 elements while consuming the selected page tables.
+Four heterogeneous selected-page tests passed against independent FP64.
+
+Both repaired all-kept requests reproduced the earlier corrected FULL
+output hashes and complete canvas trajectories, with independent official
+F1 of 1.0 and 0.0 at 45K and 90K. The fresh three-arm qualification sealed
+exact parity for both graphs. Clean 45K and 90K request times were 26.25 and
+46.80 s for corrected FULL, 29.63 and 51.20 s for PIECEWISE, and 34.44 and
+60.60 s for all-kept. [Consumer parity](results/diffusiongemma_graphwalks_global_20261121/qualification/consumer_parity/attempt002/README.md) ·
+[Three-arm receipt](results/diffusiongemma_graphwalks_global_20261121/qualification/attempt002/controls_complete.json)
+
+Campaign attempt001 is running under the same H100 reservation at
+`89b5d1b6`. The sparse operator check passed, including thin heterogeneous
+support, a one-query long-prefix input and a held map reading changed live
+values. The serial coordinator proceeds through native sparse qualification,
+refresh profiling, calibration, development, held-out evaluation, independent
+verification and release. Both scientific endpoints are pending.
+[Sparse operator receipt](results/diffusiongemma_graphwalks_global_20261121/attempt001/qualification_sparse_operator/final_complete.json) ·
+[Progress](results/diffusiongemma_graphwalks_global_20261121/attempt001/events.jsonl) ·
+[Recovery](results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md)
+
+## 2026-11-21 05:31 UTC — GraphWalks study stopped at verified partial status
+
+The pinned evaluator, source preparation, sampler parity, corrected FULL,
+PIECEWISE, and 45K all-kept records are complete. The 90K all-kept audit
+completed, but its clean replay became unresponsive and the owned worker was
+terminated after identity verification. Value-aware, BLASST-CTI and exact-mass
+arms were not launched. No claim about F1 deterioration or latency is
+supported. The H100 reservation was released in DEFAULT mode with zero memory
+and zero utilization. A fresh immutable continuation is required.
+
+[Partial report](results/diffusiongemma_graphwalks_global_20261121/partial_report/attempt001/README.md) ·
+[Release receipt](results/diffusiongemma_graphwalks_global_20261121/partial_report/attempt001/gpu_release_verification.json)
+
+On `multi-models`, the GraphWalks evaluator and initial native qualification
+are pinned to `2a314d61`, from worker handoff `3b141e16`. OpenAI's
+`be6cc6ec` shorter release passed 12 evaluator cases against the official
+grader. The fresh rendered inputs contain 200 distinct graphs across the
+45K and 90K BFS and parents strata. The historical source rows were
+checksum-verified. The frozen split has 16 development graphs, 16
+calibration graphs and 152 confirmation graphs outside the historical pool.
+
+Corrected FULL and PIECEWISE agreed on both native qualification outputs
+and their denoising trajectories. All four separate clean timings matched
+the corresponding audit records. Independent CPU token decoding and the
+official grader agreed. The sampler observer passed 30 native state and RNG
+checks across five real canvas sizes. All-kept and sparse qualification
+are in progress under the campaign-owned H100 MPS reservation. Both
+scientific endpoints remain open.
+[Worker handoff](results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md) ·
+[Preparation receipt](results/diffusiongemma_graphwalks_global_20261121/preparation/attempt002/rendered/receipt.json) ·
+[Sampler gate](results/diffusiongemma_graphwalks_global_20261121/qualification/sampler/attempt001/final_complete.json).
 
 ## 2026-11-20 17:54 UTC — LLaDA RULER4K130 accuracy curves complete
 
@@ -112,6 +721,95 @@ mode with zero clients, 0 MiB and zero uncorrected ECC errors. Running: none.
 Use the report for paired intervals, workload limits and phase accounting.
 [Completed record](results/diffusiongemma_ruler4k130_global70_20261120/attempt001/final_report_attempt001/README.md).
 
+## 2026-11-18 15:44 UTC — STOPPED AT USER REQUEST; GPU released
+
+The computational worker and all automatic coordinators/monitors stopped. Owned
+reservation 002 was released at 15:43:35 UTC. Verified DEFAULT mode, 0 MiB used,
+no compute processes, no uncorrected ECC errors, and an available UUID lock;
+the holder, private MPS server and keeper exited. Nothing will auto-resume.
+
+All 2,012 Stage A audit requests completed and were independently rescored:
+FULL 253/503, PIECEWISE 253/503, all-kept 250/503, mass ranking 251/503.
+Actual mass GLOBAL sparsity is 91.1558457162%, including mandatory support and all
+calls. Clean timing saved FULL 63 (one complete shard) and PIECEWISE 10 (partial
+shard); the other arms have none. All 73 saved clean records match audit outputs
+and trajectories, with zero timed capture/JIT/retry events. The interrupted
+request and KeyboardInterrupt evidence are preserved without a fabricated record.
+
+Stage A remains incomplete; the calibration target is unfrozen and no adaptive
+calibration or evaluation has started. There is no clean full-cohort latency or
+speedup claim. Any continuation requires explicit user instruction, a fresh lease
+and new immutable continuation leaves. Frozen evidence and failed attempts remain
+intact. Stop/setup checkpoint:
+results/diffusiongemma_longbench503_k8192_20261117/stop_20261118/attempt001/README.md.
+
+## 2026-11-18 15:10UTC — LongBench StageA generation complete; timing ongoing
+
+Verified08c3a962;executionf0b48064/sourcefreezea255497c unchanged. Full503
+FULL/PIECEWISE/allkept/mass auditgenerationcomplete (2012requests/32shards).
+SupplementalCPUintegrity andindependentofficialrescoreagreeall2012:FULL253,
+PIECEWISE253,allkept250,mass251correct/503. FULL/PIECEWISEhashes503/503agree.
+MassactualGLOBALconsumer91.1558457162%(eligible26075244800,kept2306134880),
+mandatory+allcalls included. reference_worktargetunfrozenpendingStageAfull
+clean/scoring/audits;noadaptivecalibration. CleanFULLshard001running. Ownlease
+002held,oneGPUworker,900shealth/ECC0. Reportleaf:
+results/diffusiongemma_longbench503_k8192_20261117/attempt002/supplemental_stage_a_review/attempt001/README.md.
+All remainingclean+StageB+finalaudits/report/releasepending;nospeedupclaim.
+
+## 2026-11-17 13:38UTC — LongBench finalprotocol frozen; StageA launched
+
+Sourcefreezea255497c,executionf0b48064. Finalprimaryattempt002 under
+results/diffusiongemma_longbench503_k8192_20261117; immutableprivate/execution.
+NewMPSlease002 all9path audit-clean/cross-process gates pass,originalthree
+controls exactlyreplayed,66CPUcasespass. Qualification sealed in
+attempt001/final_qualification/attempt002; explicitoriginal-sharedFP32
+Cgatethresholdboundary retained,nostrictFP64identityclaim. Priorfailedold
+D512/MPSlease001evidence andnormalrelease preserved.
+StageAcorrectedFULLshard001running;firstprimaryrecordpending. Noadaptive
+calibration/accuracy ormassreferenceworktargetyet. Coordinatorawaitsfull2012
+references+score+clean/audit beforeStageB. Ownlease002held,oneworker,900shealth.
+TaskWORKER_HANDOFF/attempt002README containexactpaths.
+
+## 2026-11-17 12:28UTC — LongBench MPS recovery; no primary generation
+
+Checkpointe74941d6. All9final native/control/selector audit-clean andcross-process
+replays passed, then original fullD512 standalone122617-key profile failed
+illegaladdress andfaulted ownedMPS(error807). Oldsources/evidence unchanged;
+sourceint32offsetoverflow consistent,not sanitizerproved. Ownedlease001
+normallyreleasedDEFAULT0MiB0processesECC0;freshlease002held with900shealth.
+NewMPS allpath replay queuequalification_recovery/attempt001 active from
+execution_revision010;freshcoordinatorattempt002 waits before finalfreeze.
+Safe32Koriginal/boundedD512profilepasses:8.039/.09375GiBextra,21.039/15.885ms,
+identicalmasks,modelabsent. Originalfull128Kdidnotpass. Primary0,calibration0,
+massreferenceunfrozen. TaskWORKER_HANDOFF/worker_handoff contain exactpaths.
+
+## 2026-11-17 11:18 UTC — LongBench final qualification active; primary0
+
+Checkpoint80136103; task root diffusiongemma_longbench503_k8192_20261117/attempt001.
+64CPU checks and18six-method integrated audit/clean smoke requests pass with
+zero allocation retries. All503prompts prepared;230middle-truncated. Partial
+native sampler and90native cache-content checks pass. One strictFP64 C-gate
+mask difference is explicitly adjudicated as an original-sharedFP32 threshold
+boundary; failed gate/diagnostic preserved, no threshold oraccuracy tuning.
+Final native/control/method audit-clean and cross-process qualification runs
+sequentially from immutable snapshots. OwnGPUreservation remains held with
+900shealth. No primary panel or calibration, no frozenmassworktarget yet.
+See task WORKER_HANDOFF and numerical_contract_amendment.json for exact limits.
+
+## 2026-11-17 — LongBench503 revision002 picked up; development gates in progress
+
+Verified development commit c80694a4, original pickup a66f9785. New task root
+results/diffusiongemma_longbench503_k8192_20261117/attempt001; source namespace
+experiments/diffusiongemma_longbench_20261117. Prior tasks released; own private
+MPS reservation/attempt001 now held with automatic900s health, one worker.
+Real-row gate fix/128 optional-prefix quota CPU checks pass; all503 prompts
+prepared (230 middle-truncated). Operator paged/D512 gates and common128K FULL
+initialization/repeats pass within their documented scope. New FA4 native cache
+integration/all-method full-model/cross-process qualification remain pending.
+No primary panels or adaptive calibration started; no frozen mass target yet.
+See task WORKER_HANDOFF.md and attempt001/README.md for exact partial status,
+failed development attempts and remaining work. Historical results preserved.
+
 ## 2026-11-17 — AIME K960 mass ranking COMPLETE; H100 released
 
 Source9fc261e7,protocol942aa35c,new immutable root
@@ -174,6 +872,74 @@ verified DEFAULT,0MiB,0processes,ECC0,lock available,MPS/keeper exited;4729.298s
 exclusive allocation. No own worker or pending GPU work. No automatic resume.
 Separate LongBench preparation/peer notes below remain preserved unchanged.
 
+## 2026-11-17 — Full503 LongBench worker assignment prepared, revision002
+
+User authorizes all503 LongBench v2 items on fresh DiffusionGemma, six selectors
+plus native FULL/PIECEWISE/all-kept, with kernel optimization before final panels.
+Explicit clarified budget:128 optional prefix KV64 tiles (K8192) PLUS all
+mandatory current/boundary tiles. Stage A completes full503 controls/mass results
+and binds actual pooled mass sparsity; only then Stage B independently count-
+calibrates threshold methods to that measured target and runs full503 panels.
+No fixed50/85/98% target, no full-panel calibration trials or accuracy tuning.
+Uniformr4 selected-support refresh/held semantics remain; this does not import
+the other task's dense-refresh behavior. ThinkingON/8192 output and common128K
+with disclosed middle truncation; clean full-cohort timing required against FULL.
+
+Worker handoff: results/diffusiongemma_longbench503_k8192_20261117/WORKER_HANDOFF.md.
+Contract: docs/DIFFUSIONGEMMA_LONGBENCH503_K8192_20261117.md.
+Dispatch message: MESSAGE_TO_WORKER.md beside handoff; assignment.json and
+preparation_receipt.json bind revision002. Superseded initial preparation is
+archived. No worker spawned or new LongBench implementation/generation launched.
+The separate prefix/dense-refresh AIME/HumanEval task retains its reservation;
+new worker may prepare CPU files but must wait for verified release/handover.
+All running/completed experiments and frozen sources remain untouched.
+
+## 2026-11-17 — LongBench v2 readiness audit: fresh Gemma needs adaptation
+
+CPU/source-only audit; no new generation, reservation or sparse-source edits.
+All frozen project/upstream hashes still match; 12 existing CPU tests pass.
+The launcher remains AIME/HumanEval-only, max_model_len=12288. Pinned text
+config supports 262144 positions; a new experiment limit needs GPU qualification.
+Found a partial-canvas C-gate integration issue: native observer returns 256
+padded rows while Gate.weights asserts history length equals actual query rows.
+CPU reproduction passes 256 and raises for 128/255. Fix valid-row observation
+and accounting or guarantee full-canvas headroom, without changing native math.
+This boundary was avoided by completed short-prompt panels.
+Cumulative D512 materializes 16 GiB tile means at 128K plus same-size temporaries;
+streaming/chunking and new length/memory/operator gates are required before launch.
+Freeze explicit cohort, token limit, thinking/output policy, scorer and sparsity:
+fresh Gemma's thinking-on/8192/~50% differs from old LongBench128/K512/~98%.
+Prompt construction must explicitly set thinking and canonical final-channel
+scoring; do not import old sparse selectors or silently reuse benchmark thresholds.
+Evidence: results/diffusiongemma_longbench_readiness_20261117/attempt001/README.md.
+No new benchmark was launched; historical evidence remains unchanged.
+
+## 2026-11-17 — Independent supervisor review of fresh DiffusionGemma complete
+
+Reviewed completion commit `d752f667` on `multi-models`; no new model generation
+or CUDA evaluation. Independently reproduced all 2,286 primary and 164
+superseded official correctness values. Seven focused CPU tests pass. Verified
+full checkpoint/source/input/scorer/shard identities, 878 published artifacts,
+816 historical and 492 preserved files, and byte-identical C-gate 60+30 joins.
+Primary worker reports and completed campaigns remain unchanged.
+
+Length-adapted V2 leads observed AIME accuracy (54/90 versus BLASST 48/90)
+at 45.08% versus 45.05% GLOBAL sparsity. Independently checked prompt-length
+tertiles also match within 0.20 percentage points; gains are +1/+3/+2 correct.
+Individual-request sparsity still differs (mean absolute 2.90 points), and the
+paired question-clustered interval is [-4.44,+17.78] accuracy points. No
+superiority claim. Cumulative D512 is promising; C-gate's HumanEval 159/164
+at 67.84% sparsity is a distinct operating point, not a matched-50% result.
+The qualified eager compiler backend and separate all-kept consumer control
+remain essential qualifications; default Inductor drift is unresolved.
+
+Independent report: `results/diffusiongemma_supervisor_review_20261117/attempt001/README.md`.
+Machine-readable audits, paired contrasts, allocation and validity checks are
+alongside it. Full tables remain in diffusiongemma_result_tables_20261117.
+No clean full-cohort speedup demonstrated. H100 read-only check: DEFAULT,
+0 MiB, no compute processes; no reservation acquired. No experiment running
+or new launch authorized by this review. Supervisor scientific review complete.
+
 ## 2026-11-16 18:04 UTC — Fresh DiffusionGemma study COMPLETE; H100 released
 
 All18panels/2286primaryrequests complete; independent canonical official
@@ -199,6 +965,20 @@ Resource release verified: reservationattempt003 released18:02:11UTC; DEFAULT,
 Supervisor independent scientific review remains pending. Verified source/
 report baseline c99f0cfd; completioncommit recorded inGitlog.
 
+## 2026-11-16 — Fresh Gemma explicitly resumed in attempt004
+
+User requested continuation after the second pause. New immutable generation
+root results/diffusiongemma_fresh_methods_20261113/attempt004 (protocolcec143c7),
+new reservation/attempt003 held, one worker and automatic900shealth. Sources
+5ba6a779/2bf78471 preserve qualified selectors/native/runtime. Oldpause remains
+immutable. Exact8request replay gate precedes missing30CgateAIME at frozen
+tau.09487735836 and cumulativeAIME calibration+90. Sixteen completed panels
+are explicitly inherited; original recordprotocol hashes stay intact. Current
+identity: attempt004/private/active_worker.json. Coordinator847897; waiting
+postprocessor848824 (verifyliveidentities). Canonical markup-preserving
+scoring remains mandatory; no benchmarkaccuracy scored before generation.
+Finalscoring/diagnostics/timing/audits/report/release remain required.
+
 ## 2026-11-13 16:27 UTC — USER PAUSED; H100 FREED
 
 User requested stop/free resource and will explicitly request continuation.
@@ -217,6 +997,130 @@ Exact missing cells/calibrations/hashes: attempt003/pause/attempt001/. New
 reservation/immutable continuation/replay gates required; old released lease
 and partial attempts must not be overwritten. Main-agent review/report and
 all remaining generation/postprocessing await explicit continuation.
+
+## 2026-11-13 15:12 UTC — Fresh Gemma running; canonical scoring is mandatory
+
+Current generation root `results/diffusiongemma_fresh_methods_20261113/attempt003/`
+(protocol5b2a34bd). All9 HumanEval generation panels and AIME controls/mass
+complete; AIME V2-CTI active, followed by BLASST/length-V2/Cgate/cumulative.
+No official benchmark accuracy has been scored. Persistent H100 reservation
+held, one worker, automatic900shealth. Verify live identities before action.
+
+Critical scoring correction: vLLM display text strips special channel markers.
+Use `dg_fresh_score_canonical.py` / `dg_fresh_independent_audit_canonical.py`;
+they decode immutable IDs with the bound checkpoint tokenizer, preserving
+markers, then apply unchanged official extraction/scoring. All1476 HE outputs
+exactly match native HF canonical decode; all original displays/IDs preserved.
+Postprocessor is `attempt003/postprocessing/attempt002`, waiting coordinator
+PID1029736/start85082297 (verify). Old post001 stopped before scoring. No
+generation/sampler/mask/threshold changes accompany this representation fix.
+Worker handoff and IMPLEMENTATION.md contain all amendments and limits.
+Final scoring/diagnostics/timing/audits/report/release remain active work.
+
+## 2026-11-13 13:07 UTC — Fresh Gemma count-search amendment running
+
+Current frozen generation root is `results/diffusiongemma_fresh_methods_20261113/attempt003/`
+(protocol5b2a34bd, binding57205004). Original attempt002 preserved: four reusable
+HE controls/mass plus one superseded V2 panel. No benchmark accuracy scored or
+used. One-sided bisection missed nonmonotonic count response; new two-sided
+log-grid/refinement changes proposal logic only, same six count-only prompts
+and ten-candidate limit. All selector/native/runtime sources unchanged;
+threshold misses and final drift retained without accuracy retuning. Persistent
+reservation held, one H100worker,900shealth. Full progress in worker handoff.
+All generation/scoring/audits/report/release remain active work.
+
+## 2026-11-13 — Fresh Gemma campaign qualified and running
+
+Final frozen root `results/diffusiongemma_fresh_methods_20261113/attempt002/`,
+protocol a97908fd; bound at58a65ea7. Fresh six selectors/customkernels from
+mathematicalbrief, uniformr4/no sticky/carry;GLOBAL5/11/17/23/29only,D512,
+all current/boundarytiles mandatory,LOCAL/prefill/commit native dense.
+Ninearms inclfreshFULL/PIECEWISE/allkept, AIME90+HE164=2286finalrequests,
+thinkingON8192caps. Serialcoordinator startedHumanEvaldenseFULL; no results
+orcalibrationaccuracy claimed yet. Worker mutable progress:
+`results/diffusiongemma_fresh_methods_20261113/WORKER_HANDOFF.md` section12.
+
+Materialruntimeamendment before finals: defaultnativeInductorfailed cross-
+process reproducibility despite sameRNG/canvas/weightfingerprints/layer0
+attention. NativeeagerFFN/logitsmatch; selectedmode3 backend=eager/customops
+all retainsactualFULL/PIECEWISEgraphs andFA4. Four native crossprocess traces,
+36method/controlrequests+18finalsourcereplays exact;newFULLsameoutput/N14as
+PIECEWISE andzero warmcaptures. Do notpoololdInductoraccuracy/timings.
+Native sampler/acceptance/re-noising/EOS/stoppingunchanged. D512upstream
+sparse-listbinding failedpartialmaskgate; newindependentTritonconsumer
+passes53operator+42adversarialchecks(.004gate), rows32/cachedheldlists
+profile-selected;allfailed/partialattemptspreserved. No previousproject
+sparse implementations read/copied/imported during this freshcampaign.
+
+Persistentreservation results/diffusiongemma_fresh_methods_20261113/reservation/
+attempt001 held, exclusive/privateMPS,automatic900shealth. Native private
+logitcapturefilledrootdisk duringdiagnosis;checksum-verifiedsecondaryvolume
+relocationpreservesoriginalprivatepaths; nohistoricalevidence removed.
+Prepared194taskprompts re-encodeexactwiththinking;gold/template/source/model
+bindings frozen. Next: all18panels withindependent6prompt countcalibrations,
+o final retuning; clean timing/commonstateoperator/scorer/source/shard/
+privacy/fairness/historyaudits,report,thenverifiedrelease. Othermodels and
+historicalGemma stopguardsremainunchanged; no remotepush.
+
+## 2026-11-13 — Fresh DiffusionGemma comparison assigned by handoff
+
+User reopens DiffusionGemma for a new AIME26/HumanEval comparison of V31,
+V2-CTI, BLASST-CTI, length-V2-CTI, native C-gated V2-CTI and full-dimensional
+cumulative-bound selection. Worker brief:
+`results/diffusiongemma_fresh_methods_20261113/WORKER_HANDOFF.md`.
+Verified starting HEAD 7e254312. No new sparse implementation, worker, model
+generation or GPU reservation launched by the preparing agent.
+
+User explicitly chose fresh sparse code without reading/copying earlier sparse
+implementations; validated native runtime, upstream FA4 primitives, prompts,
+scorers and reservation infrastructure may be reused. Also explicitly chose
+uniform four-call reuse, no sticky retention and no cross-canvas carry for all
+six methods. Old stopped/failed Gemma attempts and guards remain immutable;
+this is new scope, not resuming their coordinators.
+
+Cached checkpoint config verified: revision f7f5b7f5fa82ffc52addd066915886d497f5517b,
+GLOBAL layers 5/11/17/23/29, D512 with 16 Q/2 KV heads; LOCAL dense, D256,
+16 Q/8 KV heads; canvas256. Full-dimensional means D512 here, and CTI covers
+every current-canvas/boundary tile. Default study settings retain thinking ON,
+8192 output cap on both tasks, AIME30x42/43/44 and HumanEval164x42. Target is
+50% GLOBAL physical denoising tiles including mandatory support, not overall
+attention. Fresh corrected FULL dense, matched PIECEWISE dense and all-kept
+controls plus six sparse arms: 2286 final requests. Optimize/qualify kernels
+before final calibration and full generation. Worker must check live GPU state,
+freeze identities and maintain reservation/900-second health monitoring.
+
+## 2026-11-11 — Weekly group-meeting report prepared
+
+Six main slides plus one denoising/setup backup and brief speaker notes:
+`results/weekly_group_meeting_20261111/attempt001/slides.md`.
+Narrative: online value/query motivation, task-dependent failure, diagnostic
+findings, three tested refinements, full results, interpretation and next step.
+Counts verified against the completed publication and supervisor review;
+source fingerprints in receipt.json. No new experiments or historical edits.
+
+## 2026-11-11 — Main-agent review of the online-value investigation complete
+
+Reviewed worker commit 7e254312. Independent CPU-only review at
+`results/llada_online_v2_investigation_20261110/supervisor_review_20261111/attempt001/`
+contains report, review script, aggregates, per-question outcomes and audit.
+Official rescoring reproduced 879 focused/full plus 134 continuation scores
+with zero differences; 96 shards, 38 shams, source/input/model-stat/scorer
+bindings, calibration/allocation/N/C/T/publication/paired joins and 1492
+historical hashes pass. No new native generation. Fresh host check confirms
+H100 DEFAULT mode, 0 MiB and no clients.
+
+Report accepts the numerical results with scientific limits. Joint length+
+retained is 28 AIME/131 HE, scalar 21/135, separate cumulative D128 32/135;
+all six new full sparsities are 48–52%. No consistent online improvement.
+The actual adapter uses ordinary masked FA4 on refresh and held calls;
+preserve-mass is selector state only, not refresh-only corrected output.
+Exact-budget selected-state errors do not show universal BLASST fidelity
+superiority. Query identity sometimes changes consequential masks, but scalar
+results do not establish a general gate improvement. D128 repairs 16 (3/3),
+fails 02/04; joint partially repairs 04 (1/3). No unique AIME cause identified.
+Broad diagnostic questions remain open: no online D128/centered/execution-reset/
+R1 full arm, limited seed-42 causal coverage, exact prompt positions in five
+probes only. Worker results remain immutable; no additional GPU work scheduled.
 
 ## 2026-11-11 — Online-value investigation: completed panels and bounded diagnostics
 
@@ -5633,6 +6537,42 @@ snapshot. Require `final_complete.json` before final multi-benchmark claims.
 reservation release verified DEFAULT/0MiB/noGPUclients; publication/attempt001/
 resource_release.json. Main-agent CPU scientific review pending.
 
+## 2026-11-13 — C-gate allocation isolation prepared
+
+Continued from the reviewed `v2/C_gate_refinement` investigation. CPU-only
+analysis of the independently reviewed numeric records is in
+`results/llada_cgate_recalibration_20261113/attempt001/`; the prospective
+protocol is `docs/LLADA_CGATE_RECALIBRATION_20261113.md`. Historical native
+C-gate AIME sparsity is 44.931% pooled (34.057% mean request) versus BLASST
+51.015% (48.878% mean request), with a 5.14–7.10 percentage-point deficit in
+each prompt tercile. The next arm therefore keeps native C-gate/sampler/
+consumer/reuse unchanged and independently count-calibrates only its threshold
+before any formula change. No native request was launched.
+
+Done: read-only numeric allocation audit, privacy/link checks, 20 relevant
+CPU tests, and CUDA preflight. Running: none. Blocker: `nvidia-smi` cannot
+communicate with the driver and the pinned PyTorch environment reports no CUDA
+devices. The new spec and analysis are uncommitted because the repository's
+`.git` index is read-only; no existing files were staged or reset. Next: after
+a fresh successful driver/process check, commit the frozen spec, acquire the
+authorized persistent reservation, run count-only calibration, then the
+focused native panel with a fresh runtime-matched control.
+
+## 2026-11-23 — GraphWalks follow-up blocked at runtime preflight
+
+The follow-up was bound to source `b5c2d608` and the first 12 unexposed 90K BFS graphs in immutable attempt007. Attempts 005 and 006 retain failed reservation and manifest-preflight evidence. Attempt007 stopped before model launch because the pinned `ljy_dlm` interpreter has no `vllm` module. The only discoverable fallback is vLLM 0.26.0 with Torch 2.11 and Triton 3.6, which fails the sealed vLLM 0.30/Torch 2.13/Triton 3.7 identity. No replay, calibration, pilot, official rescore, timing, or confirmation evidence was generated. The H100 reservation was released and returned to Default with no compute clients.
+[Attempt007 preflight](results/diffusiongemma_graphwalks_global_20261121/attempt007/preflight.json) · [Status summary](results/diffusiongemma_graphwalks_global_20261121/attempt007/summary.md)
+
+## 2026-11-23 — GraphWalks 90K pilot completed with unmatched adaptive points
+
+Attempt012 used the recovered PYTHONPATH overlay and a fresh lease. Corrected FULL, PIECEWISE and repaired all-kept matched the archived control outputs, trajectories, support sequences, counts and scores on both qualification inputs. The five-arm 12-graph 90K BFS pilot completed and was independently rescored with the pinned official grader. Exact mass at budget 384 achieved 76.30% GLOBAL skip with F1 0.3214. BLASST-CTI at parameter 9.5 achieved 76.12% with F1 0.3117. V2 at 0.0115 achieved 95.38% with F1 0.1704, and C-gate at 0.03 achieved 90.24% with F1 0.2653. The adaptive points are unmatched to the planned 74% target. The pilot point estimates favor exact mass and BLASST over corrected FULL, while V2 is negative and C-gate is inconclusive. The 45K native-state replay and clean timing were not completed, and no 26-graph confirmation was opened.
+[Attempt012 pilot summary](results/diffusiongemma_graphwalks_global_20261121/attempt012/pilot_summary.md) · [Cross-lease controls](results/diffusiongemma_graphwalks_global_20261121/attempt012/cross_lease.json)
+
+## 2026-11-23 — GraphWalks replay completed; pilot remains unmatched for adaptive arms
+
+Attempt013 completed the limited native-state replay on one archived BFS development row at 45K and one at 90K for exact mass, BLASST-CTI, V2-CTI and C-gate V2-CTI. All arms reached call 1 and call 5, matched contiguous and paged discovery summaries exactly, and preserved native support and trajectory parity. Refresh candidate/reference clean ratios were 1.0127/1.0097 for mass, 1.0134/1.0196 for BLASST, 1.0041/1.0113 for V2, and 1.0036/0.9976 for C-gate. None was promoted. This is a limited replay diagnostic, not the full six-question replay stratum. Attempt012’s 60-request pilot remains the primary fresh quality result. Clean timing and 26-graph confirmation were not run.
+[Replay summary](results/diffusiongemma_graphwalks_global_20261121/attempt013/summary.md) · [Replay completion](results/diffusiongemma_graphwalks_global_20261121/attempt013/final_complete.json)
+
 ## 2026-11-24 — Gate 0 host execution and partial closeout
 
 Gate 0 campaign `results/gate0_baseline_defect_20261123/` ran on the host-level H100 lease in reservation attempt002 after sandbox attempt001 was preserved with its `no new privileges` failure. Gate 0A completed corrected DiffusionGemma FULL, PIECEWISE and repaired all-kept controls on an exposed 45K BFS item with `FIX_51994=1` and the campaign-local `FA4_LOCAL_FIX`. The clean FULL request was 26.179 s for 682 denoising forwards and 51 canvases. The all-kept wrapper was 34.036 s with identical trajectory counts. The CUDA-graph microbench recorded 112 measured rows across D=128 and D=512. LLaDA2.2-mini loaded and completed a short 32-token native smoke. Its 120K smoke was retained as an OOM probe. The optional third model was deferred because no local DreamReasoner or Fast-dLLM v2 checkpoint was available.
@@ -5640,3 +6580,75 @@ Gate 0 campaign `results/gate0_baseline_defect_20261123/` ran on the host-level 
 Gate 0B sealed control reuse and verified the selector-plugin contract for SparseD, MAGE, RISA-read-plan, Step-dLLM, Exact Mass, BLASST-CTI, V2-CTI and Cumulative Full-D. Native generation for the four newly named external plugins was not connected to the pinned production adapter in this attempt. Gate 0C completed a 22-snapshot shared-state projection audit with 3,520 aggregate rows. The H100 lease was released and verified in Default mode with 1 MiB driver baseline memory, zero compute clients and zero uncorrected ECC errors.
 
 The final report is `results/gate0_baseline_defect_20261123/final_report/attempt001/summary.md`. This is a partial Gate 0 closeout pending native external-plugin generations.
+
+## 2026-11-24 — Gate 0 Attempt 002 corrected H100 artifacts
+
+Attempt 002 preserved Attempt 001 and used reservation attempt003 on the host. The corrected FA4 wrapper injected the campaign-local `flash_fwd_sm90.py` before vLLM import and asserted `FIX_51994=1` and `FA4_LOCAL_FIX=1`. FULL, PIECEWISE and all-kept controls completed on exposed `gw-611` and `gw-664`. The full-layer SM90 microbench produced 416 rows. The shared-state audit covered 30 snapshots, all requested scales, live rows, skip levels, shortlists and Core+Value sweeps. A native LLaDA SparseD one-item smoke and a native DiffusionGemma SparseD audit-only smoke reached the real FA4 consumers. Full external RULER and GraphWalks coverage for SparseD, MAGE, RISA-read-plan and Step-dLLM remains pending. Attempt 002 is therefore a verified partial closeout, not a complete Gate 0 sign-off. The H100 was released and verified Default, 1 MiB, zero clients and zero uncorrected ECC errors.
+
+[Attempt 002 report](results/gate0_baseline_defect_20261123/final_report/attempt002/summary.md) · [GPU release verification](results/gate0_baseline_defect_20261123/final_report/attempt002/gpu_release_verification.json)
+
+## 2026-11-25 — Gate 0 Attempt 003 native external cells complete
+
+Attempt 003 completed the native external selector cells on the host H100 reservation `attempt004`. SparseD, MAGE, RISA-plan and Step-dLLM each completed 15 exposed GraphWalks 45K BFS requests at B256 and B64 with audit/support replay/warmup/clean markers. LLaDA2.2-mini completed all four selectors at 70%, 95% and 97% on the 13-row frozen development manifest. The LLaDA 130-row curve source remains sealed and the native cells are labeled dev13.
+
+Gate 0C captured 15 real 45K DiffusionGemma Q/K/V snapshots with at least 700 tiles and produced 46,080 sanitized Full-D/projected-V rows. Full-D BF16 retained more value-selected needles than projected ranks in every audited regime. The corrected GEMM identity microbench has 32 H100 rows. Full-D remains the Gate 1 value representation.
+
+Done: native selector runs, selector unit tests, projection audit, matrix, clean timing probe, report and release verification. Running: none. Follow-up: independent GraphWalks rescoring and a separately pinned RULER32K/HumanEval/AIME runner are still required before those cells can enter the verified quality ledger. H100 release is verified Default, 0 MiB, 0 clients and 0 uncorrectable ECC errors. The final report is `results/gate0_baseline_defect_20261123/final_report/attempt003/summary.md`.
+
+## 2026-11-27 — Gate 0 Option B Attempt 004 complete
+
+Branch `multi-models`, base commit `e182b410`. Verified 44 immutable
+generation shards and 4,904 scored requests. Released H100 reservation
+`attempt006` before CPU scoring. Fresh driver checks showed Default mode,
+0 MiB, zero compute clients and zero uncorrected ECC errors. All eight pinned
+selector tests passed. The closeout receipt records source hashes because
+Git metadata is mounted read-only.
+
+The final matrix covers 36 external cells, 33 sealed control rows and 204
+paired contrasts. B1 reproduces official equal-task RULER scores and verifies
+zero captures on all 1,560 clean replays. B2 corrects the inline HumanEval
+extractor failure and scores all 1,312 outputs from saved tokens. B3 verifies
+independent decode and functional score parity for all 1,312 outputs. B4
+scores 720 outputs with exact 30-problem by three-seed coverage per cell.
+
+The B2 replay timer lacks clean timing qualification. B3 and B4 collected
+audit timing only and use a different output cap and RNG derivation from the
+sealed DiffusionGemma controls. B2 Step-dLLM used log-mass ranking. These
+comparability limits carry forward to the supervisor synthesis. No Option B
+generation or scoring tasks remain active.
+
+[Attempt 004 closeout](results/gate0_baseline_defect_20261123/final_report/attempt004/summary.md) ·
+[Completion marker](results/gate0_baseline_defect_20261123/final_report/attempt004/final_complete.json) ·
+[Receipt](results/gate0_baseline_defect_20261123/final_report/attempt004/receipt.json) ·
+[GPU release verification](results/gate0_baseline_defect_20261123/final_report/attempt004/gpu_release_verification.json)
+
+## 2026-12-02 — Gate 1.5 Stage 0 complete, GPU execution blocked
+
+The Gate 1.5 tail-compensation implementation and 12 CPU tests are present at
+`experiments/gate1_5_tail_comp.py` and `tests/test_gate1_5_tail_comp.py`. Stage 0
+verified exact merge, BOS alias splitting, query-drift convexity and synthetic
+Hoeffding cases. The pinned vLLM overlay imported, but the pinned Torch probe
+reported zero CUDA devices and `nvidia-smi -L` could not communicate with the
+driver. No reservation was acquired, no exposed data or Gate 2 reserve was
+touched, and Filters 1–2 did not run. The canonical blocked-attempt report is
+`results/gate1_5_tail_diag_20261202/final_report/attempt001/summary.md`.
+
+Done: read-only handoff and review audit, CPU implementation, 12 tests,
+static FA4 source audit, privacy-safe blocked closeout and receipt. Running:
+none. Blocker: CUDA device visibility and driver communication on the execution
+host. Next: restore the intended H100 runtime, rerun Stage 0 numeric FA4 LSE
+parity, acquire the prescribed reservation, then start Filter 1.
+
+## 2026-12-02 — Gate 1.5 attempt002 host Stage 0 and control closeout
+
+The host H100 was verified and held under reservation attempt002. Stage 0 FA4
+numeric parity passed for LLaDA D128 and DiffusionGemma D512 with maximum
+natural-log LSE error 1.91e-6 and confirmed scale absorption. Fresh operator
+controls completed with zero timed captures and compiles, including native
+DiffusionGemma GW-45K shape L=46080 at B64 and L=131072 at B102. The exact
+prescribed 10 RULER4K plus 3 GW-45K same-state tensor captures were unavailable
+in the sealed workspace, so Filter 1 was not run and no substitute cohort was
+used. No tail estimator was nominated or timed. The H100 was released and
+verified Default, 0 MiB, zero compute clients and zero uncorrected ECC errors.
+
+Report: `results/gate1_5_tail_diag_20261202/final_report/attempt002/summary.md`.

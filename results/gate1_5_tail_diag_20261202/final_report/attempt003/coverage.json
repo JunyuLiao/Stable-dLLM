@@ -1,0 +1,44 @@
+{
+  "llada22_mini": {
+    "items": 10,
+    "measured_items": 10,
+    "measured_windows": 20,
+    "full_windows": 10,
+    "short_windows": 10,
+    "planned_windows": 20,
+    "causal_rows": 150,
+    "causal_t3_rows": 50,
+    "actual_states": 848,
+    "dense_archived_exact": 10,
+    "dense_current": 10,
+    "trajectory_arms": {
+      "dense": 10,
+      "drift_tail_exact": 10,
+      "drift_tail_meankey_bos0": 10,
+      "exact_mass_2b": 10,
+      "pure_prune_b": 10,
+      "static_tail_exact": 10
+    }
+  },
+  "diffusiongemma": {
+    "items": 3,
+    "measured_items": 3,
+    "measured_windows": 9,
+    "full_windows": 9,
+    "short_windows": 0,
+    "planned_windows": 9,
+    "causal_rows": 90,
+    "causal_t3_rows": 45,
+    "actual_states": 180,
+    "dense_archived_exact": 3,
+    "dense_current": 3,
+    "trajectory_arms": {
+      "dense": 3,
+      "drift_tail_exact": 3,
+      "drift_tail_meankey_bos0": 3,
+      "exact_mass_2b": 3,
+      "pure_prune_b": 3,
+      "static_tail_exact": 3
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "status": "verified",
+  "verified_utc": "2026-12-04T06:32:25.763676+00:00",
+  "gpu_uuid": "GPU-1ef41b0c-39fa-fea6-ec30-392d06c5e0ee",
+  "model": "NVIDIA H100 80GB HBM3",
+  "compute_mode": "Default",
+  "memory_mib": 0,
+  "compute_clients": [],
+  "ecc": {
+    "ecc.errors.corrected.volatile.total": 0,
+    "ecc.errors.uncorrected.volatile.total": 0,
+    "ecc.errors.corrected.aggregate.total": 0,
+    "ecc.errors.uncorrected.aggregate.total": 0
+  },
+  "released_sha256": "d51fbed2ab874e1df69a2f2f7acca5ee5467ea56db671a01165eac5e8a3e7aed",
+  "elapsed_seconds": 53882.367174,
+  "hard_cap_seconds": 52200,
+  "hard_cap_met": false,
+  "release_method": "recovery of orphaned private MPS service after standard release request"
+}
