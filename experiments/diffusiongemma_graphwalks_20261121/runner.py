@@ -28,9 +28,10 @@ class DisabledStore:
         pass
 
 
-def request_seed(question):
-    seed = hashlib.sha256(f"42|GraphWalks|{question}".encode()).digest()
-    return int.from_bytes(seed[:4], "big") % (2**31)
+def request_seed(question, seed=42):
+    context = os.environ.get("GATE0_SEED_CONTEXT", "GraphWalks")
+    digest = hashlib.sha256(f"{seed}|{context}|{question}".encode()).digest()
+    return int.from_bytes(digest[:4], "big") % (2**31)
 
 
 def replay_key(record):
@@ -96,7 +97,7 @@ class Worker:
         from torch._dynamo.utils import counters
         from vllm import SamplingParams
 
-        seed = request_seed(row["id"])
+        seed = request_seed(row["id"], int(row.get("seed", 42)))
         random.seed(seed)
         np.random.seed(seed)
         torch.manual_seed(seed)
