@@ -1,0 +1,1018 @@
+{
+  "alternate_cap": "sq4",
+  "analysis_receipt": {
+    "caps": [
+      "c64",
+      "c128",
+      "sq4",
+      "f15"
+    ],
+    "events": {
+      "dg_graphwalks45k": 100,
+      "dg_humaneval": 170,
+      "llada_humaneval": 120,
+      "llada_ruler32k": 380,
+      "llada_ruler4k": 260,
+      "sdar_humaneval": 360,
+      "sdar_ruler32k": 360,
+      "sdar_ruler4k": 468
+    },
+    "fast_vs_exact_row_lse_max_gap": {
+      "dg_graphwalks45k": 3.2202529317098563,
+      "dg_humaneval": 4.204783335248514,
+      "llada_humaneval": 0.763607272757099,
+      "llada_ruler32k": 0.9487557081954794,
+      "llada_ruler4k": 1.0074071835433056,
+      "sdar_humaneval": 0.6654503070195688,
+      "sdar_ruler32k": 1.833441995676223,
+      "sdar_ruler4k": 1.7938194545228683
+    },
+    "fine": [
+      0.02,
+      2.0,
+      0.01
+    ],
+    "grid": [
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.5,
+      0.65,
+      0.8
+    ],
+    "grid_georen": [
+      0.15,
+      0.25,
+      0.35,
+      0.5,
+      0.7,
+      1.0,
+      1.5
+    ],
+    "layers": {
+      "dg_graphwalks45k": [
+        5,
+        11,
+        17,
+        23,
+        29
+      ],
+      "dg_humaneval": [
+        5,
+        11,
+        17,
+        23,
+        29
+      ],
+      "llada_humaneval": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "llada_ruler32k": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "llada_ruler4k": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "sdar_humaneval": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "sdar_ruler32k": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "sdar_ruler4k": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ]
+    },
+    "snapshots": [
+      "llada_ruler32k=results/gate1_16_dual_topp_20261210/stage0_forensic/attempt001/capture/llada_ruler32k",
+      "sdar_ruler32k=results/gate1_16_dual_topp_20261210/stage0_forensic/attempt001/capture/sdar_ruler32k",
+      "llada_ruler4k=results/gate1_16_dual_topp_20261210/stage0_forensic/attempt001/capture/llada_ruler4k",
+      "sdar_ruler4k=results/gate1_16_dual_topp_20261210/stage0_forensic/attempt001/capture/sdar_ruler4k",
+      "llada_humaneval=results/gate1_16_dual_topp_20261210/stage0_forensic/attempt001/capture/llada_humaneval",
+      "sdar_humaneval=results/gate1_16_dual_topp_20261210/stage0_forensic/attempt001/capture/sdar_humaneval",
+      "dg_graphwalks45k=results/gate1_16_dual_topp_20261210/stage0_forensic/attempt001/capture/dg_graphwalks45k",
+      "dg_humaneval=results/gate1_16_dual_topp_20261210/stage0_forensic/attempt001/capture/dg_humaneval"
+    ],
+    "variants": [
+      "geo_thr",
+      "georen_thr",
+      "geo_l4_thr",
+      "geo_rms_thr",
+      "naive_topp",
+      "rel_topp"
+    ]
+  },
+  "cap_ranking": [
+    {
+      "cap": "c64",
+      "eligible_saturation": true,
+      "lam_u": 0.76,
+      "max_violation": 0.07063416870415651,
+      "mean_Rmax": 0.8269126409770716,
+      "min_needle_32k": 0.7980820458177944,
+      "saturation_32k": 0.010677083333333334
+    },
+    {
+      "cap": "c128",
+      "eligible_saturation": true,
+      "lam_u": 0.76,
+      "max_violation": 0.07063416870415651,
+      "mean_Rmax": 0.8056073760141111,
+      "min_needle_32k": 0.7980820458177944,
+      "saturation_32k": 0.0
+    },
+    {
+      "cap": "sq4",
+      "eligible_saturation": true,
+      "lam_u": 0.76,
+      "max_violation": 0.07063416870415651,
+      "mean_Rmax": 0.808639507463303,
+      "min_needle_32k": 0.7980820458177944,
+      "saturation_32k": 0.0012152777777777778
+    }
+  ],
+  "cells_present": [
+    "llada_ruler32k",
+    "sdar_ruler32k",
+    "llada_ruler4k",
+    "sdar_ruler4k",
+    "llada_humaneval",
+    "sdar_humaneval",
+    "dg_humaneval",
+    "dg_graphwalks45k"
+  ],
+  "eligible_caps": [
+    "c64",
+    "c128",
+    "sq4"
+  ],
+  "gate": "1.16",
+  "points": {
+    "geo_l4_thr": {
+      "arm": "dual:l4:0.44:c128",
+      "cap": "c128",
+      "lam_dg_per_block_size": null,
+      "lam_u": 0.44,
+      "matched": {
+        "dg_graphwalks45k|tiles:64": {
+          "dual_Rmax": 0.995672183196995,
+          "dual_needle": 0.9691991786447639,
+          "dual_skip_all": 0.9062832722621681,
+          "lam": 0.5,
+          "primal_Rmax": 0.8867955221941011,
+          "primal_needle": 0.9911019849418207,
+          "primal_skip_all": 0.9045907079646017
+        },
+        "llada_ruler32k|skip:0.95": {
+          "dual_Rmax": 0.6671482396002483,
+          "dual_needle": 0.9914757591901971,
+          "dual_skip_all": 0.948361863880844,
+          "lam": 0.26,
+          "primal_Rmax": 0.8664604911591962,
+          "primal_needle": 0.9950275261942817,
+          "primal_skip_all": 0.9486967314853124
+        },
+        "llada_ruler4k|skip:0.95892": {
+          "dual_Rmax": 0.9948561603659177,
+          "dual_needle": 0.8475030450669915,
+          "dual_skip_all": 0.9519254278728606,
+          "lam": 0.5,
+          "primal_Rmax": 0.9896064033951094,
+          "primal_needle": 0.9500609013398295,
+          "primal_skip_all": 0.9523227383863081
+        },
+        "llada_ruler4k|skip:0.9805": {
+          "dual_Rmax": 0.9996518748025398,
+          "dual_needle": 0.6465286236297199,
+          "dual_skip_all": 0.9682380806845966,
+          "lam": 0.65,
+          "primal_Rmax": 0.9963907200972113,
+          "primal_needle": 0.7456760048721072,
+          "primal_skip_all": 0.9682151589242054
+        },
+        "sdar_ruler32k|skip:0.95": {
+          "dual_Rmax": 0.8163255110885198,
+          "dual_needle": 0.9990963311042834,
+          "dual_skip_all": 0.9477396944554195,
+          "lam": 0.34,
+          "primal_Rmax": 0.8948386847558644,
+          "primal_needle": 0.9988252304355684,
+          "primal_skip_all": 0.9486369024101146
+        }
+      },
+      "pareto": {
+        "stress": 0.36,
+        "tight": 0.13
+      },
+      "universal": {
+        "index": 42,
+        "lam": 0.44,
+        "max_violation": 0.06271081349206348,
+        "per_cell": {
+          "dg_graphwalks45k": {
+            "Rmax": 0.9950124290183348,
+            "Rmean": 0.6554204298080083,
+            "band": [
+              0.75,
+              0.9
+            ],
+            "cap_hit_rate": 0.38375,
+            "needle_recall": 0.9825462012320328,
+            "skip_all": 0.8851657563606194,
+            "violation": 0.0
+          },
+          "dg_humaneval": {
+            "Rmax": 0.9904369404871634,
+            "Rmean": 0.43499218507165327,
+            "band": [
+              0.3,
+              0.55
+            ],
+            "cap_hit_rate": 0.0880514705882353,
+            "needle_recall": 0.87513956084853,
+            "skip_all": 0.38751717032967037,
+            "violation": 0.0
+          },
+          "llada_humaneval": {
+            "Rmax": 0.9744206421420667,
+            "Rmean": 0.2596694038337674,
+            "band": [
+              0.3,
+              0.55
+            ],
+            "cap_hit_rate": 0.2375,
+            "needle_recall": 0.8697547683923705,
+            "skip_all": 0.41203124999999996,
+            "violation": 0.0
+          },
+          "llada_ruler32k": {
+            "Rmax": 0.9828101257510168,
+            "Rmean": 0.4024652542490643,
+            "band": [
+              0.92,
+              0.95
+            ],
+            "cap_hit_rate": 0.003947368421052632,
+            "needle_recall": 0.8872313976203161,
+            "skip_all": 0.9805405073438146,
+            "violation": 0.030540507343814638
+          },
+          "llada_ruler4k": {
+            "Rmax": 0.9889914363920175,
+            "Rmean": 0.45638078565841333,
+            "band": [
+              0.75,
+              0.88
+            ],
+            "cap_hit_rate": 0.0,
+            "needle_recall": 0.9020706455542022,
+            "skip_all": 0.9415724327628362,
+            "violation": 0.06157243276283619
+          },
+          "sdar_humaneval": {
+            "Rmax": 0.9739442787834711,
+            "Rmean": 0.2888851580117712,
+            "band": [
+              0.3,
+              0.55
+            ],
+            "cap_hit_rate": 0.3402777777777778,
+            "needle_recall": 0.9879256428075052,
+            "skip_all": 0.2372891865079365,
+            "violation": 0.06271081349206348
+          },
+          "sdar_ruler32k": {
+            "Rmax": 0.9683577899971227,
+            "Rmean": 0.547098604706934,
+            "band": [
+              0.92,
+              0.95
+            ],
+            "cap_hit_rate": 0.005815972222222222,
+            "needle_recall": 0.9922284474968371,
+            "skip_all": 0.9698348122173932,
+            "violation": 0.01983481221739325
+          },
+          "sdar_ruler4k": {
+            "Rmax": 0.9992130724207089,
+            "Rmean": 0.45179977969422613,
+            "band": [
+              0.75,
+              0.88
+            ],
+            "cap_hit_rate": 0.0,
+            "needle_recall": 0.9835075335957649,
+            "skip_all": 0.9287103922389727,
+            "violation": 0.048710392238972666
+          }
+        }
+      }
+    },
+    "geo_rms_thr": {
+      "arm": "dual:rms:0.36:c128",
+      "cap": "c128",
+      "lam_dg_per_block_size": null,
+      "lam_u": 0.36,
+      "matched": {
+        "dg_graphwalks45k|tiles:64": {
+          "dual_Rmax": 0.9962943262145364,
+          "dual_needle": 0.971252566735113,
+          "dual_skip_all": 0.9047177475110619,
+          "lam": 0.46,
+          "primal_Rmax": 0.8867955221941011,
+          "primal_needle": 0.9911019849418207,
+          "primal_skip_all": 0.9045907079646017
+        },
+        "llada_ruler32k|skip:0.95": {
+          "dual_Rmax": 0.9662759199121308,
+          "dual_needle": 0.9879239921861126,
+          "dual_skip_all": 0.9499974141497725,
+          "lam": 0.23,
+          "primal_Rmax": 0.8664604911591962,
+          "primal_needle": 0.9950275261942817,
+          "primal_skip_all": 0.9486967314853124
+        },
+        "llada_ruler4k|skip:0.95892": {
+          "dual_Rmax": 0.9991322130379091,
+          "dual_needle": 0.8477466504263094,
+          "dual_skip_all": 0.9518604828850856,
+          "lam": 0.44,
+          "primal_Rmax": 0.9896064033951094,
+          "primal_needle": 0.9500609013398295,
+          "primal_skip_all": 0.9523227383863081
+        },
+        "llada_ruler4k|skip:0.9805": {
+          "dual_Rmax": 0.9996518748025398,
+          "dual_needle": 0.6682095006090134,
+          "dual_skip_all": 0.9681081907090464,
+          "lam": 0.6,
+          "primal_Rmax": 0.9963907200972113,
+          "primal_needle": 0.7456760048721072,
+          "primal_skip_all": 0.9682151589242054
+        },
+        "sdar_ruler32k|skip:0.95": {
+          "dual_Rmax": 0.99183915032493,
+          "dual_needle": 0.9987348635459967,
+          "dual_skip_all": 0.9477242608323456,
+          "lam": 0.3,
+          "primal_Rmax": 0.8948386847558644,
+          "primal_needle": 0.9988252304355684,
+          "primal_skip_all": 0.9486369024101146
+        }
+      },
+      "pareto": {
+        "stress": 0.32,
+        "tight": 0.11
+      },
+      "universal": {
+        "index": 34,
+        "lam": 0.36,
+        "max_violation": 0.05683908924205383,
+        "per_cell": {
+          "dg_graphwalks45k": {
+            "Rmax": 0.995672183196995,
+            "Rmean": 0.6328167891391387,
+            "band": [
+              0.75,
+              0.9
+            ],
+            "cap_hit_rate": 0.49875,
+            "needle_recall": 0.9876796714579056,
+            "skip_all": 0.8719229639103983,
+            "violation": 0.0
+          },
+          "dg_humaneval": {
+            "Rmax": 0.9904369404871634,
+            "Rmean": 0.4079681755604788,
+            "band": [
+              0.3,
+              0.55
+            ],
+            "cap_hit_rate": 0.1025735294117647,
+            "needle_recall": 0.9108671380721994,
+            "skip_all": 0.3701923076923077,
+            "violation": 0.0
+          },
+          "llada_humaneval": {
+            "Rmax": 0.9821569468505664,
+            "Rmean": 0.2506859369189913,
+            "band": [
+              0.3,
+              0.55
+            ],
+            "cap_hit_rate": 0.2515625,
+            "needle_recall": 0.8970027247956404,
+            "skip_all": 0.39765625000000004,
+            "violation": 0.0
+          },
+          "llada_ruler32k": {
+            "Rmax": 0.991716912506592,
+            "Rmean": 0.382682132735709,
+            "band": [
+              0.92,
+              0.95
+            ],
+            "cap_hit_rate": 0.007401315789473684,
+            "needle_recall": 0.9165334754040135,
+            "skip_all": 0.9761571679768308,
+            "violation": 0.026157167976830875
+          },
+          "llada_ruler4k": {
+            "Rmax": 0.9948561603659177,
+            "Rmean": 0.4456824048964301,
+            "band": [
+              0.75,
+              0.88
+            ],
+            "cap_hit_rate": 0.0,
+            "needle_recall": 0.9161997563946407,
+            "skip_all": 0.9368390892420538,
+            "violation": 0.05683908924205383
+          },
+          "sdar_humaneval": {
+            "Rmax": 0.9848332860382258,
+            "Rmean": 0.3137283817934162,
+            "band": [
+              0.3,
+              0.55
+            ],
+            "cap_hit_rate": 0.3151041666666667,
+            "needle_recall": 0.9865357887421821,
+            "skip_all": 0.24689980158730163,
+            "violation": 0.05310019841269836
+          },
+          "sdar_ruler32k": {
+            "Rmax": 0.99834680533591,
+            "Rmean": 0.5095877170205393,
+            "band": [
+              0.92,
+              0.95
+            ],
+            "cap_hit_rate": 0.013802083333333333,
+            "needle_recall": 0.9953009217422736,
+            "skip_all": 0.9626602353044471,
+            "violation": 0.012660235304447154
+          },
+          "sdar_ruler4k": {
+            "Rmax": 0.9999383339152137,
+            "Rmean": 0.4364869930836494,
+            "band": [
+              0.75,
+              0.88
+            ],
+            "cap_hit_rate": 0.0,
+            "needle_recall": 0.987036785665807,
+            "skip_all": 0.9215151277219431,
+            "violation": 0.0415151277219431
+          }
+        }
+      }
+    },
+    "geo_thr": {
+      "arm": "dual:geo:0.76:c128",
+      "cap": "c128",
+      "lam_dg_per_block_size": 0.56,
+      "lam_u": 0.76,
+      "matched": {
+        "dg_graphwalks45k|tiles:64": {
+          "dual_Rmax": 0.8805465115077288,
+          "dual_needle": 0.974674880219028,
+          "dual_skip_all": 0.9059954887997788,
+          "lam": 0.75,
+          "primal_Rmax": 0.8867955221941011,
+          "primal_needle": 0.9911019849418207,
+          "primal_skip_all": 0.9045907079646017
+        },
+        "llada_ruler32k|skip:0.95": {
+          "dual_Rmax": 0.6671482396002483,
+          "dual_needle": 0.9932516426922394,
+          "dual_skip_all": 0.947934875362019,
+          "lam": 0.41,
+          "primal_Rmax": 0.8664604911591962,
+          "primal_needle": 0.9950275261942817,
+          "primal_skip_all": 0.9486967314853124
+        },
+        "llada_ruler4k|skip:0.95892": {
+          "dual_Rmax": 0.785933094095487,
+          "dual_needle": 0.8543239951278928,
+          "dual_skip_all": 0.951856662591687,
+          "lam": 0.77,
+          "primal_Rmax": 0.9896064033951094,
+          "primal_needle": 0.9500609013398295,
+          "primal_skip_all": 0.9523227383863081
+        },
+        "llada_ruler4k|skip:0.9805": {
+          "dual_Rmax": 0.9209087608248874,
+          "dual_needle": 0.625822168087698,
+          "dual_skip_all": 0.9681387530562348,
+          "lam": 0.91,
+          "primal_Rmax": 0.9963907200972113,
+          "primal_needle": 0.7456760048721072,
+          "primal_skip_all": 0.9682151589242054
+        },
+        "sdar_ruler32k|skip:0.95": {
+          "dual_Rmax": 0.7249781797874703,
+          "dual_needle": 0.9987348635459967,
+          "dual_skip_all": 0.9493377603823697,
+          "lam": 0.53,
+          "primal_Rmax": 0.8948386847558644,
+          "primal_needle": 0.9988252304355684,
+          "primal_skip_all": 0.9486369024101146
+        }
+      },
+      "pareto": {
+        "stress": 0.55,
+        "tight": 0.22
+      },
+      "universal": {
+        "index": 74,
+        "lam": 0.76,
+        "max_violation": 0.07063416870415651,
+        "per_cell": {
+          "dg_graphwalks45k": {
+            "Rmax": 0.8805465115077288,
+            "Rmean": 0.6997337127599191,
+            "band": [
+              0.75,
+              0.9
+            ],
+            "cap_hit_rate": 0.1496875,
+            "needle_recall": 0.971252566735113,
+            "skip_all": 0.9099665548949115,
+            "violation": 0.009966554894911495
+          },
+          "dg_humaneval": {
+            "Rmax": 0.8246597164830679,
+            "Rmean": 0.43099327546768806,
+            "band": [
+              0.3,
+              0.55
+            ],
+            "cap_hit_rate": 0.09889705882352941,
+            "needle_recall": 0.8155935988090808,
+            "skip_all": 0.39826579670329665,
+            "violation": 0.0
+          },
+          "llada_humaneval": {
+            "Rmax": 0.7538477776278409,
+            "Rmean": 0.29861012457101677,
+            "band": [
+              0.3,
+              0.55
+            ],
+            "cap_hit_rate": 0.19635416666666666,
+            "needle_recall": 0.7869209809264305,
+            "skip_all": 0.44796875,
+            "violation": 0.0
+          },
+          "llada_ruler32k": {
+            "Rmax": 0.7689301994514008,
+            "Rmean": 0.4590590739481669,
+            "band": [
+              0.92,
+              0.95
+            ],
+            "cap_hit_rate": 0.0,
+            "needle_recall": 0.7980820458177944,
+            "skip_all": 0.989024681940422,
+            "violation": 0.03902468194042208
+          },
+          "llada_ruler4k": {
+            "Rmax": 0.7727223173261036,
+            "Rmean": 0.4838461567137302,
+            "band": [
+              0.75,
+              0.88
+            ],
+            "cap_hit_rate": 0.0,
+            "needle_recall": 0.8643118148599269,
+            "skip_all": 0.9506341687041565,
+            "violation": 0.07063416870415651
+          },
+          "sdar_humaneval": {
+            "Rmax": 0.7961906009393818,
+            "Rmean": 0.2672617123961928,
+            "band": [
+              0.3,
+              0.55
+            ],
+            "cap_hit_rate": 0.3585069444444444,
+            "needle_recall": 0.9795865184155663,
+            "skip_all": 0.23065476190476186,
+            "violation": 0.06934523809523813
+          },
+          "sdar_ruler32k": {
+            "Rmax": 0.8235863103037147,
+            "Rmean": 0.6365474576140956,
+            "band": [
+              0.92,
+              0.95
+            ],
+            "cap_hit_rate": 0.0,
+            "needle_recall": 0.958160130128321,
+            "skip_all": 0.9827055964375082,
+            "violation": 0.032705596437508255
+          },
+          "sdar_ruler4k": {
+            "Rmax": 0.8243755744736505,
+            "Rmean": 0.48747547911561717,
+            "band": [
+              0.75,
+              0.88
+            ],
+            "cap_hit_rate": 0.0,
+            "needle_recall": 0.9603637844441428,
+            "skip_all": 0.9445589492601898,
+            "violation": 0.06455894926018979
+          }
+        }
+      }
+    },
+    "naive_topp": {
+      "arm": "dual:naive:0.69:c128",
+      "cap": "c128",
+      "lam_dg_per_block_size": null,
+      "lam_u": 0.69,
+      "matched": {
+        "dg_graphwalks45k|tiles:64": {
+          "dual_Rmax": 0.8805465115077288,
+          "dual_needle": 0.9520876112251883,
+          "dual_skip_all": 0.9028424018252212,
+          "lam": 0.71,
+          "primal_Rmax": 0.8867955221941011,
+          "primal_needle": 0.9911019849418207,
+          "primal_skip_all": 0.9045907079646017
+        },
+        "llada_ruler32k|skip:0.95": {
+          "dual_Rmax": 0.6671482396002483,
+          "dual_needle": 0.9229266560113657,
+          "dual_skip_all": 0.9482283693628465,
+          "lam": 0.36,
+          "primal_Rmax": 0.8664604911591962,
+          "primal_needle": 0.9950275261942817,
+          "primal_skip_all": 0.9486967314853124
+        },
+        "llada_ruler4k|skip:0.95892": {
+          "dual_Rmax": 0.7817033958527468,
+          "dual_needle": 0.7600487210718636,
+          "dual_skip_all": 0.9528728606356969,
+          "lam": 0.73,
+          "primal_Rmax": 0.9896064033951094,
+          "primal_needle": 0.9500609013398295,
+          "primal_skip_all": 0.9523227383863081
+        },
+        "llada_ruler4k|skip:0.9805": {
+          "dual_Rmax": 0.9033097900633568,
+          "dual_needle": 0.5373934226552984,
+          "dual_skip_all": 0.9681884168704157,
+          "lam": 0.87,
+          "primal_Rmax": 0.9963907200972113,
+          "primal_needle": 0.7456760048721072,
+          "primal_skip_all": 0.9682151589242054
+        },
+        "sdar_ruler32k|skip:0.95": {
+          "dual_Rmax": 0.7249781797874703,
+          "dual_needle": 0.9866257003433941,
+          "dual_skip_all": 0.9494787208064446,
+          "lam": 0.5,
+          "primal_Rmax": 0.8948386847558644,
+          "primal_needle": 0.9988252304355684,
+          "primal_skip_all": 0.9486369024101146
+        }
+      },
+      "pareto": {
+        "stress": 0.5,
+        "tight": 0.16
+      },
+      "universal": {
+        "index": 67,
+        "lam": 0.69,
+        "max_violation": 0.06897321428571429,
+        "per_cell": {
+          "dg_graphwalks45k": {
+            "Rmax": 0.8805465115077288,
+            "Rmean": 0.6798345991468111,
+            "band": [
+              0.75,
+              0.9
+            ],
+            "cap_hit_rate": 0.273125,
+            "needle_recall": 0.9558521560574949,
+            "skip_all": 0.895913561255531,
+            "violation": 0.0
+          },
+          "dg_humaneval": {
+            "Rmax": 0.8246597164830679,
+            "Rmean": 0.47857265836917096,
+            "band": [
+              0.3,
+              0.55
+            ],
+            "cap_hit_rate": 0.07113970588235294,
+            "needle_recall": 0.7130628954224042,
+            "skip_all": 0.41131524725274726,
+            "violation": 0.0
+          },
+          "llada_humaneval": {
+            "Rmax": 0.8280933176563843,
+            "Rmean": 0.3377175050996929,
+            "band": [
+              0.3,
+              0.55
+            ],
+            "cap_hit_rate": 0.18177083333333333,
+            "needle_recall": 0.691008174386921,
+            "skip_all": 0.4771875,
+            "violation": 0.0
+          },
+          "llada_ruler32k": {
+            "Rmax": 0.7994762481722664,
+            "Rmean": 0.48155450112258485,
+            "band": [
+              0.92,
+              0.95
+            ],
+            "cap_hit_rate": 0.0,
+            "needle_recall": 0.7124844610193571,
+            "skip_all": 0.9869656986967315,
+            "violation": 0.0369656986967315
+          },
+          "llada_ruler4k": {
+            "Rmax": 0.7363602918996561,
+            "Rmean": 0.5015838555214034,
+            "band": [
+              0.75,
+              0.88
+            ],
+            "cap_hit_rate": 0.0,
+            "needle_recall": 0.7929354445797807,
+            "skip_all": 0.947906479217604,
+            "violation": 0.06790647921760395
+          },
+          "sdar_humaneval": {
+            "Rmax": 0.7391346421125911,
+            "Rmean": 0.26378637262769916,
+            "band": [
+              0.3,
+              0.55
+            ],
+            "cap_hit_rate": 0.3646701388888889,
+            "needle_recall": 0.9636900625434329,
+            "skip_all": 0.2310267857142857,
+            "violation": 0.06897321428571429
+          },
+          "sdar_ruler32k": {
+            "Rmax": 0.7920376237161177,
+            "Rmean": 0.6184042259464329,
+            "band": [
+              0.92,
+              0.95
+            ],
+            "cap_hit_rate": 0.00026041666666666666,
+            "needle_recall": 0.9166817278149286,
+            "skip_all": 0.9780864845361956,
+            "violation": 0.028086484536195666
+          },
+          "sdar_ruler4k": {
+            "Rmax": 0.7721464353684451,
+            "Rmean": 0.48737967174386054,
+            "band": [
+              0.75,
+              0.88
+            ],
+            "cap_hit_rate": 0.0,
+            "needle_recall": 0.9182842405321027,
+            "skip_all": 0.9397039450725851,
+            "violation": 0.05970394507258514
+          }
+        }
+      }
+    }
+  },
+  "primary_cap": "c128",
+  "promoted": [
+    "geo_thr",
+    "geo_rms_thr",
+    "geo_l4_thr",
+    "naive_topp"
+  ],
+  "promotion": [
+    {
+      "alignment_better": false,
+      "lam_u": 2.0,
+      "matched_metrics_better": true,
+      "max_violation": 0.08549727182539685,
+      "mean_matched_Dmax": 3.519597074184823,
+      "mean_matched_Rmax": 0.749078702938952,
+      "mean_matched_zero_active": 0.0826094426385211,
+      "needle_ok": false,
+      "promoted_candidate": false,
+      "variant": "georen_thr"
+    },
+    {
+      "alignment_better": true,
+      "lam_u": 0.44,
+      "matched_metrics_better": false,
+      "max_violation": 0.06271081349206348,
+      "mean_matched_Dmax": 660.2898466954346,
+      "mean_matched_Rmax": 0.8947307938108441,
+      "mean_matched_zero_active": 0.11193082167608279,
+      "needle_ok": true,
+      "promoted_candidate": true,
+      "variant": "geo_l4_thr"
+    },
+    {
+      "alignment_better": true,
+      "lam_u": 0.36,
+      "matched_metrics_better": false,
+      "max_violation": 0.05683908924205383,
+      "mean_matched_Dmax": 888.386294211168,
+      "mean_matched_Rmax": 0.9906386968584092,
+      "mean_matched_zero_active": 0.10836599637573077,
+      "needle_ok": true,
+      "promoted_candidate": true,
+      "variant": "geo_rms_thr"
+    }
+  ],
+  "rule": {
+    "bc_max": 256,
+    "cap_saturation_max": 0.25,
+    "description": "Pre-registered before any Stage 0C result (Gate 1.16 handoff Stage 0C step 4). All skips are pooled skip_all (GLOBAL scope, mandatory canvas tiles kept) on the production fast_lse ranking, scored on the exact BF16 probabilities. (0) Cap-law eligibility: worst-case per-unit cap at 128K (m0 = 2047) gives BC = next_pow2(cap) <= 256 (f15 -> 308 -> 512 fails). (1) Universal lambda of (variant, cap): on the fine grid 0.02..2.00, the per-cell violation is the distance of skip_all to the target band (32K 0.92-0.95, 4K 0.75-0.88, HumanEval 0.30-0.55, DG GW-45K 0.75-0.90); lambda_u = the smallest lambda whose max violation over all captured cells is 0, else the lambda minimizing the max violation (ties -> smaller). (2) Cap selection (on geo_thr): among eligible caps with cap_hit_rate <= 0.25 on both 32K cells at their lambda_u, rank by (max violation, -min 32K needle recall, mean Rmax over cells); the first is the primary cap, the second the alternate. (3) Variant promotion: always geo_thr and the naive_topp control; a candidate in {georen_thr, geo_l4_thr, geo_rms_thr} (primary cap) is promoted only if needle_recall >= 0.98 on LLaDA 32K and SDAR 32K at lambda matched to the Primal 32K-95 skip, AND (a) its universal max violation is strictly smaller than geo_thr's by > 0.005, OR (b) at matched skip (MATCHED cells) its mean Rmax and Dmax are both <= geo_thr's and one is lower by > 1 % relative, or its mean zero_active is lower by > 1 % relative with Rmax / Dmax not worse by > 1 %; at most 2 promoted, ranked by (max violation, mean matched Dmax). (4) Pre-registered Stage 2 points per promoted variant (primary cap): lambda_u; matched lambda_m per MATCHED cell (fine-grid lambda whose pooled skip_all is nearest the Primal's on the same events); Pareto lambda_tight / lambda_stress = lambda nearest LLaDA 32K skip 0.90 / 0.97; if DG GW-45K has a non-zero violation at lambda_u, a disclosed per-block-size lambda_dg = lambda nearest DG GW-45K skip 0.85 (never silently replacing lambda_u).",
+    "margin": 0.01,
+    "needle_min": 0.98,
+    "violation_margin": 0.005
+  },
+  "stage": "0C",
+  "wave2a_arms": [
+    "dual:geo:0.76:c128",
+    "dual:rms:0.36:c128",
+    "dual:l4:0.44:c128",
+    "dual:naive:0.69:c128"
+  ]
+}

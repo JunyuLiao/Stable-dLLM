@@ -1,0 +1,31 @@
+{
+  "protocol": "C1 CPU parity = (a) the full Gate 1.16 CPU suite with CUDA hidden (CPU dispatch runs the FP64 references) and (b) TRITON_INTERPRET=1 on tests/test_gate1_16_kernels.py (select_threshold Triton kernel vs reference in the interpreter). This mirrors the frozen Gate 1.13 test protocol, whose interpreter scope is the selector tail and reduction bodies; the full fast-lse discovery kernel is CUDA-validated only. (c) the full suite under TRITON_INTERPRET=1 is recorded as informational: it runs the frozen Gate 1.13 discovery kernel outside its interpreter scope (see cpu_interpreter_diagnosis.json).",
+  "returncode": 0,
+  "runs": {
+    "cpu_suite": {
+      "command": "-m pytest -q tests/test_gate1_16_e2e.py tests/test_gate1_16_forensic.py tests/test_gate1_16_kernels.py tests/test_gate1_16_policy.py tests/test_gate1_16_report.py tests/test_gate1_16_runners.py",
+      "env": "CUDA_VISIBLE_DEVICES=''",
+      "failed": [],
+      "returncode": 0,
+      "summary": "79 passed, 4 skipped in 10.34s"
+    },
+    "full_suite_interpreter_informational": {
+      "command": "-m pytest -q tests/test_gate1_16_e2e.py tests/test_gate1_16_forensic.py tests/test_gate1_16_kernels.py tests/test_gate1_16_policy.py tests/test_gate1_16_report.py tests/test_gate1_16_runners.py",
+      "env": "CUDA_VISIBLE_DEVICES='' TRITON_INTERPRET=1",
+      "failed": [
+        "FAILED tests/test_gate1_16_policy.py::test_dual_refresh_matches_reference[dual:geo:0.30:c128]",
+        "FAILED tests/test_gate1_16_policy.py::test_dual_refresh_matches_reference[dual:naive:0.20:c64]",
+        "FAILED tests/test_gate1_16_policy.py::test_dual_refresh_matches_reference[dual:l4:0.25:sq4]"
+      ],
+      "returncode": 1,
+      "summary": "3 failed, 77 passed, 3 skipped, 2 warnings in 87.49s (0:01:27)"
+    },
+    "interpreter_select_threshold": {
+      "command": "-m pytest -q tests/test_gate1_16_kernels.py",
+      "env": "CUDA_VISIBLE_DEVICES='' TRITON_INTERPRET=1",
+      "failed": [],
+      "returncode": 0,
+      "summary": "40 passed, 3 skipped, 2 warnings in 63.52s (0:01:03)"
+    }
+  }
+}

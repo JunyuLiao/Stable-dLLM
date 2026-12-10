@@ -1,0 +1,298 @@
+{
+  "c3_status": "FAIL",
+  "computed_by": "experiments/gate1_16_report.py final",
+  "criteria": {
+    "C1": {
+      "checks": {
+        "commits": true,
+        "cpu_parity_tests": true,
+        "cuda_parity_tests": true,
+        "one_graph_capture_3_models": true,
+        "sdar_determinism_fixed": true,
+        "selector_ratio_le_0p80": true,
+        "zero_spills": true,
+        "zero_unseen_recompiles": true
+      },
+      "note": "EM@2B select_fused (fixed count, no threshold) is faster than both principled and threshold selectors (selector_bench.csv); disclosed, not part of the criterion",
+      "passed": true,
+      "selector_ratios": {
+        "key": "thr_geo_thr_sq4",
+        "llada_131072_b1": 0.744614329999419,
+        "sdar_33856_b1": 0.4385899820773748
+      }
+    },
+    "C2": {
+      "checks": {
+        "beats_naive_on_a_32k_cell": true,
+        "every_cell_has_a_matched_pair": true,
+        "improves_4k95_or_dg": true,
+        "no_matched_pair_significantly_worse": false
+      },
+      "improves": {
+        "dg_gw45k": false,
+        "dg_rows": [],
+        "llada_4k95": true
+      },
+      "match_rule": "pre-registered before Wave 2B: for each Primal point (cell, physical skip s_p) the matched Dual point is the Dual Pareto point with the smallest |skip - s_p| among those with skip >= s_p - 0.005 (no lower-skip advantage beyond 0.5 pp); 'not statistically worse' = paired 95% CI upper bound of Dual - Primal >= 0; the linear interpolation of Dual accuracy at s_p between bracketing Dual points is reported alongside",
+      "matched_pairs_per_cell": {
+        "llada_ruler32k": 4,
+        "llada_ruler4k": 2,
+        "sdar_ruler32k": 2
+      },
+      "naive_cells": [
+        "llada_ruler32k",
+        "sdar_ruler32k"
+      ],
+      "passed": false,
+      "worse_pairs": [
+        {
+          "cell": "llada_ruler32k",
+          "ci_hi": -0.7692307692307693,
+          "diff": -8.461538461538453,
+          "dual": "dual:geo:0.54:sq4",
+          "primal": "cited:primal@0.97"
+        }
+      ]
+    },
+    "C3": {
+      "cells": {
+        "dg_gw45k": {
+          "N_over_C": 10.230707395498392,
+          "accuracy": 27.62962962962963,
+          "arm": "dual:geo:0.37:sq4",
+          "attention_ratio_vs_dense": 0.43862392844002773,
+          "n": 15,
+          "passed": false,
+          "runaways": 5,
+          "skip": 0.8685517217445218
+        },
+        "dg_humaneval": {
+          "N_over_C": 8.057859209257474,
+          "accuracy": 96.34146341463415,
+          "arm": "dual:geo:0.37:sq4",
+          "n": 164,
+          "passed": true,
+          "skip": 0.41572972033690403
+        },
+        "llada_humaneval": {
+          "N_over_C": 3.3942238267148013,
+          "accuracy": 81.09756097560975,
+          "allkept_N_over_C": 3.5809589993050728,
+          "arm": "dual:geo:0.37:sq4",
+          "n": 164,
+          "passed": true,
+          "skip": 0.5401502215632705
+        },
+        "llada_ruler32k": {
+          "N_over_C": 3.9607843137254903,
+          "accuracy": 85.64102564102564,
+          "arm": "dual:geo:0.37:sq4",
+          "n": 26,
+          "passed": false,
+          "skip": 0.9564438086538273
+        },
+        "llada_ruler4k": {
+          "N_over_C": 3.678125,
+          "accuracy": 81.66666666666666,
+          "arm": "dual:geo:0.37:sq4",
+          "n": 130,
+          "passed": true,
+          "skip": 0.9013332406853103
+        },
+        "sdar_humaneval": {
+          "N_over_C": 8.031944444444445,
+          "accuracy": 73.17073170731707,
+          "arm": "dual:geo:0.37:sq4",
+          "n": 164,
+          "passed": true,
+          "skip": 0.4094216826599971
+        },
+        "sdar_ruler32k": {
+          "N_over_C": 10.829787234042554,
+          "accuracy": 63.33333333333333,
+          "arm": "dual:geo:0.37:sq4",
+          "n": 26,
+          "passed": true,
+          "skip": 0.9301202244424215
+        },
+        "sdar_ruler4k": {
+          "N_over_C": 5.8786764705882355,
+          "accuracy": 86.16666666666666,
+          "arm": "dual:geo:0.37:sq4",
+          "n": 130,
+          "passed": true,
+          "skip": 0.8783820728956534
+        }
+      },
+      "failed_cells": [
+        "llada_ruler32k",
+        "dg_gw45k"
+      ],
+      "lambda_dg": {
+        "accuracy": 45.42090728354129,
+        "arm": "dual:geo:0.1:sq4",
+        "passed": false,
+        "runaways": 5,
+        "skip": 0.8626060656199166
+      },
+      "passed": false,
+      "rule": "PASS = every cell at the universal point; PARTIAL_R32_UNIVERSAL = every R = 32 cell and DG HumanEval pass at lambda_u and the labelled per-block-size lambda_dg passes the DG GW-45K bar; else FAIL",
+      "status": "FAIL",
+      "thresholds": {
+        "dg_gw45k|acc": 44.0,
+        "dg_gw45k|skip": 0.75,
+        "dg_humaneval|acc": 94.5,
+        "llada_humaneval|acc": 81.0,
+        "llada_ruler32k|acc": 89.0,
+        "llada_ruler32k|skip": 0.9,
+        "llada_ruler4k|acc": 79.5,
+        "sdar_humaneval|acc": 68.0,
+        "sdar_ruler32k|acc": 60.5,
+        "sdar_ruler32k|skip": 0.9,
+        "sdar_ruler4k|acc": 84.0
+      }
+    },
+    "C4": {
+      "models": {
+        "dg": {
+          "arms": {
+            "dual:geo:0.37:sq4": {
+              "dg_128k": {
+                "ok": true,
+                "ratio_vs_dense": 0.27015661406989727,
+                "ratio_vs_em2b": 0.7969723556219659,
+                "threshold": 0.35
+              },
+              "dg_45k_lambda_u": {
+                "ok": true,
+                "ratio_vs_dense": 0.43862392844002773,
+                "threshold": 0.8
+              },
+              "dg_45k_stress": {
+                "arm": "dual:geo:0.73:sq4",
+                "ok": true,
+                "ratio_vs_dense": 0.4262073634184976,
+                "threshold": 0.48
+              }
+            }
+          },
+          "passed": true,
+          "passed_at": "dual:geo:0.37:sq4"
+        },
+        "llada": {
+          "arms": {
+            "dual:geo:0.37:sq4": {
+              "llada_4x131072": {
+                "em2b_ci_hi": 0.8588727918041247,
+                "ok": true,
+                "speedup": 1.3552227300803457,
+                "threshold": 1.24
+              },
+              "llada_8x65536": {
+                "em2b_ci_hi": 0.9048220834042575,
+                "ok": true,
+                "speedup": 1.2284149122937962,
+                "threshold": 1.18
+              }
+            }
+          },
+          "passed": true,
+          "passed_at": "dual:geo:0.37:sq4"
+        },
+        "sdar": {
+          "arms": {
+            "dual:geo:0.37:sq4": {
+              "sdar_1x32480_vs_em2b": {
+                "ok": false,
+                "ratio": 1.0060955147126631,
+                "threshold": 1.0
+              },
+              "sdar_4x32480": {
+                "em2b_ratio": 0.9163924527854669,
+                "ok": true,
+                "speedup": 1.2961428062841298,
+                "threshold": 1.26
+              },
+              "sdar_4x65536": {
+                "em2b_ratio": 0.8606127687405185,
+                "ok": true,
+                "speedup": 1.5135178783142968,
+                "threshold": 1.48
+              },
+              "sdar_8x32480": {
+                "em2b_ratio": 0.8604047716595754,
+                "ok": true,
+                "speedup": 1.4697398998260862,
+                "threshold": 1.42
+              }
+            },
+            "dual:geo:0.54:sq4": {
+              "sdar_1x32480_vs_em2b": {
+                "ok": true,
+                "ratio": 0.9966334655375997,
+                "threshold": 1.0
+              },
+              "sdar_4x32480": {
+                "em2b_ratio": 0.8800541294670238,
+                "ok": true,
+                "speedup": 1.349661851061695,
+                "threshold": 1.26
+              },
+              "sdar_4x65536": {
+                "em2b_ratio": 0.8400049614298897,
+                "ok": true,
+                "speedup": 1.5506489504265373,
+                "threshold": 1.48
+              },
+              "sdar_8x32480": {
+                "em2b_ratio": 0.805941096899817,
+                "ok": true,
+                "speedup": 1.5690615949145776,
+                "threshold": 1.42
+              }
+            }
+          },
+          "passed": true,
+          "passed_at": "dual:geo:0.54:sq4"
+        }
+      },
+      "note": "LLaDA / SDAR: 20 / 36-layer graphed E2E step with real ragged maps; DG: real-mask attention module (45K real maps; 128K planted stress)",
+      "passed": true,
+      "passed_at": {
+        "dg": "dual:geo:0.37:sq4",
+        "llada": "dual:geo:0.37:sq4",
+        "sdar": "dual:geo:0.54:sq4"
+      }
+    },
+    "C5": {
+      "checks": {
+        "clean_release": true,
+        "frozen_kernels": true,
+        "global_supervisor_untouched": true,
+        "gpu_hours_lt_12": true,
+        "privacy_zero_findings": true,
+        "purge_receipts": true,
+        "sealed_untouched": true,
+        "zero_timed_captures_compiles": true
+      },
+      "passed": true
+    }
+  },
+  "criteria_text": {
+    "C1": "commits landed (0 privacy findings, frozen kernels match); SDAR determinism fixed; select_threshold CPU / CUDA parity tests pass; 0 unseen-length recompiles; 1-graph capture replay-equal on LLaDA, SDAR and DG with 0 replay captures / compiles; 0 PTX spills; winner's selector <= 0.80x select_principled on SDAR 32K B=1 and LLaDA 128K B=1",
+    "C2": "matched physical skip (MATCH_RULE) on LLaDA 32K, LLaDA 4K, SDAR 32K: no matched pair significantly worse (CI_hi >= 0) and >= 1 matched pair per cell; improves (diff > 0) the matched 4K-95 pair or DG GW-45K (Dual stress point vs Primal B=64 at >= its skip - 0.5 pp); beats naive_topp (diff > 0) on >= 1 32K cell",
+    "C3": "one (lambda_u, cap): LLaDA 32K >= 89.0 (skip >= 0.90), 4K >= 79.5, HE >= 81.0 with N/C <= 1.05x allkept; SDAR 32K >= 60.5 (skip >= 0.90), 4K >= 84.0, HE >= 68.0; DG HE >= 94.5, GW-45K >= 44.0 with <= 2/15 runaways at >= 0.75 skip and DG 45K attention < 0.80x dense; a separate lambda_dg -> PARTIAL_R32_UNIVERSAL",
+    "C4": "Stage 3 real ragged masks (universal lambda_u; matched-95 arm reported, used only if lambda_u fails): LLaDA E2E 8x64K >= 1.18x, 4x128K >= 1.24x dense, step / EM@2B CI_hi < 1.0 at both; SDAR E2E 4x32K >= 1.26x, 8x32K >= 1.42x, 4x64K >= 1.48x dense, 1x32K step / EM@2B <= 1.00 and < EM@2B at B = 4, 8; DG attention 128K <= 0.35x dense and < EM@2B, 45K < 0.80x dense at lambda_u, <= 0.48x at stress",
+    "C5": "< 12.0 GPU-h with verified clean release; 0 privacy findings, private dirs 0700, purge receipts; 0 timed captures / compiles (Stage 2 clean replays, Stage 3 Gate); frozen kernel hashes, Global_Supervisor/ and sealed Gate 2 reserves untouched"
+  },
+  "decision": "NO-GO",
+  "gate": "1.16",
+  "source_sha256": "4eb21688cb1e8c1c60ee131015a8cc2feb0df7eaf789c19955725d3ea07dd5b9",
+  "universal": {
+    "arm": "dual:geo:0.37:sq4",
+    "cap": "sq4",
+    "lam": 0.37
+  },
+  "utc": "2026-12-10T13:35:34.535281+00:00",
+  "winner": "dual:geo:0.37:sq4"
+}

@@ -1,0 +1,327 @@
+{
+  "candidates": [
+    "dual:geo:0.37:sq4",
+    "dual:georen:0.54:sq4"
+  ],
+  "cap_law": "sq4",
+  "checks": {
+    "dual:geo:0.37:sq4": {
+      "cells_run": [
+        "dg_gw45k",
+        "llada_ruler32k",
+        "llada_ruler4k",
+        "sdar_ruler32k"
+      ],
+      "dg_ok": false,
+      "mean_accuracy_common": 76.88034188034187,
+      "skip_32k_ok": true
+    },
+    "dual:georen:0.54:sq4": {
+      "cells_run": [
+        "llada_ruler32k",
+        "llada_ruler4k",
+        "sdar_ruler32k"
+      ],
+      "dg_ok": null,
+      "mean_accuracy_common": 76.36752136752138,
+      "skip_32k_ok": true
+    }
+  },
+  "common_cells": [
+    "llada_ruler32k",
+    "sdar_ruler32k",
+    "llada_ruler4k"
+  ],
+  "dg_disclosure": "winner misses a DG GW-45K constraint at lambda_u: per-block-size lambda_dg is tested in Wave 2B and Criterion 3 reports PARTIAL_R32_UNIVERSAL",
+  "eligible": [
+    "dual:geo:0.37:sq4",
+    "dual:georen:0.54:sq4"
+  ],
+  "gate": "1.16",
+  "lambda_dg_needed": true,
+  "lambda_u": 0.37,
+  "mode": "geo_thr",
+  "naive_controls": [
+    "dual:naive:0.33:sq4"
+  ],
+  "report_source_sha256": "90a573d407c217b5a5a8880f11c3a87a5a3d6a7ee613df6a2be7256a192a3872",
+  "rule": {
+    "candidates": "the promoted Dual variants other than naive_topp (beta = 0 control), each at its own lambda_u and the primary cap law",
+    "constraints": {
+      "dg_gw45k_physical_skip_min": 0.75,
+      "dg_gw45k_runaways_max": 2,
+      "llada_sdar_32k_physical_skip_min": 0.9,
+      "runaway": "T >= 32768 (Gate 1.13 definition)"
+    },
+    "dg_rule": "a winner that misses a DG constraint at lambda_u is still frozen on the R = 32 models; the DG miss is disclosed and a separate per-block-size lambda_dg is tested in Wave 2B (Criterion 3 then reports PARTIAL_R32_UNIVERSAL)",
+    "naive_check": "report the winner minus naive_topp per cell (paired bootstrap) and on the cell mean",
+    "objective": "maximize the mean of the cell accuracies over the cells every candidate ran (LLaDA 32K, SDAR 32K, LLaDA 4K, plus DG GW-45K when every candidate has a DG arm); ties -> geo_thr (the frozen-Primal family)",
+    "pre_registered": "Gate 1.16 handoff Wave 2A freeze rule; coded here before any Wave 2A result was read"
+  },
+  "sources": {
+    "dg_gw45k": {
+      "dual:geo:0.37:sq4": "results/gate1_16_dual_topp_20261210/stage2_screen/attempt001/dg_gw45k/dual_geo_0.37_sq4",
+      "dual:naive:0.33:sq4": "results/gate1_16_dual_topp_20261210/stage2_screen/attempt001/dg_gw45k/dual_naive_0.33_sq4"
+    },
+    "llada_ruler32k": {
+      "dual:geo:0.37:sq4": "results/gate1_16_dual_topp_20261210/stage2_screen/attempt001/llada_ruler32k/dual_geo_0.37_sq4",
+      "dual:geo:0.76:c128": "results/gate1_16_dual_topp_20261210/stage2_screen/attempt001/llada_ruler32k/dual_geo_0.76_c128",
+      "dual:georen:0.54:sq4": "results/gate1_16_dual_topp_20261210/stage2_screen/attempt001/llada_ruler32k/dual_georen_0.54_sq4",
+      "dual:naive:0.33:sq4": "results/gate1_16_dual_topp_20261210/stage2_screen/attempt001/llada_ruler32k/dual_naive_0.33_sq4",
+      "geo:2:disc=fast": "results/gate1_16_dual_topp_20261210/stage2_screen/attempt001/llada_ruler32k/geo_2_disc-fast"
+    },
+    "llada_ruler4k": {
+      "dual:geo:0.37:sq4": "results/gate1_16_dual_topp_20261210/stage2_screen/attempt001/llada_ruler4k/dual_geo_0.37_sq4",
+      "dual:geo:0.91:sq4": "results/gate1_16_dual_topp_20261210/stage2_screen/attempt001/llada_ruler4k/dual_geo_0.91_sq4",
+      "dual:georen:0.54:sq4": "results/gate1_16_dual_topp_20261210/stage2_screen/attempt001/llada_ruler4k/dual_georen_0.54_sq4",
+      "dual:naive:0.33:sq4": "results/gate1_16_dual_topp_20261210/stage2_screen/attempt001/llada_ruler4k/dual_naive_0.33_sq4"
+    },
+    "sdar_ruler32k": {
+      "allkept_fa4": "results/gate1_16_dual_topp_20261210/stage2_screen/attempt001/sdar_ruler32k/allkept_fa4",
+      "dual:geo:0.37:sq4": "results/gate1_16_dual_topp_20261210/stage2_screen/attempt001/sdar_ruler32k/dual_geo_0.37_sq4",
+      "dual:georen:0.54:sq4": "results/gate1_16_dual_topp_20261210/stage2_screen/attempt001/sdar_ruler32k/dual_georen_0.54_sq4",
+      "dual:naive:0.33:sq4": "results/gate1_16_dual_topp_20261210/stage2_screen/attempt001/sdar_ruler32k/dual_naive_0.33_sq4",
+      "geo:2:disc=fast": "results/gate1_16_dual_topp_20261210/stage2_screen/attempt001/sdar_ruler32k/geo_2_disc-fast"
+    }
+  },
+  "stage": "2A",
+  "stage0_amendment_sha256": "30ce2a7d61294854b45689c4da1224956b35de19e67791f3491e2fcf9f2dc618",
+  "stage0_lambdas": {
+    "geo_thr": {
+      "lam_u": 0.37,
+      "matched": {
+        "dg_graphwalks45k|tiles:64": 0.73,
+        "llada_ruler32k|skip:0.95": 0.38,
+        "llada_ruler4k|skip:0.95892": 0.77,
+        "llada_ruler4k|skip:0.9805": 0.91,
+        "sdar_ruler32k|skip:0.95": 0.51
+      },
+      "pareto": {
+        "stress": 0.54,
+        "tight": 0.14
+      }
+    },
+    "georen_thr": {
+      "lam_u": 0.54,
+      "matched": {
+        "dg_graphwalks45k|tiles:64": 2.0,
+        "llada_ruler32k|skip:0.95": 0.55,
+        "llada_ruler4k|skip:0.95892": 2.0,
+        "llada_ruler4k|skip:0.9805": 2.0,
+        "sdar_ruler32k|skip:0.95": 0.94
+      },
+      "pareto": {
+        "stress": 1.02,
+        "tight": 0.15
+      }
+    },
+    "naive_topp": {
+      "lam_u": 0.33,
+      "matched": {
+        "dg_graphwalks45k|tiles:64": 0.69,
+        "llada_ruler32k|skip:0.95": 0.32,
+        "llada_ruler4k|skip:0.95892": 0.73,
+        "llada_ruler4k|skip:0.9805": 0.87,
+        "sdar_ruler32k|skip:0.95": 0.47
+      },
+      "pareto": {
+        "stress": 0.49,
+        "tight": 0.09
+      }
+    }
+  },
+  "table": {
+    "dual:geo:0.37:sq4": {
+      "dg_gw45k": {
+        "N_over_C": 10.230707395498392,
+        "accuracy": 27.62962962962963,
+        "n": 15,
+        "runaways": 5,
+        "skip": 0.8685517217445218
+      },
+      "llada_ruler32k": {
+        "N_over_C": 3.9607843137254903,
+        "accuracy": 85.64102564102564,
+        "n": 26,
+        "runaways": null,
+        "skip": 0.9564438086538273
+      },
+      "llada_ruler4k": {
+        "N_over_C": 3.678125,
+        "accuracy": 81.66666666666666,
+        "n": 130,
+        "runaways": null,
+        "skip": 0.9013332406853103
+      },
+      "sdar_ruler32k": {
+        "N_over_C": 10.829787234042554,
+        "accuracy": 63.33333333333333,
+        "n": 26,
+        "runaways": null,
+        "skip": 0.9301202244424215
+      }
+    },
+    "dual:georen:0.54:sq4": {
+      "llada_ruler32k": {
+        "N_over_C": 4.078431372549019,
+        "accuracy": 84.1025641025641,
+        "n": 26,
+        "runaways": null,
+        "skip": 0.9574832032994707
+      },
+      "llada_ruler4k": {
+        "N_over_C": 3.67192429022082,
+        "accuracy": 82.94871794871796,
+        "n": 130,
+        "runaways": null,
+        "skip": 0.9014168052735416
+      },
+      "sdar_ruler32k": {
+        "N_over_C": 11.25531914893617,
+        "accuracy": 62.05128205128205,
+        "n": 26,
+        "runaways": null,
+        "skip": 0.9291366137804313
+      }
+    },
+    "dual:naive:0.33:sq4": {
+      "dg_gw45k": {
+        "N_over_C": 10.188301282051283,
+        "accuracy": 46.79568312606042,
+        "n": 15,
+        "runaways": 4,
+        "skip": 0.8705863652719223
+      },
+      "llada_ruler32k": {
+        "N_over_C": 4.215686274509804,
+        "accuracy": 81.7948717948718,
+        "n": 26,
+        "runaways": null,
+        "skip": 0.9573122855482585
+      },
+      "llada_ruler4k": {
+        "N_over_C": 3.7088607594936707,
+        "accuracy": 81.37179487179489,
+        "n": 130,
+        "runaways": null,
+        "skip": 0.9077604531359408
+      },
+      "sdar_ruler32k": {
+        "N_over_C": 11.914893617021276,
+        "accuracy": 61.666666666666664,
+        "n": 26,
+        "runaways": null,
+        "skip": 0.9285478746337504
+      }
+    }
+  },
+  "universal": {
+    "arm": "dual:geo:0.37:sq4",
+    "cap": "sq4",
+    "lam": 0.37
+  },
+  "utc": "2026-12-10T11:02:15.831631+00:00",
+  "winner": "dual:geo:0.37:sq4",
+  "winner_vs_inssession_primal": {
+    "llada_ruler32k": {
+      "ci_hi": 1.1538461538461537,
+      "ci_lo": -8.076923076923077,
+      "diff": -3.461538461538467,
+      "n": 26,
+      "nc_ratio": 1.0368545323888718,
+      "p_le_0": 0.8441,
+      "primal": {
+        "C": 1.9230769230769231,
+        "N": 7.346153846153846,
+        "N_over_C": 3.82,
+        "S": 8.855221229121806,
+        "S_over_N": 1.2054227851160573,
+        "T": 29.153846153846153,
+        "W": 8.913306792553227,
+        "accuracy": 89.1025641025641,
+        "clean_timing": false,
+        "n": 26,
+        "skip": 0.9488672333094638
+      },
+      "source": "in-session Primal",
+      "strata": 13
+    },
+    "sdar_ruler32k": {
+      "ci_hi": 1.5384615384615385,
+      "ci_lo": -1.1538461538461537,
+      "diff": 0.1923076923076934,
+      "n": 26,
+      "nc_ratio": 0.9960861056751468,
+      "p_le_0": 0.367,
+      "primal": {
+        "C": 1.8076923076923077,
+        "N": 19.653846153846153,
+        "N_over_C": 10.872340425531915,
+        "T": 27.692307692307693,
+        "accuracy": 63.141025641025635,
+        "clean_timing": false,
+        "n": 26,
+        "skip": 0.9490245165745856
+      },
+      "source": "in-session Primal",
+      "strata": 13
+    }
+  },
+  "winner_vs_naive": {
+    "dual:naive:0.33:sq4": {
+      "cells": {
+        "dg_gw45k": {
+          "ci_hi": 7.274624469670911,
+          "ci_lo": -45.606731462532494,
+          "diff": -19.166053496430788,
+          "n": 15,
+          "naive_skip": 0.8705863652719223,
+          "nc_ratio": 1.004162235908926,
+          "p_le_0": 0.8888,
+          "strata": 1,
+          "winner_skip": 0.8685517217445218
+        },
+        "llada_ruler32k": {
+          "ci_hi": 8.461538461538462,
+          "ci_lo": -0.7692307692307693,
+          "diff": 3.8461538461538396,
+          "n": 26,
+          "naive_skip": 0.9573122855482585,
+          "nc_ratio": 0.9395348837209302,
+          "p_le_0": 0.1889,
+          "strata": 13,
+          "winner_skip": 0.9564438086538273
+        },
+        "llada_ruler4k": {
+          "ci_hi": 1.5128205128205132,
+          "ci_lo": -0.9230769230769231,
+          "diff": 0.2948717948717956,
+          "n": 130,
+          "naive_skip": 0.9077604531359408,
+          "nc_ratio": 0.9917128839590444,
+          "p_le_0": 0.3247,
+          "strata": 13,
+          "winner_skip": 0.9013332406853103
+        },
+        "sdar_ruler32k": {
+          "ci_hi": 3.333333333333334,
+          "ci_lo": 0.0,
+          "diff": 1.6666666666666643,
+          "n": 26,
+          "naive_skip": 0.9285478746337504,
+          "nc_ratio": 0.9089285714285715,
+          "p_le_0": 0.0626,
+          "strata": 13,
+          "winner_skip": 0.9301202244424215
+        }
+      },
+      "mean_diff": -3.339590297184622,
+      "winner_better_cells": [
+        "llada_ruler32k",
+        "sdar_ruler32k",
+        "llada_ruler4k"
+      ],
+      "winner_significantly_better_cells": []
+    }
+  }
+}
