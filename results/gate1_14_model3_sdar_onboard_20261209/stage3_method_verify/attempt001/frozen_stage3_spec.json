@@ -1,0 +1,146 @@
+{
+  "allkept_rule": "allkept_fa4 for RULER 32K and HumanEval is the Stage 2 same-lease run (identical engine, prefill path and code; allkept does not depend on the budget); RULER 4K runs allkept_fa4 in its Stage 3 process.",
+  "bootstrap": {
+    "ci": 0.95,
+    "draws": 10000,
+    "kind": "paired stratified (by task for RULER, single stratum for HumanEval) resampling of request-level score differences geo:2:disc=fast minus each arm; RULER differences use the equal-task average",
+    "seed": 1729
+  },
+  "cells": {
+    "humaneval_50": {
+      "arms": [
+        "allkept_fa4",
+        "em:1",
+        "fsem:1",
+        "em:2",
+        "geo:2:disc=fast"
+      ],
+      "budget_at_prompt_min_max": [
+        1,
+        3
+      ],
+      "budget_rule": "gate1_bvsa_selectors.prefix_budget(tiles, 1, skip) per request-layer refresh (tiles of the visible range)",
+      "budget_skip": 0.5,
+      "panel": "humaneval",
+      "requests": 164,
+      "target": 50
+    },
+    "ruler32k_90": {
+      "arms": [
+        "allkept_fa4",
+        "em:1",
+        "fsem:1",
+        "em:2",
+        "geo:2:disc=fast"
+      ],
+      "budget_at_prompt_min_max": [
+        46,
+        50
+      ],
+      "budget_rule": "gate1_bvsa_selectors.prefix_budget(tiles, 1, skip) per request-layer refresh (tiles of the visible range)",
+      "budget_skip": 0.9,
+      "panel": "ruler32k",
+      "requests": 26,
+      "target": 90
+    },
+    "ruler32k_95": {
+      "arms": [
+        "allkept_fa4",
+        "em:1",
+        "fsem:1",
+        "em:2",
+        "geo:2:disc=fast"
+      ],
+      "budget_at_prompt_min_max": [
+        23,
+        25
+      ],
+      "budget_rule": "gate1_bvsa_selectors.prefix_budget(tiles, 1, skip) per request-layer refresh (tiles of the visible range)",
+      "budget_skip": 0.95,
+      "panel": "ruler32k",
+      "requests": 26,
+      "target": 95
+    },
+    "ruler4k_97": {
+      "arms": [
+        "allkept_fa4",
+        "em:1",
+        "fsem:1",
+        "em:2",
+        "geo:2:disc=fast"
+      ],
+      "budget_at_prompt_min_max": [
+        1,
+        1
+      ],
+      "budget_rule": "gate1_bvsa_selectors.prefix_budget(tiles, 1, skip) per request-layer refresh (tiles of the visible range)",
+      "budget_skip": 0.9805,
+      "panel": "ruler4k",
+      "requests": 130,
+      "target": 97
+    }
+  },
+  "consumer": "FoldedSparse splits 1 for allkept and every sparse arm; commit forwards dense FA4 for every arm",
+  "frozen_kernels": {
+    "experiments/gate1_11_kernels.py": "e4fdf1e8e2c10324f4066791a68ccf9e01fb495ac0ff12f1ff768e30b5f2e668",
+    "experiments/gate1_13_kernels.py": "146f175093389c1414be5d37347a3ed98a8ebd98521fac789813fea28a52593c"
+  },
+  "frozen_method": "geo:2:disc=fast (R1-Geo + fast_lse; zero changes)",
+  "gate": "Gate 1.14 (D-047) Stage 3",
+  "go_thresholds": {
+    "accuracy_32k_max_drop_pp": 2.5,
+    "he_nc_max_ratio": 1.08,
+    "he_point_beats": "em:1",
+    "nc_32k_max_ratio": 1.05,
+    "ruler4k_ci_lo_gt_0_vs": [
+      "em:1",
+      "fsem:1"
+    ]
+  },
+  "metrics": {
+    "C": "canvases",
+    "N": "denoising calls",
+    "S": "clean decode seconds (denoising + commit forwards)",
+    "S_over_N": "S / N (amortized per denoising call)",
+    "T": "generated tokens incl. the first stop id",
+    "W": "prefill + S",
+    "accuracy": "official RULER equal-task average (per-task scores) / HumanEval pass@1",
+    "early_eos": "request finished (stop id) with T <= 32 (inside its first canvas)",
+    "early_eos_collapse": "method early-EOS count >= allkept_fa4 count + 3 on HumanEval",
+    "parse_fail": "HumanEval extraction != 'parsed' (score_humaneval)",
+    "skip": "physical GLOBAL skip = 1 - kept / eligible tiles over all denoising layer-calls (mandatory tile included; 'optional_skip' excludes it)"
+  },
+  "model": "JetLM/SDAR-8B-Chat-b32",
+  "qualification_sha256": "7da093596c995c64878d65fe5b4a3702159d8e901424157308073ba7b89ad979",
+  "refresh": "r = 4: refresh at calls 1, 5, 9, ... of each canvas; held calls reuse the per-layer maps",
+  "run_order": "item-major: one dense prefill per request shared by every arm of the cell process",
+  "sealed": {
+    "gate2_reserves": "untouched",
+    "opened_cohorts": [
+      "ruler32k exposed n=26",
+      "ruler4k exposed n=130",
+      "humaneval n=164"
+    ]
+  },
+  "skip_source": "ruler: B_ref_skip of results/gate1_6_wave_jdtc_20261203/stage2_calibration/attempt002/frozen_wave_jdtc_spec.json (llada_ruler32k 90/95, llada_ruler4k 97, as Gates 1.9-1.13); humaneval: target / 100",
+  "source_sha256": {
+    "experiments/gate1_10_kernels.py": "192b490398299bb1a1821a11c5488fad20cf2c4031af054a9f5210a5e7906a44",
+    "experiments/gate1_10_policy.py": "e08cefdaceeed89414063fc4696ec73edde411f27a1f380ce6d14550362151a8",
+    "experiments/gate1_11_kernels.py": "e4fdf1e8e2c10324f4066791a68ccf9e01fb495ac0ff12f1ff768e30b5f2e668",
+    "experiments/gate1_11_policy.py": "310f3bdcc39ac14373d108f5fbb89c1449dff644d6688132f8a2dbaa61fae1a4",
+    "experiments/gate1_12_policy.py": "032f61f7f4cc23f04f52f039a4de01b452062e4df72614eb733d3d818a5df1e1",
+    "experiments/gate1_13_kernels.py": "146f175093389c1414be5d37347a3ed98a8ebd98521fac789813fea28a52593c",
+    "experiments/gate1_13_policy.py": "42a4da0f18f15ee7fa16756d1241ea3a322e1799d740a4df053d7ecfddfd3a7d",
+    "experiments/gate1_14_common.py": "bf6d1e5d97325e9b8dcb655f6565c3fa5f08728b4b0a001d8f9df4135ff286e5",
+    "experiments/gate1_14_policy.py": "67087667b10aaaf6a77e010ec0492f9be1eadcf7a1a7667983bb38423b292c5b",
+    "experiments/gate1_14_render.py": "745770d9d93db9ff5ea671677d87904faad7744ba7342fc1835e1ca5f228434d",
+    "experiments/gate1_14_sdar_runner.py": "77daff63eeb7df4ef8e90b076ef42ad7857e8fc1e17e618d9dd4720756bf24d7",
+    "experiments/gate1_14_sdar_runtime.py": "32550e8441bb2309448c20b05345dfba5342fe645d4534aaa5a1c6f408596c1a",
+    "experiments/gate1_8_kernels.py": "9b4c021fa2b19d8cefb693c5bd72429523a1d3c5b325bfee355b062a8a9aa808",
+    "experiments/gate1_8_policy.py": "cb3e4ae7556c8686c25d401d3942207e33a225c1b8d61b1b3ec843a87dd7dc54",
+    "experiments/gate1_9_kernels.py": "fdc53617408ecd3ef51249907ae03f2edd43ae0c75dc185f5040c811b744d206",
+    "experiments/gate1_9_policy.py": "1e0cb48ad9aa1db118c08027b4e78bf99d8e2c8875db04cc695998856165f03b",
+    "experiments/gate1_bvsa_selectors.py": "da04cc1fe3b19b9733390af4980486e72499a19a5fcca508a663cd1c33b297e8"
+  },
+  "timing": "clean replay (uninstrumented, inside Gate(), must reproduce the audit tokens with 0 compiles / captures, at most 3 attempts) of every request on RULER 32K and RULER 4K and of the first 48 HumanEval problems in cohort order (identical for every arm, as Stage 2); S / S_over_N / W are means over the clean requests"
+}

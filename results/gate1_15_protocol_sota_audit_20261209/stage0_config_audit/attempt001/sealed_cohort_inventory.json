@@ -1,0 +1,281 @@
+{
+  "aime26": {
+    "exposed_problem_indices": 30,
+    "exposing_studies": [
+      "gate0_baseline_defect_20261123"
+    ],
+    "n": 30,
+    "sha256": "52822957957a3f577d1e9706c36a66a8108a3f99b6aff424cfb72dff0094a9ee",
+    "source": "~/.cache/huggingface/hub/datasets--math-ai--aime26/snapshots/79037aebdb6580008fb960d17cb21fd3099083e3/aime2026.jsonl",
+    "status": "previously examined: all problems run by Gate 0 Track B4 (DG, seeds 42/43/44) and earlier campaigns; not an unseen reserve"
+  },
+  "exposure_rule": "item ID in any result-artifact filename outside input-preparation directories",
+  "graphwalks": {
+    "bfs45k_sweep_reserve31": {
+      "exposed": 31,
+      "n": 31,
+      "note": "BFS_45K_PROTOCOL.md scored all 50 BFS 45K graphs incl. this reserve (ledger 2026-11-23): previously examined"
+    },
+    "dev15": {
+      "id_commitment": "bb193582c3a25cbb436687ad142905e2107e6e4bd712a5a3d86c03e781f60eb8",
+      "manifest_sha256": "5de21d617fd464b31fb2bba7c313c2b44d403159b13baf243afad55e312adff2",
+      "n": 15,
+      "prompt_tokens": {
+        "max": 44798,
+        "median": 44729,
+        "min": 44669,
+        "n": 15
+      },
+      "protocol": "results/gate1_bvsa_poc_20261128/study1d_freeze/attempt001/protocols/dg_graphwalks45k_exposed_b64_exact_mass_b.json",
+      "strata": [
+        "45k/bfs"
+      ]
+    },
+    "gw90k_binding": {
+      "calibration_ids": 8,
+      "confirmation_status": "not_started",
+      "pilot_ids": 12
+    },
+    "source_manifest": "results/diffusiongemma_graphwalks_global_20261121/preparation/attempt003/rendered/private/confirmation_reserve.json",
+    "source_manifest_sha256": "2e188f9fefe821b1a658585e0b75d8246a8403a568bc74c911bb916bbee4afe6",
+    "strata": {
+      "45k/bfs": {
+        "exposed_rows": 31,
+        "exposing_studies": [
+          "diffusiongemma_graphwalks_global_20261121"
+        ],
+        "overlap_with_dev15": {
+          "graph_sha256": 0,
+          "id": 0,
+          "input_sha256": 0,
+          "prompt_sha256": 0
+        },
+        "reserve_rows": 31,
+        "untouched_id_commitment": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "untouched_input_sha256_commitment": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "untouched_prompt_tokens": {
+          "n": 0
+        },
+        "untouched_rows": 0,
+        "zero_overlap_with_dev15": true
+      },
+      "45k/parents": {
+        "exposed_rows": 0,
+        "exposing_studies": [],
+        "overlap_with_dev15": {
+          "graph_sha256": 0,
+          "id": 0,
+          "input_sha256": 0,
+          "prompt_sha256": 0
+        },
+        "reserve_rows": 31,
+        "untouched_id_commitment": "cbe06a1ac6e335456bb8d597a599a836eb7270979049834857f2d0f4621e7d40",
+        "untouched_input_sha256_commitment": "d3bb3871bd171645c806a380eb12e0ec3e6c8def65eb2d92fbb98c6b42396133",
+        "untouched_prompt_tokens": {
+          "max": 44769,
+          "median": 44680,
+          "min": 44494,
+          "n": 31
+        },
+        "untouched_rows": 31,
+        "zero_overlap_with_dev15": true
+      },
+      "90k/bfs": {
+        "exposed_rows": 12,
+        "exposing_studies": [
+          "diffusiongemma_graphwalks_global_20261121"
+        ],
+        "overlap_with_dev15": {
+          "graph_sha256": 0,
+          "id": 0,
+          "input_sha256": 0,
+          "prompt_sha256": 0
+        },
+        "reserve_rows": 38,
+        "untouched_id_commitment": "f84fc6b6fb7dfe5547dfc8d8b33de8e2337514972c168c276762a059d35bfb0d",
+        "untouched_input_sha256_commitment": "18cba47155901f98d5139f468835a926d8de8daee3f1d575276f728e464eb7b8",
+        "untouched_prompt_tokens": {
+          "max": 89794,
+          "median": 89514.5,
+          "min": 89224,
+          "n": 26
+        },
+        "untouched_rows": 26,
+        "zero_overlap_with_dev15": true
+      },
+      "90k/parents": {
+        "exposed_rows": 0,
+        "exposing_studies": [],
+        "overlap_with_dev15": {
+          "graph_sha256": 0,
+          "id": 0,
+          "input_sha256": 0,
+          "prompt_sha256": 0
+        },
+        "reserve_rows": 38,
+        "untouched_id_commitment": "beaf17043b5380e84c84d34f2eefa9878e9ea2072b5b2134ffed134bbaeabdf7",
+        "untouched_input_sha256_commitment": "08703f178ed6ad974fee9ee2af0fd4caaf55837ac4db3e2d16a3da6b938d239f",
+        "untouched_prompt_tokens": {
+          "max": 89645,
+          "median": 89481.5,
+          "min": 89196,
+          "n": 38
+        },
+        "untouched_rows": 38,
+        "zero_overlap_with_dev15": true
+      }
+    }
+  },
+  "humaneval": {
+    "exposing_studies_sample": [
+      "current_tile_multimodel_20261103",
+      "diffusiongemma_fresh_methods_20261113",
+      "diffusiongemma_prefix_dense_refresh_20261117",
+      "gate0_baseline_defect_20261123",
+      "gate1_10_fp8_floored_r1_20261207",
+      "gate1_11_finalize_fp8_allrow_20261207",
+      "gate1_11b_verify_f1_lse_20261208",
+      "gate1_12_l2mr_lossless_20261208",
+      "gate1_13_principled_alloc_fast_lse_20261208",
+      "gate1_14_model3_sdar_onboard_20261209",
+      "gate1_5b_jdtc_val_20261203",
+      "gate1_6_wave_jdtc_20261203"
+    ],
+    "n": 164,
+    "status": "standard open benchmark; HumanEval-164 is the exposed DG HE-50 / LLaDA development cohort; secondary endpoint only, never unseen confirmation"
+  },
+  "longbench_v2": {
+    "exposure": {
+      "dg": "503/503 (results/v31_v2_tau021_longbench_20261015, results/v31_value_e2e_longbench503_20261017, results/diffusiongemma_longbench503_k8192_20261117)",
+      "llada": "395/503 (results/multimodel_longbench_v2_20261104)",
+      "sdar": "0/503 runs found"
+    },
+    "llada_ids_overlap_dataset": 395,
+    "n": 503,
+    "official_0shot_prompt_token_buckets": {
+      "dg": {
+        "gt_128k": 209,
+        "gt_32k_le_128k": 184,
+        "le_32k": 110,
+        "prompt_tokens": {
+          "max": 5173959,
+          "median": 107641,
+          "min": 10269,
+          "n": 503
+        },
+        "tokenizer_sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f"
+      },
+      "llada": {
+        "gt_128k": 207,
+        "gt_32k_le_128k": 188,
+        "le_32k": 108,
+        "prompt_tokens": {
+          "max": 4812213,
+          "median": 105837,
+          "min": 10344,
+          "n": 503
+        },
+        "tokenizer_sha256": "d4bf00cd6e1a32509f5b7c6a0d81d330b861a172adbcbd8b882ad621ccbe56e1"
+      },
+      "sdar": {
+        "gt_128k": 199,
+        "gt_32k_le_128k": 188,
+        "le_32k": 116,
+        "prompt_tokens": {
+          "max": 4163915,
+          "median": 99515,
+          "min": 10142,
+          "n": 503
+        },
+        "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+      }
+    },
+    "sha256": "15d61c22d92c96900b3c4948b6aeea218d3214b676a65df48e7b8555604c7fe2",
+    "source": "~/.cache/huggingface/hub/datasets--THUDM--LongBench-v2/snapshots/2b48e494f2c7a2f0af81aae178e05c7e1dde0fe9/data.json",
+    "template": "reference/LongBench/prompts/0shot.txt",
+    "template_sha256": "68a162252bc9ff71d5d7abca3d69bb31aac3c35f832d657a2866f2018b8a6950"
+  },
+  "metadata_only": true,
+  "privacy": "no prompt text, gold, generated text or token IDs; ID sets only as SHA-256 commitments",
+  "ruler": {
+    "existing_unseen_splits_on_disk": [],
+    "llada_ruler32k_26_exposed_dev": {
+      "n": 26,
+      "prompt_hash_commitment": "75005ace9650dc5c9c42e339e1f32f61c00b290e0e5836751b36d5736dc4f63b",
+      "prompt_tokens": {
+        "max": 33826,
+        "median": 32319.0,
+        "min": 30301,
+        "n": 26
+      },
+      "seeds": [
+        42
+      ],
+      "sha256": "635d3b72abed41bf0e7e15a628be4a1e1cff731cf0bdf6d9d2990cc91d61a14c",
+      "tasks": 13
+    },
+    "llada_ruler4k_final130_exposed_dev": {
+      "n": 130,
+      "prompt_hash_commitment": "334147f8be712ea7da05faff67a6110d0525a134473c13aa7bac320ca8c88d36",
+      "prompt_tokens": {
+        "max": 4197,
+        "median": 3855.0,
+        "min": 2161,
+        "n": 130
+      },
+      "sha256": "2903c74e04878de8c670ed53bbfaa52dfeb87eda591c40f7d558cd8904b1f4f4",
+      "tasks": 13
+    },
+    "needs_fresh_generation": {
+      "generator": "reference/RULER scripts/data/prepare.py @ c3f5e3b4f87f97e048793bb510a3a6b19a46bf3a",
+      "lengths": [
+        "4K",
+        "32K",
+        "128K"
+      ],
+      "reason": "every RULER cohort on disk (v19 4K dev/cal/final, LLaDA/SDAR 32K, 128K historical) was run by some arm"
+    },
+    "ruler4k_v19_cohort_exposed": {
+      "calibration": {
+        "n": 26,
+        "prompt_hash_commitment": "559043763e122b31bc8eed0106ea54761bd05b1c5c1fd839b758321e23aba4dd",
+        "sha256": "b17225706ea86acb5727c592bd7959c22542cd2bb6b8c4827d40cb20109d7138"
+      },
+      "development": {
+        "n": 13,
+        "prompt_hash_commitment": "d9e063701d148388967f58979a26763a24af77128194ff953f47be518df50398",
+        "sha256": "91a5be09bcca281f79a50fb355901fedeb14ab5a57abcb0f5cbc514a32487783"
+      },
+      "final": {
+        "n": 130,
+        "prompt_hash_commitment": "334147f8be712ea7da05faff67a6110d0525a134473c13aa7bac320ca8c88d36",
+        "sha256": "c0d87ef6f81e07d04e13b34ab723a8680ac4965e650ed298c6bb0f839ef7cbfb"
+      }
+    },
+    "sdar_ruler32k_exposed_dev": {
+      "input_hash_commitment": "0e7e774037497d946b520e0783abbf6c0995024f45e3b3b9c5e6299fb65a310e",
+      "n": 26,
+      "prompt_tokens": {
+        "max": 32472,
+        "median": 32372.0,
+        "min": 29798,
+        "n": 26
+      },
+      "sha256": "2f19840da9058db02f7803e6d09448df5f204dfcb0b916a4bdf572cdd90421f0",
+      "tasks": 13
+    },
+    "sdar_ruler4k_exposed_dev": {
+      "input_hash_commitment": "75dc60a18311cbd9173d2521853838e6d1e44807642b57bf45643be17f296628",
+      "n": 130,
+      "prompt_tokens": {
+        "max": 4134,
+        "median": 3762.0,
+        "min": 2101,
+        "n": 130
+      },
+      "sha256": "4fc4a27659c30f61d60e967c4e2227cd43aae7fa080de296b8a0e17777cd89a2",
+      "tasks": 13
+    }
+  },
+  "schema": "gate1_15_sealed_cohort_inventory/v1"
+}

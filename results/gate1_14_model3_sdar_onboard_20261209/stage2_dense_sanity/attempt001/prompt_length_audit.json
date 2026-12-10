@@ -1,0 +1,106 @@
+{
+  "gate": "1.14",
+  "gate2_reserves_opened": false,
+  "model": "JetLM/SDAR-8B-Chat-b32",
+  "panels": {
+    "humaneval": {
+      "beyond_native_window_32768": 0,
+      "beyond_native_window_max_excess": 0,
+      "cap_tokens": [
+        1024
+      ],
+      "prompt_plus_cap_max": 1446,
+      "prompt_tokens_max": 422,
+      "prompt_tokens_mean": 165.2,
+      "prompt_tokens_min": 69,
+      "requests": 164,
+      "source": {
+        "path": "results/multi_model_value_20261030/attempt001/private/data/llada22/humaneval.json",
+        "sha256": "0c900f9e48cd8b311e9889b487802e393258409bfb7e37c917a5804bf637ba5b"
+      },
+      "tasks": {
+        "humaneval": 164
+      }
+    },
+    "ruler32k": {
+      "beyond_native_window_32768": 0,
+      "beyond_native_window_max_excess": 0,
+      "cap_tokens": [
+        128
+      ],
+      "prompt_plus_cap_max": 32600,
+      "prompt_tokens_max": 32472,
+      "prompt_tokens_mean": 31922.1,
+      "prompt_tokens_min": 29798,
+      "requests": 26,
+      "source": {
+        "path": "results/gate1_bvsa_poc_20261128/study1d_freeze/attempt001/private/ruler32k_rendered.json",
+        "sha256": "635d3b72abed41bf0e7e15a628be4a1e1cff731cf0bdf6d9d2990cc91d61a14c"
+      },
+      "tasks": {
+        "cwe": 2,
+        "fwe": 2,
+        "niah_multikey_1": 2,
+        "niah_multikey_2": 2,
+        "niah_multikey_3": 2,
+        "niah_multiquery": 2,
+        "niah_multivalue": 2,
+        "niah_single_1": 2,
+        "niah_single_2": 2,
+        "niah_single_3": 2,
+        "qa_1": 2,
+        "qa_2": 2,
+        "vt": 2
+      }
+    },
+    "ruler4k": {
+      "beyond_native_window_32768": 0,
+      "beyond_native_window_max_excess": 0,
+      "cap_tokens": [
+        30,
+        32,
+        50,
+        120,
+        128
+      ],
+      "prompt_plus_cap_max": 4230,
+      "prompt_tokens_max": 4134,
+      "prompt_tokens_mean": 3627.8,
+      "prompt_tokens_min": 2101,
+      "requests": 130,
+      "source": {
+        "path": "results/gate1_bvsa_poc_20261128/study1a_value/attempt001/cells/ruler4k/s97/exact_mass_b/inputs/private/final.json",
+        "sha256": "2903c74e04878de8c670ed53bbfaa52dfeb87eda591c40f7d558cd8904b1f4f4"
+      },
+      "tasks": {
+        "cwe": 10,
+        "fwe": 10,
+        "niah_multikey_1": 10,
+        "niah_multikey_2": 10,
+        "niah_multikey_3": 10,
+        "niah_multiquery": 10,
+        "niah_multivalue": 10,
+        "niah_single_1": 10,
+        "niah_single_2": 10,
+        "niah_single_3": 10,
+        "qa_1": 10,
+        "qa_2": 10,
+        "vt": 10
+      }
+    }
+  },
+  "rendered_private_sha256": {
+    "humaneval": "9b9c57076319af62e1c922688db6d34fb821283746b6e277fdef5c912eefd9ff",
+    "ruler32k": "2f19840da9058db02f7803e6d09448df5f204dfcb0b916a4bdf572cdd90421f0",
+    "ruler4k": "4fc4a27659c30f61d60e967c4e2227cd43aae7fa080de296b8a0e17777cd89a2"
+  },
+  "rule": "RULER 32K prompts are not clipped; any request with prompt + cap > 32768 is disclosed here and runs at its exact positions",
+  "stage": "stage2_dense_sanity",
+  "tokenizer_files_sha256": {
+    "chat_template.jinja": "87a2728cb8dc9fe424d624542f6060ec05a1d285ebbec578bb078900e33396b5",
+    "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "96d86b69328269b178513cfee56d66d90f26a93a3ee8c2444dfbae4df7d07403",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  }
+}

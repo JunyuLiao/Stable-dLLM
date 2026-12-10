@@ -1,0 +1,351 @@
+{
+  "utc": "2026-12-10T04:53:15.911513+00:00",
+  "decision_id": "D-049",
+  "study": "results/gate1_15_protocol_sota_audit_20261209",
+  "lease": "results/gate1_15_protocol_sota_audit_20261209/reservation/attempt001",
+  "lease_sha256": "d31b88bce6b93edd8d5d8041ec1f68d403e8bcf82d64d351ef41c14acff02c96",
+  "frozen_kernels": {
+    "experiments/gate1_11_kernels.py": "e4fdf1e8e2c10324f4066791a68ccf9e01fb495ac0ff12f1ff768e30b5f2e668",
+    "experiments/gate1_13_kernels.py": "146f175093389c1414be5d37347a3ed98a8ebd98521fac789813fea28a52593c"
+  },
+  "sources": {
+    "experiments/gate1_15_common.py": "681ef5a469b8605833c8d629c4f7fe7bc26d42d3502d1d4343f16ced69a71f62",
+    "experiments/gate1_15_dg_runner.py": "2c09bf6680453cb13d957ec6f89fc0a57b9a8ba30db78428110eb2f4e96115d6",
+    "experiments/gate1_15_final.py": "850eda037ec5977fbe0211b04a002d87625ffd1ebaa6a93347c96fa9df544827",
+    "experiments/gate1_15_inventory.py": "81342193e33e998904839aaa4d0e4b97e19d158cdd4bcc5f363b97c53a386a5f",
+    "experiments/gate1_15_llada_runner.py": "70a5f58b9147ee72028d8dab2d1022bfd809e0bb75a9574fc3f2bf6f4876b375",
+    "experiments/gate1_15_queue.py": "970a01683701e82fac4f46ca1f74e9657fa8ea7205c3fe9187a2f3ff6195599d",
+    "experiments/gate1_15_report.py": "4b61c923c95b334cb12cccd109059ffd958ba38517299c2063ee9075948b7efd",
+    "experiments/gate1_15_sdar_runner.py": "63186785d8a6f86a242ed4cc332ecd29d24d2c96053e8c9529453bc838f13aae",
+    "experiments/gate1_15_sota.py": "9949c39605c1612097b0729fecb59c187fa186f937d79bc7599c4188eb5055ba",
+    "tests/test_gate1_15_report.py": "f7fb6a7e1d33ca2bdd24e17e48db366de4de45664edbe9f4146348fbe37c08f6",
+    "tests/test_gate1_15_sota.py": "9599057b80dbbe875c728e9489c73313b8020cbbfa78e4d129535b7109c80e2b"
+  },
+  "interpreter": "PYTHONPATH=/home/exouser/dyh/v31_env_20261005/lib/python3.12/site-packages:/home/exouser/ljy/dlm /home/exouser/miniconda3/envs/ljy_dlm/bin/python",
+  "queue": [
+    {
+      "event": "wait",
+      "pid": 3645552,
+      "utc": "2026-12-10T01:37:12.345168+00:00",
+      "lease_hours": 0.1516
+    },
+    {
+      "event": "queue_driver_replaced",
+      "reason": "reordered steps to fit the 3.5 h cutoff (SDAR, SDAR BLASST, DG, LLaDA 32K); old driver was only waiting (no step started)",
+      "old_pid": 3649113
+    },
+    {
+      "event": "wait",
+      "pid": 3645552,
+      "utc": "2026-12-10T01:46:12.328777+00:00",
+      "lease_hours": 0.3016
+    },
+    {
+      "event": "start",
+      "step": "sdar_ruler32k_95",
+      "argv": [
+        "experiments/gate1_15_sdar_runner.py",
+        "ruler32k",
+        "95",
+        "/home/exouser/ljy/dlm/results/gate1_15_protocol_sota_audit_20261209/stage2_exposed_sanity/attempt001/sdar_ruler32k_95",
+        "--mode",
+        "audit",
+        "--arms",
+        "geo:2:disc=fast",
+        "allkept_fa4",
+        "em:1",
+        "em:2",
+        "sota:allkept_exact",
+        "sota:sparse_d",
+        "sota:mage",
+        "sota:step_dllm",
+        "sota:risa",
+        "sota:flashblock_sparsed",
+        "sota:flashblock",
+        "sota:duet",
+        "sota:losa",
+        "--stop-hours",
+        "3.45"
+      ],
+      "utc": "2026-12-10T02:37:57.356865+00:00",
+      "lease_hours": 1.1641
+    },
+    {
+      "event": "queue_driver_replaced",
+      "reason": "re-planned to fit the 3.5 h cutoff after measuring SDAR item times: SDAR BLASST, DG (stop 2.55 h), LLaDA 32K SOTA arms only (geo / controls = matched Gate 1.13 runs, bit-identical 4K-97 reproduction). The running SDAR worker (exec pid 3672427) is untouched; the new driver waits for it.",
+      "old_pid": 3652727
+    },
+    {
+      "event": "wait",
+      "pid": 3672427,
+      "utc": "2026-12-10T02:43:37.529483+00:00",
+      "lease_hours": 1.2586
+    },
+    {
+      "event": "queue_driver_replaced",
+      "reason": "LLaDA 32K screen-mode arms take ~240 s (Gate 1.13 audit-only), so geo is run same-session as the first LLaDA 32K arm; no step had started under the replaced driver",
+      "old_pid": 3675132
+    },
+    {
+      "event": "wait",
+      "pid": 3672427,
+      "utc": "2026-12-10T02:44:34.801412+00:00",
+      "lease_hours": 1.2745
+    },
+    {
+      "event": "queue_driver_replaced",
+      "reason": "SDAR measured ~81 s/item; DG stop raised to 2.7 h and LLaDA 32K admission to 2.95 h so both fit under the 3.5 h cutoff; no step had started under the replaced driver",
+      "old_pid": 3675539
+    },
+    {
+      "event": "wait",
+      "pid": 3672427,
+      "utc": "2026-12-10T02:54:58.962485+00:00",
+      "lease_hours": 1.4479
+    },
+    {
+      "event": "start",
+      "step": "sdar_ruler32k_95_blasst",
+      "argv": [
+        "experiments/gate1_15_sdar_runner.py",
+        "ruler32k",
+        "95",
+        "/home/exouser/ljy/dlm/results/gate1_15_protocol_sota_audit_20261209/stage2_exposed_sanity/attempt001/sdar_ruler32k_95_blasst",
+        "--mode",
+        "audit",
+        "--arms",
+        "geo:2:disc=fast",
+        "sota:blasst",
+        "--stop-hours",
+        "3.5"
+      ],
+      "utc": "2026-12-10T03:08:28.970686+00:00",
+      "lease_hours": 1.6729
+    },
+    {
+      "event": "end",
+      "step": "sdar_ruler32k_95_blasst",
+      "returncode": 0,
+      "utc": "2026-12-10T03:14:01.707045+00:00",
+      "lease_hours": 1.7653
+    },
+    {
+      "event": "start",
+      "step": "dg_gw45k_b64",
+      "argv": [
+        "experiments/gate1_15_dg_runner.py",
+        "graphwalks45k",
+        "64",
+        "/home/exouser/ljy/dlm/results/gate1_15_protocol_sota_audit_20261209/stage2_exposed_sanity/attempt001/dg_gw45k_b64",
+        "--mode",
+        "screen",
+        "--limit",
+        "5",
+        "--arms",
+        "geo:2:disc=fast",
+        "sota:allkept_exact",
+        "sota:risa",
+        "sota:step_dllm",
+        "sota:mage",
+        "sota:sparse_d",
+        "sota:blasst",
+        "sota:flashblock_sparsed",
+        "--stop-hours",
+        "2.7"
+      ],
+      "utc": "2026-12-10T03:14:01.708356+00:00",
+      "lease_hours": 1.7653
+    },
+    {
+      "event": "end",
+      "step": "dg_gw45k_b64",
+      "returncode": 1,
+      "utc": "2026-12-10T03:14:13.291813+00:00",
+      "lease_hours": 1.7686
+    },
+    {
+      "event": "start",
+      "step": "llada_ruler32k_95",
+      "argv": [
+        "experiments/gate1_15_llada_runner.py",
+        "ruler32k",
+        "95",
+        "/home/exouser/ljy/dlm/results/gate1_15_protocol_sota_audit_20261209/stage2_exposed_sanity/attempt001/llada_ruler32k_95",
+        "--mode",
+        "screen",
+        "--arms",
+        "geo:2:disc=fast",
+        "sota:allkept_exact",
+        "sota:risa",
+        "sota:step_dllm",
+        "sota:mage",
+        "sota:sparse_d",
+        "sota:blasst",
+        "sota:flashblock_sparsed",
+        "--stop-hours",
+        "3.5"
+      ],
+      "utc": "2026-12-10T03:14:13.293111+00:00",
+      "lease_hours": 1.7686
+    },
+    {
+      "event": "superseded",
+      "step": "dg_gw45k_b64",
+      "by": "dg_gw45k_b64_attempt002",
+      "reason": "pre-flight refusal before model load: the archived GraphWalks protocol requires git HEAD == source_commit e182b410 and HEAD is 6e961444 (Gate 1.14 local commits); gate1_15_dg_runner now checks ancestor + all 43 per-file SHA-256 (all identical); failed attempt directory retained"
+    },
+    {
+      "event": "wait",
+      "pid": 3687182,
+      "utc": "2026-12-10T03:25:30.664631+00:00",
+      "lease_hours": 1.9567
+    },
+    {
+      "event": "end",
+      "step": "llada_ruler32k_95",
+      "returncode": 0,
+      "utc": "2026-12-10T03:46:32.473378+00:00",
+      "lease_hours": 2.3072
+    },
+    {
+      "event": "queue_done",
+      "utc": "2026-12-10T03:46:32.474077+00:00",
+      "lease_hours": 2.3072
+    },
+    {
+      "event": "start",
+      "step": "dg_gw45k_b64_attempt002",
+      "argv": [
+        "experiments/gate1_15_dg_runner.py",
+        "graphwalks45k",
+        "64",
+        "/home/exouser/ljy/dlm/results/gate1_15_protocol_sota_audit_20261209/stage2_exposed_sanity/attempt001/dg_gw45k_b64_attempt002",
+        "--mode",
+        "screen",
+        "--limit",
+        "5",
+        "--arms",
+        "geo:2:disc=fast",
+        "sota:allkept_exact",
+        "sota:risa",
+        "sota:step_dllm",
+        "sota:mage",
+        "sota:sparse_d",
+        "sota:blasst",
+        "sota:flashblock_sparsed",
+        "--stop-hours",
+        "3.45"
+      ],
+      "utc": "2026-12-10T03:46:45.679147+00:00",
+      "lease_hours": 2.3109
+    },
+    {
+      "event": "end",
+      "step": "dg_gw45k_b64_attempt002",
+      "returncode": 1,
+      "utc": "2026-12-10T03:53:45.846585+00:00",
+      "lease_hours": 2.4276
+    },
+    {
+      "event": "queue_done",
+      "utc": "2026-12-10T03:53:45.847317+00:00",
+      "lease_hours": 2.4276
+    },
+    {
+      "event": "superseded",
+      "step": "dg_gw45k_b64_attempt002",
+      "by": "dg_gw45k_b64_attempt003",
+      "reason": "geo arm complete and scored (kept as the same-session DG reference); the first SOTA audit request hit a CUDA caching-allocator retry (successful re-allocation, not an OOM) and the inherited Gate 1.8 timing guard aborted; attempt003 runs the SOTA arms with retries recorded as sota_emulation_allocation_retries (in-house arms keep the strict abort); attempt002 retained"
+    },
+    {
+      "event": "start",
+      "step": "dg_gw45k_b64_attempt003",
+      "argv": [
+        "experiments/gate1_15_dg_runner.py",
+        "graphwalks45k",
+        "64",
+        "/home/exouser/ljy/dlm/results/gate1_15_protocol_sota_audit_20261209/stage2_exposed_sanity/attempt001/dg_gw45k_b64_attempt003",
+        "--mode",
+        "screen",
+        "--limit",
+        "5",
+        "--arms",
+        "sota:allkept_exact",
+        "sota:risa",
+        "sota:step_dllm",
+        "sota:mage",
+        "sota:sparse_d",
+        "sota:blasst",
+        "sota:flashblock_sparsed",
+        "--stop-hours",
+        "3.45"
+      ],
+      "utc": "2026-12-10T04:00:42.964600+00:00",
+      "lease_hours": 2.5435
+    },
+    {
+      "event": "graceful_stop",
+      "step": "dg_gw45k_b64_attempt003",
+      "pid": 3710729,
+      "process_start": "Thu Dec 10 04:00:42 2026",
+      "signal": "SIGINT",
+      "utc": "2026-12-10T04:31:02.888546041Z",
+      "reason": "sota:allkept_exact and sota:risa arms complete (n=5, final_complete); the remaining five arms at n=5 would start a request past 3.4 h whose length (up to ~10 min on gw-640) could overrun the strict 3.5 h worker cutoff, and the runner checks its cutoff only between requests; SIGINT raises KeyboardInterrupt for a clean Python unwind (finally writes the BLASST calibration); no SIGKILL; the remaining arms run as attempt004 on n=1 (gw-639)"
+    },
+    {
+      "event": "end",
+      "step": "dg_gw45k_b64_attempt003",
+      "returncode": 1,
+      "utc": "2026-12-10T04:31:03.860869+00:00",
+      "lease_hours": 3.0493
+    },
+    {
+      "event": "queue_done",
+      "utc": "2026-12-10T04:31:03.861621+00:00",
+      "lease_hours": 3.0493
+    },
+    {
+      "event": "start",
+      "step": "dg_gw45k_b64_attempt004",
+      "argv": [
+        "experiments/gate1_15_dg_runner.py",
+        "graphwalks45k",
+        "64",
+        "/home/exouser/ljy/dlm/results/gate1_15_protocol_sota_audit_20261209/stage2_exposed_sanity/attempt001/dg_gw45k_b64_attempt004",
+        "--mode",
+        "screen",
+        "--ids",
+        "gw-639",
+        "--arms",
+        "sota:step_dllm",
+        "sota:mage",
+        "sota:sparse_d",
+        "sota:blasst",
+        "sota:flashblock_sparsed",
+        "--stop-hours",
+        "3.45"
+      ],
+      "utc": "2026-12-10T04:31:12.086569+00:00",
+      "lease_hours": 3.0516
+    },
+    {
+      "event": "superseded",
+      "step": "dg_gw45k_b64_attempt003",
+      "by": "dg_gw45k_b64_attempt004",
+      "reason": "graceful SIGINT stop after the sota:allkept_exact and sota:risa arms completed at n=5 (see graceful_stop); the interrupted sota:step_dllm directory has 0 completed requests and is retained; the five remaining arms run in attempt004 on gw-639 (n=1) with the frozen attempt003 BLASST calibration"
+    },
+    {
+      "event": "end",
+      "step": "dg_gw45k_b64_attempt004",
+      "returncode": 0,
+      "utc": "2026-12-10T04:49:12.612551+00:00",
+      "lease_hours": 3.3517
+    },
+    {
+      "event": "queue_done",
+      "utc": "2026-12-10T04:49:12.613295+00:00",
+      "lease_hours": 3.3517
+    }
+  ],
+  "gpu_hours": 3.3595909825
+}

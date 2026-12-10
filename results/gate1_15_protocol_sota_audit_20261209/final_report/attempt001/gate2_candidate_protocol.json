@@ -1,0 +1,589 @@
+{
+  "schema": "gate1_15.gate2_candidate_protocol.v1",
+  "status": "candidate (needs Supervisor / PI sign-off and freeze before any reserve is opened)",
+  "date": "2026-12-10",
+  "decision_id": "D-049",
+  "models": {
+    "llada22_mini": {
+      "official_config": {
+        "identity": {
+          "repo": "inclusionAI/LLaDA2.2-mini",
+          "local": "results/multi_model_value_20261030/attempt001/private/models/llada22",
+          "config_sha256": "e29a40ca (config.json)",
+          "generation_config_sha256": "a16c9622",
+          "modeling_sha256": "ab246877 (modeling_llada2_moe.py)",
+          "chat_template_sha256": "17fbfd9f15607136dfb070154885364413aa1af8fe8942dcf46b1c8a80c4fdf0",
+          "readme_sha256": "0f52640d",
+          "tokenizer_sha256": "d4bf00cd6e1a32509f5b7c6a0d81d330b861a172adbcbd8b882ad621ccbe56e1"
+        },
+        "parameters": {
+          "block_length": [
+            32,
+            32,
+            32,
+            "modeling generate() default; README best practice; SGLang JointThresholdInDel",
+            "match"
+          ],
+          "denoising_steps_per_block": [
+            32,
+            32,
+            32,
+            "modeling generate() default",
+            "match"
+          ],
+          "threshold": [
+            0.5,
+            0.5,
+            0.5,
+            "modeling generate() default threshold=0.5; README example threshold=0.5; SGLang threshold 0.5",
+            "match"
+          ],
+          "editing_threshold": [
+            0.0,
+            0.0,
+            0.0,
+            "modeling generate() default; README example",
+            "match"
+          ],
+          "max_post_steps": [
+            16,
+            16,
+            16,
+            "modeling generate() default; SGLang max_post_edit 16",
+            "match"
+          ],
+          "temperature": [
+            0.0,
+            0.0,
+            0.0,
+            "modeling generate() default; README best practice temperature=0.0",
+            "match"
+          ],
+          "top_p_top_k": [
+            "None",
+            "None",
+            "None",
+            "README best practice",
+            "match"
+          ],
+          "eos_early_stop": [
+            "generate() default False; README example True",
+            true,
+            true,
+            "README example / repo runner multi_model_runtime.py",
+            "documented_choice"
+          ],
+          "eos_token_id": [
+            156892,
+            156892,
+            156892,
+            "generate() default eos_id; config eos [156892, 156900]",
+            "match"
+          ],
+          "mask_token_id": [
+            156895,
+            156895,
+            156895,
+            "generate() default mask_id",
+            "match"
+          ],
+          "chat_template": [
+            "chat_template.jinja, add_generation_prompt=True",
+            "apply_chat_template(add_generation_prompt=True)",
+            "same",
+            "scripts/ruler/llada4k.py prepare()",
+            "match"
+          ],
+          "context": [
+            "max_position_embeddings 131072, rope_theta 3e6, partial_rotary 0.5",
+            "4K/32K/128K panels within 131072",
+            "same",
+            "config.json",
+            "match"
+          ],
+          "output_length": [
+            "README recommends 32768 for open-ended generation",
+            "benchmark caps: RULER per task, HumanEval 1024",
+            "benchmark-specific official caps (see benchmarks)",
+            "README; runner",
+            "documented_choice"
+          ],
+          "attention_path": [
+            "HF eager/SDPA",
+            "dense: torch SDPA FLASH; sparse: FA4 FoldedSparse (BOS-0 exact fold)",
+            "same; all SOTA arms use the shared exact FP32 consumer (gate1_15_sota.exact_attention)",
+            "gate1_8_llada_runner / gate1_14_policy",
+            "match"
+          ],
+          "handoff_expectation_threshold_0p95_temperature_1p0": [
+            "not present in pinned modeling_llada2_moe.py (generate() threshold=0.5, temperature=0.0)",
+            "-",
+            "-",
+            "modeling_llada2_moe.py sha ab246877",
+            "handoff_claim_refuted"
+          ]
+        },
+        "material_sampler_difference": false
+      }
+    },
+    "sdar_8b_chat_b32": {
+      "official_config": {
+        "identity": {
+          "repo": "JetLM/SDAR-8B-Chat-b32",
+          "local": "results/gate1_14_model3_sdar_onboard_20261209/private/models/sdar_8b_chat_b32 (untouched, read only)",
+          "official_code": "github.com/JetAstra/SDAR @ 4c2749ba (generate.py, evaluation/opencompass/configs)",
+          "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+        },
+        "parameters": {
+          "block_length": [
+            "32 (checkpoint b32); generate.py CLI default 4 (b4 checkpoints)",
+            32,
+            32,
+            "model name / config; generate.py",
+            "match"
+          ],
+          "denoising_steps": [
+            "= block_length (OpenCompass eval_sdar_hf.py / eval_sdar_lmdeploy.py)",
+            32,
+            32,
+            "evaluation/opencompass/configs",
+            "match"
+          ],
+          "remasking_strategy": [
+            "low_confidence_dynamic (generate.py default) / low_confidence (OpenCompass HF)",
+            "low_confidence_dynamic",
+            "low_confidence_dynamic",
+            "generate.py; eval_sdar_hf.py",
+            "documented_choice"
+          ],
+          "confidence_threshold": [
+            "generate.py 0.85; README dynamic example 0.9; OpenCompass tables 0.95 / 1.0",
+            0.9,
+            0.9,
+            "README.md L113 dynamic_threshold=0.9; generate.py L34",
+            "documented_choice"
+          ],
+          "temperature_sampling": [
+            "greedy (README: 'SDAR family: greedy decoding'; OpenCompass top_k=1); generation_config.json do_sample/0.6/20/0.95 is the inherited Qwen3 AR setting (README L222: AR sampling)",
+            "greedy",
+            "greedy",
+            "README L160/L182/L222; generation_config.json",
+            "match"
+          ],
+          "mask_token_id": [
+            151669,
+            151669,
+            151669,
+            "OpenCompass generation_kwargs mask_id",
+            "match"
+          ],
+          "stop_token_ids": [
+            "151645 <|im_end|>, 151643 <|endoftext|> (config eos 151643)",
+            [
+              151645,
+              151643
+            ],
+            [
+              151645,
+              151643
+            ],
+            "config.json / tokenizer",
+            "match"
+          ],
+          "chat_template": [
+            "Qwen3 chat template (BD3withChatTemplate)",
+            "apply_chat_template(add_generation_prompt=True)",
+            "same",
+            "evaluation configs",
+            "match"
+          ],
+          "context": [
+            "max_position_embeddings 32768, rope_theta 1e6",
+            "32K panels (prompt + cap <= 32768)",
+            "same",
+            "config.json",
+            "match"
+          ],
+          "rope_fix": [
+            "-",
+            "Transformers 5.12 RoPE inv_freq restore in gate1_14_sdar_runtime.load_model (asserted parity)",
+            "same",
+            "experiments/gate1_14_sdar_runtime.py",
+            "match"
+          ],
+          "gen_length": [
+            "4096 (OpenCompass)",
+            "RULER32K 128 uniform; RULER4K official per task; HumanEval 1024",
+            "RULER official per task; HumanEval 1024; AIME26 32000",
+            "eval_sdar_hf.py gen_length",
+            "discrepancy_resolved"
+          ]
+        },
+        "material_sampler_difference": false
+      }
+    },
+    "diffusiongemma_26b_a4b_it": {
+      "official_config": {
+        "identity": {
+          "repo": "google/diffusiongemma-26B-A4B-it",
+          "revision": "f7f5b7f5fa82ffc52addd066915886d497f5517b",
+          "config_sha256": "13b11d2fe87302cc2332c64eb9eb4ac305d9b8a123ffe9c5cb5b1920fc70c506",
+          "generation_config_sha256": "99334f763c3dbe8b161aeaca1c150a05344299fda2d2e4a0e1d342c744461200",
+          "tokenizer_sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f"
+        },
+        "parameters": {
+          "canvas_length": [
+            256,
+            256,
+            256,
+            "config.json canvas_length; runner diffusion_config",
+            "match"
+          ],
+          "max_denoising_steps": [
+            48,
+            48,
+            48,
+            "generation_config.json; runner diffusion_config",
+            "match"
+          ],
+          "confidence_threshold": [
+            0.005,
+            "native (generation_config)",
+            0.005,
+            "generation_config.json",
+            "match"
+          ],
+          "stability_threshold": [
+            1,
+            "native (generation_config)",
+            1,
+            "generation_config.json",
+            "match"
+          ],
+          "temperature_schedule": [
+            "t_max 0.8 -> t_min 0.4",
+            "native (generation_config); SamplingParams temperature=1.0 pass-through",
+            "native",
+            "generation_config.json; graphwalks runner.py L105",
+            "match"
+          ],
+          "sampler": [
+            "EntropyBoundSamplerConfig entropy_bound 0.1",
+            "native",
+            "native",
+            "generation_config.json",
+            "match"
+          ],
+          "eos_token_id": [
+            "[1, 106, 50] (generation_config); [1, 106] (config)",
+            "native",
+            "native",
+            "generation_config.json",
+            "match"
+          ],
+          "thinking": [
+            "model card: thinking via chat template",
+            "enable_thinking=True (GraphWalks, AIME26, HumanEval campaigns)",
+            "thinking ON for GW / AIME26 / HumanEval / LongBench-v2",
+            "graphwalks prepare.py L86",
+            "match"
+          ],
+          "context": [
+            "max_position_embeddings 262144",
+            "max_model_len 131072",
+            131072,
+            "config.json; native.py",
+            "match"
+          ],
+          "seed_policy": [
+            "-",
+            "per-request seed law int(sha256(seed|suite|id)[:4]) % 2^31 (Gate 0 external) vs dg_fresh|suite|id|seed (sealed controls)",
+            "one law for all arms: int(sha256('gate2|suite|id|seed')[:4]) % 2^31, seeds 1001/1002/1003",
+            "gate0_attempt004_report.py L377; diffusiongemma_fresh_methods attempt004 protocol.json",
+            "discrepancy_resolved"
+          ],
+          "kernel_pins": [
+            "-",
+            "FA4_LOCAL_FIX=1, FIX_51994=1 asserted by gate1_8_dg_runner (bind_runtime)",
+            "same, asserted in every DG worker receipt",
+            "experiments/gate1_8_dg_runner.py",
+            "match"
+          ],
+          "aime26_max_output_tokens": [
+            "-",
+            "8192 (sealed controls: fresh_methods attempt004 protocol cap) vs 32768 (Gate 0 B4 external cells)",
+            "32000 for every model and arm (dense, all-kept, sparse); SDAR context bound: 32000 + prompt (<= 400) + 32 <= 32768",
+            "gate0 final_report attempt004 summary B4; protocol.json cap 8192",
+            "discrepancy_resolved"
+          ]
+        },
+        "material_sampler_difference": false
+      }
+    }
+  },
+  "benchmarks": {
+    "ruler": {
+      "reference": "reference/RULER @ c3f5e3b4f87f97e048793bb510a3a6b19a46bf3a (scripts/data/synthetic/constants.py, scripts/eval/synthetic/constants.py)",
+      "tasks": 13,
+      "template": "official task templates with the answer prefix preserved in the user turn; chat template per model",
+      "max_new_tokens": {
+        "official": {
+          "niah_*": 128,
+          "vt": 30,
+          "cwe": 120,
+          "fwe": 50,
+          "qa_*": 32
+        },
+        "current_runner": {
+          "4K (LLaDA, SDAR)": "official per task",
+          "32K (LLaDA, SDAR exposed dev)": "128 for all tasks"
+        },
+        "gate2_lock": "official per task at 4K / 32K / 128K",
+        "status": "discrepancy_resolved"
+      },
+      "scorer": "string_match_all (niah, vt, cwe, fwe) / string_match_part (qa), equal-task average x 100 (official metrics; scorer hash 6740467c)",
+      "power": {
+        "RULER4K_97_vs_2B": {
+          "n_now": 130,
+          "paired_sd_pp": 29.1,
+          "n_for_pm2pp": 810,
+          "n_for_pm5pp": 129
+        },
+        "RULER4K_95_vs_2B": {
+          "n_now": 130,
+          "paired_sd_pp": 15.2,
+          "n_for_pm2pp": 221,
+          "n_for_pm5pp": 35
+        },
+        "RULER32K_95_vs_2B": {
+          "n_now": 26,
+          "paired_sd_pp": 6.0,
+          "n_for_pm2pp": 34,
+          "n_for_pm5pp": 5
+        },
+        "source": "Reviewer 2 section 4.4 (CI half-width, not 80% power; double for 80% power)"
+      }
+    },
+    "longbench_v2": {
+      "reference": "reference/LongBench @ 2e00731f8d0bff23dc4325161044d0ed8af94c1e (pred.py, result.py, prompts/0shot.txt); dataset THUDM/LongBench-v2 @ 2b48e494",
+      "template": "prompts/0shot.txt ($DOC$, $Q$, $C_A..D$); chat template per model; middle truncation to max_len",
+      "max_new_tokens": {
+        "official": "128 (0-shot), 1024 (CoT)",
+        "gate2_lock": "128 for non-thinking models; DG thinking: 0-shot answer extracted from the final channel with the native 32768 cap disclosed"
+      },
+      "temperature": "official pred.py 0.1; native decoding is fixed in this study (LLaDA / SDAR greedy, DG native) -> disclosed deviation",
+      "scorer": "regex 'The correct answer is (X)' exact match; overall / easy / hard / short / medium / long (result.py)",
+      "status": "documented_choice"
+    },
+    "aime26": {
+      "reference": "math-ai/aime26 (30 problems, aime2026.jsonl); NeMo-Skills @ bcf059af nemo_skills/dataset/aime26 (METRICS_TYPE math, prompt generic/math)",
+      "max_new_tokens": {
+        "current": "8192 (DG sealed controls) / 32768 (DG Gate 0 external)",
+        "gate2_lock": 32000
+      },
+      "seeds": "3 fresh seeds (1001, 1002, 1003) disjoint from 42/43/44; 30 x 3 = 90 rows per model",
+      "scorer": "NeMo-Skills math verifier (symbolic equivalence on the boxed final answer)",
+      "status": "discrepancy_resolved"
+    },
+    "humaneval": {
+      "reference": "openai_humaneval @ 6d43fb980f9fee3c892a914eda09951f772ad10d; scripts/v27_humaneval.py (official check_program, isolated sandbox, first output pass@1)",
+      "max_new_tokens": {
+        "llada": 1024,
+        "sdar": 1024,
+        "dg": "32768 (thinking)"
+      },
+      "n": 164,
+      "status": "match"
+    },
+    "graphwalks": {
+      "reference": "openai/graphwalks; NeMo-Skills nemo_skills/dataset/graphwalks (prompt_format openai, eval_type graphwalks); official last-line extractor + set F1",
+      "max_new_tokens": 32768,
+      "thinking": true,
+      "windows_tokens": {
+        "45k": [
+          40000,
+          56000
+        ],
+        "90k": [
+          76000,
+          98304
+        ]
+      },
+      "power": {
+        "GW45K_B64_vs_dense": {
+          "n_now": 15,
+          "paired_sd_pp": 52.4,
+          "n_for_pm5pp": 421
+        },
+        "conclusion": "GW-45K n=31 and GW-90K n=26 are secondary / stress endpoints only (Reviewer 2 section 4.4)"
+      },
+      "status": "match"
+    }
+  },
+  "method": "geo:2:disc=fast (R1-Geo + fast_lse discovery, refresh r=4, FoldedSparse FA4 consumer, exact BOS fold; Global_Supervisor/R1_GEO_FAST_LSE_METHOD_SPEC.md)",
+  "arms": {
+    "in_house": [
+      "geo:2:disc=fast",
+      "dense (native / FULL fix51994 for DG)",
+      "allkept_fa4",
+      "em:1",
+      "em:2"
+    ],
+    "faithful_sota": [
+      "sota:sparse_d",
+      "sota:blasst",
+      "sota:flashblock_sparsed",
+      "sota:mage",
+      "sota:step_dllm",
+      "sota:risa"
+    ],
+    "optional_sota": [
+      "sota:duet (prefix-KV part only)",
+      "sota:losa",
+      "sota:flashblock"
+    ],
+    "sota_note": "algorithmic emulations over one exact consumer: accuracy and physical reads, not kernel speed; BLASST physical skip is 0 (all K read), softmax/PV skip reported separately",
+    "blasst_calibration": "Algorithm 2 on the exposed-dev panel of the same model / operating point, frozen before the reserve is opened; lambda <= 1 caps BLASST's PV skip (91.5 % LLaDA 4K, 92.7 % SDAR 32K on the dense calibration trajectories)",
+    "operating_point_matching": {
+      "finding": "Stage 2: at the same nominal budget the selecting SOTAs mostly skip far less physical work than geo (RULER 27-87 % vs 95-97 %; DG B=64 10-91 % vs 91-92 %), because dense first / anchor / seed calls and full canvas reads count as 0 % skip; nominal-budget matching is not physical-work matching",
+      "rule": "report both (a) matched nominal budget (as here) and (b) matched physical skip: each SOTA's budget knob is calibrated on exposed dev to geo's measured physical skip where reachable (methods whose dense-call fraction caps their skip below geo's are reported at their maximum reachable skip, flagged), frozen before any reserve is opened; primary SOTA comparisons use (b) together with the accuracy-skip frontier"
+    }
+  },
+  "dual_regime_operating_points": {
+    "A_lossless": [
+      {
+        "model": "llada",
+        "cell": "RULER 32K",
+        "target_skip": 0.95
+      },
+      {
+        "model": "sdar",
+        "cell": "RULER 32K",
+        "target_skip": 0.95
+      },
+      {
+        "model": "llada/sdar",
+        "cell": "RULER 4K",
+        "target_skip": 0.95
+      },
+      {
+        "model": "llada/dg",
+        "cell": "HumanEval",
+        "target_skip": 0.5,
+        "note": "previously examined"
+      }
+    ],
+    "B_stress": [
+      {
+        "model": "llada/sdar",
+        "cell": "RULER 4K",
+        "target_skip": 0.9805
+      },
+      {
+        "model": "dg",
+        "cell": "GraphWalks 45K / 90K",
+        "budget": "B=64 optional KV64 tiles"
+      }
+    ]
+  },
+  "cohorts": {
+    "primary": {
+      "ruler_fresh": {
+        "generator": "reference/RULER official synthetic generators, 13 tasks, per-model chat template, official per-task caps",
+        "seed": 20261215,
+        "n": {
+          "4K": 260,
+          "32K": 130
+        },
+        "models": [
+          "llada",
+          "sdar"
+        ],
+        "note": "no unseen RULER split exists on disk; generate after freeze, verify 0 overlap (input SHA-256) with every exposed cohort"
+      }
+    },
+    "secondary": {
+      "ruler128k_fresh": {
+        "seed": 20261215,
+        "n": 65,
+        "models": [
+          "llada",
+          "sdar"
+        ]
+      },
+      "graphwalks": {
+        "gw45k_parents_reserve": 31,
+        "gw90k_bfs_reserve": 26,
+        "model": "dg",
+        "note": "GW-45K BFS reserve (31) was exposed by the 2026-11-23 sweep and is excluded; parents task differs from BFS dev15"
+      },
+      "sdar_longbench_v2": {
+        "n": 503,
+        "note": "never examined by SDAR"
+      }
+    },
+    "previously_examined_stress": {
+      "aime26": {
+        "n": 30,
+        "seeds": [
+          1001,
+          1002,
+          1003
+        ],
+        "max_new_tokens": 32000,
+        "seed_law": "gate2|suite|id|seed",
+        "note": "all 30 exposed in Gate 0"
+      },
+      "longbench_v2": {
+        "dg": 503,
+        "llada": 395,
+        "note": "exposed; report separately as previously examined"
+      },
+      "humaneval": {
+        "n": 164,
+        "note": "exposed dev for all models"
+      }
+    }
+  },
+  "statistics": {
+    "primary_family": "RULER 4K and 32K per model, geo vs dense / EM@2B / best SOTA",
+    "multiplicity": "Holm over the primary family",
+    "ci": "item-paired bootstrap, 10,000 draws",
+    "noninferiority": "pre-register a margin per endpoint before unblinding (nonsignificance does not establish noninferiority)",
+    "power": "Stage 0: RULER4K-97 n=810 for +/-2 pp (129 for +/-5 pp); RULER4K-95 n=221 for +/-2 pp; RULER32K-95 n=34 for +/-2 pp; GW-45K n=421 for +/-5 pp (secondary only)"
+  },
+  "gpu_hour_estimate": {
+    "per_model": {
+      "llada": {
+        "ruler4k_n260": 3.3107118868237038,
+        "ruler32k_n130": 5.315798366146111,
+        "ruler128k_n65": 10.631596732292222
+      },
+      "sdar": {
+        "ruler4k_n260": 3.3107118868237038,
+        "ruler32k_n130": 5.2694452764888275,
+        "ruler128k_n65": 10.538890552977655
+      },
+      "dg": {
+        "gw45k_parents_n31": 15.085106330885518,
+        "gw90k_bfs_n26": 25.30404932922732
+      }
+    },
+    "total": 78.76631036166506,
+    "basis": {
+      "measured_mean_item_seconds": {
+        "llada_ruler4k": 2.865039132828205,
+        "llada_ruler32k": 9.200420249099038,
+        "sdar_ruler32k": 9.120193747769125,
+        "dg_gw45k": 109.48867498223359
+      },
+      "formula": "items x mean instrumented item seconds x (arms + clean replays of the 5 in-house arms); 128K = 4 x 32K per item; GW-90K = 2 x GW-45K per item; DG per-item seconds = mean over the arms of the n = 5 GW-45K cell (geo, sota:allkept_exact, sota:risa), not the n = 1 smoke cell",
+      "caveat": "exposed-dev Stage 2 timing (audit passes, SOTA emulations in PyTorch); an estimate, not a budget"
+    }
+  },
+  "runtime": {
+    "lease": "one persistent H100 lease, one compute worker at a time, MPS-bound controls",
+    "dg_runtime": "vLLM FULL decode with the exact mask fix (#51994), FA4_LOCAL_FIX=1",
+    "native_decoding": "fixed: official samplers / stopping per official_config_matrix.json"
+  }
+}

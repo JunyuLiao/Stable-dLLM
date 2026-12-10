@@ -1,0 +1,324 @@
+{
+  "frozen_kernels": {
+    "experiments/gate1_11_kernels.py": "e4fdf1e8e2c10324f4066791a68ccf9e01fb495ac0ff12f1ff768e30b5f2e668",
+    "experiments/gate1_13_kernels.py": "146f175093389c1414be5d37347a3ed98a8ebd98521fac789813fea28a52593c"
+  },
+  "frozen_kernels_match": true,
+  "reproducibility": {
+    "comparisons": [
+      {
+        "comparison": "llada_ruler4k_97 geo vs Gate 1.13",
+        "items": 130,
+        "identical_outputs": 130,
+        "score_now": 71.7948717948718,
+        "score_then": 71.7948717948718,
+        "earlier": "results/gate1_13_principled_alloc_fast_lse_20261208/stage2_screen/attempt001/w1_llada_ruler4k_97/geo_2_disc-fast/audit.jsonl"
+      },
+      {
+        "comparison": "llada_ruler32k_95 geo vs Gate 1.13",
+        "items": 26,
+        "identical_outputs": 26,
+        "score_now": 89.1025641025641,
+        "score_then": 89.1025641025641,
+        "earlier": "results/gate1_13_principled_alloc_fast_lse_20261208/stage2_screen/attempt001/w2_llada_ruler32k_95/geo_2_disc-fast/audit.jsonl"
+      },
+      {
+        "comparison": "sdar_ruler32k_95 geo vs Gate 1.14",
+        "items": 26,
+        "identical_outputs": 18,
+        "score_now": 65.25641025641026,
+        "score_then": 61.666666666666664,
+        "earlier": "results/gate1_14_model3_sdar_onboard_20261209/stage3_method_verify/attempt001/ruler32k_95/geo_2_disc-fast/records.jsonl"
+      },
+      {
+        "comparison": "sdar_ruler32k_95 em:1 vs Gate 1.14",
+        "items": 26,
+        "identical_outputs": 19,
+        "score_now": 60.0,
+        "score_then": 59.67948717948718,
+        "earlier": "results/gate1_14_model3_sdar_onboard_20261209/stage3_method_verify/attempt001/ruler32k_95/em_1/records.jsonl"
+      },
+      {
+        "comparison": "sdar_ruler32k_95 em:2 vs Gate 1.14",
+        "items": 26,
+        "identical_outputs": 18,
+        "score_now": 64.67948717948718,
+        "score_then": 60.25641025641026,
+        "earlier": "results/gate1_14_model3_sdar_onboard_20261209/stage3_method_verify/attempt001/ruler32k_95/em_2/records.jsonl"
+      },
+      {
+        "comparison": "sdar_ruler32k_95 allkept_fa4 vs Gate 1.14",
+        "items": 26,
+        "identical_outputs": 26,
+        "score_now": 60.96153846153846,
+        "score_then": 60.96153846153846,
+        "earlier": "results/gate1_14_model3_sdar_onboard_20261209/stage2_dense_sanity/attempt001/ruler32k_dense/allkept_fa4/records.jsonl"
+      },
+      {
+        "comparison": "sdar_ruler32k_95 geo vs the geo rerun in sdar_ruler32k_95_blasst (same session)",
+        "items": 26,
+        "identical_outputs": 18,
+        "score_now": 65.25641025641026,
+        "score_then": 62.24358974358974,
+        "earlier": "results/gate1_15_protocol_sota_audit_20261209/stage2_exposed_sanity/attempt001/sdar_ruler32k_95_blasst/geo_2_disc-fast/records.jsonl"
+      }
+    ],
+    "note": "LLaDA in-house arms reproduce earlier gates bit-for-bit. SDAR dense / all-kept reproduces, but the SDAR in-house sparse selection path does not, so its exposed-dev accuracy has cross-session variance; within-session paired comparisons are unaffected"
+  },
+  "global_supervisor": {
+    "files": 31,
+    "sha256": {
+      "Global_Supervisor/BESA_PROPOSAL_DRAFT.md": "e14dc2a98bed4d5f64507355df725f29c00750ca945a1f51af0a93228de53e36",
+      "Global_Supervisor/DECISION_LOG.md": "15eb4ed4309499da9742d9f4ac65305c59cadbd647a6d9913ba76505678a7f37",
+      "Global_Supervisor/GATE0_5_VALIDATION_HANDOFF.md": "9388b087c3cc719f618c43dceebd6c47ea7c161e980cc9d870bbf226a0b5d06c",
+      "Global_Supervisor/GATE0_ATTEMPT003_DIRECTIVE.md": "8cb8d0b1c7f3a914111699dc5984979d7ecf95297b95936b10b3866d0154b57e",
+      "Global_Supervisor/GATE0_CONTINUATION.md": "b43c532fa85d6da408ac1fa099964be5926df1ffdea52b04e939c193b340cf8c",
+      "Global_Supervisor/GATE0_DEFECT_REPORT.md": "cb302dc23812f1b941bf08be3fbaff80e958ebd6dd5dc11adb5ea0b19c55c776",
+      "Global_Supervisor/GATE0_HANDOFF.md": "1b6fbd93773f9857b5e082ebbb1c2183c33e01a73fc417e2b87b87325164c75c",
+      "Global_Supervisor/GATE0_OPTION_B_HANDOFF.md": "f918a16ec6d46ba35cb37f292e318a30487a70709d340a2d0c3a3181c17ef25a",
+      "Global_Supervisor/GATE1_10_FINAL_PREGATE2_HANDOFF.md": "79590e0b0f99ec82db347f9829a05a0048026fd66385e15a728b5ac16ecc08f0",
+      "Global_Supervisor/GATE1_11B_F1_LSE_HANDOFF.md": "2615e45eeeb37e3bcbe7172d070a1678dfa2642fcfce75b4a06255003ec4309f",
+      "Global_Supervisor/GATE1_11_FINALIZE_HANDOFF.md": "b108659f675b67077c59bcadd67be9a80cf2ce4130c435c27208c2a785e73740",
+      "Global_Supervisor/GATE1_12_OVERNIGHT_L2MR_HANDOFF.md": "7e63eb83ec87adb57b92ae6c43ce18db5a86c0431a79d1189fd32d86a66dac06",
+      "Global_Supervisor/GATE1_13_PRINCIPLED_ALLOC_FAST_LSE_HANDOFF.md": "69ca54ede7bc3f1d00575067d20eb33effc4ae5d52a2fc41f10f922d243cc173",
+      "Global_Supervisor/GATE1_14_MODEL3_ONBOARD_HANDOFF.md": "350cbc529420c51fa25b82beb508c8a92e0a64ee00502efb8019ef6c80df2bb9",
+      "Global_Supervisor/GATE1_15_PROTOCOL_SOTA_AUDIT_HANDOFF.md": "4163bef532dab148fbf612c9466f96b5ed9bafa01e02ea005c7815fd21c4780c",
+      "Global_Supervisor/GATE1_5B_VALIDATION_HANDOFF.md": "48c89b9b14a10136d7ff84a70bb8031bed21e02498cd2611388fcdb651ebd5b8",
+      "Global_Supervisor/GATE1_5_DIAGNOSTIC_HANDOFF.md": "6af4105445b43fdff33697ae06ab627eb1486c7eeee062486eec76110965db9b",
+      "Global_Supervisor/GATE1_6B_FREEZE_HANDOFF.md": "91601a10d5897a642169051fa1ed96a8f7976a9a6a2e20b79e85322b38f45f21",
+      "Global_Supervisor/GATE1_6_OVERNIGHT_HANDOFF.md": "0cb81bf727e6eae611716f9999df211dd7f9f748fd905885777b86918ca5fe1c",
+      "Global_Supervisor/GATE1_7_HANDOFF.md": "ded2376cbf2020182e2c123728630c5263a2e96fd80cd8c37e17d1347390ba16",
+      "Global_Supervisor/GATE1_8_HANDOFF.md": "a141ec296645f58e5c3bb678b50cb56bb556141a530355b6879161aff9059df0",
+      "Global_Supervisor/GATE1_9_OVERNIGHT_HANDOFF.md": "fee511fd3a02a3d18c421166a52e839005f6da933779f3bd52b6dd3382d349ac",
+      "Global_Supervisor/GATE1_CONTINUATION.md": "e5b977e1a5ea158c8577c02dd0448bcba462f90c1a34b4ae12209bd37b3477e7",
+      "Global_Supervisor/GATE1_HANDOFF.md": "42f0291a6bc287ee17456246800ba53d919dabb0c6b736c39c20698a7cd48a86",
+      "Global_Supervisor/LITERATURE_REVIEW.md": "d2c6a6e04874acf3cf33467932bcfb15842c4a44e69d2cc64d8785b64e28294d",
+      "Global_Supervisor/PROJECT_STATE_SYNTHESIS.md": "841fcf2289f6d7c0e36642551859021540f79bfcf8daaecee3246a69b32aebaf",
+      "Global_Supervisor/R1_GEO_FAST_LSE_METHOD_SPEC.md": "6655fa1afbce6fe51e351f86c30302d5690c95f944998b3ca9d1397db2c5aa67",
+      "Global_Supervisor/README.md": "83a9f47239268983427cc86f97a94302673c644dcf204842a46f8ca3ec63c5a0",
+      "Global_Supervisor/RESEARCH_PLAN.md": "2b9e10c70b125dc2573fa3acffac19eef1f9dc58cc35f31bddf57c7e2aae72eb",
+      "Global_Supervisor/REVIEW_HANDOFF_WAVE_JTC.md": "f2107c744f53c2f7b987478689030b02fa8255f9ff12dfdb70fa3c73db63849e",
+      "Global_Supervisor/WAVE_JTC_METHOD_SPEC.md": "0606d20384427f20f6b5370e33ebcd4a600e2fcaafaa6ceb45e2da18fc1f4069"
+    },
+    "newest_mtime_utc": "2026-12-09T23:39:48.811513+00:00",
+    "newest_file": "Global_Supervisor/README.md",
+    "study_start_utc": "2026-12-10T01:18:28.413402+00:00",
+    "untouched_since_study_start": true,
+    "git_status_porcelain": [
+      " M Global_Supervisor/DECISION_LOG.md",
+      " M Global_Supervisor/README.md",
+      "?? Global_Supervisor/GATE1_15_PROTOCOL_SOTA_AUDIT_HANDOFF.md"
+    ],
+    "note": "git status shows the working-tree state the session started with (pre-existing local edits and the untracked handoff); no Gate 1.15 tool wrote under Global_Supervisor/"
+  },
+  "historical": {
+    "result_dirs": 15,
+    "code_files": 106,
+    "newest_result_mtime_utc": "2026-12-09T23:02:29.174888+00:00",
+    "newest_result_file": "results/gate1_14_model3_sdar_onboard_20261209/final_report/attempt002",
+    "newest_code_mtime_utc": "2026-12-09T22:59:47.443138+00:00",
+    "newest_code_file": "experiments/gate1_14_report.py",
+    "results_untouched": true,
+    "code_untouched": true
+  },
+  "sdar_model": {
+    "path": "results/gate1_14_model3_sdar_onboard_20261209/private/models/sdar_8b_chat_b32",
+    "files": 55,
+    "bytes": 16393124022,
+    "config_sha256": "41cd57f096e860c654353d7aa6f4e19285159879e30d0bb984c3434d803e2f74",
+    "newest_mtime_utc": "2026-12-09T19:49:48.644403+00:00",
+    "untouched": true
+  },
+  "sealed": {
+    "stage2_inputs": {
+      "llada_ruler32k_95": {
+        "panel": "ruler32k",
+        "target": 95,
+        "input_sha256": "635d3b72abed41bf0e7e15a628be4a1e1cff731cf0bdf6d9d2990cc91d61a14c",
+        "requests": 26
+      },
+      "llada_ruler4k_97": {
+        "panel": "ruler4k",
+        "target": 97,
+        "input_sha256": "41407cbbc5f57ea7d4d16ed5cbb1bb33e3ad92b0c8371d26ce2831e5f8ed08c6",
+        "requests": 130
+      },
+      "sdar_ruler32k_95": {
+        "panel": "ruler32k",
+        "target": 95,
+        "input_sha256": "2f19840da9058db02f7803e6d09448df5f204dfcb0b916a4bdf572cdd90421f0",
+        "requests": 26
+      },
+      "sdar_ruler32k_95_blasst": {
+        "panel": "ruler32k",
+        "target": 95,
+        "input_sha256": "2f19840da9058db02f7803e6d09448df5f204dfcb0b916a4bdf572cdd90421f0",
+        "requests": 26
+      },
+      "dg_gw45k_b64_attempt002": {
+        "protocol_ids_commitment": "4477502f6dada8892eb8968245e9bb9e83429d66e0c1cee0460f84fe66a006e2",
+        "n": 5,
+        "split": "evaluation",
+        "arm": "geo:2:disc=fast"
+      },
+      "dg_gw45k_b64_attempt003": {
+        "protocol_ids_commitment": "4477502f6dada8892eb8968245e9bb9e83429d66e0c1cee0460f84fe66a006e2",
+        "n": 5,
+        "split": "evaluation",
+        "arm": "sota:allkept_exact"
+      },
+      "dg_gw45k_b64_attempt004": {
+        "protocol_ids_commitment": "aff68832ee8cd661892d4c0b9c914e8bc3e1c0449c34a6abe17bc1c2f1419cd1",
+        "n": 1,
+        "split": "evaluation",
+        "arm": "sota:blasst"
+      }
+    },
+    "gw_reserve_zero_overlap_with_dev15": true,
+    "stage0_reads": "metadata only (paths, counts, length statistics, SHA-256, id commitments); no prompt text, gold or token IDs stored or printed",
+    "runner_guard": "gate1_15_common.sealed_guard refuses any panel / output / arm naming a reserve marker ['unseen', 'longbench', 'aime26', 'aime_26', 'graphwalks90k', 'gw90k', 'confirm', 'reserve']; workers accept only the four exposed-dev panels",
+    "reserve_name_mentions_in_code": {
+      "experiments/gate1_15_common.py": [
+        "longbench",
+        "aime26",
+        "graphwalks90k",
+        "gw90k",
+        "unseen",
+        "reserve"
+      ],
+      "experiments/gate1_15_dg_runner.py": [
+        "longbench"
+      ],
+      "experiments/gate1_15_final.py": [
+        "longbench",
+        "aime26",
+        "graphwalks90k",
+        "gw90k",
+        "unseen",
+        "reserve"
+      ],
+      "experiments/gate1_15_inventory.py": [
+        "longbench",
+        "aime26",
+        "gw90k",
+        "unseen",
+        "reserve"
+      ]
+    },
+    "reserve_name_mentions_note": "mentions are the refusal list (gate1_15_common), the Stage 0 metadata inventory and this audit; no Stage 2 worker reads a reserve file",
+    "passed": true
+  },
+  "timing": {
+    "timed_replays": 0,
+    "timed_captures_compiles": 0,
+    "dg_audit_inside_request": {
+      "captures": 0,
+      "compiles": 4
+    },
+    "mode": "screen / audit only (no clean timing replays); S and W are instrumented audit-pass times",
+    "passed": true
+  },
+  "one_worker": {
+    "steps": [
+      {
+        "step": "sdar_ruler32k_95",
+        "start_lease_h": 1.1641,
+        "end_lease_h": null,
+        "returncode": null
+      },
+      {
+        "step": "sdar_ruler32k_95_blasst",
+        "start_lease_h": 1.6729,
+        "end_lease_h": 1.7653,
+        "returncode": 0
+      },
+      {
+        "step": "dg_gw45k_b64",
+        "start_lease_h": 1.7653,
+        "end_lease_h": 1.7686,
+        "returncode": 1
+      },
+      {
+        "step": "llada_ruler32k_95",
+        "start_lease_h": 1.7686,
+        "end_lease_h": 2.3072,
+        "returncode": 0
+      },
+      {
+        "step": "dg_gw45k_b64_attempt002",
+        "start_lease_h": 2.3109,
+        "end_lease_h": 2.4276,
+        "returncode": 1
+      },
+      {
+        "step": "dg_gw45k_b64_attempt003",
+        "start_lease_h": 2.5435,
+        "end_lease_h": 3.0493,
+        "returncode": 1
+      },
+      {
+        "step": "dg_gw45k_b64_attempt004",
+        "start_lease_h": 3.0516,
+        "end_lease_h": 3.3517,
+        "returncode": 0
+      }
+    ],
+    "replacements": [
+      {
+        "event": "queue_driver_replaced",
+        "reason": "reordered steps to fit the 3.5 h cutoff (SDAR, SDAR BLASST, DG, LLaDA 32K); old driver was only waiting (no step started)",
+        "old_pid": 3649113
+      },
+      {
+        "event": "queue_driver_replaced",
+        "reason": "re-planned to fit the 3.5 h cutoff after measuring SDAR item times: SDAR BLASST, DG (stop 2.55 h), LLaDA 32K SOTA arms only (geo / controls = matched Gate 1.13 runs, bit-identical 4K-97 reproduction). The running SDAR worker (exec pid 3672427) is untouched; the new driver waits for it.",
+        "old_pid": 3652727
+      },
+      {
+        "event": "queue_driver_replaced",
+        "reason": "LLaDA 32K screen-mode arms take ~240 s (Gate 1.13 audit-only), so geo is run same-session as the first LLaDA 32K arm; no step had started under the replaced driver",
+        "old_pid": 3675132
+      },
+      {
+        "event": "queue_driver_replaced",
+        "reason": "SDAR measured ~81 s/item; DG stop raised to 2.7 h and LLaDA 32K admission to 2.95 h so both fit under the 3.5 h cutoff; no step had started under the replaced driver",
+        "old_pid": 3675539
+      }
+    ],
+    "steps_without_end_event": {
+      "sdar_ruler32k_95": {
+        "note": "started by a queue driver that was replaced while the worker ran (the worker was not signalled); completion is evidenced by its per-arm final_complete.json and by the last artifact preceding the next step's start (the successor driver waited on its PID)",
+        "arms_complete": [
+          "allkept_fa4",
+          "em_1",
+          "em_2",
+          "geo_2_disc-fast",
+          "sota_allkept_exact",
+          "sota_duet",
+          "sota_flashblock",
+          "sota_flashblock_sparsed",
+          "sota_losa",
+          "sota_mage",
+          "sota_risa",
+          "sota_sparse_d",
+          "sota_step_dllm"
+        ],
+        "last_artifact_utc": "2026-12-10T03:08:19.661259+00:00",
+        "next_step_start_utc": "2026-12-10T03:08:28.970686+00:00"
+      }
+    },
+    "rule": "LLaDA 4K ran first (direct exec); each queue driver waited for the running worker's PID before starting the next step synchronously through gpu_reservation exec, so at most one compute worker ran at a time; drivers were replaced only while waiting or while a worker ran under the previous driver; the only signal to a worker was one identity-verified graceful SIGINT (dg_gw45k_b64_attempt003, see graceful_stops), never SIGKILL",
+    "graceful_stops": [
+      {
+        "event": "graceful_stop",
+        "step": "dg_gw45k_b64_attempt003",
+        "pid": 3710729,
+        "process_start": "Thu Dec 10 04:00:42 2026",
+        "signal": "SIGINT",
+        "utc": "2026-12-10T04:31:02.888546041Z",
+        "reason": "sota:allkept_exact and sota:risa arms complete (n=5, final_complete); the remaining five arms at n=5 would start a request past 3.4 h whose length (up to ~10 min on gw-640) could overrun the strict 3.5 h worker cutoff, and the runner checks its cutoff only between requests; SIGINT raises KeyboardInterrupt for a clean Python unwind (finally writes the BLASST calibration); no SIGKILL; the remaining arms run as attempt004 on n=1 (gw-639)"
+      }
+    ]
+  },
+  "passed": true
+}
