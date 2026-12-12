@@ -1,0 +1,40 @@
+{
+  "command": "sudo -n nvidia-smi -i <uuid> -rgc",
+  "expected_range_mhz": [
+    345,
+    1980
+  ],
+  "idle_sm_mhz_samples_10s": [
+    1980,
+    1980,
+    1980,
+    1980,
+    1980,
+    1980,
+    1980,
+    1980,
+    1980,
+    1980,
+    1980,
+    1980,
+    1980,
+    1980,
+    1980,
+    1980,
+    1980,
+    1980,
+    1980,
+    1980
+  ],
+  "locked_mhz_during_timing": 1755,
+  "max_sm_mhz": 1980,
+  "returncode": 0,
+  "stderr": "",
+  "stdout": "All done.",
+  "supported_graphics_mhz_range": [
+    345,
+    1980
+  ],
+  "utc": "2026-12-12T07:58:56.244260+00:00",
+  "verified": true
+}

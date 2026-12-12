@@ -5548,3 +5548,39 @@ release was verified after orphaned MPS cleanup, 28 minutes after the
   runaway rate as a pre-screen ahead of LLaDA-only waves.
 
 [Final report](../results/gate1_13_principled_alloc_fast_lse_20261208/final_report/attempt001/summary.md)
+
+## 2026-12-12 — Close Gate 3 (final E2E serving, D-058) as mechanical NO-GO: C2 fails; C1, C3, C4, C5 pass
+
+- **Scope.** Pure systems work on the frozen `Primal R1-Geo(B) + fast_lse` + `FoldLists / FoldedSparse`, with no
+  algorithmic change.
+  - Exposed cohorts only; 1.857 GPU-h under one lease at 1755 MHz locked SM clocks.
+  - Local commits `31d1e8e33`, `d3c12c23a` (Stage 0) and `7205e9ac4` (code); none pushed.
+- **Kernels are adopted only when bitwise.**
+  - fast_lse launch rows are adopted per (kv, length bin) only if bitwise equal to the frozen launch and faster.
+  - The radix / binary-search selector commits replace the frozen sort only where they are bitwise and faster with
+    CI hi < 1; elsewhere the frozen path is dispatched.
+  - Selector parity: 0 mismatches over 1044 synthetic cases and 3328 in-situ calls.
+- **DiffusionGemma: ResidentPagedFA4 is adopted as the sparse DG consumer.**
+  - A single FA4 launch addresses both KV groups through an `as_strided` page alias; it is bitwise equal to the
+    grouped launch (397 to 237 µs at 45K).
+  - Static buffers, a pooled FA4 partial workspace, a resident page builder and a fused BOS fold give 0 held
+    allocations.
+  - It is bitwise equal to legacy on 420 synthetic and 2580 live calls, and the live Primal B=64 trajectories replay
+    Gate 1.13 exactly.
+- **Decision: DG Tier 2 (PIECEWISE).** The pinned V2 runner blocks FULL graphs for the sparse arms: the Python hook
+  is bypassed on replay, graph dispatch precedes the phase, FA4 splits are baked in at capture, and refresh needs the
+  policy. The +20 % PIECEWISE S/N overhead is reported, not hidden.
+  - Consequence: C2 live S/N fails against dense FULL at GW-45K (1.19×) and against EM@2B at GW-90K (1.02× / 1.18×).
+  - The W "wins" come from fewer calls (N 0.39-0.44×) and are not counted as speed.
+- **SDAR and LLaDA pass at the full-stack amortized step.** The headline is that the Gate 3 kernels close SDAR
+  1×32K vs EM@2B (0.987, CI hi 0.991). LLaDA 1×32K still loses to EM@2B (1.024×); C4 does not require that cell.
+- **Negative / diagnostic results.**
+  - The broadcast commit was slower than the frozen sort.
+  - Coarse fast_lse bins were not adoptable.
+  - Larger FA4 split counts for DG (s4 / s8) are not bitwise and were not adopted.
+  - FA4 varlen at D=128 / 32 query rows is 1.1-4.9× slower than per-length-group SplitDenseFused, so the ragged dense
+    baseline is SplitDenseFused.
+  - The Gate 1.16 SDAR screen leaf recorded only 20 of 36 layers; Gate 3 uses the Gate 1.17 leaves.
+
+Sources: `results/gate3_final_e2e_serving_20261212/final_report/attempt001/` (`go_no_go.json`, `summary.md`,
+`exploration_log.md`, `receipt.json`, `final_complete.json`).

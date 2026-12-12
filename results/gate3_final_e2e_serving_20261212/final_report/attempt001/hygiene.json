@@ -1,0 +1,245 @@
+{
+  "e2e_hygiene": {
+    "llada": {
+      "native": {
+        "batch": 8,
+        "clocks_after": {
+          "mem_mhz": 2619.0,
+          "power_w": 504.3,
+          "sm_mhz": 1755.0,
+          "temp_c": 60.0,
+          "throttle": "0x0000000000000000"
+        },
+        "clocks_before": {
+          "mem_mhz": 2619.0,
+          "power_w": 134.42,
+          "sm_mhz": 1755.0,
+          "temp_c": 43.0,
+          "throttle": "0x0000000000000000"
+        },
+        "dup_vs_primal_rel": -0.0015967428941332537,
+        "l2_flush": false,
+        "length": 32768,
+        "m0": 511,
+        "max_abs_rel_variation": 0.04617145746221339,
+        "max_kept_optional": {
+          "primal": 25,
+          "primal_dup": 25,
+          "skewed": 128
+        },
+        "mean_kept_optional": {
+          "primal": 25.0,
+          "primal_dup": 25.0,
+          "skewed": 19.272266387939453
+        },
+        "median_us": {
+          "attn_dense": 3908.582305908203,
+          "attn_primal": 998.2720375061035,
+          "attn_primal_dup": 997.6991653442383,
+          "attn_skewed": 1584.2880249023438,
+          "step_dense": 15629.478454589844,
+          "step_primal": 13259.698486328125,
+          "step_primal_dup": 13242.997741699219,
+          "step_skewed": 13529.216003417969
+        },
+        "passes_0p5pct": false,
+        "pinned_routing": null,
+        "primal_budget": 25,
+        "repeats": 10,
+        "residual_rel_vs_dense": {
+          "dense": 0.0,
+          "primal": 0.04617145746221339,
+          "primal_dup": 0.04457471456808014,
+          "skewed": 0.01913963697531133
+        },
+        "residual_us": {
+          "dense": 11720.495986938477,
+          "primal": 12261.64836883545,
+          "primal_dup": 12242.933750152588,
+          "skewed": 11944.822025299072
+        },
+        "rounds": 21,
+        "routing": "native",
+        "splits": {
+          "dense": 4,
+          "primal": 2,
+          "primal_dup": 2,
+          "skewed": 2
+        },
+        "tiles": 512,
+        "untimed_counters": {
+          "capture": 10,
+          "cute": 2,
+          "triton": 14
+        },
+        "warmup_rounds": 2
+      },
+      "pinned": {
+        "batch": 8,
+        "clocks_after": {
+          "mem_mhz": 2619.0,
+          "power_w": 538.8,
+          "sm_mhz": 1755.0,
+          "temp_c": 63.0,
+          "throttle": "0x0000000000000000"
+        },
+        "clocks_before": {
+          "mem_mhz": 2619.0,
+          "power_w": 239.22,
+          "sm_mhz": 1755.0,
+          "temp_c": 51.0,
+          "throttle": "0x0000000000000000"
+        },
+        "dup_vs_primal_rel": -4.638240782001022e-05,
+        "l2_flush": false,
+        "length": 32768,
+        "m0": 511,
+        "max_abs_rel_variation": 0.0003247444535022494,
+        "max_kept_optional": {
+          "primal": 25,
+          "primal_dup": 25,
+          "skewed": 128
+        },
+        "mean_kept_optional": {
+          "primal": 25.0,
+          "primal_dup": 25.0,
+          "skewed": 19.272266387939453
+        },
+        "median_us": {
+          "attn_dense": 3910.163116455078,
+          "attn_primal": 998.140811920166,
+          "attn_primal_dup": 997.8591918945312,
+          "attn_skewed": 1584.870433807373,
+          "step_dense": 13785.440063476562,
+          "step_primal": 10872.847747802734,
+          "step_primal_dup": 10870.630645751953,
+          "step_skewed": 11464.02587890625
+        },
+        "passes_0p5pct": true,
+        "pinned_routing": {
+          "layers": 19,
+          "source": "eager dense pass of the same inputs"
+        },
+        "primal_budget": 25,
+        "repeats": 10,
+        "residual_rel_vs_dense": {
+          "dense": 0.0,
+          "primal": -0.00017715704173601655,
+          "primal_dup": -0.0002235394495560268,
+          "skewed": 0.0003247444535022494
+        },
+        "residual_us": {
+          "dense": 9875.506591796875,
+          "primal": 9873.757076263428,
+          "primal_dup": 9873.299026489258,
+          "skewed": 9878.713607788086
+        },
+        "rounds": 21,
+        "routing": "pinned",
+        "splits": {
+          "dense": 4,
+          "primal": 2,
+          "primal_dup": 2,
+          "skewed": 2
+        },
+        "tiles": 512,
+        "untimed_counters": {
+          "capture": 18,
+          "cute": 2,
+          "triton": 14
+        },
+        "warmup_rounds": 2
+      }
+    },
+    "sdar": {
+      "native": {
+        "batch": 8,
+        "clocks_after": {
+          "mem_mhz": 2619.0,
+          "power_w": 675.32,
+          "sm_mhz": 1635.0,
+          "temp_c": 68.0,
+          "throttle": "0x0000000000000004"
+        },
+        "clocks_before": {
+          "mem_mhz": 2619.0,
+          "power_w": 154.82,
+          "sm_mhz": 1755.0,
+          "temp_c": 42.0,
+          "throttle": "0x0000000000000000"
+        },
+        "dup_vs_primal_rel": 0.005544703216392901,
+        "l2_flush": false,
+        "length": 32768,
+        "m0": 511,
+        "max_abs_rel_variation": 0.024501211939947216,
+        "max_kept_optional": {
+          "primal": 25,
+          "primal_dup": 25,
+          "skewed": 128
+        },
+        "mean_kept_optional": {
+          "primal": 25.0,
+          "primal_dup": 25.0,
+          "skewed": 17.9443359375
+        },
+        "median_us": {
+          "attn_dense": 13678.953552246094,
+          "attn_primal": 3275.9265899658203,
+          "attn_primal_dup": 3256.310272216797,
+          "attn_skewed": 3908.1695556640625,
+          "step_dense": 24967.7734375,
+          "step_primal": 14301.107788085938,
+          "step_primal_dup": 14345.808410644531,
+          "step_skewed": 14891.786193847656
+        },
+        "passes_0p5pct": false,
+        "pinned_routing": null,
+        "primal_budget": 25,
+        "repeats": 10,
+        "residual_rel_vs_dense": {
+          "dense": 0.0,
+          "primal": -0.024501211939947216,
+          "primal_dup": -0.018956508723554314,
+          "skewed": -0.021084216471808127
+        },
+        "residual_us": {
+          "dense": 11254.544067382812,
+          "primal": 10978.79409790039,
+          "primal_dup": 11041.197204589844,
+          "skewed": 11017.25082397461
+        },
+        "rounds": 21,
+        "routing": "native",
+        "splits": {
+          "dense": 4,
+          "primal": 2,
+          "primal_dup": 2,
+          "skewed": 2
+        },
+        "tiles": 512,
+        "untimed_counters": {
+          "capture": 10,
+          "cute": 2,
+          "triton": 12
+        },
+        "warmup_rounds": 2
+      }
+    }
+  },
+  "gate": "3",
+  "insitu_sdar_pin_receipt": {
+    "calls": 1728,
+    "radix_mismatches": 0,
+    "search_mismatches": 0
+  },
+  "llada_pinned_max_abs_rel_drift": 0.0003247444535022494,
+  "sdar_rmsnorm_pin": {
+    "active": true,
+    "configs": {
+      "(128, False, False, True, False, False, False, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32')": 1,
+      "(4096, False, False, True, False, False, False, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32')": 8
+    }
+  },
+  "tolerance": 0.005
+}

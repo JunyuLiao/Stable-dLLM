@@ -1,0 +1,43 @@
+{
+  "gate": "3",
+  "llada": {
+    "arm": "primal@95 (gate3 kernels)",
+    "cap": 50,
+    "held": {
+      "logits_bitwise_equal": true,
+      "maps_equal_all_layers": true,
+      "max_abs": 0.0
+    },
+    "kept_optional_per_unit_layer0": 25.0,
+    "layers": 20,
+    "length": 32768,
+    "model": "llada",
+    "pass": true,
+    "refresh": {
+      "logits_bitwise_equal": true,
+      "maps_equal_all_layers": true,
+      "max_abs": 0.0
+    },
+    "total": 400
+  },
+  "sdar": {
+    "arm": "primal@95 (gate3 kernels)",
+    "cap": 50,
+    "held": {
+      "logits_bitwise_equal": true,
+      "maps_equal_all_layers": true,
+      "max_abs": 0.0
+    },
+    "kept_optional_per_unit_layer0": 25.0,
+    "layers": 36,
+    "length": 32768,
+    "model": "sdar",
+    "pass": true,
+    "refresh": {
+      "logits_bitwise_equal": true,
+      "maps_equal_all_layers": true,
+      "max_abs": 0.0
+    },
+    "total": 800
+  }
+}

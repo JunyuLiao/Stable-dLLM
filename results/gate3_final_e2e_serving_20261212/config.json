@@ -1,0 +1,33 @@
+{
+  "base_commit": "570da11c0ac95043401ac4b80806a14a5fe9d185",
+  "branch": "multi-models",
+  "budget_gpu_hours": {
+    "hard_release": 7.5,
+    "target": [
+      4.0,
+      5.5
+    ],
+    "worker_soft_cutoff": 6.5
+  },
+  "created_utc": "2026-12-12T06:07:03.632165+00:00",
+  "decision": "D-058",
+  "frozen_readonly": [
+    "experiments/gate1_11_kernels.py",
+    "experiments/gate1_13_kernels.py",
+    "Global_Supervisor/",
+    "results/gate1_15_protocol_sota_audit_20261209/final_report/attempt001/sealed_cohort_inventory.json"
+  ],
+  "gate": "3",
+  "git_commit": "d3c12c23a0cf59a555d20ff86f86df7828cee92a",
+  "git_dirty_tracked": true,
+  "gpu_uuid": "GPU-1ef41b0c-39fa-fea6-ec30-392d06c5e0ee",
+  "method": "Primal R1-Geo(B) + fast_lse + FoldLists/FoldedSparse (geo:2:disc=fast); zero algorithmic changes",
+  "note": "dirty tracked files at Stage 0 are pre-existing unrelated docs (HANDOFF.md, README.md, docs/, two older study handoffs) left untouched",
+  "pushed": false,
+  "sm_clock_lock_mhz": 1755,
+  "stage0_commits": {
+    "code": "31d1e8e33dab3a42247149bdcfee9ebb54b63071",
+    "docs_report": "d3c12c23a0cf59a555d20ff86f86df7828cee92a"
+  },
+  "study": "results/gate3_final_e2e_serving_20261212"
+}

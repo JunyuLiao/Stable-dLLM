@@ -1,3 +1,46 @@
+## 2026-12-12 — Gate 3 closed: final E2E serving (D-058), mechanical NO-GO (C2 fails; C1, C3, C4, C5 pass), Gate 2 still sealed
+
+Commits on `multi-models`, all local and not pushed:
+- Stage 0: Gate 1.18 code `31d1e8e33`; governance docs and Gate 1.18 report `d3c12c23a`. The run commit is
+  `d3c12c23a`.
+- Gate 3 code and tests: `7205e9ac4`.
+- Public report: the commit that adds this entry.
+
+Run facts:
+- One H100 MPS lease, 06:07:33Z to 07:58:57Z, 1.857 GPU-h. Clocks were reset and verified; the release was verified
+  (Default, 0 MiB, 0 clients, 0 ECC).
+- `Global_Supervisor/`, the frozen `gate1_11` / `gate1_13` kernels and the sealed inventory are unchanged.
+- Only exposed cohorts were used (GW-45K dev15 n=5, GW-90K pilot n=3, the recorded RULER-32K maps, synthetic
+  geometries). No reserve was opened.
+
+**Verdict:**
+- **C3 SDAR passes.** Primal@95 vs SplitDenseFused is 1.320× at 4×32K, 1.536× at 8×32K and 1.567× at 4×64K. It beats
+  EM@2B at B=1, 4 and 8 (CI hi 0.991 / 0.908 / 0.827). The Gate 3 kernels close the 1×32K 1.024× gap; the frozen
+  kernels still give 1.025× here.
+- **C4 LLaDA passes.** 1.316× at 8×64K and 1.329× at 4×128K, both beating EM@2B. Ragged batches reach 0.40-0.62× the
+  genuinely ragged dense baseline. The crossover table covers 4K-128K.
+- **C1 passes.** Every new path is bitwise; LLaDA pinned drift is 0.032 %.
+- **C2 DiffusionGemma fails.**
+  - What passes: ResidentPagedFA4 reaches ≥ 1.69× the held speed of legacy `consume_paged_fa4` with 0 allocations
+    (a single FA4 launch over both KV groups), and 128K attention is 0.16-0.20× dense, beating EM@2B.
+  - Tier 1 (FULL graphs for the sparse arms) is blocked by the V2 runner: FULL replays skip the Python hook, dispatch
+    happens before the phase is known, FA4 splits are baked in at capture, and refresh needs the policy. The sparse
+    arms therefore ran under PIECEWISE, which costs +20 % S/N on identical trajectories.
+  - Live S/N: Primal ties PIECEWISE dense but is 1.19× dense FULL at GW-45K, and 1.02× / 1.18× EM@2B at GW-90K.
+  - The W wins (0.43-0.53× dense FULL) come from 2-2.5× fewer denoising calls. That is a trajectory effect, not a
+    faster step.
+
+**Next:**
+- A real DiffusionGemma C2 needs a Tier 1 runner change:
+  - phase- and call-aware FULL graph dispatch (held / refresh / commit variants);
+  - split bucketing by length;
+  - the resident held consumer captured inside the FULL graph (it is already static and allocation-free).
+- Score the Gate 3 DG trajectories, or larger exposed panels, before treating W as a gain.
+- The Gate 2 reserves remain sealed for the supervisor's decision.
+
+Sources: `results/gate3_final_e2e_serving_20261212/final_report/attempt001/` (`summary.md`, `go_no_go.json`,
+`exploration_log.md`, `receipt.json`, `final_complete.json`).
+
 ## 2026-12-08 — Gate 1.13 closed: principled zero-floor allocator + fast lse (D-045) NO-GO, Gate 2 still sealed
 
 Source base `e182b410`. The Gate 1.13 code is uncommitted: `experiments/gate1_13_*.py` (kernels with

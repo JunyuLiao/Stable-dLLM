@@ -1,0 +1,146 @@
+{
+  "branch": "multi-models",
+  "criteria": {
+    "C1": {
+      "dg_parity": true,
+      "e2e_parity_llada": true,
+      "e2e_parity_sdar": true,
+      "fast_lse_bitwise": true,
+      "frozen_and_supervisor_unchanged": true,
+      "keep_map_mismatches": 0,
+      "llada_pinned_drift": 0.0003247444535022494,
+      "pass": true,
+      "sdar_rmsnorm_pin_everywhere": true,
+      "stage0_commits_present": true,
+      "timed_captures_compiles": 0
+    },
+    "C2": {
+      "attention_128k": {
+        "vs_dense_max": 0.19812516775973854,
+        "vs_em2b_ci_hi_max": 0.7492070385803421
+      },
+      "e2e_wins": {
+        "gw45k:primal_b64_vs_dense_full_fix51994": false,
+        "gw45k:primal_b64_vs_em2b_b128": false,
+        "gw90k:primal_b128_vs_dense_full_fix51994": true,
+        "gw90k:primal_b128_vs_em2b_b256": false,
+        "gw90k:primal_b64_vs_dense_full_fix51994": true,
+        "gw90k:primal_b64_vs_em2b_b128": false
+      },
+      "held_allocations": 0,
+      "held_speedup_min": 1.6907244369204664,
+      "pass": false,
+      "rule": "W: pooled sum ratio < 1; S/N: pooled sum(S) / sum(N) ratio < 1 (item-paired bootstrap CIs reported)"
+    },
+    "C3": {
+      "metric": "amortized full-stack CUDA-graphed step",
+      "pass": true,
+      "vs_em2b": {
+        "1": {
+          "ci_hi": 0.9910329111994278,
+          "ok": true,
+          "ratio": 0.9870978621684297
+        },
+        "4": {
+          "ci_hi": 0.9078233037169554,
+          "ok": true,
+          "ratio": 0.8977823137378237
+        },
+        "8": {
+          "ci_hi": 0.8267209994585062,
+          "ok": true,
+          "ratio": 0.81952551320102
+        }
+      },
+      "vs_split_dense": {
+        "4x32768": {
+          "need": 1.28,
+          "ok": true,
+          "speedup": 1.3203859927841293
+        },
+        "4x65536": {
+          "need": 1.5,
+          "ok": true,
+          "speedup": 1.567414627387005
+        },
+        "8x32768": {
+          "need": 1.48,
+          "ok": true,
+          "speedup": 1.5363610900169227
+        }
+      }
+    },
+    "C4": {
+      "crossover_lengths": {
+        "llada": [
+          4096,
+          8192,
+          16384,
+          32768,
+          65536,
+          131072
+        ],
+        "sdar": [
+          4096,
+          8192,
+          16384,
+          32768,
+          65536,
+          131072
+        ]
+      },
+      "llada": {
+        "4x131072": {
+          "em2b_ci_hi": 0.8501993064002411,
+          "need": 1.28,
+          "ok": true,
+          "speedup": 1.329154768974877
+        },
+        "8x65536": {
+          "em2b_ci_hi": 0.8630915426261226,
+          "need": 1.2,
+          "ok": true,
+          "speedup": 1.3157522562303625
+        }
+      },
+      "metric": "amortized full-stack step (LLaDA); attention module (ragged)",
+      "pass": true,
+      "ragged": {
+        "llada_b4_16K-32K-64K-128K": {
+          "ci_hi": 0.6206668445934188,
+          "ok": true,
+          "ratio": 0.6181826782155072
+        },
+        "llada_b8_8K-16K-32K-32K-64K-64K-64K-64K": {
+          "ci_hi": 0.47105631876524545,
+          "ok": true,
+          "ratio": 0.46989095886991467
+        },
+        "sdar_b4_8K-16K-32K-32K": {
+          "ci_hi": 0.42854480869814154,
+          "ok": true,
+          "ratio": 0.42779552647940616
+        },
+        "sdar_b8_4K-8K-16K-16K-32K-32K-32K-32K": {
+          "ci_hi": 0.4003717527794732,
+          "ok": true,
+          "ratio": 0.3995854860676797
+        }
+      }
+    },
+    "C5": {
+      "clocks_reset": true,
+      "gpu_hours": 1.8566286275000001,
+      "pass": true,
+      "privacy_findings": 0,
+      "private_dirs_not_0700": [],
+      "released": true,
+      "sealed_reserves_untouched": true
+    }
+  },
+  "decision": "NO-GO",
+  "dirty_tracked": true,
+  "gate": "3",
+  "git_commit": "d3c12c23a0cf59a555d20ff86f86df7828cee92a",
+  "utc": "2026-12-12T07:59:09.200171+00:00"
+}

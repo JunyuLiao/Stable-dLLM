@@ -1,0 +1,592 @@
+{
+  "adopted_rows": [
+    {
+      "max_kv": 8,
+      "max_tiles": 90,
+      "stages": 3,
+      "tpi": 2,
+      "tpp": 8,
+      "warps": 8
+    },
+    {
+      "max_kv": 8,
+      "max_tiles": 181,
+      "stages": 3,
+      "tpi": 2,
+      "tpp": 8,
+      "warps": 8
+    },
+    {
+      "max_kv": 8,
+      "max_tiles": 362,
+      "stages": 3,
+      "tpi": 1,
+      "tpp": 8,
+      "warps": 8
+    },
+    {
+      "max_kv": 8,
+      "max_tiles": 724,
+      "stages": 3,
+      "tpi": 1,
+      "tpp": 16,
+      "warps": 8
+    },
+    {
+      "max_kv": 64,
+      "max_tiles": 1041,
+      "stages": 3,
+      "tpi": 2,
+      "tpp": 128,
+      "warps": 8
+    }
+  ],
+  "best_per_geometry": {
+    "kv32_L32768": {
+      "config": "tpp64_tpi1_w8_s3",
+      "configs": 20,
+      "exact_configs": 20,
+      "frozen_config": {
+        "stages": 3,
+        "tpi": 2,
+        "tpp": 64,
+        "warps": 8
+      },
+      "frozen_us": 78.10720205307007,
+      "ratio": {
+        "ci_hi": 0.9995501530591648,
+        "ci_lo": 0.9859330287129701,
+        "ratio": 0.988385186627752
+      },
+      "us": 77.20000147819519
+    },
+    "kv32_L65536": {
+      "config": "tpp128_tpi2_w8_s3",
+      "configs": 20,
+      "exact_configs": 20,
+      "frozen_config": {
+        "stages": 3,
+        "tpi": 2,
+        "tpp": 64,
+        "warps": 8
+      },
+      "frozen_us": 148.32160472869873,
+      "ratio": {
+        "ci_hi": 0.9820199598821069,
+        "ci_lo": 0.978527518919792,
+        "ratio": 0.9808308360361154
+      },
+      "us": 145.47840356826782
+    },
+    "kv64_L32768": {
+      "config": "tpp128_tpi2_w8_s3",
+      "configs": 20,
+      "exact_configs": 20,
+      "frozen_config": {
+        "stages": 3,
+        "tpi": 2,
+        "tpp": 64,
+        "warps": 4
+      },
+      "frozen_us": 149.782395362854,
+      "ratio": {
+        "ci_hi": 0.9888647627119725,
+        "ci_lo": 0.975076224573144,
+        "ratio": 0.9770760970971116
+      },
+      "us": 146.3487982749939
+    },
+    "kv8_L16384": {
+      "config": "tpp8_tpi1_w8_s3",
+      "configs": 20,
+      "exact_configs": 20,
+      "frozen_config": {
+        "stages": 3,
+        "tpi": 1,
+        "tpp": 32,
+        "warps": 8
+      },
+      "frozen_us": 29.080000519752502,
+      "ratio": {
+        "ci_hi": 0.5888925535307982,
+        "ci_lo": 0.5859809009393019,
+        "ratio": 0.5878954303345618
+      },
+      "us": 17.09599941968918
+    },
+    "kv8_L32768": {
+      "config": "tpp16_tpi1_w8_s3",
+      "configs": 20,
+      "exact_configs": 20,
+      "frozen_config": {
+        "stages": 3,
+        "tpi": 1,
+        "tpp": 32,
+        "warps": 8
+      },
+      "frozen_us": 30.588799715042114,
+      "ratio": {
+        "ci_hi": 0.8421162290623531,
+        "ci_lo": 0.8340307941485778,
+        "ratio": 0.8408306473817257
+      },
+      "us": 25.72000026702881
+    },
+    "kv8_L4096": {
+      "config": "tpp8_tpi2_w8_s3",
+      "configs": 20,
+      "exact_configs": 20,
+      "frozen_config": {
+        "stages": 3,
+        "tpi": 1,
+        "tpp": 32,
+        "warps": 8
+      },
+      "frozen_us": 29.144001007080078,
+      "ratio": {
+        "ci_hi": 0.4409695849507603,
+        "ci_lo": 0.430788241732612,
+        "ratio": 0.43480645057052264
+      },
+      "us": 12.671999633312225
+    },
+    "kv8_L65536": {
+      "config": "tpp32_tpi1_w8_s3",
+      "configs": 20,
+      "exact_configs": 20,
+      "frozen_config": {
+        "stages": 3,
+        "tpi": 1,
+        "tpp": 32,
+        "warps": 8
+      },
+      "frozen_us": 43.99999976158142,
+      "ratio": {
+        "ci_hi": 1.0016399287035922,
+        "ci_lo": 0.9956425777456008,
+        "ratio": 0.9977454542991544
+      },
+      "us": 43.90079975128174
+    },
+    "kv8_L8192": {
+      "config": "tpp8_tpi2_w8_s3",
+      "configs": 20,
+      "exact_configs": 20,
+      "frozen_config": {
+        "stages": 3,
+        "tpi": 1,
+        "tpp": 32,
+        "warps": 8
+      },
+      "frozen_us": 28.9247989654541,
+      "ratio": {
+        "ci_hi": 0.46614295316626475,
+        "ci_lo": 0.45722205921280185,
+        "ratio": 0.4644319045428843
+      },
+      "us": 13.433599472045898
+    }
+  },
+  "branch": "multi-models",
+  "clock": {
+    "after": {
+      "mem_mhz": 2619.0,
+      "power_w": 608.38,
+      "sm_mhz": 1815.0,
+      "temp_c": 53.0,
+      "throttle": "0x0000000000000004"
+    },
+    "before": {
+      "mem_mhz": 2619.0,
+      "power_w": 128.51,
+      "sm_mhz": 1755.0,
+      "temp_c": 40.0,
+      "throttle": "0x0000000000000000"
+    },
+    "locked": true,
+    "mhz": 1755,
+    "reset_returncode": 0,
+    "reset_utc": "2026-12-12T06:18:41.040870+00:00",
+    "stderr": "",
+    "stdout": "GPU clocks set to \"(gpuClkMin 1755, gpuClkMax 1755)\" for GPU 00000000:04:00.0\nAll done.",
+    "utc": "2026-12-12T06:18:36.772040+00:00"
+  },
+  "compiled_variants": [
+    {
+      "registers": 106,
+      "spills": 0,
+      "stages": 3,
+      "warps": 8
+    },
+    {
+      "registers": 204,
+      "spills": 0,
+      "stages": 3,
+      "warps": 4
+    },
+    {
+      "registers": 168,
+      "spills": 0,
+      "stages": 3,
+      "warps": 4
+    },
+    {
+      "registers": 108,
+      "spills": 0,
+      "stages": 3,
+      "warps": 8
+    }
+  ],
+  "decisions": [
+    {
+      "adopted": true,
+      "best": "tpp8_tpi2_w8_s3",
+      "geomean_vs_frozen": 0.43480645057052264,
+      "kv": 8,
+      "lengths": [
+        4096
+      ],
+      "max_tiles": 90,
+      "worst_vs_frozen": 0.43480645057052264
+    },
+    {
+      "adopted": true,
+      "best": "tpp8_tpi2_w8_s3",
+      "geomean_vs_frozen": 0.4644319045428843,
+      "kv": 8,
+      "lengths": [
+        8192
+      ],
+      "max_tiles": 181,
+      "worst_vs_frozen": 0.4644319045428843
+    },
+    {
+      "adopted": true,
+      "best": "tpp8_tpi1_w8_s3",
+      "geomean_vs_frozen": 0.5878954303345618,
+      "kv": 8,
+      "lengths": [
+        16384
+      ],
+      "max_tiles": 362,
+      "worst_vs_frozen": 0.5878954303345618
+    },
+    {
+      "adopted": true,
+      "best": "tpp16_tpi1_w8_s3",
+      "geomean_vs_frozen": 0.8408306473817257,
+      "kv": 8,
+      "lengths": [
+        32768
+      ],
+      "max_tiles": 724,
+      "worst_vs_frozen": 0.8408306473817257
+    },
+    {
+      "adopted": false,
+      "best": "tpp32_tpi1_w8_s3",
+      "geomean_vs_frozen": 0.9977454542991544,
+      "kv": 8,
+      "lengths": [
+        65536
+      ],
+      "max_tiles": 1041,
+      "worst_vs_frozen": 0.9977454542991544
+    },
+    {
+      "adopted": false,
+      "best": "tpp64_tpi1_w8_s3",
+      "geomean_vs_frozen": 0.988385186627752,
+      "kv": 32,
+      "lengths": [
+        32768
+      ],
+      "max_tiles": 724,
+      "worst_vs_frozen": 0.988385186627752
+    },
+    {
+      "adopted": false,
+      "best": "tpp128_tpi2_w8_s3",
+      "geomean_vs_frozen": 0.9808308360361154,
+      "kv": 32,
+      "lengths": [
+        65536
+      ],
+      "max_tiles": 1041,
+      "worst_vs_frozen": 0.9808308360361154
+    },
+    {
+      "adopted": true,
+      "best": "tpp128_tpi2_w8_s3",
+      "geomean_vs_frozen": 0.9770760970971116,
+      "kv": 64,
+      "lengths": [
+        32768
+      ],
+      "max_tiles": 1041,
+      "worst_vs_frozen": 0.9770760970971116
+    }
+  ],
+  "dirty_tracked": true,
+  "frozen_table": [
+    {
+      "max_kv": 4,
+      "max_tiles": 185,
+      "stages": 3,
+      "tpi": 1,
+      "tpp": 4,
+      "warps": 8
+    },
+    {
+      "max_kv": 4,
+      "max_tiles": 1041,
+      "stages": 3,
+      "tpi": 1,
+      "tpp": 8,
+      "warps": 8
+    },
+    {
+      "max_kv": 4,
+      "max_tiles": 1073741824,
+      "stages": 3,
+      "tpi": 1,
+      "tpp": 32,
+      "warps": 8
+    },
+    {
+      "max_kv": 16,
+      "max_tiles": 185,
+      "stages": 3,
+      "tpi": 1,
+      "tpp": 32,
+      "warps": 8
+    },
+    {
+      "max_kv": 16,
+      "max_tiles": 1041,
+      "stages": 3,
+      "tpi": 1,
+      "tpp": 32,
+      "warps": 8
+    },
+    {
+      "max_kv": 16,
+      "max_tiles": 1073741824,
+      "stages": 3,
+      "tpi": 1,
+      "tpp": 128,
+      "warps": 8
+    },
+    {
+      "max_kv": 32,
+      "max_tiles": 185,
+      "stages": 3,
+      "tpi": 2,
+      "tpp": 64,
+      "warps": 8
+    },
+    {
+      "max_kv": 32,
+      "max_tiles": 1041,
+      "stages": 3,
+      "tpi": 2,
+      "tpp": 64,
+      "warps": 8
+    }
+  ],
+  "gate": "3",
+  "git_commit": "d3c12c23a0cf59a555d20ff86f86df7828cee92a",
+  "note": "pure launch configuration of the frozen _llada_fast_lse kernel; a row is adopted only if every length of its (kv, tile bin) is bitwise equal (int32 view) to the frozen launch and faster on every length (median ratio < 0.98)",
+  "numerics": {
+    "deg": 3,
+    "split": 0
+  },
+  "stage": "stage1a_fast_lse_adoption",
+  "unseen_bitwise_equal": true,
+  "unseen_lengths": [
+    {
+      "bitwise_equal": true,
+      "config": {
+        "stages": 3,
+        "tpi": 2,
+        "tpp": 8,
+        "warps": 8
+      },
+      "kv": 8,
+      "length": 5000,
+      "recompiles_on_repeat": 0
+    },
+    {
+      "bitwise_equal": true,
+      "config": {
+        "stages": 3,
+        "tpi": 1,
+        "tpp": 8,
+        "warps": 8
+      },
+      "kv": 8,
+      "length": 12345,
+      "recompiles_on_repeat": 0
+    },
+    {
+      "bitwise_equal": true,
+      "config": {
+        "stages": 3,
+        "tpi": 1,
+        "tpp": 16,
+        "warps": 8
+      },
+      "kv": 8,
+      "length": 23456,
+      "recompiles_on_repeat": 0
+    },
+    {
+      "bitwise_equal": true,
+      "config": {
+        "stages": 3,
+        "tpi": 1,
+        "tpp": 16,
+        "warps": 8
+      },
+      "kv": 8,
+      "length": 40000,
+      "recompiles_on_repeat": 0
+    },
+    {
+      "bitwise_equal": true,
+      "config": {
+        "stages": 3,
+        "tpi": 1,
+        "tpp": 32,
+        "warps": 8
+      },
+      "kv": 8,
+      "length": 50432,
+      "recompiles_on_repeat": 0
+    },
+    {
+      "bitwise_equal": true,
+      "config": {
+        "stages": 3,
+        "tpi": 2,
+        "tpp": 64,
+        "warps": 8
+      },
+      "kv": 32,
+      "length": 5000,
+      "recompiles_on_repeat": 0
+    },
+    {
+      "bitwise_equal": true,
+      "config": {
+        "stages": 3,
+        "tpi": 2,
+        "tpp": 64,
+        "warps": 8
+      },
+      "kv": 32,
+      "length": 12345,
+      "recompiles_on_repeat": 0
+    },
+    {
+      "bitwise_equal": true,
+      "config": {
+        "stages": 3,
+        "tpi": 2,
+        "tpp": 64,
+        "warps": 8
+      },
+      "kv": 32,
+      "length": 23456,
+      "recompiles_on_repeat": 0
+    },
+    {
+      "bitwise_equal": true,
+      "config": {
+        "stages": 3,
+        "tpi": 2,
+        "tpp": 64,
+        "warps": 8
+      },
+      "kv": 32,
+      "length": 40000,
+      "recompiles_on_repeat": 0
+    },
+    {
+      "bitwise_equal": true,
+      "config": {
+        "stages": 3,
+        "tpi": 2,
+        "tpp": 64,
+        "warps": 8
+      },
+      "kv": 32,
+      "length": 50432,
+      "recompiles_on_repeat": 0
+    },
+    {
+      "bitwise_equal": true,
+      "config": {
+        "stages": 3,
+        "tpi": 2,
+        "tpp": 128,
+        "warps": 8
+      },
+      "kv": 64,
+      "length": 5000,
+      "recompiles_on_repeat": 0
+    },
+    {
+      "bitwise_equal": true,
+      "config": {
+        "stages": 3,
+        "tpi": 2,
+        "tpp": 128,
+        "warps": 8
+      },
+      "kv": 64,
+      "length": 12345,
+      "recompiles_on_repeat": 0
+    },
+    {
+      "bitwise_equal": true,
+      "config": {
+        "stages": 3,
+        "tpi": 2,
+        "tpp": 128,
+        "warps": 8
+      },
+      "kv": 64,
+      "length": 23456,
+      "recompiles_on_repeat": 0
+    },
+    {
+      "bitwise_equal": true,
+      "config": {
+        "stages": 3,
+        "tpi": 2,
+        "tpp": 128,
+        "warps": 8
+      },
+      "kv": 64,
+      "length": 40000,
+      "recompiles_on_repeat": 0
+    },
+    {
+      "bitwise_equal": true,
+      "config": {
+        "stages": 3,
+        "tpi": 2,
+        "tpp": 128,
+        "warps": 8
+      },
+      "kv": 64,
+      "length": 50432,
+      "recompiles_on_repeat": 0
+    }
+  ],
+  "unseen_phase_compiles_total": 0,
+  "unseen_recompiles": 0,
+  "utc": "2026-12-12T06:18:41.158588+00:00",
+  "zero_spills": true
+}
