@@ -1,0 +1,506 @@
+"""Gate 2A-1 (D-060) protocol freeze, aggregation and closeout.
+
+Subcommands:
+
+* ``unit-tests``   run ``tests/test_gate2a1_longbench.py`` (CPU) and write the public receipt.
+* ``freeze``       write ``protocol/gate2a1_protocol.json`` from the Stage 0B receipts, the Stage 0C exposed-dev
+                   calibration (matched-physical-skip knobs, BLASST ``c``), the throughput probe and the label-free
+                   cohort manifest. Refuses to overwrite; every LongBench run asserts ``status == "frozen"``.
+* ``report``       aggregate the per-arm ``records.jsonl`` of every stage into the public final report tables,
+                   paired statistics and the mechanical ``go_no_go.json``.
+* ``privacy``      scan every public file of the study (0 findings required) and check every ``private/`` dir is 0700.
+"""
+import argparse
+import csv
+import json
+import math
+from pathlib import Path
+import subprocess
+import sys
+
+REPO = Path(__file__).resolve().parents[1]
+if str(REPO) not in sys.path:
+    sys.path.insert(0, str(REPO))
+from experiments import gate2a1_common as c  # noqa: E402
+
+CAL = c.S0 / "calibration"
+PROBE = c.S0 / "probe"
+GPUTEST = c.S0 / "gputest"
+UNIT = c.S0 / "unit_tests.json"
+STAGE_DIRS = {"sdar_le32k": c.S1, "llada_long108": c.S2 / "unseen108", "llada_seen395": c.S2 / "seen395",
+              "llada_seen395_c1": c.S2 / "seen395_c1", "sdar_gt32k": c.STUDY / "stage2c_sdar_gt32k/attempt001"}
+REFS_90 = ("native_dense", "allkept_fa4")
+REFS_95 = ("native_dense", "allkept_fa4", "em:2")
+GEO90, GEO95 = "geo:2:disc=fast@90", "geo:2:disc=fast@95"
+
+
+# ================================================================================================ unit tests
+def cmd_unit_tests(args):
+    r = subprocess.run([sys.executable, "-m", "pytest", "-q", "tests/test_gate2a1_longbench.py", "-m", "not cuda",
+                        "-p", "no:cacheprovider"], cwd=REPO, capture_output=True, text=True)
+    tail = r.stdout.strip().splitlines()[-1] if r.stdout.strip() else ""
+    rec = dict(gate="2A-1", stage="0B_unit_tests", utc=c.utc(), **c.git_identity(), returncode=r.returncode,
+               summary=tail, interpreter=sys.executable,
+               cuda_tests="tests marked cuda run on the lease (gputest receipts) -- see stage0/gputest/*.json")
+    c.write_public(UNIT, rec, exist_ok=True)
+    print(tail)
+    sys.exit(r.returncode)
+
+
+# ================================================================================================ freeze
+def matched_knob(cal, method, target):
+    """Gate 1.15 ``operating_point_matching`` rule on the exposed-dev sweep: the knob whose physical skip is closest to
+    the ``geo@95`` reference without exceeding 96.0 %; a method whose sparsest setting (``max_sparse_1tile``) stays
+    below the reference is frozen there, flagged ``capped_by_dense_calls`` (its dense first / anchor calls bound the
+    reachable skip) -- the flag records the measured dense-call fraction."""
+    pts = {}
+    for name, v in cal["arms"].items():
+        base, tag = c.split_arm(name)
+        if base == f"sota:{method}" and tag and tag.startswith("k"):
+            pts[tag[1:]] = v
+    assert "max_sparse_1tile" in pts and "0.95" in pts, (method, sorted(pts))
+    grid = {k: dict(physical_skip=v["physical_skip"], pv_skip=v["pv_skip"],
+                    dense_layer_call_fraction=v["dense_layer_call_fraction"], n=v["n"]) for k, v in pts.items()}
+    top = pts["max_sparse_1tile"]
+    if top["physical_skip"] < target:
+        flag = "capped_by_dense_calls" if top["dense_layer_call_fraction"] > 0 else "capped_by_method_minimum_reads"
+        return dict(knob="max_sparse_1tile", physical_skip_dev=top["physical_skip"], flag=flag,
+                    dense_layer_call_fraction_dev=top["dense_layer_call_fraction"], target=target, grid=grid,
+                    rule="sparsest setting stays below the geo@95 reference skip; flag capped_by_dense_calls when "
+                         "dense first / anchor calls exist (dense-call fraction > 0), else "
+                         "capped_by_method_minimum_reads (protected / grace pages bound the reads)")
+    ok = {k: v for k, v in pts.items() if v["physical_skip"] <= c.MATCH_CEILING}
+    if not ok:
+        raise SystemExit(f"{method}: every swept knob exceeds the 96 % ceiling; extend the grid")
+    order = [str(k) for k in c.KNOB_GRID]
+    best = min(ok, key=lambda k: (abs(ok[k]["physical_skip"] - target), order.index(k)))
+    missing = [str(k) for k in c.KNOB_GRID if str(k) not in pts]
+    return dict(knob=best if best == "max_sparse_1tile" else float(best), physical_skip_dev=ok[best]["physical_skip"],
+                flag=None, target=target, grid=grid, unswept_knobs=missing,
+                rule="closest physical skip to the geo@95 reference without exceeding 96.0 %")
+
+
+def cmd_freeze(args):
+    assert not c.PROTOCOL.exists(), "protocol already frozen (never edit a frozen protocol)"
+    ro = c.assert_read_only()
+    unit = c.read(UNIT)
+    assert unit["returncode"] == 0, "unit tests must pass before the freeze"
+    gput = {m: c.read(GPUTEST / f"{m}_gputest.json") for m in c.MODELS}
+    assert all(g["passed"] for g in gput.values()), "Stage 0B GPU parity must pass"
+    man = c.read(c.COHORTS / "cohort_manifest.json")
+    co = man["cohorts"]
+    assert co["llada_long108"]["overlap_vs_20261104"]["overlap"] == 0
+    cal = {m: c.read(CAL / m / "calibration.json") for m in c.MODELS}
+    sota_cal = {}
+    for m in c.MODELS:
+        target = cal[m]["arms"][c.PRIMAL + "@95"]["physical_skip"]
+        matched = {meth: matched_knob(cal[m], meth, target) for meth in c.SELECTING_SOTAS}
+        if m == "sdar":
+            fit = c.read(CAL / "sdar" / "blasst_calibration_sdar_ruler32k.json")
+            blasst = dict(c=fit["fit"]["c"], source=str((CAL / "sdar" / "blasst_calibration_sdar_ruler32k.json")
+                                                         .relative_to(REPO)), fit=fit["fit"],
+                          rule="Algorithm 2 refit on exposed RULER-32K dev26 (dense allkept_exact trajectory, label-free) "
+                               "under the Gate 1.16 RMSNorm pin")
+        else:
+            fit = c.read(c.G115_LLADA_BLASST)
+            assert fit["model"] == "llada" and fit["target_skip"] == 0.95
+            blasst = dict(c=fit["fit"]["c"], source=str(c.G115_LLADA_BLASST.relative_to(REPO)), fit=fit["fit"],
+                          rule="reused frozen Gate 1.15 Algorithm-2 calibration (exposed RULER-32K dev26 dense "
+                               "trajectory, label-free); handoff Stage 0C item 1")
+        sota_cal[m] = dict(geo95_reference_physical_skip_dev=target, matched=matched, blasst=blasst,
+                           nominal=dict(knob=0.95, rule="build(skip=0.95) + prefix_budget(T, 1, 0.95) (Gate 1.15)"),
+                           dev_items=cal[m]["items"], dev_input_sha256=cal[m]["input_sha256"])
+
+    def matched_arms(m):
+        return [f"sota:{meth}@match" for meth in c.SELECTING_SOTAS if sota_cal[m]["matched"][meth]["knob"] != 0.95]
+    arms = {"sdar": {"sdar_le32k": list(c.INHOUSE) + list(c.SOTA_NOMINAL) + matched_arms("sdar"),
+                     "sdar_gt32k": list(c.INHOUSE)},
+            "llada": {"llada_long108": list(c.INHOUSE) + list(c.SOTA_NOMINAL) + matched_arms("llada"),
+                      "llada_seen395": list(c.INHOUSE) + matched_arms("llada")
+                      + ["sota:blasst@cal95", "sota:allkept_exact"]}}
+    probe = {}
+    for p in sorted(PROBE.glob("*/probe.json")):
+        r = c.read(p)
+        probe[p.parent.name] = dict(model=r["model"], panel=r["panel"], items=r["items"],
+                                    arms={a: dict(S=v["S"], N=v["N"], prefill=v["prefill"],
+                                                  prompt_tokens=v["prompt_tokens"]) for a, v in r["arms"].items()})
+    plan = c.read(args.plan) if args.plan else {}
+    proto = dict(
+        gate="2A-1", decision="D-060", status="frozen", frozen_utc=c.utc(), lease_hours_at_freeze=c.lease_hours(),
+        **c.git_identity(), read_only=ro, handoff="Global_Supervisor/GATE2A_1_LONGBENCHV2_HANDOFF.md",
+        method=dict(name=c.PRIMAL, description="Frozen Primal R1-Geo(B) + fast_lse discovery + FoldLists / "
+                    "FoldedSparse (Gate 3 serving kernels gate3_kernels.fast_lse + select_principled_fast, bitwise "
+                    "identical to the frozen gate1_13 kernels; r = 4 refresh cadence inherited from Yuhan's V31 "
+                    "cross-step reuse)", budgets={"@90": 0.90, "@95": 0.95},
+                    adoption=dict(fast_lse=str(c.G3_FAST_LSE_ADOPTION.relative_to(REPO)),
+                                  selector=str(c.G3_SELECTOR_ADOPTION.relative_to(REPO)))),
+        models=dict(
+            sdar=dict(weights="results/gate1_14_model3_sdar_onboard_20261209/private/models/sdar_8b_chat_b32 (read-only)",
+                      sampler="publisher block_diffusion_generate: block 32, 32 steps, low_confidence_dynamic 0.9, "
+                              "greedy, stop ids [151645, 151643]", window=32768, max_prompt=c.MAX_PROMPT["sdar"],
+                      rmsnorm_pin=gput["sdar"]["rmsnorm_pin"],
+                      harness="gate1_14_sdar_runtime.Engine (static K/V, FA4 + exact FP32 block-causal prefill)"),
+            llada=dict(weights="results/multi_model_value_20261030/attempt001/private/models/llada22 (read-only)",
+                       sampler="publisher generate: block 32, steps 32, threshold 0.5, editing_threshold 0, "
+                               "max_post_steps 16, temperature 0, eos_early_stop", window=131072,
+                       max_prompt=c.MAX_PROMPT["llada"],
+                       harness="Gate 1.8 harness (scripts/ruler/llada4k worker, static K/V pool); live sparse consumer "
+                               "= inherited block-sparse FA4 llada_fa4 + exact BOS-0 merge (Gates 1.13-1.18)")),
+        official=dict(template=str(c.TEMPLATE.relative_to(REPO)), template_sha256=c.TEMPLATE_SHA256,
+                      reference_pin=c.OFFICIAL_PIN, data_sha256=c.DATA_SHA256, max_new_tokens=c.MAX_NEW,
+                      truncation="official pred.py middle truncation (first / last halves of the raw prompt tokens) "
+                                 "sized so the chat-templated prompt <= window - 128 - 32",
+                      scorer="pred.py extract_answer (regex 'The correct answer is (X)', '*' stripped) exact match; "
+                             "result.py Overall / Easy / Hard / Short / Medium / Long, compensated = False",
+                      decoding="greedy native sampler of each model (official pred.py uses an API at temperature "
+                               "0.1; the native dLLM samplers are run at their fixed greedy settings)"),
+        cohorts=dict(manifest="results/gate2a1_longbenchv2_20261212/cohorts/cohort_manifest.json",
+                     **{k: {kk: vv for kk, vv in v.items() if kk != "order_item_keys"} for k, v in co.items()},
+                     sdar_prior_exposure=man["sdar_prior_exposure"],
+                     labels="cohorts rendered label-free (no gold read) after the Stage 0C calibration; gold attached "
+                            "only at scoring time after this freeze"),
+        arms=arms, sota_calibration=sota_cal, stage0b=dict(unit_tests=unit["summary"],
+                                                           gputest={m: dict(passed=g["passed"],
+                                                                            shared_prefill=g["shared_prefill_parity"],
+                                                                            determinism=g["determinism"],
+                                                                            gate3_parity=g["gate3_kernel_parity"])
+                                                                    for m, g in gput.items()}),
+        throughput_probe=probe,
+        stats=dict(primary_family=["sdar_le32k", "llada_long108"],
+                   comparisons={GEO90: list(REFS_90), GEO95: list(REFS_95) + ["best_matched_skip_sota"]},
+                   best_matched_skip_sota="the @match / capped selecting SOTA with the highest accuracy on the cohort "
+                                          "(reported with every other SOTA; no selection advantage claimed)",
+                   ni_margin_pp=dict(unseen=c.NI_MARGIN["unseen"], llada_full503=c.NI_MARGIN["llada_full503"]),
+                   bootstrap=dict(draws=c.BOOT_DRAWS, seed=c.BOOT_SEED, kind="item-paired, 95 % two-sided percentile "
+                                  "CI + one-sided 95 % lower bound (NI test: LB > margin)"),
+                   mcnemar="exact two-sided (binomial on discordant pairs)",
+                   holm="Holm-Bonferroni over every primary-family comparison (2 cohorts x {geo@90 vs 2 refs, geo@95 vs "
+                        "4 refs} = 12 McNemar tests); secondary cohorts (seen395, full503, sdar_gt32k) reported with "
+                        "their own Holm family",
+                   physical_skip="eligible-tile weighted (sum skipped / sum eligible over the cohort's denoising "
+                                 "layer calls; GLOBAL scope = every layer for both models); PV skip separately"),
+        criteria="handoff section 4 (C1-C5), evaluated mechanically by experiments/gate2a1_report.py report",
+        criteria_operationalization=dict(
+            C1="protocol frozen_utc earlier than every LongBench binding started_utc; unseen_108 overlap 0 and SDAR "
+               "0/503 prior exposure; unit tests rc 0; every SDAR binding / final record carries the active RMSNorm pin; "
+               "gputest Gate 3 parity (lse 0.0, 0 keep mismatches, tokens equal) for both models; Stage 3 timed "
+               "compile / capture deltas all 0; git diff of the read-only paths empty; privacy scan 0 findings; "
+               "clock_reset.json default range; gpu_release_verification.json Default / 0 MiB / 0 apps / 0 ECC at "
+               "lease hours < 10.5; no sealed-reserve path opened",
+            C2="complete = every pre-registered sdar_le32k arm has all planned items; PASS iff complete AND "
+               "max(delta(geo@90 vs allkept_fa4), delta(geo@95 vs allkept_fa4)) >= -3.0 pp (point) AND geo@95 "
+               "eligible-weighted physical skip >= 0.90 AND for every X in {em:2} + matched SOTAs: geo@95 is within "
+               "noise (paired two-sided 95% CI upper bound of geo@95 - X >= 0) or Pareto-dominates X (accuracy and "
+               "physical skip both >= X's)",
+            C3="complete = every pre-registered llada_long108 arm has all 108 items AND every in-house arm has all 395 "
+               "seen items; PASS iff complete AND on full_503 geo@90 or geo@95 vs allkept_fa4 has two-sided 95% CI "
+               "lower bound > -2.0 pp (conservative reading of 'CI_lo'; the one-sided 95% LB is reported alongside) "
+               "or point >= -1.5 pp with unseen_108 point >= -3.0 pp, AND geo@95 full_503 physical skip >= 0.90, AND "
+               "every matched SOTA on unseen_108 is Pareto-dominated by geo@90 or geo@95 (accuracy and physical skip "
+               "both >=)",
+            C4="PASS iff Stage 3 timed spans have 0 compiles / captures, LLaDA pinned-MoE |residual drift| <= 0.5 %, "
+               "SDAR RMSNorm pin active, AND primal@95 speedup_vs_dense > 1.0 with ratio_vs_em2b CI upper bound < 1.0 "
+               "on SDAR 4x32K and 8x32K and LLaDA 4x128K (real LongBench-v2 maps, measured N/C and f), AND live B = 1 "
+               "geo@95 median S/N over the 14 timed items below allkept_fa4's on both models (native_dense reported)",
+            C5="every file listed in handoff C5 present in final_report/attempt001/"),
+        execution=plan,
+        sealed=dict(untouched=["RULER 32K/128K/4K seed 20261215", "DG GW-45K parents n=31", "DG GW-90K BFS n=26"],
+                    guard="gate2a1_common.sealed_guard on every entry point"),
+    )
+    c.write_public(c.PROTOCOL, proto, exist_ok=False)
+    c.PROTOCOL.chmod(0o444)
+    print(json.dumps(dict(arms=arms, matched={m: {k: (v["knob"], round(v["physical_skip_dev"], 4), v["flag"])
+                                                   for k, v in sota_cal[m]["matched"].items()} for m in c.MODELS},
+                          blasst={m: sota_cal[m]["blasst"]["c"] for m in c.MODELS}), indent=1))
+
+
+# ================================================================================================ execution plan
+HIST_N = REPO / "results/multimodel_longbench_v2_20261104/attempt002/analysis001/scored_records.jsonl"
+
+
+def _lin(pts):
+    xm = sum(x for x, _ in pts) / len(pts)
+    ym = sum(y for _, y in pts) / len(pts)
+    den = sum((x - xm) ** 2 for x, _ in pts)
+    spread = (max(x for x, _ in pts) - min(x for x, _ in pts)) / xm if xm else 0.
+    b = sum((x - xm) * (y - ym) for x, y in pts) / den if den and spread >= 0.10 else 0.   # constant if no range
+    return dict(a=ym - b * xm, b=max(b, 0.), n=len(pts), length_spread=spread)
+
+
+def per_call_points(recs, model, pred):
+    """(prompt tokens, audit seconds per denoising call) of every probe / calibration arm matching ``pred``."""
+    pts = []
+    for r in recs:
+        if r["model"] != model:
+            continue
+        for arm, v in r["arms"].items():
+            if pred(arm):
+                pts += [(P, S / max(N, 1)) for P, S, N in zip(v["prompt_tokens"], v["S"], v["N"])]
+    return pts
+
+
+def hist_n():
+    """Historical 20261104 LLaDA LongBench dense (``dense_native``) denoising calls per item by prompt bucket."""
+    from collections import defaultdict
+    out = defaultdict(list)
+    for line in HIST_N.read_text().splitlines():
+        r = json.loads(line)
+        n = (r.get("counts") or {}).get("denoising_forwards")
+        if r.get("model") == "llada22" and r.get("arm") == "dense_native" and n:
+            out[r["prompt_tokens"] >= 100000].append(n)
+    return {("ge100k" if k else "lt100k"): sum(v) / len(v) for k, v in out.items()}
+
+
+def cmd_plan(args):
+    """Pre-registered execution plan (stage order, safety-net budget rule, reserves) from the label-free exposed-dev
+    probes (per-call audit seconds vs prompt length), the historical LLaDA LongBench calls per item and the label-free
+    cohort token counts. Written once; ``freeze --plan`` embeds it in the protocol."""
+    out = c.S0 / "execution_plan.json"
+    assert not out.exists()
+    recs = [c.read(p) for p in sorted(PROBE.glob("*/probe.json"))]
+    priv = {k: c.read(c.PRIVATE / "cohorts" / f"{k}.json") for k in ("llada_long108", "llada_seen395", "sdar_le32k")}
+    L = {k: [len(r["ids"]) for r in v] for k, v in priv.items()}
+    hn = hist_n()
+    inh = set(c.INHOUSE)
+    fit = {}
+    for model in c.MODELS:
+        fit[model] = dict(inhouse=_lin(per_call_points(recs, model, lambda a: a in inh)),
+                          sota=_lin(per_call_points(recs, model, lambda a: a.startswith("sota:"))),
+                          prefill=_lin([(P, t) for r in recs if r["model"] == model for v in [next(iter(r["arms"].values()))]
+                                        for P, t in zip(v["prompt_tokens"], v["prefill"])]))
+
+    def item_cost(model, P, n_in, n_sota, N):
+        f = fit[model]
+        per = lambda m: max(1e-3, m["a"] + m["b"] * P)                               # noqa: E731
+        return per(f["prefill"]) if f["prefill"]["n"] else 0., n_in * N * per(f["inhouse"]), n_sota * N * per(f["sota"])
+    n_sdar_sota, n_llada_sota = len(args.sota_arms_sdar), len(args.sota_arms_llada)
+    est = {}
+    for cohort, model, n_sota, N in (("sdar_le32k", "sdar", n_sdar_sota, args.n_sdar),
+                                     ("llada_long108", "llada", n_llada_sota, hn["ge100k"]),
+                                     ("llada_seen395", "llada", 0, hn["lt100k"])):
+        pre = inh_ = so = 0.
+        for P in L[cohort]:
+            a, b, s_ = item_cost(model, P, 6, n_sota, N)
+            pre, inh_, so = pre + a, inh_ + b, so + s_
+        est[cohort] = dict(prefill_h=pre / 3600, inhouse_h=inh_ / 3600, sota_h=so / 3600,
+                           total_h=(pre + inh_ + so) / 3600, N_per_item=N, items=len(L[cohort]))
+    now = c.lease_hours()
+    s1 = est["sdar_le32k"]["total_h"]
+    s2a = est["llada_long108"]["total_h"]
+    s2b = est["llada_seen395"]["total_h"]
+    avail = c.WORKER_CUTOFF_HOURS - args.reserve_hours - now - args.freeze_overhead_hours
+    plan = dict(
+        gate="2A-1", stage="0C_execution_plan", utc=c.utc(), **c.git_identity(), lease_hours=now,
+        order=["stage1 sdar_le32k: every pre-registered arm, all 116 items (item-major, shared prefill, seeded order)",
+               "stage2A llada_long108: every pre-registered arm, all 108 items (item-major, shared prefill, seeded "
+               "order)", "stage2B llada_seen395: the 6 in-house arms, seeded order, until the Stage 3/4 reserve",
+               "stage2C (handoff stretch): only if 2B completes with < 7.5 h elapsed (C1 slice, then SDAR > 32K)",
+               "stage3 clean locked-clock timing (live B = 1 + Gate 3 E2E with real maps)", "stage4 closeout"],
+        handoff_priority="handoff Stage 2 'Strict Priority Order (Unseen Reserve FIRST!)': the primary unseen family "
+                         "(Stage 1 + 2A, every arm) is completed before the previously examined 395; 2B then runs in its "
+                         "seeded order (a cutoff leaves an unbiased random subset, reported as partial)",
+        safety_net=dict(reserve_hours=args.reserve_hours, cutoff_hours=c.WORKER_CUTOFF_HOURS,
+                        stage1=dict(budget_rule=True, later_hours=round(est["llada_long108"]["prefill_h"] +
+                                                                        est["llada_long108"]["inhouse_h"], 3)),
+                        stage2a=dict(budget_rule=True, later_hours=0.),
+                        stage2b=dict(stop_hours=round(c.WORKER_CUTOFF_HOURS - args.reserve_hours, 3)),
+                        rule="BudgetRule (monotone): in-house arms always run; sota arms of item i run only while now + "
+                             "c_sota + remaining in-house items x c_in + later_h + reserve_h <= 9.5 h. Stage 1 protects "
+                             "the Stage 2A in-house work, Stage 2A only the Stage 3/4 reserve; it is a safety net that "
+                             "stays inactive when the estimates hold"),
+        estimates=est, fits=fit, historical_N=hn, available_hours_for_stages_1_2=avail,
+        projected=dict(stage1_end_h=now + args.freeze_overhead_hours + s1,
+                       stage2a_end_h=now + args.freeze_overhead_hours + s1 + s2a,
+                       stage2b_fraction_feasible=max(0., min(1., (avail - s1 - s2a) / s2b)) if s2b else None),
+        sota_arms=dict(sdar=args.sota_arms_sdar, llada=args.sota_arms_llada),
+        note="estimates from label-free exposed-dev probes (RULER 32K / 64K / 128K at output cap 128, first-call FA4 "
+             "specialization included, hence conservative) and historical calls per item; cohort token counts are "
+             "label-free")
+    c.write_public(out, plan, exist_ok=False)
+    print(json.dumps({k: plan[k] for k in ("estimates", "projected", "available_hours_for_stages_1_2")}, indent=1))
+
+
+# ================================================================================================ aggregation
+def load_records(stage_dir, arm):
+    p = Path(stage_dir) / c.arm_dir(arm) / "records.jsonl"
+    if not p.exists():
+        return {}
+    out = {}
+    for line in p.read_text().splitlines():
+        r = json.loads(line)
+        out[r["item_key"]] = r
+    return out
+
+
+def arm_summary(recs):
+    rs = list(recs.values())
+    if not rs:
+        return None
+    acc = [r["accounting"] for r in rs]
+    e = sum(a["eligible_tiles"] for a in acc)
+    k = sum(a["kept_tiles"] for a in acc)
+    pv = sum(a.get("pv_tiles", a["kept_tiles"]) for a in acc)
+    dl = sum(a.get("dense_layer_calls", 0) for a in acc)
+    lc = sum(a.get("denoise_layer_calls", 0) for a in acc)
+    N = sum(r["N"] for r in rs)
+    C = sum(r["C"] for r in rs)
+    S = sum(r["S_audit_seconds"] for r in rs)
+    W = sum(r["W_audit_seconds"] for r in rs)
+    out = c.result_breakdown(rs)
+    out.update(eligible_tiles=e, skipped_tiles=e - k, physical_skip=(e - k) / e if e else 0.,
+               pv_skip=(e - pv) / e if e else 0., dense_call_frac=dl / max(lc, 1), N=N / len(rs), C=C / len(rs),
+               N_over_C=N / max(C, 1), T=sum(r["T"] for r in rs) / len(rs), S=S / len(rs), W=W / len(rs),
+               S_over_N_ms=1000 * S / max(N, 1), prompt_tokens_mean=sum(r["prompt_tokens"] for r in rs) / len(rs),
+               max_alloc_gb=max(r.get("max_alloc_gb", 0) for r in rs),
+               timing_label="instrumented audit pass (audit=True)")
+    return out
+
+
+def paired(recs, a, b, margin):
+    keys = sorted(set(recs.get(a, {})) & set(recs.get(b, {})))
+    if not keys:
+        return None
+    x = [int(recs[a][k]["correct"]) for k in keys]
+    y = [int(recs[b][k]["correct"]) for k in keys]
+    out = c.paired_bootstrap(x, y, margin=margin)
+    out["mcnemar"] = c.mcnemar_exact(x, y)
+    return out
+
+
+def cohort_tables(protocol):
+    """{cohort: {arm: records}} for every stage directory present (C1 slice records merged into seen395 as extra
+    arms on their 100-item subset)."""
+    out = {}
+    for cohort, d in STAGE_DIRS.items():
+        if not d.exists():
+            continue
+        model = "sdar" if cohort.startswith("sdar") else "llada"
+        key = "llada_seen395" if cohort == "llada_seen395_c1" else cohort
+        arms = protocol["arms"][model][key]
+        tab = out.setdefault(cohort, {})
+        for a in arms:
+            r = load_records(d, a)
+            if r:
+                tab[a] = r
+    return out
+
+
+def write_csv(path, rows):
+    if not rows:
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    keys = list(dict.fromkeys(k for r in rows for k in r))
+    with open(path, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=keys)
+        w.writeheader()
+        w.writerows(rows)
+
+
+def flat(cohort, arm, s, planned):
+    return dict(cohort=cohort, arm=arm, n=s["n"], n_planned=planned, complete=s["n"] == planned,
+                overall=s["overall"], easy=s["easy"], hard=s["hard"], short=s["short"], medium=s["medium"],
+                long=s["long"], unparsed=s["unparsed_count"], eos_stop=s["eos_count"], cap_hit=s["cap_count"],
+                eligible_tiles=s["eligible_tiles"], skipped_tiles=s["skipped_tiles"],
+                physical_skip=s["physical_skip"], pv_skip=s["pv_skip"], dense_call_frac=s["dense_call_frac"],
+                N=s["N"], C=s["C"], N_over_C=s["N_over_C"], T=s["T"], S_over_N_ms=s["S_over_N_ms"], S=s["S"],
+                W=s["W"], prompt_tokens_mean=s["prompt_tokens_mean"], timing=s["timing_label"])
+
+
+def cmd_report(args):
+    protocol = c.read(c.PROTOCOL)
+    assert protocol["status"] == "frozen"
+    tabs = cohort_tables(protocol)
+    planned = {k: v["n"] for k, v in protocol["cohorts"].items() if isinstance(v, dict) and "n" in v}
+    planned["llada_seen395_c1"] = 100
+    c.FINAL.mkdir(parents=True, exist_ok=True)
+    summaries, rows = {}, {}
+    for cohort, tab in tabs.items():
+        summaries[cohort] = {a: arm_summary(r) for a, r in tab.items()}
+        rows[cohort] = [flat(cohort, a, s, planned.get(cohort)) for a, s in summaries[cohort].items() if s]
+    # full 503 for LLaDA (in-house arms: long108 + seen395 union)
+    full = {}
+    if "llada_long108" in tabs and "llada_seen395" in tabs:
+        for a in c.INHOUSE:
+            u = dict(tabs["llada_long108"].get(a, {}))
+            u.update(tabs["llada_seen395"].get(a, {}))
+            if u:
+                full[a] = u
+        summaries["llada_full503"] = {a: arm_summary(r) for a, r in full.items()}
+        rows["llada_full503"] = [flat("llada_full503", a, s, 503) for a, s in summaries["llada_full503"].items()]
+    # paired statistics
+    stats = {}
+    primary_p = []
+    for cohort in ("sdar_le32k", "llada_long108", "llada_seen395", "llada_full503", "sdar_gt32k"):
+        tab = full if cohort == "llada_full503" else tabs.get(cohort)
+        if not tab:
+            continue
+        margin = c.NI_MARGIN["llada_full503"] if cohort == "llada_full503" else c.NI_MARGIN["unseen"]
+        st = stats.setdefault(cohort, {})
+        sota = [a for a in tab if a.startswith("sota:") and a.split(":")[1].split("@")[0] in c.SELECTING_SOTAS]
+        best = None
+        if sota:
+            best = max(sota, key=lambda a: (summaries[cohort][a]["overall"] if summaries[cohort].get(a) else -1, a))
+        for g, refs in ((GEO90, REFS_90), (GEO95, REFS_95 + ((best,) if best else ()))):
+            for ref in refs:
+                p = paired(tab, g, ref, margin)
+                if p:
+                    st[f"{g} vs {ref}"] = p
+                    if cohort in protocol["stats"]["primary_family"]:
+                        primary_p.append((cohort, f"{g} vs {ref}", p["mcnemar"]["p"]))
+        for a in sota + ["sota:blasst@cal95"]:
+            if a in tab:
+                p = paired(tab, GEO95, a, margin)
+                if p:
+                    st.setdefault("geo95_vs_every_sota", {})[a] = p
+        st["best_matched_skip_sota"] = best
+    adj = c.holm([p for _, _, p in primary_p])
+    for (cohort, key, _), h in zip(primary_p, adj):
+        stats[cohort][key]["holm_p"] = h
+    c.write_public(c.FINAL / "paired_stats.json", dict(gate="2A-1", **c.git_identity(), utc=c.utc(),
+                                                       plan=protocol["stats"], cohorts=stats), exist_ok=True)
+    names = {"sdar_le32k": "sdar_unseen_le32k.csv", "llada_long108": "llada_unseen_108.csv",
+             "llada_seen395": "llada_seen_395.csv", "llada_full503": "llada_full_503.csv",
+             "sdar_gt32k": "sdar_gt32k_387.csv", "llada_seen395_c1": "llada_seen_395_c1_slice.csv"}
+    for cohort, rr in rows.items():
+        write_csv(c.FINAL / names[cohort], rr)
+    c.write_public(c.FINAL / "cohort_summaries.json", dict(gate="2A-1", **c.git_identity(), utc=c.utc(),
+                                                           summaries=summaries), exist_ok=True)
+    print(json.dumps({k: {a: (round(s["overall"], 2), round(s["physical_skip"], 4), s["n"])
+                          for a, s in v.items() if s} for k, v in summaries.items()}, indent=1))
+
+
+# ================================================================================================ privacy
+def cmd_privacy(args):
+    rec = c.scan_tree(c.STUDY)
+    extra = []
+    for p in (REPO / "experiments/gate2a1_common.py", REPO / "experiments/gate2a1_longbench_runner.py",
+              REPO / "experiments/gate2a1_report.py", REPO / "tests/test_gate2a1_longbench.py"):
+        extra += [f for f in c.scan_file(p, str(p.relative_to(REPO))) if f["rule"] == "credential_pattern"]
+    rec.update(gate="2A-1", utc=c.utc(), **c.git_identity(), code_credential_findings=extra,
+               forbidden_keys=list(c.FORBIDDEN_KEYS), passed=rec["passed"] and not extra)
+    c.write_public(Path(args.out), rec, exist_ok=True)
+    print(json.dumps({k: rec[k] for k in ("files_scanned", "passed")}), len(rec["findings"]), "findings")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("unit-tests")
+    s = sub.add_parser("freeze")
+    s.add_argument("--plan", default="")
+    s = sub.add_parser("plan")
+    s.add_argument("--reserve-hours", type=float, default=1.25)
+    s.add_argument("--freeze-overhead-hours", type=float, default=0.1)
+    s.add_argument("--n-sdar", type=float, default=25.)
+    s.add_argument("--sota-arms-sdar", nargs="+", required=True)
+    s.add_argument("--sota-arms-llada", nargs="+", required=True)
+    sub.add_parser("report")
+    s = sub.add_parser("privacy")
+    s.add_argument("out")
+    args = ap.parse_args(argv)
+    {"unit-tests": cmd_unit_tests, "freeze": cmd_freeze, "plan": cmd_plan, "report": cmd_report,
+     "privacy": cmd_privacy}[args.cmd](args)
+
+
+if __name__ == "__main__":
+    main()
