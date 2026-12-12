@@ -1,0 +1,25 @@
+{
+  "clock_reset_receipt": {
+    "command": "sudo -n nvidia-smi -i <uuid> -rgc",
+    "returncode": 0,
+    "stdout": "All done.",
+    "utc": "2026-12-11T10:35:27.826690+00:00"
+  },
+  "clocks_query": "345 MHz, 1980 MHz",
+  "clocks_reset": true,
+  "design_reviews_changed": [],
+  "design_reviews_untouched": true,
+  "frozen_kernels_ok": true,
+  "gate117_changed": [],
+  "gate117_sources_untouched": true,
+  "global_supervisor_changed": [],
+  "global_supervisor_untouched": true,
+  "purge_all_deleted": true,
+  "sealed_inventory_sha256": "aef45f97e582e5a8f22ccb74d689059539c4cb63f93b82e9fae167027a60bbe4",
+  "sealed_rule": "Stage 0A disjointness: zero SHA-256 overlap of every Gate 1.18 cohort with the sealed inventory and Gate 2 seed; no Gate 2 reserve opened; sealed inventory byte-identical now",
+  "sealed_untouched": true,
+  "weights_untouched": {
+    "llada22": true,
+    "sdar_8b_chat_b32": true
+  }
+}
