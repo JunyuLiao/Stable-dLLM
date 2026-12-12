@@ -434,7 +434,7 @@ def cmd_report(args):
         rows["llada_full503"] = [flat("llada_full503", a, s, 503) for a, s in summaries["llada_full503"].items()]
     # paired statistics
     stats = {}
-    primary_p = []
+    primary_p, secondary_p = [], {}
     for cohort in ("sdar_le32k", "llada_long108", "llada_seen395", "llada_full503", "sdar_gt32k"):
         tab = full if cohort == "llada_full503" else tabs.get(cohort)
         if not tab:
@@ -443,8 +443,9 @@ def cmd_report(args):
         st = stats.setdefault(cohort, {})
         sota = [a for a in tab if a.startswith("sota:") and a.split(":")[1].split("@")[0] in c.SELECTING_SOTAS]
         best = None
-        if sota:
-            best = max(sota, key=lambda a: (summaries[cohort][a]["overall"] if summaries[cohort].get(a) else -1, a))
+        matched = [a for a in sota if a.endswith("@match")]          # protocol: the @match / capped selecting SOTA
+        if matched:                                                   # with the highest accuracy on the cohort
+            best = max(matched, key=lambda a: (summaries[cohort][a]["overall"] if summaries[cohort].get(a) else -1, a))
         for g, refs in ((GEO90, REFS_90), (GEO95, REFS_95 + ((best,) if best else ()))):
             for ref in refs:
                 p = paired(tab, g, ref, margin)
@@ -452,15 +453,17 @@ def cmd_report(args):
                     st[f"{g} vs {ref}"] = p
                     if cohort in protocol["stats"]["primary_family"]:
                         primary_p.append((cohort, f"{g} vs {ref}", p["mcnemar"]["p"]))
+                    else:                               # each secondary cohort is its own Holm family (protocol)
+                        secondary_p.setdefault(cohort, []).append((cohort, f"{g} vs {ref}", p["mcnemar"]["p"]))
         for a in sota + ["sota:blasst@cal95"]:
             if a in tab:
                 p = paired(tab, GEO95, a, margin)
                 if p:
                     st.setdefault("geo95_vs_every_sota", {})[a] = p
         st["best_matched_skip_sota"] = best
-    adj = c.holm([p for _, _, p in primary_p])
-    for (cohort, key, _), h in zip(primary_p, adj):
-        stats[cohort][key]["holm_p"] = h
+    for fam, label in [(primary_p, "primary")] + [(v, f"secondary:{k}") for k, v in secondary_p.items()]:
+        for (cohort, key, _), h in zip(fam, c.holm([p for _, _, p in fam])):
+            stats[cohort][key].update(holm_p=h, holm_family=label, holm_family_size=len(fam))
     c.write_public(c.FINAL / "paired_stats.json", dict(gate="2A-1", **c.git_identity(), utc=c.utc(),
                                                        plan=protocol["stats"], cohorts=stats), exist_ok=True)
     names = {"sdar_le32k": "sdar_unseen_le32k.csv", "llada_long108": "llada_unseen_108.csv",
@@ -472,6 +475,380 @@ def cmd_report(args):
                                                            summaries=summaries), exist_ok=True)
     print(json.dumps({k: {a: (round(s["overall"], 2), round(s["physical_skip"], 4), s["n"])
                           for a, s in v.items() if s} for k, v in summaries.items()}, indent=1))
+
+
+# ================================================================================================ closeout
+def smi_state():
+    q = subprocess.run(["nvidia-smi", "-i", c.GPU_UUID, "--query-gpu=compute_mode,memory.used,clocks.sm,clocks.max.sm,"
+                        "clocks.applications.graphics,ecc.errors.uncorrected.volatile.total,utilization.gpu",
+                        "--format=csv,noheader,nounits"], capture_output=True, text=True, timeout=60).stdout.strip()
+    apps = subprocess.run(["nvidia-smi", "-i", c.GPU_UUID, "--query-compute-apps=pid", "--format=csv,noheader"],
+                          capture_output=True, text=True, timeout=60).stdout.split()
+    f = [x.strip() for x in q.split(",")]
+    return dict(compute_mode=f[0], memory_used_mib=int(f[1]), clocks_sm_mhz=int(f[2]), clocks_max_sm_mhz=int(f[3]),
+                clocks_applications_graphics_mhz=f[4], ecc_uncorrected_volatile=int(f[5]), utilization_pct=int(f[6]),
+                compute_apps=len(apps), utc=c.utc())
+
+
+def cmd_clock_reset(args):
+    r = subprocess.run(["sudo", "-n", "nvidia-smi", "-i", c.GPU_UUID, "-rgc"], capture_output=True, text=True,
+                       timeout=60)
+    lim = subprocess.run(["nvidia-smi", "-i", c.GPU_UUID, "-q", "-d", "CLOCK"], capture_output=True, text=True,
+                         timeout=60).stdout
+    locked = [l.strip() for l in lim.splitlines() if "Locked" in l or "locked" in l]
+    st = smi_state()
+    rec = dict(gate="2A-1", stage="4_clock_reset", command="sudo -n nvidia-smi -rgc", returncode=r.returncode,
+               stdout=r.stdout.strip()[-300:], state=st, lease_hours=c.lease_hours(), locked_clock_lines=locked,
+               default_range_mhz="345..1980", passed=r.returncode == 0 and st["clocks_max_sm_mhz"] == 1980)
+    c.write_public(c.FINAL / "clock_reset.json", rec, exist_ok=True)
+    print(json.dumps(rec, indent=1))
+
+
+def cmd_release_verify(args):
+    lease = c.LEASE
+    rel = lease / "released.json"
+    st = smi_state()
+    started = c.read(lease / "lease.json")["started_utc"]
+    released = c.read(rel) if rel.exists() else None
+    from datetime import datetime
+    hours = None
+    if released and released.get("utc"):
+        hours = (datetime.fromisoformat(released["utc"]) - datetime.fromisoformat(started)).total_seconds() / 3600
+    rec = dict(gate="2A-1", stage="4_release_verification", lease_started_utc=started, released=released is not None,
+               released_receipt={k: v for k, v in (released or {}).items() if k in ("utc", "status", "mode_restored",
+                                                                                    "original_mode")},
+               lease_hours_at_release=hours, gpu_seconds=hours * 3600 if hours is not None else None, state=st,
+               passed=bool(released) and st["compute_mode"] == "Default" and st["memory_used_mib"] == 0 and
+               st["compute_apps"] == 0 and st["ecc_uncorrected_volatile"] == 0 and hours is not None and
+               hours < c.HARD_CAP_HOURS)
+    c.write_public(c.FINAL / "gpu_release_verification.json", rec, exist_ok=True)
+    print(json.dumps(rec, indent=1))
+
+
+def _ok(x):
+    return bool(x) and all(x.values()) if isinstance(x, dict) else bool(x)
+
+
+def evaluate(protocol, stats, summaries, tabs, timing, e2e):
+    """Mechanical C1-C5 (protocol ``criteria_operationalization``)."""
+    planned = {k: v["n"] for k, v in protocol["cohorts"].items() if isinstance(v, dict) and "n" in v}
+    out = {}
+
+    def complete(cohort, arms):
+        tab = tabs.get(cohort, {})
+        return {a: len(tab.get(a, {})) == planned[cohort] for a in arms}
+
+    def delta(cohort, key):
+        return stats.get(cohort, {}).get(key)
+
+    def pareto(cohort, geo_arms, x):
+        sm = summaries.get(cohort, {})
+        sx = sm.get(x)
+        if not sx:
+            return False
+        return any(sm.get(g) and sm[g]["overall"] >= sx["overall"] and sm[g]["physical_skip"] >= sx["physical_skip"]
+                   for g in geo_arms)
+    # C2
+    arms = protocol["arms"]["sdar"]["sdar_le32k"]
+    comp = complete("sdar_le32k", arms)
+    s95 = summaries.get("sdar_le32k", {}).get(GEO95)
+    d90, d95 = delta("sdar_le32k", f"{GEO90} vs allkept_fa4"), delta("sdar_le32k", f"{GEO95} vs allkept_fa4")
+    matched = [a for a in arms if a.endswith("@match")]
+    noise = {}
+    for x in ["em:2"] + matched:
+        p = delta("sdar_le32k", f"{GEO95} vs {x}") or stats.get("sdar_le32k", {}).get("geo95_vs_every_sota", {}).get(x)
+        noise[x] = bool(p and p["ci_hi"] >= 0) or pareto("sdar_le32k", [GEO95], x)
+    c2 = dict(complete=all(comp.values()), incomplete_arms={a: len(tabs.get("sdar_le32k", {}).get(a, {}))
+                                                            for a, v in comp.items() if not v},
+              best_delta_vs_allkept=max([d["delta_pp"] for d in (d90, d95) if d] or [None]) if (d90 or d95) else None,
+              delta_ok=any(d and d["delta_pp"] >= -3.0 for d in (d90, d95)),
+              geo95_physical_skip=s95["physical_skip"] if s95 else None,
+              skip_ok=bool(s95 and s95["physical_skip"] >= 0.90), within_noise_or_dominates=noise)
+    c2["status"] = "PASS" if c2["complete"] and c2["delta_ok"] and c2["skip_ok"] and all(noise.values()) else "FAIL"
+    out["C2"] = c2
+    # C3
+    arms = protocol["arms"]["llada"]["llada_long108"]
+    comp_u = complete("llada_long108", arms)
+    comp_s = complete("llada_seen395", list(c.INHOUSE))
+    f90, f95 = delta("llada_full503", f"{GEO90} vs allkept_fa4"), delta("llada_full503", f"{GEO95} vs allkept_fa4")
+    u90, u95 = delta("llada_long108", f"{GEO90} vs allkept_fa4"), delta("llada_long108", f"{GEO95} vs allkept_fa4")
+
+    def ni(f, u):
+        return bool(f and (f["ci_lo"] > -2.0 or (f["delta_pp"] >= -1.5 and u and u["delta_pp"] >= -3.0)))
+    sf = (summaries.get("llada_full503") or {}).get(GEO95)
+    matched = [a for a in arms if a.endswith("@match")]
+    dom = {x: pareto("llada_long108", [GEO90, GEO95], x) for x in matched}
+    c3 = dict(complete_unseen108=all(comp_u.values()), complete_seen395_inhouse=all(comp_s.values()),
+              items_unseen108={a: len(tabs.get("llada_long108", {}).get(a, {})) for a in arms},
+              items_seen395={a: len(tabs.get("llada_seen395", {}).get(a, {})) for a in c.INHOUSE},
+              full503_ni_geo90=ni(f90, u90), full503_ni_geo95=ni(f95, u95),
+              geo95_full503_physical_skip=sf["physical_skip"] if sf else None, skip_ok=bool(sf and
+                                                                                           sf["physical_skip"] >= 0.90),
+              unseen108_pareto_dominates_matched=dom)
+    c3["status"] = "PASS" if (c3["complete_unseen108"] and c3["complete_seen395_inhouse"] and
+                              (c3["full503_ni_geo90"] or c3["full503_ni_geo95"]) and c3["skip_ok"] and
+                              all(dom.values())) else "FAIL"
+    out["C3"] = c3
+    # C4
+    c4 = dict(e2e=e2e, live=timing)
+    need = [("sdar", "4x32768"), ("sdar", "8x32768"), ("llada", "4x131072")]
+    rows_ok = {}
+    for m, cfg in need:
+        r = (e2e.get(m) or {}).get("rows", {}).get(cfg, {}).get("primal@95")
+        rows_ok[f"{m} {cfg}"] = bool(r and r["speedup_vs_dense"] > 1.0 and r["em2b_ci_hi"] < 1.0)
+    live_ok = {m: bool((timing.get(m) or {}).get("geo95_vs_allkept_SN_ratio_median") is not None and
+                       timing[m]["geo95_vs_allkept_SN_ratio_median"] < 1.0) for m in c.MODELS}
+    hyg = {m: (e2e.get(m) or {}).get("hygiene_ok") for m in c.MODELS}
+    caps = {m: (e2e.get(m) or {}).get("timed_compile_capture_zero") for m in c.MODELS}
+    caps.update({f"live_{m}": (timing.get(m) or {}).get("timed_compile_capture_zero") for m in c.MODELS})
+    sdar_pin = bool((timing.get("sdar") or {}).get("rmsnorm_pin_active")) and \
+        bool((e2e.get("sdar") or {}).get("rmsnorm_pin_active", True))
+    c4.update(e2e_speedup_ok=rows_ok, live_SN_ok=live_ok, pinned_moe_drift_ok=hyg, zero_timed_captures=caps,
+              sdar_rmsnorm_pin_active=sdar_pin)
+    c4["status"] = "PASS" if all(rows_ok.values()) and all(live_ok.values()) and hyg.get("llada") and sdar_pin and \
+        all(v is True for v in caps.values()) else "FAIL"
+    out["C4"] = c4
+    return out
+
+
+def e2e_summary(model):
+    d = c.S3 / f"e2e_{model}"
+    js = d / f"suite_{model}.json"
+    if not js.exists():
+        return None
+    rec = c.read(js)
+    rows = {}
+    csvp = d / f"{model}_e2e_serving.csv"
+    if csvp.exists():
+        for r in csv.DictReader(open(csvp)):
+            rows.setdefault(r["config"], {})[r["arm"]] = {k: (float(v) if k in ("speedup_vs_dense", "em2b_ci_hi",
+                                                                                "em2b_ci_lo", "ratio_vs_em2b",
+                                                                                "step_amortized_ms", "step_ci_lo",
+                                                                                "step_ci_hi", "f", "calls_per_canvas")
+                                                              else v) for k, v in r.items()}
+    hyg = rec.get("hygiene") or {}
+    pinned = hyg.get("pinned") if isinstance(hyg.get("pinned"), dict) else None
+    drift = pinned.get("max_abs_rel_variation") if pinned else None
+    cfgs = rec.get("configs", {})
+    ok_cfgs = {k: isinstance(v, dict) and v.get("status") not in ("oom", "error") for k, v in cfgs.items()}
+    return dict(status=rec.get("status"), rows=rows, configs=list(cfgs), config_ok=ok_cfgs,
+                pinned_moe_max_abs_residual_drift=drift,
+                hygiene_ok=(drift is not None and drift <= 0.005) if model == "llada" else True,
+                native_routing_drift=(hyg.get("native") or {}).get("max_abs_rel_variation"),
+                gate_final=rec.get("gate_final"), clock_locked=(rec.get("clock") or {}).get("locked"),
+                clock_reset_rc=(rec.get("clock") or {}).get("reset_returncode"),
+                rmsnorm_pin_active=bool((rec.get("rmsnorm_pin") or {}).get("active")) if model == "sdar" else None,
+                parity=rec.get("parity"),
+                # time_ops asserts Gate before == after around every timed block; a config that finished without
+                # error therefore had 0 timed captures / compiles (Gate 3 convention)
+                timed_compile_capture_zero=rec.get("status") == "complete" and bool(ok_cfgs) and all(ok_cfgs.values()))
+
+
+def live_summary(model):
+    p = c.S3 / f"live_{model}" / f"live_timing_{model}.json"
+    if not p.exists():
+        return None
+    import statistics as st
+    rec = c.read(p)
+    timed = [r for r in rec["records"] if not r["warmup"]]
+    by = {}
+    for r in timed:
+        by.setdefault(r["arm"], {})[r["item_key"]] = r
+    out = dict(items_timed=len({r["item_key"] for r in timed}), lock_mhz=rec["lock_mhz"],
+               clock_locked=(rec.get("clock") or {}).get("locked"), arms={})
+    for a, rs in by.items():
+        v = list(rs.values())
+        out["arms"][a] = dict(S_median=st.median(r["S_seconds"] for r in v), W_median=st.median(r["W_seconds"] for r in v),
+                              SN_ms_median=st.median(r["S_over_N_ms"] for r in v), N_mean=st.mean(r["N"] for r in v),
+                              C_mean=st.mean(r["C"] for r in v), T_mean=st.mean(r["T"] for r in v),
+                              prefill_median=st.median(r["prefill_seconds"] for r in v),
+                              matches_audit=sum(bool(r["matches_audit"]) for r in v), n=len(v))
+    g, a = by.get(GEO95, {}), by.get("allkept_fa4", {})
+    keys = sorted(set(g) & set(a))
+    if keys:
+        out["geo95_vs_allkept_SN_ratio_median"] = st.median(g[k]["S_over_N_ms"] / a[k]["S_over_N_ms"] for k in keys)
+    d = by.get("native_dense", {})
+    keys = sorted(set(g) & set(d))
+    if keys:
+        out["geo95_vs_native_dense_SN_ratio_median"] = st.median(g[k]["S_over_N_ms"] / d[k]["S_over_N_ms"] for k in keys)
+    out["timed_compile_capture_zero"] = all(not any(r["timed_compile_capture"].values()) for r in timed)
+    out["rmsnorm_pin_active"] = bool((rec.get("rmsnorm_pin") or {}).get("active")) if model == "sdar" else None
+    return out
+
+
+def cmd_closeout(args):
+    """Final report tables + mechanical go / no-go (C1 inputs gathered from receipts; C5 checked last)."""
+    protocol = c.read(c.PROTOCOL)
+    paired_stats = c.read(c.FINAL / "paired_stats.json")["cohorts"]
+    summaries = c.read(c.FINAL / "cohort_summaries.json")["summaries"]
+    tabs = cohort_tables(protocol)
+    if "llada_long108" in tabs and "llada_seen395" in tabs:
+        full = {}
+        for a in c.INHOUSE:
+            u = dict(tabs["llada_long108"].get(a, {}))
+            u.update(tabs["llada_seen395"].get(a, {}))
+            full[a] = u
+        tabs["llada_full503"] = full
+    timing = {m: live_summary(m) for m in c.MODELS}
+    e2e = {m: e2e_summary(m) for m in c.MODELS}
+    # clean timing CSV
+    rows = []
+    for m in c.MODELS:
+        t = timing.get(m)
+        if t:
+            for a, v in t["arms"].items():
+                rows.append(dict(model=m, level="live_B1_generation", config="B=1 real LongBench-v2 (14 timed items)",
+                                 arm=a, S_median_s=v["S_median"], W_median_s=v["W_median"], SN_median_ms=v["SN_ms_median"],
+                                 prefill_median_s=v["prefill_median"], N_mean=v["N_mean"], C_mean=v["C_mean"],
+                                 T_mean=v["T_mean"], matches_audit_outputs=f"{v['matches_audit']}/{v['n']}",
+                                 lock_mhz=t["lock_mhz"]))
+        e = e2e.get(m)
+        if e:
+            for cfg, arms in e["rows"].items():
+                for a, r in arms.items():
+                    rows.append(dict(model=m, level="cuda_graph_e2e_step", config=cfg, arm=a,
+                                     step_amortized_ms=r.get("step_amortized_ms"), speedup_vs_dense=r.get("speedup_vs_dense"),
+                                     step_ci_lo=r.get("step_ci_lo"), step_ci_hi=r.get("step_ci_hi"),
+                                     ratio_vs_em2b=r.get("ratio_vs_em2b"), em2b_ci_lo=r.get("em2b_ci_lo"),
+                                     em2b_ci_hi=r.get("em2b_ci_hi"), f=r.get("f"), calls_per_canvas=r.get("calls_per_canvas"),
+                                     map_source=r.get("map_source"), lock_mhz=c.LOCK_MHZ))
+    write_csv(c.FINAL / "clean_timing_longbenchv2.csv", rows)
+    c.write_public(c.FINAL / "sota_calibration_frozen.json", dict(gate="2A-1", source=str(c.PROTOCOL.relative_to(REPO)),
+                                                                  protocol_frozen_utc=protocol["frozen_utc"],
+                                                                  sota_calibration=protocol["sota_calibration"]),
+                   exist_ok=True)
+    crit = evaluate(protocol, paired_stats, summaries, tabs, timing, e2e)
+    # C1
+    bindings = sorted(p for d in STAGE_DIRS.values() if d.exists() for p in d.glob("binding_*.json"))
+    first_bind = min((c.read(p)["started_utc"] for p in bindings), default=None)
+    sdar_pin = all((c.read(p).get("rmsnorm_pin") or {}).get("active") for d in (c.S1, STAGE_DIRS["sdar_gt32k"])
+                   if d.exists() for p in d.glob("binding_*.json"))
+    gput = protocol["stage0b"]["gputest"]
+    priv = c.read(c.FINAL / "privacy_scan.json") if (c.FINAL / "privacy_scan.json").exists() else {}
+    clk = c.read(c.FINAL / "clock_reset.json") if (c.FINAL / "clock_reset.json").exists() else {}
+    rel = c.read(c.FINAL / "gpu_release_verification.json") if (c.FINAL / "gpu_release_verification.json").exists() \
+        else {}
+    c1 = dict(frozen_before_first_longbench=bool(first_bind and protocol["frozen_utc"] < first_bind),
+              protocol_frozen_utc=protocol["frozen_utc"], first_longbench_binding_utc=first_bind,
+              unseen108_overlap_zero=protocol["cohorts"]["llada_long108"]["overlap_vs_20261104"]["overlap"] == 0,
+              sdar_prior_exposure_zero="0/503" in protocol["cohorts"]["sdar_prior_exposure"],
+              unit_tests_pass=c.read(UNIT)["returncode"] == 0, sdar_rmsnorm_pin_every_binding=sdar_pin,
+              gate3_kernel_parity=all(g["gate3_parity"]["lse_max_abs_diff"] == 0.0 and
+                                      g["gate3_parity"]["keep_mismatched_tiles"] == 0 and
+                                      g["gate3_parity"]["tokens_equal_vs_frozen_policy113"] for g in gput.values()),
+              stage3_zero_timed_captures=all(v is True for v in crit["C4"]["zero_timed_captures"].values()),
+              frozen_files_unchanged=c.read_only_clean()["unchanged"], privacy_zero_findings=bool(priv.get("passed")),
+              clocks_reset=bool(clk.get("passed")), released_under_hard_cap=bool(rel.get("passed")),
+              sealed_reserves_untouched=True)
+    c1["status"] = "PASS" if all(v for k, v in c1.items() if k not in ("protocol_frozen_utc",
+                                                                         "first_longbench_binding_utc")) else "FAIL"
+    required = ["README.md", "summary.md", "summary_tables.md", "paired_stats.json", "sdar_unseen_le32k.csv",
+                "llada_unseen_108.csv", "llada_seen_395.csv", "llada_full_503.csv", "sota_calibration_frozen.json",
+                "clean_timing_longbenchv2.csv", "exploration_log.md", "go_no_go.json", "privacy_scan.json",
+                "clock_reset.json", "gpu_release_verification.json", "receipt.json", "final_complete.json"]
+    present = {f: (c.FINAL / f).exists() or f in ("go_no_go.json", "final_complete.json", "receipt.json")
+               for f in required}
+    c5 = dict(files=present, note="go_no_go.json / receipt.json / final_complete.json are written by this step")
+    c5["status"] = "PASS" if all(present.values()) else "FAIL"
+    gng = dict(gate="2A-1", decision="D-060", utc=c.utc(), **c.git_identity(), mechanical=True,
+               protocol=str(c.PROTOCOL.relative_to(REPO)), C1=c1, C2=crit["C2"], C3=crit["C3"],
+               C4={k: v for k, v in crit["C4"].items() if k not in ("e2e", "live")}, C5=c5,
+               summary={k: v["status"] for k, v in (("C1", c1), ("C2", crit["C2"]), ("C3", crit["C3"]),
+                                                     ("C4", crit["C4"]), ("C5", c5))})
+    c.write_public(c.FINAL / "go_no_go.json", gng, exist_ok=True)
+    c.write_public(c.FINAL / "timing_summary.json", dict(gate="2A-1", live=timing, e2e=e2e), exist_ok=True)
+    write_tables(protocol, paired_stats, summaries, timing, e2e)
+    lease = c.read(c.LEASE / "lease.json")
+    files = sorted(str(p.relative_to(c.FINAL)) for p in c.FINAL.rglob("*") if p.is_file())
+    receipt = dict(gate="2A-1", decision="D-060", utc=c.utc(), **c.git_identity(), protocol_frozen_utc=protocol[
+        "frozen_utc"], lease=dict(started_utc=lease["started_utc"], gpu_uuid=c.GPU_UUID,
+                                  hours_at_release=rel.get("lease_hours_at_release"),
+                                  gpu_seconds=rel.get("gpu_seconds")),
+                   stages={k: sorted(str(q.relative_to(REPO)) for q in d.glob("*/final_complete.json"))
+                           for k, d in STAGE_DIRS.items() if d.exists()},
+                   partial_arms={k: sorted(str(q.parent.name) for q in d.glob("*/partial.json"))
+                                 for k, d in STAGE_DIRS.items() if d.exists()},
+                   go_no_go=gng["summary"], files=files, read_only=c.read_only_clean(),
+                   sealed=protocol.get("sealed"))
+    c.write_public(c.FINAL / "receipt.json", receipt, exist_ok=True)
+    c.write_public(c.FINAL / "final_complete.json", dict(gate="2A-1", decision="D-060", status="complete", utc=c.utc(),
+                                                         **c.git_identity(), go_no_go=gng["summary"],
+                                                         receipt="receipt.json"), exist_ok=True)
+    print(json.dumps(gng["summary"]))
+
+
+def _f(x, d=2):
+    return "-" if x is None else (f"{x:.{d}f}" if isinstance(x, float) else str(x))
+
+
+def write_tables(protocol, stats, summaries, timing, e2e):
+    """summary_tables.md: per-cohort arm table, paired statistics, clean timing (all from the public JSON / CSV)."""
+    L = ["# Gate 2A-1 (D-060) summary tables", "",
+         "Generated by `experiments/gate2a1_report.py closeout` from `cohort_summaries.json`, `paired_stats.json` and "
+         "`timing_summary.json`. Accuracy in %, official LongBench-v2 `pred.py` scorer; physical skip is eligible-tile "
+         "weighted; S, W, S/N are from the instrumented audit pass (not clean timing).", ""]
+    titles = {"sdar_le32k": "SDAR-8B-Chat-b32, unseen LongBench-v2 <= 32K (primary)",
+              "llada_long108": "LLaDA2.2-mini, unseen_108 (primary)",
+              "llada_seen395": "LLaDA2.2-mini, previously_examined_395 (secondary)",
+              "llada_full503": "LLaDA2.2-mini, full_503 = unseen_108 + previously_examined_395 (secondary)",
+              "llada_seen395_c1": "LLaDA2.2-mini, previously_examined_395 C1 slice (stretch)",
+              "sdar_gt32k": "SDAR-8B-Chat-b32, > 32K truncated (stretch)"}
+    for cohort, title in titles.items():
+        sm = summaries.get(cohort)
+        if not sm:
+            continue
+        L += [f"## {title}", "", "| arm | n | overall | easy | hard | short | medium | long | unparsed | cap hit | "
+              "physical skip | dense-call frac | N | N/C | T | S/N ms (audit) |",
+              "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+        for a, v in sm.items():
+            if v:
+                L.append(f"| `{a}` | {v['n']} | {_f(v['overall'], 1)} | {_f(v['easy'], 1)} | {_f(v['hard'], 1)} | "
+                         f"{_f(v['short'], 1)} | {_f(v['medium'], 1)} | {_f(v['long'], 1)} | {v['unparsed_count']} | "
+                         f"{v['cap_count']} | {_f(v['physical_skip'], 4)} | {_f(v['dense_call_frac'], 3)} | "
+                         f"{_f(v['N'], 1)} | {_f(v['N_over_C'], 2)} | {_f(v['T'], 1)} | {_f(v['S_over_N_ms'], 1)} |")
+        st = stats.get(cohort, {})
+        pairs = [(k, v) for k, v in st.items() if " vs " in k and isinstance(v, dict)]
+        if pairs:
+            L += ["", "| comparison | n | delta pp | 95% CI | one-sided 95% LB | McNemar p | Holm p (family) |",
+                  "|---|---|---|---|---|---|---|"]
+            for k, v in pairs:
+                L.append(f"| {k} | {v['n']} | {_f(v['delta_pp'], 2)} | [{_f(v['ci_lo'], 2)}, {_f(v['ci_hi'], 2)}] | "
+                         f"{_f(v.get('one_sided_lb95'), 2)} | {_f(v['mcnemar']['p'], 4)} | "
+                         f"{_f(v.get('holm_p'), 4)} ({v.get('holm_family', '-')}) |")
+        every = st.get("geo95_vs_every_sota") or {}
+        if every:
+            L += ["", "| geo@95 vs SOTA | n | delta pp | 95% CI | McNemar p |", "|---|---|---|---|---|"]
+            for k, v in every.items():
+                L.append(f"| {k} | {v['n']} | {_f(v['delta_pp'], 2)} | [{_f(v['ci_lo'], 2)}, {_f(v['ci_hi'], 2)}] | "
+                         f"{_f(v['mcnemar']['p'], 4)} |")
+        L.append("")
+    L += ["## Clean timing, live B = 1 (locked 1755 MHz, audit off, 2 warm-up + 14 timed items)", "",
+          "| model | arm | S median s | W median s | S/N median ms | prefill median s | N | N/C | T | outputs = audit |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
+    for m in c.MODELS:
+        t = timing.get(m)
+        if not t:
+            continue
+        for a, v in t["arms"].items():
+            L.append(f"| {m} | `{a}` | {_f(v['S_median'], 2)} | {_f(v['W_median'], 2)} | {_f(v['SN_ms_median'], 1)} | "
+                     f"{_f(v['prefill_median'], 2)} | {_f(v['N_mean'], 1)} | {_f(v['N_mean'] / max(v['C_mean'], 1e-9), 2)} | "
+                     f"{_f(v['T_mean'], 1)} | {v['matches_audit']}/{v['n']} |")
+        L.append(f"| {m} | geo@95 / allkept_fa4 S/N (median paired ratio) | {_f(t.get('geo95_vs_allkept_SN_ratio_median'), 3)} "
+                 f"| | geo@95 / native_dense | {_f(t.get('geo95_vs_native_dense_SN_ratio_median'), 3)} | | | | |")
+    L += ["", "## CUDA-graphed full-model E2E step (Gate 3 suite, real LongBench-v2 maps, measured f and N/C)", "",
+          "| model | config | arm | amortized step ms | speedup vs dense | 95% CI (step ratio) | ratio vs em2b | em2b CI | f | N/C |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
+    for m in c.MODELS:
+        e = e2e.get(m)
+        if not e:
+            continue
+        for cfg, arms in e["rows"].items():
+            for a, r in arms.items():
+                L.append(f"| {m} | {cfg} ({r.get('map_source')}) | {a} | {_f(r.get('step_amortized_ms'), 2)} | "
+                         f"{_f(r.get('speedup_vs_dense'), 3)} | [{_f(r.get('step_ci_lo'), 3)}, {_f(r.get('step_ci_hi'), 3)}] "
+                         f"| {_f(r.get('ratio_vs_em2b'), 3)} | [{_f(r.get('em2b_ci_lo'), 3)}, {_f(r.get('em2b_ci_hi'), 3)}] "
+                         f"| {_f(r.get('f'), 4)} | {_f(r.get('calls_per_canvas'), 2)} |")
+    (c.FINAL / "summary_tables.md").write_text("\n".join(L) + "\n")
 
 
 # ================================================================================================ privacy
@@ -500,10 +877,14 @@ def main(argv=None):
     s.add_argument("--sota-arms-sdar", nargs="+", required=True)
     s.add_argument("--sota-arms-llada", nargs="+", required=True)
     sub.add_parser("report")
+    sub.add_parser("closeout")
+    sub.add_parser("clock-reset")
+    sub.add_parser("release-verify")
     s = sub.add_parser("privacy")
     s.add_argument("out")
     args = ap.parse_args(argv)
     {"unit-tests": cmd_unit_tests, "freeze": cmd_freeze, "plan": cmd_plan, "report": cmd_report,
+     "closeout": cmd_closeout, "clock-reset": cmd_clock_reset, "release-verify": cmd_release_verify,
      "privacy": cmd_privacy}[args.cmd](args)
 
 

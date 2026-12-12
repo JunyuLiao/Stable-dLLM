@@ -373,3 +373,86 @@ def test_budget_rule_monotone_drop(tmp_path, monkeypatch):
     b2 = R.BudgetRule(tmp_path, reserve_h=1.0, later_h=2.0, cutoff_h=9.5, sota_init_s=1., inhouse_init_s=1.)
     assert b2.stopped_at == 1 and b2.c_sota == 600. and b2.select(4, inh + so, 1) == inh   # resumes the state
     assert not c.forbidden_keys_in(st)
+
+
+# ------------------------------------------------------------------------------------------------ report / criteria
+def test_matched_knob_rule():
+    from experiments import gate2a1_report as rp
+
+    def arm(skip, dense):
+        return dict(physical_skip=skip, pv_skip=skip, dense_layer_call_fraction=dense, n=8)
+    cal = {"arms": {"sota:mage@k0.95": arm(0.5, 0.1), "sota:mage@kmax_sparse_1tile": arm(0.87, 0.09),
+                    "sota:risa@k0.95": arm(0.7, 0.0), "sota:risa@kmax_sparse_1tile": arm(0.84, 0.0),
+                    "sota:sparse_d@k0.95": arm(0.93, 0.05), "sota:sparse_d@kmax_sparse_1tile": arm(0.97, 0.05)}}
+    m = rp.matched_knob(cal, "mage", 0.949)
+    assert m["knob"] == "max_sparse_1tile" and m["flag"] == "capped_by_dense_calls"
+    assert rp.matched_knob(cal, "risa", 0.949)["flag"] == "capped_by_method_minimum_reads"
+    s = rp.matched_knob(cal, "sparse_d", 0.949)                 # 0.97 exceeds the 96 % ceiling -> 0.95 knob
+    assert s["knob"] == 0.95 and s["flag"] is None
+
+
+def test_plan_fit_guard_degenerate_lengths():
+    from experiments import gate2a1_report as rp
+    flat = rp._lin([(32000, 0.10), (32010, 0.30)])              # one prompt length: no slope extrapolation
+    assert flat["b"] == 0. and abs(flat["a"] - 0.20) < 1e-12
+    fit = rp._lin([(32000, 0.1), (64000, 0.2), (128000, 0.4)])
+    assert abs(fit["b"] * 32000 - 0.1) < 1e-9 and fit["b"] > 0
+
+
+def _summary(acc, skip):
+    return dict(overall=acc, physical_skip=skip)
+
+
+def test_c2_within_noise_or_pareto(monkeypatch):
+    from experiments import gate2a1_report as rp
+    arms = list(c.INHOUSE) + ["sota:mage@match", "sota:risa@match"]
+    protocol = {"cohorts": {"sdar_le32k": {"n": 2}, "llada_long108": {"n": 1}, "llada_seen395": {"n": 1}},
+                "arms": {"sdar": {"sdar_le32k": arms}, "llada": {"llada_long108": [], "llada_seen395": []}}}
+    tabs = {"sdar_le32k": {a: {"k1": {}, "k2": {}} for a in arms}}
+    summ = {"sdar_le32k": {a: _summary(30., 0.) for a in arms}}
+    summ["sdar_le32k"][rp.GEO95] = _summary(30., 0.95)
+    summ["sdar_le32k"]["sota:mage@match"] = _summary(35., 0.80)       # more accurate, less sparse: needs CI
+    summ["sdar_le32k"]["sota:risa@match"] = _summary(25., 0.70)       # Pareto-dominated by geo@95
+    ci = lambda lo, hi, d=0.: dict(delta_pp=d, ci_lo=lo, ci_hi=hi)     # noqa: E731
+    stats = {"sdar_le32k": {f"{rp.GEO90} vs allkept_fa4": ci(-5, 5), f"{rp.GEO95} vs allkept_fa4": ci(-5, 5, -1.),
+                            f"{rp.GEO95} vs em:2": ci(-3, 3),
+                            "geo95_vs_every_sota": {"sota:mage@match": ci(-10., 1., -5.),
+                                                    "sota:risa@match": ci(-1., 10., 5.)}}}
+    out = rp.evaluate(protocol, stats, summ, tabs, {}, {})
+    assert out["C2"]["status"] == "PASS" and all(out["C2"]["within_noise_or_dominates"].values())
+    stats["sdar_le32k"]["geo95_vs_every_sota"]["sota:mage@match"] = ci(-10., -1., -5.)   # significantly worse
+    out = rp.evaluate(protocol, stats, summ, tabs, {}, {})
+    assert out["C2"]["status"] == "FAIL" and not out["C2"]["within_noise_or_dominates"]["sota:mage@match"]
+    tabs["sdar_le32k"]["em:1"] = {"k1": {}}                                              # incomplete arm
+    stats["sdar_le32k"]["geo95_vs_every_sota"]["sota:mage@match"] = ci(-10., 1., -5.)
+    out = rp.evaluate(protocol, stats, summ, tabs, {}, {})
+    assert out["C2"]["status"] == "FAIL" and out["C2"]["incomplete_arms"] == {"em:1": 1}
+
+
+def test_report_best_sota_is_matched_and_secondary_holm(tmp_path, monkeypatch):
+    from experiments import gate2a1_report as rp
+    import json as _json
+    arms = list(c.INHOUSE) + ["sota:step_dllm@nom95", "sota:mage@match", "sota:risa@match", "sota:blasst@cal95"]
+    rng = __import__("random").Random(3)
+
+    def rec(k, correct):
+        return dict(item_key=k, correct=correct, parsed=True, difficulty="easy", length="short", domain="d", eos=True,
+                    at_cap=False, N=4, C=1, T=8, S_audit_seconds=1., W_audit_seconds=2., prompt_tokens=100,
+                    accounting=dict(eligible_tiles=10, kept_tiles=5, denoise_layer_calls=4, dense_layer_calls=0))
+    s1 = tmp_path / "s1"
+    for a in arms:
+        d = s1 / c.arm_dir(a)
+        d.mkdir(parents=True)
+        p = 0.9 if a == "sota:step_dllm@nom95" else 0.4                  # the best overall SOTA is a nominal arm
+        (d / "records.jsonl").write_text("".join(_json.dumps(rec(f"k{i:03d}", rng.random() < p)) + "\n"
+                                                 for i in range(40)))
+    monkeypatch.setattr(rp, "STAGE_DIRS", {"sdar_le32k": s1})
+    monkeypatch.setattr(c, "FINAL", tmp_path / "final")
+    prot = {"status": "frozen", "cohorts": {"sdar_le32k": {"n": 40}}, "arms": {"sdar": {"sdar_le32k": arms}},
+            "stats": {"primary_family": ["sdar_le32k"]}}
+    monkeypatch.setattr(c, "read", lambda p, _r=c.read: prot if p == c.PROTOCOL else _r(p))
+    rp.cmd_report(None)
+    st = _json.loads((tmp_path / "final" / "paired_stats.json").read_text())["cohorts"]["sdar_le32k"]
+    assert st["best_matched_skip_sota"].endswith("@match")
+    assert st[f"{rp.GEO95} vs allkept_fa4"]["holm_family"] == "primary"
+    assert st[f"{rp.GEO95} vs allkept_fa4"]["holm_family_size"] == 6
