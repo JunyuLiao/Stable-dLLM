@@ -118,6 +118,11 @@ def cmd_freeze(args):
             "llada": {"llada_long108": list(c.INHOUSE) + list(c.SOTA_NOMINAL) + matched_arms("llada"),
                       "llada_seen395": list(c.INHOUSE) + matched_arms("llada")
                       + ["sota:blasst@cal95", "sota:allkept_exact"]}}
+    xproc = {}
+    for m in c.MODELS:                        # cross-process determinism: gputest vs calibration process, dev item 0
+        first = json.loads((CAL / m / c.arm_dir(c.PRIMAL + "@95") / "records.jsonl").read_text().splitlines()[0])
+        xproc[m] = dict(gputest_sha=gput[m]["shared_prefill_parity"]["shared_sha"], calibration_sha=first["output_sha256"],
+                        identical=gput[m]["shared_prefill_parity"]["shared_sha"] == first["output_sha256"])
     probe = {}
     for p in sorted(PROBE.glob("*/probe.json")):
         r = c.read(p)
@@ -165,7 +170,7 @@ def cmd_freeze(args):
                                                                             determinism=g["determinism"],
                                                                             gate3_parity=g["gate3_kernel_parity"])
                                                                     for m, g in gput.items()}),
-        throughput_probe=probe,
+        throughput_probe=probe, cross_process_determinism=xproc,
         stats=dict(primary_family=["sdar_le32k", "llada_long108"],
                    comparisons={GEO90: list(REFS_90), GEO95: list(REFS_95) + ["best_matched_skip_sota"]},
                    best_matched_skip_sota="the @match / capped selecting SOTA with the highest accuracy on the cohort "
