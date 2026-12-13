@@ -496,10 +496,19 @@ def cmd_clock_reset(args):
     lim = subprocess.run(["nvidia-smi", "-i", c.GPU_UUID, "-q", "-d", "CLOCK"], capture_output=True, text=True,
                          timeout=60).stdout
     locked = [l.strip() for l in lim.splitlines() if "Locked" in l or "locked" in l]
+    import time
+    samples = []
+    for _ in range(20):                                    # idle SM clock samples over ~10 s (Gate 3 convention)
+        q = subprocess.run(["nvidia-smi", "-i", c.GPU_UUID, "--query-gpu=clocks.sm", "--format=csv,noheader,nounits"],
+                           capture_output=True, text=True, timeout=60).stdout.strip()
+        samples.append(int(q))
+        time.sleep(0.5)
     st = smi_state()
-    rec = dict(gate="2A-1", stage="4_clock_reset", command="sudo -n nvidia-smi -rgc", returncode=r.returncode,
+    unlocked = not all(x == c.LOCK_MHZ for x in samples) and all(345 <= x <= 1980 for x in samples)
+    rec = dict(gate="2A-1", stage="4_clock_reset", command="sudo -n nvidia-smi -i <uuid> -rgc", returncode=r.returncode,
                stdout=r.stdout.strip()[-300:], state=st, lease_hours=c.lease_hours(), locked_clock_lines=locked,
-               default_range_mhz="345..1980", passed=r.returncode == 0 and st["clocks_max_sm_mhz"] == 1980)
+               expected_range_mhz=[345, 1980], locked_mhz_during_timing=c.LOCK_MHZ, idle_sm_mhz_samples_10s=samples,
+               passed=r.returncode == 0 and st["clocks_max_sm_mhz"] == 1980 and unlocked)
     c.write_public(c.FINAL / "clock_reset.json", rec, exist_ok=True)
     print(json.dumps(rec, indent=1))
 
@@ -514,11 +523,15 @@ def cmd_release_verify(args):
     hours = None
     if released and released.get("utc"):
         hours = (datetime.fromisoformat(released["utc"]) - datetime.fromisoformat(started)).total_seconds() / 3600
+        if released.get("elapsed_seconds") is not None:          # the reservation tool's own elapsed clock
+            hours = max(hours, released["elapsed_seconds"] / 3600)
     rec = dict(gate="2A-1", stage="4_release_verification", lease_started_utc=started, released=released is not None,
-               released_receipt={k: v for k, v in (released or {}).items() if k in ("utc", "status", "mode_restored",
-                                                                                    "original_mode")},
+               released_receipt={k: v for k, v in (released or {}).items() if k in ("utc", "status", "elapsed_seconds",
+                                                                                    "restored_compute_mode")},
                lease_hours_at_release=hours, gpu_seconds=hours * 3600 if hours is not None else None, state=st,
-               passed=bool(released) and st["compute_mode"] == "Default" and st["memory_used_mib"] == 0 and
+               passed=bool(released) and released.get("status") == "released" and
+               released.get("restored_compute_mode") == "DEFAULT" and st["compute_mode"] == "Default" and
+               st["memory_used_mib"] == 0 and
                st["compute_apps"] == 0 and st["ecc_uncorrected_volatile"] == 0 and hours is not None and
                hours < c.HARD_CAP_HOURS)
     c.write_public(c.FINAL / "gpu_release_verification.json", rec, exist_ok=True)
@@ -645,16 +658,18 @@ def e2e_summary(model):
 
 
 def live_summary(model):
-    p = c.S3 / f"live_{model}" / f"live_timing_{model}.json"
-    if not p.exists():
+    found = sorted(c.S3.glob(f"live_{model}*/live_timing_{model}.json"))   # a rerun (live_<m>_r2) supersedes
+    if not found:
         return None
+    p = found[-1]
     import statistics as st
     rec = c.read(p)
     timed = [r for r in rec["records"] if not r["warmup"]]
     by = {}
     for r in timed:
         by.setdefault(r["arm"], {})[r["item_key"]] = r
-    out = dict(items_timed=len({r["item_key"] for r in timed}), lock_mhz=rec["lock_mhz"],
+    out = dict(source=str(p.relative_to(REPO)), status=rec.get("status", "complete"),
+               items_timed=len({r["item_key"] for r in timed}), lock_mhz=rec["lock_mhz"],
                clock_locked=(rec.get("clock") or {}).get("locked"), arms={})
     for a, rs in by.items():
         v = list(rs.values())
@@ -717,6 +732,7 @@ def cmd_closeout(args):
                                                                   protocol_frozen_utc=protocol["frozen_utc"],
                                                                   sota_calibration=protocol["sota_calibration"]),
                    exist_ok=True)
+    write_tables(protocol, paired_stats, summaries, timing, e2e)       # before the C5 presence check
     crit = evaluate(protocol, paired_stats, summaries, tabs, timing, e2e)
     # C1
     bindings = sorted(p for d in STAGE_DIRS.values() if d.exists() for p in d.glob("binding_*.json"))
@@ -757,7 +773,6 @@ def cmd_closeout(args):
                                                      ("C4", crit["C4"]), ("C5", c5))})
     c.write_public(c.FINAL / "go_no_go.json", gng, exist_ok=True)
     c.write_public(c.FINAL / "timing_summary.json", dict(gate="2A-1", live=timing, e2e=e2e), exist_ok=True)
-    write_tables(protocol, paired_stats, summaries, timing, e2e)
     lease = c.read(c.LEASE / "lease.json")
     files = sorted(str(p.relative_to(c.FINAL)) for p in c.FINAL.rglob("*") if p.is_file())
     receipt = dict(gate="2A-1", decision="D-060", utc=c.utc(), **c.git_identity(), protocol_frozen_utc=protocol[

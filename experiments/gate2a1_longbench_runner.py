@@ -1048,7 +1048,8 @@ def cmd_timing(args):
     torch.set_grad_enabled(False)
     from scripts.llada_value_compile_gate import Gate
     from experiments.gate3_stage1 import locked_clocks          # sudo -n nvidia-smi -lgc f,f; always -rgc on exit
-    c.sealed_guard(args.out)
+    import experiments.gate1_18_e2e                            # noqa: F401  locked_clocks' lazy smi() import must
+    c.sealed_guard(args.out)                                    # resolve before the LLaDA harness swaps `experiments`
     assert out.is_relative_to(c.STUDY) and protocol["status"] == "frozen"
     out.mkdir(parents=True, exist_ok=True)
     h = make_harness(model, rows, out)
@@ -1060,7 +1061,9 @@ def cmd_timing(args):
                 r = json.loads(l)
                 ref[(s.name, r["item_key"])] = r["output_sha256"]
     recs = []
+    status = "complete"
     with Gate() as gate, locked_clocks(args.lock_mhz) as clk:
+      try:
         for idx, row in enumerate(rows):
             c.checkpoint(args.stop_hours)
             prefill_s = h.prefill(row)
@@ -1088,10 +1091,13 @@ def cmd_timing(args):
                                  matches_audit=ref.get((s.name, c.item_key(row["id"])), None) == sha_ if ref else None))
             print("timing", idx, f"P={len(row['ids'])}", f"prefill={prefill_s:.2f}",
                   {r["arm"]: round(r["S_seconds"], 2) for r in recs if r["idx"] == idx}, flush=True)
-        snap = gate.snapshot()
+      except TimeoutError:                                      # worker cutoff: keep every finished item
+        status = "cutoff"
+      snap = gate.snapshot()
     c.write_public(out / f"live_timing_{model}.json", dict(
         gate="2A-1", stage="3_live_timing", model=model, cohort=args.cohort, utc=c.utc(), **c.git_identity(),
-        lock_mhz=args.lock_mhz, clock=clk, audit=False, items=len(rows), warmup_items=2, gate_cumulative=snap,
+        lock_mhz=args.lock_mhz, clock=clk, audit=False, status=status, items=len(rows),
+        items_completed=len({r["idx"] for r in recs}), warmup_items=2, gate_cumulative=snap,
         rmsnorm_pin=h.pin_receipt() if model == "sdar" else None, records=recs), exist_ok=True)
 
 

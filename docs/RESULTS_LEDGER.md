@@ -3784,3 +3784,41 @@ screen-mode leaves. Sub-EM controls use the same fast-lse discovery (`fsem:1`).
 [Report](../results/gate1_13_principled_alloc_fast_lse_20261208/final_report/attempt001/summary.md) ·
 [GO/NO-GO](../results/gate1_13_principled_alloc_fast_lse_20261208/final_report/attempt001/go_no_go.json) ·
 [Receipt](../results/gate1_13_principled_alloc_fast_lse_20261208/final_report/attempt001/receipt.json)
+
+## 2026-12-13 — Gate 2A-1 LongBench-v2 primary confirmation of `geo:2:disc=fast` on the Gate 3 stack (D-060, mechanical NO-GO)
+
+Protocol `results/gate2a1_longbenchv2_20261212/protocol/gate2a1_protocol.json`, frozen before any LongBench-v2 item.
+The panel used the official 0-shot template, middle truncation to window − 160, 128 output tokens, native greedy
+decoding (the official setting is temperature 0.1) and the strict `pred.py` scorer. Uncertainty is item-paired
+bootstrap (10,000 draws) with exact McNemar and Holm. Physical skip is eligible-tile weighted. Every SDAR run carried
+the Gate 1.16 RMSNorm pin. The primary cohorts are complete. previously_examined_395 is **partial** (388 / 395,
+pre-registered stop) and is never blended into the unseen claim.
+
+| Cohort (n) | `native_dense` | `allkept_fa4` | `em:2` | `geo@90` | `geo@95` (skip) |
+|---|---|---|---|---|---|
+| SDAR unseen ≤ 32K (116, complete) | 43.97 | 44.83 | 43.97 | 44.83 | 43.97 (0.9488) |
+| LLaDA unseen_108 at 128K (108, complete, at chance) | 25.00 | 24.07 | 26.85 | 25.93 | 26.85 (0.9497) |
+| LLaDA previously_examined (388 / 395, partial) | 31.44 | 33.25 | 33.51 | 33.25 | 32.22 (0.9496) |
+| LLaDA full (496 / 503, partial) | 30.04 | 31.25 | 32.06 | 31.65 | 31.05 (0.9496) |
+
+- **SOTAs.** Best matched SOTA on SDAR: `risa@match` 49.14 % at skip 0.70. `geo@95` − RISA = −5.17 pp, CI [−11.21,
+  +0.86].
+  - `sparse_d@match` scores 16.38 % (67 unparsed) and `step_dllm@match` 31.03 %.
+  - BLASST@cal95 skips 0 % of the physical K tiles.
+  - On LLaDA unseen_108, `geo@90` and `geo@95` Pareto-dominate every matched SOTA.
+- **Clean timing.** Locked 1755 MHz, audit off, 0 timed captures.
+  - CUDA-graphed E2E step with real LongBench-v2 maps, `geo@95` vs SplitDenseFused / EM@2B:
+    - SDAR 1×32K: 1.060× / 0.994.
+    - SDAR 4×32K: 1.280× / 0.884.
+    - SDAR 8×32K: 1.456× / 0.791.
+    - LLaDA 1×128K: 1.116× / 0.974.
+    - LLaDA 4×128K: 1.333× / 0.865.
+    - LLaDA 8×64K (synthetic maps): 1.337× / 0.859.
+  - Live B = 1, `geo@95` S/N vs `allkept_fa4`: SDAR 1.058, LLaDA 0.906. W is about prefill: 3.4 s / 41.6 s.
+- **Resources.** One H100 lease, 8.68 GPU-h, released and verified.
+
+[Report](../results/gate2a1_longbenchv2_20261212/final_report/attempt001/README.md) ·
+[GO/NO-GO](../results/gate2a1_longbenchv2_20261212/final_report/attempt001/go_no_go.json) ·
+[Paired stats](../results/gate2a1_longbenchv2_20261212/final_report/attempt001/paired_stats.json) ·
+[Clean timing](../results/gate2a1_longbenchv2_20261212/final_report/attempt001/clean_timing_longbenchv2.csv) ·
+[Receipt](../results/gate2a1_longbenchv2_20261212/final_report/attempt001/receipt.json)

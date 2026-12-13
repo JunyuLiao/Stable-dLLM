@@ -5584,3 +5584,45 @@ release was verified after orphaned MPS cleanup, 28 minutes after the
 
 Sources: `results/gate3_final_e2e_serving_20261212/final_report/attempt001/` (`go_no_go.json`, `summary.md`,
 `exploration_log.md`, `receipt.json`, `final_complete.json`).
+
+## 2026-12-13 — Close Gate 2A-1 (LongBench-v2 primary confirmation, D-060) as mechanical NO-GO: C3, C4 fail; C1, C2, C5 pass
+
+- **Scope.** First unblinded Gate 2 confirmation of the frozen `geo:2:disc=fast` (Primal R1-Geo(B) + fast_lse,
+  Gate 3 kernels) on LongBench-v2.
+  - SDAR-8B-Chat-b32: unseen ≤ 32K, n = 116.
+  - LLaDA2.2-mini: unseen_108 at 128K, plus previously_examined_395, reported separately.
+  - 6 in-house arms, plus `sota:allkept_exact`, 6 nominal and 5 matched Gate 1.15 SOTAs on the primary cohorts.
+  - One lease, 8.68 GPU-h.
+- **Freeze discipline.**
+  - The SOTA knobs and the SDAR BLASST threshold (c = 12,448.92, Alg. 2) were frozen on exposed RULER-32K dev before
+    any LongBench item.
+  - Every selecting SOTA stays below `geo@95`'s skip at its sparsest setting, so @match means `max_sparse_1tile`:
+    RISA is `capped_by_method_minimum_reads`, the others `capped_by_dense_calls`.
+  - The truncation bound follows the handoff, window − 128 − 32. As a result, 296 / 395 LLaDA inputs equal those of
+    20261104.
+- **Execution order kept despite the budget.** The handoff's 2B estimate (0.8-1.2 GPU-h) was too low; the pass costs
+  about 36 s per item even with shared prefill.
+  - The frozen order (Stage 1, then 2A with every arm, then 2B in seeded order) was kept.
+  - 2B stopped at the pre-registered 8.25 h with 388 / 395 items, and 2C was skipped by its gate.
+  - C3 therefore fails on completeness alone. A forced positive would have needed a post-freeze schedule change.
+- **Accuracy findings.**
+  - SDAR: `geo@95` ties `native_dense` (43.97 %) and trails `allkept_fa4` by 0.86 pp at 0.949 skip.
+  - LLaDA unseen_108 is at chance for every arm, so it cannot discriminate.
+  - LLaDA full (496): the in-house arms span 30.0-32.1 %; `geo@90` meets the −2 pp CI lower bound and `geo@95` meets
+    the alternative point clause.
+  - RISA at its sparsest setting beats `geo@95` on SDAR by 5.17 pp (CI [−11.21, +0.86], Holm p 0.876). This is
+    recorded as an open signal.
+- **Timing findings.**
+  - Real LongBench-v2 maps keep the batched E2E gains: SDAR 4 / 8×32K at 1.28 / 1.46× dense and 0.884 / 0.791×
+    EM@2B; LLaDA 4×128K at 1.33× dense and 0.865× EM@2B.
+  - Live B = 1 shows no gain: W is dominated by prefill, and on SDAR the eager sparse step is 1.06× `allkept_fa4`.
+  - The measured LongBench rates (SDAR f 0.369, N/C 3.69; LLaDA f 0.318, N/C 5.88) are less favourable than RULER.
+- **Negative / operational.**
+  - BLASST skips 0 % of the physical K tiles on both models.
+  - The LLaDA live-timing attempt 1 failed on a lazy import after the harness swapped the `experiments` package.
+    It is retained, and the rerun uses a runtime-only pre-import.
+  - The frozen plan over-projected Stage 1: the dev probes ran at cap 128, while LongBench answers stop after
+    N ≈ 5 calls.
+
+Sources: `results/gate2a1_longbenchv2_20261212/final_report/attempt001/` (`go_no_go.json`, `README.md`, `summary.md`,
+`exploration_log.md`, `receipt.json`, `final_complete.json`).

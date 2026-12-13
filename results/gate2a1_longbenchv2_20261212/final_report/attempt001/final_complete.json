@@ -1,0 +1,28 @@
+{
+  "branch": "multi-models",
+  "decision": "D-060",
+  "dirty_tracked": true,
+  "dirty_tracked_files": [
+    "ANDOFF.md",
+    "README.md",
+    "docs/DECISIONS.md",
+    "docs/RESULTS_LEDGER.md",
+    "experiments/gate2a1_longbench_runner.py",
+    "experiments/gate2a1_report.py",
+    "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+    "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+    "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+  ],
+  "gate": "2A-1",
+  "git_commit": "b4148e6f35993d03ab0cbc6f26d641768573539f",
+  "go_no_go": {
+    "C1": "PASS",
+    "C2": "PASS",
+    "C3": "FAIL",
+    "C4": "FAIL",
+    "C5": "PASS"
+  },
+  "receipt": "receipt.json",
+  "status": "complete",
+  "utc": "2026-12-13T04:31:11.849870+00:00"
+}

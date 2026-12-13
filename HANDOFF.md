@@ -1,3 +1,47 @@
+## 2026-12-13 — Gate 2A-1 closed: LongBench-v2 primary confirmation (D-060), mechanical NO-GO (C3, C4 fail; C1, C2, C5 pass)
+
+Commits on `multi-models`, all local and not pushed:
+- Stage 0A governance docs: `7b3dda663`.
+- Code and tests: `70971f659` and `6e555f754` (protocol freeze commit); closeout code `b4148e6f3`.
+- Public report, Stage 3 import fix and these docs: the commit that adds this entry.
+
+Run facts:
+- One H100 MPS lease, 2026-12-12T19:47:21Z to 2026-12-13T04:28:13Z, 8.68 GPU-h. Clocks were reset and verified;
+  the release was verified (Default, 0 MiB, 0 clients, 0 ECC).
+- The protocol was frozen (20:17:44Z) before the first LongBench-v2 binding (20:18:25Z).
+- `Global_Supervisor/`, the frozen kernels, `gate1_15_sota.py` and the sealed inventory are unchanged.
+- Every Gate 2 reserve stayed sealed: RULER 32K / 128K / 4K seed 20261215, DG GW-45K parents, DG GW-90K BFS.
+
+**Verdict:**
+- **C2 SDAR unseen ≤ 32K (n = 116) passes.**
+  - `geo@95` 43.97 % at physical skip 0.9488; `geo@90` 44.83 %; `allkept_fa4` 44.83 %; `native_dense` 43.97 %.
+  - `geo@95` vs `allkept_fa4`: −0.86 pp, CI [−4.31, +2.59]. The one-sided lower bound is −4.31.
+  - `sota:risa@match` reaches 49.14 % at skip 0.70. It is "within noise" only by its CI upper bound (+0.86): an
+    open signal, not a tie.
+- **C3 LLaDA fails, on completeness only.**
+  - previously_examined_395 reached 388 / 395 at the pre-registered 8.25 h stop.
+  - unseen_108 (128K) is at chance for every arm (21-28 % across all 18 arms). `geo@95` is 26.85 % at 0.9497 and Pareto-dominates
+    every matched SOTA.
+  - On full (496), `geo@90` vs `allkept_fa4` is +0.40 pp [−1.61, +2.42]; `geo@95` is −0.20 pp [−2.42, +2.02].
+- **C4 fails, on SDAR live B = 1 only.** `geo@95` S/N is 1.058× `allkept_fa4` and 1.185× `native_dense`. Real
+  LongBench-v2 map E2E steps pass:
+  - SDAR 1.28× / 1.46× dense at 4 / 8×32K (0.884 / 0.791× EM@2B).
+  - LLaDA 1.33× at 4×128K (0.865× EM@2B).
+  - LLaDA live S/N is 0.906× `allkept_fa4`; pinned-MoE drift is 0.074 %.
+- **C1 and C5 pass.** BLASST skips 0 % of the physical K tiles. Every @match SOTA is capped at its sparsest setting
+  below `geo@95`'s skip.
+
+**Next:**
+- A powered LLaDA LongBench-v2 comparison needs a cohort where LLaDA is above chance.
+- Optionally complete the 7 remaining previously examined items.
+- Show the SDAR gain on the batched / graphed serving path rather than eager B = 1.
+- Check the SDAR RISA signal on held-out data before any SOTA-dominance claim.
+- The other Gate 2 reserves remain sealed for the supervisor's decision.
+
+Sources: `results/gate2a1_longbenchv2_20261212/final_report/attempt001/` (`README.md`, `summary.md`,
+`go_no_go.json`, `exploration_log.md`, `receipt.json`, `final_complete.json`) and
+`results/gate2a1_longbenchv2_20261212/protocol/gate2a1_protocol.json`.
+
 ## 2026-12-12 — Gate 3 closed: final E2E serving (D-058), mechanical NO-GO (C2 fails; C1, C3, C4, C5 pass), Gate 2 still sealed
 
 Commits on `multi-models`, all local and not pushed:

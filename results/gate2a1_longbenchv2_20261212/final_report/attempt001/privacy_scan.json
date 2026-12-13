@@ -1,0 +1,41 @@
+{
+  "branch": "multi-models",
+  "code_credential_findings": [],
+  "dirty_tracked": true,
+  "dirty_tracked_files": [
+    "ANDOFF.md",
+    "README.md",
+    "docs/DECISIONS.md",
+    "docs/RESULTS_LEDGER.md",
+    "experiments/gate2a1_longbench_runner.py",
+    "experiments/gate2a1_report.py",
+    "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+    "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+    "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+  ],
+  "files_scanned": 191,
+  "findings": [],
+  "forbidden_keys": [
+    "text",
+    "prompt",
+    "completion",
+    "answer",
+    "gold",
+    "context",
+    "question",
+    "choice_A",
+    "choice_B",
+    "choice_C",
+    "choice_D",
+    "response",
+    "prediction",
+    "tokens",
+    "ids",
+    "input_ids"
+  ],
+  "gate": "2A-1",
+  "git_commit": "b4148e6f35993d03ab0cbc6f26d641768573539f",
+  "passed": true,
+  "private_dirs_not_0700": [],
+  "utc": "2026-12-13T04:31:18.726060+00:00"
+}
