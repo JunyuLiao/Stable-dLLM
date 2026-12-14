@@ -1,3 +1,50 @@
+## 2026-12-14 — Gate 2A-2 closed: unseen RULER 32K / 128K + Fair SOTA Protocol (D-062), mechanical NO-GO (C2 fails; C1, C3, C4, C5 pass)
+
+Commits on `multi-models`, all local and not pushed:
+- Stage 0A Supervisor files: `7e6141641`.
+- Code and tests (the protocol-freeze commit): `e6a1f4029`.
+- Public report, closeout code and these docs: the commit that adds this entry.
+
+Run facts:
+- One H100 MPS lease, 2026-12-14T02:28:56Z to 09:08:25Z, 6.658 GPU-h. Clocks were reset with `-rgc`, and the
+  release was verified (Default, 0 MiB, 0 apps, 0 ECC).
+- The protocol was frozen (02:35:22Z) before the first unseen RULER binding (02:46:52Z).
+- 0 SHA-256 overlap against 173 prior exposed RULER sources and the sealed inventory.
+- 32 CPU unit tests pass. Gate 3 kernel parity: lse 0.0, 0 keep mismatches, tokens identical, on both models.
+- `Global_Supervisor/`, the frozen kernels, `gate1_15_sota.py`, the sealed inventory and the Gate 2A-1 results are
+  unchanged.
+- RULER 4K, DG GW-45K parents and DG GW-90K BFS were never generated.
+
+**Verdict:**
+- **C2 fails (SDAR RULER 32K, n = 130), on non-inferiority only.**
+  - `geo@90` is −1.64 pp vs `allkept_fa4` (LB −5.01); `geo@95` is −2.36 pp (LB −5.35), against a −2.0 pp margin.
+  - All 21 arms are complete, and `geo@95` is Pareto-undominated at EffKV / canvas 1.25.
+  - The deficit sits in cwe, vt, niah_multiquery and niah_multikey_2.
+- **C3 passes.**
+  - LLaDA 32K: `geo@90` +1.95 pp (LB +0.18), `geo@95` +1.76 pp (LB −0.87); `geo@95` undominated at EffKV /
+    canvas 0.54.
+  - LLaDA 128K, all 21 arms 65 / 65: `geo@90` −1.85 pp with N/C 1.003×; `geo@95` −3.03 pp.
+- **C4 passes.** With real unseen RULER maps, CUDA-graphed `primal@95` vs SplitDenseFused (and the em@2B CI upper
+  bound):
+  - SDAR 1 / 4 / 8×32K: 1.087 / 1.324 / 1.547× (em@2B CI hi 0.991 / 0.908 / 0.818).
+  - LLaDA 4 / 8×32K: 1.109 / 1.175×.
+  - LLaDA 1 / 4×128K: 1.083 / 1.323×.
+  - Pinned-MoE drift is 0.068 %.
+  - Live B = 1 is reported only: `geo@95` S/N is 1.077 / 1.064 / 0.908× `allkept_fa4`.
+- **C1 and C5 pass.** LLaDA LongBench-v2 is now 503 / 503: `geo@90` 31.61 %, `geo@95` 30.82 %, `allkept_fa4`
+  31.01 %.
+- Fair SOTA Protocol: no faithful SOTA (@nom90, @nom95, paper defaults) dominates `geo@95` on any panel. On SDAR,
+  10 / 14 lose by 7-25 pp (Holm p < 0.01).
+
+**Next:**
+- The supervisor decides on D-062 follow-up. SDAR NI at −2.0 pp needs a larger SDAR cohort, or an analysis of the
+  cwe / vt / multiquery deficit, before any SDAR accuracy claim.
+- Watch the LLaDA 128K `geo@95` vs `em:2` signal: −4.21 pp, CI [−8.31, −0.82], Holm-adjusted secondary p 0.23.
+- RULER 4K and the GW reserves remain sealed.
+
+Sources: `results/gate2a2_ruler_long_20261214/final_report/attempt001/` (`summary.md`, `go_no_go.json`,
+`exploration_log.md`, `receipt.json`, `final_complete.json`).
+
 ## 2026-12-13 — Gate 2A-1 closed: LongBench-v2 primary confirmation (D-060), mechanical NO-GO (C3, C4 fail; C1, C2, C5 pass)
 
 Commits on `multi-models`, all local and not pushed:

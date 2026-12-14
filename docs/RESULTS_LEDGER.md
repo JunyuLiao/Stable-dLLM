@@ -3822,3 +3822,46 @@ pre-registered stop) and is never blended into the unseen claim.
 [Paired stats](../results/gate2a1_longbenchv2_20261212/final_report/attempt001/paired_stats.json) ·
 [Clean timing](../results/gate2a1_longbenchv2_20261212/final_report/attempt001/clean_timing_longbenchv2.csv) ·
 [Receipt](../results/gate2a1_longbenchv2_20261212/final_report/attempt001/receipt.json)
+
+## 2026-12-14 — Gate 2A-2 unseen RULER 32K / 128K confirmation of `geo:2:disc=fast` under the Fair SOTA Protocol (D-062, mechanical NO-GO)
+
+Protocol `results/gate2a2_ruler_long_20261214/protocol/gate2a2_protocol.json`, frozen before any unseen RULER item.
+- Cohorts: official RULER @ `c3f5e3b4` generator, seed 20261215 (+50000 for 128K), official caps, zero truncation,
+  0 overlap with prior exposed cohorts.
+- Scorer: official `string_match_all` / `_part`, equal-task average.
+- Uncertainty: task-stratified item-paired bootstrap (10,000 draws) with Holm.
+- EffKV / call: dense = 1, D-062 formulas.
+- Every SDAR run carried the RMSNorm pin.
+- All panels are complete: 21 arms × n.
+
+| Panel (n) | `native_dense` | `allkept_fa4` | `em:2` | `geo@90` | `geo@95` (EffKV / call, EffKV / canvas) |
+|---|---|---|---|---|---|
+| SDAR RULER 32K (130) | 67.22 | 67.03 | 65.76 | 65.38 | 64.67 (0.123, 1.25) |
+| LLaDA RULER 32K (130) | 89.15 | 88.10 | 90.21 | 90.05 | 89.86 (0.138, 0.54) |
+| LLaDA RULER 128K (65) | 86.67 | 88.21 | 89.38 | 86.36 | 85.18 (0.137, 0.57) |
+
+- **NI vs `allkept_fa4`** (one-sided 95 % LB, margin −2.0 pp):
+  - SDAR `geo@90` / `geo@95`: −5.01 / −5.35 (fail).
+  - LLaDA 32K: +0.18 / −0.87 (pass).
+  - LLaDA 128K point deltas: −1.85 / −3.03 pp.
+- **Best SOTA by accuracy** (EffKV / canvas):
+  - SDAR `blasst@cal90` 64.17 (5.64).
+  - LLaDA 32K `sparse_d@nom90` 90.36 (1.31).
+  - LLaDA 128K `sparse_d@nom90` 87.64 (1.33).
+  - `geo@95` is undominated on every panel.
+- **Clean timing.** Locked 1755 MHz, 0 timed captures.
+  - CUDA-graphed E2E step with real unseen maps, `primal@95` vs SplitDenseFused / em@2B:
+    - SDAR 1 / 4 / 8×32K: 1.087 / 1.324 / 1.547× (0.990 / 0.906 / 0.813).
+    - LLaDA 4 / 8×32K: 1.109 / 1.175× (0.973 / 0.929).
+    - LLaDA 1 / 4×128K: 1.083 / 1.323× (0.977 / 0.869).
+  - Live B = 1, `geo@95` S/N vs `allkept_fa4`: 1.077 / 1.064 / 0.908.
+- **LLaDA LongBench-v2 full_503** (Stage 0D, 503 / 503): `native_dense` 30.02, `allkept_fa4` 31.01, `em:2` 32.21,
+  `geo@90` 31.61, `geo@95` 30.82. This mixes unseen and previously examined items.
+- **Resources.** One H100 lease, 6.658 GPU-h, released and verified.
+
+[Report](../results/gate2a2_ruler_long_20261214/final_report/attempt001/README.md) ·
+[Summary](../results/gate2a2_ruler_long_20261214/final_report/attempt001/summary.md) ·
+[GO/NO-GO](../results/gate2a2_ruler_long_20261214/final_report/attempt001/go_no_go.json) ·
+[Paired stats](../results/gate2a2_ruler_long_20261214/final_report/attempt001/paired_stats.json) ·
+[Clean timing](../results/gate2a2_ruler_long_20261214/final_report/attempt001/clean_timing_ruler.csv) ·
+[Receipt](../results/gate2a2_ruler_long_20261214/final_report/attempt001/receipt.json)

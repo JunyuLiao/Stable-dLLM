@@ -31,6 +31,7 @@ from experiments import gate2a2_common as c  # noqa: E402
 UNIT = c.S0 / "unit_tests.json"
 GPUTEST = c.S0 / "gputest"
 TEST_FILE = "tests/test_gate2a2_ruler.py"
+S0D_RUN = c.S0D / "attempt001"
 
 
 # ================================================================================================ unit tests
@@ -409,7 +410,10 @@ def lbv2_effkv(arm, rs, model):
         elif cls == "sota":
             e = a["eligible_tiles"]
             a.update(eligible_rows=e, read_k_rows=a["kept_tiles"], read_v_rows=a.get("pv_tiles", a["kept_tiles"]))
-            how.add("tile-granularity (no native row counts in Gate 2A-1)")
+            meth = c.split_arm(arm)[0][5:]
+            how.add("exact (BLASST skips V at KV64-tile granularity; K fully read)" if meth == "blasst" else
+                    "near-exact (128-row blocks = 2 KV64 tiles)" if meth in ("sparse_d", "flashblock_sparsed") else
+                    "tile-granularity UPPER BOUND (token / page / 16-row selector; Gate 2A-1 kept no native row counts)")
         accs.append(a)
     eff = c.effkv_aggregate(arm, accs, N, C)
     eff.update(N_over_C=N / max(C, 1), accounting=sorted(how) or ["control = 1.000"])
@@ -419,7 +423,7 @@ def lbv2_effkv(arm, rs, model):
 def cmd_lbv2_report(args):
     from experiments import gate2a1_common as g21
     p21 = c.read(c.GATE2A1_PROTOCOL)
-    new = {a: _lbv2_load(c.S0D, a) for a in c.LBV2_ARMS}
+    new = {a: _lbv2_load(S0D_RUN, a) for a in c.LBV2_ARMS}
     seen = {a: _lbv2_load(c.GATE2A1_SEEN395, a) for a in c.LBV2_ARMS}
     long_ = {a: _lbv2_load(c.GATE2A1_LONG108, a) for a in c.LBV2_ARMS}
     full, rows, stats = {}, [], {}
@@ -788,6 +792,8 @@ def cmd_closeout(args):
                protocol=str(c.PROTOCOL.relative_to(REPO)), C1=c1, C2=crit["C2"], C3=crit["C3"], C4=crit["C4"], C5=c5,
                summary={k: v["status"] for k, v in (("C1", c1), ("C2", crit["C2"]), ("C3", crit["C3"]),
                                                      ("C4", crit["C4"]), ("C5", c5))})
+    gng["overall"] = "GO" if all(v == "PASS" for v in gng["summary"].values()) else "NO-GO"
+    gng["overall_rule"] = "GO iff C1-C5 all PASS (mechanical; clean negatives beat forced positives)"
     c.write_public(c.FINAL / "go_no_go.json", gng, exist_ok=True)
     lease = c.read(c.LEASE / "lease.json")
     files = sorted(str(p.relative_to(c.FINAL)) for p in c.FINAL.rglob("*") if p.is_file())
@@ -796,13 +802,14 @@ def cmd_closeout(args):
                    lease=dict(started_utc=lease["started_utc"], gpu_uuid=c.GPU_UUID,
                               hours_at_release=rel.get("lease_hours_at_release"), gpu_seconds=rel.get("gpu_seconds")),
                    stages={p: sorted(str(q.relative_to(REPO)) for q in d.glob("*/final_complete.json"))
-                           for p, d in list(c.PANEL_STAGE.items()) + [("lbv2_stage0d", c.S0D)] if d.exists()},
+                           for p, d in list(c.PANEL_STAGE.items()) + [("lbv2_stage0d", S0D_RUN)] if d.exists()},
                    partial_arms={p: sorted(q.parent.name for q in d.glob("*/partial.json"))
                                  for p, d in c.PANEL_STAGE.items() if d.exists()},
                    go_no_go=gng["summary"], files=files, read_only=c.read_only_clean(), sealed=protocol.get("sealed"))
     c.write_public(c.FINAL / "receipt.json", receipt, exist_ok=True)
     c.write_public(c.FINAL / "final_complete.json", dict(gate="2A-2", decision="D-062", status="complete", utc=c.utc(),
                                                          **c.git_identity(), go_no_go=gng["summary"],
+                                                         overall=gng["overall"],
                                                          receipt="receipt.json"), exist_ok=True)
     print(json.dumps(gng["summary"]))
 

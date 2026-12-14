@@ -1,0 +1,2685 @@
+{
+  "all_zero": true,
+  "branch": "multi-models",
+  "cohorts": {
+    "ruler128k_unseen": {
+      "generator_seeds": [
+        20311215,
+        20312215,
+        20313215,
+        20314215,
+        20315215,
+        20316215,
+        20317215,
+        20318215,
+        20319215,
+        20320215,
+        20321215,
+        20322215,
+        20323215
+      ],
+      "llada_input_hash_commitment": "965fdeb39aac3c2487221daaf48d45e466cdf7022fb8638e71299685b762eb0e",
+      "n": 65,
+      "prompt_hash_commitment": "db399dd9b64b153b20b778bcd77ec348685989a442b1615ce98437f6e2e2ec42"
+    },
+    "ruler32k_unseen": {
+      "generator_seeds": [
+        20261215,
+        20262215,
+        20263215,
+        20264215,
+        20265215,
+        20266215,
+        20267215,
+        20268215,
+        20269215,
+        20270215,
+        20271215,
+        20272215,
+        20273215
+      ],
+      "llada_input_hash_commitment": "8168167893e7168926c9dbeda6ae1b7e22bc081fe9832c0739717d35eef88ecc",
+      "n": 130,
+      "prompt_hash_commitment": "ea159a4750a87ebfb0af41266738221a0ffbd6ce0fef97efe6298d219b9ca083",
+      "sdar_input_hash_commitment": "ebd5455294d99eba726f0164bc00b82ed941020e038ead152969d2b5cad284f6"
+    }
+  },
+  "dirty_tracked": true,
+  "dirty_tracked_files": [
+    "ANDOFF.md",
+    "README.md",
+    "docs/DECISIONS.md",
+    "docs/RESULTS_LEDGER.md",
+    "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+    "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+    "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+  ],
+  "gate": "2A-2",
+  "git_commit": "7e6141641215520f9292c120623079f71997573e",
+  "hash_convention": "sha256(prompt text) per item (Gate 1.15 / 1.18 convention); ids = sha256(json(ids))",
+  "overlap_with_prior_exposed": {
+    "ruler128k_unseen": {
+      "dg_ruler128k_current_tile": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "gate1_14_sdar:ruler32k": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "gate1_14_sdar:ruler4k": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "gate1_18_dev:ruler128k_dev26.llada": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "gate1_18_dev:ruler32k_cal.llada": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "gate1_18_dev:ruler32k_cal.sdar": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "gate1_18_dev:ruler32k_dev65.llada": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "gate1_18_dev:ruler32k_dev65.sdar": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "gate1_18_dev:ruler64k_dev39.llada": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/cwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/fwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_multikey_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_multikey_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_multikey_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_multiquery": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_multivalue": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_single_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_single_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_single_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/qa_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/qa_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/vt": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/cwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/fwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_multikey_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_multikey_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_multikey_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_multiquery": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_multivalue": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_single_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_single_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_single_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/qa_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/qa_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/vt": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/cwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/fwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_multikey_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_multikey_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_multikey_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_multiquery": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_multivalue": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_single_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_single_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_single_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/qa_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/qa_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/vt": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/cwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/fwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_multikey_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_multikey_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_multikey_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_multiquery": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_multivalue": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_single_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_single_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_single_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/qa_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/qa_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/vt": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/cwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/fwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_multikey_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_multikey_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_multikey_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_multiquery": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_multivalue": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_single_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_single_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_single_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/qa_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/qa_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/vt": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/cwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/fwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_multikey_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_multikey_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_multikey_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_multiquery": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_multivalue": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_single_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_single_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_single_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/qa_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/qa_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/vt": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/cwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/fwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_multikey_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_multikey_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_multikey_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_multiquery": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_multivalue": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_single_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_single_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_single_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/qa_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/qa_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/vt": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/cwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/fwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_multikey_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_multikey_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_multikey_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_multiquery": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_multivalue": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_single_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_single_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_single_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/qa_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/qa_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/vt": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/cwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/fwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_multikey_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_multikey_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_multikey_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_multiquery": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_multivalue": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_single_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_single_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_single_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/qa_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/qa_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/vt": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/cwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/fwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_multikey_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_multikey_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_multikey_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_multiquery": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_multivalue": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_single_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_single_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_single_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/qa_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/qa_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/vt": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/cwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/fwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_multikey_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_multikey_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_multikey_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_multiquery": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_multivalue": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_single_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_single_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_single_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/qa_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/qa_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/vt": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/cwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/fwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_multikey_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_multikey_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_multikey_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_multiquery": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_multivalue": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_single_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_single_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_single_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/qa_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/qa_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/vt": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "llada22_calibration_ruler_historical": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "llada22_ruler128k_historical": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "llada_ruler32k_26_exposed_dev": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "llada_ruler4k_final130_exposed_dev": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "ruler4k_v19_calibration": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "ruler4k_v19_development": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "ruler4k_v19_final": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "trado_ruler32k_current_tile": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      }
+    },
+    "ruler32k_unseen": {
+      "dg_ruler128k_current_tile": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "gate1_14_sdar:ruler32k": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "gate1_14_sdar:ruler4k": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "gate1_18_dev:ruler128k_dev26.llada": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "gate1_18_dev:ruler32k_cal.llada": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "gate1_18_dev:ruler32k_cal.sdar": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "gate1_18_dev:ruler32k_dev65.llada": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "gate1_18_dev:ruler32k_dev65.sdar": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "gate1_18_dev:ruler64k_dev39.llada": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/cwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/fwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_multikey_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_multikey_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_multikey_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_multiquery": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_multivalue": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_single_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_single_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_single_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/qa_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/qa_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/vt": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/cwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/fwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_multikey_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_multikey_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_multikey_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_multiquery": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_multivalue": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_single_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_single_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_single_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/qa_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/qa_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/vt": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/cwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/fwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_multikey_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_multikey_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_multikey_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_multiquery": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_multivalue": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_single_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_single_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_single_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/qa_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/qa_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/vt": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/cwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/fwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_multikey_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_multikey_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_multikey_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_multiquery": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_multivalue": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_single_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_single_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_single_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/qa_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/qa_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/vt": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/cwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/fwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_multikey_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_multikey_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_multikey_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_multiquery": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_multivalue": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_single_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_single_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_single_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/qa_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/qa_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/vt": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/cwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/fwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_multikey_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_multikey_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_multikey_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_multiquery": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_multivalue": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_single_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_single_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_single_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/qa_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/qa_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/vt": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/cwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/fwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_multikey_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_multikey_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_multikey_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_multiquery": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_multivalue": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_single_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_single_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_single_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/qa_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/qa_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/vt": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/cwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/fwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_multikey_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_multikey_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_multikey_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_multiquery": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_multivalue": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_single_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_single_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_single_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/qa_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/qa_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/vt": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/cwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/fwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_multikey_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_multikey_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_multikey_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_multiquery": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_multivalue": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_single_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_single_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_single_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/qa_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/qa_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/vt": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/cwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/fwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_multikey_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_multikey_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_multikey_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_multiquery": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_multivalue": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_single_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_single_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_single_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/qa_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/qa_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/vt": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/cwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/fwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_multikey_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_multikey_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_multikey_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_multiquery": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_multivalue": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_single_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_single_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_single_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/qa_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/qa_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/vt": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/cwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/fwe": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_multikey_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_multikey_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_multikey_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_multiquery": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_multivalue": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_single_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_single_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_single_3": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/qa_1": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/qa_2": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/vt": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "llada22_calibration_ruler_historical": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "llada22_ruler128k_historical": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "llada_ruler32k_26_exposed_dev": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "llada_ruler4k_final130_exposed_dev": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "ruler4k_v19_calibration": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "ruler4k_v19_development": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "ruler4k_v19_final": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      },
+      "trado_ruler32k_current_tile": {
+        "ids_hash_overlap": 0,
+        "prompt_hash_overlap": 0
+      }
+    }
+  },
+  "pairwise_generator_seed_overlap": 0,
+  "pairwise_ids_overlap": {
+    "ruler32k_unseen|ruler128k_unseen": 0
+  },
+  "pairwise_prompt_overlap": {
+    "ruler32k_unseen|ruler128k_unseen": 0
+  },
+  "prior_available": 173,
+  "prior_cohorts": {
+    "dg_ruler128k_current_tile": {
+      "available": true,
+      "file_sha256": "3956d39deee84f96611a5fd8c9f7674fd45ca59a818a5404ca43114f29e36e15",
+      "ids_hashes": 0,
+      "n": 130,
+      "prompt_hashes": 130
+    },
+    "gate1_14_sdar:ruler32k": {
+      "available": true,
+      "file_sha256": "2f19840da9058db02f7803e6d09448df5f204dfcb0b916a4bdf572cdd90421f0",
+      "ids_hashes": 26,
+      "n": 26,
+      "prompt_hashes": 0
+    },
+    "gate1_14_sdar:ruler4k": {
+      "available": true,
+      "file_sha256": "4fc4a27659c30f61d60e967c4e2227cd43aae7fa080de296b8a0e17777cd89a2",
+      "ids_hashes": 130,
+      "n": 130,
+      "prompt_hashes": 0
+    },
+    "gate1_18_dev:ruler128k_dev26.llada": {
+      "available": true,
+      "file_sha256": "277586e6b1d9988c48a561a143210b4b51a77c195ae6b6486070b855843eaa39",
+      "ids_hashes": 26,
+      "n": 26,
+      "prompt_hashes": 26
+    },
+    "gate1_18_dev:ruler32k_cal.llada": {
+      "available": true,
+      "file_sha256": "19b08bb213cedcacada77c697d90171c83daa1b891bff6edce21e0d7dc7de704",
+      "ids_hashes": 26,
+      "n": 26,
+      "prompt_hashes": 26
+    },
+    "gate1_18_dev:ruler32k_cal.sdar": {
+      "available": true,
+      "file_sha256": "04fa590be6ca88b9e694e69e0eb59035e03c0065d0ad63e659e41bdee7e6ae8d",
+      "ids_hashes": 26,
+      "n": 26,
+      "prompt_hashes": 26
+    },
+    "gate1_18_dev:ruler32k_dev65.llada": {
+      "available": true,
+      "file_sha256": "9206c90ae01148178f8c44262adb2c1d2d9cc6f55a79d00161e4012ead204a4b",
+      "ids_hashes": 65,
+      "n": 65,
+      "prompt_hashes": 65
+    },
+    "gate1_18_dev:ruler32k_dev65.sdar": {
+      "available": true,
+      "file_sha256": "4fbe6206e83f770178fb13c7faf548fef0ac412020ac9591a1db9caa12999def",
+      "ids_hashes": 65,
+      "n": 65,
+      "prompt_hashes": 65
+    },
+    "gate1_18_dev:ruler64k_dev39.llada": {
+      "available": true,
+      "file_sha256": "5b5bfcbdca585ee66ebca0f9ce4b8a25e0f3f00e4dbf5e8c2316308a1ee0f7a0",
+      "ids_hashes": 39,
+      "n": 39,
+      "prompt_hashes": 39
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/cwe": {
+      "available": true,
+      "file_sha256": "5a994830379900536adbb29228ab19a52a5be24f8f364341303ea33f332f756e",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/fwe": {
+      "available": true,
+      "file_sha256": "d0199202f78c7dc628bd21a71e4a3740e4d9ac5c6024148b5adf06532f5efb84",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_multikey_1": {
+      "available": true,
+      "file_sha256": "dfa4239b21a05544c0a295e8342853d751850cc36a00a65dd0bfbe3b27be7946",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_multikey_2": {
+      "available": true,
+      "file_sha256": "58ea5e50611daa702522119459262e22bb197c7952ec2104a28aa1a58c47f0e8",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_multikey_3": {
+      "available": true,
+      "file_sha256": "3191298b2f4e14789df84bbe1b368d47e5438c4d0298fa32b7cd812f805e56c3",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_multiquery": {
+      "available": true,
+      "file_sha256": "55d75a3c04938c99b157db4ee496cce8edc28ac459d5ba64056da558b8d4d62c",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_multivalue": {
+      "available": true,
+      "file_sha256": "d6af2f3422923f5a2568048aef3045216ab9f1faf03c55679859d231ce912478",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_single_1": {
+      "available": true,
+      "file_sha256": "43577710b34a104eacdb083f7873091d68a3e470af1113570ef97bbecb96dced",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_single_2": {
+      "available": true,
+      "file_sha256": "f4a55671e72d9b66edf7a7c753afcd26e61fb325ba6089bbc22b8c069b47ceec",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_single_3": {
+      "available": true,
+      "file_sha256": "b3b52f2686601fc15ba8c32d335e41dc80f20534c069d71af1e6d3dbf421814c",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/qa_1": {
+      "available": true,
+      "file_sha256": "9bc6c7979ef1b707d2ea74eacafbc4ada5df30c255421555ca184e15619d6149",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/qa_2": {
+      "available": true,
+      "file_sha256": "ec7273d55409c75dc690778eb68b1bb1c7828541a3f06ad0ecb68cf33868518b",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/vt": {
+      "available": true,
+      "file_sha256": "a042531c070faae080d92ca5c57545b5a2a65283af3b67f80882496a1871b040",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/cwe": {
+      "available": true,
+      "file_sha256": "160ab4e3a4f468e90f8dd0a590d1e4ddad3714f457fd7dd05ff422865ab55d73",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/fwe": {
+      "available": true,
+      "file_sha256": "4fb2b1cd8b753f09ee197d56b67425f24375d403b84616536194ba737b1b4d32",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_multikey_1": {
+      "available": true,
+      "file_sha256": "303e8371de911b8861655b83c2940070a1212fd3c4b659e9e3be1f500abd8b3a",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_multikey_2": {
+      "available": true,
+      "file_sha256": "8aa3eeb2545ee4db94229b8d26a826ae440f9ceeafda03312648a28707243238",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_multikey_3": {
+      "available": true,
+      "file_sha256": "e4ee8008ab82043811f277d9ab2df4f62aa477ec4c5342ec153267404fc138a2",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_multiquery": {
+      "available": true,
+      "file_sha256": "6cbc5d95c81dab2bdc08b9eb12ac15edc15c0e5e97a1095d14173e20aa484ff4",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_multivalue": {
+      "available": true,
+      "file_sha256": "6ea3c9a9f69c4e84db8cf2dce7c3d455c9f5dac038eb8ffd63f2c49bb2918c37",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_single_1": {
+      "available": true,
+      "file_sha256": "bcd23c886691d0e7e61ec484b98c9089466e61edff845d72bed01061b6f4d332",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_single_2": {
+      "available": true,
+      "file_sha256": "cc5207526327c253329537544ac12ca2bbf5727e7920cd3f0c7574b962c34d29",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_single_3": {
+      "available": true,
+      "file_sha256": "cf6c78bb782afe6a26f37bc3490dc3c2f84786ba4c3aadb20e5ee52477f2605b",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/qa_1": {
+      "available": true,
+      "file_sha256": "2523eed3f7a32381b3d0ef4e0d58b44f4d70c4c950b740202ad115202a1a721e",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/qa_2": {
+      "available": true,
+      "file_sha256": "0d07be457f9eb1186cab9f32a12da09ea198708fa3aee0e36a6117c0e52be1c0",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/vt": {
+      "available": true,
+      "file_sha256": "19304e73afc5dad26848829de7e80777e5f9f2ebc64e719c831173fb330f9ee4",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/cwe": {
+      "available": true,
+      "file_sha256": "11a26318e97d60e624a460b6530c3f952adf53319c2422dda929cca68b0b7049",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/fwe": {
+      "available": true,
+      "file_sha256": "5eddcd7c4d9652b0ba4496eed374e52eddae39520875fc042be29b37ca18fb48",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_multikey_1": {
+      "available": true,
+      "file_sha256": "f48888c73cc49b71a8753d36f7661fe193908a2536d0b127b01a1143f8d43c70",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_multikey_2": {
+      "available": true,
+      "file_sha256": "f25092114493c5902db07df973595d19e3772d6f6f735a35074e29f29bc0b569",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_multikey_3": {
+      "available": true,
+      "file_sha256": "a32ba456df9d923deef39d36542ae82625e1c815d33600af764bed2f470ba466",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_multiquery": {
+      "available": true,
+      "file_sha256": "c989709a09a7ccb1b51ec0ea0bf79ee0cb9f010a607006b86c16623d653191c1",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_multivalue": {
+      "available": true,
+      "file_sha256": "2a082a472ce3b3ae80de799470a2c96bc8c969d996b24684ef922f2b0933126d",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_single_1": {
+      "available": true,
+      "file_sha256": "661758344a41cc9882b874c5988960297642871b301f09911a7a6b00e8bb4e4e",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_single_2": {
+      "available": true,
+      "file_sha256": "0b6e967090e8ea1aab06b8f67efaa33f9c91e267d43749e94256a3ae626b4f3d",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_single_3": {
+      "available": true,
+      "file_sha256": "7f1af8b63ca262acec50e7a7d019f40b5f14bb377671275d5128bc653f866421",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/qa_1": {
+      "available": true,
+      "file_sha256": "041a2a41963921e893f513faded93166f4a5c25edfdf80314546e2f9169d7234",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/qa_2": {
+      "available": true,
+      "file_sha256": "e149cbcc9a7d3b729b32d22832f4b6616a050096b262a47b6f4d513f7bc22a9b",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/vt": {
+      "available": true,
+      "file_sha256": "aafd3454b9cd508e6455eccbad5519fa54a51e32235ab264cf97ac8d9284afb4",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/cwe": {
+      "available": true,
+      "file_sha256": "8fdcf755c0b2511941510ef0ac850c7a596220bc0f1d74576a166f7624be19b1",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/fwe": {
+      "available": true,
+      "file_sha256": "22cc2209f93c76d14e9743b9c6b8ec52c6d0a3d4098c851f735996b966e55105",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_multikey_1": {
+      "available": true,
+      "file_sha256": "195c1c5dcd0a1552bc700cc45d0a1a3653efd2d28d562cdc13222be1258fb76d",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_multikey_2": {
+      "available": true,
+      "file_sha256": "926b825bf68fb9b249f50fe1d62b54673d689d63245816f50734dbe953fed361",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_multikey_3": {
+      "available": true,
+      "file_sha256": "773d191b1fb86a140e7570e52695e47324ac488233db927ceef928ae37e7b539",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_multiquery": {
+      "available": true,
+      "file_sha256": "6cf2884bfa7fa90a034d060f6f007c270276b97c19d56cf04630bab2762a35fd",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_multivalue": {
+      "available": true,
+      "file_sha256": "58993055470b462942b38f457ca2bcd4d6caca508c8d33d04cb41d6931c27648",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_single_1": {
+      "available": true,
+      "file_sha256": "4ce460fefb03e2fb3be9b4233eebef70dd91e530c6cf86776cf52c9ae60b998f",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_single_2": {
+      "available": true,
+      "file_sha256": "d3af54d6512ed78470ee2e7596b4d432448b20282e15cf60cdff26c88dae3799",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_single_3": {
+      "available": true,
+      "file_sha256": "54ab349f431c09574da83d3d04dcb73dc146bafaa41bb5864935d9746d927f43",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/qa_1": {
+      "available": true,
+      "file_sha256": "680151e18c964bf0fb4eb8b142a3b327cb72e250414bef7216c68f1b732e0f60",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/qa_2": {
+      "available": true,
+      "file_sha256": "50e9b39539271fe14521b7cf3ff99bdcaf78834b73b40a52b8b8f3df2e7588e4",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/vt": {
+      "available": true,
+      "file_sha256": "e6ba6cd840187123841c06a55edd636f0125f131ec58964df5a0d39ac0ffd622",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/cwe": {
+      "available": true,
+      "file_sha256": "1692c4281c3540197917334e290b7562637d5779415035756031cbbdd5efb618",
+      "ids_hashes": 0,
+      "n": 2,
+      "prompt_hashes": 2
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/fwe": {
+      "available": true,
+      "file_sha256": "1d73e04b5b4e5e610ac4a34e70d04968c82b0e07cc0a40901bc07c1852144632",
+      "ids_hashes": 0,
+      "n": 2,
+      "prompt_hashes": 2
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_multikey_1": {
+      "available": true,
+      "file_sha256": "e6bf156fe8fbcf3bc9d61a94708f46d425ec4720e76cf214ff3f3364ca2f7873",
+      "ids_hashes": 0,
+      "n": 2,
+      "prompt_hashes": 2
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_multikey_2": {
+      "available": true,
+      "file_sha256": "c4b60f4ae9db2166a6d06827b36a89857abecf76d05390c756fe3b7a070e5d67",
+      "ids_hashes": 0,
+      "n": 2,
+      "prompt_hashes": 2
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_multikey_3": {
+      "available": true,
+      "file_sha256": "9aac21bdeea3cbdb67f500aeba455d3ecc4e6b752481f079b70f04649f664ca4",
+      "ids_hashes": 0,
+      "n": 2,
+      "prompt_hashes": 2
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_multiquery": {
+      "available": true,
+      "file_sha256": "98ca7cf8f504375ab4c67a40f717ad2977db9b82087521245aa2ba0d47eb92db",
+      "ids_hashes": 0,
+      "n": 2,
+      "prompt_hashes": 2
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_multivalue": {
+      "available": true,
+      "file_sha256": "1c4b5eacb23448892f7ccadcf11d94ac0cb53dbe74e2a7e5e22ab2e97caa24ae",
+      "ids_hashes": 0,
+      "n": 2,
+      "prompt_hashes": 2
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_single_1": {
+      "available": true,
+      "file_sha256": "f101c1930da851d89c5e08af33812a330bd3ecde4e491a9a4ea1b2b74633da3e",
+      "ids_hashes": 0,
+      "n": 2,
+      "prompt_hashes": 2
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_single_2": {
+      "available": true,
+      "file_sha256": "799393fa6818563d626c0c193c03c9098dde41386fa919c69e38497f97291e76",
+      "ids_hashes": 0,
+      "n": 2,
+      "prompt_hashes": 2
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_single_3": {
+      "available": true,
+      "file_sha256": "38cafe9ae07918e4e4e1e366df8aef11134f404ae7fa429644e66f77b46f11ec",
+      "ids_hashes": 0,
+      "n": 2,
+      "prompt_hashes": 2
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/qa_1": {
+      "available": true,
+      "file_sha256": "f4d60ba48a9aa59288e733fe7311ea63950b7b7c74dfdece630ce0ab4df614fa",
+      "ids_hashes": 0,
+      "n": 2,
+      "prompt_hashes": 2
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/qa_2": {
+      "available": true,
+      "file_sha256": "937dc214818b33957c9f138b2a34874d822365ca2b5ab6ee030363363c3e70be",
+      "ids_hashes": 0,
+      "n": 2,
+      "prompt_hashes": 2
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/vt": {
+      "available": true,
+      "file_sha256": "e756834af7a9b8350f58b4cc31c0b827139d267ec7a31fe3d04d8c5637ebca69",
+      "ids_hashes": 0,
+      "n": 2,
+      "prompt_hashes": 2
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/cwe": {
+      "available": true,
+      "file_sha256": "6ff1d47c06225206a33d7cdaab2f701b920e3d562c95ae0cfb8091f0a381ee29",
+      "ids_hashes": 0,
+      "n": 2,
+      "prompt_hashes": 2
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/fwe": {
+      "available": true,
+      "file_sha256": "fe3d6273dde3673d2c7558ff8fe5eb4856c5585c489f2d8707c539579eb03892",
+      "ids_hashes": 0,
+      "n": 2,
+      "prompt_hashes": 2
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_multikey_1": {
+      "available": true,
+      "file_sha256": "416dd2142e7dcf4af4f17088716bdcf7e861eb08e23207b68f682d84607592dd",
+      "ids_hashes": 0,
+      "n": 2,
+      "prompt_hashes": 2
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_multikey_2": {
+      "available": true,
+      "file_sha256": "f66818037751803d36b90b56de854dba54436f89521b1590bad0040e13fbe8cd",
+      "ids_hashes": 0,
+      "n": 2,
+      "prompt_hashes": 2
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_multikey_3": {
+      "available": true,
+      "file_sha256": "3ca649ba6d794fa85e593e3fd76f7c12c7a879b41c1e88e07194c9aa515ec030",
+      "ids_hashes": 0,
+      "n": 2,
+      "prompt_hashes": 2
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_multiquery": {
+      "available": true,
+      "file_sha256": "214062380aca58bd69d469af706860ee8f927d91cc49993a2769dc05f1379feb",
+      "ids_hashes": 0,
+      "n": 2,
+      "prompt_hashes": 2
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_multivalue": {
+      "available": true,
+      "file_sha256": "caa9a45a5215db5e69a9c072370d261c2d28885696b863256778ffef2722a43c",
+      "ids_hashes": 0,
+      "n": 2,
+      "prompt_hashes": 2
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_single_1": {
+      "available": true,
+      "file_sha256": "943a12381edb3e9ff8e8a4d835ba4957dba19662b8ea05fe27c6ba535139302f",
+      "ids_hashes": 0,
+      "n": 2,
+      "prompt_hashes": 2
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_single_2": {
+      "available": true,
+      "file_sha256": "24945556ed18afb84a557595054fa7807b9a275186d0d6762d44e34edab46a17",
+      "ids_hashes": 0,
+      "n": 2,
+      "prompt_hashes": 2
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_single_3": {
+      "available": true,
+      "file_sha256": "580cee84771155e5faddf8df803eccd52556dddf468335c6e1b514bfd0595219",
+      "ids_hashes": 0,
+      "n": 2,
+      "prompt_hashes": 2
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/qa_1": {
+      "available": true,
+      "file_sha256": "161d7aca08207141046bd729532c084627e3bf3a84b7ca60a4e61b045fbc8bb7",
+      "ids_hashes": 0,
+      "n": 2,
+      "prompt_hashes": 2
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/qa_2": {
+      "available": true,
+      "file_sha256": "cb7211be92461af6a4c3e60896c266a994d64282183b61451ad33538f5619da4",
+      "ids_hashes": 0,
+      "n": 2,
+      "prompt_hashes": 2
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/vt": {
+      "available": true,
+      "file_sha256": "c3a30f4b40360acb245cb1e858ed42e27d73cadce1699f4daf6e6591c23d3ee3",
+      "ids_hashes": 0,
+      "n": 2,
+      "prompt_hashes": 2
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/cwe": {
+      "available": true,
+      "file_sha256": "bae282f3ea3e10746c5cff152df67eafce5cd279f9631a4f582e980e2d073e76",
+      "ids_hashes": 0,
+      "n": 5,
+      "prompt_hashes": 5
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/fwe": {
+      "available": true,
+      "file_sha256": "30a2bf5e0780daef179f91dfae32f4f0eeb1209643ac91e681efa7df1290eb85",
+      "ids_hashes": 0,
+      "n": 5,
+      "prompt_hashes": 5
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_multikey_1": {
+      "available": true,
+      "file_sha256": "2a314e055784b2a8c74e61be82aa1eaf03b86fcee7b00e9ff35adec61679c11a",
+      "ids_hashes": 0,
+      "n": 5,
+      "prompt_hashes": 5
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_multikey_2": {
+      "available": true,
+      "file_sha256": "d87e53a00840064c5b93aeca90ea93e3a0383289eb191a63f54d5ba86d3b09de",
+      "ids_hashes": 0,
+      "n": 5,
+      "prompt_hashes": 5
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_multikey_3": {
+      "available": true,
+      "file_sha256": "f9539923ae5833b3fce914898555c613a844b5896aa9af63619bcd6c56aa076b",
+      "ids_hashes": 0,
+      "n": 5,
+      "prompt_hashes": 5
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_multiquery": {
+      "available": true,
+      "file_sha256": "8474ffb88236ffa415240d0e0261cdc798be0a9064504c33c9fbc3e9d6d2653a",
+      "ids_hashes": 0,
+      "n": 5,
+      "prompt_hashes": 5
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_multivalue": {
+      "available": true,
+      "file_sha256": "0c9421cec3ceb151ad37a1788ab7bbb6d9e8ae37541fa664880a7dc9438d004b",
+      "ids_hashes": 0,
+      "n": 5,
+      "prompt_hashes": 5
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_single_1": {
+      "available": true,
+      "file_sha256": "89ae910de082dd2e5956a3017635235beb95b361f047a5677ea1538a86c3a4b5",
+      "ids_hashes": 0,
+      "n": 5,
+      "prompt_hashes": 5
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_single_2": {
+      "available": true,
+      "file_sha256": "8c0dd62935970ba0580b4d63455498088d60dc9ba0db2181d5dfc2ed4414fb2a",
+      "ids_hashes": 0,
+      "n": 5,
+      "prompt_hashes": 5
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_single_3": {
+      "available": true,
+      "file_sha256": "51e72285286dd253fe6d0e8bf63bca545ce35d40e1aee887664d19703613ef71",
+      "ids_hashes": 0,
+      "n": 5,
+      "prompt_hashes": 5
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/qa_1": {
+      "available": true,
+      "file_sha256": "274e785c8401dde055589c085597865fbaf7f83b56da3aad30a08f4a53c62a0d",
+      "ids_hashes": 0,
+      "n": 5,
+      "prompt_hashes": 5
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/qa_2": {
+      "available": true,
+      "file_sha256": "b32d7ef67ec706e0861cc0fee4ce6f6ac6894638c1714dc3e554d8ee0038cdbc",
+      "ids_hashes": 0,
+      "n": 5,
+      "prompt_hashes": 5
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/vt": {
+      "available": true,
+      "file_sha256": "a9d1d467e0314907eceafe65a0bb1bee35a3ed60aeffd48df8555d350c55e22a",
+      "ids_hashes": 0,
+      "n": 5,
+      "prompt_hashes": 5
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/cwe": {
+      "available": true,
+      "file_sha256": "91593029a939e3cb72cab47573a5df7efc91846502eacb855f89c57a71ba687b",
+      "ids_hashes": 0,
+      "n": 3,
+      "prompt_hashes": 3
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/fwe": {
+      "available": true,
+      "file_sha256": "2e857c1785e9499a1eeef8f3489241ca869239432012a7f676b4f795d7b15b30",
+      "ids_hashes": 0,
+      "n": 3,
+      "prompt_hashes": 3
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_multikey_1": {
+      "available": true,
+      "file_sha256": "08d639e8f22c608649b702794ff79541ba8931f09b1394574c8386320657f967",
+      "ids_hashes": 0,
+      "n": 3,
+      "prompt_hashes": 3
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_multikey_2": {
+      "available": true,
+      "file_sha256": "16058f74627a11c13ba0979d3591f2942539a868720f115520e317a1cbb9a9fa",
+      "ids_hashes": 0,
+      "n": 3,
+      "prompt_hashes": 3
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_multikey_3": {
+      "available": true,
+      "file_sha256": "f4bcb124498cb7abca598933d597863e772a7e811df2f9f68581e4b5592f2250",
+      "ids_hashes": 0,
+      "n": 3,
+      "prompt_hashes": 3
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_multiquery": {
+      "available": true,
+      "file_sha256": "74e7feeb6645733235bea6a9e80a37df01d13cd1f141e4564b9b79c116e01d07",
+      "ids_hashes": 0,
+      "n": 3,
+      "prompt_hashes": 3
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_multivalue": {
+      "available": true,
+      "file_sha256": "135732c473b3ab35eb5d4c64d5866aa851bec0617f29e8a8625cb5133ea5affb",
+      "ids_hashes": 0,
+      "n": 3,
+      "prompt_hashes": 3
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_single_1": {
+      "available": true,
+      "file_sha256": "7cb8de6245c4fb78fb60d02b0c7e9a9dbea7d7a27d10eebf64149309a3f776f1",
+      "ids_hashes": 0,
+      "n": 3,
+      "prompt_hashes": 3
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_single_2": {
+      "available": true,
+      "file_sha256": "c3300816da02d85571786106f82d67082312e02a4a429a97d26c21a4f6e820f3",
+      "ids_hashes": 0,
+      "n": 3,
+      "prompt_hashes": 3
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_single_3": {
+      "available": true,
+      "file_sha256": "a244f366bfd1ae49af38f85a6cc44b21cabd764b0e0c6a7dd36ff3402e219bee",
+      "ids_hashes": 0,
+      "n": 3,
+      "prompt_hashes": 3
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/qa_1": {
+      "available": true,
+      "file_sha256": "d9f3ff9b27b2d881ad734c927dc487e9bce63e1e8b1ac134e8188d41a5287756",
+      "ids_hashes": 0,
+      "n": 3,
+      "prompt_hashes": 3
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/qa_2": {
+      "available": true,
+      "file_sha256": "51a579ce7f1dcba7f38dceb4dec21c1d21094ffff92b69147ad971a8ea2b3a37",
+      "ids_hashes": 0,
+      "n": 3,
+      "prompt_hashes": 3
+    },
+    "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/vt": {
+      "available": true,
+      "file_sha256": "d2c71ae66f09240ef8eeb52bd23456f86994e0ea73e8290c31cfc809da780f1e",
+      "ids_hashes": 0,
+      "n": 3,
+      "prompt_hashes": 3
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/cwe": {
+      "available": true,
+      "file_sha256": "bd8c54e895c540ffbe29c3fc078622367169019ce7b4e9f8962968ebf105832b",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/fwe": {
+      "available": true,
+      "file_sha256": "9eda39cafa9a78f8fd4845693daa42b67f7ef276e64a420d15c0554db6ab7813",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_multikey_1": {
+      "available": true,
+      "file_sha256": "c79c5c31eaf5123e6a9bf3c910f622e1b2adc663989a277ec0dceeb90e54a9ce",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_multikey_2": {
+      "available": true,
+      "file_sha256": "ea59c841cb1bdc12b597febcb8b3a8ab1e7d1b6ed6002337dc8e0a796cd3f161",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_multikey_3": {
+      "available": true,
+      "file_sha256": "fc8f5fb2bd80adca1757b3b8486d4026c3910d591dec5c818a58cb1f5cede8fd",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_multiquery": {
+      "available": true,
+      "file_sha256": "6f020bc353bfe25e496d953925fce7a49fb24fdfc48cb5bde9c81792d20ee2d5",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_multivalue": {
+      "available": true,
+      "file_sha256": "6089e93abcc1404ee0b5e3382356e04c5426294ee751f9166aa099d7b346fff3",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_single_1": {
+      "available": true,
+      "file_sha256": "1842aa452643f84c0b37c5fed8e19469d26a2ab2a498e6c9ba451a890334c830",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_single_2": {
+      "available": true,
+      "file_sha256": "0109a864e7bf2925f72b74c12f29a733f217d49760a5016564670c242b289fca",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_single_3": {
+      "available": true,
+      "file_sha256": "6b43ce3c9ba901817c2cc26a9bc197aa1556a5140fe0e343defcc16712aad06b",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/qa_1": {
+      "available": true,
+      "file_sha256": "fed4ffeaa365d995eb47ed20fa550becac438484342f7cd9d9ce764558c6f26a",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/qa_2": {
+      "available": true,
+      "file_sha256": "8d02c67ecae1fd443b97d6317c150f7b46295b71d87fcca548cccfad9d189611",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/vt": {
+      "available": true,
+      "file_sha256": "fdb904c7e823c1222320026357b10c424bd59ffc2bab80fba6e003b025fc8e13",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/cwe": {
+      "available": true,
+      "file_sha256": "2922c6e784433d5a203d4638a4b07d7ec37a13e9c9a69bd57fd5c3d725fcdad0",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/fwe": {
+      "available": true,
+      "file_sha256": "9833cc04a095a3bb21c765254cb3709c7103ebbc05d6072ed793cde9eb5bc15b",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_multikey_1": {
+      "available": true,
+      "file_sha256": "d4ee8c9db7a621299c17c7681ac9225d5299d7cefb8efced7af65318fcb77321",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_multikey_2": {
+      "available": true,
+      "file_sha256": "07e6285b53944ed648ab06f486b49f8ef9bf06111f149d627a289f7975f170e4",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_multikey_3": {
+      "available": true,
+      "file_sha256": "5b997b46cba1f42c850252662fb71aea7362d3c50c9701c41d626dd6df0e9363",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_multiquery": {
+      "available": true,
+      "file_sha256": "f0af300bf30725d1d91ffb4392e818dc104e793edfe820aa0213da89508ffc72",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_multivalue": {
+      "available": true,
+      "file_sha256": "3ca46895d0733c220ecbea0558283b6bed811e89af25c2fc5f8128c14bf21763",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_single_1": {
+      "available": true,
+      "file_sha256": "6136a09d9ee532832dfef57666d28c30bc36777d648bf84cc203df77947a3e70",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_single_2": {
+      "available": true,
+      "file_sha256": "6ed48a822f20e7a6068240d96a68f4120d017d18898f5bd76222b2853b017771",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_single_3": {
+      "available": true,
+      "file_sha256": "c664204e7de8b39e69bac6e4c1e72cded6b21c30c65b84e5e40f14c32836b7c2",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/qa_1": {
+      "available": true,
+      "file_sha256": "453e6dfe3cd96e85f9de4577ae764d693b774ed44e83fffce46b49d3c8ec54d3",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/qa_2": {
+      "available": true,
+      "file_sha256": "e2fc558b057dda51eb00189b0fb99060c5b037f978784fe0111c872d7a265bf9",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/vt": {
+      "available": true,
+      "file_sha256": "6de080ed293834a16afff1b08b52797946a37889f429372c98b074f7108babb5",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/cwe": {
+      "available": true,
+      "file_sha256": "2db74d9135ae2b043c441ba75b31f3e85f36b26bfeb4109e008a738f1e5294e3",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/fwe": {
+      "available": true,
+      "file_sha256": "59a0d4314d404ba4bfc7c7830804149316054553456845987c1c2d86a3c42b4e",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_multikey_1": {
+      "available": true,
+      "file_sha256": "437a91132e32edb16500a2c17d9bf30b3b024232bc72446e4e31f8b511ccf5dd",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_multikey_2": {
+      "available": true,
+      "file_sha256": "be68b160ed0c826875a8c17115a25a9239ceb00fb1713672363ad0e329156ea7",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_multikey_3": {
+      "available": true,
+      "file_sha256": "737ec3d4471a17196f02bf502658127e9cb4a1f5e4fd36a472fee58df67cfe82",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_multiquery": {
+      "available": true,
+      "file_sha256": "024fa5a5cebe2ba01d75d50c4eabe5663653cc804632dd1ec54d40123881e638",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_multivalue": {
+      "available": true,
+      "file_sha256": "78c85145e76888ae7cb9b17d63958aaf369acb26564b7157e9dbeb208e65f872",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_single_1": {
+      "available": true,
+      "file_sha256": "1842aa452643f84c0b37c5fed8e19469d26a2ab2a498e6c9ba451a890334c830",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_single_2": {
+      "available": true,
+      "file_sha256": "699f4aba101dfdde14d5eca5d93f964ddcc8cb9166fabca7dc78c19f6ac182ec",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_single_3": {
+      "available": true,
+      "file_sha256": "8ccebea9070320b954983d210f0412718c7d27394b9d8bc6b9ea6023af30e4bc",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/qa_1": {
+      "available": true,
+      "file_sha256": "6206d7689dd7b8593470a9b257089a8179304331b535f3f04f7b1e05e9ad736e",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/qa_2": {
+      "available": true,
+      "file_sha256": "3e211327dd34f2fda6b027e8c557bb4ee13b98fee0d3c79e9439c8710441c36a",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/vt": {
+      "available": true,
+      "file_sha256": "fdb904c7e823c1222320026357b10c424bd59ffc2bab80fba6e003b025fc8e13",
+      "ids_hashes": 0,
+      "n": 1,
+      "prompt_hashes": 1
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/cwe": {
+      "available": true,
+      "file_sha256": "8270373eaced42c627242a6a275efebadeb8f150a43d885727f8691955a8dbfe",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/fwe": {
+      "available": true,
+      "file_sha256": "90ed6077dec7cd3a961e5814bde45c1b5ea3b804bec6430f4aba88fa253152d3",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_multikey_1": {
+      "available": true,
+      "file_sha256": "d8d7b3c6ae5b3ade889b546151275d309895ee75833870c45f8fc24c101a28a2",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_multikey_2": {
+      "available": true,
+      "file_sha256": "08be26ba907dcd81674aabba867c1b676bd4dbff6455905adf7342375812b43b",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_multikey_3": {
+      "available": true,
+      "file_sha256": "a1ac851dcba9d76cff5595ba725ff8ef1222faf75101cc98f7b32d36ef21d9b2",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_multiquery": {
+      "available": true,
+      "file_sha256": "400f85a9720fc28c4bd01bbdec5c0aa3193523a5db3a343c5ab6149ed64806f3",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_multivalue": {
+      "available": true,
+      "file_sha256": "468f853106aa033566589de44a8bde993fc4a81988efbb15a38ea9005612fac2",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_single_1": {
+      "available": true,
+      "file_sha256": "6136a09d9ee532832dfef57666d28c30bc36777d648bf84cc203df77947a3e70",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_single_2": {
+      "available": true,
+      "file_sha256": "125fcbbbffead0e29e8c180aef1c129f0935a5ad0b941e66c2d268cd10589257",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_single_3": {
+      "available": true,
+      "file_sha256": "36b24f4f696f40eaf52e505ed6b4d6cfd7bf86fd930fd238f2e9affbb4ed2006",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/qa_1": {
+      "available": true,
+      "file_sha256": "be1a68d06abecf59144723e153d0ff8db69982dd703671d101ad62dc75671acc",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/qa_2": {
+      "available": true,
+      "file_sha256": "27b175b46f8dad6cbc2e5db49c7e62d46007bd1ee4a2da2e703bc897cbd9c970",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/vt": {
+      "available": true,
+      "file_sha256": "9465ad11763c166faaeac74f04337a7e439fcc9ad60169369119b63af56203be",
+      "ids_hashes": 0,
+      "n": 10,
+      "prompt_hashes": 10
+    },
+    "llada22_calibration_ruler_historical": {
+      "available": true,
+      "file_sha256": "73d8415257a295b40c29659f5bf0a44bc32fb933bda592a21dd677fb2359a7ee",
+      "ids_hashes": 0,
+      "n": 13,
+      "prompt_hashes": 13
+    },
+    "llada22_ruler128k_historical": {
+      "available": true,
+      "file_sha256": "900398fa580be2fde4e14d3e67aa66fb3c684e4b3b386a4208e13562ec2e2d3c",
+      "ids_hashes": 0,
+      "n": 130,
+      "prompt_hashes": 130
+    },
+    "llada_ruler32k_26_exposed_dev": {
+      "available": true,
+      "file_sha256": "635d3b72abed41bf0e7e15a628be4a1e1cff731cf0bdf6d9d2990cc91d61a14c",
+      "ids_hashes": 26,
+      "n": 26,
+      "prompt_hashes": 26
+    },
+    "llada_ruler4k_final130_exposed_dev": {
+      "available": true,
+      "file_sha256": "2903c74e04878de8c670ed53bbfaa52dfeb87eda591c40f7d558cd8904b1f4f4",
+      "ids_hashes": 130,
+      "n": 130,
+      "prompt_hashes": 130
+    },
+    "ruler4k_v19_calibration": {
+      "available": true,
+      "file_sha256": "b17225706ea86acb5727c592bd7959c22542cd2bb6b8c4827d40cb20109d7138",
+      "ids_hashes": 0,
+      "n": 26,
+      "prompt_hashes": 26
+    },
+    "ruler4k_v19_development": {
+      "available": true,
+      "file_sha256": "91a5be09bcca281f79a50fb355901fedeb14ab5a57abcb0f5cbc514a32487783",
+      "ids_hashes": 0,
+      "n": 13,
+      "prompt_hashes": 13
+    },
+    "ruler4k_v19_final": {
+      "available": true,
+      "file_sha256": "c0d87ef6f81e07d04e13b34ab723a8680ac4965e650ed298c6bb0f839ef7cbfb",
+      "ids_hashes": 0,
+      "n": 130,
+      "prompt_hashes": 130
+    },
+    "trado_ruler32k_current_tile": {
+      "available": true,
+      "file_sha256": "35fdd3c2a04683131cf72e7f7341b984ee8cbfc5577a57cfcd01498c54177b89",
+      "ids_hashes": 0,
+      "n": 130,
+      "prompt_hashes": 130
+    }
+  },
+  "prior_unavailable": [],
+  "sealed_inventory": {
+    "hex_values": 30,
+    "overlap_with_any_new_hash_or_commitment": 0,
+    "path": "results/gate1_15_protocol_sota_audit_20261209/final_report/attempt001/sealed_cohort_inventory.json",
+    "sha256": "aef45f97e582e5a8f22ccb74d689059539c4cb63f93b82e9fae167027a60bbe4"
+  },
+  "sealed_not_generated": [
+    "RULER 4K seed 20261215",
+    "DG GW-45K parents n=31",
+    "DG GW-90K BFS n=26"
+  ],
+  "stage": "0B_disjointness",
+  "utc": "2026-12-14T02:24:52.225478+00:00"
+}

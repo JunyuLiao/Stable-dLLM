@@ -5626,3 +5626,40 @@ Sources: `results/gate3_final_e2e_serving_20261212/final_report/attempt001/` (`g
 
 Sources: `results/gate2a1_longbenchv2_20261212/final_report/attempt001/` (`go_no_go.json`, `README.md`, `summary.md`,
 `exploration_log.md`, `receipt.json`, `final_complete.json`).
+
+## 2026-12-14 — Close Gate 2A-2 (unseen RULER 32K / 128K + Fair SOTA Protocol, D-062) as mechanical NO-GO: C2 fails; C1, C3, C4, C5 pass
+
+- **Scope.** Confirmation of the frozen `geo:2:disc=fast` (Gate 3 kernels; r = 4 cadence from Yuhan's V31 reuse) on
+  fresh RULER cohorts generated for this gate.
+  - SDAR-8B-Chat-b32 32K (n = 130).
+  - LLaDA2.2-mini 32K (n = 130) and 128K (n = 65).
+  - 21 arms: 6 in-house, `sota:allkept_exact`, 6 SOTAs at @nom95 / @cal95, 2 paper defaults, and 6 at @nom90 /
+    @cal90. `@match` is retired.
+  - Plus the 7-item completion of LLaDA LongBench-v2. One lease, 6.658 GPU-h.
+- **Unified EffKV accounting** (dense BF16 K + V = 1):
+  - `geo` + 0.25 × optional tiles per refresh call;
+  - `em` + 0.50;
+  - SOTAs 0.5 × K rows + 0.5 × V rows at native granularity;
+  - EffKV / canvas = (N / C) × EffKV / call.
+  - Exact counters were added at the route level. Gate 2A-1 SOTA EffKV can only be tile-granular: an upper bound for
+    MAGE / RISA / Step-dLLM.
+- **Freeze discipline.**
+  - BLASST c_90 = α·exp(0.90 β) on the frozen 2A-1 fit gives sdar 6859.81 and llada 3531.38. The handoff's rounded
+    6846.84 / 3530.44 are disclosed.
+  - The Gate 2A-1 untracked stage records are protected by a tree snapshot, because `git status` cannot see them.
+- **Accuracy findings.**
+  - SDAR NI is not shown (LB −5.01 / −5.35 pp). LLaDA 32K NI is shown (LB +0.18 / −0.87 pp).
+  - LLaDA 128K: `geo@90` −1.85 pp, no N/C collapse.
+  - `geo@95` is Pareto-undominated against all 14 faithful SOTA arms and `em:2` on every panel.
+  - Where a SOTA is more accurate, it pays 2.0-2.4× the EffKV / canvas.
+- **Timing findings.**
+  - Real unseen-map E2E passes every C4 cell: up to 1.547× dense (SDAR 8×32K) and 1.323× (LLaDA 4×128K).
+  - LLaDA 1×32K is not a C4 cell, and there `primal@95` is 1.014× em@2B.
+  - Live B = 1 shows no S / N gain except LLaDA 128K (0.908× `allkept_fa4`). W is prefill-bound.
+- **Operational.**
+  - SDAR 32K took 3.1 h against the planned 2.4 h.
+  - A self-matching `pgrep` waiter idled the lease for 0.22 h between Stages 2 and 3. Nothing was dropped, and the
+    Tier 4 guard never fired.
+
+Sources: `results/gate2a2_ruler_long_20261214/final_report/attempt001/` (`go_no_go.json`, `README.md`, `summary.md`,
+`exploration_log.md`, `receipt.json`, `final_complete.json`).

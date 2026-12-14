@@ -1,0 +1,552 @@
+{
+  "arms": {
+    "llada_ruler128k": [
+      "native_dense",
+      "allkept_fa4",
+      "em:1",
+      "em:2",
+      "geo:2:disc=fast@90",
+      "geo:2:disc=fast@95",
+      "sota:allkept_exact",
+      "sota:sparse_d@nom95",
+      "sota:flashblock_sparsed@nom95",
+      "sota:mage@nom95",
+      "sota:step_dllm@nom95",
+      "sota:risa@nom95",
+      "sota:blasst@cal95",
+      "sota:mage@paper_k512",
+      "sota:risa@paper_def",
+      "sota:sparse_d@nom90",
+      "sota:flashblock_sparsed@nom90",
+      "sota:mage@nom90",
+      "sota:step_dllm@nom90",
+      "sota:risa@nom90",
+      "sota:blasst@cal90"
+    ],
+    "llada_ruler32k": [
+      "native_dense",
+      "allkept_fa4",
+      "em:1",
+      "em:2",
+      "geo:2:disc=fast@90",
+      "geo:2:disc=fast@95",
+      "sota:allkept_exact",
+      "sota:sparse_d@nom95",
+      "sota:flashblock_sparsed@nom95",
+      "sota:mage@nom95",
+      "sota:step_dllm@nom95",
+      "sota:risa@nom95",
+      "sota:blasst@cal95",
+      "sota:mage@paper_k512",
+      "sota:risa@paper_def",
+      "sota:sparse_d@nom90",
+      "sota:flashblock_sparsed@nom90",
+      "sota:mage@nom90",
+      "sota:step_dllm@nom90",
+      "sota:risa@nom90",
+      "sota:blasst@cal90"
+    ],
+    "sdar_ruler32k": [
+      "native_dense",
+      "allkept_fa4",
+      "em:1",
+      "em:2",
+      "geo:2:disc=fast@90",
+      "geo:2:disc=fast@95",
+      "sota:allkept_exact",
+      "sota:sparse_d@nom95",
+      "sota:flashblock_sparsed@nom95",
+      "sota:mage@nom95",
+      "sota:step_dllm@nom95",
+      "sota:risa@nom95",
+      "sota:blasst@cal95",
+      "sota:mage@paper_k512",
+      "sota:risa@paper_def",
+      "sota:sparse_d@nom90",
+      "sota:flashblock_sparsed@nom90",
+      "sota:mage@nom90",
+      "sota:step_dllm@nom90",
+      "sota:risa@nom90",
+      "sota:blasst@cal90"
+    ]
+  },
+  "blasst": {
+    "handoff_quoted_c90": {
+      "llada": 3530.44,
+      "sdar": 6846.84
+    },
+    "llada": {
+      "alpha": 0.04689190385842872,
+      "beta": 12.477059418160529,
+      "c90": 3531.3772593563044,
+      "c95": 6589.918124402411,
+      "fit_points_in_bounds": 46,
+      "source": "results/gate1_15_protocol_sota_audit_20261209/stage2_exposed_sanity/attempt001/llada_ruler32k_95/blasst_calibration_llada_ruler32k.json",
+      "target": 0.95
+    },
+    "note": "the handoff quotes c_90 as approximations; the frozen values are the formula on the full-precision fit (sdar 6859.81, +0.19 %; llada 3531.38, +0.03 %)",
+    "rule": "c_95 as frozen in Gate 2A-1; c_90 = alpha * exp(beta * 0.90) on the same exposed RULER 32K dev26 Algorithm-2 fit (no new calibration)",
+    "sdar": {
+      "alpha": 0.1505060694419818,
+      "beta": 11.91909599258339,
+      "c90": 6859.806588572469,
+      "c95": 12448.922175123136,
+      "fit_points_in_bounds": 44,
+      "source": "results/gate2a1_longbenchv2_20261212/stage0/calibration/sdar/blasst_calibration_sdar_ruler32k.json",
+      "target": 0.95
+    }
+  },
+  "branch": "multi-models",
+  "cohorts": {
+    "disjointness": {
+      "all_zero": true,
+      "inventory_overlap": 0,
+      "prior_available": 173,
+      "receipt": "results/gate2a2_ruler_long_20261214/stage0/disjointness_receipt.json"
+    },
+    "labels": "renders label-free; reference outputs in a separate private gold file attached only after this freeze",
+    "manifest": "results/gate2a2_ruler_long_20261214/cohorts/cohort_manifest.json",
+    "panels": {
+      "llada_ruler128k": {
+        "cohort": "ruler128k_unseen",
+        "model": "llada"
+      },
+      "llada_ruler32k": {
+        "cohort": "ruler32k_unseen",
+        "model": "llada"
+      },
+      "sdar_ruler32k": {
+        "cohort": "ruler32k_unseen",
+        "model": "sdar"
+      }
+    },
+    "render": {
+      "ruler128k_unseen.gold": {
+        "file_sha256": "5fe01a9a25cb38f1610f9df41077d5bc4b3db1ca9829e3c69b5d06f51addfb7a",
+        "n": 65
+      },
+      "ruler128k_unseen.llada": {
+        "context_tokens": 131072,
+        "file_sha256": "90db9a70b361bc859b4d6ea2e3e058c5508c61052851ca4eaad07bdd1a7674bb",
+        "generator_max_seq": 130560,
+        "kv_staging_capacity": 130624,
+        "model_limit": 131072,
+        "per_task": 5,
+        "prompt_plus_cap_max": 130566,
+        "prompt_plus_cap_plus_block_max": 130598,
+        "prompt_tokens": {
+          "max": 130528,
+          "median": 130088,
+          "min": 115303
+        },
+        "requests": 65,
+        "tasks": 13,
+        "window": 131072,
+        "zero_truncation": true
+      },
+      "ruler32k_unseen.gold": {
+        "file_sha256": "1652a83f887bb8b16ecd3c1572abef639548a393fb494e4b940dd054a0dacc6b",
+        "n": 130
+      },
+      "ruler32k_unseen.llada": {
+        "context_tokens": 32768,
+        "file_sha256": "f63e67cb91be4c9e31abc453720d5d3d4dcb55c311e7dbcdd31a052d67cdf341",
+        "generator_max_seq": 32256,
+        "kv_staging_capacity": 32320,
+        "model_limit": 131072,
+        "per_task": 10,
+        "prompt_plus_cap_max": 32264,
+        "prompt_plus_cap_plus_block_max": 32296,
+        "prompt_tokens": {
+          "max": 32226,
+          "median": 32011.5,
+          "min": 27996
+        },
+        "requests": 130,
+        "tasks": 13,
+        "window": 32768,
+        "zero_truncation": true
+      },
+      "ruler32k_unseen.sdar": {
+        "context_tokens": 32768,
+        "file_sha256": "f9c4d1edbd6e2f630799f96f3d9281f832583b551073ede1d2dafe7f1507c7d3",
+        "generator_max_seq": 32256,
+        "kv_staging_capacity": 32448,
+        "model_limit": 32768,
+        "per_task": 10,
+        "prompt_plus_cap_max": 32388,
+        "prompt_plus_cap_plus_block_max": 32420,
+        "prompt_tokens": {
+          "max": 32268,
+          "median": 31207.5,
+          "min": 27190
+        },
+        "requests": 130,
+        "tasks": 13,
+        "window": 32768,
+        "zero_truncation": true
+      }
+    },
+    "specs": {
+      "ruler128k_unseen": {
+        "base_seed": 20311215,
+        "context_tokens": 131072,
+        "max_seq_length": 130560,
+        "models": [
+          "llada"
+        ],
+        "n": 65,
+        "per_task": 5
+      },
+      "ruler32k_unseen": {
+        "base_seed": 20261215,
+        "context_tokens": 32768,
+        "max_seq_length": 32256,
+        "models": [
+          "sdar",
+          "llada"
+        ],
+        "n": 130,
+        "per_task": 10
+      }
+    }
+  },
+  "criteria": "handoff section 5 (C1-C5), evaluated mechanically by experiments/gate2a2_report.py closeout",
+  "criteria_operationalization": {
+    "C1": "protocol frozen_utc earlier than every unseen RULER binding; disjointness all_zero; unit tests rc 0; every SDAR binding / final record carries the active RMSNorm pin; gputest Gate 3 parity (lse 0.0, 0 keep mismatches, tokens equal) and determinism for both models; Stage 4 timed compile / capture deltas all 0; git diff of the read-only paths empty; privacy scan 0 findings; clock_reset passed; gpu_release_verification passed (< 10.5 h); no sealed-reserve material generated; LLaDA LongBench-v2 503 / 503 in-house items",
+    "C2": "sdar_ruler32k: every one of the 21 arms has 130 / 130 items AND (geo@90 or geo@95 vs allkept_fa4 one-sided 95% LB > -2.0 pp) AND geo@95 undominated on (accuracy, EffKV_per_Canvas) against the 14 faithful SOTA arms (6 methods x @nom90 / @nom95 + 2 paper defaults) and em:2",
+    "C3": "llada_ruler32k: 21 arms x 130 / 130 AND NI (as C2) AND geo@95 undominated (as C2); AND llada_ruler128k: every Tier 1-3 arm 65 / 65 AND (geo@90 or geo@95: point delta vs allkept_fa4 >= -3.0 pp AND N/C <= 1.25 x allkept_fa4 N/C)",
+    "C4": "Stage 4: 0 timed captures, LLaDA pinned-MoE |residual drift| <= 0.5 %, SDAR RMSNorm pin active, AND primal@95 speedup_vs_dense > 1.0 AND ratio_vs_em2b CI hi < 1.0 on SDAR 1x / 4x / 8x 32K and LLaDA 4x / 8x 32K and 1x / 4x 128K (real unseen RULER maps, measured f and N/C); live B = 1 reported only",
+    "C5": "every file listed in handoff C5 present in final_report/attempt001/"
+  },
+  "decision": "D-062",
+  "dirty_tracked": true,
+  "dirty_tracked_files": [
+    "ANDOFF.md",
+    "README.md",
+    "docs/DECISIONS.md",
+    "docs/RESULTS_LEDGER.md",
+    "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+    "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+    "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+  ],
+  "effkv": {
+    "aggregation": "cohort sums of numerators and denominators over every item and denoising layer call (eligible-weighted)",
+    "controls": "1.000",
+    "definition": "1 dense BF16 attention call (K + V of every eligible row) = 1.000",
+    "em": "kept_tiles / elig_tiles + 0.50 * refresh_opt_tiles / elig_tiles",
+    "geo": "kept_tiles / elig_tiles + 0.25 * refresh_opt_tiles / elig_tiles",
+    "per_canvas": "(N / C) * EffKV_per_Call",
+    "sota": "0.50 * read_k_rows / elig_rows + 0.50 * read_v_rows / elig_rows (native granularity)"
+  },
+  "execution": {
+    "estimates_h": {
+      "closeout": 0.25,
+      "source": "Gate 2A-1 label-free throughput probes (RULER 32K / 128K, cap 128) and Gate 1.15 exposed RULER-32K audit seconds (N ~ 20 SDAR, ~ 8 LLaDA)",
+      "stage0": 0.35,
+      "stage1_sdar32k": 2.4,
+      "stage2_llada32k": 1.5,
+      "stage3_llada128k": 1.7,
+      "stage4": 1.0
+    },
+    "order": [
+      "0D LLaDA LongBench-v2 seen395 items 388-394 (6 in-house arms)",
+      "1 sdar_ruler32k: 21 arms x 130 items (item-major, shared prefill, round-robin task order)",
+      "2 llada_ruler32k: 21 arms x 130 items",
+      "3 llada_ruler128k: 21 arms x 65 items with the Tier 4 guard",
+      "4 clean locked-clock timing (Gate 3 E2E with real unseen maps + live B = 1, 16 items per panel)",
+      "5 closeout (clock reset, release, privacy, report)"
+    ],
+    "record_arms": [
+      "geo:2:disc=fast@90",
+      "geo:2:disc=fast@95",
+      "em:2"
+    ],
+    "record_items": 16,
+    "stage12_rule": "all 21 arms on every item, no drop rule (C2 / C3 require 130 / 130); worker soft cutoff 9.5 h",
+    "tier_guard": {
+      "c123_init_s": 75.0,
+      "c4_init_s": 16.0,
+      "limit_h": 8.75,
+      "rule": "Stage 3 only: Tiers 1-3 always run; Tier 4 of item i runs only while lease_now + remaining_items x (c_123 + c_4) <= 8.75 h (running means; seeded from the Gate 2A-1 label-free LLaDA RULER-128K probe: prefill 25 s + in-house 26 s + Tier 2 18 s + Tier 3 5 s ~ 75 s, Tier 4 ~ 16 s); once dropped it stays dropped (prefix of the pre-registered order)"
+    }
+  },
+  "frozen_utc": "2026-12-14T02:35:22.890060+00:00",
+  "gate": "2A-2",
+  "git_commit": "e6a1f4029a2dcb03586a842e9a2f34c6315cb34a",
+  "handoff": "Global_Supervisor/GATE2A_2_RULER_LONG_HANDOFF.md",
+  "lease_hours_at_freeze": 0.10740315333333332,
+  "method": {
+    "adoption": {
+      "fast_lse": "results/gate3_final_e2e_serving_20261212/final_report/attempt001/gate3_fast_lse_adoption.json",
+      "selector": "results/gate3_final_e2e_serving_20261212/stage1_kernels/attempt001/selector_adoption.json"
+    },
+    "budgets": {
+      "@90": 0.9,
+      "@95": 0.95
+    },
+    "description": "Frozen Primal R1-Geo(B) + fast_lse discovery + FoldLists / FoldedSparse (Gate 3 serving kernels gate3_kernels.fast_lse + select_principled_fast, bitwise identical to the frozen gate1_13 kernels; r = 4 refresh cadence inherited from Yuhan's V31 cross-step reuse)",
+    "name": "geo:2:disc=fast"
+  },
+  "models": {
+    "llada": {
+      "harness": "Gate 1.8 harness (scripts/ruler/llada4k worker, static K/V pool) via the Gate 2A-1 LladaHarness",
+      "sampler": "publisher generate: block 32, steps 32, threshold 0.5, editing_threshold 0, max_post_steps 16, temperature 0, eos_early_stop, eos 156892, mask 156895",
+      "weights": "results/multi_model_value_20261030/attempt001/private/models/llada22 (read-only)",
+      "window": 131072
+    },
+    "sdar": {
+      "harness": "gate1_14_sdar_runtime.Engine (static K/V) via the Gate 2A-1 SdarHarness",
+      "rmsnorm_pin": {
+        "active": true,
+        "configs": {
+          "(128, False, False, True, False, False, False, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32')": 1,
+          "(4096, False, False, True, False, False, False, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32')": 8
+        },
+        "description": "Stage 0B fix: the publisher's flash_attn Triton RMSNorm (_layer_norm_fwd_1pass_kernel; input / post-attention / q / k norms) is @triton.autotune'd over num_warps {1,2,4,8,16,32} by per-process timing, so different processes pick different reduction trees (the observed cross-session prefill-K divergence). Gate 1.16 prunes the autotuner to the legacy flash-attn heuristic num_warps = min(max(next_pow2(N) // 256, 1), 8) (N = 4096 -> 8, N = 128 -> 1): one config per key, deterministic across processes. Every Gate 1.16 SDAR arm (Primal, Dual, EM, all-kept, dense) runs under it.",
+        "kernel": "flash_attn.ops.triton.layer_norm._layer_norm_fwd_1pass_kernel",
+        "n128": 1,
+        "n4096": 8,
+        "rule": "num_warps = min(max(next_pow2(N) // 256, 1), 8)"
+      },
+      "rope": "Transformers 5.12 RoPE restore (gate1_14 runtime)",
+      "sampler": "publisher block_diffusion_generate: block 32, 32 steps, low_confidence_dynamic 0.9, greedy, stop ids [151645, 151643], mask 151669",
+      "weights": "results/gate1_14_model3_sdar_onboard_20261209/private/models/sdar_8b_chat_b32 (read-only)",
+      "window": 32768
+    }
+  },
+  "official": {
+    "caps": {
+      "cwe": 120,
+      "fwe": 50,
+      "niah_multikey_1": 128,
+      "niah_multikey_2": 128,
+      "niah_multikey_3": 128,
+      "niah_multiquery": 128,
+      "niah_multivalue": 128,
+      "niah_single_1": 128,
+      "niah_single_2": 128,
+      "niah_single_3": 128,
+      "qa_1": 32,
+      "qa_2": 32,
+      "vt": 30
+    },
+    "generator": "reference/RULER scripts/data/prepare.py (synthetic, base template, LLaDA2.2 HF tokenizer, validation subset)",
+    "ruler_identity": {
+      "files_sha256": {
+        "scripts/data/prepare.py": "f2d210860fbf5c640cb41ed104c7a923c9f4043f6e6c354277daacc73afc643d",
+        "scripts/data/synthetic/common_words_extraction.py": "2671d4a84a383acef2d9e8f691a0bea4da03f1632ca3f4ad3c1de6d27ccbc6b9",
+        "scripts/data/synthetic/constants.py": "6296e901d495ec6200dc3f68993ea13d8282e3c0dbe1a8c47967f111105d1fde",
+        "scripts/data/synthetic/freq_words_extraction.py": "29b7af97ffdd2122fde348df20cd02add390a21cd6d64b6fd66c8663dc487f67",
+        "scripts/data/synthetic/niah.py": "e9cada0a7660d274fe73a1338a90a7087e17b630169f1aaf14a8d3221c6805b5",
+        "scripts/data/synthetic/qa.py": "f00c0b59cf8698e90831bbf461c2c4f40f2a30f2469534c27455808c717281d0",
+        "scripts/data/synthetic/variable_tracking.py": "9aac483420e158d116ab63fc43b9606bdb284ac0c053288c30776d5c365530e5",
+        "scripts/eval/synthetic/constants.py": "6740467c17b8dc06b6b30f4f97e54ce8de81db0dd879f1538d0b6b5727f4bd5f",
+        "scripts/synthetic.yaml": "34bc71dcacdc41a829a170f04b528fbf48d62c616338005ab4991680fbf8cb0b"
+      },
+      "note": "english_words.json differs from the pin and the essay / QA json are downloaded data; all pre-existed this gate (Gate 1.18 recorded the same state); the scorer constants equal the pin",
+      "revision": "c3f5e3b4f87f97e048793bb510a3a6b19a46bf3a",
+      "scorer_sha256": "6740467c17b8dc06b6b30f4f97e54ce8de81db0dd879f1538d0b6b5727f4bd5f",
+      "working_tree_status": [
+        " M scripts/data/synthetic/json/english_words.json",
+        "?? scripts/data/synthetic/json/PaulGrahamEssays.json",
+        "?? scripts/data/synthetic/json/hotpotqa.json",
+        "?? scripts/data/synthetic/json/squad.json"
+      ]
+    },
+    "ruler_pin": "c3f5e3b4f87f97e048793bb510a3a6b19a46bf3a",
+    "scorer": "string_match_all (niah, vt, cwe, fwe) / string_match_part (qa); per-sample x 100; equal-task average",
+    "scorer_sha256": "6740467c17b8dc06b6b30f4f97e54ce8de81db0dd879f1538d0b6b5727f4bd5f"
+  },
+  "read_only": {
+    "gate2a1_tree": {
+      "bytes": 1046117690,
+      "files": 7784,
+      "newest_mtime_ns": 1797136278797062514
+    },
+    "paths": {
+      "Global_Supervisor": {
+        "diff": "",
+        "status": ""
+      },
+      "experiments/gate1_11_kernels.py": {
+        "diff": "",
+        "status": ""
+      },
+      "experiments/gate1_13_kernels.py": {
+        "diff": "",
+        "status": ""
+      },
+      "experiments/gate1_15_sota.py": {
+        "diff": "",
+        "status": ""
+      },
+      "experiments/gate3_dg_consumer.py": {
+        "diff": "",
+        "status": ""
+      },
+      "experiments/gate3_kernels.py": {
+        "diff": "",
+        "status": ""
+      },
+      "results/gate1_15_protocol_sota_audit_20261209/final_report/attempt001/sealed_cohort_inventory.json": {
+        "diff": "",
+        "status": ""
+      },
+      "results/gate2a1_longbenchv2_20261212": {
+        "diff": "",
+        "status": ""
+      }
+    },
+    "unchanged": true
+  },
+  "sealed": {
+    "guard": "gate2a2_common.sealed_guard on every entry point",
+    "unblinded": [
+      "RULER 32K seed 20261215 (n=130)",
+      "RULER 128K seed 20261215+50000 (n=65)",
+      "LLaDA LongBench-v2 previously_examined items 388-394 (7)"
+    ],
+    "untouched": [
+      "RULER 4K seed 20261215 (Gate 2B)",
+      "DG GW-45K parents n=31",
+      "DG GW-90K BFS n=26"
+    ]
+  },
+  "sota": {
+    "nominal": {
+      "@nom90": 0.9,
+      "@nom95": 0.95
+    },
+    "paper_defaults": {
+      "mage": "Mage(k_tokens=512)",
+      "risa": "Risa(rho = Gate 1.15 rho, cap_pages=512, cold_pages=128)"
+    },
+    "retired": "@match / max_sparse_1tile (D-062): not run, not reported as a headline",
+    "rule": "gate1_15_sota.build(method, skip=knob) + prefix_budget(T, 1, knob) (sparse_d / flashblock_sparsed rho = 1 - knob, block 128; mage k = B * 64; step_dllm rho = knob, delta 6, b 16, k_min 1; risa G = 8, page 16, cap 4B, cold B, protect (4, 8))"
+  },
+  "stage0c": {
+    "gputest": {
+      "llada": {
+        "arm_smoke_ok": true,
+        "determinism": {
+          "identical": true,
+          "runs": [
+            "953ab0f76d02eebd08b35697ad89684ccd8797d1ec5a59b88a16f549aef9e228",
+            "953ab0f76d02eebd08b35697ad89684ccd8797d1ec5a59b88a16f549aef9e228",
+            "953ab0f76d02eebd08b35697ad89684ccd8797d1ec5a59b88a16f549aef9e228"
+          ]
+        },
+        "gate3_parity": {
+          "fast_commits": {
+            "radix": 220
+          },
+          "frozen_sha": "953ab0f76d02eebd08b35697ad89684ccd8797d1ec5a59b88a16f549aef9e228",
+          "gate3_sha": "953ab0f76d02eebd08b35697ad89684ccd8797d1ec5a59b88a16f549aef9e228",
+          "keep_mismatched_tiles": 0,
+          "lse_max_abs_diff": 0.0,
+          "lse_same_nonfinite": true,
+          "refresh_events": 220,
+          "tokens_equal_vs_frozen_policy113": true
+        },
+        "passed": true,
+        "shared_prefill": {
+          "N_equal": true,
+          "arm": "geo:2:disc=fast@95",
+          "fresh_sha": "953ab0f76d02eebd08b35697ad89684ccd8797d1ec5a59b88a16f549aef9e228",
+          "max_abs_diff": 0.0,
+          "prefix_k_bitwise_equal": null,
+          "shared_sha": "953ab0f76d02eebd08b35697ad89684ccd8797d1ec5a59b88a16f549aef9e228",
+          "tokens_equal": true
+        }
+      },
+      "sdar": {
+        "arm_smoke_ok": true,
+        "determinism": {
+          "identical": true,
+          "runs": [
+            "b7c240c2dddbabe422b23c5c93c4a55b1c550de347e890ebf5577056d833d468",
+            "b7c240c2dddbabe422b23c5c93c4a55b1c550de347e890ebf5577056d833d468",
+            "b7c240c2dddbabe422b23c5c93c4a55b1c550de347e890ebf5577056d833d468"
+          ]
+        },
+        "gate3_parity": {
+          "fast_commits": {
+            "search": 144
+          },
+          "frozen_sha": "b7c240c2dddbabe422b23c5c93c4a55b1c550de347e890ebf5577056d833d468",
+          "gate3_sha": "b7c240c2dddbabe422b23c5c93c4a55b1c550de347e890ebf5577056d833d468",
+          "keep_mismatched_tiles": 0,
+          "lse_max_abs_diff": 0.0,
+          "lse_same_nonfinite": true,
+          "refresh_events": 144,
+          "tokens_equal_vs_frozen_policy113": true
+        },
+        "passed": true,
+        "shared_prefill": {
+          "N_equal": true,
+          "arm": "geo:2:disc=fast@95",
+          "fresh_sha": "b7c240c2dddbabe422b23c5c93c4a55b1c550de347e890ebf5577056d833d468",
+          "max_abs_diff": 0.0,
+          "prefix_k_bitwise_equal": true,
+          "shared_sha": "b7c240c2dddbabe422b23c5c93c4a55b1c550de347e890ebf5577056d833d468",
+          "tokens_equal": true
+        }
+      }
+    },
+    "unit_tests": "32 passed in 1.75s"
+  },
+  "stats": {
+    "bootstrap": {
+      "draws": 10000,
+      "kind": "task-stratified item-paired bootstrap of the equal-task average difference; 95 % two-sided percentile CI, one-sided 95 % LB; NI test LB > margin",
+      "seed": 20261214
+    },
+    "holm": "Holm-Bonferroni over the 4 primary NI tests on their one-sided bootstrap p (share of draws <= margin); every other comparison (vs native_dense, em:2, each SOTA, 128K) reported with a two-sided bootstrap p and a per-panel secondary Holm family",
+    "ni_margin_pp": {
+      "llada_lbv2_full503": -2.0,
+      "llada_ruler128k": -3.0,
+      "llada_ruler32k": -2.0,
+      "sdar_ruler32k": -2.0
+    },
+    "pareto": "undominated on (accuracy up, EffKV_per_Canvas down): no competitor has accuracy >= and EffKV_per_Canvas <= with one strict (point estimates)",
+    "primary_family": [
+      "sdar_ruler32k: geo@90 vs allkept_fa4 (NI)",
+      "sdar_ruler32k: geo@95 vs allkept_fa4 (NI)",
+      "llada_ruler32k: geo@90 vs allkept_fa4 (NI)",
+      "llada_ruler32k: geo@95 vs allkept_fa4 (NI)"
+    ]
+  },
+  "status": "frozen",
+  "tiers": {
+    "1": [
+      "native_dense",
+      "allkept_fa4",
+      "em:1",
+      "em:2",
+      "geo:2:disc=fast@90",
+      "geo:2:disc=fast@95"
+    ],
+    "2": [
+      "sota:allkept_exact",
+      "sota:sparse_d@nom95",
+      "sota:flashblock_sparsed@nom95",
+      "sota:mage@nom95",
+      "sota:step_dllm@nom95",
+      "sota:risa@nom95",
+      "sota:blasst@cal95"
+    ],
+    "3": [
+      "sota:mage@paper_k512",
+      "sota:risa@paper_def"
+    ],
+    "4": [
+      "sota:sparse_d@nom90",
+      "sota:flashblock_sparsed@nom90",
+      "sota:mage@nom90",
+      "sota:step_dllm@nom90",
+      "sota:risa@nom90",
+      "sota:blasst@cal90"
+    ]
+  }
+}
