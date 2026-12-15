@@ -1,0 +1,649 @@
+{
+  "branch": "multi-models",
+  "criteria": {
+    "C1": {
+      "clock_reset": true,
+      "parity": {
+        "parity_llada_lbv2_strat100": true,
+        "parity_llada_ruler128k": true,
+        "parity_llada_ruler32k": true,
+        "parity_sdar_lbv2": true,
+        "parity_sdar_ruler32k": true
+      },
+      "parity_all": true,
+      "pass": true,
+      "privacy": true,
+      "protocol_frozen_before_first_run": true,
+      "read_only_unchanged": true,
+      "release": true,
+      "release_hours": 9.151238315370348,
+      "sdar_pin_every_binding": true,
+      "sealed": "no sealed reserve opened (sealed_guard on every entry point; no RULER-4K / DG GW reserve path referenced)",
+      "smoke": {
+        "llada": true,
+        "sdar": true
+      },
+      "stage4_zero_timed_captures": true,
+      "unit_tests": true
+    },
+    "C2": {
+      "all_complete": false,
+      "coverage": {
+        "llada_humaneval": {
+          "_missing": [],
+          "allkept_fa4": [
+            62,
+            164
+          ],
+          "em:1@50": [
+            62,
+            164
+          ],
+          "em:2@50": [
+            62,
+            164
+          ],
+          "geo:2:disc=fast@35": [
+            62,
+            164
+          ],
+          "geo:2:disc=fast@50": [
+            62,
+            164
+          ],
+          "native_dense": [
+            62,
+            164
+          ],
+          "sota:allkept_exact": [
+            62,
+            164
+          ],
+          "sota:blasst@paper_cal50": [
+            62,
+            164
+          ],
+          "sota:flashblock@tau2": [
+            62,
+            164
+          ],
+          "sota:flashblock_sparsed@paper_short": [
+            62,
+            164
+          ],
+          "sota:mage@nom50_d2": [
+            62,
+            164
+          ],
+          "sota:mage@paper_k512_d2": [
+            62,
+            164
+          ],
+          "sota:risa@nom50": [
+            62,
+            164
+          ],
+          "sota:risa@paper_def": [
+            62,
+            164
+          ],
+          "sota:sparse_d@paper_short": [
+            62,
+            164
+          ],
+          "sota:step_dllm@paper_short": [
+            62,
+            164
+          ]
+        },
+        "llada_lbv2_strat100": {
+          "_missing": [],
+          "sota:allkept_exact": [
+            100,
+            100
+          ],
+          "sota:blasst@cal95": [
+            100,
+            100
+          ],
+          "sota:blasst@paper_cal70": [
+            100,
+            100
+          ],
+          "sota:flashblock@tau2": [
+            100,
+            100
+          ],
+          "sota:flashblock_sparsed@nom95": [
+            100,
+            100
+          ],
+          "sota:flashblock_sparsed@paper_r30": [
+            100,
+            100
+          ],
+          "sota:mage@nom95": [
+            100,
+            100
+          ],
+          "sota:mage@paper_k1024_d2": [
+            100,
+            100
+          ],
+          "sota:mage@paper_k512_d2": [
+            100,
+            100
+          ],
+          "sota:risa@nom95": [
+            100,
+            100
+          ],
+          "sota:risa@paper_def": [
+            100,
+            100
+          ],
+          "sota:sparse_d@nom95": [
+            100,
+            100
+          ],
+          "sota:sparse_d@paper_r30": [
+            100,
+            100
+          ],
+          "sota:step_dllm@nom95": [
+            100,
+            100
+          ],
+          "sota:step_dllm@paper_d4": [
+            100,
+            100
+          ]
+        },
+        "llada_ruler128k": {
+          "_missing": [],
+          "sota:blasst@paper_cal70": [
+            65,
+            65
+          ],
+          "sota:flashblock@tau2": [
+            65,
+            65
+          ],
+          "sota:flashblock_sparsed@paper_r30": [
+            65,
+            65
+          ],
+          "sota:mage@paper_k1024_d2": [
+            65,
+            65
+          ],
+          "sota:mage@paper_k512_d2": [
+            65,
+            65
+          ],
+          "sota:sparse_d@paper_r30": [
+            65,
+            65
+          ],
+          "sota:step_dllm@paper_d4": [
+            65,
+            65
+          ]
+        },
+        "llada_ruler32k": {
+          "_missing": [],
+          "sota:blasst@paper_cal70": [
+            130,
+            130
+          ],
+          "sota:flashblock@tau2": [
+            130,
+            130
+          ],
+          "sota:flashblock_sparsed@paper_r30": [
+            130,
+            130
+          ],
+          "sota:mage@paper_k1024_d2": [
+            130,
+            130
+          ],
+          "sota:mage@paper_k512_d2": [
+            130,
+            130
+          ],
+          "sota:sparse_d@paper_r30": [
+            130,
+            130
+          ],
+          "sota:step_dllm@paper_d4": [
+            130,
+            130
+          ]
+        },
+        "sdar_humaneval": {
+          "_missing": [],
+          "allkept_fa4": [
+            45,
+            164
+          ],
+          "em:1@50": [
+            45,
+            164
+          ],
+          "em:2@50": [
+            45,
+            164
+          ],
+          "geo:2:disc=fast@35": [
+            45,
+            164
+          ],
+          "geo:2:disc=fast@50": [
+            45,
+            164
+          ],
+          "native_dense": [
+            45,
+            164
+          ],
+          "sota:allkept_exact": [
+            45,
+            164
+          ],
+          "sota:blasst@paper_cal50": [
+            45,
+            164
+          ],
+          "sota:flashblock@tau2": [
+            45,
+            164
+          ],
+          "sota:flashblock_sparsed@paper_short": [
+            45,
+            164
+          ],
+          "sota:mage@nom50_d2": [
+            45,
+            164
+          ],
+          "sota:mage@paper_k512_d2": [
+            45,
+            164
+          ],
+          "sota:risa@nom50": [
+            45,
+            164
+          ],
+          "sota:risa@paper_def": [
+            45,
+            164
+          ],
+          "sota:sparse_d@paper_short": [
+            45,
+            164
+          ],
+          "sota:step_dllm@paper_short": [
+            45,
+            164
+          ]
+        },
+        "sdar_lbv2": {
+          "_missing": [],
+          "sota:blasst@paper_cal70": [
+            116,
+            116
+          ],
+          "sota:flashblock@tau2": [
+            116,
+            116
+          ],
+          "sota:flashblock_sparsed@paper_r30": [
+            116,
+            116
+          ],
+          "sota:mage@nom95": [
+            116,
+            116
+          ],
+          "sota:mage@paper_k1024_d2": [
+            116,
+            116
+          ],
+          "sota:mage@paper_k512_d2": [
+            116,
+            116
+          ],
+          "sota:risa@nom95": [
+            116,
+            116
+          ],
+          "sota:risa@paper_def": [
+            116,
+            116
+          ],
+          "sota:sparse_d@paper_r30": [
+            116,
+            116
+          ],
+          "sota:step_dllm@nom95": [
+            116,
+            116
+          ],
+          "sota:step_dllm@paper_d4": [
+            116,
+            116
+          ]
+        },
+        "sdar_ruler32k": {
+          "_missing": [],
+          "sota:blasst@paper_cal70": [
+            130,
+            130
+          ],
+          "sota:flashblock@tau2": [
+            130,
+            130
+          ],
+          "sota:flashblock_sparsed@paper_r30": [
+            130,
+            130
+          ],
+          "sota:mage@paper_k1024_d2": [
+            130,
+            130
+          ],
+          "sota:mage@paper_k512_d2": [
+            130,
+            130
+          ],
+          "sota:sparse_d@paper_r30": [
+            130,
+            130
+          ],
+          "sota:step_dllm@paper_d4": [
+            130,
+            130
+          ]
+        }
+      },
+      "native_rows_every_sota_record": true,
+      "pass": false
+    },
+    "C3": {
+      "lbv2_addendum_pareto": {
+        "llada:4x131072": {
+          "competitors": 14,
+          "dominators": [],
+          "families": [
+            "BLASST",
+            "FlashBlock",
+            "MAGE",
+            "RISA",
+            "SparseD",
+            "Step-dLLM"
+          ],
+          "panel": "llada_lbv2_strat100",
+          "point": [
+            35.0,
+            66.81573100971622
+          ],
+          "undominated": true
+        },
+        "sdar:4x32768": {
+          "competitors": 14,
+          "dominators": [
+            "sota:sparse_d@nom95",
+            "sota:flashblock_sparsed@nom95"
+          ],
+          "families": [
+            "BLASST",
+            "FlashBlock",
+            "MAGE",
+            "RISA",
+            "SparseD",
+            "Step-dLLM"
+          ],
+          "panel": "sdar_lbv2",
+          "point": [
+            43.96551724137931,
+            45.60331485605544
+          ],
+          "undominated": false
+        },
+        "sdar:8x32768": {
+          "competitors": 14,
+          "dominators": [
+            "sota:sparse_d@nom95"
+          ],
+          "families": [
+            "BLASST",
+            "FlashBlock",
+            "MAGE",
+            "RISA",
+            "SparseD",
+            "Step-dLLM"
+          ],
+          "panel": "sdar_lbv2",
+          "point": [
+            43.96551724137931,
+            61.0089405475908
+          ],
+          "undominated": false
+        }
+      },
+      "pareto": {
+        "llada:1x131072": {
+          "competitors": 21,
+          "dominators": [
+            "sota:mage@nom95",
+            "sota:sparse_d@nom90",
+            "sota:mage@nom90"
+          ],
+          "families": [
+            "BLASST",
+            "FlashBlock",
+            "MAGE",
+            "RISA",
+            "SparseD",
+            "Step-dLLM"
+          ],
+          "panel": "llada_ruler128k",
+          "point": [
+            85.17948717948717,
+            31.613860234847436
+          ],
+          "undominated": false
+        },
+        "llada:4x131072": {
+          "competitors": 21,
+          "dominators": [
+            "sota:mage@nom95"
+          ],
+          "families": [
+            "BLASST",
+            "FlashBlock",
+            "MAGE",
+            "RISA",
+            "SparseD",
+            "Step-dLLM"
+          ],
+          "panel": "llada_ruler128k",
+          "point": [
+            85.17948717948717,
+            48.29027321338654
+          ],
+          "undominated": false
+        },
+        "llada:4x32768": {
+          "competitors": 21,
+          "dominators": [],
+          "families": [
+            "BLASST",
+            "FlashBlock",
+            "MAGE",
+            "RISA",
+            "SparseD",
+            "Step-dLLM"
+          ],
+          "panel": "llada_ruler32k",
+          "point": [
+            89.85897435897436,
+            35.71924730916567
+          ],
+          "undominated": true
+        },
+        "llada:8x32768": {
+          "competitors": 21,
+          "dominators": [],
+          "families": [
+            "BLASST",
+            "FlashBlock",
+            "MAGE",
+            "RISA",
+            "SparseD",
+            "Step-dLLM"
+          ],
+          "panel": "llada_ruler32k",
+          "point": [
+            89.85897435897436,
+            45.881330161305925
+          ],
+          "undominated": true
+        },
+        "sdar:1x32768": {
+          "competitors": 21,
+          "dominators": [],
+          "families": [
+            "BLASST",
+            "FlashBlock",
+            "MAGE",
+            "RISA",
+            "SparseD",
+            "Step-dLLM"
+          ],
+          "panel": "sdar_ruler32k",
+          "point": [
+            64.66666666666666,
+            99.1887937435118
+          ],
+          "undominated": true
+        },
+        "sdar:4x32768": {
+          "competitors": 21,
+          "dominators": [],
+          "families": [
+            "BLASST",
+            "FlashBlock",
+            "MAGE",
+            "RISA",
+            "SparseD",
+            "Step-dLLM"
+          ],
+          "panel": "sdar_ruler32k",
+          "point": [
+            64.66666666666666,
+            122.7310087438374
+          ],
+          "undominated": true
+        },
+        "sdar:8x32768": {
+          "competitors": 21,
+          "dominators": [],
+          "families": [
+            "BLASST",
+            "FlashBlock",
+            "MAGE",
+            "RISA",
+            "SparseD",
+            "Step-dLLM"
+          ],
+          "panel": "sdar_ruler32k",
+          "point": [
+            64.66666666666666,
+            165.98988165865467
+          ],
+          "undominated": true
+        }
+      },
+      "pareto_pass": false,
+      "pass": false,
+      "spearman_by_cell": {
+        "llada:4x131072": 0.7686202686202686,
+        "llada:8x32768": 0.7753357753357752,
+        "sdar:4x32768": 0.9102564102564102,
+        "sdar:8x32768": 0.9249084249084248
+      },
+      "spearman_pass": false
+    },
+    "C4": {
+      "cohort_labels_in_every_table": true,
+      "humaneval_dense_fallback_disclosed": true,
+      "no_strawman": "every SOTA family run at its paper-best constructor setting and at the matched budget; zero selection overhead charged; dense fallback charged at the dense step; balanced KV64 packing; BLASST lower bound",
+      "official_kernel_spotcheck": true,
+      "pass": true
+    },
+    "C5": {
+      "missing": [],
+      "pass": true,
+      "required": [
+        "README.md",
+        "summary.md",
+        "master_fair_sota_comparison.md",
+        "summary_tables.md",
+        "paired_stats.json",
+        "ruler32k_sdar_full28.csv",
+        "ruler32k_llada_full28.csv",
+        "ruler128k_llada_full28.csv",
+        "longbenchv2_sdar_fair.csv",
+        "longbenchv2_llada_strat100_fair.csv",
+        "humaneval_sdar_fair.csv",
+        "humaneval_llada_fair.csv",
+        "sota_e2e_h100_latency.csv",
+        "effkv_vs_e2e_correlation.json",
+        "official_kernel_spotcheck.json",
+        "exploration_log.md",
+        "go_no_go.json",
+        "privacy_scan.json",
+        "clock_reset.json",
+        "gpu_release_verification.json",
+        "receipt.json",
+        "final_complete.json"
+      ]
+    },
+    "gates": {
+      "llada": {
+        "capture": 468,
+        "cute": 4,
+        "triton": 29
+      },
+      "sdar": {
+        "capture": 321,
+        "cute": 4,
+        "triton": 19
+      }
+    }
+  },
+  "decision": "D-064",
+  "dirty_tracked": true,
+  "dirty_tracked_files": [
+    "ANDOFF.md",
+    "README.md",
+    "docs/DECISIONS.md",
+    "docs/RESULTS_LEDGER.md",
+    "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+    "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+    "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+  ],
+  "gate": "2S-1",
+  "git_commit": "ed16352b0acfc2a3d66161b93d22773349c6c2ab",
+  "overall": "NO-GO",
+  "utc": "2026-12-15T16:12:35.383063+00:00",
+  "verdict": {
+    "C1": "PASS",
+    "C2": "FAIL",
+    "C3": "FAIL",
+    "C4": "PASS",
+    "C5": "PASS"
+  }
+}

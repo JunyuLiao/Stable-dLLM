@@ -1,0 +1,50 @@
+{
+  "arms": {
+    "native_dense": {
+      "C": 1,
+      "N": 2,
+      "T": 11,
+      "bit_exact": true,
+      "output_sha256": "1fb9fae9d55b6d60e9f450099b5a74f6c407a04080157cfa1dce04621354fbf6",
+      "reference_C": 1,
+      "reference_N": 2,
+      "reference_T": 11,
+      "reference_found": true,
+      "reference_sha256": "1fb9fae9d55b6d60e9f450099b5a74f6c407a04080157cfa1dce04621354fbf6"
+    },
+    "sota:allkept_exact": {
+      "C": 1,
+      "N": 2,
+      "T": 11,
+      "bit_exact": true,
+      "output_sha256": "1fb9fae9d55b6d60e9f450099b5a74f6c407a04080157cfa1dce04621354fbf6",
+      "reference_C": 1,
+      "reference_N": 2,
+      "reference_T": 11,
+      "reference_found": true,
+      "reference_sha256": "1fb9fae9d55b6d60e9f450099b5a74f6c407a04080157cfa1dce04621354fbf6"
+    }
+  },
+  "branch": "multi-models",
+  "dirty_tracked": true,
+  "dirty_tracked_files": [
+    "ANDOFF.md",
+    "README.md",
+    "docs/DECISIONS.md",
+    "docs/RESULTS_LEDGER.md",
+    "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+    "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+    "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+  ],
+  "gate": "2S-1",
+  "git_commit": "ed16352b0acfc2a3d66161b93d22773349c6c2ab",
+  "item_index": 0,
+  "item_key": "f8f43e20bf576012",
+  "lease_hours": 2.259573982777778,
+  "model": "llada",
+  "panel": "llada_ruler128k",
+  "passed": true,
+  "reference": "Gate 2A-2 records",
+  "stage": "0C_parity",
+  "utc": "2026-12-15T09:16:44.521502+00:00"
+}

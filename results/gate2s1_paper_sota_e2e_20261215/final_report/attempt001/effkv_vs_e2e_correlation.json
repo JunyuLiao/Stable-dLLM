@@ -1,0 +1,364 @@
+{
+  "branch": "multi-models",
+  "cells": {
+    "llada:1x131072": {
+      "arms": 27,
+      "batched_headline": false,
+      "cell": "1x131072",
+      "frontier_canvas_ms": [
+        "em:2",
+        "sota:mage@paper_k512",
+        "sota:sparse_d@nom90",
+        "sota:sparse_d@nom95"
+      ],
+      "frontier_effkv": [
+        "em:2",
+        "geo:2:disc=fast@90",
+        "geo:2:disc=fast@95"
+      ],
+      "frontier_jaccard": 0.16666666666666666,
+      "model": "llada",
+      "n": 27,
+      "panel": "llada_ruler128k",
+      "pearson_r": 0.7574610413507298,
+      "r2": 0.573747229164132,
+      "sota_only": {
+        "n": 21,
+        "pearson_r": 0.7954090430766727,
+        "r2": 0.6326755458081482,
+        "spearman_rho": 0.8051948051948051
+      },
+      "spearman_rho": 0.6819291819291821,
+      "top1_agree": false,
+      "top1_canvas_ms": "sota:mage@paper_k512",
+      "top1_effkv": "geo:2:disc=fast@95"
+    },
+    "llada:4x131072": {
+      "arms": 27,
+      "batched_headline": true,
+      "cell": "4x131072",
+      "frontier_canvas_ms": [
+        "em:2",
+        "sota:mage@nom95",
+        "sota:mage@paper_k512",
+        "sota:sparse_d@nom90",
+        "sota:sparse_d@nom95"
+      ],
+      "frontier_effkv": [
+        "em:2",
+        "geo:2:disc=fast@90",
+        "geo:2:disc=fast@95"
+      ],
+      "frontier_jaccard": 0.14285714285714285,
+      "model": "llada",
+      "n": 27,
+      "panel": "llada_ruler128k",
+      "pearson_r": 0.7875464875542203,
+      "r2": 0.6202294700589897,
+      "sota_only": {
+        "n": 21,
+        "pearson_r": 0.7694249346683961,
+        "r2": 0.5920147300894656,
+        "spearman_rho": 0.8259740259740259
+      },
+      "spearman_rho": 0.7686202686202686,
+      "top1_agree": false,
+      "top1_canvas_ms": "sota:mage@paper_k512",
+      "top1_effkv": "geo:2:disc=fast@95"
+    },
+    "llada:4x32768": {
+      "arms": 27,
+      "batched_headline": false,
+      "cell": "4x32768",
+      "frontier_canvas_ms": [
+        "em:2",
+        "geo:2:disc=fast@95",
+        "sota:sparse_d@nom90"
+      ],
+      "frontier_effkv": [
+        "em:2",
+        "geo:2:disc=fast@90",
+        "geo:2:disc=fast@95",
+        "sota:sparse_d@nom90"
+      ],
+      "frontier_jaccard": 0.75,
+      "model": "llada",
+      "n": 27,
+      "panel": "llada_ruler32k",
+      "pearson_r": 0.8370460854012406,
+      "r2": 0.7006461490855409,
+      "sota_only": {
+        "n": 21,
+        "pearson_r": 0.7729110608500943,
+        "r2": 0.5973915079844182,
+        "spearman_rho": 0.7324675324675325
+      },
+      "spearman_rho": 0.7973137973137973,
+      "top1_agree": true,
+      "top1_canvas_ms": "geo:2:disc=fast@95",
+      "top1_effkv": "geo:2:disc=fast@95"
+    },
+    "llada:8x32768": {
+      "arms": 27,
+      "batched_headline": true,
+      "cell": "8x32768",
+      "frontier_canvas_ms": [
+        "geo:2:disc=fast@95",
+        "sota:sparse_d@nom90"
+      ],
+      "frontier_effkv": [
+        "em:2",
+        "geo:2:disc=fast@90",
+        "geo:2:disc=fast@95",
+        "sota:sparse_d@nom90"
+      ],
+      "frontier_jaccard": 0.5,
+      "model": "llada",
+      "n": 27,
+      "panel": "llada_ruler32k",
+      "pearson_r": 0.8196278516535618,
+      "r2": 0.671789815206233,
+      "sota_only": {
+        "n": 21,
+        "pearson_r": 0.7695225959743351,
+        "r2": 0.5921650257150799,
+        "spearman_rho": 0.7090909090909091
+      },
+      "spearman_rho": 0.7753357753357752,
+      "top1_agree": true,
+      "top1_canvas_ms": "geo:2:disc=fast@95",
+      "top1_effkv": "geo:2:disc=fast@95"
+    },
+    "sdar:1x32768": {
+      "arms": 27,
+      "batched_headline": false,
+      "cell": "1x32768",
+      "frontier_canvas_ms": [
+        "em:1",
+        "em:2",
+        "sota:blasst@paper_cal70",
+        "sota:sparse_d@nom95"
+      ],
+      "frontier_effkv": [
+        "em:2",
+        "geo:2:disc=fast@90",
+        "geo:2:disc=fast@95",
+        "sota:blasst@paper_cal70",
+        "sota:mage@paper_k512"
+      ],
+      "frontier_jaccard": 0.2857142857142857,
+      "model": "sdar",
+      "n": 27,
+      "panel": "sdar_ruler32k",
+      "pearson_r": 0.6483291777459843,
+      "r2": 0.4203307227167841,
+      "sota_only": {
+        "n": 21,
+        "pearson_r": 0.6095032963195106,
+        "r2": 0.37149426822434917,
+        "spearman_rho": 0.764935064935065
+      },
+      "spearman_rho": 0.7387057387057387,
+      "top1_agree": false,
+      "top1_canvas_ms": "sota:sparse_d@nom95",
+      "top1_effkv": "sota:mage@paper_k512"
+    },
+    "sdar:4x32768": {
+      "arms": 27,
+      "batched_headline": true,
+      "cell": "4x32768",
+      "frontier_canvas_ms": [
+        "em:1",
+        "em:2",
+        "sota:blasst@paper_cal70",
+        "sota:sparse_d@nom90",
+        "sota:sparse_d@nom95"
+      ],
+      "frontier_effkv": [
+        "em:2",
+        "geo:2:disc=fast@90",
+        "geo:2:disc=fast@95",
+        "sota:blasst@paper_cal70",
+        "sota:mage@paper_k512"
+      ],
+      "frontier_jaccard": 0.25,
+      "model": "sdar",
+      "n": 27,
+      "panel": "sdar_ruler32k",
+      "pearson_r": 0.8566767694412241,
+      "r2": 0.7338950873002522,
+      "sota_only": {
+        "n": 21,
+        "pearson_r": 0.8992918428203386,
+        "r2": 0.8087258185632006,
+        "spearman_rho": 0.9389610389610389
+      },
+      "spearman_rho": 0.9102564102564102,
+      "top1_agree": false,
+      "top1_canvas_ms": "sota:sparse_d@nom95",
+      "top1_effkv": "sota:mage@paper_k512"
+    },
+    "sdar:8x32768": {
+      "arms": 27,
+      "batched_headline": true,
+      "cell": "8x32768",
+      "frontier_canvas_ms": [
+        "em:1",
+        "em:2",
+        "geo:2:disc=fast@90",
+        "geo:2:disc=fast@95",
+        "sota:blasst@paper_cal70",
+        "sota:sparse_d@nom95"
+      ],
+      "frontier_effkv": [
+        "em:2",
+        "geo:2:disc=fast@90",
+        "geo:2:disc=fast@95",
+        "sota:blasst@paper_cal70",
+        "sota:mage@paper_k512"
+      ],
+      "frontier_jaccard": 0.5714285714285714,
+      "model": "sdar",
+      "n": 27,
+      "panel": "sdar_ruler32k",
+      "pearson_r": 0.849774698334959,
+      "r2": 0.7221170379302706,
+      "sota_only": {
+        "n": 21,
+        "pearson_r": 0.8936534493704049,
+        "r2": 0.7986164875716228,
+        "spearman_rho": 0.9389610389610389
+      },
+      "spearman_rho": 0.9249084249084248,
+      "top1_agree": false,
+      "top1_canvas_ms": "sota:sparse_d@nom95",
+      "top1_effkv": "sota:mage@paper_k512"
+    }
+  },
+  "dirty_tracked": true,
+  "dirty_tracked_files": [
+    "ANDOFF.md",
+    "README.md",
+    "docs/DECISIONS.md",
+    "docs/RESULTS_LEDGER.md",
+    "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+    "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+    "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+  ],
+  "gate": "2S-1",
+  "git_commit": "ed16352b0acfc2a3d66161b93d22773349c6c2ab",
+  "headline_cells": [
+    "llada:4x131072",
+    "llada:8x32768",
+    "sdar:4x32768",
+    "sdar:8x32768"
+  ],
+  "lbv2_addendum": {
+    "llada:4x131072": {
+      "arms": 20,
+      "batched_headline": true,
+      "cell": "4x131072",
+      "frontier_canvas_ms": [
+        "em:1",
+        "geo:2:disc=fast@95"
+      ],
+      "frontier_effkv": [
+        "geo:2:disc=fast@90",
+        "geo:2:disc=fast@95",
+        "sota:mage@nom95"
+      ],
+      "frontier_jaccard": 0.25,
+      "model": "llada",
+      "n": 20,
+      "panel": "llada_lbv2_strat100",
+      "pearson_r": 0.8620185810453411,
+      "r2": 0.7430760340674234,
+      "sota_only": {
+        "n": 14,
+        "pearson_r": 0.858141231415828,
+        "r2": 0.7364063730558736,
+        "spearman_rho": 0.8241758241758241
+      },
+      "spearman_rho": 0.8691729323308269,
+      "top1_agree": true,
+      "top1_canvas_ms": "geo:2:disc=fast@95",
+      "top1_effkv": "geo:2:disc=fast@95"
+    },
+    "sdar:4x32768": {
+      "arms": 20,
+      "batched_headline": true,
+      "cell": "4x32768",
+      "frontier_canvas_ms": [
+        "sota:mage@paper_k1024_d2",
+        "sota:sparse_d@nom95"
+      ],
+      "frontier_effkv": [
+        "geo:2:disc=fast@90",
+        "geo:2:disc=fast@95",
+        "sota:mage@nom95"
+      ],
+      "frontier_jaccard": 0.0,
+      "model": "sdar",
+      "n": 20,
+      "panel": "sdar_lbv2",
+      "pearson_r": 0.7914557994007604,
+      "r2": 0.6264022824050967,
+      "sota_only": {
+        "n": 14,
+        "pearson_r": 0.7610263503955585,
+        "r2": 0.5791611059963835,
+        "spearman_rho": 0.7802197802197802
+      },
+      "spearman_rho": 0.8206093096306453,
+      "top1_agree": false,
+      "top1_canvas_ms": "sota:sparse_d@nom95",
+      "top1_effkv": "geo:2:disc=fast@95"
+    },
+    "sdar:8x32768": {
+      "arms": 20,
+      "batched_headline": true,
+      "cell": "8x32768",
+      "frontier_canvas_ms": [
+        "sota:mage@paper_k1024_d2",
+        "sota:sparse_d@nom95"
+      ],
+      "frontier_effkv": [
+        "geo:2:disc=fast@90",
+        "geo:2:disc=fast@95",
+        "sota:mage@nom95"
+      ],
+      "frontier_jaccard": 0.0,
+      "model": "sdar",
+      "n": 20,
+      "panel": "sdar_lbv2",
+      "pearson_r": 0.791609248404537,
+      "r2": 0.6266452021595958,
+      "sota_only": {
+        "n": 14,
+        "pearson_r": 0.8026348147694418,
+        "r2": 0.6442226458799761,
+        "spearman_rho": 0.8725274725274725
+      },
+      "spearman_rho": 0.8845431238548478,
+      "top1_agree": false,
+      "top1_canvas_ms": "sota:sparse_d@nom95",
+      "top1_effkv": "geo:2:disc=fast@95"
+    }
+  },
+  "pooled_batched_cells_secondary": {
+    "llada": {
+      "n": 81,
+      "pearson_r": 0.5146167863139807,
+      "r2": 0.2648304367561292,
+      "spearman_rho": 0.4279446442310709
+    },
+    "sdar": {
+      "n": 54,
+      "pearson_r": 0.635798770358723,
+      "r2": 0.4042400763896642,
+      "spearman_rho": 0.5859314698331576
+    }
+  },
+  "rule": "Pearson r, R^2, Spearman rho between each arm's EffKV / canvas (D-062, cohort sums) and its measured same-FA4-backend H100 canvas_ms, over every timed arm of the cell; top-1 and Pareto-frontier (accuracy, cost) agreement",
+  "utc": "2026-12-15T16:12:33.098389+00:00"
+}

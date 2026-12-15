@@ -1,0 +1,38 @@
+{
+  "arms": {
+    "native_dense": {
+      "C": 5,
+      "N": 26,
+      "T": 128,
+      "bit_exact": true,
+      "output_sha256": "c807963bbd59cf7af84da1d7e8b12976c74ed679e39406f6e0ce1194dc039476",
+      "reference_C": 5,
+      "reference_N": 26,
+      "reference_T": 128,
+      "reference_found": true,
+      "reference_sha256": "c807963bbd59cf7af84da1d7e8b12976c74ed679e39406f6e0ce1194dc039476"
+    }
+  },
+  "branch": "multi-models",
+  "dirty_tracked": true,
+  "dirty_tracked_files": [
+    "ANDOFF.md",
+    "README.md",
+    "docs/DECISIONS.md",
+    "docs/RESULTS_LEDGER.md",
+    "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+    "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+    "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+  ],
+  "gate": "2S-1",
+  "git_commit": "ed16352b0acfc2a3d66161b93d22773349c6c2ab",
+  "item_index": 0,
+  "item_key": "6f943bcedc0114bf",
+  "lease_hours": 4.010973919444445,
+  "model": "llada",
+  "panel": "llada_lbv2_strat100",
+  "passed": true,
+  "reference": "Gate 2A-1 records",
+  "stage": "0C_parity",
+  "utc": "2026-12-15T11:01:49.561259+00:00"
+}

@@ -5663,3 +5663,49 @@ Sources: `results/gate2a1_longbenchv2_20261212/final_report/attempt001/` (`go_no
 
 Sources: `results/gate2a2_ruler_long_20261214/final_report/attempt001/` (`go_no_go.json`, `README.md`, `summary.md`,
 `exploration_log.md`, `receipt.json`, `final_complete.json`).
+
+## 2026-12-15 — Close Gate 2S-1 (paper-best Fair SOTA audit + real H100 SOTA E2E, D-064) as mechanical NO-GO: C2, C3 fail; C1, C4, C5 pass
+
+- **Scope.** The frozen in-house stack audited against six SOTA families at their paper-best published settings, on
+  SDAR-8B-Chat-b32 and LLaDA2.2-mini.
+  - In-house: `geo:2:disc=fast` (Gate 3 kernels; r = 4 cadence from Yuhan's V31 reuse) and Exact Mass.
+  - SOTA families: SparseD, FlashBlock, MAGE, Step-dLLM, RISA, BLASST.
+  - 7 missing RULER arms. LongBench-v2: 8 paper-best arms plus re-recorded @nom95 arms with native rows.
+  - HumanEval 164: 16 arms per model.
+  - Same-FA4-backend real-weight H100 E2E for 27 arms per cell, and a best-effort official-kernel spot-check.
+  - One lease, 9.151 GPU-h.
+- **Fair-SOTA mechanics.** `gate1_15_sota.py` is unchanged. Paper-best settings come only from constructors and an
+  external `DensePrefixLayers(dense_layers=(0, 1))` wrapper.
+  - `CountedSotaRoute` records dense-call eligible rows on the host, so dense-call fractions and sparse-call keep
+    fractions are exact.
+  - BLASST c70 / c50 are frozen from the Gate 2A-1 fit (sdar 632.459 / 58.311, llada 291.206 / 24.014).
+  - The E2E compositor charges SOTA selection overhead as 0. It places dense / anchor calls at the best-split dense
+    step and sparse calls at FoldedSparse over balanced KV64 maps with dense fallback. BLASST gets a QK-scan proxy
+    and a lower bound.
+- **Accuracy findings** (unseen RULER and SDAR LongBench-v2; LLaDA stratified 100 is previously examined).
+  - No paper-best or matched-budget SOTA arm is significantly more accurate than `geo@95` on any long-context panel.
+  - `geo@95` is Pareto-undominated on (accuracy, EffKV / canvas) on all five long-context panels.
+  - Where a SOTA arm is more accurate (17 arm-panels), it pays 1.7–5.0× the EffKV / canvas. Example: SDAR
+    `blasst@paper_cal70` is +3.6 pp at 6.27 vs 1.25.
+  - HumanEval (previously examined, below L\*): LLaDA `geo@50` equals dense. SDAR `geo@50` is −6.7 pp vs
+    `allkept_fa4` (n = 45), where three SOTA arms are significantly better on raw CIs. Their consumer-matched DiD
+    CIs include 0 (two only at their lower bound of exactly 0.0); only FlashBlock tau2's lies wholly below 0.
+- **Timing findings.**
+  - C3a: EffKV / canvas tracks real `canvas_ms` on SDAR (ρ 0.910 / 0.925) but not on LLaDA (0.775 / 0.769).
+    `geo@95`'s near-dense refresh step on 34.6 % of calls is real time that EffKV underprices relative to the
+    zero-overhead SOTA lower bounds.
+  - C3b: `geo@95` is undominated in every 32K cell. At LLaDA 4×128K the `mage@nom95` lower bound dominates it
+    (47.61 vs 48.29 ms, 87.33 vs 85.18).
+- **Official kernels.**
+  - SparseD flex: 1.28–12.68× slower than FoldedSparse.
+  - FlashBlock: no kernel in its repository.
+  - MAGE Triton: 0.85–2.14× ours, faster at high batch × sparsity. There the same-backend latency is not a lower
+    bound for MAGE's attention kernel. A labelled sensitivity changes dominance only at 1×128K.
+- **Operational.**
+  - HumanEval was pre-registered as guard-limited: the budget model summed to about 14 GPU-h for the full scope.
+    It stopped at 45 / 62 items, which fails C2 as declared.
+  - Report bugs found by dry runs on partial data were fixed before any public write. A consumer-confound DiD and
+    the spot-check sensitivity were added as labelled secondary analyses, without changing a criterion.
+
+Sources: `results/gate2s1_paper_sota_e2e_20261215/final_report/attempt001/` (`go_no_go.json`, `README.md`,
+`summary.md`, `exploration_log.md`, `receipt.json`, `final_complete.json`).

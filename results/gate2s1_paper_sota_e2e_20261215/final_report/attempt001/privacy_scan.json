@@ -1,0 +1,11 @@
+{
+  "files_scanned": 254,
+  "findings": [],
+  "gate": "2S-1",
+  "passed": true,
+  "private_dirs_not_0700": [],
+  "root": "results/gate2s1_paper_sota_e2e_20261215",
+  "rules": "private/ and private_cache/ excluded (must be mode 0700); forbidden public keys ['text', 'prompt', 'completion', 'answer', 'gold', 'context', 'question', 'choice_A', 'choice_B', 'choice_C', 'choice_D', 'response', 'prediction', 'tokens', 'ids', 'input_ids', 'outputs', 'input', 'needle', 'needles', 'answer_prefix', 'references', 'pred', '_pred', 'raw', 'problem', 'test', 'entry_point', 'canonical_solution', 'code', 'test_result']; raw token-id fields; credential patterns; binary tensors / datasets",
+  "stage": "5_privacy_scan",
+  "utc": "2026-12-15T16:12:32.834110+00:00"
+}

@@ -3865,3 +3865,54 @@ Protocol `results/gate2a2_ruler_long_20261214/protocol/gate2a2_protocol.json`, f
 [Paired stats](../results/gate2a2_ruler_long_20261214/final_report/attempt001/paired_stats.json) ·
 [Clean timing](../results/gate2a2_ruler_long_20261214/final_report/attempt001/clean_timing_ruler.csv) ·
 [Receipt](../results/gate2a2_ruler_long_20261214/final_report/attempt001/receipt.json)
+
+## 2026-12-15 — Gate 2S-1 paper-best Fair SOTA audit and real H100 SOTA E2E for `geo:2:disc=fast` (D-064, mechanical NO-GO)
+
+Protocol `results/gate2s1_paper_sota_e2e_20261215/protocol/gate2s1_protocol.json`, frozen before the first run binding.
+- Cohorts: Gate 2A-2 unseen RULER 32K / 128K and Gate 2A-1 SDAR LongBench-v2 <= 32K, reused read-only; LLaDA
+  LongBench-v2 `stretch_c1_slice` (`previously_examined_stratified_100`); HumanEval 164 (previously examined
+  short-context stress test, below L\*).
+- SOTA: exact FP32 emulation (`gate1_15_sota.py`, unchanged) at paper-best constructor settings plus the external
+  `DensePrefixLayers(dense_layers=(0, 1))` wrapper. Native-row EffKV comes from exact counters.
+- Scorers: official RULER `string_match_*`; LongBench-v2 `pred.py`; HumanEval through the `scripts/v27_humaneval`
+  sandbox.
+- Uncertainty: task-stratified (RULER) or item-paired bootstrap, McNemar, Holm.
+- Parity: bit-exact on all five panels. Every SDAR run carried the RMSNorm pin.
+- One H100 lease, 9.151 GPU-h, released and verified.
+
+| Panel (n) | `native_dense` | `allkept_fa4` | `sota:allkept_exact` | `geo` (EffKV / call, EffKV / canvas) | best paper-best SOTA (EffKV / canvas) |
+|---|---|---|---|---|---|
+| SDAR RULER 32K (130) | 67.22 | 67.03 | 66.18 | @95 64.67 (0.123, 1.25) | `blasst@paper_cal70` 68.23 (6.27) |
+| LLaDA RULER 32K (130) | 89.15 | 88.10 | 88.92 | @95 89.86 (0.138, 0.54) | `sparse_d@paper_r30` 89.21 (1.89) |
+| LLaDA RULER 128K (65) | 86.67 | 88.21 | 86.72 | @95 85.18 (0.137, 0.57) | `sparse_d@paper_r30` 86.26 (2.02) |
+| SDAR LongBench-v2 <= 32K (116) | 43.97 | 44.83 | 42.24 | @95 43.97 (0.143, 0.53) | `mage@paper_k1024_d2` 45.69 (1.30) |
+| LLaDA LongBench-v2 strat. 100 (100, prev. examined) | 34.0 | 34.0 | 34.0 | @95 35.0 (0.126, 0.74) | `step_dllm@paper_d4` 37.0 (3.27) |
+| SDAR HumanEval (45 / 164, guard stop) | 75.56 | 75.56 | 80.00 | @50 68.89 (0.626, 6.12) | `step_dllm@paper_short` 86.67 (5.52) |
+| LLaDA HumanEval (62 / 164, guard stop) | 88.71 | 90.32 | 88.71 | @50 88.71 (0.623, 2.07) | `mage@paper_k512_d2` 88.71 (3.28) |
+
+- **Long-context panels.** No SOTA arm is significantly more accurate than `geo@95`. `geo@95` is Pareto-undominated
+  on (accuracy, EffKV / canvas) on all five.
+- **Same-FA4-backend E2E** (locked 1755 MHz, 0 timed captures; SOTA = generous lower bound with zero selection
+  overhead). `geo@95` canvas speed-up vs dense:
+  - SDAR 1 / 4 / 8×32K: 1.066 / 1.302 / 1.514×;
+  - LLaDA 4 / 8×32K: 1.183 / 1.243×;
+  - LLaDA 1 / 4×128K: 1.135 / 1.385×.
+- **EffKV / canvas vs `canvas_ms`.** Spearman: SDAR 4 / 8×32K 0.910 / 0.925; LLaDA 8×32K / 4×128K 0.775 / 0.769
+  (C3a fails on LLaDA).
+- **`geo@95` dominance on (accuracy, `canvas_ms`).** At LLaDA 4×128K, `mage@nom95` dominates it (47.61 vs 48.29 ms;
+  87.33 vs 85.18). It is undominated in every 32K cell.
+- **Official kernels** (Stage 4B, attention only):
+  - SparseD flex: 1.28–12.68× FoldedSparse.
+  - MAGE Triton: 0.85–2.14×; faster at high batch × sparsity.
+  - FlashBlock: no kernel.
+- **C2 fails** because HumanEval stopped at its pre-registered guards. Partial panels are reported only on their
+  paired subset.
+
+[Report](../results/gate2s1_paper_sota_e2e_20261215/final_report/attempt001/README.md) ·
+[Summary](../results/gate2s1_paper_sota_e2e_20261215/final_report/attempt001/summary.md) ·
+[Master comparison](../results/gate2s1_paper_sota_e2e_20261215/final_report/attempt001/master_fair_sota_comparison.md) ·
+[GO/NO-GO](../results/gate2s1_paper_sota_e2e_20261215/final_report/attempt001/go_no_go.json) ·
+[Paired stats](../results/gate2s1_paper_sota_e2e_20261215/final_report/attempt001/paired_stats.json) ·
+[E2E latency](../results/gate2s1_paper_sota_e2e_20261215/final_report/attempt001/sota_e2e_h100_latency.csv) ·
+[Correlation](../results/gate2s1_paper_sota_e2e_20261215/final_report/attempt001/effkv_vs_e2e_correlation.json) ·
+[Receipt](../results/gate2s1_paper_sota_e2e_20261215/final_report/attempt001/receipt.json)

@@ -1,0 +1,1019 @@
+{
+  "arm_definitions": {
+    "allkept_fa4": {
+      "base": "allkept_fa4",
+      "budget_skip": 0.95,
+      "effkv_class": "control",
+      "name": "allkept_fa4",
+      "setting": "control"
+    },
+    "em:1@50": {
+      "base": "em:1",
+      "budget_skip": 0.5,
+      "effkv_class": "em",
+      "name": "em:1@50",
+      "setting": "in_house"
+    },
+    "em:2@50": {
+      "base": "em:2",
+      "budget_skip": 0.5,
+      "effkv_class": "em",
+      "name": "em:2@50",
+      "setting": "in_house"
+    },
+    "geo:2:disc=fast@35": {
+      "base": "geo:2:disc=fast",
+      "budget_skip": 0.35,
+      "effkv_class": "geo",
+      "method": "Primal R1-Geo(B) + fast_lse (frozen Gate 3 kernels: gate3_kernels.fast_lse + select_principled_fast)",
+      "name": "geo:2:disc=fast@35",
+      "refresh": "r = 4 (Yuhan V31 cadence)",
+      "setting": "in_house"
+    },
+    "geo:2:disc=fast@50": {
+      "base": "geo:2:disc=fast",
+      "budget_skip": 0.5,
+      "effkv_class": "geo",
+      "method": "Primal R1-Geo(B) + fast_lse (frozen Gate 3 kernels: gate3_kernels.fast_lse + select_principled_fast)",
+      "name": "geo:2:disc=fast@50",
+      "refresh": "r = 4 (Yuhan V31 cadence)",
+      "setting": "in_house"
+    },
+    "native_dense": {
+      "base": "native_dense",
+      "budget_skip": 0.95,
+      "effkv_class": "control",
+      "name": "native_dense",
+      "setting": "control"
+    },
+    "sota:allkept_exact": {
+      "base": "sota:allkept_exact",
+      "blasst_c": null,
+      "budget_skip": 0.95,
+      "constructor": "AllKept()",
+      "consumer": "exact FP32 softmax over the method's read set (gate1_15_sota; algorithmic emulation, not a kernel-speed claim)",
+      "dense_layers": [],
+      "effkv_class": "control",
+      "family": "control",
+      "knob": 0.95,
+      "method": "allkept_exact",
+      "name": "sota:allkept_exact",
+      "params": {},
+      "setting": "control"
+    },
+    "sota:blasst@cal95": {
+      "base": "sota:blasst",
+      "blasst_c": 6589.918124402411,
+      "budget_skip": 0.95,
+      "constructor": "Blasst(c=6589.92) (c = alpha * exp(beta * 0.95))",
+      "consumer": "exact FP32 softmax over the method's read set (gate1_15_sota; algorithmic emulation, not a kernel-speed claim)",
+      "dense_layers": [],
+      "effkv_class": "sota",
+      "family": "BLASST",
+      "knob": 0.95,
+      "method": "blasst",
+      "name": "sota:blasst@cal95",
+      "params": {
+        "calibrate": false,
+        "decision_unit": "query head x 128 rows (all rows vote)",
+        "kv_order": "forward",
+        "lambda_rule": "lambda = c / L (Eq. 3); c = alpha * exp(beta * S_target)",
+        "scale_c": 6589.918124402411,
+        "skipped": "softmax, V load and PV for skipped tiles; QK^T computed for every tile"
+      },
+      "setting": "matched_budget"
+    },
+    "sota:blasst@paper_cal50": {
+      "base": "sota:blasst",
+      "blasst_c": 58.31131338744716,
+      "budget_skip": 0.95,
+      "constructor": "Blasst(c=58.3113) (c = alpha * exp(beta * 0.50))",
+      "consumer": "exact FP32 softmax over the method's read set (gate1_15_sota; algorithmic emulation, not a kernel-speed claim)",
+      "dense_layers": [],
+      "effkv_class": "sota",
+      "family": "BLASST",
+      "knob": 0.5,
+      "method": "blasst",
+      "name": "sota:blasst@paper_cal50",
+      "params": {
+        "calibrate": false,
+        "decision_unit": "query head x 128 rows (all rows vote)",
+        "kv_order": "forward",
+        "lambda_rule": "lambda = c / L (Eq. 3); c = alpha * exp(beta * S_target)",
+        "scale_c": 58.31131338744716,
+        "skipped": "softmax, V load and PV for skipped tiles; QK^T computed for every tile"
+      },
+      "setting": "paper_best"
+    },
+    "sota:blasst@paper_cal70": {
+      "base": "sota:blasst",
+      "blasst_c": 632.4589565841592,
+      "budget_skip": 0.95,
+      "constructor": "Blasst(c=632.459) (c = alpha * exp(beta * 0.70))",
+      "consumer": "exact FP32 softmax over the method's read set (gate1_15_sota; algorithmic emulation, not a kernel-speed claim)",
+      "dense_layers": [],
+      "effkv_class": "sota",
+      "family": "BLASST",
+      "knob": 0.7,
+      "method": "blasst",
+      "name": "sota:blasst@paper_cal70",
+      "params": {
+        "calibrate": false,
+        "decision_unit": "query head x 128 rows (all rows vote)",
+        "kv_order": "forward",
+        "lambda_rule": "lambda = c / L (Eq. 3); c = alpha * exp(beta * S_target)",
+        "scale_c": 632.4589565841592,
+        "skipped": "softmax, V load and PV for skipped tiles; QK^T computed for every tile"
+      },
+      "setting": "paper_best"
+    },
+    "sota:flashblock@tau2": {
+      "base": "sota:flashblock",
+      "blasst_c": null,
+      "budget_skip": 0.95,
+      "constructor": "FlashBlock(tau=2)",
+      "consumer": "exact FP32 softmax over the method's read set (gate1_15_sota; algorithmic emulation, not a kernel-speed claim)",
+      "dense_layers": [],
+      "effkv_class": "sota",
+      "family": "FlashBlock",
+      "knob": 0.95,
+      "method": "flashblock",
+      "name": "sota:flashblock@tau2",
+      "params": {
+        "external": "prefix keys [0, start)",
+        "internal": "canvas keys [start, L)",
+        "reuse_aware_distillation": "not applicable (training)",
+        "reuse_rule": "reuse cached external iff M < tau, M = canvas tokens updated since the previous call",
+        "tau": 2
+      },
+      "setting": "paper_best"
+    },
+    "sota:flashblock_sparsed@nom95": {
+      "base": "sota:flashblock_sparsed",
+      "blasst_c": null,
+      "budget_skip": 0.95,
+      "constructor": "gate1_15_sota.build('flashblock_sparsed', skip=0.95) + prefix_budget(T, 1, 0.95)",
+      "consumer": "exact FP32 softmax over the method's read set (gate1_15_sota; algorithmic emulation, not a kernel-speed claim)",
+      "dense_layers": [],
+      "effkv_class": "sota",
+      "family": "FlashBlock",
+      "knob": 0.95,
+      "method": "flashblock_sparsed",
+      "name": "sota:flashblock_sparsed@nom95",
+      "params": {
+        "block_size": 128,
+        "isolated_selection": "global top-k over all key blocks, generation blocks cleared and re-selected with their own softmax and int(n_gen * rho) + 1 quota (official)",
+        "keep_per_q": "max(1, int(n_kv * rho) + 1)",
+        "residual": "J_out = complement of the SparseD mask; (A_out, logZ_out) cached at the first call of each canvas (full attention pass) and merged by FlashBlock Eq. 9 on later calls",
+        "schedule": "dense first call of each canvas (selection from its full attention), reuse after",
+        "score": "avgpool(|softmax(QK^T * scale)|) over (block x block), zero padded (official)",
+        "select_ratio": 0.050000000000000044
+      },
+      "setting": "matched_budget"
+    },
+    "sota:flashblock_sparsed@paper_r30": {
+      "base": "sota:flashblock_sparsed",
+      "blasst_c": null,
+      "budget_skip": 0.95,
+      "constructor": "FlashBlockSparseD(rho=0.30, block=128)",
+      "consumer": "exact FP32 softmax over the method's read set (gate1_15_sota; algorithmic emulation, not a kernel-speed claim)",
+      "dense_layers": [],
+      "effkv_class": "sota",
+      "family": "FlashBlock",
+      "knob": 0.95,
+      "method": "flashblock_sparsed",
+      "name": "sota:flashblock_sparsed@paper_r30",
+      "params": {
+        "block_size": 128,
+        "isolated_selection": "global top-k over all key blocks, generation blocks cleared and re-selected with their own softmax and int(n_gen * rho) + 1 quota (official)",
+        "keep_per_q": "max(1, int(n_kv * rho) + 1)",
+        "residual": "J_out = complement of the SparseD mask; (A_out, logZ_out) cached at the first call of each canvas (full attention pass) and merged by FlashBlock Eq. 9 on later calls",
+        "schedule": "dense first call of each canvas (selection from its full attention), reuse after",
+        "score": "avgpool(|softmax(QK^T * scale)|) over (block x block), zero padded (official)",
+        "select_ratio": 0.3
+      },
+      "setting": "paper_best"
+    },
+    "sota:flashblock_sparsed@paper_short": {
+      "base": "sota:flashblock_sparsed",
+      "blasst_c": null,
+      "budget_skip": 0.95,
+      "constructor": "FlashBlockSparseD(rho=0.50, block=32)",
+      "consumer": "exact FP32 softmax over the method's read set (gate1_15_sota; algorithmic emulation, not a kernel-speed claim)",
+      "dense_layers": [],
+      "effkv_class": "sota",
+      "family": "FlashBlock",
+      "knob": 0.95,
+      "method": "flashblock_sparsed",
+      "name": "sota:flashblock_sparsed@paper_short",
+      "params": {
+        "block_size": 32,
+        "isolated_selection": "global top-k over all key blocks, generation blocks cleared and re-selected with their own softmax and int(n_gen * rho) + 1 quota (official)",
+        "keep_per_q": "max(1, int(n_kv * rho) + 1)",
+        "residual": "J_out = complement of the SparseD mask; (A_out, logZ_out) cached at the first call of each canvas (full attention pass) and merged by FlashBlock Eq. 9 on later calls",
+        "schedule": "dense first call of each canvas (selection from its full attention), reuse after",
+        "score": "avgpool(|softmax(QK^T * scale)|) over (block x block), zero padded (official)",
+        "select_ratio": 0.5
+      },
+      "setting": "paper_best"
+    },
+    "sota:mage@nom50_d2": {
+      "base": "sota:mage",
+      "blasst_c": null,
+      "budget_skip": 0.95,
+      "constructor": "DensePrefixLayers(Mage(), dense_layers=(0, 1)) + prefix_budget(T, 1, 0.50)",
+      "consumer": "exact FP32 softmax over the method's read set (gate1_15_sota; algorithmic emulation, not a kernel-speed claim)",
+      "dense_layers": [
+        0,
+        1
+      ],
+      "effkv_class": "sota",
+      "family": "MAGE",
+      "knob": 0.5,
+      "method": "mage",
+      "name": "sota:mage@nom50_d2",
+      "params": {
+        "dense_layers": [
+          0,
+          1
+        ],
+        "dense_layers_rule": "layers 0..1 exact dense attention at every denoising call (MAGE Sec. 5); external wrapper, gate1_15_sota untouched",
+        "k": "budget_tiles * 64 tokens per KV head",
+        "schedule": "first call dense (all-[MASK] step), reuse for calls 2..",
+        "selection": "prefix-only softmax averaged over G heads x B rows (Eq. 5), token top-k per KV head"
+      },
+      "setting": "matched_budget"
+    },
+    "sota:mage@nom95": {
+      "base": "sota:mage",
+      "blasst_c": null,
+      "budget_skip": 0.95,
+      "constructor": "gate1_15_sota.build('mage', skip=0.95) + prefix_budget(T, 1, 0.95)",
+      "consumer": "exact FP32 softmax over the method's read set (gate1_15_sota; algorithmic emulation, not a kernel-speed claim)",
+      "dense_layers": [],
+      "effkv_class": "sota",
+      "family": "MAGE",
+      "knob": 0.95,
+      "method": "mage",
+      "name": "sota:mage@nom95",
+      "params": {
+        "dense_layers": "none",
+        "k": "budget_tiles * 64 tokens per KV head",
+        "schedule": "first call dense (all-[MASK] step), reuse for calls 2..",
+        "selection": "prefix-only softmax averaged over G heads x B rows (Eq. 5), token top-k per KV head"
+      },
+      "setting": "matched_budget"
+    },
+    "sota:mage@paper_k1024_d2": {
+      "base": "sota:mage",
+      "blasst_c": null,
+      "budget_skip": 0.95,
+      "constructor": "DensePrefixLayers(Mage(k_tokens=1024), dense_layers=(0, 1))",
+      "consumer": "exact FP32 softmax over the method's read set (gate1_15_sota; algorithmic emulation, not a kernel-speed claim)",
+      "dense_layers": [
+        0,
+        1
+      ],
+      "effkv_class": "sota",
+      "family": "MAGE",
+      "knob": 0.95,
+      "method": "mage",
+      "name": "sota:mage@paper_k1024_d2",
+      "params": {
+        "dense_layers": [
+          0,
+          1
+        ],
+        "dense_layers_rule": "layers 0..1 exact dense attention at every denoising call (MAGE Sec. 5); external wrapper, gate1_15_sota untouched",
+        "k": 1024,
+        "schedule": "first call dense (all-[MASK] step), reuse for calls 2..",
+        "selection": "prefix-only softmax averaged over G heads x B rows (Eq. 5), token top-k per KV head"
+      },
+      "setting": "paper_best"
+    },
+    "sota:mage@paper_k512_d2": {
+      "base": "sota:mage",
+      "blasst_c": null,
+      "budget_skip": 0.95,
+      "constructor": "DensePrefixLayers(Mage(k_tokens=512), dense_layers=(0, 1))",
+      "consumer": "exact FP32 softmax over the method's read set (gate1_15_sota; algorithmic emulation, not a kernel-speed claim)",
+      "dense_layers": [
+        0,
+        1
+      ],
+      "effkv_class": "sota",
+      "family": "MAGE",
+      "knob": 0.95,
+      "method": "mage",
+      "name": "sota:mage@paper_k512_d2",
+      "params": {
+        "dense_layers": [
+          0,
+          1
+        ],
+        "dense_layers_rule": "layers 0..1 exact dense attention at every denoising call (MAGE Sec. 5); external wrapper, gate1_15_sota untouched",
+        "k": 512,
+        "schedule": "first call dense (all-[MASK] step), reuse for calls 2..",
+        "selection": "prefix-only softmax averaged over G heads x B rows (Eq. 5), token top-k per KV head"
+      },
+      "setting": "paper_best"
+    },
+    "sota:risa@nom50": {
+      "base": "sota:risa",
+      "blasst_c": null,
+      "budget_skip": 0.95,
+      "constructor": "Risa(rho=Gate 1.15 rho, block=32, cap_pages=4*B_50, cold_pages=B_50, dense_below=0)",
+      "consumer": "exact FP32 softmax over the method's read set (gate1_15_sota; algorithmic emulation, not a kernel-speed claim)",
+      "dense_layers": [],
+      "effkv_class": "sota",
+      "family": "RISA",
+      "knob": 0.5,
+      "method": "risa",
+      "name": "sota:risa@nom50",
+      "params": {
+        "admission": "pi = log(1 + w) (Eq. 2); top 8/32 without history, else above the (1 - 8/32) quantile of the previous min(n, 24) blocks' scores, clamped to [2, 24] per 32 tokens",
+        "block_tokens": 32,
+        "cold_quota_pages": null,
+        "dense_below_prefix": 0,
+        "grace_blocks": 8,
+        "hot_cap_pages": null,
+        "learned_admission": "not used (training-free variant)",
+        "page_score": "sum over block rows and mapped heads of max(q.kmin, q.kmax) (max-after-dot)",
+        "page_slots": 16,
+        "protected_hot_pages": [
+          4,
+          8
+        ],
+        "rho": 1.0
+      },
+      "setting": "matched_budget"
+    },
+    "sota:risa@nom95": {
+      "base": "sota:risa",
+      "blasst_c": null,
+      "budget_skip": 0.95,
+      "constructor": "gate1_15_sota.build('risa', skip=0.95) + prefix_budget(T, 1, 0.95)",
+      "consumer": "exact FP32 softmax over the method's read set (gate1_15_sota; algorithmic emulation, not a kernel-speed claim)",
+      "dense_layers": [],
+      "effkv_class": "sota",
+      "family": "RISA",
+      "knob": 0.95,
+      "method": "risa",
+      "name": "sota:risa@nom95",
+      "params": {
+        "admission": "pi = log(1 + w) (Eq. 2); top 8/32 without history, else above the (1 - 8/32) quantile of the previous min(n, 24) blocks' scores, clamped to [2, 24] per 32 tokens",
+        "block_tokens": 32,
+        "cold_quota_pages": null,
+        "dense_below_prefix": 512,
+        "grace_blocks": 8,
+        "hot_cap_pages": null,
+        "learned_admission": "not used (training-free variant)",
+        "page_score": "sum over block rows and mapped heads of max(q.kmin, q.kmax) (max-after-dot)",
+        "page_slots": 16,
+        "protected_hot_pages": [
+          4,
+          8
+        ],
+        "rho": 1.0
+      },
+      "setting": "matched_budget"
+    },
+    "sota:risa@paper_def": {
+      "base": "sota:risa",
+      "blasst_c": null,
+      "budget_skip": 0.95,
+      "constructor": "Risa(rho=Gate 1.15 rho, block=32, cap_pages=512, cold_pages=128) (dense_below=512)",
+      "consumer": "exact FP32 softmax over the method's read set (gate1_15_sota; algorithmic emulation, not a kernel-speed claim)",
+      "dense_layers": [],
+      "effkv_class": "sota",
+      "family": "RISA",
+      "knob": 0.95,
+      "method": "risa",
+      "name": "sota:risa@paper_def",
+      "params": {
+        "admission": "pi = log(1 + w) (Eq. 2); top 8/32 without history, else above the (1 - 8/32) quantile of the previous min(n, 24) blocks' scores, clamped to [2, 24] per 32 tokens",
+        "block_tokens": 32,
+        "cold_quota_pages": 128,
+        "dense_below_prefix": 512,
+        "grace_blocks": 8,
+        "hot_cap_pages": 512,
+        "learned_admission": "not used (training-free variant)",
+        "page_score": "sum over block rows and mapped heads of max(q.kmin, q.kmax) (max-after-dot)",
+        "page_slots": 16,
+        "protected_hot_pages": [
+          4,
+          8
+        ],
+        "rho": 1.0
+      },
+      "setting": "paper_best"
+    },
+    "sota:sparse_d@nom95": {
+      "base": "sota:sparse_d",
+      "blasst_c": null,
+      "budget_skip": 0.95,
+      "constructor": "gate1_15_sota.build('sparse_d', skip=0.95) + prefix_budget(T, 1, 0.95)",
+      "consumer": "exact FP32 softmax over the method's read set (gate1_15_sota; algorithmic emulation, not a kernel-speed claim)",
+      "dense_layers": [],
+      "effkv_class": "sota",
+      "family": "SparseD",
+      "knob": 0.95,
+      "method": "sparse_d",
+      "name": "sota:sparse_d@nom95",
+      "params": {
+        "block_size": 128,
+        "isolated_selection": "global top-k over all key blocks, generation blocks cleared and re-selected with their own softmax and int(n_gen * rho) + 1 quota (official)",
+        "keep_per_q": "max(1, int(n_kv * rho) + 1)",
+        "schedule": "dense first call of each canvas (selection from its full attention), reuse after",
+        "score": "avgpool(|softmax(QK^T * scale)|) over (block x block), zero padded (official)",
+        "select_ratio": 0.050000000000000044
+      },
+      "setting": "matched_budget"
+    },
+    "sota:sparse_d@paper_r30": {
+      "base": "sota:sparse_d",
+      "blasst_c": null,
+      "budget_skip": 0.95,
+      "constructor": "SparseD(rho=0.30, block=128)",
+      "consumer": "exact FP32 softmax over the method's read set (gate1_15_sota; algorithmic emulation, not a kernel-speed claim)",
+      "dense_layers": [],
+      "effkv_class": "sota",
+      "family": "SparseD",
+      "knob": 0.95,
+      "method": "sparse_d",
+      "name": "sota:sparse_d@paper_r30",
+      "params": {
+        "block_size": 128,
+        "isolated_selection": "global top-k over all key blocks, generation blocks cleared and re-selected with their own softmax and int(n_gen * rho) + 1 quota (official)",
+        "keep_per_q": "max(1, int(n_kv * rho) + 1)",
+        "schedule": "dense first call of each canvas (selection from its full attention), reuse after",
+        "score": "avgpool(|softmax(QK^T * scale)|) over (block x block), zero padded (official)",
+        "select_ratio": 0.3
+      },
+      "setting": "paper_best"
+    },
+    "sota:sparse_d@paper_short": {
+      "base": "sota:sparse_d",
+      "blasst_c": null,
+      "budget_skip": 0.95,
+      "constructor": "SparseD(rho=0.50, block=32)",
+      "consumer": "exact FP32 softmax over the method's read set (gate1_15_sota; algorithmic emulation, not a kernel-speed claim)",
+      "dense_layers": [],
+      "effkv_class": "sota",
+      "family": "SparseD",
+      "knob": 0.95,
+      "method": "sparse_d",
+      "name": "sota:sparse_d@paper_short",
+      "params": {
+        "block_size": 32,
+        "isolated_selection": "global top-k over all key blocks, generation blocks cleared and re-selected with their own softmax and int(n_gen * rho) + 1 quota (official)",
+        "keep_per_q": "max(1, int(n_kv * rho) + 1)",
+        "schedule": "dense first call of each canvas (selection from its full attention), reuse after",
+        "score": "avgpool(|softmax(QK^T * scale)|) over (block x block), zero padded (official)",
+        "select_ratio": 0.5
+      },
+      "setting": "paper_best"
+    },
+    "sota:step_dllm@nom95": {
+      "base": "sota:step_dllm",
+      "blasst_c": null,
+      "budget_skip": 0.95,
+      "constructor": "gate1_15_sota.build('step_dllm', skip=0.95) + prefix_budget(T, 1, 0.95)",
+      "consumer": "exact FP32 softmax over the method's read set (gate1_15_sota; algorithmic emulation, not a kernel-speed claim)",
+      "dense_layers": [],
+      "effkv_class": "sota",
+      "family": "Step-dLLM",
+      "knob": 0.95,
+      "method": "step_dllm",
+      "name": "sota:step_dllm@nom95",
+      "params": {
+        "anchor": "dense attention + block max-pooled scaled logits (Eq. 3)",
+        "anchor_interval": 6,
+        "attention_block": 16,
+        "budget": "K = H * floor((1 - rho) * N_b) per query block over the prefix key blocks; k_{h,p} = max(c_h(p), k_min)",
+        "k_min": 1,
+        "sparsity": 0.95
+      },
+      "setting": "matched_budget"
+    },
+    "sota:step_dllm@paper_d4": {
+      "base": "sota:step_dllm",
+      "blasst_c": null,
+      "budget_skip": 0.95,
+      "constructor": "StepDLLM(rho=0.90, delta=4, block=16, k_min=1)",
+      "consumer": "exact FP32 softmax over the method's read set (gate1_15_sota; algorithmic emulation, not a kernel-speed claim)",
+      "dense_layers": [],
+      "effkv_class": "sota",
+      "family": "Step-dLLM",
+      "knob": 0.95,
+      "method": "step_dllm",
+      "name": "sota:step_dllm@paper_d4",
+      "params": {
+        "anchor": "dense attention + block max-pooled scaled logits (Eq. 3)",
+        "anchor_interval": 4,
+        "attention_block": 16,
+        "budget": "K = H * floor((1 - rho) * N_b) per query block over the prefix key blocks; k_{h,p} = max(c_h(p), k_min)",
+        "k_min": 1,
+        "sparsity": 0.9
+      },
+      "setting": "paper_best"
+    },
+    "sota:step_dllm@paper_short": {
+      "base": "sota:step_dllm",
+      "blasst_c": null,
+      "budget_skip": 0.95,
+      "constructor": "StepDLLM(rho=0.50, delta=4, block=16, k_min=1)",
+      "consumer": "exact FP32 softmax over the method's read set (gate1_15_sota; algorithmic emulation, not a kernel-speed claim)",
+      "dense_layers": [],
+      "effkv_class": "sota",
+      "family": "Step-dLLM",
+      "knob": 0.95,
+      "method": "step_dllm",
+      "name": "sota:step_dllm@paper_short",
+      "params": {
+        "anchor": "dense attention + block max-pooled scaled logits (Eq. 3)",
+        "anchor_interval": 4,
+        "attention_block": 16,
+        "budget": "K = H * floor((1 - rho) * N_b) per query block over the prefix key blocks; k_{h,p} = max(c_h(p), k_min)",
+        "k_min": 1,
+        "sparsity": 0.5
+      },
+      "setting": "paper_best"
+    }
+  },
+  "arms": {
+    "llada_humaneval": [
+      "native_dense",
+      "allkept_fa4",
+      "em:1@50",
+      "em:2@50",
+      "geo:2:disc=fast@50",
+      "geo:2:disc=fast@35",
+      "sota:allkept_exact",
+      "sota:sparse_d@paper_short",
+      "sota:flashblock_sparsed@paper_short",
+      "sota:flashblock@tau2",
+      "sota:mage@paper_k512_d2",
+      "sota:mage@nom50_d2",
+      "sota:step_dllm@paper_short",
+      "sota:risa@paper_def",
+      "sota:risa@nom50",
+      "sota:blasst@paper_cal50"
+    ],
+    "llada_lbv2_strat100": [
+      "sota:allkept_exact",
+      "sota:mage@paper_k1024_d2",
+      "sota:mage@paper_k512_d2",
+      "sota:sparse_d@paper_r30",
+      "sota:flashblock_sparsed@paper_r30",
+      "sota:flashblock@tau2",
+      "sota:step_dllm@paper_d4",
+      "sota:blasst@paper_cal70",
+      "sota:risa@paper_def",
+      "sota:sparse_d@nom95",
+      "sota:flashblock_sparsed@nom95",
+      "sota:mage@nom95",
+      "sota:step_dllm@nom95",
+      "sota:risa@nom95",
+      "sota:blasst@cal95"
+    ],
+    "llada_ruler128k": [
+      "sota:mage@paper_k1024_d2",
+      "sota:mage@paper_k512_d2",
+      "sota:sparse_d@paper_r30",
+      "sota:flashblock_sparsed@paper_r30",
+      "sota:flashblock@tau2",
+      "sota:step_dllm@paper_d4",
+      "sota:blasst@paper_cal70"
+    ],
+    "llada_ruler32k": [
+      "sota:mage@paper_k1024_d2",
+      "sota:mage@paper_k512_d2",
+      "sota:sparse_d@paper_r30",
+      "sota:flashblock_sparsed@paper_r30",
+      "sota:flashblock@tau2",
+      "sota:step_dllm@paper_d4",
+      "sota:blasst@paper_cal70"
+    ],
+    "sdar_humaneval": [
+      "native_dense",
+      "allkept_fa4",
+      "em:1@50",
+      "em:2@50",
+      "geo:2:disc=fast@50",
+      "geo:2:disc=fast@35",
+      "sota:allkept_exact",
+      "sota:sparse_d@paper_short",
+      "sota:flashblock_sparsed@paper_short",
+      "sota:flashblock@tau2",
+      "sota:mage@paper_k512_d2",
+      "sota:mage@nom50_d2",
+      "sota:step_dllm@paper_short",
+      "sota:risa@paper_def",
+      "sota:risa@nom50",
+      "sota:blasst@paper_cal50"
+    ],
+    "sdar_lbv2": [
+      "sota:mage@paper_k1024_d2",
+      "sota:mage@paper_k512_d2",
+      "sota:sparse_d@paper_r30",
+      "sota:flashblock_sparsed@paper_r30",
+      "sota:flashblock@tau2",
+      "sota:step_dllm@paper_d4",
+      "sota:blasst@paper_cal70",
+      "sota:risa@paper_def",
+      "sota:mage@nom95",
+      "sota:risa@nom95",
+      "sota:step_dllm@nom95"
+    ],
+    "sdar_ruler32k": [
+      "sota:mage@paper_k1024_d2",
+      "sota:mage@paper_k512_d2",
+      "sota:sparse_d@paper_r30",
+      "sota:flashblock_sparsed@paper_r30",
+      "sota:flashblock@tau2",
+      "sota:step_dllm@paper_d4",
+      "sota:blasst@paper_cal70"
+    ]
+  },
+  "blasst": {
+    "llada": {
+      "alpha": 0.04689190385842872,
+      "beta": 12.477059418160529,
+      "c50": 24.013579072380093,
+      "c70": 291.20612468139706,
+      "c90": 3531.3772593563044,
+      "c95": 6589.918124402411,
+      "fit_points_in_bounds": 46,
+      "source": "results/gate1_15_protocol_sota_audit_20261209/stage2_exposed_sanity/attempt001/llada_ruler32k_95/blasst_calibration_llada_ruler32k.json",
+      "target": 0.95
+    },
+    "rule": "c_s = alpha * exp(beta * s) on Gate 2A-1's frozen full-precision exposed-dev Algorithm-2 fit: c_70 (paper headline zone) on long contexts, c_50 (paper lossless zone) on HumanEval; c_95 / c_90 as in Gate 2A-2; zero new calibration",
+    "sdar": {
+      "alpha": 0.1505060694419818,
+      "beta": 11.91909599258339,
+      "c50": 58.31131338744716,
+      "c70": 632.4589565841592,
+      "c90": 6859.806588572469,
+      "c95": 12448.922175123136,
+      "fit_points_in_bounds": 44,
+      "source": "results/gate2a1_longbenchv2_20261212/stage0/calibration/sdar/blasst_calibration_sdar_ruler32k.json",
+      "target": 0.95
+    }
+  },
+  "branch": "multi-models",
+  "cohorts": {
+    "humaneval": {
+      "cap": 1024,
+      "label": "previously_examined_short_context_stress_test",
+      "manifest": "results/gate2s1_paper_sota_e2e_20261215/cohorts/cohort_manifest.json",
+      "n": 164,
+      "order_seed": 2026121501,
+      "renders": {
+        "humaneval.llada": {
+          "file_sha256": "47ab063ea1a9fc88db209707861e3d1d624971c93ba443e00f70c54fd7793039",
+          "id_commitment": "074902576ca9be1e6c8d06c10d33bc04c25ce8ae4388a4f4c17c1cf0abc89d8a",
+          "n": 164,
+          "prompt_tokens": {
+            "max": 446,
+            "median": 161.0,
+            "min": 78
+          }
+        },
+        "humaneval.sdar": {
+          "file_sha256": "9b0eac4d937bcf92e88e123443fa215ea3140770f4a4e437f3de40a3b849cf1f",
+          "id_commitment": "074902576ca9be1e6c8d06c10d33bc04c25ce8ae4388a4f4c17c1cf0abc89d8a",
+          "n": 164,
+          "prompt_tokens": {
+            "max": 422,
+            "median": 149.0,
+            "min": 69
+          }
+        }
+      },
+      "scorer": "scripts/v27_humaneval sandbox (gate0_llada_suite_runner.score_humaneval), pass@1, post hoc on CPU"
+    },
+    "longbenchv2": {
+      "llada_lbv2_strat100": {
+        "cohort": "llada_seen395 stretch_c1_slice",
+        "execution": "interleaved short / medium",
+        "label": "previously_examined_stratified_100",
+        "n": 100,
+        "rule": "first 50 short + first 50 medium in the pre-registered order"
+      },
+      "max_new_tokens": 128,
+      "scorer": "official pred.py extract_answer",
+      "sdar_lbv2": {
+        "cohort": "sdar_le32k",
+        "label": "unseen (unblinded by Gate 2A-1)",
+        "n": 116
+      },
+      "source": "Gate 2A-1 frozen private cohorts (read-only): results/gate2a1_longbenchv2_20261212/cohorts/cohort_manifest.json"
+    },
+    "ruler": {
+      "gate2a2_protocol_frozen_utc": "2026-12-14T02:35:22.890060+00:00",
+      "panels": {
+        "llada_ruler128k": {
+          "label": "unseen (unblinded by Gate 2A-2)",
+          "model": "llada",
+          "n": 65
+        },
+        "llada_ruler32k": {
+          "label": "unseen (unblinded by Gate 2A-2)",
+          "model": "llada",
+          "n": 130
+        },
+        "sdar_ruler32k": {
+          "label": "unseen (unblinded by Gate 2A-2)",
+          "model": "sdar",
+          "n": 130
+        }
+      },
+      "source": "Gate 2A-2 frozen renders + gold (read-only): results/gate2a2_ruler_long_20261214/cohorts/cohort_manifest.json"
+    }
+  },
+  "criteria_operationalization": {
+    "C1": "protocol frozen before the first Gate 2S-1 run binding; unit tests rc 0; smoke passed (both models); parity bit-exact on all 5 parity panels; every SDAR binding / final record carries the active RMSNorm pin; Stage 4 timed compile / capture deltas all 0; git diff of the read-only paths empty and both prior Gate 2A trees equal to their freeze snapshots; privacy scan 0 findings; clock_reset passed; gpu_release_verification passed (< 10.5 h); no sealed-reserve material generated",
+    "C2": "every pre-registered arm complete on every Stage 1-3 panel (sdar_ruler32k 130, llada_ruler32k 130, llada_ruler128k 65, sdar_lbv2 116, llada_lbv2_strat100 100, sdar_humaneval 164, llada_humaneval 164) with exact native-row EffKV on every Gate 2S-1 SOTA record and paired 95 % bootstrap CIs",
+    "C3": "(a) Spearman rho(EffKV / canvas, real H100 canvas_ms) >= 0.85 in EVERY batched RULER cell (SDAR 4x / 8x 32K, LLaDA 8x 32K, 4x 128K); AND (b) every SOTA family (6) timed in all 7 cells, and primal@95 undominated on (accuracy, canvas_ms) against every timed SOTA arm (@nom95 / @nom90 / @paper_best) in every timed cell of SDAR 32K, LLaDA 32K and LLaDA 128K",
+    "C4": "official_kernel_spotcheck.json present (measurement or exact blocker); HumanEval short-context dense fallback disclosed (L* table + MAGE k=512 / RISA cap=512 dense-equivalent call shares); every table labels unseen vs previously examined cohorts",
+    "C5": "every file listed in handoff C5 present in final_report/attempt001/"
+  },
+  "decision": "D-064",
+  "dirty_tracked": true,
+  "dirty_tracked_files": [
+    "ANDOFF.md",
+    "README.md",
+    "docs/DECISIONS.md",
+    "docs/RESULTS_LEDGER.md",
+    "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+    "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+    "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+  ],
+  "e2e": {
+    "cells": {
+      "llada": [
+        "4x32768",
+        "8x32768",
+        "1x131072",
+        "4x131072"
+      ],
+      "sdar": [
+        "1x32768",
+        "4x32768",
+        "8x32768"
+      ]
+    },
+    "correlation": "per batched cell (SDAR 4x / 8x 32K, LLaDA 8x 32K, 4x 128K; RULER schedules): Pearson r, R^2, Spearman rho between EffKV / canvas and canvas_ms over every timed arm with an EffKV value; top-1 and Pareto-frontier (accuracy, cost) agreement; pooled values secondary",
+    "engine": "real-weight CUDA-graphed full decode step (gate1_16_e2e.load_engine: SDAR gate1_14_sdar_e2e.Step with the Gate 1.16 RMSNorm pin; LLaDA gate1_10_batched_e2e.Engine with pinned MoE routing), locked 1755 MHz, 0 timed captures (Gate), fresh seeded random order per round, 21 rounds x 10 replays",
+    "geometry": "each cell uses the REAL recorded unseen RULER Primal maps of Gate 2A-2 (primal@95 / @90, first 16 cohort items, ragged on the common capacity) - LongBench-v2 addendum: Gate 2A-1 real LongBench-v2 maps (SDAR <= 32K, LLaDA 128K) and the RULER 32K maps for LLaDA 32K cells",
+    "inhouse": "Gate 3 amortized step (1 - f) held + f refresh + FP8 commit / (N / C) with each arm's measured f and N/C",
+    "reported": "step_amortized_ms and canvas_ms = (N / C) x step_amortized_ms per arm and cell; speedups vs dense and ratio vs primal@95",
+    "sota": "dense / anchor / seed calls (f_call_dense) at the SplitDenseFused step (best split); sparse calls at a FoldedSparse step (best split) over BALANCED KV64 tile maps with k = round(p_sparse_opt x m0) optional tiles per unit (p = the arm's exact native optional V-row keep fraction of its sparse calls; token / page / 16-row reads packed into whole tiles = charitable); ZERO selection / pooling / metadata / merge overhead; MAGE *_d2: layers 0..1 SplitDenseFused + layers 2.. FoldedSparse in one graph; BLASST: graphed proxy = exact BF16 QK^T scan of every K tile (em discovery kernel) + FoldedSparse over its non-skipped tiles, headline = lower bound proxy - (k / m0) x layers x one-layer QK^T scan (no double K read of kept tiles), never below the FoldedSparse step; generous fallback: a sparse step slower than dense is charged the dense step"
+  },
+  "effkv": {
+    "aggregation": "cohort sums of numerators and denominators over every item and denoising layer call (eligible-weighted)",
+    "controls": "1.000",
+    "definition": "1 dense BF16 attention call (K + V of every eligible row) = 1.000",
+    "em": "kept_tiles / elig_tiles + 0.50 * refresh_opt_tiles / elig_tiles",
+    "geo": "kept_tiles / elig_tiles + 0.25 * refresh_opt_tiles / elig_tiles",
+    "per_canvas": "(N / C) * EffKV_per_Call",
+    "sota": "0.50 * read_k_rows / elig_rows + 0.50 * read_v_rows / elig_rows (native granularity)"
+  },
+  "execution": {
+    "budget_note": "The handoff estimate (6.5-8.5 GPU-h) does not cover full HumanEval on both models with 16 arms: the measured per-arm costs of the prior gates sum to ~14 GPU-h for the full scope. The priority order and the monotone guards above are pre-registered here; an incomplete panel fails C2 on completeness and is reported as such (clean negative, no silent drop).",
+    "estimates_h": {
+      "source": "Gate 2A-2 per-arm audit seconds (RULER), Gate 2A-1 (LongBench-v2), Gate 1.14 / 1.16 (HumanEval: in-house ~0.12-0.25 h / arm / 164 items on SDAR; SOTA emulation ~2-3x)",
+      "stage0": 0.35,
+      "stage1_llada128k": 0.95,
+      "stage1_llada32k": 0.65,
+      "stage1_sdar": 1.5,
+      "stage2a": 0.65,
+      "stage2b": 1.9,
+      "stage3_full_both_models": "~7 (SDAR smoke: 3-21 s per arm per item x 16 arms x 164 items; cannot fit: guarded)",
+      "stage4_lbv2": 0.3,
+      "stage4_ruler": 0.5
+    },
+    "guards": {
+      "release": "watchdog requests a graceful release at lease 9.95 h (workers stop at their next checkpoint) and resets SM clocks; release verified < 10.5 h",
+      "stage1_2a": "no drop rule (C2 requires 100 % items); worker soft cutoff 9.5 h",
+      "stage2b": {
+        "deadline_h": 7.25,
+        "rule": "ItemGuard: item i runs only while lease_now + c_item <= 7.25 h (running mean per-item wall incl. prefill); once refused the panel stops; items run interleaved short / medium so a stop leaves a length-balanced prefix of the pre-registered slice"
+      },
+      "stage3": {
+        "end_h": 9.1,
+        "rule": "sdar_humaneval: ItemGuard deadline = t0 + (9.10 - t0) / 2 (t0 = lease hours at its start); llada_humaneval: deadline 9.10 h; items in the seeded order (seed 2026121501, shared by both models), all 16 arms per item; a stop leaves a random-subset prefix"
+      },
+      "stage4b": "after 4A-RULER, 25 min timeout, own cutoff 9.30 h; a failure is documented (exact blocker)"
+    },
+    "order": [
+      "0C exposed-dev arm smoke (SDAR, LLaDA) -> protocol freeze",
+      "1 RULER (7 paper-best arms, item-major shared prefill; 1-item parity first in each panel process): sdar_ruler32k -> llada_ruler32k -> llada_ruler128k",
+      "4A-RULER same-FA4-backend E2E latency (SDAR 1/4/8x32K, LLaDA 4/8x32K + 1/4x128K) on the RULER schedules",
+      "4B official-kernel spot-check (best effort; read-only shallow fetch in private_cache; separate process; 25 min timeout)",
+      "2a sdar_lbv2 (11 arms; parity first)",
+      "2b llada_lbv2_strat100 (15 arms; parity first; item guard)",
+      "4A-LBv2 same-FA4-backend E2E addendum on the LongBench-v2 schedules (only if lease < 7.55 h)",
+      "3 HumanEval: sdar_humaneval -> llada_humaneval (16 arms each; item guards)",
+      "5 release the H100 (clock reset verified), then CPU-only scoring / report / privacy / commit"
+    ]
+  },
+  "frozen_utc": "2026-12-15T07:13:32.046937+00:00",
+  "gate": "2S-1",
+  "git_commit": "ed16352b0acfc2a3d66161b93d22773349c6c2ab",
+  "handoff": "Global_Supervisor/GATE2S_1_PAPER_SOTA_AND_E2E_HANDOFF.md",
+  "lease_hours_at_freeze": 0.20610881805555556,
+  "merges": {
+    "humaneval": "16 arms per model, all run in Gate 2S-1",
+    "llada_lbv2_strat100": "Gate 2A-1 seen395 in-house 6 (read-only, restricted to the 100 slice items) + allkept_exact + 8 paper-best + 6 @nom95 SOTAs",
+    "ruler": "Gate 2A-2's 21 arms (read-only records) + the 7 Gate 2S-1 paper-best arms = 28 arms per panel, paired by Gate 2A-2 item key",
+    "sdar_lbv2": "Gate 2A-1 in-house 6 + @nom95 / @cal95 SOTAs (read-only) + 8 paper-best + re-recorded native-row mage / risa / step_dllm @nom95 (digest agreement with Gate 2A-1 reported)"
+  },
+  "method": {
+    "budgets": {
+      "@35": 0.35,
+      "@50": 0.5,
+      "@90": 0.9,
+      "@95": 0.95
+    },
+    "description": "Frozen Primal R1-Geo(B) + fast_lse discovery + FoldLists / FoldedSparse (Gate 3 serving kernels, bitwise identical to the frozen gate1_13 kernels; r = 4 refresh cadence inherited from Yuhan's V31 cross-step reuse)",
+    "name": "geo:2:disc=fast"
+  },
+  "models": {
+    "llada": {
+      "harness": "Gate 1.8 harness (scripts/ruler/llada4k worker, static K/V pool) via the Gate 2A-1 LladaHarness",
+      "sampler": "publisher generate: block 32, steps 32, threshold 0.5, editing_threshold 0, max_post_steps 16, temperature 0, eos_early_stop, eos 156892, mask 156895",
+      "weights": "results/multi_model_value_20261030/attempt001/private/models/llada22 (read-only)",
+      "window": 131072
+    },
+    "sdar": {
+      "harness": "gate1_14_sdar_runtime.Engine (static K/V) via the Gate 2A-1 SdarHarness",
+      "rmsnorm_pin": {
+        "active": true,
+        "configs": {
+          "(128, False, False, True, False, False, False, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32')": 1,
+          "(4096, False, False, True, False, False, False, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32')": 8
+        },
+        "description": "Stage 0B fix: the publisher's flash_attn Triton RMSNorm (_layer_norm_fwd_1pass_kernel; input / post-attention / q / k norms) is @triton.autotune'd over num_warps {1,2,4,8,16,32} by per-process timing, so different processes pick different reduction trees (the observed cross-session prefill-K divergence). Gate 1.16 prunes the autotuner to the legacy flash-attn heuristic num_warps = min(max(next_pow2(N) // 256, 1), 8) (N = 4096 -> 8, N = 128 -> 1): one config per key, deterministic across processes. Every Gate 1.16 SDAR arm (Primal, Dual, EM, all-kept, dense) runs under it.",
+        "kernel": "flash_attn.ops.triton.layer_norm._layer_norm_fwd_1pass_kernel",
+        "n128": 1,
+        "n4096": 8,
+        "rule": "num_warps = min(max(next_pow2(N) // 256, 1), 8)"
+      },
+      "rope": "Transformers 5.12 RoPE restore (gate1_14 runtime)",
+      "sampler": "publisher block_diffusion_generate: block 32, 32 steps, low_confidence_dynamic 0.9, greedy, stop ids [151645, 151643], mask 151669",
+      "weights": "results/gate1_14_model3_sdar_onboard_20261209/private/models/sdar_8b_chat_b32 (read-only)",
+      "window": 32768
+    }
+  },
+  "parity": {
+    "rule": "first process of every panel: item 0 of the panel order, native_dense (+ sota:allkept_exact on RULER) must reproduce the Gate 2A-2 / 2A-1 record bit-for-bit (output token digest, N, C) with the reference run's harness capacity; a failure aborts that panel"
+  },
+  "read_only": {
+    "gate2a1_tree": {
+      "bytes": 1046117690,
+      "files": 7784,
+      "newest_mtime_ns": 1797136278797062514
+    },
+    "gate2a2_tree": {
+      "bytes": 316602703,
+      "files": 7872,
+      "newest_mtime_ns": 1797239478343493429
+    },
+    "paths": {
+      "Global_Supervisor": {
+        "diff": "",
+        "status": ""
+      },
+      "experiments/gate1_11_kernels.py": {
+        "diff": "",
+        "status": ""
+      },
+      "experiments/gate1_13_kernels.py": {
+        "diff": "",
+        "status": ""
+      },
+      "experiments/gate1_15_sota.py": {
+        "diff": "",
+        "status": ""
+      },
+      "experiments/gate3_dg_consumer.py": {
+        "diff": "",
+        "status": ""
+      },
+      "experiments/gate3_kernels.py": {
+        "diff": "",
+        "status": ""
+      },
+      "results/gate1_15_protocol_sota_audit_20261209/final_report/attempt001/sealed_cohort_inventory.json": {
+        "diff": "",
+        "status": ""
+      },
+      "results/gate2a1_longbenchv2_20261212": {
+        "diff": "",
+        "status": ""
+      },
+      "results/gate2a2_ruler_long_20261214": {
+        "diff": "",
+        "status": ""
+      }
+    },
+    "unchanged": true
+  },
+  "schedule": {
+    "f_call_dense": "share of denoising calls whose every layer is dense (dense first / anchor / seed / recompute calls); *_d2: f_layer with the 2/L dense-prefix share removed",
+    "p_sparse": "exact native V-row keep fraction of the sparse layer calls (CountedSotaRoute dense-call row counts); Gate 2A-2 arms: dense rows = f_layer x eligible rows (flagged)"
+  },
+  "sealed": {
+    "guard": "gate2s1_common.sealed_guard on every entry point",
+    "reused": [
+      "RULER 32K / 128K seed 20261215 (Gate 2A-2 renders, read-only)",
+      "LongBench-v2 sdar_le32k / llada_seen395 (Gate 2A-1 cohorts, read-only)",
+      "HumanEval n = 164 (previously examined)"
+    ],
+    "untouched": [
+      "RULER 4K seed 20261215 (Gate 2B)",
+      "DG GW-45K parents n=31 (Gate 2S-2)",
+      "DG GW-90K BFS n=26 (Gate 2S-2)"
+    ]
+  },
+  "stage0c": {
+    "smoke": {
+      "llada": {
+        "corrected_checks": {
+          "allkept_effkv_1": true,
+          "d2_dense_layer_events": true,
+          "finite": true,
+          "inhouse_effkv_finite_positive": true,
+          "long_sparse_sota_effkv_in_0_1": true,
+          "short_sota_effkv_in_0_1": true
+        },
+        "corrected_rule": "Stage 0C smoke checks (corrected rule): SOTA EffKV = 0.5 K + 0.5 V row fractions is bounded by 1, so every sparse SOTA arm must have 0 < EffKV <= 1 (< 1 on the long dev item); an in-house discovery arm may exceed 1 at short contexts (budget >= prefix plus the charged discovery work: honest cost, not an error), so in-house arms need only a finite positive EffKV. The receipt's own ``checks`` used ``<= 1`` for every short arm and is kept unchanged.",
+        "dev_item_key": "5661dc146dacdb8c",
+        "humaneval_item_key": "086269638ea29575",
+        "passed": true,
+        "receipt_checks": {
+          "allkept_effkv_1": true,
+          "d2_dense_layer_events": true,
+          "finite": true,
+          "long_sparse_effkv_in_0_1": true,
+          "short_effkv_in_0_1": false
+        },
+        "receipt_passed": false,
+        "short_context_dense_equivalent_sota": {
+          "sota:blasst@paper_cal50": 0.12553676470588238,
+          "sota:flashblock@tau2": 0.3517534537725824,
+          "sota:flashblock_sparsed@paper_short": 0.3922274066797642,
+          "sota:mage@nom50_d2": 0.3732105104198128,
+          "sota:mage@paper_k512_d2": 0.0026011560693641744,
+          "sota:risa@nom50": 0.0048554560260586355,
+          "sota:risa@paper_def": 0.0,
+          "sota:sparse_d@paper_short": 0.3770121082621083,
+          "sota:step_dllm@paper_short": 0.2637831125827814
+        }
+      },
+      "sdar": {
+        "corrected_checks": {
+          "allkept_effkv_1": true,
+          "d2_dense_layer_events": true,
+          "finite": true,
+          "inhouse_effkv_finite_positive": true,
+          "long_sparse_sota_effkv_in_0_1": true,
+          "short_sota_effkv_in_0_1": true
+        },
+        "corrected_rule": "Stage 0C smoke checks (corrected rule): SOTA EffKV = 0.5 K + 0.5 V row fractions is bounded by 1, so every sparse SOTA arm must have 0 < EffKV <= 1 (< 1 on the long dev item); an in-house discovery arm may exceed 1 at short contexts (budget >= prefix plus the charged discovery work: honest cost, not an error), so in-house arms need only a finite positive EffKV. The receipt's own ``checks`` used ``<= 1`` for every short arm and is kept unchanged.",
+        "dev_item_key": "5661dc146dacdb8c",
+        "humaneval_item_key": "086269638ea29575",
+        "passed": true,
+        "receipt_checks": {
+          "allkept_effkv_1": true,
+          "d2_dense_layer_events": true,
+          "finite": true,
+          "long_sparse_effkv_in_0_1": true,
+          "short_effkv_in_0_1": true
+        },
+        "receipt_passed": true,
+        "short_context_dense_equivalent_sota": {
+          "sota:blasst@paper_cal50": 0.16230930118110232,
+          "sota:flashblock@tau2": 0.564935064935065,
+          "sota:flashblock_sparsed@paper_short": 0.27359403460837883,
+          "sota:mage@nom50_d2": 0.4157608695652174,
+          "sota:mage@paper_k512_d2": 0.0,
+          "sota:risa@nom50": 0.0,
+          "sota:risa@paper_def": 0.0,
+          "sota:sparse_d@paper_short": 0.27475674827369745,
+          "sota:step_dllm@paper_short": 0.24824116492146597
+        }
+      }
+    },
+    "unit_tests": "20 passed in 2.18s"
+  },
+  "stats": {
+    "binary": "item-paired bootstrap (10,000 draws, seed 20261215) + exact McNemar for LongBench-v2 / HumanEval",
+    "holm": "Holm over each panel's SOTA comparisons vs geo@95 (secondary)",
+    "pareto": "undominated on (accuracy up, cost down); cost = EffKV / canvas (accuracy tables) or real H100 canvas_ms (C3b)",
+    "ruler": "task-stratified item-paired bootstrap (10,000 draws, seed 20261214) of the equal-task average difference, 95 % CI (Gate 2A-2 method)"
+  },
+  "status": "frozen"
+}

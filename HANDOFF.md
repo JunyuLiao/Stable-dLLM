@@ -1,3 +1,84 @@
+## 2026-12-15 — Gate 2S-1 closed: paper-best Fair SOTA audit + real H100 SOTA E2E (D-064), mechanical NO-GO (C2, C3 fail; C1, C4, C5 pass)
+
+Commits on `multi-models`, all local and not pushed:
+- Stage 0A Supervisor files: `ed16352b0`.
+- Code and tests: `623167dd8`. The protocol was frozen against `ed16352b0` with this code still untracked; the
+  protocol records the tree as dirty.
+- Public report, report fixes and these docs: the commit that adds this entry.
+
+Run facts:
+- One H100 MPS lease, 2026-12-15T07:01:10Z to 16:10:14Z, 9.151 GPU-h, under the 10.5 h hard cap. The 9.95 h
+  watchdog never fired. Clocks were reset with `-rgc`, and the release was verified (Default, 0 MiB, 0 apps, 0 ECC).
+- The protocol was frozen (07:13:32Z) before the first run binding. 24 CPU unit tests pass.
+- 1-item parity is bit-exact on all five panels: `native_dense` and `sota:allkept_exact` vs Gate 2A-2, and
+  `native_dense` vs Gate 2A-1.
+- Unchanged:
+  - `Global_Supervisor/`, the frozen kernels, `gate1_15_sota.py` and the sealed inventory (git diff);
+  - the Gate 2A-1 / 2A-2 results (tree snapshots).
+- RULER 4K, DG GW-45K parents and DG GW-90K BFS stayed sealed. Every SDAR binding carried the RMSNorm pin.
+- Paper-best SOTA settings come only from constructors and the external `DensePrefixLayers(dense_layers=(0, 1))`
+  wrapper. Exact counters give native-row EffKV for every new SOTA record.
+
+**Verdict: NO-GO.**
+- **C2 fails on HumanEval completeness only.** The pre-registered guards stopped SDAR at 45 / 164 and LLaDA at
+  62 / 164 paired items (16 arms each). All five long-context panels are complete:
+  - 28 arms on each RULER panel;
+  - SDAR LongBench-v2: 11 new arms × 116;
+  - LLaDA stratified 100: 15 new arms × 100.
+- **C3 fails on LLaDA.**
+  - (a) Spearman(EffKV / canvas, real `canvas_ms`) is 0.910 / 0.925 at SDAR 4 / 8×32K, but 0.775 / 0.769 at LLaDA
+    8×32K / 4×128K, against a 0.85 threshold.
+  - (b) `geo@95` is undominated on (accuracy, `canvas_ms`) in every SDAR and LLaDA 32K cell. At LLaDA 4×128K,
+    `sota:mage@nom95` dominates it: 87.33 vs 85.18 accuracy, 47.61 vs 48.29 ms (1.4 %, far outside the < 0.2 %
+    p10–p90 timing spread). At 1×128K, `mage@nom95`, `mage@nom90` and `sparse_d@nom90` dominate it.
+- C1, C4 and C5 pass.
+
+Key findings:
+- **Paper-best SOTA vs `geo@95`.** Accuracy, with EffKV / canvas in parentheses:
+  - SDAR RULER 32K: best `blasst@paper_cal70` 68.23 (6.27) vs 64.67 (1.25). 16 of 21 SOTA arms are significantly
+    worse than `geo@95`.
+  - LLaDA RULER 32K: best `sparse_d@paper_r30` 89.21 (1.89) vs 89.86 (0.54).
+  - LLaDA RULER 128K: best `sparse_d@paper_r30` 86.26 (2.02) vs 85.18 (0.57).
+  - SDAR LongBench-v2: best `mage@paper_k1024_d2` 45.69 (1.30) vs 43.97 (0.53).
+  - LLaDA stratified 100: best `step_dllm@paper_d4` 37.0 (3.27) vs 35.0 (0.74).
+  - On EffKV / canvas, `geo@95` is Pareto-undominated on all five long-context panels. No SOTA arm is significantly
+    more accurate on any of them.
+- **HumanEval** (previously examined, below L\*, accuracy stress test only):
+  - LLaDA (n = 62): `geo@50` 88.71 = `native_dense`.
+  - SDAR (n = 45): `geo@50` 68.89 vs `allkept_fa4` 75.56. Three SOTA arms are significantly better on raw paired
+    CIs (up to 86.67).
+  - The SOTA arms' FP32 consumer alone scores 80.00 there (`sota:allkept_exact`).
+  - MAGE k = 512 and RISA cap = 512 revert to dense at this length.
+- **Consumer confound** (secondary, labelled). The paired difference-in-differences
+  (SOTA − `sota:allkept_exact`) − (`geo` − `allkept_fa4`) shows the SOTA selection losing more than ours on SDAR
+  RULER 32K (16 / 21 arms, CI < 0) and LLaDA RULER 32K (12 / 21). Elsewhere it is mostly within noise. On SDAR
+  HumanEval every DiD CI includes 0, two only at their lower bound of exactly 0.0, apart from FlashBlock tau2.
+- **E2E** (locked 1755 MHz, 0 timed captures, generous lower bound; SOTA selection overhead charged as 0).
+  - `geo@95` vs dense: SDAR 4 / 8×32K 1.302 / 1.514×; LLaDA 8×32K 1.243×; LLaDA 4×128K 1.385×.
+  - The fastest SOTA lower bound on SDAR is `sparse_d@nom95` (110.97 / 152.23 ms vs 122.73 / 165.99), at −11.5 pp
+    accuracy.
+  - LongBench-v2 addendum (not a criterion): `geo@95` 1.94× dense at LLaDA 4×128K, undominated there.
+    `sparse_d@nom95` dominates it at SDAR 4 / 8×32K (44.83 vs 43.97; 60.74 vs 61.01 ms at 8×32K).
+- **Why C3 fails on LLaDA.** `geo@95`'s refresh step is near-dense (14.9 vs 15.25 ms at 4×128K) on 34.6 % of
+  calls. EffKV prices that discovery at only 0.25 per optional tile, while the SOTA lower bounds pay no selection
+  cost. So EffKV ranks the in-house arms better than their real latency.
+- **Official kernels** (Stage 4B, attention only, LLaDA geometry):
+  - SparseD's flex path is 1.28–12.68× our FoldedSparse: it has no split-KV for a 32-row query.
+  - FlashBlock's repository has no kernel.
+  - MAGE's released Triton kernel is 0.85–2.14× ours. It is faster at B >= 8 / 32K and B >= 4 / 128K at high
+    sparsity, so the same-backend `canvas_ms` is not a lower bound for MAGE's attention kernel there.
+  - A labelled sensitivity changes dominance only at 1×128K `mage@nom90`.
+
+Next steps (Supervisor decision):
+- The LLaDA C3 failure is driven by refresh cost. Cheaper refresh, or a slower cadence at 128K, is the lever.
+  Alternatively, give EffKV a measured-latency term for in-house discovery if it is to serve as a latency proxy.
+- Completing HumanEval needs about 3.5 (SDAR) + 2.3 (LLaDA) more GPU-h, as a new attempt on the same frozen
+  protocol.
+- MAGE's kernel beating FoldedSparse at high batch × sparsity shows headroom in the in-house consumer.
+
+Sources: `results/gate2s1_paper_sota_e2e_20261215/final_report/attempt001/` (`summary.md`,
+`master_fair_sota_comparison.md`, `go_no_go.json`, `exploration_log.md`, `receipt.json`, `final_complete.json`).
+
 ## 2026-12-14 — Gate 2A-2 closed: unseen RULER 32K / 128K + Fair SOTA Protocol (D-062), mechanical NO-GO (C2 fails; C1, C3, C4, C5 pass)
 
 Commits on `multi-models`, all local and not pushed:
