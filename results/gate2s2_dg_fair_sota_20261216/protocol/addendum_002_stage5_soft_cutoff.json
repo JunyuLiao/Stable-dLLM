@@ -1,0 +1,11 @@
+{
+  "addendum": "002",
+  "change": "the two Stage 5A PIECEWISE jobs (audit allkept_fa4/em:2/geo@90/geo@95; clean30 dense_piecewise/em:2/geo@90/geo@95) carry the task's 9.5 h soft cutoff as a monotone item-boundary guard (|guard=9.5); the already running Stage 5A FULL process (dense_full_fix51994 audit + clean30, no guard) is unchanged; 5B keeps its frozen 9.15 h guard",
+  "consequence": "Stage 5 is a partial, item-balanced prefix at best; any LBv2 criterion evaluated on it is labeled partial / guard-stopped",
+  "frozen_protocol_sha256": "a4e2466e35a2aaf78bb2d0e796c95a799ea0c6554c8dac73c2019cc55a5a2aec",
+  "gate": "2S-2",
+  "lease_hours": 8.4022,
+  "status": "addendum (the frozen protocol file is unchanged)",
+  "trigger": "the pre-registered Stage 5 start rule fired (Stage 4 finished at 8.38 lease hours, before 8.4 h), but the frozen plan put no item guard on the Stage 5A jobs (only 5B: 9.15 h); started at ~8.8 h they could run past the 10.5 h hard release",
+  "utc": "2026-12-16T18:34:09.147931+00:00"
+}

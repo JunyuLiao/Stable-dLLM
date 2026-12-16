@@ -370,7 +370,7 @@ def smi_state():
     apps = subprocess.run(["nvidia-smi", "-i", c.GPU_UUID, "--query-compute-apps=pid", "--format=csv,noheader"],
                           capture_output=True, text=True, timeout=60).stdout.strip()
     f = [x.strip() for x in q.split(",")]
-    return dict(raw=q, compute_mode=f[0], memory_used=f[1], sm_clock=f[2], max_sm_clock=f[3], app_clock=f[4],
+    return dict(nvidia_smi_query=q, compute_mode=f[0], memory_used=f[1], sm_clock=f[2], max_sm_clock=f[3], app_clock=f[4],
                 ecc_uncorrected=f[5], compute_apps=len([x for x in apps.splitlines() if x.strip()]), utc=c.utc())
 
 
@@ -459,7 +459,12 @@ def evaluate(summaries, stats, ni, parity_doc, live, corr, e2e, receipts_doc, pr
     clean_counters = [v for p in live.values() for v in p["arms"].values()]
     c1 = dict(read_only_unchanged=c.read_only_clean()["unchanged"],
               fa4_binding_all=all((r.get("fa4_binding") or {}).get("FIX_51994") == "1" and
-                                  (r.get("fa4_binding") or {}).get("FA4_LOCAL_FIX") == "1" for r in receipts_doc),
+                                  (r.get("fa4_binding") or {}).get("FA4_LOCAL_FIX") == "1"
+                                  for r in receipts_doc if r.get("status") != "crashed"),
+              fa4_binding_scope="receipts of processes whose records feed the panels; the crashed P2 attempt "
+                                "(records retained under failed_p2_piecewise_crash/, unused) asserted the binding in "
+                                "setup() before its first request but wrote no binding field",
+              crashed_attempts=[r.get("tag") for r in receipts_doc if r.get("status") == "crashed"],
               nonfinite_calls=nonfinite,
               parity_all=all(p["all_identical"] for p in parity_doc.values() if p["n"]),
               clean_captures_compiles_retries=sum(v["captures"] + v["compiles"] + v["retries"] for v in clean_counters),
@@ -633,16 +638,30 @@ def cmd_privacy(args):
     print(res["passed"], len(res["findings"]), res["files_scanned"])
 
 
+def cmd_stage5_gate(args):
+    """Pre-registered Stage 5 start rule: Stage 4 complete and lease hours < GUARDS['stage5_start_before'] (exit 0),
+    otherwise exit 3 (the sequential GPU queue stops; Stage 5 is not run)."""
+    h = c.lease_hours()
+    ok = (c.S4 / "dg_e2e.json").exists() and h < c.GUARDS["stage5_start_before"]
+    c.write_public(c.STUDY / "receipts" / "stage5_gate.json",
+                   dict(gate="2S-2", rule=f"Stage 5 runs only if Stage 4 finished before "
+                                         f"{c.GUARDS['stage5_start_before']} lease hours",
+                        lease_hours=round(h, 4), stage4_complete=(c.S4 / "dg_e2e.json").exists(), start_stage5=ok,
+                        utc=c.utc()), exist_ok=True)
+    print("stage5", ok, round(h, 3))
+    sys.exit(0 if ok else 3)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("score")
     s.add_argument("--panels", nargs="*", default=list(c.PANELS))
-    for name in ("clock_reset", "release_verify", "closeout", "privacy"):
+    for name in ("clock_reset", "release_verify", "closeout", "privacy", "stage5_gate"):
         sub.add_parser(name)
     args = ap.parse_args(argv)
     {"score": cmd_score, "clock_reset": cmd_clock_reset, "release_verify": cmd_release_verify,
-     "closeout": cmd_closeout, "privacy": cmd_privacy}[args.cmd](args)
+     "closeout": cmd_closeout, "privacy": cmd_privacy, "stage5_gate": cmd_stage5_gate}[args.cmd](args)
 
 
 if __name__ == "__main__":

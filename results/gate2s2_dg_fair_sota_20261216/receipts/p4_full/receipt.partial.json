@@ -1,0 +1,169 @@
+{
+  "arm_specs": {
+    "dense_full_fix51994": {
+      "consumer": "native vLLM FA4 (FULL), FA4_LOCAL_FIX=1, FIX_51994=1",
+      "effkv_class": "control",
+      "kind": "dense",
+      "mode": "FULL",
+      "name": "dense_full_fix51994",
+      "setting": "control"
+    }
+  },
+  "branch": "multi-models",
+  "build": {
+    "captures_after_build": 1,
+    "receipt": {
+      "cache_gate_weights": false,
+      "global_layers": [
+        5,
+        11,
+        17,
+        23,
+        29
+      ],
+      "gpu_uuid": "GPU-1ef41b0c-39fa-fea6-ec30-392d06c5e0ee",
+      "graph_captures_after_build": 1,
+      "init_original_sha256": "26020027aae7cda8665f486632d99235204f6506e7d86cf260e834a60b53f8bb",
+      "local_dense": true,
+      "mask_fix": "persistent int32 causal buffer; native in-place update",
+      "native_model_sha256": "748157602927082f5fd95f96bec5ac43b55d1e34a42094f0ab5e5ddc6acb0146",
+      "page_native_refresh": false,
+      "sampler_observer": {
+        "enabled": false,
+        "native_sampler_unchanged": true
+      },
+      "sparse_kv_reduction": "native_global_splits_dynamic_bidirectional"
+    },
+    "seconds": 145.3
+  },
+  "dirty_tracked": true,
+  "fa4_binding": {
+    "FA4_LOCAL_FIX": "1",
+    "FIX_51994": "1",
+    "flash_fwd_sm90_inside_local_fix": true
+  },
+  "gate": "2S-2",
+  "gate_after_build": {
+    "capture": 1,
+    "cute": 12,
+    "triton": 25
+  },
+  "git_commit": "f829a38a615f00138b5c49d7abfc2b0bf7f7dc74",
+  "job_info": [
+    {
+      "clock": {
+        "locked": false
+      },
+      "complete": {
+        "audit|dense_full_fix51994": 60
+      },
+      "finished_utc": "2026-12-16T18:50:50.031060+00:00",
+      "guard_stop": null,
+      "job": {
+        "panel": "dg_lbv2_strat60",
+        "phases": [
+          [
+            "audit",
+            [
+              "dense_full_fix51994"
+            ]
+          ]
+        ]
+      },
+      "lease_hours_end": 8.6802,
+      "lease_hours_start": 8.4241,
+      "planned": 60,
+      "requests": 60,
+      "skipped_done": 0,
+      "started_utc": "2026-12-16T18:35:27.928243+00:00",
+      "warmup": []
+    },
+    {
+      "clock": {
+        "after": {
+          "mem_mhz": 2619.0,
+          "power_w": 560.98,
+          "sm_mhz": 1905.0,
+          "temp_c": 64.0,
+          "throttle": "0x0000000000000024"
+        },
+        "before": {
+          "mem_mhz": 2619.0,
+          "power_w": 600.18,
+          "sm_mhz": 1755.0,
+          "temp_c": 63.0,
+          "throttle": "0x0000000000000000"
+        },
+        "locked": true,
+        "mhz": 1755,
+        "reset_returncode": 0,
+        "reset_utc": "2026-12-16T18:58:21.867008+00:00",
+        "stderr": "",
+        "stdout": "GPU clocks set to \"(gpuClkMin 1755, gpuClkMax 1755)\" for GPU 00000000:04:00.0\nAll done.",
+        "utc": "2026-12-16T18:50:50.186748+00:00"
+      },
+      "complete": {
+        "clean|dense_full_fix51994": 30
+      },
+      "finished_utc": "2026-12-16T18:58:21.867054+00:00",
+      "guard_stop": null,
+      "job": {
+        "panel": "dg_lbv2_strat60",
+        "phases": [
+          [
+            "clean",
+            [
+              "dense_full_fix51994"
+            ]
+          ]
+        ],
+        "subset": "clean30"
+      },
+      "lease_hours_end": 8.8057,
+      "lease_hours_start": 8.6802,
+      "planned": 30,
+      "requests": 30,
+      "skipped_done": 0,
+      "started_utc": "2026-12-16T18:50:50.038451+00:00",
+      "warmup": [
+        {
+          "N": 32,
+          "T": 1024,
+          "W_seconds": 2.609511016868055,
+          "arm": "dense_full_fix51994",
+          "compiles_inside": 0
+        }
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "panel": "dg_lbv2_strat60",
+      "phases": [
+        [
+          "audit",
+          [
+            "dense_full_fix51994"
+          ]
+        ]
+      ]
+    },
+    {
+      "panel": "dg_lbv2_strat60",
+      "phases": [
+        [
+          "clean",
+          [
+            "dense_full_fix51994"
+          ]
+        ]
+      ],
+      "subset": "clean30"
+    }
+  ],
+  "lease_hours_start": 8.3838,
+  "mode": "FULL",
+  "protocol_sha256": "a4e2466e35a2aaf78bb2d0e796c95a799ea0c6554c8dac73c2019cc55a5a2aec",
+  "started_utc": "2026-12-16T18:33:02.709364+00:00",
+  "tag": "p4_full"
+}

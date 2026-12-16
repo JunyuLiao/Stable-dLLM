@@ -1,0 +1,835 @@
+{
+  "branch": "multi-models",
+  "dirty_tracked": true,
+  "gate": "2S-2",
+  "git_commit": "f829a38a615f00138b5c49d7abfc2b0bf7f7dc74",
+  "protocol_sha256": "a4e2466e35a2aaf78bb2d0e796c95a799ea0c6554c8dac73c2019cc55a5a2aec",
+  "receipts": [
+    {
+      "fa4_binding": {
+        "FA4_LOCAL_FIX": "1",
+        "FIX_51994": "1",
+        "flash_fwd_sm90_inside_local_fix": true
+      },
+      "file": "receipt.json",
+      "gate_after_build": {
+        "capture": 1,
+        "cute": 12,
+        "triton": 25
+      },
+      "gate_final": {
+        "capture": 1,
+        "cute": 12,
+        "triton": 27
+      },
+      "git_commit": "ab484363ecfdb9d6de297c6361486e6645f94f18",
+      "jobs": [
+        {
+          "clock": false,
+          "complete": {
+            "audit|dense_full_fix51994": 130
+          },
+          "guard_stop": null,
+          "job": {
+            "panel": "dg_ruler32k",
+            "phases": [
+              [
+                "audit",
+                [
+                  "dense_full_fix51994"
+                ]
+              ]
+            ]
+          },
+          "planned": 130,
+          "requests": 130
+        },
+        {
+          "clock": false,
+          "complete": {
+            "audit|dense_full_fix51994": 65
+          },
+          "guard_stop": null,
+          "job": {
+            "panel": "dg_ruler128k",
+            "phases": [
+              [
+                "audit",
+                [
+                  "dense_full_fix51994"
+                ]
+              ]
+            ]
+          },
+          "planned": 65,
+          "requests": 65
+        },
+        {
+          "clock": true,
+          "complete": {
+            "audit|dense_full_fix51994": 26,
+            "clean|dense_full_fix51994": 26
+          },
+          "guard_stop": null,
+          "job": {
+            "panel": "dg_gw90k",
+            "phases": [
+              [
+                "audit",
+                [
+                  "dense_full_fix51994"
+                ]
+              ],
+              [
+                "clean",
+                [
+                  "dense_full_fix51994"
+                ]
+              ]
+            ]
+          },
+          "planned": 26,
+          "requests": 52
+        }
+      ],
+      "lease_hours": [
+        0.2098,
+        1.0948
+      ],
+      "mode": "FULL",
+      "status": "complete",
+      "tag": "p1_full"
+    },
+    {
+      "fa4_binding": {
+        "FA4_LOCAL_FIX": "1",
+        "FIX_51994": "1",
+        "flash_fwd_sm90_inside_local_fix": true
+      },
+      "file": "receipt.partial.json",
+      "gate_after_build": {
+        "capture": 1,
+        "cute": 12,
+        "triton": 25
+      },
+      "gate_final": null,
+      "git_commit": "ab484363ecfdb9d6de297c6361486e6645f94f18",
+      "jobs": [
+        {
+          "clock": false,
+          "complete": {
+            "audit|dense_full_fix51994": 130
+          },
+          "guard_stop": null,
+          "job": {
+            "panel": "dg_ruler32k",
+            "phases": [
+              [
+                "audit",
+                [
+                  "dense_full_fix51994"
+                ]
+              ]
+            ]
+          },
+          "planned": 130,
+          "requests": 130
+        },
+        {
+          "clock": false,
+          "complete": {
+            "audit|dense_full_fix51994": 65
+          },
+          "guard_stop": null,
+          "job": {
+            "panel": "dg_ruler128k",
+            "phases": [
+              [
+                "audit",
+                [
+                  "dense_full_fix51994"
+                ]
+              ]
+            ]
+          },
+          "planned": 65,
+          "requests": 65
+        },
+        {
+          "clock": true,
+          "complete": {
+            "audit|dense_full_fix51994": 26,
+            "clean|dense_full_fix51994": 26
+          },
+          "guard_stop": null,
+          "job": {
+            "panel": "dg_gw90k",
+            "phases": [
+              [
+                "audit",
+                [
+                  "dense_full_fix51994"
+                ]
+              ],
+              [
+                "clean",
+                [
+                  "dense_full_fix51994"
+                ]
+              ]
+            ]
+          },
+          "planned": 26,
+          "requests": 52
+        }
+      ],
+      "lease_hours": [
+        0.2098,
+        null
+      ],
+      "mode": "FULL",
+      "status": null,
+      "tag": "p1_full"
+    },
+    {
+      "fa4_binding": null,
+      "file": "receipt_crashed.json",
+      "gate_after_build": null,
+      "gate_final": null,
+      "git_commit": "ab484363e (+ uncommitted gate2s2 report / e2e modules)",
+      "jobs": [],
+      "lease_hours": [
+        null,
+        null
+      ],
+      "mode": "PIECEWISE",
+      "status": "crashed",
+      "tag": "p2_piecewise"
+    },
+    {
+      "fa4_binding": {
+        "FA4_LOCAL_FIX": "1",
+        "FIX_51994": "1",
+        "flash_fwd_sm90_inside_local_fix": true
+      },
+      "file": "receipt.json",
+      "gate_after_build": {
+        "capture": 31,
+        "cute": 12,
+        "triton": 25
+      },
+      "gate_final": {
+        "capture": 31,
+        "cute": 16,
+        "triton": 55
+      },
+      "git_commit": "f829a38a615f00138b5c49d7abfc2b0bf7f7dc74",
+      "jobs": [
+        {
+          "clock": false,
+          "complete": {
+            "audit|allkept_fa4": 130,
+            "audit|dense_piecewise": 130,
+            "audit|em:2": 130,
+            "audit|geo:2:disc=fast@90": 130,
+            "audit|geo:2:disc=fast@95": 130,
+            "audit|sota:allkept_exact": 130,
+            "audit|sota:blasst@cal95": 130,
+            "audit|sota:blasst@paper_cal70": 130,
+            "audit|sota:flashblock@tau2": 130,
+            "audit|sota:flashblock_sparsed@nom95": 130,
+            "audit|sota:flashblock_sparsed@paper_r30": 130,
+            "audit|sota:mage@nom95": 130,
+            "audit|sota:mage@paper_k1024": 130,
+            "audit|sota:mage@paper_k1024_d5": 130,
+            "audit|sota:mage@paper_k512_d5": 130,
+            "audit|sota:risa@nom95": 130,
+            "audit|sota:risa@paper_def": 130,
+            "audit|sota:sparse_d@nom95": 130,
+            "audit|sota:sparse_d@paper_r30": 130,
+            "audit|sota:step_dllm@nom95": 130,
+            "audit|sota:step_dllm@paper_d4": 130
+          },
+          "guard_stop": null,
+          "job": {
+            "guard_hours": 6.0,
+            "panel": "dg_ruler32k",
+            "phases": [
+              [
+                "audit",
+                [
+                  "dense_piecewise",
+                  "allkept_fa4",
+                  "em:2",
+                  "geo:2:disc=fast@90",
+                  "geo:2:disc=fast@95",
+                  "sota:allkept_exact",
+                  "sota:sparse_d@nom95",
+                  "sota:flashblock_sparsed@nom95",
+                  "sota:mage@nom95",
+                  "sota:step_dllm@nom95",
+                  "sota:risa@nom95",
+                  "sota:blasst@cal95",
+                  "sota:mage@paper_k1024",
+                  "sota:mage@paper_k1024_d5",
+                  "sota:mage@paper_k512_d5",
+                  "sota:sparse_d@paper_r30",
+                  "sota:flashblock_sparsed@paper_r30",
+                  "sota:flashblock@tau2",
+                  "sota:step_dllm@paper_d4",
+                  "sota:risa@paper_def",
+                  "sota:blasst@paper_cal70"
+                ]
+              ]
+            ]
+          },
+          "planned": 130,
+          "requests": 2730
+        },
+        {
+          "clock": false,
+          "complete": {
+            "audit|allkept_fa4": 65,
+            "audit|dense_piecewise": 65,
+            "audit|em:2": 65,
+            "audit|geo:2:disc=fast@90": 65,
+            "audit|geo:2:disc=fast@95": 65,
+            "audit|sota:allkept_exact": 65,
+            "audit|sota:blasst@cal95": 65,
+            "audit|sota:blasst@paper_cal70": 65,
+            "audit|sota:flashblock@tau2": 65,
+            "audit|sota:flashblock_sparsed@nom95": 65,
+            "audit|sota:flashblock_sparsed@paper_r30": 65,
+            "audit|sota:mage@nom95": 65,
+            "audit|sota:mage@paper_k1024": 65,
+            "audit|sota:mage@paper_k1024_d5": 65,
+            "audit|sota:mage@paper_k512_d5": 65,
+            "audit|sota:risa@nom95": 65,
+            "audit|sota:risa@paper_def": 65,
+            "audit|sota:sparse_d@nom95": 65,
+            "audit|sota:sparse_d@paper_r30": 65,
+            "audit|sota:step_dllm@nom95": 65,
+            "audit|sota:step_dllm@paper_d4": 65
+          },
+          "guard_stop": null,
+          "job": {
+            "guard_hours": 6.5,
+            "panel": "dg_ruler128k",
+            "phases": [
+              [
+                "audit",
+                [
+                  "dense_piecewise",
+                  "allkept_fa4",
+                  "em:2",
+                  "geo:2:disc=fast@90",
+                  "geo:2:disc=fast@95",
+                  "sota:allkept_exact",
+                  "sota:sparse_d@nom95",
+                  "sota:flashblock_sparsed@nom95",
+                  "sota:mage@nom95",
+                  "sota:step_dllm@nom95",
+                  "sota:risa@nom95",
+                  "sota:blasst@cal95",
+                  "sota:mage@paper_k1024",
+                  "sota:mage@paper_k1024_d5",
+                  "sota:mage@paper_k512_d5",
+                  "sota:sparse_d@paper_r30",
+                  "sota:flashblock_sparsed@paper_r30",
+                  "sota:flashblock@tau2",
+                  "sota:step_dllm@paper_d4",
+                  "sota:risa@paper_def",
+                  "sota:blasst@paper_cal70"
+                ]
+              ]
+            ]
+          },
+          "planned": 65,
+          "requests": 1365
+        },
+        {
+          "clock": true,
+          "complete": {
+            "audit|allkept_fa4": 26,
+            "audit|em2b_b128": 26,
+            "audit|primal_b128": 26,
+            "audit|primal_b64": 26,
+            "clean|dense_piecewise": 26,
+            "clean|em2b_b128": 26,
+            "clean|primal_b128": 26,
+            "clean|primal_b64": 26
+          },
+          "guard_stop": null,
+          "job": {
+            "guard_hours": 8.9,
+            "panel": "dg_gw90k",
+            "phases": [
+              [
+                "audit",
+                [
+                  "allkept_fa4",
+                  "em2b_b128",
+                  "primal_b64",
+                  "primal_b128"
+                ]
+              ],
+              [
+                "clean",
+                [
+                  "dense_piecewise",
+                  "em2b_b128",
+                  "primal_b64",
+                  "primal_b128"
+                ]
+              ]
+            ]
+          },
+          "planned": 26,
+          "requests": 208
+        }
+      ],
+      "lease_hours": [
+        1.3173,
+        8.3649
+      ],
+      "mode": "PIECEWISE",
+      "status": "complete",
+      "tag": "p2b_piecewise"
+    },
+    {
+      "fa4_binding": {
+        "FA4_LOCAL_FIX": "1",
+        "FIX_51994": "1",
+        "flash_fwd_sm90_inside_local_fix": true
+      },
+      "file": "receipt.partial.json",
+      "gate_after_build": {
+        "capture": 31,
+        "cute": 12,
+        "triton": 25
+      },
+      "gate_final": null,
+      "git_commit": "f829a38a615f00138b5c49d7abfc2b0bf7f7dc74",
+      "jobs": [
+        {
+          "clock": false,
+          "complete": {
+            "audit|allkept_fa4": 130,
+            "audit|dense_piecewise": 130,
+            "audit|em:2": 130,
+            "audit|geo:2:disc=fast@90": 130,
+            "audit|geo:2:disc=fast@95": 130,
+            "audit|sota:allkept_exact": 130,
+            "audit|sota:blasst@cal95": 130,
+            "audit|sota:blasst@paper_cal70": 130,
+            "audit|sota:flashblock@tau2": 130,
+            "audit|sota:flashblock_sparsed@nom95": 130,
+            "audit|sota:flashblock_sparsed@paper_r30": 130,
+            "audit|sota:mage@nom95": 130,
+            "audit|sota:mage@paper_k1024": 130,
+            "audit|sota:mage@paper_k1024_d5": 130,
+            "audit|sota:mage@paper_k512_d5": 130,
+            "audit|sota:risa@nom95": 130,
+            "audit|sota:risa@paper_def": 130,
+            "audit|sota:sparse_d@nom95": 130,
+            "audit|sota:sparse_d@paper_r30": 130,
+            "audit|sota:step_dllm@nom95": 130,
+            "audit|sota:step_dllm@paper_d4": 130
+          },
+          "guard_stop": null,
+          "job": {
+            "guard_hours": 6.0,
+            "panel": "dg_ruler32k",
+            "phases": [
+              [
+                "audit",
+                [
+                  "dense_piecewise",
+                  "allkept_fa4",
+                  "em:2",
+                  "geo:2:disc=fast@90",
+                  "geo:2:disc=fast@95",
+                  "sota:allkept_exact",
+                  "sota:sparse_d@nom95",
+                  "sota:flashblock_sparsed@nom95",
+                  "sota:mage@nom95",
+                  "sota:step_dllm@nom95",
+                  "sota:risa@nom95",
+                  "sota:blasst@cal95",
+                  "sota:mage@paper_k1024",
+                  "sota:mage@paper_k1024_d5",
+                  "sota:mage@paper_k512_d5",
+                  "sota:sparse_d@paper_r30",
+                  "sota:flashblock_sparsed@paper_r30",
+                  "sota:flashblock@tau2",
+                  "sota:step_dllm@paper_d4",
+                  "sota:risa@paper_def",
+                  "sota:blasst@paper_cal70"
+                ]
+              ]
+            ]
+          },
+          "planned": 130,
+          "requests": 2730
+        },
+        {
+          "clock": false,
+          "complete": {
+            "audit|allkept_fa4": 65,
+            "audit|dense_piecewise": 65,
+            "audit|em:2": 65,
+            "audit|geo:2:disc=fast@90": 65,
+            "audit|geo:2:disc=fast@95": 65,
+            "audit|sota:allkept_exact": 65,
+            "audit|sota:blasst@cal95": 65,
+            "audit|sota:blasst@paper_cal70": 65,
+            "audit|sota:flashblock@tau2": 65,
+            "audit|sota:flashblock_sparsed@nom95": 65,
+            "audit|sota:flashblock_sparsed@paper_r30": 65,
+            "audit|sota:mage@nom95": 65,
+            "audit|sota:mage@paper_k1024": 65,
+            "audit|sota:mage@paper_k1024_d5": 65,
+            "audit|sota:mage@paper_k512_d5": 65,
+            "audit|sota:risa@nom95": 65,
+            "audit|sota:risa@paper_def": 65,
+            "audit|sota:sparse_d@nom95": 65,
+            "audit|sota:sparse_d@paper_r30": 65,
+            "audit|sota:step_dllm@nom95": 65,
+            "audit|sota:step_dllm@paper_d4": 65
+          },
+          "guard_stop": null,
+          "job": {
+            "guard_hours": 6.5,
+            "panel": "dg_ruler128k",
+            "phases": [
+              [
+                "audit",
+                [
+                  "dense_piecewise",
+                  "allkept_fa4",
+                  "em:2",
+                  "geo:2:disc=fast@90",
+                  "geo:2:disc=fast@95",
+                  "sota:allkept_exact",
+                  "sota:sparse_d@nom95",
+                  "sota:flashblock_sparsed@nom95",
+                  "sota:mage@nom95",
+                  "sota:step_dllm@nom95",
+                  "sota:risa@nom95",
+                  "sota:blasst@cal95",
+                  "sota:mage@paper_k1024",
+                  "sota:mage@paper_k1024_d5",
+                  "sota:mage@paper_k512_d5",
+                  "sota:sparse_d@paper_r30",
+                  "sota:flashblock_sparsed@paper_r30",
+                  "sota:flashblock@tau2",
+                  "sota:step_dllm@paper_d4",
+                  "sota:risa@paper_def",
+                  "sota:blasst@paper_cal70"
+                ]
+              ]
+            ]
+          },
+          "planned": 65,
+          "requests": 1365
+        },
+        {
+          "clock": true,
+          "complete": {
+            "audit|allkept_fa4": 26,
+            "audit|em2b_b128": 26,
+            "audit|primal_b128": 26,
+            "audit|primal_b64": 26,
+            "clean|dense_piecewise": 26,
+            "clean|em2b_b128": 26,
+            "clean|primal_b128": 26,
+            "clean|primal_b64": 26
+          },
+          "guard_stop": null,
+          "job": {
+            "guard_hours": 8.9,
+            "panel": "dg_gw90k",
+            "phases": [
+              [
+                "audit",
+                [
+                  "allkept_fa4",
+                  "em2b_b128",
+                  "primal_b64",
+                  "primal_b128"
+                ]
+              ],
+              [
+                "clean",
+                [
+                  "dense_piecewise",
+                  "em2b_b128",
+                  "primal_b64",
+                  "primal_b128"
+                ]
+              ]
+            ]
+          },
+          "planned": 26,
+          "requests": 208
+        }
+      ],
+      "lease_hours": [
+        1.3173,
+        null
+      ],
+      "mode": "PIECEWISE",
+      "status": null,
+      "tag": "p2b_piecewise"
+    },
+    {
+      "fa4_binding": {
+        "FA4_LOCAL_FIX": "1",
+        "FIX_51994": "1",
+        "flash_fwd_sm90_inside_local_fix": true
+      },
+      "file": "receipt.json",
+      "gate_after_build": {
+        "capture": 1,
+        "cute": 12,
+        "triton": 25
+      },
+      "gate_final": {
+        "capture": 1,
+        "cute": 12,
+        "triton": 27
+      },
+      "git_commit": "f829a38a615f00138b5c49d7abfc2b0bf7f7dc74",
+      "jobs": [
+        {
+          "clock": false,
+          "complete": {
+            "audit|dense_full_fix51994": 60
+          },
+          "guard_stop": null,
+          "job": {
+            "panel": "dg_lbv2_strat60",
+            "phases": [
+              [
+                "audit",
+                [
+                  "dense_full_fix51994"
+                ]
+              ]
+            ]
+          },
+          "planned": 60,
+          "requests": 60
+        },
+        {
+          "clock": true,
+          "complete": {
+            "clean|dense_full_fix51994": 30
+          },
+          "guard_stop": null,
+          "job": {
+            "panel": "dg_lbv2_strat60",
+            "phases": [
+              [
+                "clean",
+                [
+                  "dense_full_fix51994"
+                ]
+              ]
+            ],
+            "subset": "clean30"
+          },
+          "planned": 30,
+          "requests": 30
+        }
+      ],
+      "lease_hours": [
+        8.3838,
+        8.8057
+      ],
+      "mode": "FULL",
+      "status": "complete",
+      "tag": "p4_full"
+    },
+    {
+      "fa4_binding": {
+        "FA4_LOCAL_FIX": "1",
+        "FIX_51994": "1",
+        "flash_fwd_sm90_inside_local_fix": true
+      },
+      "file": "receipt.partial.json",
+      "gate_after_build": {
+        "capture": 1,
+        "cute": 12,
+        "triton": 25
+      },
+      "gate_final": null,
+      "git_commit": "f829a38a615f00138b5c49d7abfc2b0bf7f7dc74",
+      "jobs": [
+        {
+          "clock": false,
+          "complete": {
+            "audit|dense_full_fix51994": 60
+          },
+          "guard_stop": null,
+          "job": {
+            "panel": "dg_lbv2_strat60",
+            "phases": [
+              [
+                "audit",
+                [
+                  "dense_full_fix51994"
+                ]
+              ]
+            ]
+          },
+          "planned": 60,
+          "requests": 60
+        },
+        {
+          "clock": true,
+          "complete": {
+            "clean|dense_full_fix51994": 30
+          },
+          "guard_stop": null,
+          "job": {
+            "panel": "dg_lbv2_strat60",
+            "phases": [
+              [
+                "clean",
+                [
+                  "dense_full_fix51994"
+                ]
+              ]
+            ],
+            "subset": "clean30"
+          },
+          "planned": 30,
+          "requests": 30
+        }
+      ],
+      "lease_hours": [
+        8.3838,
+        null
+      ],
+      "mode": "FULL",
+      "status": null,
+      "tag": "p4_full"
+    },
+    {
+      "fa4_binding": {
+        "FA4_LOCAL_FIX": "1",
+        "FIX_51994": "1",
+        "flash_fwd_sm90_inside_local_fix": true
+      },
+      "file": "receipt.json",
+      "gate_after_build": {
+        "capture": 31,
+        "cute": 12,
+        "triton": 25
+      },
+      "gate_final": {
+        "capture": 31,
+        "cute": 16,
+        "triton": 64
+      },
+      "git_commit": "f829a38a615f00138b5c49d7abfc2b0bf7f7dc74",
+      "jobs": [
+        {
+          "clock": false,
+          "complete": {
+            "audit|allkept_fa4": 41,
+            "audit|em:2": 41,
+            "audit|geo:2:disc=fast@90": 41,
+            "audit|geo:2:disc=fast@95": 41
+          },
+          "guard_stop": {
+            "at_idx": 41,
+            "lease_hours": 9.5238,
+            "rule": "pre-registered monotone guard 9.5 h at an item boundary"
+          },
+          "job": {
+            "guard_hours": 9.5,
+            "panel": "dg_lbv2_strat60",
+            "phases": [
+              [
+                "audit",
+                [
+                  "allkept_fa4",
+                  "em:2",
+                  "geo:2:disc=fast@90",
+                  "geo:2:disc=fast@95"
+                ]
+              ]
+            ]
+          },
+          "planned": 60,
+          "requests": 164
+        }
+      ],
+      "lease_hours": [
+        8.8088,
+        9.5239
+      ],
+      "mode": "PIECEWISE",
+      "status": "cutoff: Gate 2S-2 worker cutoff reached",
+      "tag": "p4_piecewise"
+    },
+    {
+      "fa4_binding": {
+        "FA4_LOCAL_FIX": "1",
+        "FIX_51994": "1",
+        "flash_fwd_sm90_inside_local_fix": true
+      },
+      "file": "receipt.partial.json",
+      "gate_after_build": {
+        "capture": 31,
+        "cute": 12,
+        "triton": 25
+      },
+      "gate_final": null,
+      "git_commit": "f829a38a615f00138b5c49d7abfc2b0bf7f7dc74",
+      "jobs": [
+        {
+          "clock": false,
+          "complete": {
+            "audit|allkept_fa4": 41,
+            "audit|em:2": 41,
+            "audit|geo:2:disc=fast@90": 41,
+            "audit|geo:2:disc=fast@95": 41
+          },
+          "guard_stop": {
+            "at_idx": 41,
+            "lease_hours": 9.5238,
+            "rule": "pre-registered monotone guard 9.5 h at an item boundary"
+          },
+          "job": {
+            "guard_hours": 9.5,
+            "panel": "dg_lbv2_strat60",
+            "phases": [
+              [
+                "audit",
+                [
+                  "allkept_fa4",
+                  "em:2",
+                  "geo:2:disc=fast@90",
+                  "geo:2:disc=fast@95"
+                ]
+              ]
+            ]
+          },
+          "planned": 60,
+          "requests": 164
+        }
+      ],
+      "lease_hours": [
+        8.8088,
+        null
+      ],
+      "mode": "PIECEWISE",
+      "status": null,
+      "tag": "p4_piecewise"
+    }
+  ],
+  "utc": "2026-12-16T19:43:27.435238+00:00"
+}
