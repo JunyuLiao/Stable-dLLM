@@ -529,10 +529,10 @@ def cmd_smoke(args):
         print("built", res["build"], flush=True)
         wrow, wtok = warmup_row()
         wrow = dict(wrow, item_key="smoke_gw639", _idx=0)
-        long_tok = (wtok * 3)[:129001]
+        long_tok = (wtok * 3)[:args.synth_len]
         seed = seed_of("dg_gw90k", wrow)
         cases = [("gw639", a, wtok, args.gw_tokens) for a in args.inhouse] + \
-                [("synth129k", a, long_tok, 128) for a in args.long_arms]
+                [(f"synth{args.synth_len // 1000}k", a, long_tok, 128) for a in args.long_arms]
         for inp, a, toks, mt in cases:
             arm = set_arm(worker, a)
             if a == c.GEO95 and inp == "gw639":
@@ -569,6 +569,8 @@ def cmd_smoke(args):
             except torch.cuda.OutOfMemoryError as e:
                 case = dict(case_input=inp, arm=a, ok=False, oom=True, error=str(e)[:200])
             except Exception as e:                                # noqa: BLE001 (recorded)
+                import traceback
+                traceback.print_exc()
                 case = dict(case_input=inp, arm=a, ok=False, error=f"{type(e).__name__}: {str(e)[:300]}")
             res["cases"].append(case)
             print(json.dumps(case), flush=True)
@@ -577,7 +579,7 @@ def cmd_smoke(args):
         res["gate_final"] = gate.snapshot()
     res.update(finished_utc=c.utc(), seconds=round(time.time() - t0, 1), lease_hours_end=round(c.lease_hours(), 4),
                all_ok=all(x["ok"] for x in res["cases"]))
-    c.write_public(out / f"smoke_{c.utc().replace(':', '')[:15]}.json", res)
+    c.write_public(out / f"smoke_{args.tag or c.utc().replace(':', '')[:15]}.json", res)
     print("smoke all_ok", res["all_ok"], flush=True)
     os._exit(0)
 
@@ -600,6 +602,8 @@ def main(argv=None):
                                                       "sota:risa@paper_def", "sota:mage@paper_k1024_d5",
                                                       "sota:blasst@cal95"])
     s.add_argument("--gw-tokens", type=int, default=512)
+    s.add_argument("--synth-len", type=int, default=129001)
+    s.add_argument("--tag", default="")
     args = ap.parse_args(argv)
     {"run": cmd_run, "smoke": cmd_smoke}[args.cmd](args)
 

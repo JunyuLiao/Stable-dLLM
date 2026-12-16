@@ -190,3 +190,54 @@ def test_kept_tiles_and_compose():
     assert c.compose_sota_step(10., 4., 0.25) == 0.25 * 10 + 0.75 * 4
     assert c.compose_sota_step(10., 14., 0.) == 10.
     assert math.isclose(c.compose_inhouse_step(4., 8., 1., 0.25, 5.), 0.75 * 4 + 0.25 * 8 + 0.2)
+
+
+def test_report_extractors_and_stats():
+    from experiments import gate2s2_report as r
+    assert r.dg_final_response("<|channel>thought\nx<channel|>The correct answer is (B)<turn|>tail", True) == \
+        "The correct answer is (B)"
+    assert r.dg_final_response("unfinished thought", True) == ""
+    assert r.dg_final_response("plain<eos>", False) == "plain"
+    assert r.cut_at_end("abc<turn|>def<eos>") == "abc"
+    q = r.ratio_ci([1., 2., 3.], [2., 4., 6.])
+    assert math.isclose(q["ratio"], 0.5) and math.isclose(q["ci_lo"], 0.5) and math.isclose(q["geo_mean_ratio"], 0.5)
+    stats = {p: {f"{g} vs allkept_fa4": dict(delta_pp=0., ci_lo=-1., ci_hi=1., one_sided_lb95=-0.5, n=10,
+                                             p_ni_one_sided=pv)
+                 for g, pv in ((c.GEO90, 0.001), (c.GEO95, 0.02))} for p in ("dg_ruler32k", "dg_ruler128k")}
+    ni = r.ni_tests(stats)
+    assert len(ni) == 4 and [t["ni_pass"] for t in ni] == [True, False, True, False]
+    assert all(t["p_ni_holm"] >= t["p_ni"] for t in ni)
+
+
+def test_e2e_balanced_map():
+    from experiments import gate2s2_dg_e2e as e
+    g = torch.Generator().manual_seed(0)
+    m = e.balanced_map(32, 100, 96, 7, g)
+    assert m.shape == (32, 100) and bool(m[:, 96:].all()) and (m[:, :96].sum(1) == 7).all()
+    assert {x["cell"] for x in e.CELLS} == {"32K", "90K", "128K"}
+    assert e.CELLS[1]["maps"][c.GEO95] == "primal_b64" and e.CELLS[1]["sota_panel"] == "dg_ruler128k"
+
+
+def test_flashblock_dg_shape_fix_r256():
+    """Frozen FlashBlock indexes out of bounds at R = 256 (DG canvas); the DG wrapper equals the reference (internal
+    rows [start, L) + external rows [0, start) merged == dense) and keeps the frozen semantics at R = 32."""
+    from experiments import gate1_15_sota as S
+    for R in (256, 32):
+        ctx = _ctx(11, call=1, L=400, start=300, H=4, KV=2, R=R, D=16)
+        fb = c.flashblock_dg_class()(tau=2)
+        fb.new_canvas(300, 400)
+        out, lse, kind, rk, rv = fb.call(ctx)
+        ref, rl, _ = S.exact_attention(ctx.q, ctx.k, ctx.v, 1.0)
+        assert kind == "dense_first" and torch.allclose(out, ref, atol=1e-5) and torch.allclose(lse, rl, atol=1e-5)
+        ctx2 = _ctx(11, call=2, L=400, start=300, H=4, KV=2, R=R, D=16)
+        ctx2.changed = 0
+        out2, _, kind2, rk2, rv2 = fb.call(ctx2)
+        assert kind2 == "reuse" and rv2.shape == (4, 1, 400) and bool(rv2[..., 300:].all()) and not rv2[..., :300].any()
+        if R == 32:
+            frozen = S.FlashBlock(tau=2)
+            frozen.new_canvas(300, 400)
+            o_f, l_f, k_f, _, _ = frozen.call(ctx)
+            assert k_f == kind and torch.equal(o_f, out) and torch.equal(l_f, lse)
+    with pytest.raises((IndexError, RuntimeError)):
+        S.FlashBlock(tau=2).call(_ctx(11, call=1, L=400, start=300, H=4, KV=2, R=256, D=16))
+    assert type(c.make_method(c.Arm("sota:flashblock@tau2"))).__name__ == "FlashBlockDG"

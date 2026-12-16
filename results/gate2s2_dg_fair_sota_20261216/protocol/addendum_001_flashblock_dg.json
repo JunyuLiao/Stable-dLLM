@@ -1,0 +1,12 @@
+{
+  "addendum": "001",
+  "change": "sota:flashblock@tau2 runs gate2s2_common.flashblock_dg_class()(tau=2): the frozen gate1_15_sota.FlashBlock with its shared [H,1,L] internal / external read sets broadcast over all R query rows (qblock = R). The frozen call uses the default qblock = 128 and indexes out of bounds for the DiffusionGemma canvas (R = 256); identical read sets, reuse rule (M < tau), merge and accounting; bit-identical to the frozen class at R = 32 (unit test)",
+  "frozen_protocol_sha256": "a4e2466e35a2aaf78bb2d0e796c95a799ea0c6554c8dac73c2019cc55a5a2aec",
+  "gate": "2S-2",
+  "guards": "unchanged (lease hours)",
+  "lease_hours": 1.3125,
+  "relaunch": "p2b_piecewise with the frozen job plan; the crashed process's 17 item-0 records are retained under stage1_ruler32k/attempt001/failed_p2_piecewise_crash/ and regenerated",
+  "status": "addendum (the frozen protocol file is unchanged)",
+  "trigger": "P2 crash at dg_ruler32k item 0 (CUDA device-side assert), reproduced on exposed / synthetic input",
+  "utc": "2026-12-16T11:28:46.004913+00:00"
+}

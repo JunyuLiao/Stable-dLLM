@@ -311,6 +311,34 @@ class DensePrefixLayers5(g2s1.DensePrefixLayers):
                                       "20%); external wrapper, gate1_15_sota untouched")
 
 
+def flashblock_dg_class():
+    """``gate1_15_sota.FlashBlock`` with its shared ``[H, 1, L]`` internal / external read sets broadcast over all R
+    query rows (``qblock = R``). The frozen ``FlashBlock.call`` passes them to ``exact_attention`` with the default
+    ``qblock = 128``, whose ``expand_rows`` indexes row-block ``r // 128`` of a 1-block mask: out of bounds once R > 128
+    (DiffusionGemma canvas R = 256: CUDA device-side assert in Gate 2S-2 P2, item 0); LLaDA / SDAR (R = 32) never reach
+    it. Shape fix only (identical read sets, reuse rule, merge and accounting); ``gate1_15_sota`` untouched."""
+    from experiments import gate1_15_sota as S
+
+    class FlashBlockDG(S.FlashBlock):
+        def describe(self):
+            return dict(super().describe(), dg_shape_fix="shared [H,1,L] masks broadcast with qblock = R (R = 256)")
+
+        def call(self, ctx):
+            H, R = ctx.H, ctx.R
+            internal = S.canvas_rows(ctx, (H, 1))
+            o_in, l_in, _ = S.exact_attention(ctx.q, ctx.k, ctx.v, ctx.scale, keep=internal, qblock=R)
+            reuse = ctx.call > 1 and ctx.layer in self.cache and ctx.changed < self.tau
+            if reuse:
+                o_out, l_out = self.cache[ctx.layer]
+                out, lse = S.merge_lse(o_in, l_in, o_out, l_out)
+                return out, lse, "reuse", internal, internal
+            o_out, l_out, _ = S.exact_attention(ctx.q, ctx.k, ctx.v, ctx.scale, keep=~internal, qblock=R)
+            self.cache[ctx.layer] = (o_out, l_out)
+            out, lse = S.merge_lse(o_in, l_in, o_out, l_out)
+            return out, lse, "dense_first" if ctx.call == 1 else "recompute", None, None
+    return FlashBlockDG
+
+
 def make_method(arm):
     """The frozen ``gate1_15_sota`` method object of a DG SOTA arm (constructors only; algorithms untouched)."""
     from experiments import gate1_15_sota as S
@@ -328,7 +356,7 @@ def make_method(arm):
         return (S.SparseD if m == "sparse_d" else S.FlashBlockSparseD)(rho=0.30, block=128)
     if m == "flashblock":
         assert t == "tau2"
-        return S.FlashBlock(tau=2)
+        return flashblock_dg_class()(tau=2)
     if m == "mage":
         inner = S.Mage(k_tokens=512 if t == "paper_k512_d5" else 1024)
         return DensePrefixLayers5(inner) if t.endswith("_d5") else inner

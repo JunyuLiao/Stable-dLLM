@@ -1,0 +1,38 @@
+{
+  "completed_before_crash": {
+    "allkept_fa4": 1,
+    "dense_piecewise": 1,
+    "em_2": 1,
+    "geo_2_disc-fast_at_90": 1,
+    "geo_2_disc-fast_at_95": 1,
+    "sota_allkept_exact": 1,
+    "sota_blasst_at_cal95": 1,
+    "sota_flashblock_sparsed_at_nom95": 1,
+    "sota_flashblock_sparsed_at_paper_r30": 1,
+    "sota_mage_at_nom95": 1,
+    "sota_mage_at_paper_k1024": 1,
+    "sota_mage_at_paper_k1024_d5": 1,
+    "sota_mage_at_paper_k512_d5": 1,
+    "sota_risa_at_nom95": 1,
+    "sota_sparse_d_at_nom95": 1,
+    "sota_sparse_d_at_paper_r30": 1,
+    "sota_step_dllm_at_nom95": 1
+  },
+  "crashed_utc": "2026-12-16T11:19:51Z",
+  "debug_runs": [
+    "stage0/smoke/smoke_debug_flashblock*.json (exposed gw-639 tokens, synthetic 32,000-token prompt, CUDA_LAUNCH_BLOCKING=1)"
+  ],
+  "error": "CUDA device-side assert (ScatterGatherKernel index out of bounds) in sota:flashblock@tau2 on dg_ruler32k item 0: frozen gate1_15_sota.FlashBlock passes shared [H,1,L] masks with the default qblock=128, expand_rows indexes row-block 1 of a 1-block mask when the DG canvas has R=256 rows",
+  "gate": "2S-2",
+  "git_commit": "ab484363e (+ uncommitted gate2s2 report / e2e modules)",
+  "lease_hours": [
+    1.11,
+    1.163
+  ],
+  "mode": "PIECEWISE",
+  "remedy": "shape-only DG wrapper gate2s2_common.flashblock_dg_class (qblock = R); relaunched as p2b_piecewise which regenerates item 0 for every PIECEWISE arm from one code version",
+  "retained_at": "stage1_ruler32k/attempt001/failed_p2_piecewise_crash/ (public records); private shards / maps under private/failed_p2_piecewise_crash/",
+  "started_utc": "2026-12-16T11:16:51Z",
+  "status": "crashed",
+  "tag": "p2_piecewise"
+}
