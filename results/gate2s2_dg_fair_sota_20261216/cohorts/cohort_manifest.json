@@ -1,0 +1,2804 @@
+{
+  "branch": "multi-models",
+  "cohorts": {
+    "dg_gw90k": {
+      "expected_commitment": "f84fc6b6fb7dfe5547dfc8d8b33de8e2337514972c168c276762a059d35bfb0d",
+      "file_sha256": "f7c2e2a16762569f093977634f0bc4fad4e10f8f43104af42295f673e12664cf",
+      "gold_sha256": "b34a1351ceb721aa8f1f653e6fef93bdf5f234bf781c7afccb46634b73fe531c",
+      "id_commitment": "f84fc6b6fb7dfe5547dfc8d8b33de8e2337514972c168c276762a059d35bfb0d",
+      "input_sha256_commitment": "18cba47155901f98d5139f468835a926d8de8daee3f1d575276f728e464eb7b8",
+      "label": "unseen",
+      "max_tokens": 32768,
+      "n": 26,
+      "order_item_keys": [
+        "e0e9f3b92ccca62b",
+        "a74c621c7d098391",
+        "b4c7b53925de7cfa",
+        "f923ecc75729705d",
+        "087edb02a12c8acb",
+        "2b75de904c47529d",
+        "bf482f39d4c77a23",
+        "3dbea67894c57e3e",
+        "7d74e04fcf18a044",
+        "8beb3c1a14d6be83",
+        "6799a65134f99100",
+        "14498e736b669546",
+        "440d61612412b647",
+        "72817884bfd1377e",
+        "c4f4b9d96a369f2a",
+        "c20de81fb03b190d",
+        "e7912ca57f254a42",
+        "00b266e8b39d4ad4",
+        "93b788aa1efeac6f",
+        "ab6f9de445da62ad",
+        "3b027b55ed330d27",
+        "4fbdf8faac37fd7e",
+        "c6e1176841b230cb",
+        "b0ecf882771b1d02",
+        "b40931a09e0e1e2c",
+        "23268d860c60de6c"
+      ],
+      "overlap_with_dev15": {
+        "graph_sha256": 0,
+        "id": 0,
+        "input_sha256": 0,
+        "prompt_sha256": 0
+      },
+      "overlap_with_pilot12": 0,
+      "prompt_tokens": {
+        "max": 89794,
+        "median": 89514.5,
+        "min": 89224,
+        "n": 26
+      },
+      "rule": "untouched 90k/bfs reserve rows = the 38 90k/bfs rows minus the 12 exposed pilot IDs; only 90k/bfs rows are retained after parsing; 45k/parents and 90k/parents rows are never used and their token / gold files are never opened",
+      "seed_law": "GraphWalks request_seed: int(sha256('42|GraphWalks|' + id)[:4], big) % 2**31",
+      "source_manifest": "results/diffusiongemma_graphwalks_global_20261121/preparation/attempt003/rendered/private/confirmation_reserve.json",
+      "thinking": true,
+      "token_preparation_dirs": {
+        "results/diffusiongemma_graphwalks_global_20261121/preparation/attempt002/rendered": 26
+      }
+    },
+    "dg_lbv2_strat60": {
+      "cap": 8192,
+      "clean_subset": {
+        "n": 30,
+        "strata": {
+          "long": 10,
+          "medium": 10,
+          "short": 10
+        }
+      },
+      "excluded_calibration_ids": 6,
+      "file_sha256": "02779ef45a1a21cf33830855f9029e362b1bfabee75a6531ff2ea7483171a97c",
+      "gold_sha256": "e546f22e1b7631a6d8ee35b2d890fea754465785351af6bee9efd3ca83e9ec1b",
+      "label": "previously_examined_stratified_60",
+      "n": 60,
+      "order": "interleaved s0, m0, l0, s1, m1, l1, ...; the first 30 are the Stage 5A clean-W subset",
+      "order_item_keys": [
+        "7f6ead0a9cc02db8",
+        "0690e20ea9aa548b",
+        "b5c5f0b147902fb6",
+        "a4c85eadce3c3e5c",
+        "e6d2ed95ca5bce6a",
+        "78eb130f956c1386",
+        "d0557e7706f52375",
+        "ba6b4524a444ff20",
+        "4ff7521444557b1f",
+        "4f4ac0ec25eee653",
+        "986de4d7a95583b5",
+        "9c497620e03f46a8",
+        "778aaeb75ac198a3",
+        "342304688681ddf3",
+        "ec9cdb5479bbc80f",
+        "68c14e900bcb4178",
+        "8c01d8099ee2f45d",
+        "ac419daf02cfdfd7",
+        "1275c48ab6c467a8",
+        "e7ef6f0e0e7b5d86",
+        "7cfda05672317b10",
+        "fca53df7910dd017",
+        "9f8ed2cfff6c46e9",
+        "98d6ffa175c4783b",
+        "56331353a0e1c9aa",
+        "d45525af727f07a3",
+        "0f003f04aa31e1d6",
+        "e2e770154788d140",
+        "6953f19282ec88af",
+        "68840f8206015d24",
+        "146f0e43bd2a8033",
+        "0ede73d2d99f0f35",
+        "cdd333497168ff84",
+        "4fb8d3d3ad874fc1",
+        "32e1a9c50d6550a1",
+        "1c6c617908165fc6",
+        "11377e1a4c6b8a5d",
+        "d266933c1f3f7dc3",
+        "80d5363f0d679e07",
+        "f7f1178f4253bee7",
+        "f053c4c236372ef5",
+        "75e99b5635d784b8",
+        "6c6171abf034ed2a",
+        "5fd4478dbefb1215",
+        "71bc701918e4ae10",
+        "4f35f1345e6ec25f",
+        "d776d8c60ba062a2",
+        "fc483ebebe22d501",
+        "5dd1c2abb15dfca3",
+        "aab387d3638f86d9",
+        "a33a4ad7a7c1f2ed",
+        "b5d39842c0a34a80",
+        "f8c017cba10f1111",
+        "7ae0e49e39cbfc48",
+        "e99ece69570f7c5c",
+        "f32b0a995b02d594",
+        "c719781aa6c4549d",
+        "0594f35e8c0e8276",
+        "f276377408dd4c98",
+        "27ddfeea7643303b"
+      ],
+      "order_strata": [
+        "short",
+        "medium",
+        "long",
+        "short",
+        "medium",
+        "long",
+        "short",
+        "medium",
+        "long",
+        "short",
+        "medium",
+        "long",
+        "short",
+        "medium",
+        "long",
+        "short",
+        "medium",
+        "long",
+        "short",
+        "medium",
+        "long",
+        "short",
+        "medium",
+        "long",
+        "short",
+        "medium",
+        "long",
+        "short",
+        "medium",
+        "long",
+        "short",
+        "medium",
+        "long",
+        "short",
+        "medium",
+        "long",
+        "short",
+        "medium",
+        "long",
+        "short",
+        "medium",
+        "long",
+        "short",
+        "medium",
+        "long",
+        "short",
+        "medium",
+        "long",
+        "short",
+        "medium",
+        "long",
+        "short",
+        "medium",
+        "long",
+        "short",
+        "medium",
+        "long",
+        "short",
+        "medium",
+        "long"
+      ],
+      "prompt_tokens": {
+        "long": {
+          "max": 122361,
+          "median": 122360.0,
+          "min": 122311,
+          "n": 20
+        },
+        "medium": {
+          "max": 122360,
+          "median": 108681.0,
+          "min": 53607,
+          "n": 20
+        },
+        "short": {
+          "max": 62409,
+          "median": 41854.5,
+          "min": 15514,
+          "n": 20
+        }
+      },
+      "seed_law": "historical DG LongBench-v2 503 law: int(sha256('dg_fresh|longbench_v2|' + id + '|42')[:4], big) % 2**31",
+      "selection_seed": 2026121601,
+      "source_receipt": {
+        "manifest_sha256": "ddfdb990910ac37797650b8d77a5c9bab53333c5d238e64dcd5dd91c8612f171",
+        "official_pin": "2e00731f8d0bff23dc4325161044d0ed8af94c1e",
+        "prompt_ceiling": 122368,
+        "tokenizer_sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f"
+      },
+      "strata": {
+        "long": 20,
+        "medium": 20,
+        "short": 20
+      },
+      "thinking": true,
+      "truncated": 28
+    },
+    "dg_ruler128k": {
+      "file_sha256": "bcf06896495f9bc8d1d916ef0f436439d286f228e05bc41e58ea07d3670f647e",
+      "fits_131072": true,
+      "gold_sha256": "2398e975e1a59a5d58a1ba30ad088cdcb04d911ea495f6d9daf0f1d0deca9b37",
+      "input_sha256_commitment": "6e7ed6bb350d534a2d9ce0d8785977a9de9b8fa837c47ddb2988bc948465b818",
+      "label": "unseen",
+      "max_model_len": 131072,
+      "n": 65,
+      "order_item_keys": [
+        "4d78baac7f53c652",
+        "53b2726a1cb1ea60",
+        "77539244bc73a802",
+        "05091954c589ae49",
+        "17b1c35851abf0b8",
+        "6478de1d78ce2fa4",
+        "4e1616a497bc89be",
+        "2b1685d79e3ce1a3",
+        "3b21f785645c60cb",
+        "fa31113bb2b8f3ab",
+        "2540e32e00c95143",
+        "201ef55789f00594",
+        "fe0cc6ec759b4393",
+        "aed686ad92aa9136",
+        "1201b42b0a26127c",
+        "21061f293235042b",
+        "784deed4058feeb7",
+        "00748b0b1cc41eb8",
+        "f9e363c0d857259f",
+        "d022498d6e59a07a",
+        "c88d30fd22e706a8",
+        "4d96b60af5267d17",
+        "e2b15bb84fd733d5",
+        "5b109994fb13386c",
+        "398eae7359dc8a5d",
+        "0396714bf25913f5",
+        "2dcc373806d9f696",
+        "692f529eb0fd300c",
+        "220c864b9d572f30",
+        "d09d0d6f50dab6d9",
+        "231368c066b9fabc",
+        "1b9c0b8ef39b5bed",
+        "49bbbb51cb3a6609",
+        "86e4fdcaae9beb6f",
+        "594531aed9e85026",
+        "7dd52197c5b757f3",
+        "7cd6557fbee24584",
+        "caf92aa3371de2d5",
+        "1fb1be309b58de68",
+        "613319a9589c3f0f",
+        "5690e4bc119388e7",
+        "cfc3b553bed0991d",
+        "33012363c977d46b",
+        "806f2d42878c4bb1",
+        "0f5cf8e8c6bcdae0",
+        "781f7b8e371ed78c",
+        "f0ba486cd834c0bc",
+        "1aa89a3c892b75df",
+        "a37f400e13e588be",
+        "2eb0e818a5195254",
+        "02a7cd934caa4102",
+        "c44641171d706ffd",
+        "dda5efda8359cb71",
+        "b667130931c74952",
+        "8e9d319600e88dfa",
+        "6812bfd9596f2fc3",
+        "5e3a1e44e3f8b077",
+        "4c12fa1cdcace323",
+        "1b437bacc5359650",
+        "c7a16ea534d4fae8",
+        "b49e80808b066529",
+        "9483b4f757cf20cd",
+        "ea9cdc3f53f8d02f",
+        "7aaf8df4d3c02f81",
+        "55bec8b090bcd5ba"
+      ],
+      "order_tasks": [
+        "niah_single_1",
+        "niah_single_2",
+        "niah_single_3",
+        "niah_multikey_1",
+        "niah_multikey_2",
+        "niah_multikey_3",
+        "niah_multivalue",
+        "niah_multiquery",
+        "vt",
+        "cwe",
+        "fwe",
+        "qa_1",
+        "qa_2",
+        "niah_single_1",
+        "niah_single_2",
+        "niah_single_3",
+        "niah_multikey_1",
+        "niah_multikey_2",
+        "niah_multikey_3",
+        "niah_multivalue",
+        "niah_multiquery",
+        "vt",
+        "cwe",
+        "fwe",
+        "qa_1",
+        "qa_2",
+        "niah_single_1",
+        "niah_single_2",
+        "niah_single_3",
+        "niah_multikey_1",
+        "niah_multikey_2",
+        "niah_multikey_3",
+        "niah_multivalue",
+        "niah_multiquery",
+        "vt",
+        "cwe",
+        "fwe",
+        "qa_1",
+        "qa_2",
+        "niah_single_1",
+        "niah_single_2",
+        "niah_single_3",
+        "niah_multikey_1",
+        "niah_multikey_2",
+        "niah_multikey_3",
+        "niah_multivalue",
+        "niah_multiquery",
+        "vt",
+        "cwe",
+        "fwe",
+        "qa_1",
+        "qa_2",
+        "niah_single_1",
+        "niah_single_2",
+        "niah_single_3",
+        "niah_multikey_1",
+        "niah_multikey_2",
+        "niah_multikey_3",
+        "niah_multivalue",
+        "niah_multiquery",
+        "vt",
+        "cwe",
+        "fwe",
+        "qa_1",
+        "qa_2"
+      ],
+      "per_task": 5,
+      "per_task_caps": {
+        "cwe": 120,
+        "fwe": 50,
+        "niah_multikey_1": 128,
+        "niah_multikey_2": 128,
+        "niah_multikey_3": 128,
+        "niah_multiquery": 128,
+        "niah_multivalue": 128,
+        "niah_single_1": 128,
+        "niah_single_2": 128,
+        "niah_single_3": 128,
+        "qa_1": 32,
+        "qa_2": 32,
+        "vt": 30
+      },
+      "prompt_plus_cap_plus_512_max": 129549,
+      "prompt_sha256_commitment": "f93c31220ee1653beb5a3e7310f05a1019e9077937f01fdd21cf8953c3be1461",
+      "prompt_tokens": {
+        "max": 129001,
+        "median": 128862,
+        "min": 116922,
+        "n": 65
+      },
+      "request_seed": 42,
+      "source": "ruler128k_unseen_dg",
+      "tasks": 13,
+      "thinking": false,
+      "within_32768": null
+    },
+    "dg_ruler32k": {
+      "file_sha256": "234ea11203b0250d985a3490e453289fca2f93f44816dfb23ed918e81f44a6ab",
+      "fits_131072": true,
+      "gold_sha256": "1652a83f887bb8b16ecd3c1572abef639548a393fb494e4b940dd054a0dacc6b",
+      "input_sha256_commitment": "60081300e2a94226e012f7385032eb5e25e936d2d6d9f9457efa13011d925582",
+      "label": "unseen",
+      "max_model_len": 131072,
+      "n": 130,
+      "order_item_keys": [
+        "357cf6348f238956",
+        "8441d3fcea5e0fe9",
+        "b45bbbe46b177cbd",
+        "59a8fe83a1f01936",
+        "bba4b5f29da8632f",
+        "0fefe107b271bfac",
+        "f4de989a5f5e1539",
+        "6cfab57d6acd6b71",
+        "71b186c1eeb5ed3a",
+        "f44b5c6653b49fca",
+        "d8baa1e253f8a3af",
+        "96dceb9f1198836d",
+        "4970517f4d2e8abe",
+        "caaf343b2cee0835",
+        "92adc2ed71f26547",
+        "eb14aaaefb7042d8",
+        "d91020442fb73ca3",
+        "aaf4ca0c25362bc0",
+        "46512039d1ce8a38",
+        "f40276b511a6b908",
+        "404cc356691bc3df",
+        "2a039b7041ed4315",
+        "f2c49f9182e4c4c6",
+        "da47061af52117bb",
+        "6ee4f743c230ff00",
+        "98230d77cc6ee4c7",
+        "6893fa1abcd42bf2",
+        "2b57fae76c96fa17",
+        "04d0f45ec0875a75",
+        "97ea308d8ee7c299",
+        "28024eb546470d92",
+        "68ccf6e36a18a306",
+        "52e09eecd9e22610",
+        "19926a6cf9ea3c12",
+        "e61e5445c2519e44",
+        "78ece19f9ab591a2",
+        "1fb1e194c7c1d6e1",
+        "6270fc895d17f84f",
+        "a1774529460ab7c8",
+        "f9e8c2d77f1af462",
+        "6b5674a4833990d7",
+        "f91a426a865367e0",
+        "11b33bf7c5dadaee",
+        "7a543e2331d68ec3",
+        "1b619744b6e16c4f",
+        "75b7e773328f1917",
+        "eb5cca254a52b8e7",
+        "e581dc5281e9a11f",
+        "afd83f7d4650f0ed",
+        "7d482138b1c4130c",
+        "9c9d66ee2b9e47ab",
+        "a2b1e14f2f67114b",
+        "a59721060f6ee8e5",
+        "b029bafb7ac26a94",
+        "511c96728825ee7e",
+        "45096b8b8f9a53a7",
+        "c706627f29f0a0c3",
+        "804f5973738142d2",
+        "195920bcb2360cfe",
+        "ec89da786073a24c",
+        "ab969e9d8fb15a78",
+        "31058efb6e36b911",
+        "b5a2444ad937fe48",
+        "4368efd0efee5cb6",
+        "69a9c6c95a437c75",
+        "64ad55fb4ef0135b",
+        "94ccdf7f1ec452b9",
+        "34dd07a321bac21b",
+        "82872d4e5e10a3c6",
+        "156133e33b4f4bab",
+        "416b6af5ebff6ada",
+        "baafad2c2b3ac419",
+        "b143627843eb72c2",
+        "142821c47135f206",
+        "9ddb644d2bf9c67f",
+        "06182a2024d459df",
+        "64d609d0e758be6d",
+        "11837136ff6516e9",
+        "f8bf1f7accc1d8cd",
+        "3e00cf6fed25f9d3",
+        "f0952b4c72c7caba",
+        "de9826bcb70c1ff6",
+        "d6e1a628ebfc1187",
+        "70adc12c35b22ce4",
+        "fd318f6f458081c4",
+        "8087fa73987fa941",
+        "cc5dcd077847af17",
+        "9988326ad1b83e54",
+        "36d91e0b2fc805fc",
+        "893585e2e4277855",
+        "c2d3f6f0355eb1c0",
+        "730ece3a53510aca",
+        "84fb11abaefa229d",
+        "6cfc77e764564c6e",
+        "ee70a753b01643e4",
+        "22bc91e331273db0",
+        "546e0002b638bed9",
+        "be4425c5e2d2c8c4",
+        "963eedd55d40983d",
+        "7ffdd8002f5a18ae",
+        "b64baa772a748455",
+        "fdd3e6fa5d37b7b4",
+        "1173b43796599655",
+        "74441715d507c956",
+        "5e1e565432b27245",
+        "172af2e05854ae39",
+        "130fd19ccbf57ad6",
+        "93b2ee1cc5cc87a9",
+        "0400ad087788dd20",
+        "fc50b5c591cdd2b5",
+        "a9c04345e199bed0",
+        "7a71237af17e0b73",
+        "dd2637c1c6c09269",
+        "ddd3608882385393",
+        "ac2d62f4fb362c2a",
+        "ef2d2cbbc2281b60",
+        "3525ae07a48fc0d7",
+        "041dace1d7808302",
+        "f38b8b774170deec",
+        "d82937ea4bcd6167",
+        "a9891fb3055e575c",
+        "16159e7cc33d2947",
+        "d2463fee0a31abdf",
+        "6dfb77d0274cf660",
+        "8c2080ca023a36fd",
+        "05715486b4e5b773",
+        "951296eeae5a3835",
+        "24a277912b880047",
+        "7ddcbd317320fb0c",
+        "72bc15b803984d2f"
+      ],
+      "order_tasks": [
+        "niah_single_1",
+        "niah_single_2",
+        "niah_single_3",
+        "niah_multikey_1",
+        "niah_multikey_2",
+        "niah_multikey_3",
+        "niah_multivalue",
+        "niah_multiquery",
+        "vt",
+        "cwe",
+        "fwe",
+        "qa_1",
+        "qa_2",
+        "niah_single_1",
+        "niah_single_2",
+        "niah_single_3",
+        "niah_multikey_1",
+        "niah_multikey_2",
+        "niah_multikey_3",
+        "niah_multivalue",
+        "niah_multiquery",
+        "vt",
+        "cwe",
+        "fwe",
+        "qa_1",
+        "qa_2",
+        "niah_single_1",
+        "niah_single_2",
+        "niah_single_3",
+        "niah_multikey_1",
+        "niah_multikey_2",
+        "niah_multikey_3",
+        "niah_multivalue",
+        "niah_multiquery",
+        "vt",
+        "cwe",
+        "fwe",
+        "qa_1",
+        "qa_2",
+        "niah_single_1",
+        "niah_single_2",
+        "niah_single_3",
+        "niah_multikey_1",
+        "niah_multikey_2",
+        "niah_multikey_3",
+        "niah_multivalue",
+        "niah_multiquery",
+        "vt",
+        "cwe",
+        "fwe",
+        "qa_1",
+        "qa_2",
+        "niah_single_1",
+        "niah_single_2",
+        "niah_single_3",
+        "niah_multikey_1",
+        "niah_multikey_2",
+        "niah_multikey_3",
+        "niah_multivalue",
+        "niah_multiquery",
+        "vt",
+        "cwe",
+        "fwe",
+        "qa_1",
+        "qa_2",
+        "niah_single_1",
+        "niah_single_2",
+        "niah_single_3",
+        "niah_multikey_1",
+        "niah_multikey_2",
+        "niah_multikey_3",
+        "niah_multivalue",
+        "niah_multiquery",
+        "vt",
+        "cwe",
+        "fwe",
+        "qa_1",
+        "qa_2",
+        "niah_single_1",
+        "niah_single_2",
+        "niah_single_3",
+        "niah_multikey_1",
+        "niah_multikey_2",
+        "niah_multikey_3",
+        "niah_multivalue",
+        "niah_multiquery",
+        "vt",
+        "cwe",
+        "fwe",
+        "qa_1",
+        "qa_2",
+        "niah_single_1",
+        "niah_single_2",
+        "niah_single_3",
+        "niah_multikey_1",
+        "niah_multikey_2",
+        "niah_multikey_3",
+        "niah_multivalue",
+        "niah_multiquery",
+        "vt",
+        "cwe",
+        "fwe",
+        "qa_1",
+        "qa_2",
+        "niah_single_1",
+        "niah_single_2",
+        "niah_single_3",
+        "niah_multikey_1",
+        "niah_multikey_2",
+        "niah_multikey_3",
+        "niah_multivalue",
+        "niah_multiquery",
+        "vt",
+        "cwe",
+        "fwe",
+        "qa_1",
+        "qa_2",
+        "niah_single_1",
+        "niah_single_2",
+        "niah_single_3",
+        "niah_multikey_1",
+        "niah_multikey_2",
+        "niah_multikey_3",
+        "niah_multivalue",
+        "niah_multiquery",
+        "vt",
+        "cwe",
+        "fwe",
+        "qa_1",
+        "qa_2"
+      ],
+      "per_task": 10,
+      "per_task_caps": {
+        "cwe": 120,
+        "fwe": 50,
+        "niah_multikey_1": 128,
+        "niah_multikey_2": 128,
+        "niah_multikey_3": 128,
+        "niah_multiquery": 128,
+        "niah_multivalue": 128,
+        "niah_single_1": 128,
+        "niah_single_2": 128,
+        "niah_single_3": 128,
+        "qa_1": 32,
+        "qa_2": 32,
+        "vt": 30
+      },
+      "prompt_plus_cap_plus_512_max": 33612,
+      "prompt_sha256_commitment": "ea159a4750a87ebfb0af41266738221a0ffbd6ce0fef97efe6298d219b9ca083",
+      "prompt_tokens": {
+        "max": 32972,
+        "median": 32228.0,
+        "min": 27899,
+        "n": 130
+      },
+      "request_seed": 42,
+      "source": "ruler32k_unseen",
+      "tasks": 13,
+      "thinking": false,
+      "within_32768": false
+    }
+  },
+  "dg128_generation": {
+    "jobs": [
+      {
+        "cached": true,
+        "seed": 20311215,
+        "task": "niah_single_1"
+      },
+      {
+        "cached": true,
+        "seed": 20312215,
+        "task": "niah_single_2"
+      },
+      {
+        "cached": true,
+        "seed": 20313215,
+        "task": "niah_single_3"
+      },
+      {
+        "cached": true,
+        "seed": 20314215,
+        "task": "niah_multikey_1"
+      },
+      {
+        "cached": true,
+        "seed": 20315215,
+        "task": "niah_multikey_2"
+      },
+      {
+        "cached": true,
+        "seed": 20316215,
+        "task": "niah_multikey_3"
+      },
+      {
+        "cached": true,
+        "seed": 20317215,
+        "task": "niah_multivalue"
+      },
+      {
+        "cached": true,
+        "seed": 20318215,
+        "task": "niah_multiquery"
+      },
+      {
+        "cached": true,
+        "seed": 20319215,
+        "task": "vt"
+      },
+      {
+        "cached": true,
+        "seed": 20320215,
+        "task": "cwe"
+      },
+      {
+        "cached": true,
+        "seed": 20321215,
+        "task": "fwe"
+      },
+      {
+        "cached": true,
+        "seed": 20322215,
+        "task": "qa_1"
+      },
+      {
+        "cached": true,
+        "seed": 20323215,
+        "task": "qa_2"
+      }
+    ],
+    "max_seq_length": 129024,
+    "per_task": 5,
+    "reason": "the frozen Gate 2A-2 128K items exceed 131072 - cap - 512 under DiffusionGemma's tokenizer (handoff D-066 fallback)",
+    "seed_rule": "per-task generator seed = 20261215 + 50000 + 1000 * task_index",
+    "subset": "validation",
+    "template": "base",
+    "tokenizer": "f7f5b7f5fa82ffc52addd066915886d497f5517b"
+  },
+  "dirty_tracked": true,
+  "gate": "2S-2",
+  "git_commit": "7247f31cbf8fa704af31ae2d8a097c0bc255cb8e",
+  "ruler_source": {
+    "gate2a2_disjointness": "results/gate2a2_ruler_long_20261214/stage0/disjointness_receipt.json",
+    "gate2a2_generation": "results/gate2a2_ruler_long_20261214/stage0/ruler_generation.json",
+    "rendering": "scripts/v31_official.ruler_prompt_ids rule: chat template user turn (enable_thinking=False) + tokenizer.encode('<|channel>thought\\n<channel|>' + answer_prefix)",
+    "ruler_pin": "c3f5e3b4f87f97e048793bb510a3a6b19a46bf3a",
+    "scorer_sha256": "6740467c17b8dc06b6b30f4f97e54ce8de81db0dd879f1538d0b6b5727f4bd5f"
+  },
+  "ruler_zero_overlap": {
+    "dg_ruler128k": {
+      "checked": 199,
+      "excluded": [],
+      "per_source": {
+        "dg_ruler128k_current_tile": {
+          "available": true,
+          "n": 130,
+          "overlap": 0
+        },
+        "gate1_14_sdar:ruler32k": {
+          "available": true,
+          "n": 26,
+          "overlap": 0
+        },
+        "gate1_14_sdar:ruler4k": {
+          "available": true,
+          "n": 130,
+          "overlap": 0
+        },
+        "gate1_18_dev:ruler128k_dev26.llada": {
+          "available": true,
+          "n": 26,
+          "overlap": 0
+        },
+        "gate1_18_dev:ruler32k_cal.llada": {
+          "available": true,
+          "n": 26,
+          "overlap": 0
+        },
+        "gate1_18_dev:ruler32k_cal.sdar": {
+          "available": true,
+          "n": 26,
+          "overlap": 0
+        },
+        "gate1_18_dev:ruler32k_dev65.llada": {
+          "available": true,
+          "n": 65,
+          "overlap": 0
+        },
+        "gate1_18_dev:ruler32k_dev65.sdar": {
+          "available": true,
+          "n": 65,
+          "overlap": 0
+        },
+        "gate1_18_dev:ruler64k_dev39.llada": {
+          "available": true,
+          "n": 39,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler128k_unseen/cwe": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler128k_unseen/fwe": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler128k_unseen/niah_multikey_1": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler128k_unseen/niah_multikey_2": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler128k_unseen/niah_multikey_3": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler128k_unseen/niah_multiquery": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler128k_unseen/niah_multivalue": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler128k_unseen/niah_single_1": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler128k_unseen/niah_single_2": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler128k_unseen/niah_single_3": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler128k_unseen/qa_1": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler128k_unseen/qa_2": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler128k_unseen/vt": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler32k_unseen/cwe": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler32k_unseen/fwe": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler32k_unseen/niah_multikey_1": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler32k_unseen/niah_multikey_2": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler32k_unseen/niah_multikey_3": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler32k_unseen/niah_multiquery": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler32k_unseen/niah_multivalue": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler32k_unseen/niah_single_1": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler32k_unseen/niah_single_2": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler32k_unseen/niah_single_3": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler32k_unseen/qa_1": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler32k_unseen/qa_2": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler32k_unseen/vt": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/cwe": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/fwe": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_multikey_1": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_multikey_2": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_multikey_3": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_multiquery": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_multivalue": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_single_1": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_single_2": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_single_3": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/qa_1": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/qa_2": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/vt": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/cwe": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/fwe": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_multikey_1": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_multikey_2": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_multikey_3": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_multiquery": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_multivalue": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_single_1": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_single_2": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_single_3": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/qa_1": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/qa_2": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/vt": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/cwe": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/fwe": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_multikey_1": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_multikey_2": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_multikey_3": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_multiquery": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_multivalue": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_single_1": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_single_2": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_single_3": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/qa_1": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/qa_2": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/vt": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/cwe": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/fwe": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_multikey_1": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_multikey_2": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_multikey_3": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_multiquery": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_multivalue": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_single_1": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_single_2": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_single_3": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/qa_1": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/qa_2": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/vt": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/cwe": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/fwe": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_multikey_1": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_multikey_2": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_multikey_3": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_multiquery": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_multivalue": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_single_1": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_single_2": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_single_3": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/qa_1": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/qa_2": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/vt": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/cwe": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/fwe": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_multikey_1": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_multikey_2": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_multikey_3": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_multiquery": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_multivalue": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_single_1": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_single_2": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_single_3": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/qa_1": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/qa_2": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/vt": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/cwe": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/fwe": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_multikey_1": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_multikey_2": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_multikey_3": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_multiquery": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_multivalue": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_single_1": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_single_2": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_single_3": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/qa_1": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/qa_2": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/vt": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/cwe": {
+          "available": true,
+          "n": 3,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/fwe": {
+          "available": true,
+          "n": 3,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_multikey_1": {
+          "available": true,
+          "n": 3,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_multikey_2": {
+          "available": true,
+          "n": 3,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_multikey_3": {
+          "available": true,
+          "n": 3,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_multiquery": {
+          "available": true,
+          "n": 3,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_multivalue": {
+          "available": true,
+          "n": 3,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_single_1": {
+          "available": true,
+          "n": 3,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_single_2": {
+          "available": true,
+          "n": 3,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_single_3": {
+          "available": true,
+          "n": 3,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/qa_1": {
+          "available": true,
+          "n": 3,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/qa_2": {
+          "available": true,
+          "n": 3,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/vt": {
+          "available": true,
+          "n": 3,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/cwe": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/fwe": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_multikey_1": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_multikey_2": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_multikey_3": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_multiquery": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_multivalue": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_single_1": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_single_2": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_single_3": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/qa_1": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/qa_2": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/vt": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/cwe": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/fwe": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_multikey_1": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_multikey_2": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_multikey_3": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_multiquery": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_multivalue": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_single_1": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_single_2": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_single_3": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/qa_1": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/qa_2": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/vt": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/cwe": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/fwe": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_multikey_1": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_multikey_2": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_multikey_3": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_multiquery": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_multivalue": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_single_1": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_single_2": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_single_3": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/qa_1": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/qa_2": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/vt": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/cwe": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/fwe": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_multikey_1": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_multikey_2": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_multikey_3": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_multiquery": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_multivalue": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_single_1": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_single_2": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_single_3": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/qa_1": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/qa_2": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/vt": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "llada22_calibration_ruler_historical": {
+          "available": true,
+          "n": 13,
+          "overlap": 0
+        },
+        "llada22_ruler128k_historical": {
+          "available": true,
+          "n": 130,
+          "overlap": 0
+        },
+        "llada_ruler32k_26_exposed_dev": {
+          "available": true,
+          "n": 26,
+          "overlap": 0
+        },
+        "llada_ruler4k_final130_exposed_dev": {
+          "available": true,
+          "n": 130,
+          "overlap": 0
+        },
+        "ruler4k_v19_calibration": {
+          "available": true,
+          "n": 26,
+          "overlap": 0
+        },
+        "ruler4k_v19_development": {
+          "available": true,
+          "n": 13,
+          "overlap": 0
+        },
+        "ruler4k_v19_final": {
+          "available": true,
+          "n": 130,
+          "overlap": 0
+        },
+        "trado_ruler32k_current_tile": {
+          "available": true,
+          "n": 130,
+          "overlap": 0
+        }
+      },
+      "sources": 199,
+      "total_overlap": 0
+    },
+    "dg_ruler32k": {
+      "checked": 186,
+      "excluded": [
+        "gate2a2_generated:ruler32k_unseen/cwe",
+        "gate2a2_generated:ruler32k_unseen/fwe",
+        "gate2a2_generated:ruler32k_unseen/niah_multikey_1",
+        "gate2a2_generated:ruler32k_unseen/niah_multikey_2",
+        "gate2a2_generated:ruler32k_unseen/niah_multikey_3",
+        "gate2a2_generated:ruler32k_unseen/niah_multiquery",
+        "gate2a2_generated:ruler32k_unseen/niah_multivalue",
+        "gate2a2_generated:ruler32k_unseen/niah_single_1",
+        "gate2a2_generated:ruler32k_unseen/niah_single_2",
+        "gate2a2_generated:ruler32k_unseen/niah_single_3",
+        "gate2a2_generated:ruler32k_unseen/qa_1",
+        "gate2a2_generated:ruler32k_unseen/qa_2",
+        "gate2a2_generated:ruler32k_unseen/vt"
+      ],
+      "per_source": {
+        "dg_ruler128k_current_tile": {
+          "available": true,
+          "n": 130,
+          "overlap": 0
+        },
+        "gate1_14_sdar:ruler32k": {
+          "available": true,
+          "n": 26,
+          "overlap": 0
+        },
+        "gate1_14_sdar:ruler4k": {
+          "available": true,
+          "n": 130,
+          "overlap": 0
+        },
+        "gate1_18_dev:ruler128k_dev26.llada": {
+          "available": true,
+          "n": 26,
+          "overlap": 0
+        },
+        "gate1_18_dev:ruler32k_cal.llada": {
+          "available": true,
+          "n": 26,
+          "overlap": 0
+        },
+        "gate1_18_dev:ruler32k_cal.sdar": {
+          "available": true,
+          "n": 26,
+          "overlap": 0
+        },
+        "gate1_18_dev:ruler32k_dev65.llada": {
+          "available": true,
+          "n": 65,
+          "overlap": 0
+        },
+        "gate1_18_dev:ruler32k_dev65.sdar": {
+          "available": true,
+          "n": 65,
+          "overlap": 0
+        },
+        "gate1_18_dev:ruler64k_dev39.llada": {
+          "available": true,
+          "n": 39,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler128k_unseen/cwe": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler128k_unseen/fwe": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler128k_unseen/niah_multikey_1": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler128k_unseen/niah_multikey_2": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler128k_unseen/niah_multikey_3": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler128k_unseen/niah_multiquery": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler128k_unseen/niah_multivalue": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler128k_unseen/niah_single_1": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler128k_unseen/niah_single_2": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler128k_unseen/niah_single_3": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler128k_unseen/qa_1": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler128k_unseen/qa_2": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler128k_unseen/vt": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "gate2a2_generated:ruler32k_unseen/cwe": {
+          "excluded_as_source": true
+        },
+        "gate2a2_generated:ruler32k_unseen/fwe": {
+          "excluded_as_source": true
+        },
+        "gate2a2_generated:ruler32k_unseen/niah_multikey_1": {
+          "excluded_as_source": true
+        },
+        "gate2a2_generated:ruler32k_unseen/niah_multikey_2": {
+          "excluded_as_source": true
+        },
+        "gate2a2_generated:ruler32k_unseen/niah_multikey_3": {
+          "excluded_as_source": true
+        },
+        "gate2a2_generated:ruler32k_unseen/niah_multiquery": {
+          "excluded_as_source": true
+        },
+        "gate2a2_generated:ruler32k_unseen/niah_multivalue": {
+          "excluded_as_source": true
+        },
+        "gate2a2_generated:ruler32k_unseen/niah_single_1": {
+          "excluded_as_source": true
+        },
+        "gate2a2_generated:ruler32k_unseen/niah_single_2": {
+          "excluded_as_source": true
+        },
+        "gate2a2_generated:ruler32k_unseen/niah_single_3": {
+          "excluded_as_source": true
+        },
+        "gate2a2_generated:ruler32k_unseen/qa_1": {
+          "excluded_as_source": true
+        },
+        "gate2a2_generated:ruler32k_unseen/qa_2": {
+          "excluded_as_source": true
+        },
+        "gate2a2_generated:ruler32k_unseen/vt": {
+          "excluded_as_source": true
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/cwe": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/fwe": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_multikey_1": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_multikey_2": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_multikey_3": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_multiquery": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_multivalue": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_single_1": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_single_2": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/niah_single_3": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/qa_1": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/qa_2": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/calibration_ruler/vt": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/cwe": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/fwe": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_multikey_1": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_multikey_2": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_multikey_3": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_multiquery": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_multivalue": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_single_1": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_single_2": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/niah_single_3": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/qa_1": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/qa_2": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/diffusiongemma/ruler/vt": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/cwe": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/fwe": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_multikey_1": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_multikey_2": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_multikey_3": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_multiquery": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_multivalue": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_single_1": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_single_2": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/niah_single_3": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/qa_1": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/qa_2": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/calibration_ruler/vt": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/cwe": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/fwe": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_multikey_1": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_multikey_2": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_multikey_3": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_multiquery": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_multivalue": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_single_1": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_single_2": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/niah_single_3": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/qa_1": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/qa_2": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:current_tile_multimodel_20261103/attempt001/private/ruler_generated/trado/ruler/vt": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/cwe": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/fwe": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_multikey_1": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_multikey_2": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_multikey_3": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_multiquery": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_multivalue": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_single_1": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_single_2": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/niah_single_3": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/qa_1": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/qa_2": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler128k_dev26/vt": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/cwe": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/fwe": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_multikey_1": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_multikey_2": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_multikey_3": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_multiquery": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_multivalue": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_single_1": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_single_2": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/niah_single_3": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/qa_1": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/qa_2": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_cal/vt": {
+          "available": true,
+          "n": 2,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/cwe": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/fwe": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_multikey_1": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_multikey_2": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_multikey_3": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_multiquery": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_multivalue": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_single_1": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_single_2": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/niah_single_3": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/qa_1": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/qa_2": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler32k_dev65/vt": {
+          "available": true,
+          "n": 5,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/cwe": {
+          "available": true,
+          "n": 3,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/fwe": {
+          "available": true,
+          "n": 3,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_multikey_1": {
+          "available": true,
+          "n": 3,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_multikey_2": {
+          "available": true,
+          "n": 3,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_multikey_3": {
+          "available": true,
+          "n": 3,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_multiquery": {
+          "available": true,
+          "n": 3,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_multivalue": {
+          "available": true,
+          "n": 3,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_single_1": {
+          "available": true,
+          "n": 3,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_single_2": {
+          "available": true,
+          "n": 3,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/niah_single_3": {
+          "available": true,
+          "n": 3,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/qa_1": {
+          "available": true,
+          "n": 3,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/qa_2": {
+          "available": true,
+          "n": 3,
+          "overlap": 0
+        },
+        "generated:gate1_18_rce_balanced_20261211/private/ruler_generated/ruler64k_dev39/vt": {
+          "available": true,
+          "n": 3,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/cwe": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/fwe": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_multikey_1": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_multikey_2": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_multikey_3": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_multiquery": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_multivalue": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_single_1": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_single_2": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/niah_single_3": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/qa_1": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/qa_2": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/calibration_ruler/vt": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/cwe": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/fwe": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_multikey_1": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_multikey_2": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_multikey_3": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_multiquery": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_multivalue": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_single_1": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_single_2": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/niah_single_3": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/qa_1": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/qa_2": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/llada22/ruler128k/vt": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/cwe": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/fwe": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_multikey_1": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_multikey_2": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_multikey_3": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_multiquery": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_multivalue": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_single_1": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_single_2": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/niah_single_3": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/qa_1": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/qa_2": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/calibration_ruler/vt": {
+          "available": true,
+          "n": 1,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/cwe": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/fwe": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_multikey_1": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_multikey_2": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_multikey_3": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_multiquery": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_multivalue": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_single_1": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_single_2": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/niah_single_3": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/qa_1": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/qa_2": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "generated:multi_model_value_20261030/attempt001/private/ruler_generated/ultrallada/ruler128k/vt": {
+          "available": true,
+          "n": 10,
+          "overlap": 0
+        },
+        "llada22_calibration_ruler_historical": {
+          "available": true,
+          "n": 13,
+          "overlap": 0
+        },
+        "llada22_ruler128k_historical": {
+          "available": true,
+          "n": 130,
+          "overlap": 0
+        },
+        "llada_ruler32k_26_exposed_dev": {
+          "available": true,
+          "n": 26,
+          "overlap": 0
+        },
+        "llada_ruler4k_final130_exposed_dev": {
+          "available": true,
+          "n": 130,
+          "overlap": 0
+        },
+        "ruler4k_v19_calibration": {
+          "available": true,
+          "n": 26,
+          "overlap": 0
+        },
+        "ruler4k_v19_development": {
+          "available": true,
+          "n": 13,
+          "overlap": 0
+        },
+        "ruler4k_v19_final": {
+          "available": true,
+          "n": 130,
+          "overlap": 0
+        },
+        "trado_ruler32k_current_tile": {
+          "available": true,
+          "n": 130,
+          "overlap": 0
+        }
+      },
+      "sources": 199,
+      "total_overlap": 0
+    }
+  },
+  "sealed_untouched": [
+    "RULER 4K seed 20261215",
+    "GW-45K parents (n=31)",
+    "GW-90K parents (n=38)",
+    "aime26"
+  ],
+  "stage": "0B_cohorts",
+  "tokenizer_sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+  "utc": "2026-12-16T10:03:57.722739+00:00"
+}
