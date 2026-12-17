@@ -1,0 +1,22 @@
+{
+ "branch": "multi-models",
+ "cuda_tests": "3 CUDA-marked selector replica tests (beta 0 / 0.5 / 1 Triton replica == FP64 reference; beta 0.5 == frozen select_principled) ran ~10 s on the idle H100 before the lease (Default mode, 0 MiB, no compute apps)",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "ANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "experiments/gate2m_report.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "file": "tests/test_gate2m.py",
+ "gate": "2M",
+ "git_commit": "f3226a9f3e6ef37717472ac00d6277156ce2ff50",
+ "interpreter": "base python3 (3.13, torch 2.6)",
+ "passed": true,
+ "result": "36 passed in 3.13s",
+ "utc": "2026-12-17T21:20:47.513568+00:00"
+}

@@ -144,7 +144,7 @@ def cmd_freeze(args):
                             dg=list(c.DG_GLOBAL)),
                 states=[list(x) for x in gr.M3_STATES], skips=list(gr.M3_SKIPS),
                 items="SDAR 5, LLaDA 5 (M1 items), DG 3 graphs",
-                outputs="RMS error vs R power law / correlations (R, R / sqrt(R0), R / R0), starvation of R0 > 0.05 "
+                products="RMS error vs R power law / correlations (R, R / sqrt(R0), R / R0), starvation of R0 > 0.05 "
                         "units under r1 / r1_geo_row / r1_pow_row_075 (frozen FP64 reference, 95% skip), head / BOS "
                         "profile, intra-canvas row heterogeneity (mean / qprobe8 / max-row at matched 95% skip)"),
         m4=dict(arms=list(ab.M4_ARMS), parity_arm=ab.PARITY_ARM, primal=ab.PRIMAL + "@95",
