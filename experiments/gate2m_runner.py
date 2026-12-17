@@ -42,6 +42,8 @@ STAGES = ("m1", "m2", "m3", "m4")
 DENSE = "native_dense"
 M2_ARMS = ("geo:2:disc=fast@95", "em:1@95", "sota:mage@nom95", "sota:sparse_d@nom95",
            "sota:flashblock_sparsed@nom95", "sota:step_dllm@nom95")
+M2_CONTROLS = ("allkept_fa4", "sota:allkept_exact")   # addendum 001: dense-kernel numerics floor (all-kept)
+M2_ALL = M2_ARMS + M2_CONTROLS
 M2A_STEPS = 8
 M1_MAX_T = 15
 M3_LAYERS = {"sdar": (0, 7, 14, 21, 28, 35), "llada": (0, 5, 10, 15, 19)}
@@ -253,6 +255,15 @@ def effkv_of(name, acc):
     return ns.effkv_per_call(name, acc)
 
 
+def release_gpu():
+    """Collect reference cycles (route <-> probe closures hold policy buffers / FP8 key caches) and return the freed
+    blocks: Python's generational GC otherwise rarely reaches them (Gate 2M SDAR M4 OOM at item 22 before this)."""
+    import gc
+    import torch
+    gc.collect()
+    torch.cuda.empty_cache()
+
+
 def run_closed(h, row, name, gold, *, rmax_layers=None):
     """One closed-loop native generation of an arm on the prefilled item; returns the public record."""
     import torch
@@ -409,7 +420,7 @@ class Observer:
         import torch
         H, R = q.shape[:2]
         KV, L = k.shape[:2]
-        canvas, t = self.cur
+        canvas, t = self.cur[0], self.t
         m0 = start // 64
         # (1) RMS error samples (max-row key per head, BOS-0 kept, all skips)
         rs = d.rms_error_samples(q, k, v, scale, start, M3_SKIPS, key_mode="max")
@@ -506,6 +517,7 @@ def observe_item(h, row, mode):
 
             def __init__(self):
                 self.packed = {}
+                self.arm = types.SimpleNamespace(name="native_dense_observer")
                 self.policy = types.SimpleNamespace(reset_request=lambda: None, new_canvas=lambda: None,
                                                     stats=types.SimpleNamespace(events={}))
 
@@ -691,6 +703,7 @@ def stage_m1_m3(h, rows, gold, stage, out, log, idx):
         pre = h.prefill(row)
         t0 = time.perf_counter()
         obs, res = observe_item(h, row, stage)
+        release_gpu()
         info = obs.save(out)
         rec = dict(item_key=key, idx=row["_idx"], task=row["task"], model=h.model, stage=stage, N=res["N"],
                    C=res["C"], T=len(res["tokens"]), output_sha256=c.sha_text(json.dumps(res["tokens"])),
@@ -711,7 +724,7 @@ def stage_m2(h, rows, gold, out, log, idx):
     for i in idx:
         row = rows[i]
         key = c.item_key(h.model, row["id"])
-        todo_b = [n for n in (DENSE,) + M2_ARMS if (key, n) not in done_b]
+        todo_b = [n for n in (DENSE,) + M2_ALL if (key, n) not in done_b]
         if key in done_a and not todo_b:
             continue
         c.checkpoint()
@@ -719,10 +732,12 @@ def stage_m2(h, rows, gold, out, log, idx):
         t0 = time.perf_counter()
         if key not in done_a:
             if h.model == "sdar":
-                recs = m2a_sdar(h, row, M2_ARMS, thr)
+                recs = m2a_sdar(h, row, M2_ALL, thr)
+                release_gpu()
                 dense_sha = None
             else:
-                recs, res = m2a_llada(h, row, M2_ARMS, thr)
+                recs, res = m2a_llada(h, row, M2_ALL, thr)
+                release_gpu()
                 dense_sha = c.sha_text(json.dumps(res["tokens"]))
             for r in recs:
                 c.append_public(out / "m2a_steps.jsonl", dict(item_key=key, idx=row["_idx"], task=row["task"],
@@ -734,10 +749,9 @@ def stage_m2(h, rows, gold, out, log, idx):
         for n in todo_b:
             c.checkpoint()
             rec, _ = run_closed(h, row, n, gold[row["id"]])
+            release_gpu()
             rec.update(prefill_seconds=pre, lease_hours=round(c.lease_hours(), 4))
             c.append_public(out / "m2b_records.jsonl", rec)
-            if n.startswith("sota:"):
-                torch.cuda.empty_cache()
         log(f"m2 {h.model} #{row['_idx']} {row['task']} {time.perf_counter() - t0:.1f}s lease {c.lease_hours():.3f}h")
 
 
@@ -756,8 +770,10 @@ def stage_m4(h, rows, gold, out, log, arms, idx):
         line = {}
         for a in todo:
             rec, _ = run_closed(h, row, a, gold[row["id"]], rmax_layers=M3_LAYERS[h.model])
+            release_gpu()
             rec.update(prefill_seconds=pre, lease_hours=round(c.lease_hours(), 4),
-                       peak_gb=torch.cuda.max_memory_allocated() / 2 ** 30)
+                       peak_gb=torch.cuda.max_memory_allocated() / 2 ** 30,
+                       allocated_gb_after=torch.cuda.memory_allocated() / 2 ** 30)
             c.append_public(out / "records.jsonl", rec)
             line[a] = (round(rec["score"], 1), rec["N"], round(rec["effkv_per_call"] or 0, 3))
         log(f"m4 {h.model} #{row['_idx']} {row['task']} {time.perf_counter() - t0:.1f}s lease {c.lease_hours():.3f}h "
@@ -805,7 +821,7 @@ def cmd_run(args):
                    cohort="ruler32k_dev26 (exposed; Gate 1.14 SDAR / Gate 1.8 LLaDA render)",
                    read_only=c.read_only_clean()["unchanged"], harness_build_seconds=time.perf_counter() - t_build)
     rdir = c.RECEIPTS / ("smoke" if args.smoke else "runs")
-    c.write_public(rdir / f"binding_{model}_{int(time.time())}.json", binding)
+    c.write_public(rdir / f"binding_{model}_{int(time.time())}.json", c.scrub_paths(binding))
     status = "complete"
     try:
         with Gate() as gate:
@@ -833,7 +849,7 @@ def cmd_run(args):
         log("soft cutoff reached")
     binding.update(status=status, finished_utc=c.utc(), lease_hours_end=round(c.lease_hours(), 4),
                    rmsnorm_pin_end=h.pin_receipt() if model == "sdar" else None)
-    c.write_public(rdir / f"binding_{model}_{int(time.time())}_end.json", binding)
+    c.write_public(rdir / f"binding_{model}_{int(time.time())}_end.json", c.scrub_paths(binding))
     log(f"run {model} {status}")
 
 

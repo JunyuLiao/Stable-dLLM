@@ -1,0 +1,44 @@
+{
+ "addendum": "002",
+ "branch": "multi-models",
+ "changes": [
+  {
+   "change": "report bins follow the D-072 handoff: [0,.1),[.1,.2),...,[.6,.7),[.7,.8),[.8,1.0]; the frozen protocol omitted the 0.7 edge",
+   "item": "M2 Rmax-cliff bins",
+   "why": "handoff is the authoritative spec; the frozen protocol's [.6,.8) bin is recovered exactly by merging [.6,.7) and [.7,.8)"
+  },
+  {
+   "change": "release_gpu() = gc.collect() + torch.cuda.empty_cache() after every closed-loop run, M2A item and observer item (SDAR / LLaDA runner) and after every M4-DG run",
+   "item": "GPU memory release",
+   "why": "SDAR M4 CUDA OOM at item 22 (lease 0.516 h): per-run routes / FP8 key caches held in reference cycles grew peak allocation 29.5 -> 67 GB; 244 completed (item, arm) records retained append-only and the resume skipped them; after the fix allocation stays at 19.8 GB after every run. No numerics change: item 22 geo_full (first process) and geo_frozen_ref (resumed process) are bit-identical"
+  },
+  {
+   "change": "gate2m_dg installs the frozen diffusiongemma_fresh_20261113 sampler observer once per process before any arm (the inherited Worker installs it only for its cgate arm); every DG arm, dense included, runs the same compiled sample step",
+   "item": "DG sampler observer",
+   "why": "first DG smoke stopped on the guard assertion before any generation (lease 0.928 h); no records were written"
+  },
+  {
+   "change": "accepted-at-t-1 mask cast to bool before use",
+   "item": "DG M1 previous-accept mask",
+   "why": "defensive; no behaviour change for a bool sampler output"
+  },
+  {
+   "change": "'ANDOFF.md' in gate2m_protocol.json, stage0/unit_tests.json and addendum_001.json means 'HANDOFF.md' (legacy unstaged root file)",
+   "item": "dirty_tracked_files typo",
+   "why": "string slicing slip when listing git status; cosmetic, frozen files left unedited"
+  },
+  {
+   "change": "M4-DG closed-loop requests use the native production GraphWalks output limit max_tokens = 32768 (diffusiongemma_graphwalks_20261121.prepare.MAX_OUTPUT; Gate 3 / Gate 2S-2 GW-45K); the 2048 cap stays on M1 / M2 / M3 only, as the handoff states",
+   "item": "M4-DG output limit",
+   "why": "the protocol gives no M4-DG cap; at 2048 the DG smoke scored 0 on every arm (thinking fills the cap: T = 2048), so an M4-DG accuracy ablation would be uninformative; AGENTS.md: preserve native output limits. The first full DG process (default 2048) was stopped with SIGTERM during its vLLM build (lease 1.05 h), before any record; it is relaunched with --m4dg-max-tokens 32768"
+  },
+  {
+   "change": "none (2048 diagnostic cap kept per handoff)",
+   "item": "DG M2B accuracy",
+   "why": "DG M2B accuracy at the 2048 cap is expected to be uninformative (0 on the smoke item); M2B DG reports N/C, N/C ratio, T and EffKV; the M2A single-step causal metrics do not depend on the cap"
+  }
+ ],
+ "dirty_tracked": true,
+ "git_commit": "3c254387ba0db00bc53231ca1c77ffe0f3098840",
+ "written_utc": "2026-12-17T22:24:33+00:00"
+}

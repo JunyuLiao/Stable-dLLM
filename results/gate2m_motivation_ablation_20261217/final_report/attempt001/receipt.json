@@ -1,0 +1,207 @@
+{
+ "branch": "multi-models",
+ "cohorts": {
+  "dg": "GW-45K dev15 (exposed)",
+  "label": "previously examined; descriptive",
+  "sdar_llada": "RULER 32K dev26 (exposed)",
+  "sealed_reserves_touched": 0
+ },
+ "criteria": {
+  "C1": true,
+  "C2": true,
+  "C3": true,
+  "C4": true,
+  "C5": true
+ },
+ "decision": "D-072",
+ "dirty_tracked": true,
+ "gate": "2M",
+ "geo_full_parity": {
+  "llada": {
+   "bit_exact": true,
+   "identical": 26,
+   "items": 26
+  },
+  "sdar": {
+   "bit_exact": true,
+   "identical": 26,
+   "items": 26
+  }
+ },
+ "git_commit_at_report": "3c254387ba0db00bc53231ca1c77ffe0f3098840",
+ "incidents": [
+  "SDAR full process (binding_sdar_1797543100) crashed with CUDA OOM at M4 item 22; resumed in binding_sdar_1797544566 (244 completed records kept)",
+  "LLaDA process binding_llada_1797544482 was stopped after 2 M1 items to apply the memory fix, through the harness task stop of my own queue (process-group termination; the exact signal is not recorded). The MPS server and lease stayed healthy (keeper + server only afterwards). Resumed in binding_llada_1797544691",
+  "first DG smoke stopped on the sampler-observer guard (no records); first DG full process stopped with SIGTERM during its build (no records) to apply the M4-DG output limit"
+ ],
+ "lease": {
+  "gpu_hours": 1.9639,
+  "gpus": 1,
+  "hours_at_release": 1.9639,
+  "released_before_hard_cap": true,
+  "started_utc": "2026-12-17T21:23:21.131015+00:00",
+  "verified": true
+ },
+ "m4_counts": {
+  "dg": {
+   "ablate_geo_nobos": 15,
+   "ablate_r_inf": 15,
+   "ablate_uniform_em": 15,
+   "allkept_fa4": 15,
+   "geo_full": 15
+  },
+  "llada": {
+   "ablate_geo_nobos": 26,
+   "ablate_r_1": 26,
+   "ablate_r_inf": 26,
+   "ablate_raw_r1": 26,
+   "ablate_rel_r1": 26,
+   "ablate_row_mean": 26,
+   "ablate_row_qprobe": 26,
+   "ablate_uniform_em": 26,
+   "allkept_fa4": 26,
+   "geo_frozen_ref": 26,
+   "geo_full": 26
+  },
+  "sdar": {
+   "ablate_geo_nobos": 26,
+   "ablate_r_1": 26,
+   "ablate_r_inf": 26,
+   "ablate_raw_r1": 26,
+   "ablate_rel_r1": 26,
+   "ablate_row_mean": 26,
+   "ablate_row_qprobe": 26,
+   "ablate_uniform_em": 26,
+   "allkept_fa4": 26,
+   "geo_frozen_ref": 26,
+   "geo_full": 26
+  }
+ },
+ "processes": [
+  {
+   "dirty_tracked": true,
+   "enable_thinking": true,
+   "fa4_binding": {
+    "FA4_LOCAL_FIX": "1",
+    "FIX_51994": "1"
+   },
+   "gate_final": {
+    "capture": 31,
+    "cute": 16,
+    "triton": 45
+   },
+   "git_commit": "3c254387ba0db00bc53231ca1c77ffe0f3098840",
+   "lease_hours_end": 1.9595,
+   "m4dg_guard": {
+    "rule": "item-boundary stop at lease >= 3.15 h",
+    "stopped_at": null
+   },
+   "mode": "PIECEWISE",
+   "model": "dg",
+   "receipt": "binding_dg_1797549655.json",
+   "resident": "ResidentPagedFA4",
+   "stages": [
+    "m1",
+    "m2",
+    "m3",
+    "m4dg"
+   ],
+   "status": "complete"
+  },
+  {
+   "dirty_tracked": true,
+   "git_commit": "3c254387ba0db00bc53231ca1c77ffe0f3098840",
+   "model": "llada",
+   "receipt": "binding_llada_1797544482.json",
+   "stages": [
+    "m1",
+    "m2",
+    "m3",
+    "m4"
+   ],
+   "status": "start receipt"
+  },
+  {
+   "dirty_tracked": true,
+   "git_commit": "3c254387ba0db00bc53231ca1c77ffe0f3098840",
+   "model": "llada",
+   "receipt": "binding_llada_1797544691.json",
+   "stages": [
+    "m1",
+    "m2",
+    "m3",
+    "m4"
+   ],
+   "status": "start receipt"
+  },
+  {
+   "dirty_tracked": true,
+   "git_commit": "3c254387ba0db00bc53231ca1c77ffe0f3098840",
+   "lease_hours_end": 0.8807,
+   "model": "llada",
+   "receipt": "binding_llada_1797545771_end.json",
+   "stages": [
+    "m1",
+    "m2",
+    "m3",
+    "m4"
+   ],
+   "status": "complete"
+  },
+  {
+   "dirty_tracked": true,
+   "git_commit": "3c254387ba0db00bc53231ca1c77ffe0f3098840",
+   "model": "sdar",
+   "receipt": "binding_sdar_1797543100.json",
+   "rmsnorm_pin_active": true,
+   "stages": [
+    "m1",
+    "m2",
+    "m3",
+    "m4"
+   ],
+   "status": "start receipt"
+  },
+  {
+   "dirty_tracked": true,
+   "git_commit": "3c254387ba0db00bc53231ca1c77ffe0f3098840",
+   "model": "sdar",
+   "receipt": "binding_sdar_1797544566.json",
+   "rmsnorm_pin_active": true,
+   "stages": [
+    "m4"
+   ],
+   "status": "start receipt"
+  },
+  {
+   "dirty_tracked": true,
+   "git_commit": "3c254387ba0db00bc53231ca1c77ffe0f3098840",
+   "lease_hours_end": 0.5739,
+   "model": "sdar",
+   "receipt": "binding_sdar_1797544667_end.json",
+   "rmsnorm_pin_active": true,
+   "stages": [
+    "m4"
+   ],
+   "status": "complete"
+  }
+ ],
+ "protocol": {
+  "addenda": [
+   "protocol/addendum_001.json",
+   "protocol/addendum_002.json"
+  ],
+  "code_commit": "f3226a9f3",
+  "frozen_at_commit": "3c254387b",
+  "path": "results/gate2m_motivation_ablation_20261217/protocol/gate2m_protocol.json"
+ },
+ "read_only_unchanged": true,
+ "run_code_identity": "GPU stages ran from HEAD 3c254387b plus uncommitted Gate 2M edits (receipt path scrubbing, M3 t-label, DenseObserver name, M2 all-kept controls, release_gpu, DG sampler-observer install); all of them land in the closeout commit",
+ "runtime_pins": {
+  "dg": "vLLM PIECEWISE, FA4_LOCAL_FIX=1, FIX_51994=1, ResidentPagedFA4, enable_thinking=True, frozen fresh-sampler observer",
+  "native_decoding": "unchanged (official proposal / acceptance / re-noising / stopping)",
+  "sdar": "Gate 1.16 flash_attn Triton RMSNorm num_warps determinism pin (every SDAR process)"
+ },
+ "utc": "2026-12-17T23:24:16.736335+00:00",
+ "verdict": "GO"
+}

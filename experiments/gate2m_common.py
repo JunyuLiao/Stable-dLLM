@@ -315,6 +315,20 @@ def _clean(value):
     return value
 
 
+def scrub_paths(value):
+    """Receipt sanitizer: repository paths -> repository-relative, any other host path -> ``<host>/<basename>``."""
+    if isinstance(value, str):
+        out = value.replace(str(REPO) + "/", "")
+        if HOST_PATH_RE.search(out):
+            out = re.sub(r"(/home/|/data/|/root/|/tmp/dllm)[^\s'\",;]*", lambda m: "<host>/" + m.group(0).rstrip("/").rsplit("/", 1)[-1], out)
+        return out
+    if isinstance(value, dict):
+        return {k: scrub_paths(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [scrub_paths(v) for v in value]
+    return value
+
+
 def write_public(path, value, exist_ok=True):
     hits = forbidden_keys_in(value)
     if hits:

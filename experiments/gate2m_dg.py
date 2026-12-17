@@ -43,6 +43,8 @@ MAX_TOKENS = 2048
 DENSE = "dense_piecewise"
 M2_ARMS = ("primal_b64", "em1_b64", "sota:mage@nom95", "sota:sparse_d@nom95", "sota:flashblock_sparsed@nom95",
            "sota:step_dllm@nom95")
+M2_CONTROLS = ("allkept_fa4", "sota:allkept_exact")   # addendum 001: dense-kernel numerics floor (all-kept)
+M2_ALL = M2_ARMS + M2_CONTROLS
 M1_CANVASES = (1, 2, 4, 8)
 M2A_STATES = ((1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (2, 5), (4, 5), (6, 5))     # (canvas, 1-based call)
 M4DG_ARMS = ("allkept_fa4", "geo_full", "ablate_r_inf", "ablate_uniform_em", "ablate_geo_nobos")
@@ -130,11 +132,17 @@ def install_sampler(worker):
     stashes ``(eb_mask, argmax, amax)``). The wrapper observes / records / forces the native sampler state per sample
     step (single-request batches only); the compiled native step itself is untouched."""
     from vllm.model_executor.models import diffusion_gemma as dg
+    from experiments.diffusiongemma_fresh_20261113 import sampler
     observed = dg._compiled_sample_step
-    assert observed.__name__ == "wrapped" and "fresh" in observed.__code__.co_filename, \
-        "frozen sampler observer not installed"
-    receipt = dict(observer="diffusiongemma_fresh_20261113.sampler (inherited install)", no_rng_added=True,
-                   gate2m_wrapper="observe / record / force sampler state; native step unchanged")
+    if observed.__name__ == "wrapped" and "fresh" in observed.__code__.co_filename:
+        receipt = dict(observer="diffusiongemma_fresh_20261113.sampler (inherited install)")
+    else:
+        # the inherited Worker installs the observer only for its cgate arm; install it once here, before any arm,
+        # so every Gate 2M DG arm (dense, sparse, controls, M4-DG) runs the same compiled sampler
+        receipt = dict(sampler.install(worker.rt.after_sampler), observer="diffusiongemma_fresh_20261113.sampler "
+                       "(installed by Gate 2M once per process, before any arm)")
+        observed = dg._compiled_sample_step
+    receipt.update(no_rng_added=True, gate2m_wrapper="observe / record / force sampler state; compiled step unchanged")
 
     def step(*args, **kwargs):
         mode = STEP.get("mode")
@@ -391,7 +399,7 @@ def stage_observe(worker, rows, prep, scorer, stage, out, log):
         def handler(args, kwargs, slot, entry_commit, where, result):
             if entry_commit or STEP["obs"] is None:
                 return
-            st["prev"] = (where, STEP["obs"][0].reshape(-1).detach().cpu())
+            st["prev"] = (where, STEP["obs"][0].reshape(-1).detach().bool().cpu())
 
         def hook(rt, index, q, k, v, n, length):
             canvas, call = rt.canvas, rt.call
@@ -426,7 +434,7 @@ def stage_observe(worker, rows, prep, scorer, stage, out, log):
         torch.cuda.empty_cache()
 
 
-def stage_m2(worker, rows, prep, scorer, out, log, arms=M2_ARMS):
+def stage_m2(worker, rows, prep, scorer, out, log, arms=M2_ALL):
     import torch
     from experiments import gate2m_diag as d
     done_a = {(r["item_key"], r["arm"]) for r in c.load_jsonl(out / "m2a_items.jsonl")}
@@ -552,6 +560,7 @@ def stage_m4dg(worker, rows, prep, scorer, out, log, max_tokens):
             rec, output = request(worker, row, toks, a, max_tokens=max_tokens)
             c.append_public(out / "records.jsonl", public(row, a, rec, scorer(row["id"], output)))
             log(f"m4dg {name} #{row['_idx']} N {rec['N']} T {rec['T']} lease {c.lease_hours():.3f}h")
+            gc.collect()
             torch.cuda.empty_cache()
     c.write_public(out / "item_guard.json", guard)
     return guard
@@ -608,7 +617,7 @@ def cmd_run(args):
                     stage_observe(worker, rows, prep, scorer, st, out, log)
                 elif st == "m2":
                     stage_m2(worker, rows, prep, scorer, out, log,
-                             arms=tuple(args.arms) if args.arms else M2_ARMS)
+                             arms=tuple(args.arms) if args.arms else M2_ALL)
                 else:
                     if not m4dg_allowed:
                         c.write_public(out / "skipped.json", dict(gate="2M", stage="m4dg", skipped=True,
@@ -630,7 +639,7 @@ def cmd_run(args):
             log(status)
         rec["gate_final"] = gate.snapshot()
     rec.update(status=status, finished_utc=c.utc(), lease_hours_end=round(c.lease_hours(), 4))
-    c.write_public(rdir / f"binding_dg_{int(time.time())}.json", rec)
+    c.write_public(rdir / f"binding_dg_{int(time.time())}.json", c.scrub_paths(rec))
     log(f"process dg {status}")
     sys.stdout.flush()
     os._exit(0 if status == "complete" else 4)

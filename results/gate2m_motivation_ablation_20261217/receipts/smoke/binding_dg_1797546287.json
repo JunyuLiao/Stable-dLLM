@@ -1,0 +1,72 @@
+{
+ "branch": "multi-models",
+ "build_seconds": 128.7,
+ "captures_after_build": 31,
+ "cohort": "GW-45K dev15 (exposed; Gate 3 / Study 1d protocol), gw-639 + first 2 other ids",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "ANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "experiments/gate2m_common.py",
+  "experiments/gate2m_dg.py",
+  "experiments/gate2m_report.py",
+  "experiments/gate2m_runner.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "enable_thinking": true,
+ "fa4_binding": {
+  "FA4_LOCAL_FIX": "1",
+  "FIX_51994": "1"
+ },
+ "finished_utc": "2026-12-17T22:24:47.415617+00:00",
+ "gate": "2M",
+ "gate_final": {
+  "capture": 31,
+  "cute": 16,
+  "triton": 40
+ },
+ "git_commit": "3c254387ba0db00bc53231ca1c77ffe0f3098840",
+ "global_layers": [
+  5,
+  11,
+  17,
+  23,
+  29
+ ],
+ "lease_hours_end": 1.024,
+ "lease_hours_start": 0.9507,
+ "m4dg_allowed": true,
+ "m4dg_guard": {
+  "rule": "item-boundary stop at lease >= 3.15 h",
+  "stopped_at": null
+ },
+ "m4dg_rule": "M4-DG only if lease < 2.4 h at process start (after SDAR + LLaDA M4); item-boundary stop at >= 3.15 h",
+ "max_tokens": 2048,
+ "mode": "PIECEWISE",
+ "model": "dg",
+ "read_only": true,
+ "resident": "ResidentPagedFA4",
+ "sampler_observer": {
+  "acceptance": "native eb_mask returned directly",
+  "gate2m_wrapper": "observe / record / force sampler state; compiled step unchanged",
+  "no_rng_added": true,
+  "observed_ast_sha256": "52878ff5e92f011e2f0465630c6b81177e8933a016cdfec786713810ade8f605",
+  "observer": "diffusiongemma_fresh_20261113.sampler (installed by Gate 2M once per process, before any arm)",
+  "original_source_sha256": "a623a3b30db3f0e70cb798d62cba7e6a4333861a7ad38931765e7c4d1045706d",
+  "probability": "native temperature-scaled, top-k/top-p filtered, softcapped model logits distribution",
+  "stripped_return_ast_identical": true
+ },
+ "smoke": true,
+ "stages": [
+  "m1",
+  "m2",
+  "m3",
+  "m4dg"
+ ],
+ "started_utc": "2026-12-17T22:20:33.307404+00:00",
+ "status": "complete"
+}

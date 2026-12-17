@@ -1,0 +1,9 @@
+model,benchmark,dense_N_over_C,f_dense_1call,SparseD_f_dense,MAGE_f_dense,StepDLLM_f_dense,geo_f_dense,sota_f_source,dense_arm,scope,source_csv
+sdar,ruler32k,10.0088,0.0999116,0.0991362,0.092511,0.204553,0,measured,native_dense,all layers,results/gate2s1_paper_sota_e2e_20261215/final_report/attempt001/ruler32k_sdar_full28.csv
+sdar,longbench_v2,3.82166,0.261667,0.273703,0.181818,0.260238,0,measured,native_dense,all layers,results/gate2s1_paper_sota_e2e_20261215/final_report/attempt001/longbenchv2_sdar_fair.csv
+llada,ruler32k,4.17427,0.239563,0.23692,0.232023,0.275928,0,measured,native_dense,all layers,results/gate2s1_paper_sota_e2e_20261215/final_report/attempt001/ruler32k_llada_full28.csv
+llada,ruler128k,4.38462,0.22807,0.232877,0.224528,0.258065,0,measured,native_dense,all layers,results/gate2s1_paper_sota_e2e_20261215/final_report/attempt001/ruler128k_llada_full28.csv
+llada,longbench_v2,8.44981,0.118346,0.133556,0.124741,0.219109,0,measured,native_dense,all layers,results/gate2s1_paper_sota_e2e_20261215/final_report/attempt001/longbenchv2_llada_strat100_fair.csv
+dg,ruler32k,2.43462,0.410742,0.390977,0.405616,0.36828,0,measured,dense_full_fix51994,5 GLOBAL layers,results/gate2s2_dg_fair_sota_20261216/final_report/attempt001/dg_ruler32k_full22.csv
+dg,ruler128k,3.01538,0.331633,0.316302,0.320197,0.258481,0,measured,dense_full_fix51994,5 GLOBAL layers,results/gate2s2_dg_fair_sota_20261216/final_report/attempt001/dg_ruler128k_full22.csv
+dg,gw90k_bfs,20.6375,0.0484554,0.0484554,0.0484554,0.145366,0,projected,dense_full_fix51994,5 GLOBAL layers,results/gate2s2_dg_fair_sota_20261216/final_report/attempt001/dg_gw90k_bfs_live_e2e.csv
