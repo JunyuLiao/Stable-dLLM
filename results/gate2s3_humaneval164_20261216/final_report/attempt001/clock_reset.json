@@ -1,0 +1,21 @@
+{
+  "after": {
+    "clocks_max_sm_mhz": 1980,
+    "clocks_sm_mhz": 1980
+  },
+  "before": {
+    "clocks_max_sm_mhz": 1980,
+    "clocks_sm_mhz": 1980
+  },
+  "clock_reset_ok": true,
+  "clocks_locked_in_this_gate": false,
+  "command": "nvidia-smi -i <uuid> -rgc",
+  "gate": "2S-3",
+  "lease_hours": 7.5079,
+  "note": "no clock lock was applied in Gate 2S-3 (instrumented accuracy pass only); -rgc issued anyway",
+  "output": [
+    "All done."
+  ],
+  "returncode": 0,
+  "utc": "2026-12-17T05:44:47.222868+00:00"
+}

@@ -1,0 +1,154 @@
+{
+  "branch": "multi-models",
+  "criteria": {
+    "C1": {
+      "clock_reset": true,
+      "dg_dense_piecewise_eq_full_164": true,
+      "dg_fa4_flags_all": true,
+      "frozen_files_zero_diff": true,
+      "item0_parity_bit_exact": true,
+      "release_under_hard_cap": true,
+      "release_verified": true,
+      "sdar_rmsnorm_pin_all": true,
+      "sealed_reserves_untouched": true,
+      "zero_inhouse_retries": true,
+      "zero_nonfinite": true
+    },
+    "C2": {
+      "complete": {
+        "dg": true,
+        "llada": true,
+        "sdar": true
+      },
+      "officially_scored": true
+    },
+    "C3": {
+      "no_missing_contrasts": true,
+      "tables_finite": true
+    },
+    "C4": {
+      "dg_band_pct": [
+        93.0,
+        97.0
+      ],
+      "dg_dense_full_pass_at_1": 94.51219512195122,
+      "dg_geo50_pass_at_1": 95.73170731707317,
+      "dg_in_band": true,
+      "prefix_rescore_parity_100": {
+        "llada": true,
+        "sdar": true
+      },
+      "token_digest_identity": {
+        "dg": true,
+        "llada": true,
+        "sdar": true
+      }
+    },
+    "C5": {
+      "commit": "clean local commit on multi-models after this report (no git push)",
+      "privacy_zero_findings": true,
+      "private_dirs_0700": true
+    }
+  },
+  "dirty_tracked": true,
+  "gate": "2S-3",
+  "git_commit": "1d656ab9792c3b9ad4f55dcd261120ed1be4660a",
+  "integrity": {
+    "dg_dense_piecewise_eq_full": {
+      "all": true,
+      "items": 164,
+      "of": 164
+    },
+    "dg_fa4_flags_all": true,
+    "dg_inhouse_allocation_retries": 0,
+    "dg_process_receipts": [
+      {
+        "arms": 1,
+        "build_captures": 1,
+        "gate_final": {
+          "capture": 1,
+          "cute": 12,
+          "triton": 25
+        },
+        "lease_hours": [
+          6.1176,
+          6.2039
+        ],
+        "mode": "FULL",
+        "status": "complete",
+        "tag": "stage3a_full"
+      },
+      {
+        "arms": 16,
+        "build_captures": 31,
+        "gate_final": {
+          "capture": 31,
+          "cute": 16,
+          "triton": 85
+        },
+        "lease_hours": [
+          6.2068,
+          7.5063
+        ],
+        "mode": "PIECEWISE",
+        "status": "complete",
+        "tag": "stage3b_piecewise"
+      }
+    ],
+    "dg_sota_emulation_allocation_retries": 0,
+    "gate2s1_sdar_prefix_rmsnorm_pin_active": true,
+    "nonfinite_layer_calls": {
+      "dg": 0,
+      "llada": 0,
+      "sdar": 0
+    },
+    "parity_in_process": {
+      "llada": {
+        "arms": {
+          "geo:2:disc=fast@50": true,
+          "native_dense": true,
+          "sota:allkept_exact": true
+        },
+        "passed": true
+      },
+      "sdar": {
+        "arms": {
+          "geo:2:disc=fast@50": true,
+          "native_dense": true,
+          "sota:allkept_exact": true
+        },
+        "passed": true
+      }
+    },
+    "parity_stage0c": {
+      "llada": {
+        "arms": {
+          "geo:2:disc=fast@50": true,
+          "native_dense": true,
+          "sota:allkept_exact": true
+        },
+        "passed": true
+      },
+      "sdar": {
+        "arms": {
+          "geo:2:disc=fast@50": true,
+          "native_dense": true,
+          "sota:allkept_exact": true
+        },
+        "passed": true
+      }
+    },
+    "sdar_rmsnorm_pin_active_all": true,
+    "sdar_rmsnorm_pin_receipts": 19
+  },
+  "label": "previously_examined_short_context_stress_test (HumanEval n = 164 was run in Gates 0-2S-1; L < L*, below the serving dense-fallback crossover, where production serving falls back to dense FA4)",
+  "mechanical": "GO",
+  "utc": "2026-12-17T05:51:31.143714+00:00",
+  "verdict": {
+    "C1": "PASS",
+    "C2": "PASS",
+    "C3": "PASS",
+    "C4": "PASS",
+    "C5": "PASS"
+  }
+}

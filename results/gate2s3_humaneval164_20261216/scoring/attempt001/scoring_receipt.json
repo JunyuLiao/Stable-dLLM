@@ -1,0 +1,704 @@
+{
+  "branch": "multi-models",
+  "dirty_tracked": true,
+  "gate": "2S-3",
+  "git_commit": "1d656ab9792c3b9ad4f55dcd261120ed1be4660a",
+  "label": "previously_examined_short_context_stress_test",
+  "models": {
+    "dg": {
+      "arms": {
+        "allkept_fa4": {
+          "extraction": {
+            "parsed": 159,
+            "syntax_error": 5
+          },
+          "n": 164,
+          "parse_failures": 5,
+          "pass_at_1": 94.51219512195122,
+          "passed": 155,
+          "stubs": 0
+        },
+        "dense_full_fix51994": {
+          "extraction": {
+            "parsed": 159,
+            "syntax_error": 5
+          },
+          "n": 164,
+          "parse_failures": 5,
+          "pass_at_1": 94.51219512195122,
+          "passed": 155,
+          "stubs": 0
+        },
+        "dense_piecewise": {
+          "extraction": {
+            "parsed": 159,
+            "syntax_error": 5
+          },
+          "n": 164,
+          "parse_failures": 5,
+          "pass_at_1": 94.51219512195122,
+          "passed": 155,
+          "stubs": 0
+        },
+        "em:1@50": {
+          "extraction": {
+            "no_final_response": 1,
+            "parsed": 159,
+            "syntax_error": 4
+          },
+          "n": 164,
+          "parse_failures": 5,
+          "pass_at_1": 94.51219512195122,
+          "passed": 155,
+          "stubs": 0
+        },
+        "em:2@50": {
+          "extraction": {
+            "parsed": 159,
+            "syntax_error": 5
+          },
+          "n": 164,
+          "parse_failures": 5,
+          "pass_at_1": 94.51219512195122,
+          "passed": 155,
+          "stubs": 0
+        },
+        "geo:2:disc=fast@35": {
+          "extraction": {
+            "parsed": 164
+          },
+          "n": 164,
+          "parse_failures": 0,
+          "pass_at_1": 98.17073170731707,
+          "passed": 161,
+          "stubs": 0
+        },
+        "geo:2:disc=fast@50": {
+          "extraction": {
+            "parsed": 160,
+            "syntax_error": 4
+          },
+          "n": 164,
+          "parse_failures": 4,
+          "pass_at_1": 95.73170731707317,
+          "passed": 157,
+          "stubs": 0
+        },
+        "sota:allkept_exact": {
+          "extraction": {
+            "parsed": 158,
+            "syntax_error": 6
+          },
+          "n": 164,
+          "parse_failures": 6,
+          "pass_at_1": 95.73170731707317,
+          "passed": 157,
+          "stubs": 0
+        },
+        "sota:blasst@paper_cal50": {
+          "extraction": {
+            "parsed": 161,
+            "syntax_error": 3
+          },
+          "n": 164,
+          "parse_failures": 3,
+          "pass_at_1": 98.17073170731707,
+          "passed": 161,
+          "stubs": 0
+        },
+        "sota:flashblock@tau2": {
+          "extraction": {
+            "no_final_response": 1,
+            "parsed": 161,
+            "syntax_error": 2
+          },
+          "n": 164,
+          "parse_failures": 3,
+          "pass_at_1": 97.5609756097561,
+          "passed": 160,
+          "stubs": 0
+        },
+        "sota:flashblock_sparsed@paper_short": {
+          "extraction": {
+            "no_final_response": 1,
+            "parsed": 160,
+            "syntax_error": 3
+          },
+          "n": 164,
+          "parse_failures": 4,
+          "pass_at_1": 96.34146341463415,
+          "passed": 158,
+          "stubs": 0
+        },
+        "sota:mage@nom50_d5": {
+          "extraction": {
+            "parsed": 163,
+            "syntax_error": 1
+          },
+          "n": 164,
+          "parse_failures": 1,
+          "pass_at_1": 97.5609756097561,
+          "passed": 160,
+          "stubs": 0
+        },
+        "sota:mage@paper_k512_d5": {
+          "extraction": {
+            "no_final_response": 2,
+            "parsed": 159,
+            "syntax_error": 3
+          },
+          "n": 164,
+          "parse_failures": 5,
+          "pass_at_1": 96.34146341463415,
+          "passed": 158,
+          "stubs": 0
+        },
+        "sota:risa@nom50": {
+          "extraction": {
+            "parsed": 157,
+            "syntax_error": 7
+          },
+          "n": 164,
+          "parse_failures": 7,
+          "pass_at_1": 94.51219512195122,
+          "passed": 155,
+          "stubs": 0
+        },
+        "sota:risa@paper_def": {
+          "extraction": {
+            "parsed": 158,
+            "syntax_error": 6
+          },
+          "n": 164,
+          "parse_failures": 6,
+          "pass_at_1": 95.73170731707317,
+          "passed": 157,
+          "stubs": 0
+        },
+        "sota:sparse_d@paper_short": {
+          "extraction": {
+            "no_final_response": 1,
+            "parsed": 161,
+            "syntax_error": 2
+          },
+          "n": 164,
+          "parse_failures": 3,
+          "pass_at_1": 98.17073170731707,
+          "passed": 161,
+          "stubs": 0
+        },
+        "sota:step_dllm@paper_short": {
+          "extraction": {
+            "parsed": 162,
+            "syntax_error": 2
+          },
+          "n": 164,
+          "parse_failures": 2,
+          "pass_at_1": 97.5609756097561,
+          "passed": 160,
+          "stubs": 0
+        }
+      },
+      "scorer": "gate1_diffusiongemma_cell.humaneval_scores (skip_special_tokens=False decode; AutoTokenizer == independent tokenizers.Tokenizer asserted per item; gate0_attempt004_report.humaneval_score -> scripts/v27_humaneval bwrap sandbox)",
+      "token_digest_mismatches": 0
+    },
+    "llada": {
+      "arms": {
+        "allkept_fa4": {
+          "extraction": {
+            "parsed": 162,
+            "syntax_error": 2
+          },
+          "n": 164,
+          "pass_at_1": 84.14634146341463,
+          "passed": 138,
+          "stubs": 0
+        },
+        "em:1@50": {
+          "extraction": {
+            "missing_entry_point": 2,
+            "parsed": 146,
+            "syntax_error": 16
+          },
+          "n": 164,
+          "pass_at_1": 67.6829268292683,
+          "passed": 111,
+          "stubs": 0
+        },
+        "em:2@50": {
+          "extraction": {
+            "parsed": 162,
+            "syntax_error": 2
+          },
+          "n": 164,
+          "pass_at_1": 80.48780487804878,
+          "passed": 132,
+          "stubs": 0
+        },
+        "geo:2:disc=fast@35": {
+          "extraction": {
+            "parsed": 160,
+            "syntax_error": 4
+          },
+          "n": 164,
+          "pass_at_1": 79.8780487804878,
+          "passed": 131,
+          "stubs": 0
+        },
+        "geo:2:disc=fast@50": {
+          "extraction": {
+            "parsed": 162,
+            "syntax_error": 2
+          },
+          "n": 164,
+          "pass_at_1": 81.70731707317073,
+          "passed": 134,
+          "stubs": 0
+        },
+        "native_dense": {
+          "extraction": {
+            "parsed": 160,
+            "syntax_error": 4
+          },
+          "n": 164,
+          "pass_at_1": 81.70731707317073,
+          "passed": 134,
+          "stubs": 0
+        },
+        "sota:allkept_exact": {
+          "extraction": {
+            "parsed": 162,
+            "syntax_error": 2
+          },
+          "n": 164,
+          "pass_at_1": 83.53658536585365,
+          "passed": 137,
+          "stubs": 0
+        },
+        "sota:blasst@paper_cal50": {
+          "extraction": {
+            "parsed": 161,
+            "syntax_error": 3
+          },
+          "n": 164,
+          "pass_at_1": 78.04878048780488,
+          "passed": 128,
+          "stubs": 0
+        },
+        "sota:flashblock@tau2": {
+          "extraction": {
+            "parsed": 156,
+            "syntax_error": 8
+          },
+          "n": 164,
+          "pass_at_1": 79.8780487804878,
+          "passed": 131,
+          "stubs": 0
+        },
+        "sota:flashblock_sparsed@paper_short": {
+          "extraction": {
+            "parsed": 156,
+            "syntax_error": 8
+          },
+          "n": 164,
+          "pass_at_1": 76.21951219512195,
+          "passed": 125,
+          "stubs": 0
+        },
+        "sota:mage@nom50_d2": {
+          "extraction": {
+            "parsed": 162,
+            "syntax_error": 2
+          },
+          "n": 164,
+          "pass_at_1": 80.48780487804878,
+          "passed": 132,
+          "stubs": 0
+        },
+        "sota:mage@paper_k512_d2": {
+          "extraction": {
+            "parsed": 162,
+            "syntax_error": 2
+          },
+          "n": 164,
+          "pass_at_1": 82.3170731707317,
+          "passed": 135,
+          "stubs": 0
+        },
+        "sota:risa@nom50": {
+          "extraction": {
+            "parsed": 162,
+            "syntax_error": 2
+          },
+          "n": 164,
+          "pass_at_1": 81.70731707317073,
+          "passed": 134,
+          "stubs": 0
+        },
+        "sota:risa@paper_def": {
+          "extraction": {
+            "parsed": 162,
+            "syntax_error": 2
+          },
+          "n": 164,
+          "pass_at_1": 82.3170731707317,
+          "passed": 135,
+          "stubs": 0
+        },
+        "sota:sparse_d@paper_short": {
+          "extraction": {
+            "parsed": 162,
+            "syntax_error": 2
+          },
+          "n": 164,
+          "pass_at_1": 83.53658536585365,
+          "passed": 137,
+          "stubs": 0
+        },
+        "sota:step_dllm@paper_short": {
+          "extraction": {
+            "missing_entry_point": 1,
+            "parsed": 159,
+            "syntax_error": 4
+          },
+          "n": 164,
+          "pass_at_1": 76.82926829268293,
+          "passed": 126,
+          "stubs": 0
+        }
+      },
+      "prefix_parity": {
+        "allkept_fa4": {
+          "agree": 62,
+          "mismatched_idx": [],
+          "prefix_items": 62
+        },
+        "em:1@50": {
+          "agree": 62,
+          "mismatched_idx": [],
+          "prefix_items": 62
+        },
+        "em:2@50": {
+          "agree": 62,
+          "mismatched_idx": [],
+          "prefix_items": 62
+        },
+        "geo:2:disc=fast@35": {
+          "agree": 62,
+          "mismatched_idx": [],
+          "prefix_items": 62
+        },
+        "geo:2:disc=fast@50": {
+          "agree": 62,
+          "mismatched_idx": [],
+          "prefix_items": 62
+        },
+        "native_dense": {
+          "agree": 62,
+          "mismatched_idx": [],
+          "prefix_items": 62
+        },
+        "sota:allkept_exact": {
+          "agree": 62,
+          "mismatched_idx": [],
+          "prefix_items": 62
+        },
+        "sota:blasst@paper_cal50": {
+          "agree": 62,
+          "mismatched_idx": [],
+          "prefix_items": 62
+        },
+        "sota:flashblock@tau2": {
+          "agree": 62,
+          "mismatched_idx": [],
+          "prefix_items": 62
+        },
+        "sota:flashblock_sparsed@paper_short": {
+          "agree": 62,
+          "mismatched_idx": [],
+          "prefix_items": 62
+        },
+        "sota:mage@nom50_d2": {
+          "agree": 62,
+          "mismatched_idx": [],
+          "prefix_items": 62
+        },
+        "sota:mage@paper_k512_d2": {
+          "agree": 62,
+          "mismatched_idx": [],
+          "prefix_items": 62
+        },
+        "sota:risa@nom50": {
+          "agree": 62,
+          "mismatched_idx": [],
+          "prefix_items": 62
+        },
+        "sota:risa@paper_def": {
+          "agree": 62,
+          "mismatched_idx": [],
+          "prefix_items": 62
+        },
+        "sota:sparse_d@paper_short": {
+          "agree": 62,
+          "mismatched_idx": [],
+          "prefix_items": 62
+        },
+        "sota:step_dllm@paper_short": {
+          "agree": 62,
+          "mismatched_idx": [],
+          "prefix_items": 62
+        }
+      },
+      "prefix_parity_all": true,
+      "scorer": "gate0_llada_suite_runner.score_humaneval (scripts/v27_humaneval bwrap sandbox; Gate 2S-1 scorer)",
+      "token_digest_mismatches": 0
+    },
+    "sdar": {
+      "arms": {
+        "allkept_fa4": {
+          "extraction": {
+            "parsed": 163,
+            "syntax_error": 1
+          },
+          "n": 164,
+          "pass_at_1": 71.34146341463415,
+          "passed": 117,
+          "stubs": 0
+        },
+        "em:1@50": {
+          "extraction": {
+            "parsed": 152,
+            "syntax_error": 12
+          },
+          "n": 164,
+          "pass_at_1": 56.09756097560975,
+          "passed": 92,
+          "stubs": 0
+        },
+        "em:2@50": {
+          "extraction": {
+            "parsed": 163,
+            "syntax_error": 1
+          },
+          "n": 164,
+          "pass_at_1": 70.73170731707317,
+          "passed": 116,
+          "stubs": 0
+        },
+        "geo:2:disc=fast@35": {
+          "extraction": {
+            "parsed": 161,
+            "syntax_error": 3
+          },
+          "n": 164,
+          "pass_at_1": 71.34146341463415,
+          "passed": 117,
+          "stubs": 0
+        },
+        "geo:2:disc=fast@50": {
+          "extraction": {
+            "parsed": 160,
+            "syntax_error": 4
+          },
+          "n": 164,
+          "pass_at_1": 61.58536585365854,
+          "passed": 101,
+          "stubs": 0
+        },
+        "native_dense": {
+          "extraction": {
+            "parsed": 163,
+            "syntax_error": 1
+          },
+          "n": 164,
+          "pass_at_1": 71.34146341463415,
+          "passed": 117,
+          "stubs": 0
+        },
+        "sota:allkept_exact": {
+          "extraction": {
+            "parsed": 164
+          },
+          "n": 164,
+          "pass_at_1": 74.39024390243902,
+          "passed": 122,
+          "stubs": 0
+        },
+        "sota:blasst@paper_cal50": {
+          "extraction": {
+            "parsed": 163,
+            "syntax_error": 1
+          },
+          "n": 164,
+          "pass_at_1": 73.78048780487805,
+          "passed": 121,
+          "stubs": 0
+        },
+        "sota:flashblock@tau2": {
+          "extraction": {
+            "parsed": 126,
+            "syntax_error": 38
+          },
+          "n": 164,
+          "pass_at_1": 39.02439024390244,
+          "passed": 64,
+          "stubs": 0
+        },
+        "sota:flashblock_sparsed@paper_short": {
+          "extraction": {
+            "parsed": 163,
+            "syntax_error": 1
+          },
+          "n": 164,
+          "pass_at_1": 68.29268292682927,
+          "passed": 112,
+          "stubs": 0
+        },
+        "sota:mage@nom50_d2": {
+          "extraction": {
+            "parsed": 162,
+            "syntax_error": 2
+          },
+          "n": 164,
+          "pass_at_1": 73.17073170731707,
+          "passed": 120,
+          "stubs": 0
+        },
+        "sota:mage@paper_k512_d2": {
+          "extraction": {
+            "parsed": 164
+          },
+          "n": 164,
+          "pass_at_1": 74.39024390243902,
+          "passed": 122,
+          "stubs": 0
+        },
+        "sota:risa@nom50": {
+          "extraction": {
+            "parsed": 164
+          },
+          "n": 164,
+          "pass_at_1": 74.39024390243902,
+          "passed": 122,
+          "stubs": 0
+        },
+        "sota:risa@paper_def": {
+          "extraction": {
+            "parsed": 164
+          },
+          "n": 164,
+          "pass_at_1": 74.39024390243902,
+          "passed": 122,
+          "stubs": 0
+        },
+        "sota:sparse_d@paper_short": {
+          "extraction": {
+            "parsed": 163,
+            "syntax_error": 1
+          },
+          "n": 164,
+          "pass_at_1": 70.1219512195122,
+          "passed": 115,
+          "stubs": 0
+        },
+        "sota:step_dllm@paper_short": {
+          "extraction": {
+            "parsed": 164
+          },
+          "n": 164,
+          "pass_at_1": 76.82926829268293,
+          "passed": 126,
+          "stubs": 0
+        }
+      },
+      "prefix_parity": {
+        "allkept_fa4": {
+          "agree": 45,
+          "mismatched_idx": [],
+          "prefix_items": 45
+        },
+        "em:1@50": {
+          "agree": 45,
+          "mismatched_idx": [],
+          "prefix_items": 45
+        },
+        "em:2@50": {
+          "agree": 45,
+          "mismatched_idx": [],
+          "prefix_items": 45
+        },
+        "geo:2:disc=fast@35": {
+          "agree": 45,
+          "mismatched_idx": [],
+          "prefix_items": 45
+        },
+        "geo:2:disc=fast@50": {
+          "agree": 45,
+          "mismatched_idx": [],
+          "prefix_items": 45
+        },
+        "native_dense": {
+          "agree": 45,
+          "mismatched_idx": [],
+          "prefix_items": 45
+        },
+        "sota:allkept_exact": {
+          "agree": 45,
+          "mismatched_idx": [],
+          "prefix_items": 45
+        },
+        "sota:blasst@paper_cal50": {
+          "agree": 45,
+          "mismatched_idx": [],
+          "prefix_items": 45
+        },
+        "sota:flashblock@tau2": {
+          "agree": 45,
+          "mismatched_idx": [],
+          "prefix_items": 45
+        },
+        "sota:flashblock_sparsed@paper_short": {
+          "agree": 45,
+          "mismatched_idx": [],
+          "prefix_items": 45
+        },
+        "sota:mage@nom50_d2": {
+          "agree": 45,
+          "mismatched_idx": [],
+          "prefix_items": 45
+        },
+        "sota:mage@paper_k512_d2": {
+          "agree": 45,
+          "mismatched_idx": [],
+          "prefix_items": 45
+        },
+        "sota:risa@nom50": {
+          "agree": 45,
+          "mismatched_idx": [],
+          "prefix_items": 45
+        },
+        "sota:risa@paper_def": {
+          "agree": 45,
+          "mismatched_idx": [],
+          "prefix_items": 45
+        },
+        "sota:sparse_d@paper_short": {
+          "agree": 45,
+          "mismatched_idx": [],
+          "prefix_items": 45
+        },
+        "sota:step_dllm@paper_short": {
+          "agree": 45,
+          "mismatched_idx": [],
+          "prefix_items": 45
+        }
+      },
+      "prefix_parity_all": true,
+      "scorer": "gate0_llada_suite_runner.score_humaneval (scripts/v27_humaneval bwrap sandbox; Gate 2S-1 scorer)",
+      "token_digest_mismatches": 0
+    }
+  },
+  "sandbox_preflight": "passed",
+  "stage": "4_score",
+  "utc": "2026-12-17T05:47:31.603891+00:00"
+}

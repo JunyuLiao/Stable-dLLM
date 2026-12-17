@@ -1,0 +1,142 @@
+{
+  "arms": {
+    "allkept_fa4": {
+      "duplicates": 0,
+      "gate2s1": 45,
+      "gate2s3": 119,
+      "keys_match_manifest": true,
+      "merged": 164,
+      "missing": 0
+    },
+    "em:1@50": {
+      "duplicates": 0,
+      "gate2s1": 45,
+      "gate2s3": 119,
+      "keys_match_manifest": true,
+      "merged": 164,
+      "missing": 0
+    },
+    "em:2@50": {
+      "duplicates": 0,
+      "gate2s1": 45,
+      "gate2s3": 119,
+      "keys_match_manifest": true,
+      "merged": 164,
+      "missing": 0
+    },
+    "geo:2:disc=fast@35": {
+      "duplicates": 0,
+      "gate2s1": 45,
+      "gate2s3": 119,
+      "keys_match_manifest": true,
+      "merged": 164,
+      "missing": 0
+    },
+    "geo:2:disc=fast@50": {
+      "duplicates": 0,
+      "gate2s1": 45,
+      "gate2s3": 119,
+      "keys_match_manifest": true,
+      "merged": 164,
+      "missing": 0
+    },
+    "native_dense": {
+      "duplicates": 0,
+      "gate2s1": 45,
+      "gate2s3": 119,
+      "keys_match_manifest": true,
+      "merged": 164,
+      "missing": 0
+    },
+    "sota:allkept_exact": {
+      "duplicates": 0,
+      "gate2s1": 45,
+      "gate2s3": 119,
+      "keys_match_manifest": true,
+      "merged": 164,
+      "missing": 0
+    },
+    "sota:blasst@paper_cal50": {
+      "duplicates": 0,
+      "gate2s1": 45,
+      "gate2s3": 119,
+      "keys_match_manifest": true,
+      "merged": 164,
+      "missing": 0
+    },
+    "sota:flashblock@tau2": {
+      "duplicates": 0,
+      "gate2s1": 45,
+      "gate2s3": 119,
+      "keys_match_manifest": true,
+      "merged": 164,
+      "missing": 0
+    },
+    "sota:flashblock_sparsed@paper_short": {
+      "duplicates": 0,
+      "gate2s1": 45,
+      "gate2s3": 119,
+      "keys_match_manifest": true,
+      "merged": 164,
+      "missing": 0
+    },
+    "sota:mage@nom50_d2": {
+      "duplicates": 0,
+      "gate2s1": 45,
+      "gate2s3": 119,
+      "keys_match_manifest": true,
+      "merged": 164,
+      "missing": 0
+    },
+    "sota:mage@paper_k512_d2": {
+      "duplicates": 0,
+      "gate2s1": 45,
+      "gate2s3": 119,
+      "keys_match_manifest": true,
+      "merged": 164,
+      "missing": 0
+    },
+    "sota:risa@nom50": {
+      "duplicates": 0,
+      "gate2s1": 45,
+      "gate2s3": 119,
+      "keys_match_manifest": true,
+      "merged": 164,
+      "missing": 0
+    },
+    "sota:risa@paper_def": {
+      "duplicates": 0,
+      "gate2s1": 45,
+      "gate2s3": 119,
+      "keys_match_manifest": true,
+      "merged": 164,
+      "missing": 0
+    },
+    "sota:sparse_d@paper_short": {
+      "duplicates": 0,
+      "gate2s1": 45,
+      "gate2s3": 119,
+      "keys_match_manifest": true,
+      "merged": 164,
+      "missing": 0
+    },
+    "sota:step_dllm@paper_short": {
+      "duplicates": 0,
+      "gate2s1": 45,
+      "gate2s3": 119,
+      "keys_match_manifest": true,
+      "merged": 164,
+      "missing": 0
+    }
+  },
+  "branch": "multi-models",
+  "complete": true,
+  "dirty_tracked": true,
+  "gate": "2S-3",
+  "git_commit": "1d656ab9792c3b9ad4f55dcd261120ed1be4660a",
+  "model": "sdar",
+  "prefix": 45,
+  "rule": "Gate 2S-1 records 0..prefix-1 (read-only) + Gate 2S-3 records prefix..163; key = sha256('gate2s1:' + id)[:16]; order = the cohort manifest order",
+  "stage": "merge",
+  "utc": "2026-12-17T02:05:08.190788+00:00"
+}

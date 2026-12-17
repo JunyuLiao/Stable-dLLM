@@ -1,0 +1,67 @@
+{
+  "branch": "multi-models",
+  "build": {
+    "captures_after_build": 1,
+    "seconds": 136.2
+  },
+  "cases": [
+    {
+      "C": 5,
+      "N": 36,
+      "S_seconds": 3.222761604934931,
+      "T": 898,
+      "W_seconds": 3.3609708161093295,
+      "allocation_retries": 0,
+      "arm": "dense_full_fix51994",
+      "captures_inside": 0,
+      "compiles_inside": 0,
+      "dense_equivalent": true,
+      "effkv_per_call": 1.0,
+      "finish_reason": "stop",
+      "kept_over_eligible": 1.0,
+      "nonfinite_layer_calls": 0,
+      "ok": true,
+      "output_sha256": "07074f8d02ba0c14d3fab770cd1fce4dc97b4c61f4676fd17e7f77b482bfb807",
+      "peak_allocated_gb": 55.885157108306885,
+      "prompt_tokens": 130,
+      "refresh_opt_tiles": 0,
+      "seconds": 3.36,
+      "sota_emulation_allocation_retries": null
+    }
+  ],
+  "checks": {
+    "all_ok": true,
+    "dense_layers5_verified": true,
+    "fa4_local_fix": true,
+    "zero_nonfinite": true,
+    "zero_retries": true
+  },
+  "dirty_tracked": true,
+  "fa4_binding": {
+    "FA4_LOCAL_FIX": "1",
+    "FIX_51994": "1",
+    "flash_fwd_sm90_inside_local_fix": true
+  },
+  "finished_utc": "2026-12-16T22:21:44.951368+00:00",
+  "gate": "2S-3",
+  "gate_final": {
+    "capture": 1,
+    "cute": 12,
+    "triton": 25
+  },
+  "git_commit": "1d656ab9792c3b9ad4f55dcd261120ed1be4660a",
+  "item_index": 0,
+  "item_key": "086269638ea29575",
+  "label": "previously examined HumanEval item 0; output digests only (not scored)",
+  "lease_hours_end": 0.1239,
+  "lease_hours_start": 0.0852,
+  "max_tokens": 8192,
+  "mode": "FULL",
+  "passed": true,
+  "prompt_tokens": 130,
+  "rng_seed": 1033982323,
+  "seconds": 139.6,
+  "seed_context": "humaneval",
+  "stage": "0C_dg_smoke",
+  "started_utc": "2026-12-16T22:19:25.388529+00:00"
+}

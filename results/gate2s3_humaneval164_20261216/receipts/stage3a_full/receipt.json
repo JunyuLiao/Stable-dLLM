@@ -1,0 +1,87 @@
+{
+  "arm_specs": {
+    "dense_full_fix51994": {
+      "consumer": "native vLLM FA4 (FULL), FA4_LOCAL_FIX=1, FIX_51994=1",
+      "effkv_class": "control",
+      "kind": "dense",
+      "mode": "FULL",
+      "name": "dense_full_fix51994",
+      "setting": "control"
+    }
+  },
+  "arms": [
+    "dense_full_fix51994"
+  ],
+  "branch": "multi-models",
+  "build": {
+    "captures_after_build": 1,
+    "receipt": {
+      "cache_gate_weights": false,
+      "global_layers": [
+        5,
+        11,
+        17,
+        23,
+        29
+      ],
+      "gpu_uuid": "GPU-1ef41b0c-39fa-fea6-ec30-392d06c5e0ee",
+      "graph_captures_after_build": 1,
+      "init_original_sha256": "26020027aae7cda8665f486632d99235204f6506e7d86cf260e834a60b53f8bb",
+      "local_dense": true,
+      "mask_fix": "persistent int32 causal buffer; native in-place update",
+      "native_model_sha256": "748157602927082f5fd95f96bec5ac43b55d1e34a42094f0ab5e5ddc6acb0146",
+      "page_native_refresh": false,
+      "sampler_observer": {
+        "enabled": false,
+        "native_sampler_unchanged": true
+      },
+      "sparse_kv_reduction": "native_global_splits_dynamic_bidirectional"
+    },
+    "seconds": 133.6
+  },
+  "dirty_tracked": true,
+  "fa4_binding": {
+    "FA4_LOCAL_FIX": "1",
+    "FIX_51994": "1",
+    "flash_fwd_sm90_inside_local_fix": true
+  },
+  "finished_utc": "2026-12-17T04:26:32.638241+00:00",
+  "gate": "2S-3",
+  "gate_after_build": {
+    "capture": 1,
+    "cute": 12,
+    "triton": 25
+  },
+  "gate_final": {
+    "capture": 1,
+    "cute": 12,
+    "triton": 25
+  },
+  "git_commit": "1d656ab9792c3b9ad4f55dcd261120ed1be4660a",
+  "items": 164,
+  "job_info": {
+    "complete": {
+      "dense_full_fix51994": 164
+    },
+    "finished_utc": "2026-12-17T04:26:32.638036+00:00",
+    "guard_stop": null,
+    "lease_hours_end": 6.2039,
+    "lease_hours_start": 6.1546,
+    "planned": 164,
+    "requests": 164,
+    "skipped_done": 0,
+    "started_utc": "2026-12-17T04:23:35.454457+00:00"
+  },
+  "lease_hours_end": 6.2039,
+  "lease_hours_start": 6.1176,
+  "mode": "FULL",
+  "protocol_sha256": "c1104e949a14d7b50794f58d22b6533a36fd55364006b4a960015f393392aafd",
+  "read_only": true,
+  "seconds": 310.7,
+  "seed_context": "humaneval",
+  "sota_routes": [],
+  "stage": "3_dg",
+  "started_utc": "2026-12-17T04:21:21.967349+00:00",
+  "status": "complete",
+  "tag": "stage3a_full"
+}

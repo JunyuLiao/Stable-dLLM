@@ -1,0 +1,59 @@
+{
+  "arms": {
+    "geo:2:disc=fast@50": {
+      "C": 5,
+      "N": 34,
+      "T": 125,
+      "bit_exact": true,
+      "output_sha256": "f8ecaf4444826f417111a55ce4a350d38293ccf1aa8e520320f2e727c40f532f",
+      "reference_C": 5,
+      "reference_N": 34,
+      "reference_T": 125,
+      "reference_found": true,
+      "reference_sha256": "f8ecaf4444826f417111a55ce4a350d38293ccf1aa8e520320f2e727c40f532f"
+    },
+    "native_dense": {
+      "C": 9,
+      "N": 66,
+      "T": 259,
+      "bit_exact": true,
+      "output_sha256": "a9166548814b4dc7033170957ac160acbd7fba761cbb6e4550f7d9a6e56f6c49",
+      "reference_C": 9,
+      "reference_N": 66,
+      "reference_T": 259,
+      "reference_found": true,
+      "reference_sha256": "a9166548814b4dc7033170957ac160acbd7fba761cbb6e4550f7d9a6e56f6c49"
+    },
+    "sota:allkept_exact": {
+      "C": 15,
+      "N": 147,
+      "T": 456,
+      "bit_exact": true,
+      "output_sha256": "cb32396b111268f6c83532b745df4d952e24908bcf97378400143a09e00bdc08",
+      "reference_C": 15,
+      "reference_N": 147,
+      "reference_T": 456,
+      "reference_found": true,
+      "reference_sha256": "cb32396b111268f6c83532b745df4d952e24908bcf97378400143a09e00bdc08"
+    }
+  },
+  "branch": "multi-models",
+  "capacity_rows": 164,
+  "dirty_tracked": true,
+  "gate": "2S-3",
+  "gate_cumulative": {
+    "capture": 0,
+    "cute": 1,
+    "triton": 16
+  },
+  "git_commit": "1d656ab9792c3b9ad4f55dcd261120ed1be4660a",
+  "item_index": 0,
+  "item_key": "086269638ea29575",
+  "lease_hours": 0.0282,
+  "model": "llada",
+  "panel": "llada_humaneval",
+  "passed": true,
+  "reference": "frozen Gate 2S-1 stage3_humaneval records (read-only)",
+  "stage": "0C_parity",
+  "utc": "2026-12-16T22:16:00.260185+00:00"
+}
