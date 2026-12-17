@@ -8,7 +8,7 @@ Scoring (frozen protocol): immutable output ids (digest-checked against the publ
 thinking ON: an unclosed thought is unparsed), then LongBench ``extract_answer``
 (``scripts.v31_official.lb_extract_answer``, "The correct answer is (X)"). Accuracy x 100.
 
-Subcommands: ``score`` | ``closeout`` | ``privacy`` | ``finalize``.
+Subcommands: ``score`` | ``closeout`` | ``master`` | ``privacy`` | ``finalize``.
 """
 import argparse
 import csv
@@ -171,17 +171,17 @@ def did_stat(sota, geo, keys):
     return out
 
 
-def comparisons(keys):
+def comparisons(keys, arms=c.SCORED_AUDIT14, sota=True, refs=REFS):
     sc = load_scores("audit", c.DENSE_FULL)
     buckets = {"overall": keys, **bucket_keys(keys, sc)}
     out = {}
     for bname, ks in buckets.items():
         res = {}
-        for a in c.SCORED_AUDIT14:
-            for r in REFS:
+        for a in arms:
+            for r in refs:
                 if a != r:
                     res[f"{a} vs {r}"] = paired(a, r, ks)
-        for s in SOTA8:
+        for s in (SOTA8 if sota else ()):
             for g in (c.GEO90, c.GEO95):
                 res[f"DiD {s} | {g}"] = did_stat(s, g, ks)
         out[bname] = res
@@ -524,6 +524,7 @@ def cmd_closeout(args):
     dpw = arm_summary(c.DENSE_PW, clean_keys, phase="clean")
     dense_clean30 = arm_summary(c.DENSE_FULL, clean_keys)
     stats = comparisons(keys)
+    stats60 = comparisons(all_keys, arms=c.AUDIT5, sota=False, refs=REFS[:3])  # dense + in-house arms on the full 60/60
     par = parity_checks()
     live = live_timing()
     e2e = e2e_doc()
@@ -544,6 +545,7 @@ def cmd_closeout(args):
                         inhouse_full60=summ60, dense_piecewise_clean30=dpw, dense_full_on_clean30=dense_clean30),
                    exist_ok=True)
     c.write_public(c.FINAL / "paired_stats.json", dict(gate="2S-4", seed=SEED, draws=DRAWS, comparisons=stats,
+                                                       inhouse_full60_comparisons=stats60,
                                                        parity=par, live_timing=live), exist_ok=True)
     c.write_public(c.FINAL / "effkv_vs_e2e_correlation.json",
                    dict(gate="2S-4", correlation_pareto=corr, e2e_full_model=(e2e or {}).get("full_model"),
@@ -558,6 +560,73 @@ def cmd_closeout(args):
                                                   protocol_sha256=c.sha(c.PROTOCOL), receipts=rec,
                                                   read_only_unchanged=ro["unchanged"]), exist_ok=True)
     print(json.dumps({k: v.get("pass_", v.get("pass")) for k, v in go.items()}, indent=1))
+
+
+def cmd_master(args):
+    """``master_dg_lbv2_strat60_fair.md``: the condensed 15-arm paper table (from the closeout JSON only)."""
+    acc = c.read(c.FINAL / "accuracy_summaries.json")
+    st = c.read(c.FINAL / "paired_stats.json")
+    go = c.read(c.FINAL / "go_no_go.json")
+    e2e = e2e_doc()
+    summ, dpw = acc["summaries"], acc["dense_piecewise_clean30"]
+    comp, live = st["comparisons"], st["live_timing"]
+    cells = [d["cell"] for d in (e2e or {}).get("cells", [])]
+    er = {(r["arm"], r["cell"]): r for r in (e2e or {}).get("rows", [])}
+    L = [f"# Master table — DiffusionGemma-26B-A4B LongBench-v2 strat60 fair comparison (Gate 2S-4, D-070)\n",
+         f"Cohort `{c.LABEL}`: n = {acc['common_items']} items common to all 14 audit arms "
+         f"({' / '.join(str(summ[c.DENSE_FULL]['n_' + b]) + ' ' + b for b in c.BUCKETS)}, interleaved; the 60-item "
+         "cohort is 20 / 20 / 20), `enable_thinking=True`, cap 8192, official final-channel scorer. The audit arms "
+         "come from Gate 2S-2 items "
+         "0..40 (dense 0..59) plus Gate 2S-4 (in-house 41..59, SOTA 0..59). Deltas are paired item bootstrap 95% "
+         "CIs (10,000 draws). This previously examined benchmark is descriptive; nonsignificance is not "
+         "noninferiority. SOTA arms are an exact FP32 algorithmic emulation: their accuracy and EffKV are "
+         "measured, and their 5G ms is a generous lower bound with 0 selection cost.\n",
+         "| arm | acc % | short | medium | long | Δ vs dense pp [95% CI] | EffKV/canvas | GLOBAL skip | " +
+         " | ".join(f"5G ms/canvas {x}" for x in cells) + " | live W / FULL (n=30) |",
+         "|" + "---|" * (9 + len(cells))]
+    for a in c.ARMS15:
+        s = dpw if a == c.DENSE_PW else summ.get(a)
+        if not s:
+            continue
+        d = comp["overall"].get(f"{a} vs {c.DENSE_FULL}")
+        lw = (live or {}).get("ratios", {}).get(f"{a} / {c.DENSE_FULL} W")
+        lw_s = "1 (ref)" if a == c.DENSE_FULL else rci(lw)
+        note = " (clean30)" if a == c.DENSE_PW else ""
+        L.append(f"| `{a}`{note} | {_f(s['accuracy'])} | {_f(s.get('accuracy_short'))} | "
+                 f"{_f(s.get('accuracy_medium'))} | {_f(s.get('accuracy_long'))} | "
+                 f"{'ref' if a == c.DENSE_FULL else ci(d)} | {_f(s.get('effkv_per_canvas'))} | "
+                 f"{_f(s.get('global_skip'), 3)} | " +
+                 " | ".join(_f((er.get((a, x)) or {}).get("canvas_ms"), 1) for x in cells) + f" | {lw_s} |")
+    full = acc.get("inhouse_full60") or {}
+    if full:
+        L.append("\n## In-house + dense arms on the full 60/60 cohort (20 / 20 / 20)\n")
+        L.append("| arm | n | acc % | short | medium | long | EffKV/canvas | N/C |")
+        L.append("|---|---|---|---|---|---|---|---|")
+        for a, s in full.items():
+            L.append(f"| `{a}` | {s['n']} | {_f(s['accuracy'])} | {_f(s['accuracy_short'])} | "
+                     f"{_f(s['accuracy_medium'])} | {_f(s['accuracy_long'])} | {_f(s['effkv_per_canvas'])} | "
+                     f"{_f(s['N_over_C'])} |")
+    c60 = st.get("inhouse_full60_comparisons") or {}
+    if c60:
+        L.append("\n### Paired deltas on 60/60 (pp, item bootstrap 95% CI)\n")
+        L.append("| contrast | overall | short | medium | long |")
+        L.append("|---|---|---|---|---|")
+        for k in c60["overall"]:
+            if k.split(" vs ")[0] in (c.DENSE_FULL, "allkept_fa4"):
+                continue
+            L.append(f"| {k} | " + " | ".join(ci(c60[b].get(k)) for b in ("overall",) + tuple(c.BUCKETS)) + " |")
+    L.append("\n## Consumer-matched DiD vs geo@95 / geo@90 (pp; positive = SOTA loses less than geo)\n")
+    L.append("| SOTA arm | DiD vs geo@95 | DiD vs geo@90 |")
+    L.append("|---|---|---|")
+    for s in SOTA8:
+        L.append(f"| `{s}` | {ci(comp['overall'].get(f'DiD {s} | {c.GEO95}'))} | "
+                 f"{ci(comp['overall'].get(f'DiD {s} | {c.GEO90}'))} |")
+    L.append("\n## Mechanical go / no-go\n")
+    for k in ("C1", "C2", "C3", "C4", "C5"):
+        v = go[k]
+        L.append(f"- **{k}: {'PASS' if v.get('pass_', v.get('pass')) else 'FAIL'}**")
+    L.append("\nFull tables: `summary_tables.md`; statistics: `paired_stats.json`; E2E: `dg_lbv2_5global_e2e_h100.csv`.")
+    (c.FINAL / "master_dg_lbv2_strat60_fair.md").write_text("\n".join(L) + "\n")
 
 
 def cmd_privacy(args):
@@ -582,10 +651,11 @@ def cmd_finalize(args):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("score", "closeout", "privacy", "finalize"):
+    for name in ("score", "closeout", "master", "privacy", "finalize"):
         sub.add_parser(name)
     args = ap.parse_args(argv)
-    {"score": cmd_score, "closeout": cmd_closeout, "privacy": cmd_privacy, "finalize": cmd_finalize}[args.cmd](args)
+    {"score": cmd_score, "closeout": cmd_closeout, "master": cmd_master, "privacy": cmd_privacy,
+     "finalize": cmd_finalize}[args.cmd](args)
 
 
 if __name__ == "__main__":

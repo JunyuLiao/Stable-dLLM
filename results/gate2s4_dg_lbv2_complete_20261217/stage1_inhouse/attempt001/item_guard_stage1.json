@@ -1,0 +1,123 @@
+{
+  "c_item_s": 63.085799791703096,
+  "deadline_h": 3.0,
+  "decisions": [
+    {
+      "idx": 41,
+      "lease_h": 0.134,
+      "projected_item_end_h": 0.1507,
+      "run": true
+    },
+    {
+      "idx": 42,
+      "lease_h": 0.1518,
+      "projected_item_end_h": 0.1695,
+      "run": true
+    },
+    {
+      "idx": 43,
+      "lease_h": 0.1626,
+      "projected_item_end_h": 0.1769,
+      "run": true
+    },
+    {
+      "idx": 44,
+      "lease_h": 0.1822,
+      "projected_item_end_h": 0.1982,
+      "run": true
+    },
+    {
+      "idx": 45,
+      "lease_h": 0.2039,
+      "projected_item_end_h": 0.2214,
+      "run": true
+    },
+    {
+      "idx": 46,
+      "lease_h": 0.2158,
+      "projected_item_end_h": 0.2321,
+      "run": true
+    },
+    {
+      "idx": 47,
+      "lease_h": 0.2554,
+      "projected_item_end_h": 0.2756,
+      "run": true
+    },
+    {
+      "idx": 48,
+      "lease_h": 0.2893,
+      "projected_item_end_h": 0.3115,
+      "run": true
+    },
+    {
+      "idx": 49,
+      "lease_h": 0.2959,
+      "projected_item_end_h": 0.3161,
+      "run": true
+    },
+    {
+      "idx": 50,
+      "lease_h": 0.3151,
+      "projected_item_end_h": 0.3352,
+      "run": true
+    },
+    {
+      "idx": 51,
+      "lease_h": 0.343,
+      "projected_item_end_h": 0.3639,
+      "run": true
+    },
+    {
+      "idx": 52,
+      "lease_h": 0.3494,
+      "projected_item_end_h": 0.369,
+      "run": true
+    },
+    {
+      "idx": 53,
+      "lease_h": 0.3598,
+      "projected_item_end_h": 0.3786,
+      "run": true
+    },
+    {
+      "idx": 54,
+      "lease_h": 0.3824,
+      "projected_item_end_h": 0.4015,
+      "run": true
+    },
+    {
+      "idx": 55,
+      "lease_h": 0.3941,
+      "projected_item_end_h": 0.4126,
+      "run": true
+    },
+    {
+      "idx": 56,
+      "lease_h": 0.404,
+      "projected_item_end_h": 0.422,
+      "run": true
+    },
+    {
+      "idx": 57,
+      "lease_h": 0.4177,
+      "projected_item_end_h": 0.4354,
+      "run": true
+    },
+    {
+      "idx": 58,
+      "lease_h": 0.4319,
+      "projected_item_end_h": 0.4494,
+      "run": true
+    },
+    {
+      "idx": 59,
+      "lease_h": 0.4453,
+      "projected_item_end_h": 0.4626,
+      "run": true
+    }
+  ],
+  "n": 19,
+  "rule": "Pre-registered monotone item-boundary guard: item i starts only while ``lease_now + c_item <= deadline_h`` (``c_item`` = running mean of the measured per-item wall seconds over every pending arm of the process, seeded with ``init_s``); once refused the process stops, leaving a prefix. Public ``item_guard_<stage>.json``.",
+  "stopped_at": null
+}

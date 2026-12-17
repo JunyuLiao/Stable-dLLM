@@ -1,0 +1,160 @@
+{
+  "arm_specs": {
+    "dense_full_fix51994": {
+      "consumer": "native vLLM FA4 (FULL), FA4_LOCAL_FIX=1, FIX_51994=1",
+      "effkv_class": "control",
+      "kind": "dense",
+      "mode": "FULL",
+      "name": "dense_full_fix51994",
+      "setting": "control"
+    }
+  },
+  "arms": [
+    "dense_full_fix51994"
+  ],
+  "branch": "multi-models",
+  "build": {
+    "captures_after_build": 1,
+    "receipt": {
+      "cache_gate_weights": false,
+      "global_layers": [
+        5,
+        11,
+        17,
+        23,
+        29
+      ],
+      "gpu_uuid": "GPU-1ef41b0c-39fa-fea6-ec30-392d06c5e0ee",
+      "graph_captures_after_build": 1,
+      "init_original_sha256": "26020027aae7cda8665f486632d99235204f6506e7d86cf260e834a60b53f8bb",
+      "local_dense": true,
+      "mask_fix": "persistent int32 causal buffer; native in-place update",
+      "native_model_sha256": "748157602927082f5fd95f96bec5ac43b55d1e34a42094f0ab5e5ddc6acb0146",
+      "page_native_refresh": false,
+      "sampler_observer": {
+        "enabled": false,
+        "native_sampler_unchanged": true
+      },
+      "sparse_kv_reduction": "native_global_splits_dynamic_bidirectional"
+    },
+    "seconds": 144.8
+  },
+  "dirty_tracked": true,
+  "fa4_binding": {
+    "FA4_LOCAL_FIX": "1",
+    "FIX_51994": "1",
+    "flash_fwd_sm90_inside_local_fix": true
+  },
+  "finished_utc": "2026-12-17T08:36:29.330625+00:00",
+  "gate": "2S-4",
+  "gate_after_build": {
+    "capture": 1,
+    "cute": 12,
+    "triton": 25
+  },
+  "gate_final": {
+    "capture": 1,
+    "cute": 12,
+    "triton": 27
+  },
+  "git_commit": "a6e36c8ccaca5b87d8c183d64fbb1cd96177a95d",
+  "items": [
+    0,
+    29
+  ],
+  "job_info": {
+    "arms": [
+      "dense_full_fix51994"
+    ],
+    "clock": {
+      "after": {
+        "mem_mhz": 2619.0,
+        "power_w": 544.57,
+        "sm_mhz": 1935.0,
+        "temp_c": 63.0,
+        "throttle": "0x0000000000000024"
+      },
+      "before": {
+        "mem_mhz": 2619.0,
+        "power_w": 127.7,
+        "sm_mhz": 1755.0,
+        "temp_c": 41.0,
+        "throttle": "0x0000000000000000"
+      },
+      "locked": true,
+      "mhz": 1755,
+      "reset_returncode": 0,
+      "reset_utc": "2026-12-17T08:36:29.326923+00:00",
+      "stderr": "",
+      "stdout": "GPU clocks set to \"(gpuClkMin 1755, gpuClkMax 1755)\" for GPU 00000000:04:00.0\nAll done.",
+      "utc": "2026-12-17T08:28:46.588075+00:00"
+    },
+    "complete": {
+      "dense_full_fix51994": 30
+    },
+    "finished_utc": "2026-12-17T08:36:29.326995+00:00",
+    "guard_stop": null,
+    "items": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "lease_hours_end": 0.639,
+    "lease_hours_start": 0.5104,
+    "phase": "clean",
+    "planned": 30,
+    "requests": 30,
+    "skipped_done": 0,
+    "stage": "stage2a",
+    "started_utc": "2026-12-17T08:28:46.446252+00:00",
+    "warmup": [
+      {
+        "N": 32,
+        "T": 1024,
+        "W_seconds": 5.315669178031385,
+        "arm": "dense_full_fix51994",
+        "captures_inside": 0,
+        "compiles_inside": 0,
+        "discarded": true
+      }
+    ]
+  },
+  "lease_hours_end": 0.639,
+  "lease_hours_start": 0.4702,
+  "mode": "FULL",
+  "protocol_sha256": "a751a5b50d3a2b64c528adcc5f664b9432f2ab7afbd775fff02c615a13664cab",
+  "read_only": true,
+  "seconds": 607.7,
+  "sota_routes": [],
+  "stage": "stage2a",
+  "started_utc": "2026-12-17T08:26:21.731002+00:00",
+  "status": "complete",
+  "tag": "stage2a"
+}

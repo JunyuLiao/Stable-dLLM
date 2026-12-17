@@ -1,0 +1,164 @@
+{
+  "branch": "multi-models",
+  "dirty_tracked": true,
+  "gate": "2S-4",
+  "git_commit": "a6e36c8ccaca5b87d8c183d64fbb1cd96177a95d",
+  "protocol_sha256": "a751a5b50d3a2b64c528adcc5f664b9432f2ab7afbd775fff02c615a13664cab",
+  "read_only_unchanged": true,
+  "receipts": [
+    {
+      "clock_locked": false,
+      "clock_mhz": null,
+      "complete": {
+        "allkept_fa4": 19,
+        "em:2": 19,
+        "geo:2:disc=fast@90": 19,
+        "geo:2:disc=fast@95": 19
+      },
+      "fa4_binding": {
+        "FA4_LOCAL_FIX": "1",
+        "FIX_51994": "1",
+        "flash_fwd_sm90_inside_local_fix": true
+      },
+      "gate_after_build": {
+        "capture": 31,
+        "cute": 12,
+        "triton": 25
+      },
+      "gate_final": {
+        "capture": 31,
+        "cute": 16,
+        "triton": 52
+      },
+      "git_commit": "a6e36c8ccaca5b87d8c183d64fbb1cd96177a95d",
+      "guard_stop": null,
+      "lease_hours": [
+        0.0946,
+        0.4671
+      ],
+      "mode": "PIECEWISE",
+      "planned": 19,
+      "requests": 76,
+      "stage": "stage1",
+      "status": "complete",
+      "tag": "stage1"
+    },
+    {
+      "clock_locked": true,
+      "clock_mhz": 1755,
+      "complete": {
+        "dense_full_fix51994": 30
+      },
+      "fa4_binding": {
+        "FA4_LOCAL_FIX": "1",
+        "FIX_51994": "1",
+        "flash_fwd_sm90_inside_local_fix": true
+      },
+      "gate_after_build": {
+        "capture": 1,
+        "cute": 12,
+        "triton": 25
+      },
+      "gate_final": {
+        "capture": 1,
+        "cute": 12,
+        "triton": 27
+      },
+      "git_commit": "a6e36c8ccaca5b87d8c183d64fbb1cd96177a95d",
+      "guard_stop": null,
+      "lease_hours": [
+        0.4702,
+        0.639
+      ],
+      "mode": "FULL",
+      "planned": 30,
+      "requests": 30,
+      "stage": "stage2a",
+      "status": "complete",
+      "tag": "stage2a"
+    },
+    {
+      "clock_locked": true,
+      "clock_mhz": 1755,
+      "complete": {
+        "dense_piecewise": 30,
+        "em:2": 30,
+        "geo:2:disc=fast@90": 30,
+        "geo:2:disc=fast@95": 30
+      },
+      "fa4_binding": {
+        "FA4_LOCAL_FIX": "1",
+        "FIX_51994": "1",
+        "flash_fwd_sm90_inside_local_fix": true
+      },
+      "gate_after_build": {
+        "capture": 31,
+        "cute": 12,
+        "triton": 25
+      },
+      "gate_final": {
+        "capture": 31,
+        "cute": 16,
+        "triton": 57
+      },
+      "git_commit": "a6e36c8ccaca5b87d8c183d64fbb1cd96177a95d",
+      "guard_stop": null,
+      "lease_hours": [
+        0.6421,
+        1.168
+      ],
+      "mode": "PIECEWISE",
+      "planned": 30,
+      "requests": 120,
+      "stage": "stage2b",
+      "status": "complete",
+      "tag": "stage2b"
+    },
+    {
+      "clock_locked": false,
+      "clock_mhz": null,
+      "complete": {
+        "sota:allkept_exact": 57,
+        "sota:blasst@paper_cal70": 57,
+        "sota:flashblock@tau2": 57,
+        "sota:flashblock_sparsed@paper_r30": 57,
+        "sota:mage@nom95": 57,
+        "sota:mage@paper_k1024_d5": 57,
+        "sota:risa@paper_def": 57,
+        "sota:sparse_d@paper_r30": 57,
+        "sota:step_dllm@paper_d4": 57
+      },
+      "fa4_binding": {
+        "FA4_LOCAL_FIX": "1",
+        "FIX_51994": "1",
+        "flash_fwd_sm90_inside_local_fix": true
+      },
+      "gate_after_build": {
+        "capture": 31,
+        "cute": 12,
+        "triton": 25
+      },
+      "gate_final": {
+        "capture": 31,
+        "cute": 12,
+        "triton": 28
+      },
+      "git_commit": "a6e36c8ccaca5b87d8c183d64fbb1cd96177a95d",
+      "guard_stop": {
+        "at_idx": 57,
+        "lease_hours": 9.1663
+      },
+      "lease_hours": [
+        1.171,
+        9.1663
+      ],
+      "mode": "PIECEWISE",
+      "planned": 60,
+      "requests": 513,
+      "stage": "stage3",
+      "status": "guard_stop",
+      "tag": "stage3"
+    }
+  ],
+  "utc": "2026-12-17T17:14:08.161512+00:00"
+}

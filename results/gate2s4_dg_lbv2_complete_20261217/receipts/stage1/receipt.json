@@ -1,0 +1,163 @@
+{
+  "arm_specs": {
+    "allkept_fa4": {
+      "consumer": "Gate 3 ResidentPagedFA4, every tile kept",
+      "effkv_class": "control",
+      "kind": "allkept",
+      "mode": "PIECEWISE",
+      "name": "allkept_fa4",
+      "refresh": "r = 4",
+      "setting": "control"
+    },
+    "em:2": {
+      "budget": "prefix_budget(T, mandatory, 0.95)",
+      "consumer": "Gate 3 ResidentPagedFA4",
+      "effkv_class": "em",
+      "kind": "em",
+      "mode": "PIECEWISE",
+      "name": "em:2",
+      "policy": "uniformx:2",
+      "quota": "ceil(2 x B) optional tiles",
+      "refresh": "r = 4 (calls 1, 5, 9, ...)",
+      "setting": "in_house"
+    },
+    "geo:2:disc=fast@90": {
+      "budget": "prefix_budget(T, mandatory, 0.9)",
+      "consumer": "Gate 3 ResidentPagedFA4 + select_principled_fast",
+      "effkv_class": "geo",
+      "kind": "geo",
+      "mode": "PIECEWISE",
+      "name": "geo:2:disc=fast@90",
+      "policy": "geo:2:disc=fast",
+      "refresh": "r = 4 (calls 1, 5, 9, ...)",
+      "setting": "in_house"
+    },
+    "geo:2:disc=fast@95": {
+      "budget": "prefix_budget(T, mandatory, 0.95)",
+      "consumer": "Gate 3 ResidentPagedFA4 + select_principled_fast",
+      "effkv_class": "geo",
+      "kind": "geo",
+      "mode": "PIECEWISE",
+      "name": "geo:2:disc=fast@95",
+      "policy": "geo:2:disc=fast",
+      "refresh": "r = 4 (calls 1, 5, 9, ...)",
+      "setting": "in_house"
+    }
+  },
+  "arms": [
+    "allkept_fa4",
+    "em:2",
+    "geo:2:disc=fast@90",
+    "geo:2:disc=fast@95"
+  ],
+  "branch": "multi-models",
+  "build": {
+    "captures_after_build": 31,
+    "receipt": {
+      "cache_gate_weights": false,
+      "global_layers": [
+        5,
+        11,
+        17,
+        23,
+        29
+      ],
+      "gpu_uuid": "GPU-1ef41b0c-39fa-fea6-ec30-392d06c5e0ee",
+      "graph_captures_after_build": 31,
+      "init_original_sha256": "26020027aae7cda8665f486632d99235204f6506e7d86cf260e834a60b53f8bb",
+      "local_dense": true,
+      "mask_fix": "persistent int32 causal buffer; native in-place update",
+      "native_model_sha256": "748157602927082f5fd95f96bec5ac43b55d1e34a42094f0ab5e5ddc6acb0146",
+      "page_native_refresh": false,
+      "sampler_observer": {
+        "enabled": false,
+        "native_sampler_unchanged": true
+      },
+      "sparse_kv_reduction": "native_global_splits_dynamic_bidirectional"
+    },
+    "seconds": 142.0
+  },
+  "dirty_tracked": true,
+  "fa4_binding": {
+    "FA4_LOCAL_FIX": "1",
+    "FIX_51994": "1",
+    "flash_fwd_sm90_inside_local_fix": true
+  },
+  "finished_utc": "2026-12-17T08:26:10.425737+00:00",
+  "gate": "2S-4",
+  "gate_after_build": {
+    "capture": 31,
+    "cute": 12,
+    "triton": 25
+  },
+  "gate_final": {
+    "capture": 31,
+    "cute": 16,
+    "triton": 52
+  },
+  "git_commit": "a6e36c8ccaca5b87d8c183d64fbb1cd96177a95d",
+  "items": [
+    41,
+    59
+  ],
+  "job_info": {
+    "arms": [
+      "allkept_fa4",
+      "em:2",
+      "geo:2:disc=fast@90",
+      "geo:2:disc=fast@95"
+    ],
+    "clock": {
+      "locked": false
+    },
+    "complete": {
+      "allkept_fa4": 19,
+      "em:2": 19,
+      "geo:2:disc=fast@90": 19,
+      "geo:2:disc=fast@95": 19
+    },
+    "finished_utc": "2026-12-17T08:26:10.424499+00:00",
+    "guard_stop": null,
+    "items": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59
+    ],
+    "lease_hours_end": 0.4671,
+    "lease_hours_start": 0.134,
+    "phase": "audit",
+    "planned": 19,
+    "requests": 76,
+    "skipped_done": 0,
+    "stage": "stage1",
+    "started_utc": "2026-12-17T08:06:11.516294+00:00",
+    "warmup": []
+  },
+  "lease_hours_end": 0.4671,
+  "lease_hours_start": 0.0946,
+  "mode": "PIECEWISE",
+  "protocol_sha256": "a751a5b50d3a2b64c528adcc5f664b9432f2ab7afbd775fff02c615a13664cab",
+  "read_only": true,
+  "seconds": 1340.9,
+  "sota_routes": [],
+  "stage": "stage1",
+  "started_utc": "2026-12-17T08:03:49.626911+00:00",
+  "status": "complete",
+  "tag": "stage1"
+}

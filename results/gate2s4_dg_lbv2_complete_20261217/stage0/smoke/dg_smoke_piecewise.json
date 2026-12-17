@@ -1,0 +1,273 @@
+{
+  "branch": "multi-models",
+  "build": {
+    "captures_after_build": 31,
+    "seconds": 168.7
+  },
+  "cases": [
+    {
+      "C": 13,
+      "N": 228,
+      "S_seconds": 14.775166195817292,
+      "T": 2909,
+      "W_seconds": 16.625376420095563,
+      "allocation_retries": 0,
+      "arm": "allkept_fa4",
+      "canvas_calls": [
+        13,
+        20,
+        13,
+        17,
+        13,
+        22,
+        22,
+        24,
+        19,
+        23,
+        20,
+        21,
+        1
+      ],
+      "captures_inside": 0,
+      "compiles_inside": 7,
+      "finish_reason": "stop",
+      "nonfinite_layer_calls": 0,
+      "ok": true,
+      "output_sha256": "e2e299eef537261cbf3741c8b953fd40439e7889d6d502936fe1bc18c7feed01",
+      "parity_vs_gate2s2": {
+        "accounting_equal": {
+          "eligible_tiles": true,
+          "kept_tiles": true,
+          "refresh_layer_calls": true,
+          "refresh_opt_tiles": true
+        },
+        "bit_exact": true,
+        "fields": [
+          "output_sha256",
+          "N",
+          "C",
+          "T",
+          "canvas_calls",
+          "finish_reason"
+        ],
+        "mismatched": []
+      },
+      "peak_allocated_gb": 56.010212898254395,
+      "prompt_tokens": 28667,
+      "seconds": 17.0,
+      "sota_emulation_allocation_retries": null
+    },
+    {
+      "C": 9,
+      "N": 153,
+      "S_seconds": 10.379246759228408,
+      "T": 1887,
+      "W_seconds": 11.313479643315077,
+      "allocation_retries": 0,
+      "arm": "geo:2:disc=fast@95",
+      "canvas_calls": [
+        17,
+        14,
+        17,
+        18,
+        26,
+        22,
+        24,
+        14,
+        1
+      ],
+      "captures_inside": 0,
+      "compiles_inside": 6,
+      "finish_reason": "stop",
+      "nonfinite_layer_calls": 0,
+      "ok": true,
+      "output_sha256": "309600c2fec6671c4d1bedcaf5dbad5fb6a074ef59de6471e599fac70c4043af",
+      "parity_vs_gate2s2": {
+        "accounting_equal": {
+          "eligible_tiles": true,
+          "kept_tiles": true,
+          "refresh_layer_calls": true,
+          "refresh_opt_tiles": true
+        },
+        "bit_exact": true,
+        "fields": [
+          "output_sha256",
+          "N",
+          "C",
+          "T",
+          "canvas_calls",
+          "finish_reason"
+        ],
+        "mismatched": []
+      },
+      "peak_allocated_gb": 56.231444358825684,
+      "prompt_tokens": 28667,
+      "seconds": 11.57,
+      "sota_emulation_allocation_retries": null
+    },
+    {
+      "C": 15,
+      "N": 288,
+      "S_seconds": 29.95071489084512,
+      "T": 3515,
+      "W_seconds": 30.883418895769864,
+      "allocation_retries": 0,
+      "arm": "sota:flashblock@tau2",
+      "canvas_calls": [
+        13,
+        19,
+        16,
+        18,
+        12,
+        17,
+        28,
+        28,
+        19,
+        29,
+        31,
+        19,
+        20,
+        18,
+        1
+      ],
+      "captures_inside": 0,
+      "compiles_inside": 1,
+      "denoise_layer_calls": 1440,
+      "dense_layer_calls": 1440,
+      "dense_layers": [],
+      "describe": {
+        "blasst_c": null,
+        "constructor": "FlashBlock(tau=2)",
+        "consumer": "exact FP32 softmax over the method's read set (gate1_15_sota; algorithmic emulation, not a kernel-speed claim); route.layer0 = 5",
+        "dense_layers": [],
+        "effkv_class": "sota",
+        "family": "FlashBlock",
+        "kind": "sota",
+        "knob": 0.95,
+        "method": "flashblock",
+        "mode": "PIECEWISE",
+        "name": "sota:flashblock@tau2",
+        "params": {
+          "dg_shape_fix": "shared [H,1,L] masks broadcast with qblock = R (R = 256)",
+          "external": "prefix keys [0, start)",
+          "internal": "canvas keys [start, L)",
+          "reuse_aware_distillation": "not applicable (training)",
+          "reuse_rule": "reuse cached external iff M < tau, M = canvas tokens updated since the previous call",
+          "tau": 2
+        },
+        "setting": "paper_best"
+      },
+      "finish_reason": "stop",
+      "last_layer_dense_calls": 288,
+      "nonfinite_layer_calls": 0,
+      "ok": true,
+      "output_sha256": "daef74c61d9e804e7c2ea78e7afa178f92146a6d3644a5c303f937c595d7ed34",
+      "peak_allocated_gb": 56.61342763900757,
+      "prompt_tokens": 28667,
+      "seconds": 30.89,
+      "sota_emulation_allocation_retries": 0
+    },
+    {
+      "C": 11,
+      "N": 190,
+      "S_seconds": 12.546430001035333,
+      "T": 2380,
+      "W_seconds": 13.482358596287668,
+      "allocation_retries": 0,
+      "arm": "sota:mage@paper_k1024_d5",
+      "canvas_calls": [
+        10,
+        23,
+        15,
+        23,
+        18,
+        20,
+        33,
+        15,
+        27,
+        5,
+        1
+      ],
+      "captures_inside": 0,
+      "compiles_inside": 0,
+      "denoise_layer_calls": 950,
+      "dense_layer5_verified": true,
+      "dense_layer_calls": 234,
+      "dense_layers": [
+        5
+      ],
+      "describe": {
+        "blasst_c": null,
+        "constructor": "DensePrefixLayers(Mage(k_tokens=1024), dense_layers=(5,))",
+        "consumer": "exact FP32 softmax over the method's read set (gate1_15_sota; algorithmic emulation, not a kernel-speed claim); route.layer0 = 5",
+        "dense_layers": [
+          5
+        ],
+        "effkv_class": "sota",
+        "family": "MAGE",
+        "kind": "sota",
+        "knob": 0.95,
+        "method": "mage",
+        "mode": "PIECEWISE",
+        "name": "sota:mage@paper_k1024_d5",
+        "params": {
+          "dense_layers": [
+            5
+          ],
+          "dense_layers_rule": "GLOBAL layer 5 exact dense at every denoising call (1 of 5 GLOBAL layers = 20%); external wrapper, gate1_15_sota untouched",
+          "k": 1024,
+          "schedule": "first call dense (all-[MASK] step), reuse for calls 2..",
+          "selection": "prefix-only softmax averaged over G heads x B rows (Eq. 5), token top-k per KV head"
+        },
+        "setting": "paper_best"
+      },
+      "finish_reason": "stop",
+      "last_layer_dense_calls": 11,
+      "nonfinite_layer_calls": 0,
+      "ok": true,
+      "output_sha256": "bd03d2645336f67fef1ea60dc282e05bee419953a67a664fb402d4542efe7334",
+      "peak_allocated_gb": 56.577709674835205,
+      "prompt_tokens": 28667,
+      "seconds": 13.49,
+      "sota_emulation_allocation_retries": 0
+    }
+  ],
+  "checks": {
+    "all_ok": true,
+    "dense_layers5_verified": true,
+    "fa4_local_fix": true,
+    "flashblock_qblock_r": true,
+    "parity_allkept_fa4": true,
+    "parity_geo95": true,
+    "zero_nonfinite": true,
+    "zero_oom": true,
+    "zero_retries": true
+  },
+  "dirty_tracked": true,
+  "fa4_binding": {
+    "FA4_LOCAL_FIX": "1",
+    "FIX_51994": "1",
+    "flash_fwd_sm90_inside_local_fix": true
+  },
+  "finished_utc": "2026-12-17T08:02:24.244295+00:00",
+  "gate": "2S-4",
+  "gate_final": {
+    "capture": 31,
+    "cute": 14,
+    "triton": 37
+  },
+  "git_commit": "a6e36c8ccaca5b87d8c183d64fbb1cd96177a95d",
+  "item_index": 0,
+  "item_key": "7f6ead0a9cc02db8",
+  "label": "previously examined LongBench-v2 strat60 item 0; output digests only (not scored)",
+  "lease_hours_end": 0.0709,
+  "lease_hours_start": 0.0038,
+  "length": "short",
+  "max_tokens": 8192,
+  "mode": "PIECEWISE",
+  "passed": true,
+  "prompt_tokens": 28667,
+  "seconds": 241.8,
+  "stage": "0C_smoke",
+  "started_utc": "2026-12-17T07:58:22.520810+00:00"
+}

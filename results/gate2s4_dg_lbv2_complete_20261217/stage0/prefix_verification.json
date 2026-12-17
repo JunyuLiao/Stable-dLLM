@@ -1,0 +1,67 @@
+{
+  "arms": {
+    "allkept_fa4": {
+      "exact_expected_set": true,
+      "idx_max": 40,
+      "idx_min": 0,
+      "n": 41,
+      "nonfinite": 0,
+      "shard_digest_mismatches": []
+    },
+    "dense_full_fix51994": {
+      "exact_expected_set": true,
+      "idx_max": 59,
+      "idx_min": 0,
+      "n": 60,
+      "nonfinite": 0,
+      "shard_digest_mismatches": []
+    },
+    "em:2": {
+      "exact_expected_set": true,
+      "idx_max": 40,
+      "idx_min": 0,
+      "n": 41,
+      "nonfinite": 0,
+      "shard_digest_mismatches": []
+    },
+    "geo:2:disc=fast@90": {
+      "exact_expected_set": true,
+      "idx_max": 40,
+      "idx_min": 0,
+      "n": 41,
+      "nonfinite": 0,
+      "shard_digest_mismatches": []
+    },
+    "geo:2:disc=fast@95": {
+      "exact_expected_set": true,
+      "idx_max": 40,
+      "idx_min": 0,
+      "n": 41,
+      "nonfinite": 0,
+      "shard_digest_mismatches": []
+    }
+  },
+  "dense_full_clean30": {
+    "clean_equals_audit": 30,
+    "exact_items_0_29": true,
+    "n": 30
+  },
+  "gate": "2S-4",
+  "passed": true,
+  "real_maps": {
+    "em:2": {
+      "items_0_15": true,
+      "n": 16
+    },
+    "geo:2:disc=fast@90": {
+      "items_0_15": true,
+      "n": 16
+    },
+    "geo:2:disc=fast@95": {
+      "items_0_15": true,
+      "n": 16
+    }
+  },
+  "source": "results/gate2s2_dg_fair_sota_20261216/stage5_lbv2/attempt001/dg_lbv2_strat60",
+  "utc": "2026-12-17T07:47:41.053672+00:00"
+}

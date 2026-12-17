@@ -1,0 +1,97 @@
+{
+  "C1": {
+    "clean_captures_compiles_retries": 0,
+    "clean_parity_all": true,
+    "clean_parity_n": {
+      "stage0c item0 allkept_fa4 == gate2s2 stage5a item0": 1,
+      "stage0c item0 geo:2:disc=fast@95 == gate2s2 stage5a item0": 1,
+      "stage2a clean dense_full == gate2s2 audit dense_full": 30,
+      "stage2a clean dense_full == gate2s2 clean30 dense_full": 30,
+      "stage2b clean dense_piecewise == audit dense_full": 30,
+      "stage2b clean em:2 == audit em:2": 30,
+      "stage2b clean geo:2:disc=fast@90 == audit geo:2:disc=fast@90": 30,
+      "stage2b clean geo:2:disc=fast@95 == audit geo:2:disc=fast@95": 30
+    },
+    "clock_reset": true,
+    "fa4_binding_all": true,
+    "inhouse_allocation_retries": 0,
+    "item0_parity": true,
+    "nonfinite_calls": 0,
+    "pass": true,
+    "read_only_unchanged": true,
+    "release_hours": 9.1849,
+    "release_verified": true,
+    "rescore_parity": true,
+    "sealed_reserves_untouched": true,
+    "stage4_timed_captures_compiles": {
+      "gate_final": {
+        "capture": 138,
+        "cute": 7,
+        "triton": 16
+      },
+      "rule": "gate3_stage1.time_ops asserts 0 timed captures / compiles"
+    }
+  },
+  "C2": {
+    "completeness": {
+      "audit": {
+        "allkept_fa4": 57,
+        "dense_full_fix51994": 57,
+        "em:2": 57,
+        "geo:2:disc=fast@90": 57,
+        "geo:2:disc=fast@95": 57,
+        "sota:allkept_exact": 57,
+        "sota:blasst@paper_cal70": 57,
+        "sota:flashblock@tau2": 57,
+        "sota:flashblock_sparsed@paper_r30": 57,
+        "sota:mage@nom95": 57,
+        "sota:mage@paper_k1024_d5": 57,
+        "sota:risa@paper_def": 57,
+        "sota:sparse_d@paper_r30": 57,
+        "sota:step_dllm@paper_d4": 57
+      },
+      "audit_all_arms_common": 57,
+      "clean": {
+        "dense_full_fix51994": 30,
+        "dense_piecewise": 30,
+        "em:2": 30,
+        "geo:2:disc=fast@90": 30,
+        "geo:2:disc=fast@95": 30
+      },
+      "e2e_arms_per_cell": {
+        "105K": 15,
+        "122K": 15,
+        "71K": 15
+      }
+    },
+    "pass_": false
+  },
+  "C3": {
+    "cells": 3,
+    "missing_stats": [],
+    "nan_or_missing": [],
+    "pass_": true
+  },
+  "C4": {
+    "e2e_geo95_strictly_faster": {
+      "105K geo95_over_dense": true,
+      "105K geo95_over_em2": true,
+      "122K geo95_over_dense": true,
+      "122K geo95_over_em2": true,
+      "71K geo95_over_dense": true,
+      "71K geo95_over_em2": true
+    },
+    "live_complete": true,
+    "pass_": true,
+    "rule": "geo@95 5-GLOBAL step bootstrap CI hi < 1.0 vs dense FA4 and vs em:2 on every cell"
+  },
+  "C5": {
+    "note": "clean local commit (no push) follows closeout",
+    "pass_": true,
+    "privacy_findings": 0,
+    "private_modes_0700": true
+  },
+  "all_pass": false,
+  "decision": "D-070",
+  "gate": "2S-4"
+}
