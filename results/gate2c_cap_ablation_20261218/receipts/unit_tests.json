@@ -1,0 +1,32 @@
+{
+ "branch": "multi-models",
+ "command": "pytest -q tests/test_gate2c_cap_ablation.py",
+ "coverage": [
+  "cap rules == closed form; cap_2b == frozen p13.plan",
+  "all 5 caps bitwise == k13.principled_reference (CPU) at m0 in {482, 489, 511}, U in {16, 32}",
+  "CUDA: select_principled_fast == frozen select_principled == exact commit of device priorities == FP64 principled_reference (bitwise), 2 seeds x 4 geometries x 5 caps",
+  "exact budget sum_h k_h == U*quota and max_h k_h <= c_h",
+  "cap_2b CapPolicy == frozen Policy3.refresh19 verbatim",
+  "diagnostics, guards, privacy writers"
+ ],
+ "cpu_tests": 46,
+ "cuda_tests": 40,
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "GENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "failed": 0,
+ "file": "tests/test_gate2c_cap_ablation.py",
+ "gate": "2C",
+ "git_commit": "2d7d0865fd7d2f589f68cc91c0c28435db1666bf",
+ "interpreter": "pinned ljy_dlm python 3.12 + v31 overlay, under the Gate 2C MPS lease",
+ "passed": 86,
+ "utc": "2026-12-18T22:04:24.752754+00:00"
+}
