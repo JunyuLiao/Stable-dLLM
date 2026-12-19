@@ -97,7 +97,7 @@ def prefill_with_probe(h, row, probe):
 
 
 # ================================================================================================ one (item, arm)
-def run_arm(h, row, arm, prefill_s, panel, probe):
+def run_arm(h, row, arm, prefill_s, panel, probe, record=0):
     r21, r22 = STATE["r21"], STATE["r22"]
     model = h.model
     layers = tuple(range(c.LAYERS[model]))
@@ -112,7 +112,7 @@ def run_arm(h, row, arm, prefill_s, panel, probe):
         if hasattr(ctrl, "set_probe"):
             ctrl.set_probe(probe.specs)
         pol = gp.make_policy(h.Policy3, ctrl, layers)
-        route = r22.make_route(h, r21, spec, audit=True, policy_cls=pol)
+        route = r22.make_route(h, r21, spec, audit=True, policy_cls=pol, record_masks=record)
         assert type(route.policy).__name__ == pol.__name__, type(route.policy).__name__
     obs = r2d.Observer(model, ctrl)
     r2d.STATE["obs"] = obs
@@ -146,8 +146,13 @@ def run_arm(h, row, arm, prefill_s, panel, probe):
                  kept_opt=e["kept_opt"], spec=e["spec"]) for e in log]
     shard = dict(item=row["id"], idx=row["_idx"], tokens=res["tokens"], text=res["text"], public=rec,
                  step_summary=obs.steps, refresh_log=slim)
+    masks = r21.masks_of(route) if record else []
     del route, pol
-    return rec, shard
+    return rec, shard, masks
+
+
+def layers_of(model):
+    return tuple(range(c.LAYERS[model]))
 
 
 def release_gpu():
@@ -220,7 +225,12 @@ def cmd_run(args):
                     t_item = time.perf_counter()
                     line = {}
                     for a in pending:
-                        rec, shard = run_arm(h, row, a, prefill_s, sub, probe)
+                        rec_n = len(layers_of(model)) if a in args.record_arms and idx in args.record_items else 0
+                        rec, shard, masks = run_arm(h, row, a, prefill_s, sub, probe, record=rec_n)
+                        if masks:
+                            mdir = c.private_dir(out / sub / arm_dir(a) / "private")
+                            torch.save(masks, mdir / f"masks_{idx:03d}.pt")
+                            rec["masks_recorded"] = len(masks)
                         rec["idx"] = idx
                         rec["lease_hours"] = lease_h()
                         c.write_private(shard_root / arm_dir(a) / f"item_{idx:03d}.json", shard)
@@ -256,6 +266,8 @@ def main(argv=None):
     r.add_argument("--lbv2-per", type=int, default=16)
     r.add_argument("--stop-hours", type=float, default=c.SOFT_CUTOFF_HOURS)
     r.add_argument("--no-lease", action="store_true")
+    r.add_argument("--record-arms", nargs="*", default=[], help="Stage 3: save the first refresh event's keep maps")
+    r.add_argument("--record-items", type=int, nargs="*", default=[])
     args = p.parse_args(argv)
     {"run": cmd_run}[args.cmd](args)
 
