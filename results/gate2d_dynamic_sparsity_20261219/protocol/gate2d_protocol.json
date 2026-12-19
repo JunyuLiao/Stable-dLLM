@@ -1,0 +1,104 @@
+{
+ "adaptation_granularity": "per-layer balanced integer budget B per refresh (all units of a layer share one global top-K; zero intra-layer CTA skew), per canvas, per request; snapped rules use the discrete tier set {0.99, 0.98, 0.97, 0.95, 0.90, 0.85, 0.80} clamped to [lo, hi]",
+ "base_method": "Stable-dLLM = geo:2:disc=fast (frozen Gate 3 fast_lse FP8 discovery, r1_geo_row beta = 0.5, exact BOS-0 separation + zero-copy fold, cap = min(m0, max(3, ceil(2B))), r = 4 refresh, balanced per-layer total K = U * quota)",
+ "branch": "multi-models",
+ "budget": {
+  "hard_release_h": 10.5,
+  "soft_cutoff_h": 9.5,
+  "target_gpu_hours": [
+   7.0,
+   9.5
+  ],
+  "watchdog_request_h": 10.0,
+  "watchdog_sigterm_h": 10.2
+ },
+ "cohorts": {
+  "dg_gw45k_dev15": "15 graphs; Study 1d exposed protocol; native limit 32768 tokens; GraphWalks seed law",
+  "dg_lbv2_strat60": "previously examined Gate 2S-2 / 2S-4 render; first n rows (interleaved s, m, l); cap 8192; Phase 1 n = 24, Wave B up to 60",
+  "llada_lbv2_seen": "label-free slice of Gate 2A-1 llada_seen395: strata by prompt tokens [10K,32K) / [32K,100K) / [100K,131K]; first n per stratum in the pre-registered order, interleaved; Phase 1 n = 8 (24 items), Wave B up to n = 16 (superset)",
+  "llada_ruler32k_dev26": "26 items; Gate 1.8 render",
+  "sdar_ruler32k_dev26": "26 items (2 x 13 tasks); Gate 1.14 render"
+ },
+ "decision": "D-081",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "GENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "frozen_paths": [
+  "experiments/gate1_10_policy.py",
+  "experiments/gate1_11_kernels.py",
+  "experiments/gate1_13_kernels.py",
+  "experiments/gate1_13_policy.py",
+  "experiments/gate3_kernels.py",
+  "experiments/gate3_dg_consumer.py",
+  "experiments/gate1_15_sota.py",
+  "results/gate1_15_protocol_sota_audit_20261209/final_report/attempt001/sealed_cohort_inventory.json",
+  "Global_Supervisor",
+  "results/gate2a1_longbenchv2_20261212",
+  "results/gate2a2_ruler_long_20261214",
+  "results/gate2c_cap_ablation_20261218",
+  "results/gate2m_motivation_ablation_20261217",
+  "results/gate2s1_paper_sota_e2e_20261215",
+  "results/gate2s2_dg_fair_sota_20261216",
+  "results/gate2s3_humaneval164_20261216",
+  "results/gate2s4_dg_lbv2_complete_20261217"
+ ],
+ "gate": "2D",
+ "git_commit": "831a79624127019993479b9412a805ead53a799c",
+ "hygiene": "one computational worker at a time on the held lease (EXCLUSIVE_PROCESS + private MPS); audit pass only (no clean timing claims); raw outputs / traces in 0700 private/; private_cache purged at release",
+ "interpreter": "miniconda ljy_dlm python + the pinned v31 site-packages overlay (as Gates 2C / 2M)",
+ "metrics": [
+  "accuracy (official scorers: RULER, LongBench-v2 pred.py extract, DG lb_extract_answer, GraphWalks F1)",
+  "N, C, N/C, T",
+  "EffKV/call = (kept + 0.25 refresh_opt) / eligible (D-062), EffKV/canvas = N/C x EffKV/call",
+  "realized GLOBAL skip",
+  "forced refreshes",
+  "paired item bootstrap 95% CI (10,000 draws, seed 20261219)"
+ ],
+ "mode": "exploratory research on EXPOSED development cohorts only (previously examined prompts); descriptive, no confirmation claim",
+ "models": {
+  "dg": "DiffusionGemma-26B-A4B-it (Gate 2S-2 live runtime, vLLM PIECEWISE, FA4_LOCAL_FIX=1, FIX_51994=1, ResidentPagedFA4, thinking on)",
+  "llada": "LLaDA2.2-mini (Gate 2A-1 LladaHarness)",
+  "sdar": "SDAR-8B-Chat-b32 (Gate 2A-1 SdarHarness, RMSNorm determinism pin, RoPE restore)"
+ },
+ "phase1": {
+  "arms": [
+   "allkept_fa4",
+   "fix@97",
+   "fix@95",
+   "fix@90",
+   "fix@85"
+  ],
+  "direction1_audit": "offline: request-level tier lookup simulation over the 4 fixed tiers (exact for request-level rules); oracle per-item sparsest lossless tier (score >= allkept and trajectory-identical variants); Spearman of each Call-0 statistic vs the oracle; Pareto (accuracy, EffKV/canvas) of every rule vs fixed tiers",
+  "direction2_audit": "labels from exact first divergence: the first sparse call whose input-state hash matches allkept but whose next state differs = damaging step; earlier identical calls = healthy; indicator AUROC damage vs healthy and false-alarm rate on every allkept (dense) call; item-level N/C inflation / score loss vs allkept",
+  "logging": "per denoising call: native-sampler step signals + input-state hash (private); per refresh x layer: zero-extra-pass spectrum of the fast_lse log-masses (minimax curve, knee, effective support, coverage, per-tier realized residuals) + within-canvas refresh value",
+  "parity": "fix@95 / allkept_fa4 must reproduce Gate 2M M4 geo_full / allkept_fa4 (SDAR, LLaDA dev26: output digest, N, C on every item) and Gate 2S-4 geo@95 / allkept_fa4 (DG LBv2 items) and Gate 2M M4-DG allkept_fa4 (GW-45K); any mismatch is reported, not hidden"
+ },
+ "phase2": {
+  "waveA": "broad screen of the cleanest zero-calibration Direction 1 / Direction 2 / combined rules chosen from the Phase 1 audit (one rule across all 3 models), plus fixed-tier controls",
+  "waveB": "refine the best 1-2 mechanisms on broader exposed cohorts vs fix@97 / fix@95 / fix@90 / allkept_fa4"
+ },
+ "read_only": {
+  "changed": {},
+  "paths_checked": 17,
+  "unchanged": true
+ },
+ "refused": [
+  "RULER 4K / 128K / 32K seed-20261215 unseen",
+  "SDAR LongBench-v2 (sdar_le32k / sdar_gt32k: Gate 2 confirmation splits)",
+  "LLaDA LongBench-v2 unseen108 / long108",
+  "GW-45K parents",
+  "GW-90K",
+  "aime26",
+  "sealed reserves"
+ ],
+ "status": "frozen",
+ "utc": "2026-12-19T08:26:39.063656+00:00"
+}

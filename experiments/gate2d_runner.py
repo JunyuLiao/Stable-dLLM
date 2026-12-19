@@ -237,6 +237,7 @@ def run_arm(h, row, arm, prefill_s, panel):
                stratum=row.get("stratum"), length=row.get("length"), score=score, parsed=parsed,
                controller=ctrl.describe() if ctrl else dict(name="allkept_fa4", family="control"),
                refreshes=len(log), forced_refreshes=int(getattr(pol, "g2d_forced_calls", 0) or 0),
+               vetoed_refreshes=int(getattr(pol, "g2d_vetoed", 0) or 0),
                mean_B=sum(e["B"] for e in log) / len(log) if log else None,
                mean_tier=(sum(t for t in tiers if isinstance(t, float)) / len(tiers)) if tiers else None,
                steps_observed=len(obs.steps), forced_steps=sum(s.get("forced", 0) for s in obs.steps),
@@ -304,6 +305,7 @@ def cmd_run(args):
         with Gate() as gate:
             for cname, (rows, _) in cohorts.items():
                 sub = f"{model}_{cname}"
+                rows = [r for r in rows if r["_idx"] in set(args.items)] if args.items else rows
                 rows = rows[:args.limit] if args.limit else rows
                 shard_root = c.private_dir(c.PRIVATE / "shards" / c.run_key(out) / sub)
                 for row in rows:
@@ -349,6 +351,7 @@ def main(argv=None):
     r.add_argument("--arms", nargs="+", required=True)
     r.add_argument("--out", required=True)
     r.add_argument("--limit", type=int, default=0)
+    r.add_argument("--items", type=int, nargs="*", default=None, help="restrict to these cohort _idx values")
     r.add_argument("--lbv2-per", type=int, default=8)
     r.add_argument("--stop-hours", type=float, default=c.SOFT_CUTOFF_HOURS)
     r.add_argument("--no-lease", action="store_true", help="CPU/dev only: never used for reported runs")

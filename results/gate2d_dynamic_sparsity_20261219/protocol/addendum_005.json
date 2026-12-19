@@ -1,0 +1,32 @@
+{
+ "addendum": "Wave B plan (queue 5) and LLaDA LongBench-v2 floor effect",
+ "branch": "multi-models",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "GENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "experiments/gate2d_analysis.py",
+  "experiments/gate2d_control.py",
+  "experiments/gate2d_dg.py",
+  "experiments/gate2d_report.py",
+  "experiments/gate2d_runner.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md",
+  "tests/test_gate2d.py"
+ ],
+ "gate": "2D",
+ "git_commit": "4a25b8ca24340bf4fdc7838cda29b020c9ba382d",
+ "llada_lbv2": "24 items, 10 arms: every arm incl. all-kept scores 16.67 with identical per-item scores (short 4/8, medium 0/8, long 0/8): floor effect, accuracy-uninformative; reported for cost and N/C only (sparse N/C 3.98-4.58 vs dense 5.41)",
+ "llada_ruler_waveA": "mmx:95 90.26 (= all-kept) at EffKV/canvas 0.505 vs fix@95 89.10 at 0.527 (+1.2 [0.0, 3.1]); d2s:near_any:95/90 90.26 at 0.566; d2s 97/95 88.72 at 0.467 (on the hull between fix@97 and fix@95); mmx:97:x 87.56 at 0.447 (~ fix@97)",
+ "not_used": "RULER 64K / 128K and ruler32k_unseen (sealed Gate 2A-2 confirmation material)",
+ "utc": "2026-12-19T10:04:48.248349+00:00",
+ "waveB": {
+  "dg": "LBv2 strat60 items 24-59 with fixed references + the Wave A survivors (arms written to private/waveB_arms_dg.txt after DG Wave A); optional GW-45K seed replicate (--gw-seed-base 43: new native sampler draw on the same exposed items; item keys tagged ':s43', reported as a separate cohort)",
+  "llada": "LBv2 llada_seen395 slice items 24-47 (--lbv2-per 16; items 0-23 identical to Phase 1 / Wave A): allkept_fa4, fix@95, mmx:95 (cost / N/C stability on 10K-131K contexts; accuracy expected at floor)",
+  "sdar": "RULER dev26 (the only exposed SDAR long-context cohort): mmx:95:canary (unified Direction 1 + temporal Direction 2)"
+ }
+}

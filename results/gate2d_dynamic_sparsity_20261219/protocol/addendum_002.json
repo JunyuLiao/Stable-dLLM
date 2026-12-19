@@ -1,0 +1,27 @@
+{
+ "addendum": "Wave A correction: mmx:97 is degenerate with the 4-tier set",
+ "branch": "multi-models",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "GENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "experiments/gate2d_common.py",
+  "experiments/gate2d_control.py",
+  "experiments/gate2d_dg.py",
+  "experiments/gate2d_runner.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md",
+  "tests/test_gate2d.py"
+ ],
+ "finding": "LayerMinimax at level 0.97 with tiers {0.97, 0.95, 0.90, 0.85} starts every layer at 0.97 and its total budget equals all-at-0.97, so no layer can move: mmx:97 reproduces fix@97 (verified on SDAR item 0: same N, all layers 0.97). Kept in SDAR Wave A as an equivalence check of the dynamic policy path (not a method result)",
+ "fix": "extended tier option 'x' (tiers {0.99, 0.98, 0.97, 0.95, 0.90, 0.85}; spectrum already logs B@/lamcap@ for 0.99/0.98): easy layers may go sparser than the nominal tier to fund harder layers at the same total",
+ "gate": "2D",
+ "git_commit": "831a79624127019993479b9412a805ead53a799c",
+ "llada_lbv2_phase1": "all 5 arms identical per-item scores on the 24-item slice (4/24 = 16.7%, below chance): the cohort carries no accuracy signal; it is kept for N/C and EffKV only and not broadened in Wave B",
+ "queue": "queue2 stopped while SDAR Wave A runs; queue3: SDAR Wave A2 (mmx:97:x, mmx:95:x) -> LLaDA Wave A (mmx:95, mmx:97:x, d2s:near_any:97/95, d2s:near_any:97/90, d2s:near_any:95/90; mmx:95:obj=relw and mmx:95:x dropped for LLaDA: 1-2 canvases per request, request-level allocation acts only from canvas 2 / call 5) -> DG Phase 1 -> DG Wave A",
+ "utc": "2026-12-19T09:22:52.271632+00:00"
+}

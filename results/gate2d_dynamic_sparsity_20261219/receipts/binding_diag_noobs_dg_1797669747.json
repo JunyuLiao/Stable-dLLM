@@ -1,0 +1,57 @@
+{
+ "arms": [
+  "allkept_fa4",
+  "fix@95",
+  "allkept_fa4#2"
+ ],
+ "branch": "multi-models",
+ "build_seconds": 127.6,
+ "cohorts": {
+  "lbv2": 24
+ },
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "GENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "experiments/gate2d_dg.py",
+  "experiments/gate2d_runner.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "enable_thinking": true,
+ "fa4_binding": {
+  "FA4_LOCAL_FIX": "1",
+  "FIX_51994": "1"
+ },
+ "finished_utc": "2026-12-19T08:42:27.222877+00:00",
+ "gate": "2D",
+ "gate_final": {
+  "capture": 31,
+  "cute": 14,
+  "triton": 36
+ },
+ "git_commit": "831a79624127019993479b9412a805ead53a799c",
+ "global_layers": [
+  5,
+  11,
+  17,
+  23,
+  29
+ ],
+ "lease_hours_end": 0.2435,
+ "lease_hours_start": 0.1972,
+ "mode": "PIECEWISE",
+ "model": "dg",
+ "out": "results/gate2d_dynamic_sparsity_20261219/smoke/attempt001/diag_noobs",
+ "read_only": true,
+ "resident": "ResidentPagedFA4",
+ "sampler_observer": {
+  "observer": null
+ },
+ "started_utc": "2026-12-19T08:39:40.729382+00:00",
+ "status": "complete"
+}

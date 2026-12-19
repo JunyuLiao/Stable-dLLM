@@ -1,0 +1,52 @@
+{
+ "arms": [
+  "mmx:95",
+  "mmx:97:x",
+  "d2s:near_any:97/95",
+  "d2s:near_any:97/90",
+  "d2s:near_any:95/90"
+ ],
+ "branch": "multi-models",
+ "cohorts": {
+  "lbv2": {
+   "n": 24,
+   "render_sha256": "6560156cbf97f216bfeed7741ba24e4ca406dcbcfa12af8a16cb6eef11f2468f"
+  },
+  "ruler": {
+   "n": 26,
+   "render_sha256": "635d3b72abed41bf0e7e15a628be4a1e1cff731cf0bdf6d9d2990cc91d61a14c"
+  }
+ },
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "GENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "2D",
+ "gate3": {
+  "fast_lse_adoption": "results/gate3_final_e2e_serving_20261212/final_report/attempt001/gate3_fast_lse_adoption.json",
+  "fast_lse_rows": 5,
+  "gate113_adoption": "results/gate1_13_principled_alloc_fast_lse_20261208/stage1_kernels/attempt001/fast_lse_adoption.json",
+  "selector_adoption": "results/gate3_final_e2e_serving_20261212/stage1_kernels/attempt001/selector_adoption.json",
+  "selector_geometries": 13
+ },
+ "git_commit": "4a25b8ca24340bf4fdc7838cda29b020c9ba382d",
+ "harness_build_seconds": 21.711869745980948,
+ "lease_hours": 1.2501,
+ "model": "llada",
+ "out": "results/gate2d_dynamic_sparsity_20261219/phase2_waveA/attempt001",
+ "read_only": {
+  "changed": {},
+  "paths_checked": 17,
+  "unchanged": true
+ },
+ "rmsnorm_pin": null,
+ "step_hook": "instance wrap of the harness forward",
+ "utc": "2026-12-19T09:42:50.987291+00:00"
+}

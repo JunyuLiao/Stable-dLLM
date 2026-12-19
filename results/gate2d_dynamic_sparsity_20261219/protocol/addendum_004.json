@@ -1,0 +1,39 @@
+{
+ "addendum": "DG Wave A arm selection (transfer test: chosen before any DG Phase 1 result was read)",
+ "arms": [
+  "mmx:95",
+  "fix@95:canary",
+  "mmx:95:canary",
+  "fix@95:r8",
+  "d2s:near_any:97/95"
+ ],
+ "branch": "multi-models",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "GENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "experiments/gate2d_control.py",
+  "experiments/gate2d_dg.py",
+  "experiments/gate2d_report.py",
+  "experiments/gate2d_runner.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md",
+  "tests/test_gate2d.py"
+ ],
+ "gate": "2D",
+ "git_commit": "4a25b8ca24340bf4fdc7838cda29b020c9ba382d",
+ "not_carried": "mmx:97:x / mmx:95:x (extended tiers: SDAR -0.8 / -1.2 vs their fixed tier), mmx:95:obj=relw (-1.5), d2s 97/90 and 95/90 (dominated on SDAR; 95/90 = all-kept accuracy on LLaDA but at +7% EffKV/canvas vs fix@95)",
+ "note": "DG Wave A runs on the exposed LBv2 strat60 first 24 and GW-45K dev15 cohorts, paired with DG Phase 1 fixed tiers, all-kept and dense_piecewise",
+ "rationale": {
+  "canary": "refresh support-shock gate (Direction 2 'refresh support shock'): SDAR fix@95:canary 60.45 at EffKV/canvas 0.908 dominates fix@97 (57.37 at 1.064) and the static half-rate schedule fix@95:r8 (55.83 at 0.983); DG canvases run ~18 calls (vs ~10 SDAR, ~4 LLaDA) so the temporal lever is largest there",
+  "combined": "mmx:95:canary = unified Direction 1 (cross-layer budget) + temporal Direction 2 (support shock)",
+  "d2s": "cost-neutral Direction 2 switch, on the SDAR/LLaDA frontier between fix@97 and fix@95",
+  "mmx95": "cross-layer minimax at the geo@95 total budget: SDAR 63.53 vs fix@95 63.14 (+0.4 [0.0, 1.2]) at EffKV/canvas +0.03 [-0.03, 0.08]; LLaDA RULER 90.26 (= all-kept) vs fix@95 89.10 (+1.2 [0.0, 3.1]) at EffKV/canvas 0.505 vs 0.527: the only mechanism with a non-negative paired accuracy delta on both models",
+  "r8": "static control for the canary (same 'skip a within-canvas refresh' action, no signal)"
+ },
+ "utc": "2026-12-19T09:53:45.859915+00:00"
+}

@@ -1,0 +1,32 @@
+{
+ "branch": "multi-models",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "GENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "experiments/gate2d_common.py",
+  "experiments/gate2d_control.py",
+  "experiments/gate2d_dg.py",
+  "experiments/gate2d_runner.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md",
+  "tests/test_gate2d.py"
+ ],
+ "gate": "2D",
+ "gate_cumulative": {
+  "capture": 0,
+  "cute": 2,
+  "triton": 36
+ },
+ "git_commit": "831a79624127019993479b9412a805ead53a799c",
+ "lease_hours": 0.8687,
+ "model": "llada",
+ "out": "results/gate2d_dynamic_sparsity_20261219/phase1/attempt002",
+ "rmsnorm_pin_end": null,
+ "status": "complete",
+ "utc": "2026-12-19T09:19:57.865917+00:00"
+}

@@ -1,0 +1,45 @@
+{
+ "addendum": "DG Wave B arms pre-registered before any DG Wave A result was read",
+ "branch": "multi-models",
+ "dg_gw45k_seed43": [
+  "allkept_fa4",
+  "fix@97",
+  "fix@95",
+  "mmx:95",
+  "mmx:95:canary"
+ ],
+ "dg_lbv2_items_24_59": [
+  "allkept_fa4",
+  "fix@97",
+  "fix@95",
+  "fix@90",
+  "mmx:95",
+  "mmx:95:canary"
+ ],
+ "dg_phase1_observations": {
+  "gw45k": "runaway (output-cap) generation is the dominant failure: on the first 11 items sparse fixed tiers hit the 32768 cap on 6, dense on 2; Gate 2M M4-DG (geo_full = primal B = 64, a different budget rule) on the same 11 items: 4 vs 3; dense itself flips between stopping and running away across the two studies on 3 items, so per-item outcomes are dominated by sampling noise -> seed-43 replicate",
+  "lbv2": "24 items: allkept 41.67 = dense_piecewise (identical outputs on 24/24), fix@95 41.67, fix@97 33.33, fix@90 41.67, fix@85 50.00; EffKV/canvas 18.39 / 1.92 / 1.60 / 2.79 / 3.58; paired CIs +/-12-25 points"
+ },
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "GENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "experiments/gate2d_analysis.py",
+  "experiments/gate2d_control.py",
+  "experiments/gate2d_dg.py",
+  "experiments/gate2d_report.py",
+  "experiments/gate2d_runner.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md",
+  "tests/test_gate2d.py"
+ ],
+ "gate": "2D",
+ "git_commit": "4a25b8ca24340bf4fdc7838cda29b020c9ba382d",
+ "gw_seed_replicate": "--gw-seed-base 43: request_seed(qid, 43) instead of the frozen seed law base 42; item keys suffixed ':s43'; reported as cohort gw45k_s43 and pooled with seed 42 only with item-clustered bootstrap",
+ "rule": "carry the unified mechanisms mmx:95 (Direction 1, cross-layer minimax) and mmx:95:canary (Direction 1 + temporal support-shock control) regardless of DG Wave A accuracy: DG samples at temperature 1, paired accuracy CIs at n = 24 span +/-12-20 points, so selecting on DG Wave A accuracy would be selection on noise. DG Wave A is used only as a receipt (tiers, holds, solves ran as intended) and for cost. A defect found in Wave A would be disclosed and the arm replaced by its nearest working variant",
+ "utc": "2026-12-19T11:22:44.584095+00:00"
+}

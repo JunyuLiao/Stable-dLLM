@@ -1,0 +1,71 @@
+{
+ "arms": [
+  "allkept_fa4",
+  "fix@97",
+  "fix@95",
+  "fix@90",
+  "mmx:95",
+  "mmx:95:canary"
+ ],
+ "branch": "multi-models",
+ "build_seconds": 130.3,
+ "cohorts": {
+  "lbv2": 60
+ },
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "GENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "experiments/gate2d_analysis.py",
+  "experiments/gate2d_control.py",
+  "experiments/gate2d_dg.py",
+  "experiments/gate2d_report.py",
+  "experiments/gate2d_runner.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md",
+  "tests/test_gate2d.py"
+ ],
+ "enable_thinking": true,
+ "fa4_binding": {
+  "FA4_LOCAL_FIX": "1",
+  "FIX_51994": "1"
+ },
+ "finished_utc": "2026-12-19T14:15:55.893602+00:00",
+ "gate": "2D",
+ "gate_final": {
+  "capture": 31,
+  "cute": 14,
+  "triton": 58
+ },
+ "git_commit": "4a25b8ca24340bf4fdc7838cda29b020c9ba382d",
+ "global_layers": [
+  5,
+  11,
+  17,
+  23,
+  29
+ ],
+ "lease_hours_end": 5.8015,
+ "lease_hours_start": 4.8436,
+ "mode": "PIECEWISE",
+ "model": "dg",
+ "out": "results/gate2d_dynamic_sparsity_20261219/phase2_waveB/attempt001",
+ "read_only": true,
+ "resident": "ResidentPagedFA4",
+ "sampler_observer": {
+  "acceptance": "native eb_mask returned directly",
+  "gate2d_wrapper": "pre-step canvas hash; compiled step unchanged",
+  "no_rng_added": true,
+  "observed_ast_sha256": "52878ff5e92f011e2f0465630c6b81177e8933a016cdfec786713810ade8f605",
+  "observer": "diffusiongemma_fresh_20261113.sampler (installed by Gate 2D once per process)",
+  "original_source_sha256": "a623a3b30db3f0e70cb798d62cba7e6a4333861a7ad38931765e7c4d1045706d",
+  "probability": "native temperature-scaled, top-k/top-p filtered, softcapped model logits distribution",
+  "stripped_return_ast_identical": true
+ },
+ "started_utc": "2026-12-19T13:18:27.590508+00:00",
+ "status": "complete"
+}

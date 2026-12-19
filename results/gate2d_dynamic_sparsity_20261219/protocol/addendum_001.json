@@ -1,0 +1,45 @@
+{
+ "addendum": "Wave A arm selection (SDAR, LLaDA) and queue reorder",
+ "branch": "multi-models",
+ "controls": "Phase 1 fixed tiers (fix@97/95/90/85) and allkept_fa4 on the same items in the same deterministic runtime serve as matched controls (bit-exact reproducibility verified: SDAR/LLaDA parity with Gate 2M, DG in-process repeat); they are not rerun",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "GENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "experiments/gate2d_common.py",
+  "experiments/gate2d_control.py",
+  "experiments/gate2d_dg.py",
+  "experiments/gate2d_runner.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md",
+  "tests/test_gate2d.py"
+ ],
+ "evidence": "Phase 1 SDAR RULER-32K dev26 complete (26 items; fix@95 / allkept parity 52/52 with Gate 2M) + first LLaDA items",
+ "findings": [
+  "request-level tier oracle restricted to sparse tiers saves only ~4% EffKV/canvas vs fix@95 on SDAR (1.24 vs 1.29): discovery cost floors EffKV, so request-level selection has little room",
+  "parameter-free Call-0 budget statistics (normalized minimax-curve knee, Shannon effective support, 80-95% coverage) all map to budgets denser than the 0.85 tier (knee_x ~ 0.21 of prefix tiles): as budget rules they saturate",
+  "Call-0 statistics vs per-item oracle: Spearman 0.0-0.25 (SDAR); 4 damaged items at fix@95 -> underpowered",
+  "every sparse tier diverges from dense (100/104 pairs, median first divergence at call 2); dense calls/canvas CV 0.59, 55% of dense steps are forced commits; near-threshold fragility fires in 56-63% of 4-call windows even on dense"
+ ],
+ "gate": "2D",
+ "git_commit": "831a79624127019993479b9412a805ead53a799c",
+ "queue": "Phase 1 queue stopped after its LLaDA step started; new order: LLaDA Phase 1 (running) -> SDAR Wave A -> LLaDA Wave A -> DG Phase 1 (LBv2 24 + dense_piecewise, GW-45K 15) -> DG Wave A (arms fixed after the DG Phase 1 audit in addendum_002)",
+ "rationale": {
+  "d2s": "Direction 2, cost-neutral: tier re-chosen only at the frozen scheduled refreshes from a sampler-native fragility indicator (unaccepted rows within 10% (relative) of the acceptance boundary in the sampler's own units; one universal band for all models); no extra discovery",
+  "mmx": "Direction 1: cross-layer extension of the frozen Theorem 3.3 minimax allocator (per-layer discrete tiers by greedy water-filling of the Call-0 capped minimax residual lamcap@t, total budget = the nominal fixed tier's; no fitted constant). mmx:95 tests budget-neutral reallocation vs fix@95; mmx:97 tests savings vs fix@95",
+  "mmx_relw": "objective sensitivity: mass-weighted relative residual instead of the max residual score"
+ },
+ "utc": "2026-12-19T09:01:19.075361+00:00",
+ "waveA_arms_sdar_llada": [
+  "mmx:95",
+  "mmx:97",
+  "mmx:95:obj=relw",
+  "d2s:near_any:97/95",
+  "d2s:near_any:97/90",
+  "d2s:near_any:95/90"
+ ]
+}

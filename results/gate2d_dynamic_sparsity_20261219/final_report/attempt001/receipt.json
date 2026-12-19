@@ -1,0 +1,83 @@
+{
+ "aborted_runs": [
+  "phase1/attempt001 (shard-namespace collision with the smoke run; 1 record; unused)"
+ ],
+ "addenda": [
+  "addendum_001.json",
+  "addendum_002.json",
+  "addendum_003.json",
+  "addendum_004.json",
+  "addendum_005.json",
+  "addendum_006.json",
+  "addendum_007.json",
+  "addendum_008.json",
+  "addendum_009.json"
+ ],
+ "branch": "multi-models",
+ "decision": "D-081",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "experiments/gate2d_analysis.py",
+  "experiments/gate2d_common.py",
+  "experiments/gate2d_control.py",
+  "experiments/gate2d_dg.py",
+  "experiments/gate2d_report.py",
+  "experiments/gate2d_runner.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md",
+  "tests/test_gate2d.py"
+ ],
+ "gate": "2D",
+ "git_commit": "4a25b8ca24340bf4fdc7838cda29b020c9ba382d",
+ "gpu": {
+  "lease_hours": 8.2763,
+  "verified": true
+ },
+ "parity": {
+  "dg_gw45k": {
+   "compared": 15,
+   "equal": 0,
+   "reference": "Gate 2M M4-DG allkept_fa4 (fix@95 has no prior GW-45K reference: M4-DG used B = 64)"
+  },
+  "dg_lbv2": {
+   "compared": 24,
+   "equal": 1,
+   "reference": "Gate 2S-4 merged audit (allkept_fa4, geo:2:disc=fast@95)"
+  },
+  "llada_lbv2": {
+   "compared": 0,
+   "equal": 0,
+   "reference": null
+  },
+  "llada_ruler": {
+   "compared": 52,
+   "equal": 52,
+   "reference": "Gate 2M M4 (allkept_fa4, geo_full) by dev26 index"
+  },
+  "sdar_ruler": {
+   "compared": 52,
+   "equal": 52,
+   "reference": "Gate 2M M4 (allkept_fa4, geo_full) by dev26 index"
+  }
+ },
+ "phase2_rows": 256,
+ "privacy_findings": 0,
+ "protocol": "results/gate2d_dynamic_sparsity_20261219/protocol/gate2d_protocol.json",
+ "read_only": {
+  "changed": {},
+  "paths_checked": 17,
+  "unchanged": true
+ },
+ "runs": [
+  "results/gate2d_dynamic_sparsity_20261219/phase1/attempt002",
+  "results/gate2d_dynamic_sparsity_20261219/phase2_waveA/attempt001",
+  "results/gate2d_dynamic_sparsity_20261219/phase2_waveB/attempt001"
+ ],
+ "utc": "2026-12-19T16:53:04.089828+00:00"
+}

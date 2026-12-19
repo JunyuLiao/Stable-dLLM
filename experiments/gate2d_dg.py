@@ -117,7 +117,9 @@ def install_sampler(worker):
 
 
 # ================================================================================================ cohorts
-def gw45k_rows():
+def gw45k_rows(seed_base=42):
+    """GW-45K dev15 rows. ``seed_base`` != 42 is a seed replicate (new native-sampler draw on the same exposed items):
+    its item keys carry ``:s<base>`` so replicates never pair with, or overwrite, the seed-42 records."""
     from experiments import gate3_dg_e2e as e3
     from experiments.diffusiongemma_graphwalks_20261121.runner import request_seed
     c.sealed_guard("dg_gw45k_dev15")
@@ -126,7 +128,8 @@ def gw45k_rows():
     out = []
     for i, qid in enumerate(base["ids"]):
         row = dict(rows[qid])
-        row.update(_idx=i, item_key=c.item_key("dg", qid), seed=request_seed(qid, 42), cohort="gw45k",
+        key = c.item_key("dg", qid) + ("" if seed_base == 42 else f":s{seed_base}")
+        row.update(_idx=i, item_key=key, seed=request_seed(qid, seed_base), cohort="gw45k", seed_base=seed_base,
                    stratum=row.get("problem_type") or row.get("bin"), max_tokens=GW_MAX_TOKENS, _qid=qid)
         out.append(row)
     return out, prep
@@ -329,7 +332,7 @@ def cmd_run(args):
     cohorts, prep = {}, None
     for name in args.cohorts:
         if name == "gw45k":
-            rows, prep = gw45k_rows()
+            rows, prep = gw45k_rows(args.gw_seed_base)
             cohorts[name] = rows
         elif name == "lbv2":
             cohorts[name] = lbv2_rows(args.lbv2_n)
@@ -353,7 +356,7 @@ def cmd_run(args):
         scorer = Scorer(prep)
         try:
             for cname, rows in cohorts.items():
-                sub = f"dg_{cname}"
+                sub = f"dg_{cname}" + ("" if cname != "gw45k" or args.gw_seed_base == 42 else f"_s{args.gw_seed_base}")
                 rows = [rows[i] for i in args.items] if args.items else rows
                 rows = rows[:args.limit] if args.limit else rows
                 shard_root = c.private_dir(c.PRIVATE / "shards" / c.run_key(out) / sub)
@@ -386,6 +389,7 @@ def cmd_run(args):
                                    skip=1 - acc["kept_tiles"] / acc["eligible_tiles"] if acc.get("eligible_tiles") else None,
                                    controller=ctrl.describe() if ctrl else dict(name=a.split("#")[0], family="control"),
                                    refreshes=len(glog), forced_refreshes=int(getattr(pol, "g2d_forced_calls", 0) or 0),
+                                   vetoed_refreshes=int(getattr(pol, "g2d_vetoed", 0) or 0),
                                    mean_B=sum(e["B"] for e in glog) / len(glog) if glog else None,
                                    mean_tier=(sum(t for t in tiers if isinstance(t, float)) / len(tiers)) if tiers else None,
                                    steps_observed=len(obs.steps), lease_hours=round(c.lease_hours(), 4),
@@ -423,6 +427,7 @@ def main(argv=None):
     r.add_argument("--limit", type=int, default=0)
     r.add_argument("--items", type=int, nargs="*", default=None)
     r.add_argument("--lbv2-n", type=int, default=24)
+    r.add_argument("--gw-seed-base", type=int, default=42, help="GW-45K seed replicate (42 = the frozen seed law)")
     r.add_argument("--stop-hours", type=float, default=c.SOFT_CUTOFF_HOURS)
     r.add_argument("--no-observer", action="store_true", help="diagnostic: do not install the sampler observer")
     args = p.parse_args(argv)

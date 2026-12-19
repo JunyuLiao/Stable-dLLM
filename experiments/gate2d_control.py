@@ -345,7 +345,8 @@ class LayerMinimax(Controller):
 
     def end_request(self):
         tiers = list((self.alloc or {}).values())
-        return dict(solves=self.solves, alloc_mean_tier=sum(tiers) / len(tiers) if tiers else None,
+        return dict(super().end_request(), solves=self.solves,
+                    alloc_mean_tier=sum(tiers) / len(tiers) if tiers else None,
                     alloc_hist={str(t): tiers.count(t) for t in self.mtiers})
 
     def describe(self):
@@ -441,7 +442,7 @@ class Escalate(Controller):
                     patience=self.patience)
 
     def end_request(self):
-        return dict(escalations=self.fired, forced_refreshes=self.forced)
+        return dict(super().end_request(), escalations=self.fired, forced_refreshes=self.forced)
 
 
 class Switch(Controller):
@@ -480,7 +481,8 @@ class Switch(Controller):
         return dict(super().describe(), indicator=self.indicator, calm=self.calm, alert=self.alert, refresh_every=self.r)
 
     def end_request(self):
-        return dict(alert_windows=self.alerts, windows=self.windows, indicator_fires=self.fires)
+        return dict(super().end_request(), alert_windows=self.alerts, windows=self.windows,
+                    indicator_fires=self.fires)
 
 
 class Combined(Escalate):
@@ -524,9 +526,25 @@ class Combined(Escalate):
 
 # ================================================================================================ registry
 def build(name, model, layers):
-    """Controller for arm ``name`` (Gate 2D grammar). ``layers`` = GLOBAL layer indices of the model."""
+    """Controller for arm ``name`` (Gate 2D grammar). ``layers`` = GLOBAL layer indices of the model. A trailing
+    ``:canary`` / ``:r<k>`` on a non-fixed arm adds the temporal refresh control to that controller."""
     from experiments.gate2d_common import THRESHOLD
     tau = THRESHOLD.get(model)
+    if not name.startswith("fix@"):
+        parts = name.split(":")
+        temporal = {}
+        while parts and (parts[-1] == "canary" or (parts[-1][:1] == "r" and parts[-1][1:].isdigit())):
+            t = parts.pop()
+            if t == "canary":
+                temporal["canary"] = True
+            else:
+                temporal["refresh_every"] = int(t[1:])
+        if temporal:
+            ctrl = build(":".join(parts), model, layers)
+            ctrl.name = name
+            for k, v in temporal.items():
+                setattr(ctrl, k, v)
+            return ctrl
     if name.startswith("fix@"):                                 # fix@<s>[:r<k>][:canary]
         parts = name[4:].split(":")
         kw = {}

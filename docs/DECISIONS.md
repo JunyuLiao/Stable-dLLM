@@ -5709,3 +5709,23 @@ Sources: `results/gate2a2_ruler_long_20261214/final_report/attempt001/` (`go_no_
 
 Sources: `results/gate2s1_paper_sota_e2e_20261215/final_report/attempt001/` (`go_no_go.json`, `README.md`,
 `summary.md`, `exploration_log.md`, `receipt.json`, `final_complete.json`).
+
+## 2026-12-19 — Close Gate 2D (calibration-free dynamic sparsity exploration, D-081): exploratory; no strong Contribution 3
+
+- Keep `geo@95` (Stable-dLLM, balanced `cap = 2k`, r = 4) as the frozen default. No zero-calibration dynamic
+  policy beat it clearly across the three models on exposed long-context dev cohorts (8.276 GPU-h).
+- Record cross-layer minimax `mmx:95` as a cost-neutral, suggestive candidate:
+  - +1.4 [+0.1, +3.7] points pooled on the deterministic cohorts, from 4 discordant items (p = 0.125), at
+    +0.3% EffKV/canvas.
+  - It needs a pre-registered confirmation before any claim.
+- Record the refresh support-shock gate `:canary` as a cost lever comparable to a sparser fixed tier, not a win
+  (-10.5% EffKV/canvas, -3.9 [-12.1, +3.9] points). It is a named variant of the inherited cross-step-reuse
+  progress clock (initial implementation by Yuhan).
+- Negative results to keep:
+  - per-request Call-0 budget rules; Call-0 variance is mostly between layers (SDAR 40-67%, DG 55-93%), not
+    requests;
+  - sampler-side damage alarms (they fire as often under dense decoding; trajectories diverge at call 1-2);
+  - per-canvas re-solve, extended tiers, a mass-weighted minimax objective, `mmx` + canary, static half-rate
+    refresh;
+  - a repetition-triggered rescue for DG GraphWalks runaways (capped outputs are not loops).
+- Sources: `results/gate2d_dynamic_sparsity_20261219/final_report/attempt001/summary.md` and `phase1_report.md`.

@@ -341,3 +341,90 @@ def test_temporal_refresh_control():
         ctl.build("fix@95:bogus", "sdar", range(3))
     from experiments.gate2d_runner import arm_dir
     assert arm_dir("fix@95:r8") != arm_dir("fix@95") and arm_dir("fix@97:canary") != arm_dir("fix@97")
+
+
+def test_temporal_suffix_on_dynamic_controllers():
+    sw = ctl.build("d2s:near_any:97/95:canary", "sdar", range(3))
+    assert isinstance(sw, ctl.Switch) and sw.canary and sw.name == "d2s:near_any:97/95:canary"
+    sw.reset_request()
+    sw.new_canvas()
+    sw.begin_call(5)
+    sw.on_canary(0.9)
+    assert sw.veto(2, 5, 0) and not sw.veto(0, 5, 0)
+    assert sw.end_request()["alert_windows"] == 0          # Switch's own end_request (temporal counters on policy)
+    m = ctl.build("mmx:95:r8", "dg", (5, 11))
+    assert isinstance(m, ctl.LayerMinimax) and m.refresh_every == 8 and m.veto(11, 5, 5)
+
+
+def test_phase2_buckets():
+    from experiments import gate2d_analysis as an
+    assert an.bucket(dict(cohort="ruler", task="niah_multikey_2")) == "retrieval"
+    assert an.bucket(dict(cohort="ruler", task="fwe")) == "aggregation"
+    assert an.bucket(dict(cohort="ruler", task="qa_1")) == "qa"
+    assert an.bucket(dict(cohort="lbv2", stratum="long")) == "long"
+    assert an.held(dict(vetoed_refreshes=3)) == 3 and an.held(dict(ctrl_vetoed_layer_refreshes=5)) == 5
+    assert an.held(dict()) is None
+
+
+def test_two_way_variance():
+    from experiments import gate2d_analysis as an
+    d = an.two_way([[1.0, 3.0], [1.0, 3.0]])                  # pure layer effect
+    assert abs(d["layer"] - 1) < 1e-12 and abs(d["item"]) < 1e-12
+    d = an.two_way([[1.0, 1.0], [5.0, 5.0], [3.0, 3.0]])      # pure item effect
+    assert abs(d["item"] - 1) < 1e-12
+    assert an.two_way([[2.0, 2.0], [2.0, 2.0]]) is None
+
+
+def test_temporal_counters_survive_subclass_end_request():
+    m = ctl.build("mmx:95:canary", "sdar", range(3))
+    m.reset_request()
+    m.new_canvas()
+    m.begin_call(5)
+    m.on_canary(0.9)
+    assert m.veto(2, 5, 0)
+    e = m.end_request()
+    assert e["canary_checks"] == 1 and e["vetoed_layer_refreshes"] == 1 and "solves" in e
+    sw = ctl.build("d2s:near_any:97/95:r8", "sdar", range(3))
+    sw.reset_request()
+    assert sw.veto(1, 5, 0)
+    assert sw.end_request()["vetoed_layer_refreshes"] == 1
+
+
+def test_request_work_and_cap():
+    from experiments import gate2d_analysis as an
+    r = dict(arm="fix@95", effkv_per_call=0.1, N=200, finish_reason="length")
+    assert abs(an.ekr(r) - 20.0) < 1e-12 and an.at_cap(r) == 1.0
+    assert an.ekr(dict(arm="allkept_fa4", N=50)) == 50.0
+    assert an.at_cap(dict(at_cap=False)) == 0.0 and an.at_cap(dict()) is None
+
+
+def test_mmx_receipt_counterfactual(tmp_path, monkeypatch):
+    from experiments import gate2d_analysis as an
+
+    def spec(lam95, lam90, lam97):
+        return {"lamcap@95": lam95, "lamcap@90": lam90, "lamcap@97": lam97, "B@95": 10, "B@90": 20, "B@97": 6,
+                "relw@95": 0.3, "relw@90": 0.2, "relw@97": 0.4}
+    log = [dict(c=1, t=1, l=0, tier=0.95, spec=spec(0.5, 0.3, 0.6)), dict(c=1, t=1, l=1, tier=0.95, spec=spec(0.2, 0.1, 0.3)),
+           dict(c=1, t=5, l=0, tier=0.90, spec=spec(0.5, 0.3, 0.6)), dict(c=1, t=5, l=1, tier=0.97, spec=spec(0.2, 0.1, 0.3))]
+    monkeypatch.setattr(an, "subdirs", lambda run: ["sdar_ruler"])
+    monkeypatch.setattr(an, "load_recs", lambda run, sub: {"mmx:95": {0: {}}})
+    monkeypatch.setattr(an, "shard", lambda run, sub, arm, idx: dict(refresh_log=log))
+    monkeypatch.setattr(an.c, "rel", lambda p: "run")
+    rows = an.mmx_receipt([tmp_path], arms=("mmx:95",))
+    assert len(rows) == 1 and rows[0]["scope"] == "canvas1" and rows[0]["refreshes"] == 1
+    assert abs(rows[0]["worst_layer_obj"] - 0.3) < 1e-12 and abs(rows[0]["worst_layer_obj_uniform"] - 0.5) < 1e-12
+    assert abs(rows[0]["budget_ratio"] - 26 / 20) < 1e-12
+
+
+def test_pooling_helpers():
+    from experiments import gate2d_analysis as an
+    assert an.sign_test(4, 0) == 0.125 and an.sign_test(0, 0) is None and an.sign_test(3, 3) == 1.0
+    m, lo, hi = an.cluster_bootstrap([1.0, 1.0, 0.0, 0.0], ["a", "a", "b", "b"], seed=1, reps=2000)
+    assert m == 0.5 and 0.0 <= lo <= hi <= 1.0
+
+
+def test_git_identity_keeps_first_path_intact():
+    from experiments import gate2d_common as c
+    ident = c.git_identity()
+    assert set(ident) >= {"git_commit", "branch", "dirty_tracked", "dirty_tracked_files"}
+    assert all(not f.startswith(("GENTS", " ")) for f in ident["dirty_tracked_files"])

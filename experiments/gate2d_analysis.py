@@ -397,6 +397,7 @@ def phase1(run, out_dir):
                          "auroc_damage_vs_dense", "dense_alarm_rate_at_damage_median", "auroc_item_damaged_vs_not",
                          "value_mean", "value_min", "value_max"])
     c.write_csv(out_dir / "phase1_items.csv", item_rows)
+    c.write_csv(out_dir / "phase1_call0_variance.csv", call0_variance(run))
     c.write_public(out_dir / "phase1_summary.json", dict(run=c.rel(run), utc=c.utc(), **c.git_identity(),
                                                          subs=summary))
     return summary, audit_rows, item_rows
@@ -423,6 +424,202 @@ def merged(runs):
     return out
 
 
+VARIANCE_KEYS = ("lamcap@95", "rmax@95", "relw@95", "knee_x", "ess_r2_wmean", "k90_umax_wmean", "xrel@0.1")
+
+
+def two_way(M):
+    """Fractions of the total sum of squares of an items x layers matrix explained by the item (request) main effect,
+    the layer main effect and their interaction (balanced two-way decomposition, one observation per cell)."""
+    I, L = len(M), len(M[0])
+    g = sum(map(sum, M)) / (I * L)
+    im = [sum(r) / L for r in M]
+    lm = [sum(M[i][j] for i in range(I)) / I for j in range(L)]
+    tot = sum((M[i][j] - g) ** 2 for i in range(I) for j in range(L))
+    if tot <= 0:
+        return None
+    si = L * sum((x - g) ** 2 for x in im)
+    sl = I * sum((x - g) ** 2 for x in lm)
+    return dict(item=si / tot, layer=sl / tot, interaction=1 - (si + sl) / tot)
+
+
+def call0_variance(run, arm="fix@95"):
+    """Request vs layer share of the variance of Call-0 spectrum statistics (first refresh of canvas 1, per layer)."""
+    run = Path(run)
+    rows = []
+    for sub in subdirs(run):
+        specs = []
+        for idx in sorted(load_recs(run, sub).get(arm, {})):
+            sh = shard(run, sub, arm, idx)
+            if sh:
+                specs.append({e["l"]: e["spec"] for e in sh.get("refresh_log") or [] if e["c"] == 1 and e["t"] == 1})
+        specs = [s for s in specs if s]
+        if len(specs) < 3:
+            continue
+        layers = sorted(set.intersection(*[set(s) for s in specs]))
+        model, cohort = sub.split("_", 1)
+        for key in VARIANCE_KEYS:
+            M = [[s[l].get(key) for l in layers] for s in specs]
+            if any(x is None or (isinstance(x, float) and math.isnan(x)) for r in M for x in r):
+                continue
+            d = two_way([[float(x) for x in r] for r in M])
+            if d:
+                rows.append(dict(model=model, cohort=cohort, statistic=key, items=len(specs), layers=len(layers),
+                                 **{f"share_{k}": round(v, 4) for k, v in d.items()}))
+    return rows
+
+
+def mmx_receipt(runs, arms=("mmx:95", "mmx:95:canary"), level=0.95, obj="lamcap"):
+    """Out-of-sample check of the cross-layer minimax allocation inside its own trajectories: at every refresh after
+    the solve point (canvas 1 / call 1), compare the chosen per-layer tiers with the counterfactual uniform ``level``
+    on the logged spectra: worst-layer objective, summed budget, mean mass-weighted residual."""
+    rows = []
+    for run in runs:
+        run = Path(run)
+        if not run.exists():
+            continue
+        for sub in subdirs(run):
+            recs = load_recs(run, sub)
+            for arm in arms:
+                acc = defaultdict(list)
+                for idx in sorted(recs.get(arm, {})):
+                    sh = shard(run, sub, arm, idx)
+                    if not sh:
+                        continue
+                    ev = defaultdict(dict)
+                    for e in sh.get("refresh_log") or []:
+                        ev[(e["c"], e["t"])][e["l"]] = e
+                    for (cc, t), lay in sorted(ev.items()):
+                        if (cc, t) == (1, 1) or len(lay) < 2:
+                            continue
+                        tiers = {l: e["tier"] for l, e in lay.items()}
+                        if all(abs(x - level) < 1e-9 for x in tiers.values()):
+                            continue
+
+                        def g(e, tier, key):
+                            return float(e["spec"][f"{key}@{int(round(tier * 100))}"])
+                        acc["canvas1" if cc == 1 else "later_canvases"].append((
+                            max(g(e, tiers[l], obj) for l, e in lay.items()), max(g(e, level, obj) for e in lay.values()),
+                            sum(g(e, tiers[l], "B") for l, e in lay.items()), sum(g(e, level, "B") for e in lay.values()),
+                            mean([g(e, tiers[l], "relw") for l, e in lay.items()]),
+                            mean([g(e, level, "relw") for e in lay.values()])))
+                model, cohort = sub.split("_", 1)
+                for scope, v in acc.items():
+                    n = len(v)
+                    rows.append(dict(model=model, cohort=cohort, arm=arm, scope=scope, refreshes=n,
+                                     worst_layer_obj=mean([x[0] for x in v]), worst_layer_obj_uniform=mean([x[1] for x in v]),
+                                     frac_refreshes_worst_lower=sum(x[0] < x[1] - 1e-12 for x in v) / n,
+                                     budget_ratio=sum(x[2] for x in v) / sum(x[3] for x in v),
+                                     mean_relw=mean([x[4] for x in v]), mean_relw_uniform=mean([x[5] for x in v]),
+                                     run=c.rel(run)))
+    return rows
+
+
+POOLS = (("deterministic", ("sdar_ruler", "llada_ruler", "llada_lbv2")),
+         ("dg_gw45k_all_seeds", ("dg_gw45k", "dg_gw45k_s43", "dg_gw45k_s44")),
+         ("dg_all", ("dg_lbv2", "dg_gw45k", "dg_gw45k_s43", "dg_gw45k_s44")),
+         ("all", ("sdar_ruler", "llada_ruler", "llada_lbv2", "dg_lbv2", "dg_gw45k", "dg_gw45k_s43", "dg_gw45k_s44")))
+
+
+def sign_test(wins, losses):
+    """Exact two-sided binomial sign test on discordant pairs."""
+    n = wins + losses
+    if n == 0:
+        return None
+    k = min(wins, losses)
+    p = sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n
+    return min(1.0, 2 * p)
+
+
+def cluster_bootstrap(diffs, clusters, seed, reps=10000):
+    """Mean of ``diffs`` with a percentile CI from resampling clusters (items pooled over seeds share a cluster)."""
+    import random
+    by = defaultdict(list)
+    for d, k in zip(diffs, clusters):
+        by[k].append(d)
+    keys = sorted(by)
+    rng = random.Random(seed)
+    stats = []
+    for _ in range(reps):
+        pick = [keys[rng.randrange(len(keys))] for _ in keys]
+        v = [x for k in pick for x in by[k]]
+        stats.append(sum(v) / len(v))
+    stats.sort()
+    return sum(diffs) / len(diffs), stats[int(0.025 * (reps - 1))], stats[int(0.975 * (reps - 1))]
+
+
+def pooled(runs, arms=("mmx:95", "fix@95:canary", "fix@95:r8", "mmx:95:canary", "d2s:near_any:97/95", "fix@97",
+                       "fix@90", DENSE), refs=("fix@95", "fix@97", DENSE)):
+    """Post-hoc pooled paired comparisons over cohorts (and GW seeds), clustered by item (seed suffix stripped)."""
+    M = merged(runs)
+    rows = []
+    for name, subs in POOLS:
+        for arm in arms:
+            for ref in refs:
+                if arm == ref:
+                    continue
+                da, de, dw, cl, wins, losses = [], [], [], [], 0, 0
+                used = []
+                for sub in subs:
+                    m = M.get(sub, {})
+                    if arm not in m or ref not in m:
+                        continue
+                    common = sorted(set(m[arm]) & set(m[ref]))
+                    if common:
+                        used.append(sub)
+                    for k in common:
+                        a, b = m[arm][k], m[ref][k]
+                        d = a["score"] - b["score"]
+                        da.append(d)
+                        de.append(ekc(a) / ekc(b) - 1)
+                        dw.append(ekr(a) / ekr(b) - 1)
+                        cl.append(f"{sub.split('_')[0]}:{k.split(':s')[0]}")
+                        wins, losses = wins + (d > 0), losses + (d < 0)
+                if len(da) < 2:
+                    continue
+                acc = cluster_bootstrap(da, cl, c.BOOT_SEED)
+                eff = cluster_bootstrap(de, cl, c.BOOT_SEED)
+                req = cluster_bootstrap(dw, cl, c.BOOT_SEED)
+                rows.append(dict(pool=name, cohorts=";".join(used), arm=arm, ref=ref, n_pairs=len(da),
+                                 n_clusters=len(set(cl)), d_acc=acc[0], d_acc_lo=acc[1], d_acc_hi=acc[2],
+                                 wins=wins, losses=losses, sign_test_p=sign_test(wins, losses),
+                                 rel_effkv_canvas=eff[0], rel_effkv_canvas_lo=eff[1], rel_effkv_canvas_hi=eff[2],
+                                 rel_effkv_request=req[0], rel_effkv_request_lo=req[1], rel_effkv_request_hi=req[2]))
+    return rows
+
+
+RULER_FAMILY = (("niah", "retrieval"), ("cwe", "aggregation"), ("fwe", "aggregation"), ("vt", "tracking"),
+                ("qa", "qa"))
+
+
+def bucket(r):
+    """Reporting bucket: LongBench-v2 / GraphWalks length or problem stratum; RULER task family."""
+    if r.get("cohort") == "ruler":
+        t = str(r.get("task") or "")
+        return next((f for p, f in RULER_FAMILY if t.startswith(p)), "other")
+    return r.get("stratum")
+
+
+def ekr(r):
+    """Attention work per request in dense-call units: N x EffKV/call (charges extra canvases, e.g. runaway output)."""
+    e = ek(r)
+    return None if e is None else e * r["N"]
+
+
+def at_cap(r):
+    """1 if the request stopped at the output-token cap instead of the native stop rule."""
+    if r.get("finish_reason") is not None:
+        return float(r["finish_reason"] == "length")
+    if r.get("at_cap") is not None:
+        return float(bool(r["at_cap"]))
+    return None
+
+
+def held(r):
+    """Scheduled layer refreshes the temporal control held (no discovery), when the arm has one."""
+    v = r.get("vetoed_refreshes")
+    return r.get("ctrl_vetoed_layer_refreshes") if v is None else v
+
+
 def phase2(runs, out_csv, refs=("fix@95", "fix@90", "fix@97", DENSE), only=None):
     """Per (model, cohort, arm[, stratum]) Pareto rows with item-paired bootstrap CIs vs the reference arms, merging
     several run directories by public item key (fixed-tier controls from Phase 1 pair with Phase 2 dynamic arms on
@@ -433,17 +630,20 @@ def phase2(runs, out_csv, refs=("fix@95", "fix@90", "fix@97", DENSE), only=None)
         for arm, by in sorted(recs.items()):
             if only and arm not in only and arm not in refs:
                 continue
-            strata = sorted({r.get("stratum") for r in by.values()}, key=str)
-            for st in [None] + (strata if cohort == "lbv2" and len(strata) > 1 else []):
-                keys = sorted(k for k, r in by.items() if st is None or r.get("stratum") == st)
+            strata = sorted({bucket(r) for r in by.values()}, key=str)
+            for st in [None] + (strata if len(strata) > 1 else []):
+                keys = sorted(k for k, r in by.items() if st is None or bucket(r) == st)
                 rs = [by[k] for k in keys]
                 row = dict(model=model, cohort=cohort, stratum=st or "all", arm=arm, n=len(rs),
                            accuracy=mean([r["score"] for r in rs]), effkv_per_call=mean([ek(r) for r in rs]),
                            effkv_per_canvas=mean([ekc(r) for r in rs]), N_over_C=mean([r["N_over_C"] for r in rs]),
                            N=mean([r["N"] for r in rs]), T=mean([r["T"] for r in rs]),
+                           effkv_per_request=mean([ekr(r) for r in rs]), cap_hit_rate=mean([at_cap(r) for r in rs]),
                            realized_skip=mean([r.get("skip") for r in rs]),
                            mean_tier=mean([r.get("mean_tier") for r in rs]),
                            forced_refreshes=mean([r.get("forced_refreshes") for r in rs]),
+                           layer_refreshes=mean([r.get("refreshes") for r in rs]),
+                           held_refreshes=mean([held(r) for r in rs]),
                            runs=";".join(sorted({r["_run"].split("/", 2)[-1] for r in rs})))
                 for ref in refs:
                     if ref == arm or ref not in recs:
@@ -456,6 +656,10 @@ def phase2(runs, out_csv, refs=("fix@95", "fix@90", "fix@97", DENSE), only=None)
                                            seed=c.BOOT_SEED)
                     e = c.paired_bootstrap([ekc(by[k]) for k in common], [ekc(recs[ref][k]) for k in common],
                                            seed=c.BOOT_SEED)
+                    w = c.paired_bootstrap([ekr(by[k]) for k in common], [ekr(recs[ref][k]) for k in common],
+                                           seed=c.BOOT_SEED)
+                    row.update({f"d_ekr_vs_{tag}": w["delta"], f"d_ekr_vs_{tag}_lo": w["ci_lo"],
+                                f"d_ekr_vs_{tag}_hi": w["ci_hi"]})
                     q = c.paired_bootstrap([by[k]["N_over_C"] for k in common],
                                            [recs[ref][k]["N_over_C"] for k in common], seed=c.BOOT_SEED)
                     row.update({f"d_acc_vs_{tag}": b["delta"], f"d_acc_vs_{tag}_lo": b["ci_lo"],
@@ -466,7 +670,7 @@ def phase2(runs, out_csv, refs=("fix@95", "fix@90", "fix@97", DENSE), only=None)
                 rows.append(row)
     cols = sorted({k for r in rows for k in r}, key=lambda k: (k.startswith("d_") or k.startswith("n_paired"), k))
     head = ["model", "cohort", "stratum", "arm", "n", "accuracy", "effkv_per_call", "effkv_per_canvas", "N_over_C", "N",
-            "T", "realized_skip", "mean_tier", "forced_refreshes", "runs"]
+            "T", "effkv_per_request", "cap_hit_rate", "realized_skip", "mean_tier", "forced_refreshes", "layer_refreshes", "held_refreshes", "runs"]
     c.write_csv(out_csv, rows, columns=head + [k for k in cols if k not in head])
     return rows
 

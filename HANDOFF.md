@@ -1,3 +1,48 @@
+## 2026-12-19 — Gate 2D closed: calibration-free dynamic sparsity exploration (D-081), exploratory; no strong Contribution 3
+
+Commits on `multi-models`, all local and not pushed:
+- Supervisor docs: `62e97dd63`.
+- Harness: `831a79624`. Mechanisms and analysis: `4a25b8ca2`.
+- Final code, public report and this entry: the commit that adds this entry.
+
+Run facts:
+- One H100 MPS lease, 2026-12-19T08:27:53Z to 16:44Z, 8.276 GPU-h, under the 9.5 h soft cutoff and the 10.5 h
+  hard cap. The watchdog never fired. Release verified (Default, 0 MiB, 0%, 0 apps, 0 ECC).
+- Exposed dev cohorts only; sealed and unseen Gate 2 material untouched. 30 CPU unit tests pass, privacy scan 0
+  findings, and the frozen kernels, prior `results/gate2*` and `Global_Supervisor/` are unchanged.
+- Every arm choice was frozen in a dated protocol addendum (`protocol/addendum_001`-`009`) before its runs.
+
+Conclusion:
+- No zero-calibration dynamic policy clearly beats fixed `geo@95` across SDAR, LLaDA2.2 and DiffusionGemma.
+- Cross-layer minimax `mmx:95` (same total budget, re-split across layers once per request by Theorem 3.3
+  water-filling over discrete tiers) is cost-neutral:
+  - +1.4 [+0.1, +3.7] points pooled over the 100 deterministic items, but only 4 discordant items (4 / 0,
+    p = 0.125).
+  - +1.0 [-3.3, +5.2] over all 175 item clusters.
+  - Its worst-layer-residual mechanism holds out of sample on SDAR and LLaDA, not on DG.
+- The refresh support-shock gate `:canary` cuts EffKV/canvas by 10.5% for -3.9 [-12.1, +3.9] points, about the
+  same trade as `geo@97`.
+- Falsified or no better than fixed tiers:
+  - per-request Call-0 rules (layer variance dominates request variance);
+  - sampler-side step alarms (normal dense unevenness looks the same);
+  - per-canvas re-solve, extended tiers, a mass-weighted objective, `mmx` + canary, static half-rate refresh;
+  - a repetition rescue for DG GraphWalks runaways (they are not loops).
+
+Disclosures:
+- DG trajectories do not reproduce Gate 2S-4 / Gate 2M records (cause not found). All Gate 2D DG arms share one
+  runtime, and dense PIECEWISE = all-kept on 24/24 items.
+- All pooling is post hoc.
+- Single-seed DG GW-45K swings by 15+ points.
+
+Next steps:
+- If Contribution 3 is pursued, pre-register `mmx:95` vs `geo@95` on a fresh, larger deterministic split; it
+  needs many more discordant items.
+- Test an on-device (predicated) canary under clean timing.
+- Use at least 3 seeds per arm for any DG GW accuracy claim.
+
+Sources: `results/gate2d_dynamic_sparsity_20261219/final_report/attempt001/` (`summary.md`, `phase1_report.md`,
+`phase2_closed_loop.csv`, `phase2_pooled.csv`, `receipt.json`, `final_complete.json`).
+
 ## 2026-12-15 — Gate 2S-1 closed: paper-best Fair SOTA audit + real H100 SOTA E2E (D-064), mechanical NO-GO (C2, C3 fail; C1, C4, C5 pass)
 
 Commits on `multi-models`, all local and not pushed:

@@ -64,6 +64,17 @@ FROZEN_FILES = ("experiments/gate1_10_policy.py", "experiments/gate1_11_kernels.
                 "experiments/gate1_15_sota.py",
                 "results/gate1_15_protocol_sota_audit_20261209/final_report/attempt001/sealed_cohort_inventory.json",
                 "Global_Supervisor")
+def git_identity():
+    """``git rev-parse HEAD`` + dirty tracked files. Overrides the Gate 2A-1 helper, whose ``strip()`` of the whole
+    porcelain output drops the first character of the first path (``AGENTS.md`` -> ``GENTS.md``)."""
+    import subprocess
+    out = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=REPO, capture_output=True,
+                         text=True).stdout
+    files = sorted(line[3:] for line in out.splitlines() if line.strip())
+    return dict(git_commit=git("rev-parse", "HEAD"), branch=git("branch", "--show-current"), dirty_tracked=bool(files),
+                dirty_tracked_files=files)
+
+
 SEALED_MARKERS = ("20261215", "ruler4k", "ruler_4k", "ruler128k", "ruler_128k", "unseen", "parents", "gw90k",
                   "gw-90k", "graphwalks90k", "90k_bfs", "aime26", "sealed_reserve", "sdar_le32k", "sdar_gt32k",
                   "long108", "llada_long")
