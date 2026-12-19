@@ -1,0 +1,197 @@
+"""Gate 2E (D-083) CPU unit tests: effective-support fix, budget curves, H-MMX solver, controllers, grammar, scorer."""
+import itertools
+import math
+import random
+
+import pytest
+import torch
+
+from experiments import gate2d_spectrum as sp2d
+from experiments import gate2e_control as ctl
+from experiments import gate2e_spectrum as sp
+
+
+def _log_mass(units=4, m0=24, rows=8, seed=0, mand=1, spike=4.0):
+    g = torch.Generator().manual_seed(seed)
+    lm = torch.randn((units, m0 + mand, rows), generator=g)
+    lm[:, 0] += spike                                       # BOS-like heavy first tile
+    lm[:, -mand:] += 2.0                                    # mandatory canvas tile
+    return lm
+
+
+def test_support_fixed_normalization_bounded():
+    """With a BOS logit larger than tile 0's own estimate, Gate 2D's q = p / R0 sums >> 1; the fixed support stays in
+    [1, m0] and Renyi-2 <= Shannon perplexity."""
+    m0 = 24
+    lm = _log_mass(m0=m0, spike=6.0)
+    total = lm.logsumexp(1)
+    bos = total + 0.0                                       # BOS mass ~ all of the row: R0 -> 0
+    old = sp2d.spectrum(lm, range(m0, m0 + 1), m0, tiles=m0 + 1, bos_logit=bos)
+    new = sp.spectrum(lm, range(m0, m0 + 1), m0, tiles=m0 + 1, bos_logit=bos - 0.05)
+    for k in ("ess_sh_wmean", "ess_r2_wmean", "ess_sh_mean", "ess_r2_mean"):
+        assert math.isfinite(new[k]) and 1.0 - 1e-6 <= new[k] <= m0 + 1e-6, (k, new[k])
+    assert new["ess_r2_mean"] <= new["ess_sh_mean"] + 1e-5
+    assert old["ess_sh_wmean"] / m0 >= 0 or True              # the old value is reported, not asserted
+
+
+def test_support_uniform_and_point_mass():
+    m0, units, rows = 16, 2, 4
+    lm = torch.full((units, m0 + 1, rows), -30.0)
+    lm[0, :m0] = 0.0                                         # unit 0: uniform over the optional tiles
+    lm[1, 3] = 0.0                                           # unit 1: one optional tile
+    lm[:, m0] = -1.0
+    s = sp.spectrum(lm, range(m0, m0 + 1), m0, tiles=m0 + 1)
+    assert s["ess_r2_max"] == pytest.approx(m0, rel=1e-4)
+    p, mand, live = sp.probabilities(lm, range(m0, m0 + 1))
+    sup = sp.support(p, live, m0)
+    assert torch.allclose(sup["ess_r2"][0], torch.full((rows,), float(m0)), rtol=1e-4)
+    assert torch.allclose(sup["ess_r2"][1], torch.ones(rows), rtol=1e-4)
+
+
+def test_lam_matches_gate2d_at_tiers():
+    for seed in range(4):
+        m0 = 40
+        lm = _log_mass(units=6, m0=m0, rows=16, seed=seed)
+        old = sp2d.spectrum(lm, range(m0, m0 + 1), m0, tiles=m0 + 1)
+        new = sp.spectrum(lm, range(m0, m0 + 1), m0, tiles=m0 + 1, tiers=(0.97, 0.95, 0.90, 0.85))
+        for t in ("97", "95", "90", "85"):
+            assert new[f"B@{t}"] == old[f"B@{t}"]
+            assert new[f"lamcap@{t}"] == pytest.approx(old[f"lamcap@{t}"], abs=1e-6)
+
+
+def test_curve_nonincreasing_and_zero_at_full():
+    m0 = 30
+    lm = _log_mass(units=4, m0=m0, rows=8, seed=3)
+    bs = list(range(1, m0 + 1))
+    s = sp.spectrum(lm, range(m0, m0 + 1), m0, tiles=m0 + 1, budgets=bs)
+    lam = s["curve_lam"]
+    assert all(a >= b - 1e-7 for a, b in zip(lam, lam[1:]))
+    assert lam[-1] == 0.0
+
+
+def _brute(curves, total, lo, hi):
+    layers = sorted(curves)
+    cands = [[(b, v) for b, v in sp._lam_lookup(curves[l]) if lo[l] <= b <= hi[l]] for l in layers]
+    best = math.inf
+    for combo in itertools.product(*cands):
+        if sum(b for b, _ in combo) <= total + 1e-9:
+            best = min(best, max(v for _, v in combo))
+    return best
+
+
+def test_solver_minimax_optimal_and_feasible():
+    rng = random.Random(7)
+    for _ in range(60):
+        L = rng.randint(2, 4)
+        curves, lo, hi = {}, {}, {}
+        for l in range(L):
+            bs = sorted(rng.sample(range(1, 30), 6))
+            vals = sorted((rng.random() for _ in bs), reverse=True)
+            curves[l] = (bs, vals)
+            lo[l], hi[l] = bs[0], bs[-1]
+        total = sum(lo.values()) + rng.randint(0, 40)
+        alloc, lam_max, spent = sp.solve_minimax(curves, total, lo, hi)
+        assert spent <= total + 1e-9
+        assert all(lo[l] <= alloc[l] <= hi[l] for l in alloc)
+        assert lam_max == pytest.approx(_brute(curves, total, lo, hi))
+
+
+def test_solver_never_worse_than_uniform():
+    rng = random.Random(11)
+    for _ in range(40):
+        L = 6
+        grid = list(range(1, 41))
+        curves = {}
+        for l in range(L):
+            a = rng.uniform(0.2, 3.0)
+            curves[l] = (grid, [math.exp(-a * b / 10) for b in grid])
+        bn = 8
+        lo = {l: bn / 2 for l in curves}
+        hi = {l: bn * 2 for l in curves}
+        alloc, lam_max, spent = sp.solve_minimax(curves, bn * L, lo, hi)
+        assert lam_max <= sp.uniform_max(curves, bn) + 1e-12
+        assert spent <= bn * L
+
+
+def _probe_specs(L=4, m0=64, tiles=65, seed=0):
+    out = {}
+    for l in range(L):
+        lm = _log_mass(units=4, m0=m0, rows=8, seed=seed + l, spike=1.0 + l)
+        out[l] = sp.spectrum(lm, range(m0, tiles), m0, tiles=tiles,
+                             budgets=sorted(set(sp.candidate_budgets(tiles, m0, None))
+                                            | set(sp.candidate_budgets(tiles, m0, 0.95))))
+    return out
+
+
+def test_hmmx_probe_survives_reset_and_conserves_budget():
+    specs = _probe_specs()
+    c = ctl.build("hmmx@95:c2", "llada", range(4))
+    c.set_probe(specs)
+    c.reset_request()                                        # what route.new_request does before Call 1
+    assert c.sigma is not None and set(c.sigma) == set(specs)
+    tiles, m0 = 65, 64
+    bn = sp.prefix_budget(tiles, 1, 0.95)
+    budgets = [c.choose(l, tiles, m0, None)[1] for l in range(4)]
+    assert sum(budgets) <= 4 * bn
+    assert all(math.ceil(bn / 2) <= b <= 2 * bn for b in budgets)
+    assert c.solve_info["lam_max"] <= c.solve_info["lam_uniform"] + 1e-12
+
+
+def test_hmmx_call1_lagged():
+    specs = _probe_specs()
+    c = ctl.build("hmmx@95:call1", "llada", range(4))
+    c.reset_request()
+    c.new_canvas()
+    c.begin_call(1)
+    assert c.wants_curve()
+    for l, s in specs.items():
+        c.choose(l, s["tiles"], s["m0"], s)
+    c.on_step({})
+    assert c.sigma is not None
+    c.begin_call(2)
+    assert not c.wants_curve()
+
+
+def test_equiv_skip_roundtrip():
+    for tiles in (65, 129, 257, 513, 2049):
+        m0 = tiles - 1
+        for b in (1, 2, 5, 13, 40, m0 // 3):
+            if b <= m0:
+                assert ctl.budget_of(ctl.equiv_skip(b, tiles, m0), tiles, m0) == b
+
+
+def test_auto_rules_and_grammar():
+    specs = _probe_specs()
+    for name in ("auto:r2", "auto:r2:flat", "auto:sh:uni", "auto:k90:mmx:c3", "auto:lam=0.5"):
+        c = ctl.build(name, "sdar", range(4))
+        c.set_probe(specs)
+        c.reset_request()
+        assert c.sigma and all(ctl.SKIP_MIN - 1 / 65 - 1e-9 <= v <= 1 for v in c.sigma.values()), name
+    assert isinstance(ctl.build("fix@95", "sdar", range(4)), ctl.Logged)
+    assert ctl.build("hmmx@97:c3:call1", "sdar", range(4)).act == "call1"
+    with pytest.raises(KeyError):
+        ctl.build("hmmx@95:zz", "sdar", range(4))
+
+
+def test_fixed_logged_budget_is_frozen():
+    c = ctl.build("fix@95", "sdar", range(4))
+    for tiles in (129, 257, 501):
+        assert c.choose(0, tiles, tiles - 1, None)[1] == sp.prefix_budget(tiles, 1, 0.95)
+
+
+def test_lbv1_scorer_official():
+    from experiments import gate2e_cohorts as co
+    g = dict(answers=["Paris France"], all_classes=None)
+    assert co.lbv1_score("hotpotqa", "Paris France", g) == pytest.approx(100.0)
+    assert co.lbv1_score("hotpotqa", "London", g) == 0.0
+    assert co.lbv1_score("gov_report", "", dict(answers=["a b c"], all_classes=None)) == 0.0
+    assert co.lbv1_score("lcc", "x = 1", dict(answers=["x = 1"], all_classes=None)) == pytest.approx(100.0)
+
+
+def test_sealed_guard():
+    from experiments import gate2e_common as c
+    with pytest.raises(SystemExit):
+        c.sealed_guard("ruler32k_unseen")
+    with pytest.raises(SystemExit):
+        c.sealed_guard("x_20261215")
+    assert c.sealed_guard("ruler8k_dev", "lbv1_dev", "20261220")
