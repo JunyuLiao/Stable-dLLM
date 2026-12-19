@@ -40,6 +40,44 @@ def budget_of(sigma, tiles, m0):
     return max(1, min(m0, sp.prefix_budget(tiles, tiles - m0, min(max(sigma, 0.0), 0.999999))))
 
 
+# Per-model layer profiles for ``hmmx@..:prof`` (``{model: {"sigma": {layer: mean equivalent skip}, "source": str}}``),
+# set by the runner from a profile file before a cohort runs (no accuracy labels: mean of Call-1-solved H-MMX splits
+# of OTHER cohorts' requests).
+PROFILES = {}
+PROF_REF = (4097, 4096)                                        # reference geometry of a stored profile split
+
+
+def set_profile(model, sigma, source):
+    PROFILES[model] = dict(sigma={int(k): float(v) for k, v in sigma.items()}, source=source)
+
+
+def load_profile(path, model, cohort):
+    """Set ``model``'s profile from a profile file (``{model: {cohort: {"sigma": .., "items": n, "from": [..]}}}``):
+    the entry for ``cohort`` (leave-cohort-out) or, if absent, the model's ``"all"`` entry."""
+    import json
+    from pathlib import Path as _P
+    doc = json.loads(_P(path).read_text())[model]
+    key = cohort if cohort in doc else "all"
+    set_profile(model, doc[key]["sigma"], f"{_P(path).name}:{model}:{key}")
+    return key
+
+
+def profile_split(sigma, level, c_layer, ref=PROF_REF):
+    """Budget-neutral integer split at the reference geometry: multipliers ``budget_of(sigma_l) / mean`` clamped to
+    ``[1/c, c]``, scaled to ``L * b_nom(level)``, largest-remainder rounded."""
+    tiles, m0 = ref
+    bn = sp.prefix_budget(tiles, tiles - m0, level)
+    raw = {l: float(budget_of(s_, tiles, m0)) for l, s_ in sigma.items()}
+    mean = sum(raw.values()) / len(raw)
+    mult = {l: min(max(v / mean, 1 / c_layer), c_layer) for l, v in raw.items()}
+    for _ in range(50):                                      # renormalize the clamped multipliers to mean 1
+        z = sum(mult.values()) / len(mult)
+        mult = {l: min(max(v / z, 1 / c_layer), c_layer) for l, v in mult.items()}
+        if abs(sum(mult.values()) / len(mult) - 1) < 1e-9:
+            break
+    return largest_remainder({l: bn * m for l, m in mult.items()}, 1, m0)
+
+
 def largest_remainder(x, lo, hi):
     """Integer budgets ``{l: b_l}`` with ``sum b_l = round(sum x_l)`` (floors, then +1 to the largest fractional parts;
     ties -> lower layer), each clamped to ``[lo, hi]``."""
@@ -84,8 +122,8 @@ def rule_target(rule, spec):
 class HMMX(g2d.Controller):
     family = "hmmx"
 
-    def __init__(self, level=0.95, c_layer=2.0, act="probe", name=None):
-        self.level, self.c_layer, self.act = level, float(c_layer), act
+    def __init__(self, level=0.95, c_layer=2.0, act="probe", name=None, model=None):
+        self.level, self.c_layer, self.act, self.model = level, float(c_layer), act, model
         super().__init__(tier=level, name=name or f"hmmx@{int(round(level * 100))}:c{c_layer:g}:{act}")
 
     # ---------------------------------------------------------------- lifecycle
@@ -97,6 +135,17 @@ class HMMX(g2d.Controller):
         specs = getattr(self, "probe_specs", None)
         if self.act == "probe" and specs:
             self.solve(specs)
+        elif self.act == "prof":
+            prof = PROFILES.get(self.model)
+            if prof is None:
+                raise RuntimeError(f"{self.name}: no layer profile set for {self.model}")
+            alloc = profile_split(prof["sigma"], self.level, self.c_layer)
+            self.alloc0, self.geo0, self._bcache = alloc, {l: PROF_REF for l in alloc}, {}
+            self.sigma = {l: equiv_skip(alloc[l], *PROF_REF) for l in alloc}
+            self.solve_info = dict(source=prof["source"], spent=sum(alloc.values()), n_layers=len(alloc),
+                                   mult_min=min(alloc.values()) / (sum(alloc.values()) / len(alloc)),
+                                   mult_max=max(alloc.values()) / (sum(alloc.values()) / len(alloc)),
+                                   sigma_mean=sum(self.sigma.values()) / len(self.sigma), canvas=0, call=0)
 
     def collecting(self):
         return self.act == "call1" and self.canvas == 1 and self.call == 1 and self.sigma is None
@@ -275,7 +324,8 @@ class Logged(g2d.Controller):
 def build(name, model, layers):
     """Gate 2E grammar on top of Gate 2D's (``fix@<s>`` -> ``Logged``):
 
-    * ``hmmx@<level>[:c<c>][:call1]``  (default ``c2``, probe activation)
+    * ``hmmx@<level>[:c<c>][:call1|:probe|:prof]``  (default ``c2``, probe activation; ``prof`` = Call-1 active
+      per-model layer profile from ``PROFILES``)
     * ``auto:<rule>[:mmx|:flat|:uni][:c<c>][:call1]`` with ``rule`` in ``r2 | r2u | sh | k90 | k80 | knee | lknee | lam=<x>``
     """
     if name.startswith("fix@") and ":" not in name:
@@ -286,11 +336,11 @@ def build(name, model, layers):
         for p in parts[1:]:
             if p.startswith("c") and p[1:].replace(".", "", 1).isdigit():
                 kw["c_layer"] = float(p[1:])
-            elif p in ("call1", "probe"):
+            elif p in ("call1", "probe", "prof"):
                 kw["act"] = p
             else:
                 raise KeyError(name)
-        return HMMX(name=name, **kw)
+        return HMMX(name=name, model=model, **kw)
     if name.startswith("auto:"):
         parts = name.split(":")[1:]
         kw = {}

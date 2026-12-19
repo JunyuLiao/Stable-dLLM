@@ -307,3 +307,38 @@ def test_auto_knee_rules_and_shared_network_knee():
     b = {l: c.choose(l, 65, 64, None)[1] for l in range(4)}
     assert len(set(b.values())) == 1                                   # uniform split
     assert b[0] == sp.prefix_budget(65, 1, nk[0])
+
+
+def test_profile_activation_budget_neutral_and_bounded(tmp_path):
+    import json
+    sigma = {l: 0.90 + 0.002 * l for l in range(36)}
+    f = tmp_path / "prof.json"
+    f.write_text(json.dumps({"sdar": {"ruler8k": {"sigma": {str(k): v for k, v in sigma.items()}},
+                                      "all": {"sigma": {str(k): 0.95 for k in sigma}}}}))
+    assert ctl.load_profile(f, "sdar", "ruler8k") == "ruler8k"
+    for name in ("hmmx@95:c2:prof", "hmmx@97:c3:prof"):
+        c = ctl.build(name, "sdar", range(36))
+        c.reset_request()
+        assert c.sigma is not None and c.solve_info["source"].endswith("sdar:ruler8k")
+        lv, cl = c.level, c.c_layer
+        for tiles in (113, 251, 513, 2049):
+            m0 = tiles - 1
+            b = [c.choose(l, tiles, m0, None)[1] for l in range(36)]
+            bn = sp.prefix_budget(tiles, 1, lv)
+            assert abs(sum(b) - 36 * bn) <= 1                       # budget-neutral (rounding)
+            assert min(b) >= math.floor(bn / cl) and max(b) <= math.ceil(bn * cl) + 1
+            assert b[0] >= b[-1]                                    # lower skip -> more budget
+    assert ctl.load_profile(f, "sdar", "lbv2") == "all"
+    c = ctl.build("hmmx@95:c2:prof", "sdar", range(36))
+    c.reset_request()
+    b = [c.choose(l, 513, 512, None)[1] for l in range(36)]
+    assert len(set(b)) == 1                                         # flat profile -> uniform split
+
+
+def test_build_profiles_leave_cohort_out():
+    from experiments import gate2e_analysis as an
+    data = {("sdar", "a"): {"hmmx@95:c2:call1": {0: dict(sigma={"0": 0.9, "1": 0.96})}},
+            ("sdar", "b"): {"hmmx@95:c2:call1": {0: dict(sigma={"0": 0.8, "1": 0.98})}}}
+    doc = an.build_profiles(data)
+    assert doc["sdar"]["a"]["sigma"] == {"0": 0.8, "1": 0.98} and doc["sdar"]["a"]["from"] == ["b"]
+    assert doc["sdar"]["all"]["sigma"]["0"] == pytest.approx(0.85)

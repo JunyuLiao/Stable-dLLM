@@ -211,6 +211,8 @@ def cmd_run(args):
         with Gate() as gate:
             for cname, (rows, _) in cohorts.items():
                 sub = f"{model}_{cname}"
+                if args.profile:
+                    log(f"layer profile {ctl.load_profile(args.profile, model, cname)} for {sub}")
                 rows = [r for r in rows if r["_idx"] in set(args.items)] if args.items else rows
                 rows = rows[:args.limit] if args.limit else rows
                 shard_root = c.private_dir(c.PRIVATE / "shards" / c.run_key(out) / sub)
@@ -272,6 +274,7 @@ def main(argv=None):
     r.add_argument("--lbv2-per", type=int, default=16)
     r.add_argument("--stop-hours", type=float, default=c.SOFT_CUTOFF_HOURS)
     r.add_argument("--no-lease", action="store_true")
+    r.add_argument("--profile", default=None, help="layer-profile file for hmmx@..:prof arms (leave-cohort-out)")
     r.add_argument("--record-arms", nargs="*", default=[], help="Stage 3: save the first refresh event's keep maps")
     r.add_argument("--record-items", type=int, nargs="*", default=[])
     args = p.parse_args(argv)

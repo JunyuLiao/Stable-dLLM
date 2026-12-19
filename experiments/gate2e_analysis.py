@@ -283,6 +283,78 @@ def fidelity_rows(data, levels=(0.95, 0.97), c_layer=2.0):
     return out
 
 
+def profile_rows(data, arm="hmmx@95:c2", level=0.95):
+    """Is the H-MMX split a request-specific allocation or a stable per-model layer profile? Per item: the worst-layer
+    residual on its canvas-1 Call-1 curves of (a) uniform, (b) its own split (``arm``), (c) the leave-one-out mean
+    layer profile of ``arm`` over the OTHER items of the same model (all cohorts), re-scaled to the item's nominal
+    total (budget-neutral), (d) the Call-1 oracle split."""
+    from experiments import gate2e_control as ctl
+    prof = defaultdict(dict)                                      # model -> {(cohort, idx): {layer: sigma}}
+    for (model, cohort), arms in data.items():
+        for i, r in arms.get(arm, {}).items():
+            if r.get("sigma"):
+                prof[model][(cohort, i)] = {int(k): float(v) for k, v in r["sigma"].items()}
+    out = []
+    for (model, cohort), arms in sorted(data.items()):
+        if model == "dg" or not prof.get(model):
+            continue
+        for i in sorted(arms.get(arm, {})):
+            s95 = _shard(model, cohort, "fixat95", i)
+            own = prof[model].get((cohort, i))
+            if not s95 or not own:
+                continue
+            cs = {l: v for l, v in call1_specs(s95).items() if v.get("curve_b")}
+            common = sorted(set(cs) & set(own))
+            others = [v for k, v in prof[model].items() if k != (cohort, i)]
+            if len(common) < 3 or not others:
+                continue
+            geo = {l: (cs[l]["tiles"], cs[l]["m0"]) for l in common}
+            cv = {l: (cs[l]["curve_b"], cs[l]["curve_lam"]) for l in common}
+            bn = {l: sp.prefix_budget(geo[l][0], geo[l][0] - geo[l][1], level) for l in common}
+            mean_sig = {l: statistics.mean(o[l] for o in others if l in o) for l in common}
+            raw = {l: ctl.budget_of(mean_sig[l], *geo[l]) for l in common}
+            scale = sum(bn.values()) / sum(raw.values())
+            loo = ctl.largest_remainder({l: raw[l] * scale for l in common}, 1, min(g[1] for g in geo.values()))
+            ownb = {l: ctl.budget_of(own[l], *geo[l]) for l in common}
+            h = ctl.HMMX(level=level, c_layer=2.0)
+            h.solve({l: cs[l] for l in common})
+            orc = {l: h.mapped(*geo[l])[l] for l in common}
+
+            def lmax(b):
+                return max(sp.lam_of(cv[l], b[l]) for l in common)
+            lu, lo_, lw, lc = lmax(bn), lmax(loo), lmax(ownb), lmax(orc)
+            out.append(dict(model=model, cohort=cohort, idx=i, arm=arm, lam_uniform=lu, lam_own=lw,
+                            lam_loo_profile=lo_, lam_call1_oracle=lc,
+                            captured_own=(lu - lw) / (lu - lc) if lu - lc > 1e-9 else None,
+                            captured_loo_profile=(lu - lo_) / (lu - lc) if lu - lc > 1e-9 else None,
+                            budget_ratio_loo=sum(loo.values()) / sum(bn.values())))
+    return out
+
+
+def build_profiles(data, arm="hmmx@95:c2:call1", cohorts=None):
+    """Per-model layer profiles from Call-1-solved H-MMX splits (no accuracy labels): for every cohort of the model the
+    mean equivalent skip per layer over the requests of the OTHER cohorts (leave-cohort-out), plus ``all``."""
+    per = defaultdict(lambda: defaultdict(list))                 # model -> cohort -> [sigma dicts]
+    for (model, cohort), arms in data.items():
+        for r in arms.get(arm, {}).values():
+            if r.get("sigma"):
+                per[model][cohort].append({int(k): float(v) for k, v in r["sigma"].items()})
+    out = {}
+    for model, by in per.items():
+        names = sorted(set(by) | set((cohorts or {}).get(model, ())))
+        doc = {}
+        for held in names + ["all"]:
+            src = [x for co, xs in by.items() if co != held for x in xs]
+            if not src:
+                continue
+            layers = sorted(set.intersection(*(set(x) for x in src)))
+            doc[held] = dict(sigma={str(l): statistics.mean(x[l] for x in src) for l in layers}, items=len(src),
+                             **{"from": sorted(co for co in by if co != held)})
+        out[model] = doc
+    return dict(arm=arm, rule="leave-cohort-out mean equivalent skip per layer of Call-1-solved H-MMX splits; "
+                              "no accuracy labels", **out)
+
+
 # ================================================================================================ auto-signal audit
 def request_signals(specs):
     """Request-level implied skips of each zero-calibration rule (per-layer budget = statistic, averaged over layers)

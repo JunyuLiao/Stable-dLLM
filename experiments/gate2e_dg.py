@@ -133,6 +133,8 @@ def cmd_run(args):
         try:
             for cname, rows in cohorts.items():
                 sub = f"dg_{cname}" + ("" if cname != "gw45k" or args.gw_seed_base == 42 else f"_s{args.gw_seed_base}")
+                if args.profile:
+                    log(f"layer profile {ctl.load_profile(args.profile, 'dg', cname)} for {sub}")
                 rows = [x for x in rows if x["_idx"] in set(args.items)] if args.items else rows
                 rows = rows[:args.limit] if args.limit else rows
                 shard_root = c.private_dir(c.PRIVATE / "shards" / c.run_key(out) / sub)
@@ -198,6 +200,7 @@ def main(argv=None):
     sub = p.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
     r.add_argument("--cohorts", nargs="+", default=["lbv1"])
+    r.add_argument("--profile", default=None, help="layer-profile file for hmmx@..:prof arms (leave-cohort-out)")
     r.add_argument("--arms", nargs="+", required=True)
     r.add_argument("--out", required=True)
     r.add_argument("--limit", type=int, default=0)
