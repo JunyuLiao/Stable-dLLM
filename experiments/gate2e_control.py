@@ -40,6 +40,40 @@ def budget_of(sigma, tiles, m0):
     return max(1, min(m0, sp.prefix_budget(tiles, tiles - m0, min(max(sigma, 0.0), 0.999999))))
 
 
+def largest_remainder(x, lo, hi):
+    """Integer budgets ``{l: b_l}`` with ``sum b_l = round(sum x_l)`` (floors, then +1 to the largest fractional parts;
+    ties -> lower layer), each clamped to ``[lo, hi]``."""
+    target = int(round(sum(x.values())))
+    fl = {l: math.floor(v + 1e-9) for l, v in x.items()}
+    rem = target - sum(fl.values())
+    for l in sorted(x, key=lambda l: (-(x[l] - fl[l]), l))[:max(rem, 0)]:
+        fl[l] += 1
+    out = {l: int(min(max(v, lo), hi)) for l, v in fl.items()}
+    excess = sum(out.values()) - max(target, len(out) * lo)
+    while excess > 0:                                      # a lower clamp added tiles: take them from the largest
+        l = max((l for l in out if out[l] > lo), key=lambda l: (out[l], -l), default=None)
+        if l is None:
+            break
+        out[l] -= 1
+        excess -= 1
+    return out
+
+
+def map_split(alloc0, geo0, tiles, m0, level=None):
+    """Budgets of a split solved at geometry ``geo0[l] = (tiles0, m00)`` re-applied at ``(tiles, m0)``.
+
+    With a nominal ``level`` (H-MMX): ``x_l = (b_l0 / b_nom(geo0_l)) * b_nom(tiles, m0)``, so the per-refresh total
+    never exceeds the fixed tier's (``sum_l b_l0 <= sum_l b_nom(geo0_l)``). Without (auto): proportional to the optional
+    tile count, ``x_l = b_l0 * m0 / m00``. Largest-remainder rounding keeps the total; a ceil round trip through an
+    equivalent skip would inflate small budgets (e.g. 3 -> 4 tiles at 8K)."""
+    if level is not None:
+        bn = sp.prefix_budget(tiles, tiles - m0, level)
+        x = {l: alloc0[l] / sp.prefix_budget(g[0], g[0] - g[1], level) * bn for l, g in geo0.items()}
+    else:
+        x = {l: alloc0[l] * m0 / g[1] for l, g in geo0.items()}
+    return largest_remainder(x, 1, m0)
+
+
 def rule_target(rule, spec):
     """Per-unit budget target of one layer's spectrum under an auto rule (activity-weighted over rows and units)."""
     key = {"r2": "ess_r2_wmean", "r2u": "ess_r2_umax_wmean", "sh": "ess_sh_wmean", "k90": "k90_wmean",
@@ -59,7 +93,7 @@ class HMMX(g2d.Controller):
         """New request: the probe spectra (set before ``generate`` by ``set_probe``) survive the reset and are solved
         here, so a probe-activated split is in place before Call 1."""
         super().reset_request()
-        self.curves, self.sigma, self.solve_info = {}, None, None
+        self.curves, self.sigma, self.solve_info, self.alloc0, self.geo0, self._bcache = {}, None, None, None, None, {}
         specs = getattr(self, "probe_specs", None)
         if self.act == "probe" and specs:
             self.solve(specs)
@@ -95,8 +129,23 @@ class HMMX(g2d.Controller):
         alloc, lam_max, spent = sp.solve_minimax(curves, total, lo, hi)
         self._finish(specs, curves, alloc, lam_max, spent, total)
 
-    def _finish(self, specs, curves, alloc, lam_max, spent, total, **extra):
+    def mapped(self, tiles, m0):
+        key = (tiles, m0)
+        if key not in self._bcache:
+            self._bcache[key] = map_split(self.alloc0, self.geo0, tiles, m0, self.map_level())
+        return self._bcache[key]
+
+    def map_level(self):
+        return self.level
+
+    def _store(self, specs, alloc):
+        self.alloc0 = {l: int(alloc[l]) for l in alloc}
+        self.geo0 = {l: (int(specs[l]["tiles"]), int(specs[l]["m0"])) for l in alloc}
+        self._bcache = {}
         self.sigma = {l: equiv_skip(alloc[l], specs[l]["tiles"], specs[l]["m0"]) for l in alloc}
+
+    def _finish(self, specs, curves, alloc, lam_max, spent, total, **extra):
+        self._store(specs, alloc)
         ref = {l: self.nominal(specs[l]["tiles"], specs[l]["m0"]) for l in specs}
         uni = max(sp.lam_of(curves[l], ref[l]) for l in curves)
         self.solve_info = dict(lam_max=lam_max, lam_uniform=uni, spent=spent, total=total,
@@ -116,9 +165,8 @@ class HMMX(g2d.Controller):
     def target(self, layer, tiles, m0, spec):
         if self.collecting() and spec and spec.get("curve_b"):
             self.curves[layer] = spec
-        if self.sigma is not None and layer in self.sigma:
-            sig = self.sigma[layer]
-            return round(sig, 5), budget_of(sig, tiles, m0)
+        if self.alloc0 is not None and layer in self.alloc0:
+            return round(self.sigma[layer], 5), self.mapped(tiles, m0)[layer]
         return self.level, None
 
     def on_step(self, st):
@@ -185,8 +233,11 @@ class Auto(HMMX):
             alloc, lam_max, spent = sp.solve_minimax(curves, total, lo, hi)
         self._finish_auto(specs, curves, alloc, lam_max, spent, total, target)
 
+    def map_level(self):
+        return None
+
     def _finish_auto(self, specs, curves, alloc, lam_max, spent, total, target):
-        self.sigma = {l: equiv_skip(alloc[l], specs[l]["tiles"], specs[l]["m0"]) for l in alloc}
+        self._store(specs, alloc)
         mean = max(1, int(math.ceil(total / len(alloc) - 1e-9)))
         uni = max(sp.lam_of(curves[l], mean) for l in curves)
         tiles = {l: specs[l]["tiles"] for l in specs}
@@ -199,9 +250,8 @@ class Auto(HMMX):
     def target(self, layer, tiles, m0, spec):
         if self.collecting() and spec and spec.get("curve_b"):
             self.curves[layer] = spec
-        if self.sigma is not None and layer in self.sigma:
-            sig = self.sigma[layer]
-            return round(sig, 5), budget_of(sig, tiles, m0)
+        if self.alloc0 is not None and layer in self.alloc0:
+            return round(self.sigma[layer], 5), self.mapped(tiles, m0)[layer]
         return 0.95, None
 
     def describe(self):

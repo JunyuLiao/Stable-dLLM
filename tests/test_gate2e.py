@@ -195,3 +195,39 @@ def test_sealed_guard():
     with pytest.raises(SystemExit):
         c.sealed_guard("x_20261215")
     assert c.sealed_guard("ruler8k_dev", "lbv1_dev", "20261220")
+
+
+def test_map_split_no_inflation_and_identity():
+    """Regression: a split solved at the probe geometry (113 tiles) re-applied one tile later (114) must not inflate
+    small budgets through a ceil round trip; same geometry returns the solved budgets."""
+    alloc0 = {0: 3, 1: 10, 2: 5, 3: 2}
+    geo0 = {l: (113, 112) for l in alloc0}
+    assert ctl.map_split(alloc0, geo0, 113, 112, 0.95) == alloc0
+    bn = sp.prefix_budget(114, 1, 0.95)
+    out = ctl.map_split(alloc0, geo0, 114, 113, 0.95)
+    assert sum(out.values()) <= 4 * bn
+    assert out == alloc0                                    # nominal 5 -> 5: unchanged
+    for tiles in (129, 257, 1025, 2049):
+        m0 = tiles - 1
+        out = ctl.map_split(alloc0, geo0, tiles, m0, 0.95)
+        assert sum(out.values()) <= len(alloc0) * sp.prefix_budget(tiles, 1, 0.95) + 1e-9
+        auto = ctl.map_split(alloc0, geo0, tiles, m0, None)
+        assert abs(sum(auto.values()) - sum(alloc0.values()) * m0 / 112) <= 1
+
+
+def test_largest_remainder_total():
+    x = {0: 1.4, 1: 2.6, 2: 3.5, 3: 0.5}
+    out = ctl.largest_remainder(x, 1, 100)
+    assert sum(out.values()) == round(sum(x.values()))
+    assert all(v >= 1 for v in out.values())
+
+
+def test_hmmx_live_budgets_never_exceed_fixed():
+    specs = _probe_specs(L=6, m0=112, tiles=113)
+    c = ctl.build("hmmx@95:c2", "sdar", range(6))
+    c.set_probe(specs)
+    c.reset_request()
+    for tiles in (113, 114, 120, 200):
+        m0 = tiles - 1
+        tot = sum(c.choose(l, tiles, m0, None)[1] for l in range(6))
+        assert tot <= 6 * sp.prefix_budget(tiles, 1, 0.95)

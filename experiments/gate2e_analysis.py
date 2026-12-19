@@ -142,7 +142,7 @@ def cell_rows(data):
                 if not idxs:
                     continue
                 rs = [recs[i] for i in idxs]
-                row = dict(model=model, cohort=cohort, context=CONTEXT.get(cohort), group=gname, arm=arm, n=len(rs),
+                row = dict(model=model, cohort=cohort, ctx_len=CONTEXT.get(cohort), group=gname, arm=arm, n=len(rs),
                            accuracy=statistics.mean(score(r) for r in rs),
                            effkv_per_call=_mean(r.get("effkv_per_call") for r in rs),
                            effkv_per_canvas=_mean(ekc(r) for r in rs),
@@ -192,7 +192,7 @@ def oracle_rows(data):
         f95 = arms.get("fix@95", {})
         ak = arms["allkept_fa4"]
         fails95 = [i for i, _ in ok if i in f95 and score(f95[i]) < score(ak[i]) - LOSSLESS_TOL]
-        rows.append(dict(model=model, cohort=cohort, context=CONTEXT.get(cohort), n=len(ok),
+        rows.append(dict(model=model, cohort=cohort, ctx_len=CONTEXT.get(cohort), n=len(ok),
                          fix95_lossless_share=1 - len(fails95) / len(ok),
                          oracle_mean_skip=statistics.mean(t for _, t in ok),
                          **{f"oracle_{k}": v for k, v in sorted(cnt.items())}))
@@ -244,8 +244,8 @@ def fidelity_rows(data, levels=(0.95, 0.97), c_layer=2.0):
                 if not hp.sigma or not hc.sigma:
                     continue
                 geo = {l: (cs[l]["tiles"], cs[l]["m0"]) for l in common}
-                bp = {l: ctl.budget_of(hp.sigma[l], *geo[l]) for l in common}
-                bc = {l: ctl.budget_of(hc.sigma[l], *geo[l]) for l in common}
+                bp = {l: hp.mapped(*geo[l])[l] for l in common}
+                bc = {l: hc.mapped(*geo[l])[l] for l in common}
                 bn = {l: sp.prefix_budget(geo[l][0], geo[l][0] - geo[l][1], lv) for l in common}
                 lu = max(sp.lam_of(ccurves[l], bn[l]) for l in common)
                 lp = max(sp.lam_of(ccurves[l], bp[l]) for l in common)
@@ -302,7 +302,7 @@ def signal_rows(data):
                 continue
             ak = arms.get("allkept_fa4", {}).get(idx)
             f95 = arms["fix@95"][idx]
-            out.append(dict(model=model, cohort=cohort, context=CONTEXT.get(cohort), idx=idx, source=src,
+            out.append(dict(model=model, cohort=cohort, ctx_len=CONTEXT.get(cohort), idx=idx, source=src,
                             family=f95.get("family"), oracle_skip=t, oracle=lab,
                             fix95_drop=(score(ak) - score(f95)) if ak else None, **sig))
     return out
