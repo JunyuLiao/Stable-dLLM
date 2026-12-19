@@ -260,6 +260,25 @@ def fidelity_rows(data, levels=(0.95, 0.97), c_layer=2.0):
                             f"captured@{tag}": (lu - lp) / (lu - lc) if lu - lc > 1e-9 else None,
                             f"budget_ratio_probe@{tag}": sum(bp.values()) / sum(bn.values()),
                             f"alloc_spearman@{tag}": c.spearman([bp[l] for l in common], [bc[l] for l in common])})
+                # temporal persistence: the same two splits on the NEXT canvas's Call-1 curves (what a Call-5 / held
+                # activation relies on), against that canvas's own oracle split
+                nxt = {l: v for l, v in call1_specs(s95, canvas=2).items() if v.get("curve_b")}
+                if set(common) <= set(nxt):
+                    g2 = {l: (nxt[l]["tiles"], nxt[l]["m0"]) for l in common}
+                    cv2 = {l: (nxt[l]["curve_b"], nxt[l]["curve_lam"]) for l in common}
+                    h2 = ctl.HMMX(level=lv, c_layer=c_layer)
+                    h2.solve({l: nxt[l] for l in common})
+                    b2n = {l: sp.prefix_budget(g2[l][0], g2[l][0] - g2[l][1], lv) for l in common}
+                    lu2 = max(sp.lam_of(cv2[l], b2n[l]) for l in common)
+                    lp2 = max(sp.lam_of(cv2[l], hp.mapped(*g2[l])[l]) for l in common)
+                    lc2 = max(sp.lam_of(cv2[l], hc.mapped(*g2[l])[l]) for l in common)
+                    lo2 = max(sp.lam_of(cv2[l], h2.mapped(*g2[l])[l]) for l in common) if h2.alloc0 else None
+                    row.update({f"c2_lam_uniform@{tag}": lu2, f"c2_lam_probe@{tag}": lp2,
+                                f"c2_lam_call1@{tag}": lc2, f"c2_lam_oracle@{tag}": lo2,
+                                f"c2_captured_call1@{tag}": (lu2 - lc2) / (lu2 - lo2) if lo2 is not None and
+                                lu2 - lo2 > 1e-9 else None,
+                                f"c2_captured_probe@{tag}": (lu2 - lp2) / (lu2 - lo2) if lo2 is not None and
+                                lu2 - lo2 > 1e-9 else None})
             out.append(row)
     return out
 
