@@ -151,6 +151,12 @@ def run_arm(h, row, arm, prefill_s, panel, probe, record=0):
     return rec, shard, masks
 
 
+def maps_dir(out, sub, arm):
+    """Stage 3 keep maps (bool tile maps, no tokens) stay under mode-0700 ``private/``; ``gate1_16_e2e.first_events``
+    reads ``<leaf>/private/masks_*.pt``."""
+    return c.PRIVATE / "stage3_maps" / c.run_key(out) / sub / arm_dir(arm) / "private"
+
+
 def layers_of(model):
     return tuple(range(c.LAYERS[model]))
 
@@ -228,7 +234,7 @@ def cmd_run(args):
                         rec_n = len(layers_of(model)) if a in args.record_arms and idx in args.record_items else 0
                         rec, shard, masks = run_arm(h, row, a, prefill_s, sub, probe, record=rec_n)
                         if masks:
-                            mdir = c.private_dir(out / sub / arm_dir(a) / "private")
+                            mdir = c.private_dir(maps_dir(out, sub, a))
                             torch.save(masks, mdir / f"masks_{idx:03d}.pt")
                             rec["masks_recorded"] = len(masks)
                         rec["idx"] = idx
