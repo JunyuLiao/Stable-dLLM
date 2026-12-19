@@ -28,9 +28,11 @@ TIERS = (0.97, 0.95, 0.90, 0.85, 0.80)
 FIX = {t: f"fix@{int(round(t * 100))}" for t in TIERS}
 CONTEXT = {"ruler8k": "8K", "ruler16k": "16K", "lbv1": "4K-16K", "ruler32k": "32K", "lbv2": "10K-128K",
            "gw45k": "45K"}
+LAM_THRESHOLDS = (0.3, 0.4, 0.5, 0.6)
 LOSSLESS_TOL = 1.0                 # points (0-100) below all-kept still counted lossless (continuous metrics)
-RULES = ("r2", "sh", "k90", "k80")
-RULE_KEY = {"r2": "ess_r2_wmean", "sh": "ess_sh_wmean", "k90": "k90_wmean", "k80": "k80_wmean"}
+RULES = ("r2", "r2u", "sh", "k90", "k80", "knee")
+RULE_KEY = {"r2": "ess_r2_wmean", "r2u": "ess_r2_umax_wmean", "sh": "ess_sh_wmean", "k90": "k90_wmean",
+            "k80": "k80_wmean", "knee": "knee_B"}
 
 
 # ================================================================================================ loading
@@ -106,18 +108,22 @@ def ekc_noprobe(r):
 
 
 # ================================================================================================ oracle
+def ladder(arms):
+    """Fixed tiers present for this cell, sparsest first (Gate 2D 32K+ cells stop at fix@85)."""
+    return [t for t in TIERS if FIX[t] in arms]
+
+
 def oracle(arms, idx):
-    """(lossless skip, label): the sparsest fixed tier within ``LOSSLESS_TOL`` of all-kept on this item; 0.0 if none."""
+    """(lossless skip, label): the sparsest tested fixed tier within ``LOSSLESS_TOL`` of all-kept on this item; 0.0 /
+    ``below_ladder`` if no tested tier is lossless (needs all-kept and every tested tier on the item)."""
     ref = arms.get("allkept_fa4", {}).get(idx)
-    if ref is None:
+    tiers = ladder(arms)
+    if ref is None or not tiers or any(idx not in arms[FIX[t]] for t in tiers):
         return None, None
-    for t in TIERS:
-        r = arms.get(FIX[t], {}).get(idx)
-        if r is None:
-            return None, None
-        if score(r) >= score(ref) - LOSSLESS_TOL:
+    for t in tiers:
+        if score(arms[FIX[t]][idx]) >= score(ref) - LOSSLESS_TOL:
             return t, FIX[t]
-    return 0.0, "dense"
+    return 0.0, "below_ladder"
 
 
 def bootstrap(a, b):
@@ -277,9 +283,23 @@ def request_signals(specs):
     if curves:
         lo = {l: 1.0 for l in curves}
         hi = {l: float(specs[l]["m0"]) for l in curves}
+        grid = [g for g in sp.SKIP_GRID if 0.50 <= g <= 0.995]          # sparsest first
+        tots = [sum(sp.prefix_budget(specs[l]["tiles"], specs[l]["tiles"] - specs[l]["m0"], g) for l in curves)
+                for g in grid]
+        lams = sp.network_curve(curves, tots, lo, hi)
         for lv in (0.97, 0.95, 0.90):
-            tot = sum(sp.prefix_budget(specs[l]["tiles"], specs[l]["tiles"] - specs[l]["m0"], lv) for l in curves)
-            out[f"Lstar@{int(lv * 100)}"] = sp.solve_minimax(curves, tot, lo, hi)[1]
+            if lv in grid:
+                out[f"Lstar@{int(lv * 100)}"] = lams[grid.index(lv)]
+        # knee of the equalized network curve (Kneedle on the fixed skip range [0.50, 0.995], no free constant)
+        x = [t / tots[-1] for t in tots]
+        ymax, ymin = max(lams), min(lams)
+        if ymax - ymin > 1e-9 and x[-1] - x[0] > 1e-9:
+            xn = [(v - x[0]) / (x[-1] - x[0]) for v in x]
+            yn = [(v - ymin) / (ymax - ymin) for v in lams]
+            k = min(range(len(grid)), key=lambda i: (xn[i] + yn[i], -grid[i]))
+            out["skip_lknee"] = grid[k]
+        for thr in LAM_THRESHOLDS:                                       # sensitivity only (a free constant)
+            out[f"skip_lam{thr:g}"] = next((g for g, v in zip(grid, lams) if v <= thr + 1e-12), grid[-1])
     return out
 
 
@@ -314,8 +334,13 @@ def simulate_rule(data, sig_rows, rule, alpha=1.0):
     out = []
     for s in sig_rows:
         arms = data[(s["model"], s["cohort"])]
+        if s.get(f"skip_{rule}") is None:
+            continue
         sk = 1 - alpha * (1 - s[f"skip_{rule}"]) if alpha != 1.0 else s[f"skip_{rule}"]
-        tier = next((t for t in TIERS if t <= sk + 1e-9), TIERS[-1])
+        tiers = ladder(arms)
+        if not tiers:
+            continue
+        tier = next((t for t in tiers if t <= sk + 1e-9), tiers[-1])
         r = arms.get(FIX[tier], {}).get(s["idx"])
         if r is None:
             continue

@@ -231,3 +231,59 @@ def test_hmmx_live_budgets_never_exceed_fixed():
         m0 = tiles - 1
         tot = sum(c.choose(l, tiles, m0, None)[1] for l in range(6))
         assert tot <= 6 * sp.prefix_budget(tiles, 1, 0.95)
+
+
+# ------------------------------------------------------------------------------------------------ analysis / Stage 3
+def _rec(arm, idx, score, **kw):
+    return dict(arm=arm, idx=idx, score=score, N=10, C=2, **kw)
+
+
+def test_oracle_uses_tested_ladder():
+    from experiments import gate2e_analysis as an
+    arms = {"allkept_fa4": {0: _rec("allkept_fa4", 0, 100.), 1: _rec("allkept_fa4", 1, 100.)},
+            "fix@97": {0: _rec("fix@97", 0, 50.), 1: _rec("fix@97", 1, 50.)},
+            "fix@95": {0: _rec("fix@95", 0, 100.), 1: _rec("fix@95", 1, 50.)},
+            "fix@85": {0: _rec("fix@85", 0, 100.), 1: _rec("fix@85", 1, 50.)}}
+    assert an.ladder(arms) == [0.97, 0.95, 0.85]
+    assert an.oracle(arms, 0) == (0.95, "fix@95")
+    assert an.oracle(arms, 1) == (0.0, "below_ladder")
+    del arms["fix@85"][1]
+    assert an.oracle(arms, 1) == (None, None)               # incomplete ladder on this item: no label
+
+
+def test_request_signals_network_rules_monotone():
+    from experiments import gate2e_analysis as an
+    sig = an.request_signals(_probe_specs(L=4, m0=64, tiles=65))
+    assert 0.5 <= sig["skip_lknee"] <= 0.995
+    thr = [sig[f"skip_lam{t:g}"] for t in an.LAM_THRESHOLDS]
+    assert thr == sorted(thr)                               # a looser residual threshold never keeps more
+    assert sig["Lstar@97"] >= sig["Lstar@95"] >= sig["Lstar@90"] - 1e-12
+    for r in an.RULES:
+        assert 0.0 <= sig[f"skip_{r}"] < 1.0
+
+
+def test_stage3_rates_and_dg_sigmas(tmp_path):
+    import json
+    from experiments import gate2e_e2e as e
+    root = tmp_path / "stage"
+    for model, cohort, arm, recs in (
+            ("sdar", "ruler8k", "fix@95", [dict(N=8, C=2, accounting=dict(refresh_layer_calls=36 * 3,
+                                                                            denoise_layer_calls=36 * 8)),
+                                           dict(N=4, C=1, accounting=dict(refresh_layer_calls=36,
+                                                                          denoise_layer_calls=36 * 4))]),
+            ("dg", "gw45k", "hmmx@95:c2:call1", [dict(N=8, C=2, sigma={"5": 0.9, "11": 0.96},
+                                                      accounting=dict(refresh_layer_calls=4,
+                                                                      denoise_layer_calls=16)),
+                                                 dict(N=8, C=2, sigma={"5": 0.8, "11": 0.98},
+                                                      accounting=dict(refresh_layer_calls=4,
+                                                                      denoise_layer_calls=16))])):
+        d = root / f"{model}_{cohort}" / e.arm_dir(arm)
+        d.mkdir(parents=True)
+        (d / "records.jsonl").write_text("".join(json.dumps(r) + "\n" for r in recs))
+    r = e.rates_of("sdar", "ruler8k", "fix@95", [root])
+    assert r["f"] == pytest.approx(4 / 12) and r["calls_per_canvas"] == pytest.approx(4.0)
+    assert r["N_req"] == pytest.approx(6.0)
+    sig = e.dg_layer_sigmas("gw45k", "hmmx@95:c2:call1", [root], layers=2)
+    assert sig == pytest.approx([0.85, 0.97])               # layer ids sorted numerically (5 < 11)
+    with pytest.raises(FileNotFoundError):
+        e.rates_of("sdar", "ruler8k", "fix@97", [root])
