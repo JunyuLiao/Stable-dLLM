@@ -367,6 +367,64 @@ def simulate_rule(data, sig_rows, rule, alpha=1.0):
     return out
 
 
+def _cohort_policy(arms, policy_items):
+    """Per item (score, EffKV/canvas) of a policy given as ``{idx: rec}``; items need all-kept and fix@95."""
+    ak, f95 = arms.get("allkept_fa4", {}), arms.get("fix@95", {})
+    return [(i, score(r) - score(ak[i]), ekc(r), ekc(f95[i]), ekc_noprobe(r)) for i, r in policy_items.items()
+            if i in ak and i in f95 and ekc(r) is not None and ekc(f95[i])]
+
+
+def mixed_pareto(data, sig_rows=None, draws=2000, seed=20261220, cells=None):
+    """Mixed-regime workload: every (model, cohort) cell with all-kept and fix@95 has equal weight. Per policy and
+    cell: mean accuracy change vs all-kept (points) and work ratio sum EffKV/canvas / sum EffKV/canvas(fix@95) over
+    the cell's items; pooled = mean over cells. 95% CI by item bootstrap stratified by cell. Policies: fixed tiers and
+    live arms present in every cell, the per-item oracle, and offline rule simulations (``sim:<rule>``)."""
+    import random
+    cells = cells or sorted(k for k, a in data.items() if "allkept_fa4" in a and "fix@95" in a)
+    sims = defaultdict(lambda: defaultdict(dict))
+    for rule in [k[5:] for k in (sig_rows[0] if sig_rows else {}) if k.startswith("skip_")]:
+        for r in simulate_rule(data, sig_rows, rule):
+            rec = data[(r["model"], r["cohort"])][FIX[r["tier"]]][r["idx"]]
+            sims[f"sim:{rule}"][(r["model"], r["cohort"])][r["idx"]] = rec
+    for key in cells:
+        arms = data[key]
+        for i in arms["allkept_fa4"]:
+            t, lab = oracle(arms, i)
+            if lab and lab != "below_ladder":
+                sims["oracle"][key][i] = arms[lab][i]
+            elif lab == "below_ladder":
+                sims["oracle"][key][i] = arms["allkept_fa4"][i]
+    policies = {}
+    for name in sorted({a for k in cells for a in data[k]}):
+        if all(name in data[k] for k in cells):
+            policies[name] = {k: data[k][name] for k in cells}
+    for name, per in sims.items():
+        if all(k in per for k in cells):
+            policies[name] = dict(per)
+    rng = random.Random(seed)
+    rows = []
+    for name, per in policies.items():
+        items = {k: _cohort_policy(data[k], per[k]) for k in cells}
+        if any(not v for v in items.values()):
+            continue
+
+        def stat(sample):
+            acc = statistics.mean(statistics.mean(x[1] for x in v) for v in sample.values())
+            work = statistics.mean(sum(x[2] for x in v) / sum(x[3] for x in v) for v in sample.values())
+            return acc, work
+        acc, work = stat(items)
+        boots = [stat({k: [rng.choice(v) for _ in v] for k, v in items.items()}) for _ in range(draws)]
+        a_s, w_s = sorted(b[0] for b in boots), sorted(b[1] for b in boots)
+        lo, hi = int(0.025 * draws), int(0.975 * draws) - 1
+        rows.append(dict(policy=name, cells=len(cells), items=sum(len(v) for v in items.values()),
+                         d_acc_vs_allkept=acc, d_acc_lo=a_s[lo], d_acc_hi=a_s[hi], work_vs_fix95=work,
+                         work_lo=w_s[lo], work_hi=w_s[hi],
+                         work_noprobe_vs_fix95=statistics.mean(sum(x[4] for x in v) / sum(x[3] for x in v)
+                                                               for v in items.values()),
+                         worst_cell_d_acc=min(statistics.mean(x[1] for x in v) for v in items.values())))
+    return sorted(rows, key=lambda r: r["work_vs_fix95"])
+
+
 def write_stage1(final=None):
     final = Path(final or c.FINAL)
     data, parity = merged((c.STAGE1,))
