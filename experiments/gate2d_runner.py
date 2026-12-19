@@ -47,7 +47,7 @@ LBV2_STRATA = (("s", 0, 32768), ("m", 32768, 100000), ("l", 100000, 10 ** 9))
 
 
 def arm_dir(name):
-    return (name.replace("|", "+").replace(":", "_").replace("@", "at").replace("/", "_").replace("=", "")
+    return (name.replace("#", "_r").replace("|", "+").replace(":", "_").replace("@", "at").replace("/", "_").replace("=", "")
             .replace(">", "").replace("-", "m"))
 
 
@@ -240,7 +240,7 @@ def run_arm(h, row, arm, prefill_s, panel):
                mean_B=sum(e["B"] for e in log) / len(log) if log else None,
                mean_tier=(sum(t for t in tiers if isinstance(t, float)) / len(tiers)) if tiers else None,
                steps_observed=len(obs.steps), forced_steps=sum(s.get("forced", 0) for s in obs.steps),
-               **(ctrl.end_request() if ctrl else {}))
+               **{f"ctrl_{k}": v for k, v in (ctrl.end_request() if ctrl else {}).items()})
     rec.pop("panel", None)
     shard = dict(item=row["id"], idx=row["_idx"], tokens=res["tokens"], text=res["text"], public=rec,
                  steps=obs.private, step_summary=obs.steps, refresh_log=log,
@@ -305,7 +305,7 @@ def cmd_run(args):
             for cname, (rows, _) in cohorts.items():
                 sub = f"{model}_{cname}"
                 rows = rows[:args.limit] if args.limit else rows
-                shard_root = c.private_dir(c.PRIVATE / "shards" / out.name / sub)
+                shard_root = c.private_dir(c.PRIVATE / "shards" / c.run_key(out) / sub)
                 for row in rows:
                     idx = row["_idx"]
                     pending = [a for a in args.arms if not (shard_root / arm_dir(a) / f"item_{idx:03d}.json").exists()]

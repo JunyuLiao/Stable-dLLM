@@ -47,7 +47,7 @@ def make_policy(base_cls, ctrl, layers, *, log=True):
         def reset_request(self):
             super().reset_request()
             self.g2d_ctrl.reset_request()
-            self.g2d_log, self.g2d_prev, self.g2d_forced_calls = [], {}, 0
+            self.g2d_log, self.g2d_prev, self.g2d_forced_calls, self.g2d_vetoed = [], {}, 0, 0
 
         def new_canvas(self):
             super().new_canvas()
@@ -62,6 +62,9 @@ def make_policy(base_cls, ctrl, layers, *, log=True):
                 self.g2d_force_now = True
                 return "full"
             self.g2d_force_now = False
+            if kind is not None and self.g2d_ctrl.veto(layer, call, self.g2d_first):
+                self.g2d_vetoed += 1
+                return None                                    # hold the layer's current map (no discovery)
             return kind
 
         def refresh19(self, layer, q, k, length, mandatory, budget, scale, *, discover, pool_discover=None,
@@ -96,6 +99,8 @@ def make_policy(base_cls, ctrl, layers, *, log=True):
                 self.g2d_log.append(dict(c=ctl.canvas, t=ctl.call, l=layer, tier=tier, B=int(b), quota=int(quota),
                                          cap=int(cap), forced=bool(getattr(self, "g2d_force_now", False)),
                                          kept_opt=int(keep[:, :m0].sum()), spec=spec, value=val))
+                if ctl.canary and layer == self.g2d_first and ctl.call > 1:
+                    ctl.on_canary(val["jaccard"] if val else None)
                 self.g2d_prev[layer] = (ctl.canvas, keep[:, :m0].clone())
             p10._record(self, layer, length, m0, b, cap, keep, "full", units, instrument, floor)
             return keep
@@ -115,7 +120,7 @@ def make_policy_dg(base_cls, ctrl, layers, *, log=True):
         def reset_request(self):
             super().reset_request()
             self.g2d_ctrl.reset_request()
-            self.g2d_log, self.g2d_prev, self.g2d_forced_calls = [], {}, 0
+            self.g2d_log, self.g2d_prev, self.g2d_forced_calls, self.g2d_vetoed = [], {}, 0, 0
 
         def new_canvas(self):
             super().new_canvas()
@@ -130,6 +135,9 @@ def make_policy_dg(base_cls, ctrl, layers, *, log=True):
                 self.g2d_force_now = True
                 return "full"
             self.g2d_force_now = False
+            if kind is not None and self.g2d_ctrl.veto(layer, call, self.g2d_first):
+                self.g2d_vetoed += 1
+                return None                                    # hold the layer's current map (no discovery)
             return kind
 
         def refresh(self, layer, q, length, mandatory, budget, *, kind, call=1, eps=None, discover=None,
@@ -162,6 +170,8 @@ def make_policy_dg(base_cls, ctrl, layers, *, log=True):
                 self.g2d_log.append(dict(c=ctl.canvas, t=ctl.call, l=layer, tier=tier, B=int(b), quota=int(quota),
                                          cap=int(cap), forced=bool(getattr(self, "g2d_force_now", False)),
                                          kept_opt=int(keep[:, :m0].sum()), spec=spec, value=val))
+                if ctl.canary and layer == self.g2d_first and ctl.call > 1:
+                    ctl.on_canary(val["jaccard"] if val else None)
                 self.g2d_prev[layer] = (ctl.canvas, keep[:, :m0].clone())
             p10._record(self, layer, length, m0, b, cap, keep, "full", units, instrument, floor)
             return keep

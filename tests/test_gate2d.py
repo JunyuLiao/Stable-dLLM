@@ -230,3 +230,114 @@ def test_refresh_value():
     v = sp.refresh_value(p, r0, live, old, new)
     assert v["fresh_rmax"] == pytest.approx(0, abs=1e-5) and v["stale_rmax"] == pytest.approx(0.8, abs=1e-5)
     assert v["jaccard"] == 0
+
+
+def test_solve_minimax_and_layer_minimax():
+    tiers = (0.97, 0.95, 0.90, 0.85)
+    # layer 0 hard (high residual), layer 1 easy: budget-neutral at 95 moves layer 0 denser, layer 1 sparser
+    curves = {0: {0.97: (10, 0.9), 0.95: (20, 0.8), 0.90: (40, 0.6), 0.85: (60, 0.5)},
+              1: {0.97: (10, 0.2), 0.95: (20, 0.15), 0.90: (40, 0.1), 0.85: (60, 0.05)}}
+    alloc = ctl.solve_minimax(curves, tiers, 0.95)
+    assert alloc == {0: 0.95, 1: 0.97}          # moving layer 0 to 0.90 would exceed the 0.95 total
+    assert sum(curves[l][t][0] for l, t in alloc.items()) <= 40
+    # identical layers: water-filling stays budget-feasible and symmetric up to one tier
+    same = {l: dict(curves[0]) for l in range(4)}
+    a2 = ctl.solve_minimax(same, tiers, 0.95)
+    assert sum(same[l][t][0] for l, t in a2.items()) <= 80
+    m = ctl.build("mmx:95", "sdar", range(2))
+    assert m.family == "d1" and m.name == "mmx:95"
+    m.reset_request()
+    m.new_canvas()
+    m.begin_call(1)
+    spec = lambda o: {**{f"B@{t}": b for t, b in ((97, 10), (95, 20), (90, 40), (85, 60))},  # noqa: E731
+                      **{f"lamcap@{t}": v for t, v in zip((97, 95, 90, 85), o)}}
+    assert m.choose(0, 500, 499, spec((0.9, 0.8, 0.6, 0.5)))[0] == 0.95          # call 1: nominal tier
+    assert m.choose(1, 500, 499, spec((0.2, 0.15, 0.1, 0.05)))[0] == 0.95
+    m.on_step({})
+    m.begin_call(5)
+    assert m.choose(0, 500, 499, {})[0] == 0.95 and m.choose(1, 500, 499, {})[0] == 0.97
+    m.new_canvas()
+    m.begin_call(1)
+    assert m.choose(0, 500, 499, spec((0.1, 0.1, 0.1, 0.1)))[0] == 0.95           # request granularity: held
+    assert ctl.solve_minimax({0: curves[0], 1: curves[1]}, tiers, 0.90) == {0: 0.85, 1: 0.97}
+    assert ctl.build("mmx:97:canvas:obj=rmax:b=95", "dg", (5, 11)).budget_level == 0.95
+
+
+def test_switch_cost_neutral():
+    sw = ctl.build("d2s:near_any:97/90", "llada", range(3))
+    sw.reset_request()
+    sw.new_canvas()
+    sw.begin_call(1)
+    assert sw.choose(0, 500, 499, {})[0] == 0.97
+    sw.on_step(dict(n_near10=0))
+    sw.begin_call(2)
+    sw.on_step(dict(n_near10=2))                   # fires mid-window: no forced refresh, applies at call 5
+    assert not sw.force_refresh(0, 3)
+    sw.begin_call(5)
+    assert sw.choose(0, 500, 499, {})[0] == 0.90
+    sw.on_step(dict(n_near10=0))
+    sw.begin_call(9)
+    assert sw.choose(0, 500, 499, {})[0] == 0.97
+    assert sw.end_request() == dict(alert_windows=1, windows=3, indicator_fires=1)
+    assert sw.forced == 0
+
+
+def test_dg_near_fragility():
+    acc = torch.tensor([True, True, False, False])
+    prob = torch.tensor([0.95, 0.60, 0.56, 0.30])
+    s, _ = ctl.dg_step_stats(acc, torch.tensor([1, 2, 3, 4]), prob, None)
+    assert s["n_near10"] == 1                      # 0.56 >= 0.9 x 0.60
+
+
+def test_analysis_helpers():
+    from experiments import gate2d_analysis as an
+    assert an.auroc([3, 4], [1, 2]) == 1.0 and an.auroc([1], [1]) == 0.5 and an.auroc([], [1]) is None
+    assert an.auroc([1, 2], [3, 4]) == 0.0
+    s = [dict(in_hash=h) for h in "aabc"]
+    d = [dict(in_hash=h) for h in "aaxc"]
+    assert an.first_divergence(s, d) == 2
+    assert an.first_divergence(s, s) is None
+    assert an.first_divergence(s[:3], s) == 3            # identical prefix, different length -> diverged at the end
+    from experiments.gate2d_spectrum import prefix_budget
+    assert an.snap_rule(1, 500, 499) == 0.97
+    assert an.snap_rule(prefix_budget(500, 1, 0.95), 500, 499) == 0.95
+    assert an.snap_rule(10 ** 6, 500, 499) == 0.85
+    assert an.canvas_calls([dict(c=1), dict(c=1), dict(c=2)]) == [2, 1]
+
+
+def test_mmx_extended_tiers():
+    m = ctl.build("mmx:97:x", "sdar", range(2))
+    assert m.mtiers == (0.99, 0.98, 0.97, 0.95, 0.90, 0.85)
+    tiers = m.mtiers
+    curves = {0: {0.99: (4, 0.95), 0.98: (9, 0.92), 0.97: (14, 0.9), 0.95: (24, 0.8), 0.90: (49, 0.6), 0.85: (74, 0.5)},
+              1: {0.99: (4, 0.3), 0.98: (9, 0.25), 0.97: (14, 0.2), 0.95: (24, 0.15), 0.90: (49, 0.1), 0.85: (74, .05)}}
+    alloc = ctl.solve_minimax(curves, tiers, 0.97)
+    assert alloc == {0: 0.95, 1: 0.99}                    # 24 + 4 <= 28: the hard layer gains, the easy one pays
+    from experiments import gate2d_spectrum as sp
+    assert 0.99 in sp.TIERS and 0.98 in sp.TIERS
+
+
+def test_temporal_refresh_control():
+    r8 = ctl.build("fix@95:r8", "sdar", range(3))
+    assert r8.tier == 0.95 and r8.refresh_every == 8
+    assert not r8.veto(1, 1, 0)                       # call 1 of a canvas always refreshes
+    assert r8.veto(1, 5, 0) and not r8.veto(1, 9, 0) and r8.veto(2, 13, 0)
+    assert r8.end_request()["vetoed_layer_refreshes"] == 2
+    can = ctl.build("fix@97:canary", "dg", (5, 11, 17))
+    can.reset_request()
+    can.new_canvas()
+    can.begin_call(5)
+    assert not can.veto(5, 5, 5)                      # the canary layer itself always refreshes
+    can.on_canary(0.8)                                # stable support: hold the other layers
+    assert can.veto(11, 5, 5) and can.veto(17, 5, 5)
+    can.begin_call(9)
+    can.on_canary(0.3)                                # majority turnover: refresh everyone
+    assert not can.veto(11, 9, 5)
+    e = can.end_request()
+    assert e["vetoed_layer_refreshes"] == 2 and e["canary_checks"] == 2 and e["canary_shocks"] == 1
+    plain = ctl.build("fix@95", "sdar", range(3))
+    assert not plain.veto(1, 5, 0) and plain.end_request() == {}
+    with pytest.raises(KeyError):
+        ctl.build("fix@95:bogus", "sdar", range(3))
+    from experiments.gate2d_runner import arm_dir
+    assert arm_dir("fix@95:r8") != arm_dir("fix@95") and arm_dir("fix@97:canary") != arm_dir("fix@97")

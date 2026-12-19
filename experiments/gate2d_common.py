@@ -131,6 +131,11 @@ def lease_env():
     bind_caches()
 
 
+def run_key(out):
+    """Private shard namespace of a run directory (unique per phase / attempt, e.g. ``phase1_attempt002``)."""
+    return "_".join(Path(out).resolve().relative_to(STUDY).parts)
+
+
 def rel(path):
     return str(Path(path).resolve().relative_to(REPO))
 

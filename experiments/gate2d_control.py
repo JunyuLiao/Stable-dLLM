@@ -107,9 +107,13 @@ def summarize_dg(priv, prev):
     acc, conf = priv["accepted"], priv["conf"]
     n = len(acc)
     un = [i for i in range(n) if not acc[i]]
+    pmin_acc = min([conf[i] for i in range(n) if acc[i]], default=None)
     out = dict(n_rows=n, n_accept=sum(acc), conf_mean=_mean(conf), conf_mean_unacc=_mean([conf[i] for i in un]),
                conf_max_unacc=max([conf[i] for i in un], default=None),
-               n_conf90_unacc=sum(1 for i in un if conf[i] >= 0.9))
+               n_conf90_unacc=sum(1 for i in un if conf[i] >= 0.9),
+               # fragility in the entropy-bound sampler's own units: unaccepted rows within 10% (relative) of the
+               # least-confident accepted row (same relative band as ``n_near10`` for threshold samplers)
+               n_near10=sum(1 for i in un if pmin_acc is not None and conf[i] >= 0.9 * pmin_acc))
     if prev is not None:
         out.update(frac_argmax_change=_mean([float(priv["x0"][i] != prev["x0"][i]) for i in range(n)]),
                    frac_conf_down=_mean([float(conf[i] < prev["conf"][i]) for i in range(n)]),
@@ -129,9 +133,10 @@ class Controller:
     """Base: frozen fixed tier; tracks (canvas, call); logs decisions."""
     family = "fixed"
 
-    def __init__(self, tier=0.95, name=None):
+    def __init__(self, tier=0.95, name=None, refresh_every=4, canary=False):
         self.tier = tier
         self.name = name or f"fix@{int(round(tier * 100))}"
+        self.refresh_every, self.canary = refresh_every, canary
         self.reset_request()
 
     # ---------------------------------------------------------------- lifecycle
@@ -141,6 +146,29 @@ class Controller:
         self.pending = set()
         self.forced = 0
         self.steps = 0
+        self.vetoed = 0                  # scheduled within-canvas layer refreshes held instead (temporal control)
+        self.shock = True                # canary verdict of the current call
+        self.canary_log = []
+
+    # ---------------------------------------------------------------- temporal (refresh) control
+    def veto(self, layer, call, first_layer):
+        """True -> hold the layer's current map instead of the frozen scheduled refresh. Only within a canvas
+        (call > 1: the canvas geometry is fixed); call 1 of every canvas always refreshes."""
+        if call <= 1:
+            return False
+        if self.refresh_every != 4 and (call - 1) % self.refresh_every != 0:
+            self.vetoed += 1
+            return True
+        if self.canary and layer != first_layer and not self.shock:
+            self.vetoed += 1
+            return True
+        return False
+
+    def on_canary(self, jaccard):
+        """Support-shock verdict from the canary layer's fresh vs held keep map (same canvas): refresh the other
+        layers only if more than half of the canary's kept support turned over (majority rule, Jaccard < 0.5)."""
+        self.shock = jaccard is None or jaccard < 0.5
+        self.canary_log.append(dict(c=self.canvas, t=self.call, jaccard=jaccard, shock=self.shock))
 
     def new_canvas(self):
         self.canvas += 1
@@ -163,7 +191,11 @@ class Controller:
         self.steps += 1
 
     def end_request(self):
-        return {}
+        out = {}
+        if self.refresh_every != 4 or self.canary:
+            out.update(vetoed_layer_refreshes=self.vetoed,
+                       canary_checks=len(self.canary_log), canary_shocks=sum(e["shock"] for e in self.canary_log))
+        return out
 
     # ---------------------------------------------------------------- decisions
     def target(self, layer, tiles, m0, spec):
@@ -266,6 +298,81 @@ class SpectrumRule(Controller):
                     scale=self.scale)
 
 
+class LayerMinimax(Controller):
+    """Direction 1, cross-layer extension of the frozen Theorem 3.3 minimax allocator: the frozen policy takes a global
+    top-K over the units of ONE layer (minimizing the layer's max residual score); here the layers of the request are
+    treated the same way. From the first refresh of the request (canvas 1 / call 1; every layer starts at the nominal
+    tier ``level``) each layer's spectrum gives its minimax residual at every discrete tier (``lamcap@t``: the frozen
+    capped selector's max residual score; or ``rmax@t`` realized max residual mass, ``relw@t`` mass-weighted relative
+    residual). A greedy water-filling then assigns per-layer tiers that minimize the max residual over layers subject
+    to ``sum_l B_l(t_l) <= sum_l B_l(level)`` (start every layer at the sparsest tier, repeatedly move the current
+    worst layer one tier denser while the total budget allows). No fitted constant: the total budget is the nominal
+    fixed tier's. Applied from the next scheduled refresh (no extra discovery); ``canvas`` granularity re-solves at the
+    first call of every canvas. Within each layer the balanced cap = 2B allocator is untouched."""
+    family = "d1"
+
+    def __init__(self, level=0.95, gran="request", obj="lamcap", tiers=FIXED_TIERS, budget=None, name=None):
+        self.level, self.gran, self.obj, self.mtiers = level, gran, obj, tuple(sorted(tiers, reverse=True))
+        self.budget_level = budget if budget is not None else level
+        super().__init__(tier=level, name=name or f"d1:mmx:{int(round(level * 100))}:{gran}")
+
+    def reset_request(self):
+        super().reset_request()
+        self.curves, self.alloc, self.solves = {}, None, 0
+
+    def new_canvas(self):
+        super().new_canvas()
+        if self.gran == "canvas":
+            self.curves = {}
+
+    def _collect(self):
+        return self.call == 1 and (self.canvas == 1 or self.gran == "canvas")
+
+    def target(self, layer, tiles, m0, spec):
+        if self._collect() and spec:
+            self.curves[layer] = {t: (float(spec[f"B@{int(round(t * 100))}"]),
+                                      float(spec[f"{self.obj}@{int(round(t * 100))}"]))
+                                  for t in self.mtiers + ((self.budget_level,) if self.budget_level not in self.mtiers
+                                                          else ())}
+        tier = self.alloc.get(layer, self.level) if self.alloc else self.level
+        return tier, None
+
+    def on_step(self, st):
+        super().on_step(st)
+        if self._collect() and self.curves:
+            self.alloc = solve_minimax(self.curves, self.mtiers, self.budget_level)
+            self.solves += 1
+
+    def end_request(self):
+        tiers = list((self.alloc or {}).values())
+        return dict(solves=self.solves, alloc_mean_tier=sum(tiers) / len(tiers) if tiers else None,
+                    alloc_hist={str(t): tiers.count(t) for t in self.mtiers})
+
+    def describe(self):
+        return dict(super().describe(), level=self.level, budget_level=self.budget_level, gran=self.gran, obj=self.obj,
+                    tiers=list(self.mtiers))
+
+
+def solve_minimax(curves, tiers, budget_level):
+    """Greedy discrete minimax water-filling. ``curves[layer][tier] = (B, objective)``; ``tiers`` sparsest first.
+    Returns ``{layer: tier}`` with ``sum B <= sum B(budget_level)`` minimizing ``max objective`` (exact for objectives
+    non-increasing in B: the max can only fall by upgrading the current argmax layer)."""
+    tiers = tuple(sorted(tiers, reverse=True))
+    cap = sum(cv[budget_level][0] for cv in curves.values())
+    pos = {l: 0 for l in curves}
+    total = sum(curves[l][tiers[0]][0] for l in curves)
+    while True:
+        worst = max(curves, key=lambda l: (curves[l][tiers[pos[l]]][1], -l))
+        if pos[worst] + 1 >= len(tiers):
+            break
+        cost = curves[worst][tiers[pos[worst] + 1]][0] - curves[worst][tiers[pos[worst]]][0]
+        if total + cost > cap + 1e-9:
+            break
+        total += cost
+        pos[worst] += 1
+    return {l: tiers[pos[l]] for l in curves}
+
+
 # ------------------------------------------------------------------------------------------------ Direction 2
 def indicator_fires(name, st, tau):
     """Native-sampler distress indicators (``st`` = public step summary). Thresholds are expressed in the model's own
@@ -280,6 +387,8 @@ def indicator_fires(name, st, tau):
         return (st.get("n_persist") or 0) >= 2 and (st.get("frac_conf_down") or 0) > 0.5
     if name == "churn":                        # majority of persistent masked rows changed their argmax
         return (st.get("n_persist") or 0) >= 2 and (st.get("frac_argmax_change") or 0) > 0.5
+    if name == "near_any":                     # any near-acceptance row (threshold or entropy-bound sampler units)
+        return (st.get("n_near10") or 0) >= 1
     if name == "dg_lost":                      # DG: a previously accepted row lost acceptance
         return (st.get("lost_accept") or 0) >= 1
     if name == "never":
@@ -335,6 +444,45 @@ class Escalate(Controller):
         return dict(escalations=self.fired, forced_refreshes=self.forced)
 
 
+class Switch(Controller):
+    """Direction 2, cost-neutral: the tier of every GLOBAL layer is re-chosen only at the frozen scheduled refreshes
+    (calls 1, 5, 9, ... of a canvas; r = 4): the ``alert`` tier if ``indicator`` fired on any call since the previous
+    scheduled refresh (carried across canvas boundaries), else the ``calm`` tier. No forced refresh, so the discovery
+    cost equals the fixed tiers'; only the kept-tile budget moves. The request starts ``calm``."""
+    family = "d2"
+
+    def __init__(self, indicator, calm=0.97, alert=0.90, tau=None, refresh_every=4, name=None):
+        self.indicator, self.calm, self.alert, self.tau, self.r = indicator, calm, alert, tau, refresh_every
+        super().__init__(tier=calm, name=name or f"d2s:{indicator}:{int(calm * 100)}/{int(alert * 100)}")
+
+    def reset_request(self):
+        super().reset_request()
+        self.flag, self.cur, self.alerts, self.windows, self.fires = False, self.calm, 0, 0, 0
+
+    def begin_call(self, call):
+        super().begin_call(call)
+        if (call - 1) % self.r == 0:
+            self.cur = self.alert if self.flag else self.calm
+            self.windows += 1
+            self.alerts += int(self.flag)
+            self.flag = False
+
+    def on_step(self, st):
+        super().on_step(st)
+        if indicator_fires(self.indicator, st, self.tau):
+            self.flag = True
+            self.fires += 1
+
+    def target(self, layer, tiles, m0, spec):
+        return self.cur, None
+
+    def describe(self):
+        return dict(super().describe(), indicator=self.indicator, calm=self.calm, alert=self.alert, refresh_every=self.r)
+
+    def end_request(self):
+        return dict(alert_windows=self.alerts, windows=self.windows, indicator_fires=self.fires)
+
+
 class Combined(Escalate):
     """Direction 1 + 2: ``SpectrumRule`` base tier; Direction-2 escalation forces at least the ``esc`` tier."""
     family = "d12"
@@ -379,8 +527,17 @@ def build(name, model, layers):
     """Controller for arm ``name`` (Gate 2D grammar). ``layers`` = GLOBAL layer indices of the model."""
     from experiments.gate2d_common import THRESHOLD
     tau = THRESHOLD.get(model)
-    if name.startswith("fix@"):
-        return Controller(int(name[4:]) / 100, name=name)
+    if name.startswith("fix@"):                                 # fix@<s>[:r<k>][:canary]
+        parts = name[4:].split(":")
+        kw = {}
+        for p in parts[1:]:
+            if p.startswith("r") and p[1:].isdigit():
+                kw["refresh_every"] = int(p[1:])
+            elif p == "canary":
+                kw["canary"] = True
+            else:
+                raise KeyError(name)
+        return Controller(int(parts[0]) / 100, name=name, **kw)
     if name.startswith("d1:"):                                  # d1:<metric>:<gran>[:cont][:lo=..][:hi=..][:x=..]
         parts = name.split(":")[1:]
         metric, gran = parts[0], parts[1]
@@ -397,6 +554,21 @@ def build(name, model, layers):
             else:
                 raise KeyError(name)
         return SpectrumRule(metric, gran, name=name, **kw)
+    if name.startswith("mmx:"):                                 # mmx:<level>[:canvas][:obj=<o>][:b=<budget level>]
+        parts = name.split(":")[1:]
+        kw = dict(level=int(parts[0]) / 100)
+        for p in parts[1:]:
+            if p in ("canvas", "request"):
+                kw["gran"] = p
+            elif p == "x":                                       # extended tier set: easy layers may go sparser
+                kw["tiers"] = (0.99, 0.98, 0.97, 0.95, 0.90, 0.85)
+            elif p.startswith("obj="):
+                kw["obj"] = p[4:]
+            elif p.startswith("b="):
+                kw["budget"] = int(p[2:]) / 100
+            else:
+                raise KeyError(name)
+        return LayerMinimax(name=name, **kw)
     if name.startswith("d2:"):                                  # d2:<indicator>:<start>-<esc>[:req][:p=<n>]
         parts = name.split(":")[1:]
         ind = parts[0]
@@ -405,6 +577,10 @@ def build(name, model, layers):
         pat = [int(p[2:]) for p in parts[2:] if p.startswith("p=")]
         return Escalate(ind, start=start, esc=esc, scope=scope, tau=tau, layers=layers,
                         patience=pat[0] if pat else 1, name=name)
+    if name.startswith("d2s:"):                                 # d2s:<indicator>:<calm>/<alert>
+        _, ind, tiers = name.split(":")
+        calm, alert = (int(x) / 100 for x in tiers.split("/"))
+        return Switch(ind, calm=calm, alert=alert, tau=tau, name=name)
     if name.startswith("d12:"):                                 # d12:<d1 spec>|<indicator>-<esc>
         body, tail = name[4:].split("|")
         base = build("d1:" + body, model, layers)

@@ -81,7 +81,7 @@ def build_worker():
     worker.rt.resident = ResidentPagedFA4()
     worker.rt.parity = []
     worker.rt.hook_calls = None
-    STATE["sampler_receipt"] = install_sampler(worker)
+    STATE["sampler_receipt"] = install_sampler(worker) if STATE.get("observer", True) else dict(observer=None)
     return worker, runner, gqa
 
 
@@ -227,10 +227,14 @@ def set_arm(worker, name):
     from experiments.gate1_bvsa_selectors import prefix_budget
     r = STATE["r"]
     rt = worker.rt
-    if name == "allkept_fa4":
+    base = name.split("#")[0]
+    if base == "allkept_fa4":
         r.set_arm(worker, "allkept_fa4")
         return None, "allkept"
-    ctrl = ctl.build(name, "dg", c.DG_GLOBAL)
+    if base == STATE["ns"].DENSE_PW:                     # matched native dense (no sparse route at all)
+        r.set_arm(worker, base)
+        return None, "dense"
+    ctrl = ctl.build(name.split("#")[0], "dg", c.DG_GLOBAL)
     tier = ctrl.tier if ctrl.family == "fixed" else 0.95
     rt.sota_route, rt.epsilon = None, None
     pol = gp.make_policy_dg(e3.fast_policy_class(), ctrl, c.DG_GLOBAL)
@@ -295,9 +299,9 @@ def effkv(kind, acc):
     elig = acc.get("eligible_tiles") or 0
     if not elig:
         return None
-    w = {"geo": 0.25, "allkept": 0.0}[kind]
-    if kind == "allkept":
+    if kind in ("allkept", "dense"):
         return 1.0
+    w = {"geo": 0.25}[kind]
     return (acc.get("kept_tiles", 0) + w * acc.get("refresh_opt_tiles", 0)) / elig
 
 
@@ -311,6 +315,7 @@ def cmd_run(args):
     assert proto.get("status") == "frozen", "Gate 2D runs require the frozen protocol"
     c.checkpoint()
     ns, r = bound()
+    STATE["observer"] = not args.no_observer
     binding = r.setup()
     import torch
     from scripts.llada_value_compile_gate import Gate
@@ -351,7 +356,7 @@ def cmd_run(args):
                 sub = f"dg_{cname}"
                 rows = [rows[i] for i in args.items] if args.items else rows
                 rows = rows[:args.limit] if args.limit else rows
-                shard_root = c.private_dir(c.PRIVATE / "shards" / out.name / sub)
+                shard_root = c.private_dir(c.PRIVATE / "shards" / c.run_key(out) / sub)
                 for row in rows:
                     idx = row["_idx"]
                     pending = [a for a in args.arms if not (shard_root / arm_dir(a) / f"item_{idx:03d}.json").exists()]
@@ -379,13 +384,13 @@ def cmd_run(args):
                                    stratum=row.get("stratum"), arm=a, kind=kind, score=score, parsed=parsed,
                                    effkv_per_call=ek, effkv_per_canvas=None if ek is None else ek * rec["N_over_C"],
                                    skip=1 - acc["kept_tiles"] / acc["eligible_tiles"] if acc.get("eligible_tiles") else None,
-                                   controller=ctrl.describe() if ctrl else dict(name="allkept_fa4", family="control"),
+                                   controller=ctrl.describe() if ctrl else dict(name=a.split("#")[0], family="control"),
                                    refreshes=len(glog), forced_refreshes=int(getattr(pol, "g2d_forced_calls", 0) or 0),
                                    mean_B=sum(e["B"] for e in glog) / len(glog) if glog else None,
                                    mean_tier=(sum(t for t in tiers if isinstance(t, float)) / len(tiers)) if tiers else None,
                                    steps_observed=len(obs.steps), lease_hours=round(c.lease_hours(), 4),
                                    **{k: v for k, v in rec.items() if k != "canvas_calls"},
-                                   block_calls=rec["canvas_calls"], **(ctrl.end_request() if ctrl else {}))
+                                   block_calls=rec["canvas_calls"], **{f"ctrl_{k}": v for k, v in (ctrl.end_request() if ctrl else {}).items()})
                         shard = dict(item=row["_qid"], idx=idx, output_ids=output, public=pub, steps=obs.private,
                                      step_summary=obs.steps, refresh_log=glog,
                                      trace=ctrl.trace if ctrl is not None else None)
@@ -419,6 +424,7 @@ def main(argv=None):
     r.add_argument("--items", type=int, nargs="*", default=None)
     r.add_argument("--lbv2-n", type=int, default=24)
     r.add_argument("--stop-hours", type=float, default=c.SOFT_CUTOFF_HOURS)
+    r.add_argument("--no-observer", action="store_true", help="diagnostic: do not install the sampler observer")
     args = p.parse_args(argv)
     {"run": cmd_run}[args.cmd](args)
 
