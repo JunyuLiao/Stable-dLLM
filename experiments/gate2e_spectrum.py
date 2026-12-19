@@ -269,3 +269,27 @@ def network_curve(curves, totals, lo, hi):
 def uniform_max(curves, b):
     """Worst-layer ``lam`` when every layer gets per-unit budget ``b`` (the fixed tier)."""
     return max(lam_of(cv, b) for cv in curves.values())
+
+
+def network_knee(specs, skip_range=(0.50, 0.995)):
+    """Kneedle knee of the equalized network curve ``Lambda*(K)`` of one request (zero calibration: the only fixed
+    choice is the skip range ``[0.50, 0.995]``, model and length independent).
+
+    ``K`` runs over the totals of uniform skips on ``SKIP_GRID`` inside the range; both axes are min-max normalized and
+    the knee is ``argmin (x_n + y_n)``. Returns ``(knee skip, grid, totals, lams)`` or ``None`` (flat curve)."""
+    curves = {l: (s["curve_b"], s["curve_lam"]) for l, s in specs.items() if s.get("curve_b")}
+    if not curves:
+        return None
+    lo = {l: 1.0 for l in curves}
+    hi = {l: float(specs[l]["m0"]) for l in curves}
+    grid = [g for g in SKIP_GRID if skip_range[0] <= g <= skip_range[1]]                 # sparsest first
+    tots = [sum(prefix_budget(specs[l]["tiles"], specs[l]["tiles"] - specs[l]["m0"], g) for l in curves) for g in grid]
+    lams = network_curve(curves, tots, lo, hi)
+    x = [t / tots[-1] for t in tots]
+    ymax, ymin = max(lams), min(lams)
+    if ymax - ymin <= 1e-9 or x[-1] - x[0] <= 1e-9:
+        return None
+    xn = [(v - x[0]) / (x[-1] - x[0]) for v in x]
+    yn = [(v - ymin) / (ymax - ymin) for v in lams]
+    k = min(range(len(grid)), key=lambda i: (xn[i] + yn[i], -grid[i]))
+    return grid[k], grid, tots, lams

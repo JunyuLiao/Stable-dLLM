@@ -287,3 +287,23 @@ def test_stage3_rates_and_dg_sigmas(tmp_path):
     assert sig == pytest.approx([0.85, 0.97])               # layer ids sorted numerically (5 < 11)
     with pytest.raises(FileNotFoundError):
         e.rates_of("sdar", "ruler8k", "fix@97", [root])
+
+
+def test_auto_knee_rules_and_shared_network_knee():
+    from experiments import gate2e_analysis as an
+    specs = _probe_specs(L=4, m0=64, tiles=65)
+    nk = sp.network_knee(specs)
+    assert nk is not None and 0.5 <= nk[0] <= 0.995
+    assert an.request_signals(specs)["skip_lknee"] == nk[0]          # offline audit == live rule
+    for name in ("auto:lknee:uni", "auto:knee:mmx:c2", "auto:lknee:mmx:c2:call1"):
+        c = ctl.build(name, "llada", range(4))
+        c.set_probe(specs)
+        c.reset_request()
+        if c.act == "probe":
+            assert c.sigma is not None and all(ctl.SKIP_MIN - 1 / 65 <= v <= ctl.SKIP_MAX for v in c.sigma.values())
+    c = ctl.build("auto:lknee:uni", "llada", range(4))
+    c.set_probe(specs)
+    c.reset_request()
+    b = {l: c.choose(l, 65, 64, None)[1] for l in range(4)}
+    assert len(set(b.values())) == 1                                   # uniform split
+    assert b[0] == sp.prefix_budget(65, 1, nk[0])

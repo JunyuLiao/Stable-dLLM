@@ -28,7 +28,7 @@ from experiments import gate2d_control as g2d
 from experiments import gate2e_spectrum as sp
 
 SKIP_MIN, SKIP_MAX = 0.50, 0.995          # hardware clamp of any per-layer working sparsity (not a tuned constant)
-AUTO_RULES = ("r2", "r2u", "sh", "k90", "k80")
+AUTO_RULES = ("r2", "r2u", "sh", "k90", "k80", "knee", "lknee")
 
 
 def equiv_skip(b, tiles, m0):
@@ -77,7 +77,7 @@ def map_split(alloc0, geo0, tiles, m0, level=None):
 def rule_target(rule, spec):
     """Per-unit budget target of one layer's spectrum under an auto rule (activity-weighted over rows and units)."""
     key = {"r2": "ess_r2_wmean", "r2u": "ess_r2_umax_wmean", "sh": "ess_sh_wmean", "k90": "k90_wmean",
-           "k80": "k80_wmean"}[rule]
+           "k80": "k80_wmean", "knee": "knee_B"}[rule]
     return float(spec[key])
 
 
@@ -214,6 +214,10 @@ class Auto(HMMX):
                     chosen = t
                     break
             target = {l: chosen / len(specs) for l in specs}
+        elif self.rule == "lknee":
+            nk = sp.network_knee(specs)
+            g = nk[0] if nk else 0.95
+            target = {l: float(sp.prefix_budget(s["tiles"], s["tiles"] - s["m0"], g)) for l, s in specs.items()}
         else:
             target = {l: min(max(rule_target(self.rule, s), bmin[l]), bmax[l]) for l, s in specs.items()}
         total = sum(target.values())
@@ -272,7 +276,7 @@ def build(name, model, layers):
     """Gate 2E grammar on top of Gate 2D's (``fix@<s>`` -> ``Logged``):
 
     * ``hmmx@<level>[:c<c>][:call1]``  (default ``c2``, probe activation)
-    * ``auto:<rule>[:mmx|:flat|:uni][:c<c>][:call1]`` with ``rule`` in ``r2 | r2u | sh | k90 | k80 | lam=<x>``
+    * ``auto:<rule>[:mmx|:flat|:uni][:c<c>][:call1]`` with ``rule`` in ``r2 | r2u | sh | k90 | k80 | knee | lknee | lam=<x>``
     """
     if name.startswith("fix@") and ":" not in name:
         return Logged(int(name[4:]) / 100, name=name)

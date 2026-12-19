@@ -300,25 +300,15 @@ def request_signals(specs):
     out["tiles"] = statistics.mean(s["tiles"] for s in specs.values())
     curves = {l: (s["curve_b"], s["curve_lam"]) for l, s in specs.items() if s.get("curve_b")}
     if curves:
-        lo = {l: 1.0 for l in curves}
-        hi = {l: float(specs[l]["m0"]) for l in curves}
-        grid = [g for g in sp.SKIP_GRID if 0.50 <= g <= 0.995]          # sparsest first
-        tots = [sum(sp.prefix_budget(specs[l]["tiles"], specs[l]["tiles"] - specs[l]["m0"], g) for l in curves)
-                for g in grid]
-        lams = sp.network_curve(curves, tots, lo, hi)
-        for lv in (0.97, 0.95, 0.90):
-            if lv in grid:
-                out[f"Lstar@{int(lv * 100)}"] = lams[grid.index(lv)]
-        # knee of the equalized network curve (Kneedle on the fixed skip range [0.50, 0.995], no free constant)
-        x = [t / tots[-1] for t in tots]
-        ymax, ymin = max(lams), min(lams)
-        if ymax - ymin > 1e-9 and x[-1] - x[0] > 1e-9:
-            xn = [(v - x[0]) / (x[-1] - x[0]) for v in x]
-            yn = [(v - ymin) / (ymax - ymin) for v in lams]
-            k = min(range(len(grid)), key=lambda i: (xn[i] + yn[i], -grid[i]))
-            out["skip_lknee"] = grid[k]
-        for thr in LAM_THRESHOLDS:                                       # sensitivity only (a free constant)
-            out[f"skip_lam{thr:g}"] = next((g for g, v in zip(grid, lams) if v <= thr + 1e-12), grid[-1])
+        nk = sp.network_knee(specs)
+        if nk:
+            knee, grid, tots, lams = nk
+            out["skip_lknee"] = knee
+            for lv in (0.97, 0.95, 0.90):
+                if lv in grid:
+                    out[f"Lstar@{int(lv * 100)}"] = lams[grid.index(lv)]
+            for thr in LAM_THRESHOLDS:                                   # sensitivity only (a free constant)
+                out[f"skip_lam{thr:g}"] = next((g for g, v in zip(grid, lams) if v <= thr + 1e-12), grid[-1])
     return out
 
 
