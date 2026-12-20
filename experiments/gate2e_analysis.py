@@ -312,10 +312,13 @@ def profile_rows(data, arm="hmmx@95:c2", level=0.95):
             cv = {l: (cs[l]["curve_b"], cs[l]["curve_lam"]) for l in common}
             bn = {l: sp.prefix_budget(geo[l][0], geo[l][0] - geo[l][1], level) for l in common}
             mean_sig = {l: statistics.mean(o[l] for o in others if l in o) for l in common}
-            raw = {l: ctl.budget_of(mean_sig[l], *geo[l]) for l in common}
-            scale = sum(bn.values()) / sum(raw.values())
-            loo = ctl.largest_remainder({l: raw[l] * scale for l in common}, 1, min(g[1] for g in geo.values()))
-            ownb = {l: ctl.budget_of(own[l], *geo[l]) for l in common}
+            m0min = min(g[1] for g in geo.values())
+
+            def neutral(sig):                                     # budget-neutral split from equivalent skips
+                raw = {l: ctl.budget_of(sig[l], *geo[l]) for l in common}
+                scale = sum(bn.values()) / sum(raw.values())
+                return ctl.largest_remainder({l: raw[l] * scale for l in common}, 1, m0min)
+            loo, ownb = neutral(mean_sig), neutral(own)
             h = ctl.HMMX(level=level, c_layer=2.0)
             h.solve({l: cs[l] for l in common})
             orc = {l: h.mapped(*geo[l])[l] for l in common}
