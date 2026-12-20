@@ -1,0 +1,23 @@
+{
+ "branch": "multi-models",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "2E",
+ "git_commit": "ac282ca1f56aacbaa159651138079662359915b6",
+ "observation": "every leave-cohort-out layer profile (sdar, llada, dg; every cohort and 'all') has split multipliers within [0.56, 1.73], inside the c=2 bounds, so the c=2 and c=3 profile splits are identical for both levels (verified with gate2e_control.profile_split for all 13 profiles). SDAR RULER-8K confirmed it live: identical scores and EffKV for hmmx@97:c2:prof vs hmmx@97:c3:prof and hmmx@95:c2:prof vs hmmx@95:c3:prof on all 26 items",
+ "stage2_attempt001": "stopped by the worker (queue + SDAR worker, SIGTERM) after SDAR RULER-8K and about 25 RULER-16K items; retained (STOPPED.md); its records are valid and are pooled with attempt002 (the same arm on the same item must be bit-identical: a determinism check)",
+ "stage2_attempt002_arms": "SDAR + LLaDA (ruler8k ruler16k lbv1 ruler32k): hmmx@97:c2:prof hmmx@95:c2:prof auto:r2:uni:call1 hmmx@97:c3 (probe-activated per-request solve with c=3 bounds = the Fix-2 test where the bound can bind, at the 97% level where Stage 1 showed the H-MMX effect); LLaDA lbv2: hmmx@97:c2:prof hmmx@95:c2:prof auto:r2:uni:call1; DG unchanged (lbv1 + lbv2: hmmx@97:c2:prof hmmx@95:c2:prof auto:r2:uni:call1; gw45k: fix@95 hmmx@97:c2:prof hmmx@95:c2:prof auto:r2:uni:call1)",
+ "stage3": "unchanged (addendum 003); its queue now waits for the attempt002 queue",
+ "title": "Addendum 004: c=3 profile arms are degenerate; Fix-2 c=3 test moved to the per-request probe solve; Stage 2 relaunched as attempt002",
+ "utc": "2026-12-20T03:09:33.202865+00:00",
+ "written_before": "any attempt002 item"
+}
