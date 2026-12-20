@@ -5749,3 +5749,28 @@ Sources: `results/gate2s1_paper_sota_e2e_20261215/final_report/attempt001/` (`go
 - Fixed: Gate 2D's `s_ess_sh_n` overflow (support now normalized by the actual optional mass).
 - DG decoding does not reproduce across runs; cross-run DG comparisons are not paired.
 - Sources: `results/gate2e_hmmx_autosparsity_20261219/final_report/attempt001/summary.md`.
+
+## 2026-12-20 — Close Gate 2F (dynamic-sparsity closing study, D-085): ABANDON dynamic sparsity in high confidence; pivot to dynamic refresh (Path A)
+
+- Abandon the dynamic-sparsity line (5.14 GPU-h, exposed dev cohorts only). Every route of the frozen promote bar
+  fails.
+  - Upgraded H-MMX at 97%: −0.8 pooled vs `fix@95`, SDAR −4.8 (needs ≥ −0.5 pooled and ≥ −1.0 per model). It beats
+    `fix@95`'s real H100 request time in 0 of 11 timed configs once the fused probe is paid.
+  - H-MMX at 95%: best −0.4 [−2.5, +1.8] (needs ≥ +1.5).
+  - The WS1 coupled trigger misses its gate: step AUROC 0.72 / 0.82 vs ≥ 0.85, with 26–49% false alarms vs ≤ 20%.
+  - The WS2 self-check misses its gate: item AUROC ≥ 0.70 on one model only.
+- Keep `fix@95` (geo@95, r = 4 cross-step reuse inherited from Yuhan) as the frozen sparse default.
+- Mechanism to keep:
+  - Sparse decoding departs from dense at a single close decision on almost every item. A flip is predicted by the
+    model's confidence margin, not by the attention error.
+  - About half of the changed items are fragile: same-size harmless noise flips them too.
+  - The rest lose information under every sparse budget: changed-set overlap 0.51–0.79 across tiers vs 0.25–0.35
+    with noise.
+- Negative results to keep:
+  - The robust (mean-curve) layer need and live refresh-time re-solving do not improve H-MMX; live re-solving hurts
+    DG.
+  - Two-budget disagreement at Canvas 1, Call 1 does not find damaged items (AUROC 0.37–0.61, one 0.71).
+  - Exact offline verify-then-route gains nothing over random routing on SDAR.
+- Engineering result: the fused H-MMX probe is exactly equivalent to Gate 2E's and 6–20x faster (5–23 ms per
+  request), but still above 5 ms in all but one case.
+- Sources: `results/gate2f_dynamic_sparsity_closeout_20261220/final_report/attempt001/summary.md`.

@@ -1,0 +1,226 @@
+{
+ "branch": "multi-models",
+ "clock": {
+  "before": {
+   "mem_mhz": 2619.0,
+   "power_w": 127.15,
+   "sm_mhz": 1755.0,
+   "temp_c": 43.0,
+   "throttle": "0x0000000000000000"
+  },
+  "locked": true,
+  "mhz": 1755,
+  "stderr": "",
+  "stdout": "GPU clocks set to \"(gpuClkMin 1755, gpuClkMax 1755)\" for GPU 00000000:04:00.0\nAll done.",
+  "utc": "2026-12-20T14:09:06.575511+00:00"
+ },
+ "configs": {
+  "1x32768": {
+   "error": "FileNotFoundError: no complete 36-layer first refresh events under results/gate2e_hmmx_autosparsity_20261219/private/stage3_maps/stage3_maps_attempt001/sdar_ruler32k/hmmxat95_c2",
+   "status": "error",
+   "where": [
+    "gate3_e2e_suite.py:585",
+    "gate2e_e2e.py:163",
+    "gate3_e2e_suite.py:213",
+    "gate2e_e2e.py:144",
+    "gate2e_e2e.py:61",
+    "gate1_16_e2e.py:100"
+   ]
+  },
+  "1x8192": {
+   "error": "FileNotFoundError: no complete 36-layer first refresh events under results/gate2e_hmmx_autosparsity_20261219/private/stage3_maps/stage3_maps_attempt001/sdar_ruler8k/hmmxat95_c2",
+   "status": "error",
+   "where": [
+    "gate3_e2e_suite.py:585",
+    "gate2e_e2e.py:163",
+    "gate3_e2e_suite.py:213",
+    "gate2e_e2e.py:144",
+    "gate2e_e2e.py:61",
+    "gate1_16_e2e.py:100"
+   ]
+  },
+  "4x32768": {
+   "error": "FileNotFoundError: no complete 36-layer first refresh events under results/gate2e_hmmx_autosparsity_20261219/private/stage3_maps/stage3_maps_attempt001/sdar_ruler32k/hmmxat95_c2",
+   "status": "error",
+   "where": [
+    "gate3_e2e_suite.py:585",
+    "gate2e_e2e.py:163",
+    "gate3_e2e_suite.py:213",
+    "gate2e_e2e.py:144",
+    "gate2e_e2e.py:61",
+    "gate1_16_e2e.py:100"
+   ]
+  },
+  "4x8192": {
+   "error": "FileNotFoundError: no complete 36-layer first refresh events under results/gate2e_hmmx_autosparsity_20261219/private/stage3_maps/stage3_maps_attempt001/sdar_ruler8k/hmmxat95_c2",
+   "status": "error",
+   "where": [
+    "gate3_e2e_suite.py:585",
+    "gate2e_e2e.py:163",
+    "gate3_e2e_suite.py:213",
+    "gate2e_e2e.py:144",
+    "gate2e_e2e.py:61",
+    "gate1_16_e2e.py:100"
+   ]
+  },
+  "8x32768": {
+   "error": "FileNotFoundError: no complete 36-layer first refresh events under results/gate2e_hmmx_autosparsity_20261219/private/stage3_maps/stage3_maps_attempt001/sdar_ruler32k/hmmxat95_c2",
+   "status": "error",
+   "where": [
+    "gate3_e2e_suite.py:585",
+    "gate2e_e2e.py:163",
+    "gate3_e2e_suite.py:213",
+    "gate2e_e2e.py:144",
+    "gate2e_e2e.py:61",
+    "gate1_16_e2e.py:100"
+   ]
+  },
+  "8x8192": {
+   "error": "FileNotFoundError: no complete 36-layer first refresh events under results/gate2e_hmmx_autosparsity_20261219/private/stage3_maps/stage3_maps_attempt001/sdar_ruler8k/hmmxat95_c2",
+   "status": "error",
+   "where": [
+    "gate3_e2e_suite.py:585",
+    "gate2e_e2e.py:163",
+    "gate3_e2e_suite.py:213",
+    "gate2e_e2e.py:144",
+    "gate2e_e2e.py:61",
+    "gate1_16_e2e.py:100"
+   ]
+  }
+ },
+ "dirty_tracked": true,
+ "gate": "3",
+ "git_commit": "b3c7f4ab5a1d7aa86fc83ee84729245b50355fa9",
+ "hygiene": {
+  "native": {
+   "batch": 8,
+   "clocks_after": {
+    "mem_mhz": 2619.0,
+    "power_w": 673.97,
+    "sm_mhz": 1620.0,
+    "temp_c": 67.0,
+    "throttle": "0x0000000000000004"
+   },
+   "clocks_before": {
+    "mem_mhz": 2619.0,
+    "power_w": 160.2,
+    "sm_mhz": 1755.0,
+    "temp_c": 44.0,
+    "throttle": "0x0000000000000000"
+   },
+   "dup_vs_primal_rel": 0.007713653480755633,
+   "l2_flush": false,
+   "length": 32768,
+   "m0": 511,
+   "max_abs_rel_variation": 0.030288569446943945,
+   "max_kept_optional": {
+    "primal": 25,
+    "primal_dup": 25,
+    "skewed": 128
+   },
+   "mean_kept_optional": {
+    "primal": 25.0,
+    "primal_dup": 25.0,
+    "skewed": 17.9443359375
+   },
+   "median_us": {
+    "attn_dense": 13686.579895019531,
+    "attn_primal": 3278.076934814453,
+    "attn_primal_dup": 3271.295928955078,
+    "attn_skewed": 3933.113479614258,
+    "step_dense": 25000.02899169922,
+    "step_primal": 14347.552490234375,
+    "step_primal_dup": 14393.22509765625,
+    "step_skewed": 14901.397705078125
+   },
+   "passes_0p5pct": false,
+   "pinned_routing": null,
+   "primal_budget": 25,
+   "repeats": 10,
+   "residual_rel_vs_dense": {
+    "dense": 0.0,
+    "primal": -0.028880939911527747,
+    "primal_dup": -0.021167286430772113,
+    "skewed": -0.030288569446943945
+   },
+   "residual_us": {
+    "dense": 11319.190979003906,
+    "primal": 10992.282104492188,
+    "primal_dup": 11079.594421386719,
+    "skewed": 10976.348876953125
+   },
+   "rounds": 21,
+   "routing": "native",
+   "splits": {
+    "dense": 4,
+    "primal": 2,
+    "primal_dup": 2,
+    "skewed": 2
+   },
+   "tiles": 512,
+   "untimed_counters": {
+    "capture": 10,
+    "cute": 2,
+    "triton": 12
+   },
+   "warmup_rounds": 2
+  }
+ },
+ "lease_hours_now": 4.8667,
+ "lease_hours_start": 4.8577,
+ "model": "sdar",
+ "parity": {
+  "arm": "primal@95 (gate3 kernels)",
+  "cap": 50,
+  "held": {
+   "logits_bitwise_equal": true,
+   "maps_equal_all_layers": true,
+   "max_abs": 0.0
+  },
+  "kept_optional_per_unit_layer0": 25.0,
+  "layers": 36,
+  "length": 32768,
+  "model": "sdar",
+  "pass": true,
+  "refresh": {
+   "logits_bitwise_equal": true,
+   "maps_equal_all_layers": true,
+   "max_abs": 0.0
+  },
+  "total": 800
+ },
+ "ragged": {},
+ "rates": {
+  "primal@95": {
+   "note": "per-config rates from the Gate 2E records (cohort of the length)"
+  },
+  "primal@97": {
+   "note": "per-config rates from the Gate 2E records (cohort of the length)"
+  },
+  "primal_hmmx95": {
+   "note": "per-config rates from the Gate 2E records (cohort of the length)"
+  },
+  "primal_hmmx97": {
+   "note": "per-config rates from the Gate 2E records (cohort of the length)"
+  },
+  "primal_hmmx97l": {
+   "note": "per-config rates from the Gate 2E records (cohort of the length)"
+  },
+  "primal_hmmx97r": {
+   "note": "per-config rates from the Gate 2E records (cohort of the length)"
+  }
+ },
+ "rmsnorm_pin": {
+  "active": true,
+  "configs": {
+   "(128, False, False, True, False, False, False, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32')": 1,
+   "(4096, False, False, True, False, False, False, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32')": 8
+  }
+ },
+ "sanitized": "error messages path-scrubbed; unscrubbed original kept in the study's private/ (0700)",
+ "seconds": 32.253857135772705,
+ "stage": "stage3_e2e_suite",
+ "started_utc": "2026-12-20T14:09:06.028245+00:00",
+ "timing": "CUDA-graph replays, fresh seeded random order per round, 21 rounds x 10 replays after 2 warm-up rounds; Gate asserts 0 timed captures / compiles",
+ "torch": "2.13.0+cu130"
+}

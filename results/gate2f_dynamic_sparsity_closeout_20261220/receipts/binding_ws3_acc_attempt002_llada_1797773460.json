@@ -1,0 +1,47 @@
+{
+ "arms": [
+  "hmmx@97:c2:rob",
+  "hmmx@97:c2:live"
+ ],
+ "branch": "multi-models",
+ "cohorts": {
+  "lbv1": {
+   "n": 42,
+   "render_sha256": "6894e414132f88c01faea600ff51ff0b0445de81bba617efdeb4677167637e9a"
+  }
+ },
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "experiments/gate2f_analysis.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "2F",
+ "gate3": {
+  "fast_lse_adoption": "results/gate3_final_e2e_serving_20261212/final_report/attempt001/gate3_fast_lse_adoption.json",
+  "fast_lse_rows": 5,
+  "gate113_adoption": "results/gate1_13_principled_alloc_fast_lse_20261208/stage1_kernels/attempt001/fast_lse_adoption.json",
+  "selector_adoption": "results/gate3_final_e2e_serving_20261212/stage1_kernels/attempt001/selector_adoption.json",
+  "selector_geometries": 13
+ },
+ "git_commit": "b3c7f4ab5a1d7aa86fc83ee84729245b50355fa9",
+ "harness_build_seconds": 21.569607605692,
+ "lease_hours": 4.2224,
+ "model": "llada",
+ "out": "results/gate2f_dynamic_sparsity_closeout_20261220/ws3_acc/attempt002",
+ "probe": "fused (gate2f_fused.FusedProbe) feeds the arms; Gate 2E reference probe for parity only",
+ "read_only": {
+  "changed": {},
+  "paths_checked": 19,
+  "unchanged": true
+ },
+ "rmsnorm_pin": null,
+ "utc": "2026-12-20T13:30:58.849465+00:00",
+ "ws": "3"
+}

@@ -1,0 +1,2328 @@
+{
+  "branch": "multi-models",
+  "clock": {
+    "before": {
+      "mem_mhz": 2619.0,
+      "power_w": 128.5,
+      "sm_mhz": 1755.0,
+      "temp_c": 44.0,
+      "throttle": "0x0000000000000000"
+    },
+    "locked": true,
+    "mhz": 1755,
+    "stderr": "",
+    "stdout": "GPU clocks set to \"(gpuClkMin 1755, gpuClkMax 1755)\" for GPU 00000000:04:00.0\nAll done.",
+    "utc": "2026-12-20T14:20:04.956954+00:00"
+  },
+  "configs": {
+    "4x131072": {
+      "attention_share_dense": 0.48193838840993236,
+      "batch": 4,
+      "em2b_tiles": 204,
+      "length": 130912,
+      "m0": 2045,
+      "map_stats": {
+        "primal@95": {
+          "kept_optional_per_unit_mean": 102.0,
+          "max": 204.0,
+          "optional_skip": 0.9501222493887531
+        },
+        "primal@97": {
+          "kept_optional_per_unit_mean": 61.0,
+          "max": 122.0,
+          "optional_skip": 0.9701711491442543
+        },
+        "primal_hmmx95": {
+          "kept_optional_per_unit_mean": 102.0,
+          "max": 338.0,
+          "optional_skip": 0.9501222493887531
+        },
+        "primal_hmmx95r": {
+          "kept_optional_per_unit_mean": 102.0,
+          "max": 338.0,
+          "optional_skip": 0.9501222493887531
+        },
+        "primal_hmmx97": {
+          "kept_optional_per_unit_mean": 60.975,
+          "max": 244.0,
+          "optional_skip": 0.9701833740831296
+        },
+        "primal_hmmx97l": {
+          "kept_optional_per_unit_mean": 60.975,
+          "max": 244.0,
+          "optional_skip": 0.9701833740831296
+        },
+        "primal_hmmx97r": {
+          "kept_optional_per_unit_mean": 60.975,
+          "max": 244.0,
+          "optional_skip": 0.9701833740831296
+        }
+      },
+      "median_us": {
+        "attn|allkept_fa4": 17795.68634033203,
+        "attn|dense": 7385.427093505859,
+        "attn|em2b|held": 2607.6223373413086,
+        "attn|em2b|refresh": 11500.454711914062,
+        "attn|primal@95|held": 1825.9456634521484,
+        "attn|primal@95|refresh": 7154.681396484375,
+        "attn|primal@97|held": 1200.6367683410645,
+        "attn|primal@97|refresh": 6320.665740966797,
+        "attn|primal_hmmx95r|held": 1831.1424255371094,
+        "attn|primal_hmmx95r|refresh": 7204.496002197266,
+        "attn|primal_hmmx95|held": 1831.715202331543,
+        "attn|primal_hmmx95|refresh": 7213.807678222656,
+        "attn|primal_hmmx97l|held": 1265.328025817871,
+        "attn|primal_hmmx97l|refresh": 6447.654724121094,
+        "attn|primal_hmmx97r|held": 1264.0864372253418,
+        "attn|primal_hmmx97r|refresh": 6445.820617675781,
+        "attn|primal_hmmx97|held": 1264.0800476074219,
+        "attn|primal_hmmx97|refresh": 6452.028656005859,
+        "commit|fp8": 173.51679801940918,
+        "step|allkept_fa4": 25093.980407714844,
+        "step|dense": 15324.421691894531,
+        "step|em2b|held": 10582.505798339844,
+        "step|em2b|refresh": 19081.100463867188,
+        "step|primal@95|held": 9801.705932617188,
+        "step|primal@95|refresh": 15064.63623046875,
+        "step|primal@97|held": 9142.646026611328,
+        "step|primal@97|refresh": 14224.624633789062,
+        "step|primal_hmmx95r|held": 9799.024200439453,
+        "step|primal_hmmx95r|refresh": 15120.515441894531,
+        "step|primal_hmmx95|held": 9799.193572998047,
+        "step|primal_hmmx95|refresh": 15132.167053222656,
+        "step|primal_hmmx97l|held": 9212.124633789062,
+        "step|primal_hmmx97l|refresh": 14339.698791503906,
+        "step|primal_hmmx97r|held": 9206.639862060547,
+        "step|primal_hmmx97r|refresh": 14350.201416015625,
+        "step|primal_hmmx97|held": 9211.052703857422,
+        "step|primal_hmmx97|refresh": 14345.628356933594
+      },
+      "meta": {
+        "distinct_requests": 4,
+        "kind": "real recorded Gate 2E maps (llada_lbv2, first refresh event = canvas 1 Call 1)",
+        "layer_shift": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "length": 130912,
+        "length_spread": 0.0,
+        "m0": 2045,
+        "request_lengths": [
+          130912,
+          130912,
+          130912,
+          130912
+        ],
+        "requests": [
+          "002",
+          "005",
+          "017",
+          "023"
+        ],
+        "tiles": 2046
+      },
+      "nominal_length": 131072,
+      "overhead": {
+        "layers": 20,
+        "note": "per request (batch-independent); probe_full = FP8 key copy + fast_lse + spectrum / budget curves as implemented in gate2e_policy.probe_layer; probe_discovery = fast_lse only (an FP8 key cache shared with the policy); solve = CPU H-MMX / auto solve",
+        "probe_discovery_ms": 1.025213859975338,
+        "probe_full_ms": 135.73148613795638,
+        "probe_p0": 130816,
+        "solve_ms": 1.2187534011900425
+      },
+      "peak_memory_gb": 56.727933406829834,
+      "pinned_routing": {
+        "layers": 19,
+        "source": "eager dense pass of the same inputs"
+      },
+      "plans": {
+        "primal@95": {
+          "bos": true,
+          "cap": 204,
+          "floor": 0,
+          "total": 1632
+        },
+        "primal@97": {
+          "bos": true,
+          "cap": 122,
+          "floor": 0,
+          "total": 976
+        },
+        "primal_hmmx95": {
+          "cap": [
+            242,
+            306,
+            170,
+            166,
+            146,
+            128,
+            178,
+            122,
+            218,
+            316,
+            132,
+            244,
+            212,
+            204,
+            192,
+            166,
+            250,
+            210,
+            338,
+            140
+          ],
+          "per_layer_budget": [
+            121,
+            153,
+            85,
+            83,
+            73,
+            64,
+            89,
+            61,
+            109,
+            158,
+            66,
+            122,
+            106,
+            102,
+            96,
+            83,
+            125,
+            105,
+            169,
+            70
+          ]
+        },
+        "primal_hmmx95r": {
+          "cap": [
+            242,
+            306,
+            170,
+            166,
+            146,
+            128,
+            178,
+            122,
+            218,
+            316,
+            132,
+            244,
+            212,
+            204,
+            192,
+            166,
+            250,
+            210,
+            338,
+            140
+          ],
+          "per_layer_budget": [
+            121,
+            153,
+            85,
+            83,
+            73,
+            64,
+            89,
+            61,
+            109,
+            158,
+            66,
+            122,
+            106,
+            102,
+            96,
+            83,
+            125,
+            105,
+            169,
+            70
+          ]
+        },
+        "primal_hmmx97": {
+          "cap": [
+            110,
+            108,
+            68,
+            72,
+            76,
+            68,
+            180,
+            68,
+            220,
+            244,
+            68,
+            220,
+            140,
+            200,
+            128,
+            76,
+            142,
+            88,
+            76,
+            82
+          ],
+          "per_layer_budget": [
+            55,
+            54,
+            34,
+            36,
+            38,
+            34,
+            90,
+            34,
+            110,
+            122,
+            34,
+            110,
+            70,
+            100,
+            64,
+            38,
+            71,
+            44,
+            38,
+            41
+          ]
+        },
+        "primal_hmmx97l": {
+          "cap": [
+            110,
+            108,
+            68,
+            72,
+            76,
+            68,
+            180,
+            68,
+            220,
+            244,
+            68,
+            220,
+            140,
+            200,
+            128,
+            76,
+            142,
+            88,
+            76,
+            82
+          ],
+          "per_layer_budget": [
+            55,
+            54,
+            34,
+            36,
+            38,
+            34,
+            90,
+            34,
+            110,
+            122,
+            34,
+            110,
+            70,
+            100,
+            64,
+            38,
+            71,
+            44,
+            38,
+            41
+          ]
+        },
+        "primal_hmmx97r": {
+          "cap": [
+            110,
+            108,
+            68,
+            72,
+            76,
+            68,
+            180,
+            68,
+            220,
+            244,
+            68,
+            220,
+            140,
+            200,
+            128,
+            76,
+            142,
+            88,
+            76,
+            82
+          ],
+          "per_layer_budget": [
+            55,
+            54,
+            34,
+            36,
+            38,
+            34,
+            90,
+            34,
+            110,
+            122,
+            34,
+            110,
+            70,
+            100,
+            64,
+            38,
+            71,
+            44,
+            38,
+            41
+          ]
+        }
+      },
+      "policies": {
+        "primal@95": "fix@95",
+        "primal@97": "fix@97",
+        "primal_hmmx95": "hmmx@95:c2:prof>hmmx@95:c2",
+        "primal_hmmx95r": "hmmx@95:c2:prof>hmmx@95:c2:rob",
+        "primal_hmmx97": "hmmx@97:c2",
+        "primal_hmmx97l": "hmmx@97:c2>hmmx@97:c2:live",
+        "primal_hmmx97r": "hmmx@97:c2>hmmx@97:c2:rob"
+      },
+      "rates": {
+        "primal@95": {
+          "N_req": 28.125,
+          "calls_per_canvas": 8.333333333333334,
+          "f": 0.29777777777777775,
+          "requests": 8,
+          "source": "llada_lbv2/fixat95"
+        },
+        "primal@97": {
+          "N_req": 24.75,
+          "calls_per_canvas": 8.25,
+          "f": 0.30303030303030304,
+          "requests": 8,
+          "source": "gate2d_phase1:llada_lbv2/fixat97"
+        },
+        "primal_hmmx95": {
+          "N_req": 35.5,
+          "calls_per_canvas": 10.518518518518519,
+          "f": 0.29225352112676056,
+          "requests": 8,
+          "source": "llada_lbv2/hmmxat95_c2"
+        },
+        "primal_hmmx95r": {
+          "N_req": 22.75,
+          "calls_per_canvas": 7.583333333333333,
+          "f": 0.3021978021978022,
+          "requests": 8,
+          "source": "llada_lbv2/hmmxat95_c2_rob"
+        },
+        "primal_hmmx97": {
+          "N_req": 28.625,
+          "calls_per_canvas": 8.481481481481481,
+          "f": 0.2925764192139738,
+          "requests": 16,
+          "source": "llada_lbv2/hmmxat97_c2"
+        },
+        "primal_hmmx97l": {
+          "N_req": 31.625,
+          "calls_per_canvas": 9.37037037037037,
+          "f": 0.2924901185770751,
+          "requests": 8,
+          "source": "llada_lbv2/hmmxat97_c2_live"
+        },
+        "primal_hmmx97r": {
+          "N_req": 22.125,
+          "calls_per_canvas": 7.375,
+          "f": 0.2937853107344633,
+          "requests": 8,
+          "source": "llada_lbv2/hmmxat97_c2_rob"
+        }
+      },
+      "splits": {
+        "allkept": 2,
+        "dense": 8,
+        "em2b": 2,
+        "primal@95": 4,
+        "primal@97": 4,
+        "primal_hmmx95": 4,
+        "primal_hmmx95r": 4,
+        "primal_hmmx97": 4,
+        "primal_hmmx97l": 4,
+        "primal_hmmx97r": 4
+      },
+      "status": "complete",
+      "tiles": 2046,
+      "untimed_counters": {
+        "capture": 397,
+        "cute": 4,
+        "triton": 45
+      }
+    },
+    "4x32768": {
+      "attention_share_dense": 0.2200892920876952,
+      "batch": 4,
+      "em2b_tiles": 52,
+      "length": 33824,
+      "m0": 528,
+      "map_stats": {
+        "primal@95": {
+          "kept_optional_per_unit_mean": 25.5,
+          "max": 52.0,
+          "optional_skip": 0.9517045454545454
+        },
+        "primal@97": {
+          "kept_optional_per_unit_mean": 15.0,
+          "max": 30.0,
+          "optional_skip": 0.9715909090909091
+        },
+        "primal_hmmx95": {
+          "kept_optional_per_unit_mean": 25.5,
+          "max": 84.0,
+          "optional_skip": 0.9517045454545454
+        },
+        "primal_hmmx95r": {
+          "kept_optional_per_unit_mean": 25.5,
+          "max": 84.0,
+          "optional_skip": 0.9517045454545454
+        },
+        "primal_hmmx97": {
+          "kept_optional_per_unit_mean": 15.0,
+          "max": 60.0,
+          "optional_skip": 0.9715909090909091
+        },
+        "primal_hmmx97l": {
+          "kept_optional_per_unit_mean": 15.0,
+          "max": 60.0,
+          "optional_skip": 0.9715909090909091
+        },
+        "primal_hmmx97r": {
+          "kept_optional_per_unit_mean": 15.0,
+          "max": 60.0,
+          "optional_skip": 0.9715909090909091
+        }
+      },
+      "median_us": {
+        "attn|allkept_fa4": 4545.107269287109,
+        "attn|dense": 2270.003128051758,
+        "attn|em2b|held": 733.9104175567627,
+        "attn|em2b|refresh": 3306.2721252441406,
+        "attn|primal@95|held": 654.5152187347412,
+        "attn|primal@95|refresh": 2795.2991485595703,
+        "attn|primal@97|held": 467.07520484924316,
+        "attn|primal@97|refresh": 2387.004852294922,
+        "attn|primal_hmmx95r|held": 667.0720100402832,
+        "attn|primal_hmmx95r|refresh": 2778.1471252441406,
+        "attn|primal_hmmx95|held": 666.9087886810303,
+        "attn|primal_hmmx95|refresh": 2768.9727783203125,
+        "attn|primal_hmmx97l|held": 531.7920207977295,
+        "attn|primal_hmmx97l|refresh": 2511.702346801758,
+        "attn|primal_hmmx97r|held": 530.5312156677246,
+        "attn|primal_hmmx97r|refresh": 2507.9200744628906,
+        "attn|primal_hmmx97|held": 530.5408000946045,
+        "attn|primal_hmmx97|refresh": 2511.062431335449,
+        "commit|fp8": 173.5551953315735,
+        "step|allkept_fa4": 12586.121368408203,
+        "step|dense": 10314.009857177734,
+        "step|em2b|held": 8679.740905761719,
+        "step|em2b|refresh": 11134.671783447266,
+        "step|primal@95|held": 8577.123260498047,
+        "step|primal@95|refresh": 10633.106994628906,
+        "step|primal@97|held": 8393.449401855469,
+        "step|primal@97|refresh": 10250.390625,
+        "step|primal_hmmx95r|held": 8591.004943847656,
+        "step|primal_hmmx95r|refresh": 10620.15380859375,
+        "step|primal_hmmx95|held": 8593.405151367188,
+        "step|primal_hmmx95|refresh": 10622.684478759766,
+        "step|primal_hmmx97l|held": 8455.039978027344,
+        "step|primal_hmmx97l|refresh": 10367.491149902344,
+        "step|primal_hmmx97r|held": 8456.3232421875,
+        "step|primal_hmmx97r|refresh": 10359.667205810547,
+        "step|primal_hmmx97|held": 8453.981018066406,
+        "step|primal_hmmx97|refresh": 10367.190551757812
+      },
+      "meta": {
+        "distinct_requests": 4,
+        "kind": "real recorded Gate 2E maps (llada_ruler32k, first refresh event = canvas 1 Call 1)",
+        "layer_shift": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "length": 33824,
+        "length_spread": 0.04446546830652791,
+        "m0": 528,
+        "request_lengths": [
+          33824,
+          33824,
+          32320,
+          32320
+        ],
+        "requests": [
+          "006",
+          "007",
+          "004",
+          "005"
+        ],
+        "tiles": 529
+      },
+      "nominal_length": 32768,
+      "overhead": {
+        "layers": 20,
+        "note": "per request (batch-independent); probe_full = FP8 key copy + fast_lse + spectrum / budget curves as implemented in gate2e_policy.probe_layer; probe_discovery = fast_lse only (an FP8 key cache shared with the policy); solve = CPU H-MMX / auto solve",
+        "probe_discovery_ms": 0.7871421985328197,
+        "probe_full_ms": 94.29779602214694,
+        "probe_p0": 33728,
+        "solve_ms": 1.0259810369461775
+      },
+      "peak_memory_gb": 37.79050874710083,
+      "pinned_routing": {
+        "layers": 19,
+        "source": "eager dense pass of the same inputs"
+      },
+      "plans": {
+        "primal@95": {
+          "bos": true,
+          "cap": 52,
+          "floor": 0,
+          "total": 416
+        },
+        "primal@97": {
+          "bos": true,
+          "cap": 30,
+          "floor": 0,
+          "total": 240
+        },
+        "primal_hmmx95": {
+          "cap": [
+            60,
+            76,
+            44,
+            38,
+            36,
+            32,
+            44,
+            32,
+            56,
+            80,
+            36,
+            64,
+            54,
+            52,
+            48,
+            44,
+            62,
+            52,
+            82,
+            36
+          ],
+          "per_layer_budget": [
+            30,
+            38,
+            22,
+            19,
+            18,
+            16,
+            22,
+            16,
+            28,
+            40,
+            18,
+            32,
+            27,
+            26,
+            24,
+            22,
+            31,
+            26,
+            41,
+            18
+          ]
+        },
+        "primal_hmmx95r": {
+          "cap": [
+            60,
+            76,
+            44,
+            38,
+            36,
+            32,
+            44,
+            32,
+            56,
+            80,
+            36,
+            64,
+            54,
+            52,
+            48,
+            44,
+            62,
+            52,
+            82,
+            36
+          ],
+          "per_layer_budget": [
+            30,
+            38,
+            22,
+            19,
+            18,
+            16,
+            22,
+            16,
+            28,
+            40,
+            18,
+            32,
+            27,
+            26,
+            24,
+            22,
+            31,
+            26,
+            41,
+            18
+          ]
+        },
+        "primal_hmmx97": {
+          "cap": [
+            34,
+            48,
+            26,
+            20,
+            20,
+            20,
+            58,
+            16,
+            48,
+            56,
+            24,
+            52,
+            32,
+            20,
+            20,
+            24,
+            32,
+            16,
+            20,
+            16
+          ],
+          "per_layer_budget": [
+            17,
+            24,
+            13,
+            10,
+            10,
+            10,
+            29,
+            8,
+            24,
+            28,
+            12,
+            26,
+            16,
+            10,
+            10,
+            12,
+            16,
+            8,
+            10,
+            8
+          ]
+        },
+        "primal_hmmx97l": {
+          "cap": [
+            34,
+            48,
+            26,
+            20,
+            20,
+            20,
+            58,
+            16,
+            48,
+            56,
+            24,
+            52,
+            32,
+            20,
+            20,
+            24,
+            32,
+            16,
+            20,
+            16
+          ],
+          "per_layer_budget": [
+            17,
+            24,
+            13,
+            10,
+            10,
+            10,
+            29,
+            8,
+            24,
+            28,
+            12,
+            26,
+            16,
+            10,
+            10,
+            12,
+            16,
+            8,
+            10,
+            8
+          ]
+        },
+        "primal_hmmx97r": {
+          "cap": [
+            34,
+            48,
+            26,
+            20,
+            20,
+            20,
+            58,
+            16,
+            48,
+            56,
+            24,
+            52,
+            32,
+            20,
+            20,
+            24,
+            32,
+            16,
+            20,
+            16
+          ],
+          "per_layer_budget": [
+            17,
+            24,
+            13,
+            10,
+            10,
+            10,
+            29,
+            8,
+            24,
+            28,
+            12,
+            26,
+            16,
+            10,
+            10,
+            12,
+            16,
+            8,
+            10,
+            8
+          ]
+        }
+      },
+      "policies": {
+        "primal@95": "fix@95",
+        "primal@97": "fix@97",
+        "primal_hmmx95": "hmmx@95:c2:prof>hmmx@95:c2",
+        "primal_hmmx95r": "hmmx@95:c2:prof>hmmx@95:c2:rob",
+        "primal_hmmx97": "hmmx@97:c2",
+        "primal_hmmx97l": "hmmx@97:c2>hmmx@97:c2:live",
+        "primal_hmmx97r": "hmmx@97:c2>hmmx@97:c2:rob"
+      },
+      "rates": {
+        "primal@95": {
+          "N_req": 7.346153846153846,
+          "calls_per_canvas": 3.82,
+          "f": 0.3717277486910995,
+          "requests": 26,
+          "source": "llada_ruler32k/fixat95"
+        },
+        "primal@97": {
+          "N_req": 7.5,
+          "calls_per_canvas": 3.9,
+          "f": 0.358974358974359,
+          "requests": 26,
+          "source": "gate2d_phase1:llada_ruler/fixat97"
+        },
+        "primal_hmmx95": {
+          "N_req": 7.923076923076923,
+          "calls_per_canvas": 4.12,
+          "f": 0.3446601941747573,
+          "requests": 26,
+          "source": "llada_ruler32k/hmmxat95_c2"
+        },
+        "primal_hmmx95r": {
+          "N_req": 8.0,
+          "calls_per_canvas": 4.078431372549019,
+          "f": 0.34615384615384615,
+          "requests": 26,
+          "source": "llada_ruler32k/hmmxat95_c2_rob"
+        },
+        "primal_hmmx97": {
+          "N_req": 7.769230769230769,
+          "calls_per_canvas": 3.9607843137254903,
+          "f": 0.3465346534653465,
+          "requests": 52,
+          "source": "llada_ruler32k/hmmxat97_c2"
+        },
+        "primal_hmmx97l": {
+          "N_req": 7.346153846153846,
+          "calls_per_canvas": 3.82,
+          "f": 0.36649214659685864,
+          "requests": 26,
+          "source": "llada_ruler32k/hmmxat97_c2_live"
+        },
+        "primal_hmmx97r": {
+          "N_req": 7.423076923076923,
+          "calls_per_canvas": 3.86,
+          "f": 0.35233160621761656,
+          "requests": 26,
+          "source": "llada_ruler32k/hmmxat97_c2_rob"
+        }
+      },
+      "splits": {
+        "allkept": 2,
+        "dense": 4,
+        "em2b": 2,
+        "primal@95": 2,
+        "primal@97": 2,
+        "primal_hmmx95": 4,
+        "primal_hmmx95r": 4,
+        "primal_hmmx97": 4,
+        "primal_hmmx97l": 4,
+        "primal_hmmx97r": 4
+      },
+      "status": "complete",
+      "tiles": 529,
+      "untimed_counters": {
+        "capture": 239,
+        "cute": 4,
+        "triton": 37
+      }
+    },
+    "4x8192": {
+      "attention_share_dense": 0.09314987223010386,
+      "batch": 4,
+      "em2b_tiles": 10,
+      "length": 7584,
+      "m0": 118,
+      "map_stats": {
+        "primal@95": {
+          "kept_optional_per_unit_mean": 5.0,
+          "max": 10.0,
+          "optional_skip": 0.9576271186440678
+        },
+        "primal@97": {
+          "kept_optional_per_unit_mean": 3.0,
+          "max": 6.0,
+          "optional_skip": 0.9745762711864406
+        },
+        "primal_hmmx95": {
+          "kept_optional_per_unit_mean": 5.0,
+          "max": 18.0,
+          "optional_skip": 0.9576271186440678
+        },
+        "primal_hmmx95r": {
+          "kept_optional_per_unit_mean": 5.0,
+          "max": 18.0,
+          "optional_skip": 0.9576271186440678
+        },
+        "primal_hmmx97": {
+          "kept_optional_per_unit_mean": 3.0,
+          "max": 12.0,
+          "optional_skip": 0.9745762711864406
+        },
+        "primal_hmmx97l": {
+          "kept_optional_per_unit_mean": 3.0,
+          "max": 12.0,
+          "optional_skip": 0.9745762711864406
+        },
+        "primal_hmmx97r": {
+          "kept_optional_per_unit_mean": 3.0,
+          "max": 12.0,
+          "optional_skip": 0.9745762711864406
+        }
+      },
+      "median_us": {
+        "attn|allkept_fa4": 1157.4943542480469,
+        "attn|dense": 812.7712249755859,
+        "attn|em2b|held": 310.9951972961426,
+        "attn|em2b|refresh": 1024.7712135314941,
+        "attn|primal@95|held": 290.85121154785156,
+        "attn|primal@95|refresh": 1285.1743698120117,
+        "attn|primal@97|held": 266.35520458221436,
+        "attn|primal@97|refresh": 1238.9663696289062,
+        "attn|primal_hmmx95r|held": 291.6896104812622,
+        "attn|primal_hmmx95r|refresh": 1289.1039848327637,
+        "attn|primal_hmmx95|held": 290.7711982727051,
+        "attn|primal_hmmx95|refresh": 1276.3423919677734,
+        "attn|primal_hmmx97l|held": 277.67040729522705,
+        "attn|primal_hmmx97l|refresh": 1250.1503944396973,
+        "attn|primal_hmmx97r|held": 277.7343988418579,
+        "attn|primal_hmmx97r|refresh": 1252.7039527893066,
+        "attn|primal_hmmx97|held": 278.4640073776245,
+        "attn|primal_hmmx97|refresh": 1247.8240013122559,
+        "commit|fp8": 172.03199863433838,
+        "step|allkept_fa4": 9076.998138427734,
+        "step|dense": 8725.414276123047,
+        "step|em2b|held": 8197.618865966797,
+        "step|em2b|refresh": 8918.771362304688,
+        "step|primal@95|held": 8187.433624267578,
+        "step|primal@95|refresh": 9194.979095458984,
+        "step|primal@97|held": 8162.172698974609,
+        "step|primal@97|refresh": 9145.772552490234,
+        "step|primal_hmmx95r|held": 8183.184051513672,
+        "step|primal_hmmx95r|refresh": 9185.504150390625,
+        "step|primal_hmmx95|held": 8186.2274169921875,
+        "step|primal_hmmx95|refresh": 9187.625885009766,
+        "step|primal_hmmx97l|held": 8183.408355712891,
+        "step|primal_hmmx97l|refresh": 9162.361907958984,
+        "step|primal_hmmx97r|held": 8184.860992431641,
+        "step|primal_hmmx97r|refresh": 9165.151977539062,
+        "step|primal_hmmx97|held": 8179.920196533203,
+        "step|primal_hmmx97|refresh": 9161.283111572266
+      },
+      "meta": {
+        "distinct_requests": 4,
+        "kind": "real recorded Gate 2E maps (llada_ruler8k, first refresh event = canvas 1 Call 1)",
+        "layer_shift": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "length": 7584,
+        "length_spread": 0.004219409282700422,
+        "m0": 118,
+        "request_lengths": [
+          7584,
+          7584,
+          7584,
+          7552
+        ],
+        "requests": [
+          "002",
+          "003",
+          "007",
+          "000"
+        ],
+        "tiles": 119
+      },
+      "nominal_length": 8192,
+      "overhead": {
+        "layers": 20,
+        "note": "per request (batch-independent); probe_full = FP8 key copy + fast_lse + spectrum / budget curves as implemented in gate2e_policy.probe_layer; probe_discovery = fast_lse only (an FP8 key cache shared with the policy); solve = CPU H-MMX / auto solve",
+        "probe_discovery_ms": 0.7861978374421597,
+        "probe_full_ms": 71.30936486646533,
+        "probe_p0": 7488,
+        "solve_ms": 0.4916361067444086
+      },
+      "peak_memory_gb": 32.64557695388794,
+      "pinned_routing": {
+        "layers": 19,
+        "source": "eager dense pass of the same inputs"
+      },
+      "plans": {
+        "primal@95": {
+          "bos": true,
+          "cap": 10,
+          "floor": 0,
+          "total": 80
+        },
+        "primal@97": {
+          "bos": true,
+          "cap": 6,
+          "floor": 0,
+          "total": 48
+        },
+        "primal_hmmx95": {
+          "cap": [
+            12,
+            14,
+            8,
+            8,
+            6,
+            6,
+            8,
+            6,
+            12,
+            16,
+            6,
+            12,
+            10,
+            10,
+            10,
+            8,
+            12,
+            10,
+            18,
+            8
+          ],
+          "per_layer_budget": [
+            6,
+            7,
+            4,
+            4,
+            3,
+            3,
+            4,
+            3,
+            6,
+            8,
+            3,
+            6,
+            5,
+            5,
+            5,
+            4,
+            6,
+            5,
+            9,
+            4
+          ]
+        },
+        "primal_hmmx95r": {
+          "cap": [
+            12,
+            14,
+            8,
+            8,
+            6,
+            6,
+            8,
+            6,
+            12,
+            16,
+            6,
+            12,
+            10,
+            10,
+            10,
+            8,
+            12,
+            10,
+            18,
+            8
+          ],
+          "per_layer_budget": [
+            6,
+            7,
+            4,
+            4,
+            3,
+            3,
+            4,
+            3,
+            6,
+            8,
+            3,
+            6,
+            5,
+            5,
+            5,
+            4,
+            6,
+            5,
+            9,
+            4
+          ]
+        },
+        "primal_hmmx97": {
+          "cap": [
+            10,
+            10,
+            8,
+            6,
+            4,
+            4,
+            8,
+            4,
+            10,
+            8,
+            4,
+            6,
+            6,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "per_layer_budget": [
+            5,
+            5,
+            4,
+            3,
+            2,
+            2,
+            4,
+            2,
+            5,
+            4,
+            2,
+            3,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "primal_hmmx97l": {
+          "cap": [
+            10,
+            10,
+            8,
+            6,
+            4,
+            4,
+            8,
+            4,
+            10,
+            8,
+            4,
+            6,
+            6,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "per_layer_budget": [
+            5,
+            5,
+            4,
+            3,
+            2,
+            2,
+            4,
+            2,
+            5,
+            4,
+            2,
+            3,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "primal_hmmx97r": {
+          "cap": [
+            10,
+            10,
+            8,
+            6,
+            4,
+            4,
+            8,
+            4,
+            10,
+            8,
+            4,
+            6,
+            6,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "per_layer_budget": [
+            5,
+            5,
+            4,
+            3,
+            2,
+            2,
+            4,
+            2,
+            5,
+            4,
+            2,
+            3,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        }
+      },
+      "policies": {
+        "primal@95": "fix@95",
+        "primal@97": "fix@97",
+        "primal_hmmx95": "hmmx@95:c2:prof>hmmx@95:c2",
+        "primal_hmmx95r": "hmmx@95:c2:prof>hmmx@95:c2:rob",
+        "primal_hmmx97": "hmmx@97:c2",
+        "primal_hmmx97l": "hmmx@97:c2>hmmx@97:c2:live",
+        "primal_hmmx97r": "hmmx@97:c2>hmmx@97:c2:rob"
+      },
+      "rates": {
+        "primal@95": {
+          "N_req": 7.384615384615385,
+          "calls_per_canvas": 3.9183673469387754,
+          "f": 0.34375,
+          "requests": 26,
+          "source": "llada_ruler8k/fixat95"
+        },
+        "primal@97": {
+          "N_req": 7.6923076923076925,
+          "calls_per_canvas": 4.081632653061225,
+          "f": 0.34,
+          "requests": 26,
+          "source": "llada_ruler8k/fixat97"
+        },
+        "primal_hmmx95": {
+          "N_req": 7.269230769230769,
+          "calls_per_canvas": 3.857142857142857,
+          "f": 0.3386243386243386,
+          "requests": 26,
+          "source": "llada_ruler8k/hmmxat95_c2"
+        },
+        "primal_hmmx95r": {
+          "N_req": 7.346153846153846,
+          "calls_per_canvas": 3.8979591836734695,
+          "f": 0.3403141361256545,
+          "requests": 26,
+          "source": "llada_ruler8k/hmmxat95_c2_rob"
+        },
+        "primal_hmmx97": {
+          "N_req": 7.846153846153846,
+          "calls_per_canvas": 4.163265306122449,
+          "f": 0.3382352941176471,
+          "requests": 52,
+          "source": "llada_ruler8k/hmmxat97_c2"
+        },
+        "primal_hmmx97l": {
+          "N_req": 9.538461538461538,
+          "calls_per_canvas": 4.862745098039215,
+          "f": 0.33064516129032256,
+          "requests": 26,
+          "source": "llada_ruler8k/hmmxat97_c2_live"
+        },
+        "primal_hmmx97r": {
+          "N_req": 7.884615384615385,
+          "calls_per_canvas": 4.183673469387755,
+          "f": 0.34146341463414637,
+          "requests": 26,
+          "source": "llada_ruler8k/hmmxat97_c2_rob"
+        }
+      },
+      "splits": {
+        "allkept": 2,
+        "dense": 4,
+        "em2b": 2,
+        "primal@95": 2,
+        "primal@97": 2,
+        "primal_hmmx95": 2,
+        "primal_hmmx95r": 2,
+        "primal_hmmx97": 2,
+        "primal_hmmx97l": 2,
+        "primal_hmmx97r": 2
+      },
+      "status": "complete",
+      "tiles": 119,
+      "untimed_counters": {
+        "capture": 81,
+        "cute": 4,
+        "triton": 26
+      }
+    },
+    "8x32768": {
+      "attention_share_dense": 0.29244492792194077,
+      "batch": 8,
+      "em2b_tiles": 52,
+      "length": 33824,
+      "m0": 528,
+      "map_stats": {
+        "primal@95": {
+          "kept_optional_per_unit_mean": 24.875,
+          "max": 52.0,
+          "optional_skip": 0.9528882575757576
+        },
+        "primal@97": {
+          "kept_optional_per_unit_mean": 14.75,
+          "max": 30.0,
+          "optional_skip": 0.9720643939393939
+        },
+        "primal_hmmx95": {
+          "kept_optional_per_unit_mean": 24.875,
+          "max": 84.0,
+          "optional_skip": 0.9528882575757576
+        },
+        "primal_hmmx95r": {
+          "kept_optional_per_unit_mean": 24.875,
+          "max": 84.0,
+          "optional_skip": 0.9528882575757576
+        },
+        "primal_hmmx97": {
+          "kept_optional_per_unit_mean": 14.75,
+          "max": 60.0,
+          "optional_skip": 0.9720643939393939
+        },
+        "primal_hmmx97l": {
+          "kept_optional_per_unit_mean": 14.75,
+          "max": 60.0,
+          "optional_skip": 0.9720643939393939
+        },
+        "primal_hmmx97r": {
+          "kept_optional_per_unit_mean": 14.75,
+          "max": 60.0,
+          "optional_skip": 0.9720643939393939
+        }
+      },
+      "median_us": {
+        "attn|allkept_fa4": 9112.576293945312,
+        "attn|dense": 4027.4337768554688,
+        "attn|em2b|held": 1261.7568016052246,
+        "attn|em2b|refresh": 5841.257476806641,
+        "attn|primal@95|held": 990.9472465515137,
+        "attn|primal@95|refresh": 3974.2080688476562,
+        "attn|primal@97|held": 723.1552124023438,
+        "attn|primal@97|refresh": 3474.0257263183594,
+        "attn|primal_hmmx95r|held": 993.4880256652832,
+        "attn|primal_hmmx95r|refresh": 3918.7232971191406,
+        "attn|primal_hmmx95|held": 993.6287879943848,
+        "attn|primal_hmmx95|refresh": 3918.707275390625,
+        "attn|primal_hmmx97l|held": 756.98561668396,
+        "attn|primal_hmmx97l|refresh": 3577.0591735839844,
+        "attn|primal_hmmx97r|held": 757.1904182434082,
+        "attn|primal_hmmx97r|refresh": 3576.2718200683594,
+        "attn|primal_hmmx97|held": 756.6527843475342,
+        "attn|primal_hmmx97|refresh": 3577.747344970703,
+        "commit|fp8": 178.81280183792114,
+        "step|allkept_fa4": 18760.931396484375,
+        "step|dense": 13771.597290039062,
+        "step|em2b|held": 11095.184326171875,
+        "step|em2b|refresh": 15393.359375,
+        "step|primal@95|held": 10707.564544677734,
+        "step|primal@95|refresh": 13540.138244628906,
+        "step|primal@97|held": 10436.624145507812,
+        "step|primal@97|refresh": 13107.859802246094,
+        "step|primal_hmmx95r|held": 10713.478088378906,
+        "step|primal_hmmx95r|refresh": 13521.487426757812,
+        "step|primal_hmmx95|held": 10711.097717285156,
+        "step|primal_hmmx95|refresh": 13521.39892578125,
+        "step|primal_hmmx97l|held": 10477.257537841797,
+        "step|primal_hmmx97l|refresh": 13195.817565917969,
+        "step|primal_hmmx97r|held": 10477.113342285156,
+        "step|primal_hmmx97r|refresh": 13185.273742675781,
+        "step|primal_hmmx97|held": 10475.878143310547,
+        "step|primal_hmmx97|refresh": 13189.677429199219
+      },
+      "meta": {
+        "distinct_requests": 8,
+        "kind": "real recorded Gate 2E maps (llada_ruler32k, first refresh event = canvas 1 Call 1)",
+        "layer_shift": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "length": 33824,
+        "length_spread": 0.10028382213812677,
+        "m0": 528,
+        "request_lengths": [
+          33824,
+          33824,
+          32320,
+          32320,
+          32288,
+          32256,
+          31552,
+          30432
+        ],
+        "requests": [
+          "006",
+          "007",
+          "004",
+          "005",
+          "000",
+          "001",
+          "002",
+          "003"
+        ],
+        "tiles": 529
+      },
+      "nominal_length": 32768,
+      "overhead": {
+        "layers": 20,
+        "note": "per request (batch-independent); probe_full = FP8 key copy + fast_lse + spectrum / budget curves as implemented in gate2e_policy.probe_layer; probe_discovery = fast_lse only (an FP8 key cache shared with the policy); solve = CPU H-MMX / auto solve",
+        "probe_discovery_ms": 0.7694559171795845,
+        "probe_full_ms": 94.21435743570328,
+        "probe_p0": 33728,
+        "solve_ms": 1.0378849692642689
+      },
+      "peak_memory_gb": 45.21853685379028,
+      "pinned_routing": {
+        "layers": 19,
+        "source": "eager dense pass of the same inputs"
+      },
+      "plans": {
+        "primal@95": {
+          "bos": true,
+          "cap": 52,
+          "floor": 0,
+          "total": 416
+        },
+        "primal@97": {
+          "bos": true,
+          "cap": 30,
+          "floor": 0,
+          "total": 240
+        },
+        "primal_hmmx95": {
+          "cap": [
+            58,
+            74,
+            42,
+            38,
+            36,
+            32,
+            44,
+            30,
+            56,
+            78,
+            34,
+            62,
+            52,
+            50,
+            48,
+            42,
+            60,
+            50,
+            80,
+            34
+          ],
+          "per_layer_budget": [
+            29,
+            37,
+            21,
+            19,
+            18,
+            16,
+            22,
+            15,
+            28,
+            39,
+            17,
+            31,
+            26,
+            25,
+            24,
+            21,
+            30,
+            25,
+            40,
+            17
+          ]
+        },
+        "primal_hmmx95r": {
+          "cap": [
+            58,
+            74,
+            42,
+            38,
+            36,
+            32,
+            44,
+            30,
+            56,
+            78,
+            34,
+            62,
+            52,
+            50,
+            48,
+            42,
+            60,
+            50,
+            80,
+            34
+          ],
+          "per_layer_budget": [
+            29,
+            37,
+            21,
+            19,
+            18,
+            16,
+            22,
+            15,
+            28,
+            39,
+            17,
+            31,
+            26,
+            25,
+            24,
+            21,
+            30,
+            25,
+            40,
+            17
+          ]
+        },
+        "primal_hmmx97": {
+          "cap": [
+            38,
+            42,
+            20,
+            18,
+            18,
+            18,
+            46,
+            16,
+            40,
+            56,
+            20,
+            52,
+            44,
+            24,
+            18,
+            32,
+            28,
+            16,
+            28,
+            18
+          ],
+          "per_layer_budget": [
+            19,
+            21,
+            10,
+            9,
+            9,
+            9,
+            23,
+            8,
+            20,
+            28,
+            10,
+            26,
+            22,
+            12,
+            9,
+            16,
+            14,
+            8,
+            14,
+            9
+          ]
+        },
+        "primal_hmmx97l": {
+          "cap": [
+            38,
+            42,
+            20,
+            18,
+            18,
+            18,
+            46,
+            16,
+            40,
+            56,
+            20,
+            52,
+            44,
+            24,
+            18,
+            32,
+            28,
+            16,
+            28,
+            18
+          ],
+          "per_layer_budget": [
+            19,
+            21,
+            10,
+            9,
+            9,
+            9,
+            23,
+            8,
+            20,
+            28,
+            10,
+            26,
+            22,
+            12,
+            9,
+            16,
+            14,
+            8,
+            14,
+            9
+          ]
+        },
+        "primal_hmmx97r": {
+          "cap": [
+            38,
+            42,
+            20,
+            18,
+            18,
+            18,
+            46,
+            16,
+            40,
+            56,
+            20,
+            52,
+            44,
+            24,
+            18,
+            32,
+            28,
+            16,
+            28,
+            18
+          ],
+          "per_layer_budget": [
+            19,
+            21,
+            10,
+            9,
+            9,
+            9,
+            23,
+            8,
+            20,
+            28,
+            10,
+            26,
+            22,
+            12,
+            9,
+            16,
+            14,
+            8,
+            14,
+            9
+          ]
+        }
+      },
+      "policies": {
+        "primal@95": "fix@95",
+        "primal@97": "fix@97",
+        "primal_hmmx95": "hmmx@95:c2:prof>hmmx@95:c2",
+        "primal_hmmx95r": "hmmx@95:c2:prof>hmmx@95:c2:rob",
+        "primal_hmmx97": "hmmx@97:c2",
+        "primal_hmmx97l": "hmmx@97:c2>hmmx@97:c2:live",
+        "primal_hmmx97r": "hmmx@97:c2>hmmx@97:c2:rob"
+      },
+      "rates": {
+        "primal@95": {
+          "N_req": 7.346153846153846,
+          "calls_per_canvas": 3.82,
+          "f": 0.3717277486910995,
+          "requests": 26,
+          "source": "llada_ruler32k/fixat95"
+        },
+        "primal@97": {
+          "N_req": 7.5,
+          "calls_per_canvas": 3.9,
+          "f": 0.358974358974359,
+          "requests": 26,
+          "source": "gate2d_phase1:llada_ruler/fixat97"
+        },
+        "primal_hmmx95": {
+          "N_req": 7.923076923076923,
+          "calls_per_canvas": 4.12,
+          "f": 0.3446601941747573,
+          "requests": 26,
+          "source": "llada_ruler32k/hmmxat95_c2"
+        },
+        "primal_hmmx95r": {
+          "N_req": 8.0,
+          "calls_per_canvas": 4.078431372549019,
+          "f": 0.34615384615384615,
+          "requests": 26,
+          "source": "llada_ruler32k/hmmxat95_c2_rob"
+        },
+        "primal_hmmx97": {
+          "N_req": 7.769230769230769,
+          "calls_per_canvas": 3.9607843137254903,
+          "f": 0.3465346534653465,
+          "requests": 52,
+          "source": "llada_ruler32k/hmmxat97_c2"
+        },
+        "primal_hmmx97l": {
+          "N_req": 7.346153846153846,
+          "calls_per_canvas": 3.82,
+          "f": 0.36649214659685864,
+          "requests": 26,
+          "source": "llada_ruler32k/hmmxat97_c2_live"
+        },
+        "primal_hmmx97r": {
+          "N_req": 7.423076923076923,
+          "calls_per_canvas": 3.86,
+          "f": 0.35233160621761656,
+          "requests": 26,
+          "source": "llada_ruler32k/hmmxat97_c2_rob"
+        }
+      },
+      "splits": {
+        "allkept": 1,
+        "dense": 4,
+        "em2b": 1,
+        "primal@95": 2,
+        "primal@97": 2,
+        "primal_hmmx95": 2,
+        "primal_hmmx95r": 2,
+        "primal_hmmx97": 2,
+        "primal_hmmx97l": 2,
+        "primal_hmmx97r": 2
+      },
+      "status": "complete",
+      "tiles": 529,
+      "untimed_counters": {
+        "capture": 318,
+        "cute": 4,
+        "triton": 38
+      }
+    },
+    "8x8192": {
+      "attention_share_dense": 0.10977725658759446,
+      "batch": 8,
+      "em2b_tiles": 10,
+      "length": 7584,
+      "m0": 118,
+      "map_stats": {
+        "primal@95": {
+          "kept_optional_per_unit_mean": 5.0,
+          "max": 10.0,
+          "optional_skip": 0.9576271186440678
+        },
+        "primal@97": {
+          "kept_optional_per_unit_mean": 3.0,
+          "max": 6.0,
+          "optional_skip": 0.9745762711864406
+        },
+        "primal_hmmx95": {
+          "kept_optional_per_unit_mean": 5.0,
+          "max": 18.0,
+          "optional_skip": 0.9576271186440678
+        },
+        "primal_hmmx95r": {
+          "kept_optional_per_unit_mean": 5.0,
+          "max": 18.0,
+          "optional_skip": 0.9576271186440678
+        },
+        "primal_hmmx97": {
+          "kept_optional_per_unit_mean": 3.0,
+          "max": 12.0,
+          "optional_skip": 0.9745762711864406
+        },
+        "primal_hmmx97l": {
+          "kept_optional_per_unit_mean": 3.0,
+          "max": 12.0,
+          "optional_skip": 0.9745762711864406
+        },
+        "primal_hmmx97r": {
+          "kept_optional_per_unit_mean": 3.0,
+          "max": 12.0,
+          "optional_skip": 0.9745762711864406
+        }
+      },
+      "median_us": {
+        "attn|allkept_fa4": 2132.476806640625,
+        "attn|dense": 1229.57763671875,
+        "attn|em2b|held": 403.9008140563965,
+        "attn|em2b|refresh": 1660.736083984375,
+        "attn|primal@95|held": 375.0432014465332,
+        "attn|primal@95|refresh": 1885.4015350341797,
+        "attn|primal@97|held": 313.8848066329956,
+        "attn|primal@97|refresh": 1805.9968948364258,
+        "attn|primal_hmmx95r|held": 374.26559925079346,
+        "attn|primal_hmmx95r|refresh": 1872.0191955566406,
+        "attn|primal_hmmx95|held": 373.67680072784424,
+        "attn|primal_hmmx95|refresh": 1888.0640029907227,
+        "attn|primal_hmmx97l|held": 355.6704044342041,
+        "attn|primal_hmmx97l|refresh": 1880.7519912719727,
+        "attn|primal_hmmx97r|held": 354.97279167175293,
+        "attn|primal_hmmx97r|refresh": 1879.4015884399414,
+        "attn|primal_hmmx97|held": 355.39839267730713,
+        "attn|primal_hmmx97|refresh": 1878.428840637207,
+        "commit|fp8": 178.65920066833496,
+        "step|allkept_fa4": 12134.146881103516,
+        "step|dense": 11200.6591796875,
+        "step|em2b|held": 10369.369506835938,
+        "step|em2b|refresh": 11525.750732421875,
+        "step|primal@95|held": 10326.793670654297,
+        "step|primal@95|refresh": 11813.24462890625,
+        "step|primal@97|held": 10263.053131103516,
+        "step|primal@97|refresh": 11701.484680175781,
+        "step|primal_hmmx95r|held": 10326.080322265625,
+        "step|primal_hmmx95r|refresh": 11785.027313232422,
+        "step|primal_hmmx95|held": 10331.561279296875,
+        "step|primal_hmmx95|refresh": 11771.28677368164,
+        "step|primal_hmmx97l|held": 10317.926025390625,
+        "step|primal_hmmx97l|refresh": 11736.25259399414,
+        "step|primal_hmmx97r|held": 10311.933135986328,
+        "step|primal_hmmx97r|refresh": 11744.306945800781,
+        "step|primal_hmmx97|held": 10307.481384277344,
+        "step|primal_hmmx97|refresh": 11747.795104980469
+      },
+      "meta": {
+        "distinct_requests": 8,
+        "kind": "real recorded Gate 2E maps (llada_ruler8k, first refresh event = canvas 1 Call 1)",
+        "layer_shift": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "length": 7584,
+        "length_spread": 0.08016877637130802,
+        "m0": 118,
+        "request_lengths": [
+          7584,
+          7584,
+          7584,
+          7552,
+          7552,
+          7552,
+          7552,
+          6976
+        ],
+        "requests": [
+          "002",
+          "003",
+          "007",
+          "000",
+          "004",
+          "005",
+          "006",
+          "001"
+        ],
+        "tiles": 119
+      },
+      "nominal_length": 8192,
+      "overhead": {
+        "layers": 20,
+        "note": "per request (batch-independent); probe_full = FP8 key copy + fast_lse + spectrum / budget curves as implemented in gate2e_policy.probe_layer; probe_discovery = fast_lse only (an FP8 key cache shared with the policy); solve = CPU H-MMX / auto solve",
+        "probe_discovery_ms": 0.7572206668555737,
+        "probe_full_ms": 71.6353370808065,
+        "probe_p0": 7488,
+        "solve_ms": 0.4833536222577095
+      },
+      "peak_memory_gb": 34.93046236038208,
+      "pinned_routing": {
+        "layers": 19,
+        "source": "eager dense pass of the same inputs"
+      },
+      "plans": {
+        "primal@95": {
+          "bos": true,
+          "cap": 10,
+          "floor": 0,
+          "total": 80
+        },
+        "primal@97": {
+          "bos": true,
+          "cap": 6,
+          "floor": 0,
+          "total": 48
+        },
+        "primal_hmmx95": {
+          "cap": [
+            12,
+            14,
+            8,
+            8,
+            6,
+            6,
+            8,
+            6,
+            12,
+            16,
+            6,
+            12,
+            10,
+            10,
+            10,
+            8,
+            12,
+            10,
+            18,
+            8
+          ],
+          "per_layer_budget": [
+            6,
+            7,
+            4,
+            4,
+            3,
+            3,
+            4,
+            3,
+            6,
+            8,
+            3,
+            6,
+            5,
+            5,
+            5,
+            4,
+            6,
+            5,
+            9,
+            4
+          ]
+        },
+        "primal_hmmx95r": {
+          "cap": [
+            12,
+            14,
+            8,
+            8,
+            6,
+            6,
+            8,
+            6,
+            12,
+            16,
+            6,
+            12,
+            10,
+            10,
+            10,
+            8,
+            12,
+            10,
+            18,
+            8
+          ],
+          "per_layer_budget": [
+            6,
+            7,
+            4,
+            4,
+            3,
+            3,
+            4,
+            3,
+            6,
+            8,
+            3,
+            6,
+            5,
+            5,
+            5,
+            4,
+            6,
+            5,
+            9,
+            4
+          ]
+        },
+        "primal_hmmx97": {
+          "cap": [
+            8,
+            10,
+            8,
+            6,
+            4,
+            4,
+            10,
+            4,
+            8,
+            8,
+            6,
+            6,
+            6,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "per_layer_budget": [
+            4,
+            5,
+            4,
+            3,
+            2,
+            2,
+            5,
+            2,
+            4,
+            4,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "primal_hmmx97l": {
+          "cap": [
+            8,
+            10,
+            8,
+            6,
+            4,
+            4,
+            10,
+            4,
+            8,
+            8,
+            6,
+            6,
+            6,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "per_layer_budget": [
+            4,
+            5,
+            4,
+            3,
+            2,
+            2,
+            5,
+            2,
+            4,
+            4,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "primal_hmmx97r": {
+          "cap": [
+            8,
+            10,
+            8,
+            6,
+            4,
+            4,
+            10,
+            4,
+            8,
+            8,
+            6,
+            6,
+            6,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "per_layer_budget": [
+            4,
+            5,
+            4,
+            3,
+            2,
+            2,
+            5,
+            2,
+            4,
+            4,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        }
+      },
+      "policies": {
+        "primal@95": "fix@95",
+        "primal@97": "fix@97",
+        "primal_hmmx95": "hmmx@95:c2:prof>hmmx@95:c2",
+        "primal_hmmx95r": "hmmx@95:c2:prof>hmmx@95:c2:rob",
+        "primal_hmmx97": "hmmx@97:c2",
+        "primal_hmmx97l": "hmmx@97:c2>hmmx@97:c2:live",
+        "primal_hmmx97r": "hmmx@97:c2>hmmx@97:c2:rob"
+      },
+      "rates": {
+        "primal@95": {
+          "N_req": 7.384615384615385,
+          "calls_per_canvas": 3.9183673469387754,
+          "f": 0.34375,
+          "requests": 26,
+          "source": "llada_ruler8k/fixat95"
+        },
+        "primal@97": {
+          "N_req": 7.6923076923076925,
+          "calls_per_canvas": 4.081632653061225,
+          "f": 0.34,
+          "requests": 26,
+          "source": "llada_ruler8k/fixat97"
+        },
+        "primal_hmmx95": {
+          "N_req": 7.269230769230769,
+          "calls_per_canvas": 3.857142857142857,
+          "f": 0.3386243386243386,
+          "requests": 26,
+          "source": "llada_ruler8k/hmmxat95_c2"
+        },
+        "primal_hmmx95r": {
+          "N_req": 7.346153846153846,
+          "calls_per_canvas": 3.8979591836734695,
+          "f": 0.3403141361256545,
+          "requests": 26,
+          "source": "llada_ruler8k/hmmxat95_c2_rob"
+        },
+        "primal_hmmx97": {
+          "N_req": 7.846153846153846,
+          "calls_per_canvas": 4.163265306122449,
+          "f": 0.3382352941176471,
+          "requests": 52,
+          "source": "llada_ruler8k/hmmxat97_c2"
+        },
+        "primal_hmmx97l": {
+          "N_req": 9.538461538461538,
+          "calls_per_canvas": 4.862745098039215,
+          "f": 0.33064516129032256,
+          "requests": 26,
+          "source": "llada_ruler8k/hmmxat97_c2_live"
+        },
+        "primal_hmmx97r": {
+          "N_req": 7.884615384615385,
+          "calls_per_canvas": 4.183673469387755,
+          "f": 0.34146341463414637,
+          "requests": 26,
+          "source": "llada_ruler8k/hmmxat97_c2_rob"
+        }
+      },
+      "splits": {
+        "allkept": 1,
+        "dense": 2,
+        "em2b": 1,
+        "primal@95": 1,
+        "primal@97": 1,
+        "primal_hmmx95": 1,
+        "primal_hmmx95r": 1,
+        "primal_hmmx97": 1,
+        "primal_hmmx97l": 1,
+        "primal_hmmx97r": 1
+      },
+      "status": "complete",
+      "tiles": 119,
+      "untimed_counters": {
+        "capture": 160,
+        "cute": 4,
+        "triton": 27
+      }
+    }
+  },
+  "dirty_tracked": true,
+  "gate": "3",
+  "git_commit": "389590f13d8b309fa2598ed01cba55a75770c540",
+  "lease_hours_now": 5.1346,
+  "lease_hours_start": 5.0406,
+  "model": "llada",
+  "parity": {
+    "arm": "primal@95 (gate3 kernels)",
+    "cap": 50,
+    "held": {
+      "logits_bitwise_equal": true,
+      "maps_equal_all_layers": true,
+      "max_abs": 0.0
+    },
+    "kept_optional_per_unit_layer0": 25.0,
+    "layers": 20,
+    "length": 32768,
+    "model": "llada",
+    "pass": true,
+    "refresh": {
+      "logits_bitwise_equal": true,
+      "maps_equal_all_layers": true,
+      "max_abs": 0.0
+    },
+    "total": 400
+  },
+  "ragged": {},
+  "rates": {
+    "primal@95": {
+      "note": "per-config rates from the Gate 2E records (cohort of the length)"
+    },
+    "primal@97": {
+      "note": "per-config rates from the Gate 2E records (cohort of the length)"
+    },
+    "primal_hmmx95": {
+      "note": "per-config rates from the Gate 2E records (cohort of the length)"
+    },
+    "primal_hmmx95r": {
+      "note": "per-config rates from the Gate 2E records (cohort of the length)"
+    },
+    "primal_hmmx97": {
+      "note": "per-config rates from the Gate 2E records (cohort of the length)"
+    },
+    "primal_hmmx97l": {
+      "note": "per-config rates from the Gate 2E records (cohort of the length)"
+    },
+    "primal_hmmx97r": {
+      "note": "per-config rates from the Gate 2E records (cohort of the length)"
+    }
+  },
+  "seconds": 338.5546588897705,
+  "stage": "stage3_e2e_suite",
+  "started_utc": "2026-12-20T14:20:04.289880+00:00",
+  "timing": "CUDA-graph replays, fresh seeded random order per round, 21 rounds x 10 replays after 2 warm-up rounds; Gate asserts 0 timed captures / compiles",
+  "torch": "2.13.0+cu130"
+}

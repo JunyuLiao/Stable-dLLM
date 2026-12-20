@@ -1,0 +1,28 @@
+{
+ "branch": "multi-models",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "experiments/gate2f_analysis.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "2F",
+ "gate_cumulative": {
+  "capture": 0,
+  "cute": 1,
+  "triton": 39
+ },
+ "git_commit": "2bd7d398e9109c973751bac3034bb6f598614150",
+ "lease_hours": 1.7091,
+ "model": "llada",
+ "out": "results/gate2f_dynamic_sparsity_closeout_20261220/ws3_acc/attempt001",
+ "rmsnorm_pin_end": null,
+ "status": "complete",
+ "utc": "2026-12-20T11:00:11.017501+00:00"
+}

@@ -1,3 +1,61 @@
+## 2026-12-20 — Gate 2F closed: dynamic-sparsity closing study (D-085), ABANDON in high confidence; pivot to dynamic refresh (Path A)
+
+Commits on `multi-models`, all local and not pushed:
+- Supervisor docs: `48508fe9a`.
+- Runners, fused probe, frozen protocol: `efce04f99`; memory fix, analysis, report, release: `2bd7d398e`.
+- Addenda 001 / 002 / 003 (each frozen before the runs it governs): `0b01adf61`, `b3c7f4ab5`, `389590f13`.
+- Final public report, sanitized run records and this entry: the commit that adds this entry.
+
+Run facts:
+- One H100 MPS lease, 2026-12-20T09:17Z to 14:26Z, 5.14 GPU-h (target 6.5–8.0, soft cutoff 8.0, hard cap 9.0).
+  The watchdog never fired. Release verified (Default, 0 MiB, 0%, 0 apps, 0 ECC). All 5 timing blocks were locked at
+  1755 MHz and reset.
+- Gate 2E's exposed dev cohorts only (SDAR / LLaDA RULER 8K/16K/32K + LongBench-v1, LLaDA LongBench-v2, DG
+  LongBench-v1/v2). The sealed inventory and unseen Gate 2 cohorts were never touched.
+- 26 CPU unit tests pass. Privacy scan: 0 findings. Frozen kernels, prior `results/gate2*` and
+  `Global_Supervisor/` unchanged.
+- Every Gate 2F re-run of a Gate 2E arm is byte-identical (SDAR fix@95 with the dense shadow 120/120, LLaDA
+  all-kept and fix@95 120/120 each, `hmmx@97:c2` 222/222).
+- Two stopped attempts are retained:
+  - `ws12_*/attempt001` stopped on a CPU-side memory leak (route objects held in reference cycles; fixed with
+    `gc.collect()` per arm).
+  - `ws3_e2e/attempt001`'s decode-step suites failed before timing: no recorded Gate 2E maps for plain
+    `hmmx@95:c2`, fixed in addendum 003. Its probe bench is valid.
+
+Conclusion:
+- **Why sparse runs fail (WS1).**
+  - SDAR (exact dense shadow at every step): fix@95 makes a different decision than dense at some step on 95% of
+    items, yet only 22% of scores change.
+  - Same-size harmless noise changes 12.5–16.7% of SDAR items (8.3% LLaDA), with no net loss.
+  - fix@95's changed items overlap more with other sparse tiers (phi 0.51–0.79) than with noise (0.25–0.35).
+  - So about half of the damage is fragile items flipping, and the rest is information loss that recurs under
+    every budget.
+  - A decision's flip is predicted by the confidence margin (step AUROC 0.71 SDAR, 0.82 LLaDA), not by the
+    attention error (0.48–0.59). The coupled signal adds nothing, and the frozen live-trigger gate fails.
+- **The two-budget self-check (WS2) fails.** Item AUROC for damage is 0.37–0.61, except 0.71 on LLaDA for one
+  signal, so the frozen Stage 2B rule fails. Exact offline routing gains nothing over random routing on SDAR,
+  although perfect hindsight would gain +5.9.
+- **Upgraded H-MMX (WS3).**
+  - The fused probe is exactly equivalent to Gate 2E's (curve difference 0.0, identical allocations, 264 items) and
+    6–20x faster (5–23 ms per request). It meets < 5 ms in one case only.
+  - Robust need and live r = 4 re-solving do not help. Pooled vs fix@95: `hmmx@97:c2` −0.8 (SDAR −4.8, LLaDA
+    +2.5), `:rob` −1.1, `:live` −1.7, `hmmx@95:c2:rob` −0.4.
+  - DG live re-solve at 97% loses on LongBench-v1 (−1.7) and v2 (−8.3).
+  - Real H100 request time with the probe paid: `hmmx@97:c2` beats fix@95 in 0 of 11 configs, 0 even with the
+    probe charged once per batch, and only 3 of 11 with no probe at all.
+- Frozen promote bar: every route fails. **Verdict: ABANDON dynamic sparsity in high confidence.**
+
+Next steps:
+- Pivot to Path A (dynamic refresh). Keep `fix@95` (geo@95, r = 4 cross-step reuse inherited from Yuhan) as the
+  frozen sparse default.
+- Do not reopen per-layer split, attention-error triggers or two-budget self-checks without a new mechanism. The
+  damage is decided by close decisions at the model's own margin, which a cheaper attention approximation cannot
+  see.
+
+Sources: `results/gate2f_dynamic_sparsity_closeout_20261220/final_report/attempt001/` (`summary.md`,
+`ws1_failure_autopsy.csv`, `ws1_coupled_signal_audit.csv`, `ws2_counterfactual_audit.csv`, `ws3_hmmx_refined.csv`,
+`ws3_fused_probe_e2e_1755mhz.csv`, `receipt.json`, `final_complete.json`).
+
 ## 2026-12-20 — Gate 2E closed: H-MMX and calibration-free auto-sparsity on a mixed 4K-128K suite (D-083), exploratory; no strong Contribution 3
 
 Commits on `multi-models`, all local and not pushed:
