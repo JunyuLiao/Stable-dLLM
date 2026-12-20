@@ -40,7 +40,9 @@ TAU = {"sdar": 0.9, "llada": 0.5}
 CHANGED = 10.0                      # points (0-100): an item counts as changed / damaged at |delta| >= 10
 CELLS = {"sdar": ("ruler8k", "ruler16k", "lbv1", "ruler32k"), "llada": ("ruler8k", "ruler16k", "ruler32k", "lbv1"),
          "dg": ("lbv1",)}
-F_RUNS = ("ws12_sdar/attempt001", "ws12_llada/attempt001", "ws_dg/attempt001", "ws1b/attempt001",
+SDAR_RUNS = ("ws12_sdar/attempt001", "ws12_sdar/attempt002")      # attempt001 stopped by OOM at RULER-32K #12
+LLADA_RUN = "ws12_llada/attempt002"                                # attempt001 stopped (2 items, superseded)
+F_RUNS = ("ws12_sdar/attempt001", "ws12_sdar/attempt002", "ws12_llada/attempt002", "ws_dg/attempt001", "ws1b/attempt001",
           "ws3_acc/attempt001", "ws3_acc/attempt002", "ws_dg/attempt002")
 TIERS = ("fix@97", "fix@95", "fix@90", "fix@85")
 G2D_PUB = c.GATE2D / "phase1/attempt002"
@@ -167,6 +169,14 @@ def load_shard(run, sub, arm, idx):
         return None
     p = d / arm_dir(arm) / f"item_{idx:03d}.json"
     return json.loads(p.read_text()) if p.exists() else None
+
+
+def load_any(runs, sub, arm, idx):
+    for run in runs:
+        sh = load_shard(run, sub, arm, idx)
+        if sh is not None:
+            return sh
+    return None
 
 
 def score(r):
@@ -306,7 +316,7 @@ def sdar_steps(data):
     for cohort in CELLS["sdar"]:
         arms = data.get(("sdar", cohort), {})
         for idx in sorted(arms.get("fix@95+sh", {})):
-            sh = load_shard("ws12_sdar/attempt001", f"sdar_{cohort}", "fix@95+sh", idx)
+            sh = load_any(SDAR_RUNS, f"sdar_{cohort}", "fix@95+sh", idx)
             if sh is None:
                 continue
             for j, st in enumerate(sh["steps"]):
@@ -402,7 +412,7 @@ def autopsy_rows(data):
         arms = data.get(("sdar", cohort), {})
         ref = arms.get("allkept_fa4", {})
         for idx, r in sorted(arms.get("fix@95+sh", {}).items()):
-            sh = load_shard("ws12_sdar/attempt001", f"sdar_{cohort}", "fix@95+sh", idx)
+            sh = load_any(SDAR_RUNS, f"sdar_{cohort}", "fix@95+sh", idx)
             if sh is None:
                 continue
             steps = [s for s in sh["steps"] if s.get("sh")]
@@ -478,6 +488,38 @@ def autopsy_summary(rows):
     return out
 
 
+def divergence_rows(steps_by_model, data):
+    """Censored designs (LLaDA / DG): per item, does fix@95's trajectory leave all-kept's, and when (first step whose
+    next input differs); split by outcome."""
+    rows = []
+    for model, steps in steps_by_model.items():
+        if model == "sdar":
+            continue
+        items = defaultdict(list)
+        for s in steps:
+            items[(s["cohort"], s["idx"])].append(s)
+        per = []
+        for (cohort, idx), ss in items.items():
+            arms = data.get((model, cohort), {})
+            ak, fx = arms.get("allkept_fa4", {}).get(idx), arms.get("fix@95", {}).get(idx)
+            div = next((s for s in ss if s["y"]), None)
+            d = score(fx) - score(ak) if ak and fx else None
+            per.append(dict(diverged=div is not None, step=div["j"] if div else None, c=div["c"] if div else None,
+                            t=div["t"] if div else None, d=d,
+                            outcome=None if d is None else "damaged" if d <= -CHANGED else "improved" if d >= CHANGED
+                            else "same"))
+        for grp in ("all", "damaged", "improved", "same"):
+            P = [x for x in per if grp == "all" or x["outcome"] == grp]
+            if not P:
+                continue
+            D = [x for x in P if x["diverged"]]
+            rows.append(dict(model=model, group=grp, n=len(P), share_diverged=len(D) / len(P),
+                             share_diverged_c1t1=sum(1 for x in D if x["c"] == 1 and x["t"] == 1) / len(P),
+                             first_div_step_median=statistics.median(x["step"] for x in D) if D else None,
+                             first_div_canvas_median=statistics.median(x["c"] for x in D) if D else None))
+    return rows
+
+
 # ================================================================================================ WS2 counterfactual
 def c1t1_pair(a, b, masked):
     idx = [i for i, v in enumerate(masked) if v]
@@ -500,19 +542,20 @@ def c1t1_records(data):
     """``{(model, cohort): {idx: {signal: value}}}`` of Canvas 1 Call 1 audits."""
     out = defaultdict(dict)
     for cohort in CELLS["sdar"]:                                       # SDAR: public c1t1.jsonl
-        f = c.STUDY / "ws12_sdar/attempt001" / f"sdar_{cohort}" / "c1t1.jsonl"
-        if f.exists():
-            for line in f.read_text().splitlines():
-                r = json.loads(line)
-                out[("sdar", cohort)][int(r["idx"])] = {k: v for k, v in r.items() if "|" in k}
+        for run in SDAR_RUNS:
+            f = c.STUDY / run / f"sdar_{cohort}" / "c1t1.jsonl"
+            if f.exists():
+                for line in f.read_text().splitlines():
+                    r = json.loads(line)
+                    out[("sdar", cohort)][int(r["idx"])] = {k: v for k, v in r.items() if "|" in k}
     for cohort in CELLS["llada"]:                                      # LLaDA: private step 0 of the c1@ arms
         sub = f"llada_{cohort}"
-        arms = load_root(c.STUDY / "ws12_llada/attempt001").get(("llada", cohort), {})
+        arms = load_root(c.STUDY / LLADA_RUN).get(("llada", cohort), {})
         for idx in sorted(arms.get("allkept_fa4", {})):
             st = {}
             for a in ("allkept_fa4", "fix@97", "fix@95", "fix@90", "fix@85", "native_dense"):
                 name = a if a == "allkept_fa4" else f"c1@{a}"
-                sh = load_shard("ws12_llada/attempt001", sub, name, idx)
+                sh = load_shard(LLADA_RUN, sub, name, idx)
                 if sh and sh["steps"]:
                     st[a] = sh["steps"][0]
             if "allkept_fa4" not in st:
@@ -529,7 +572,7 @@ def c1t1_records(data):
                     mk = [kl[i] for i in range(len(kl)) if masked[i]]
                     rec[f"{x}|kl_mean"] = statistics.mean(mk) if mk else 0.0
                     rec[f"{x}|kl_max"] = max(mk, default=0.0)
-            fx = load_shard("ws12_llada/attempt001", sub, "fix@95", idx)
+            fx = load_shard(LLADA_RUN, sub, "fix@95", idx)
             if fx and fx["steps"] and fx["steps"][0].get("layers"):
                 f = layer_feats(fx["steps"][0]["layers"])
                 rec.update({f"fix@95|{k}": v for k, v in f.items()})
@@ -779,9 +822,10 @@ def build(write=True):
     out["autopsy_items"] = autopsy_rows(data)
     out["autopsy_summary"] = autopsy_summary(out["autopsy_items"])
     steps = {"sdar": sdar_steps(data),
-             "llada": censored_steps("llada", data, "ws12_llada/attempt001", tau=TAU["llada"]),
+             "llada": censored_steps("llada", data, LLADA_RUN, tau=TAU["llada"]),
              "dg": censored_steps("dg", data, "ws_dg/attempt001")}
     out["coupled"] = coupled_rows({k: v for k, v in steps.items() if v})
+    out["divergence"] = divergence_rows(steps, data)
     # item-level: does the trajectory's own flip count (an oracle signal) predict damage?
     items = out["autopsy_items"]
     lab = [r for r in items if r.get("outcome")]
@@ -808,6 +852,7 @@ def build(write=True):
             [dict(table="arm_vs_allkept", **r) for r in out["bifurcation"]] +
             [dict(table="set_agreement", **r) for r in out["agreement"]] +
             [dict(table="autopsy_summary", **r) for r in out["autopsy_summary"]] +
+            [dict(table="censored_divergence", **r) for r in out["divergence"]] +
             [dict(table="autopsy_item", **r) for r in out["autopsy_items"]]))
         c.write_csv(F / "ws1_coupled_signal_audit.csv", _union(out["coupled"]))
         c.write_csv(F / "ws2_counterfactual_audit.csv", _union(

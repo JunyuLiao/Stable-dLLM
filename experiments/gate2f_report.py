@@ -73,8 +73,11 @@ def e2e_rows():
             ovh = (probe_ms or 0.0) + live_ms
             w = float(row["W_req_own_s"]) if row.get("W_req_own_s") not in (None, "") else None
             b = int(float(row.get("batch") or 1))
+            shared_ms = (pb.get("fused_shared_total_ms") if act == "probe" else 0.0) or 0.0
             row.update(level="decode_step_cuda_graph", clock_mhz=(suite.get("clock") or {}).get("mhz"),
-                       activation=act, probe_fused_ms_per_req=probe_ms, live_solves_per_req=lv,
+                       activation=act, probe_fused_ms_per_req=probe_ms, probe_fused_shared_ms_per_req=shared_ms,
+                       W_total_shared_keys_s=None if w is None else w + b * (shared_ms + live_ms) / 1e3,
+                       live_solves_per_req=lv,
                        live_round_ms=pb.get("live_round_ms") if lv else None, overhead_ms_per_req=ovh,
                        probe_gate2e_ms_per_req=pb.get("ref_total_ms") if act == "probe" else None,
                        W_total_s=None if w is None else w + b * ovh / 1e3)
