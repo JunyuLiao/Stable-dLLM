@@ -618,8 +618,8 @@ CONTRASTS = (("hmmx@97:c2", "fix@97"), ("hmmx@97:c2:prof", "fix@97"), ("hmmx@97:
 
 def pooled_contrasts(data, contrasts=CONTRASTS, draws=4000, seed=20261220, scopes=None):
     """Paired item-level contrast ``arm - ref`` (score points) pooled over cells with equal cell weight; CI by
-    cell-stratified item bootstrap; plus the work ratio sum EffKV/canvas(arm) / sum EffKV/canvas(ref) (with and
-    without the probe charge) and the per-cell deltas."""
+    cell-stratified item bootstrap; plus the work ratio sum EffKV/canvas(arm) / sum EffKV/canvas(ref) (both sides with,
+    and both sides without, the probe charge) and the per-cell deltas."""
     import random
     out = []
     for arm, ref in contrasts:
@@ -632,7 +632,8 @@ def pooled_contrasts(data, contrasts=CONTRASTS, draws=4000, seed=20261220, scope
                 a, b = data[k][arm], data[k][ref]
                 common = sorted(set(a) & set(b))
                 if common:
-                    items[k] = [(score(a[i]) - score(b[i]), ekc(a[i]), ekc_noprobe(a[i]), ekc(b[i])) for i in common]
+                    items[k] = [(score(a[i]) - score(b[i]), ekc(a[i]), ekc_noprobe(a[i]), ekc(b[i]),
+                                 ekc_noprobe(b[i])) for i in common]
             if not items:
                 continue
 
@@ -643,8 +644,8 @@ def pooled_contrasts(data, contrasts=CONTRASTS, draws=4000, seed=20261220, scope
             boots = sorted(stat({k: [rng.choice(v) for _ in v] for k, v in items.items()}) for _ in range(draws))
             wr = [sum(x[1] for x in v if x[1] is not None) / max(1e-12, sum(x[3] for x in v if x[3] is not None))
                   for v in items.values()]
-            wn = [sum(x[2] for x in v if x[2] is not None) / max(1e-12, sum(x[3] for x in v if x[3] is not None))
-                  for v in items.values()]
+            wn = [sum(x[2] for x in v if x[2] is not None) / max(1e-12, sum(x[4] for x in v if x[4] is not None))
+                  for v in items.values()]                          # both sides without the probe charge
             out.append(dict(arm=arm, ref=ref, scope=scope, cells=len(items), items=sum(len(v) for v in items.values()),
                             delta=est, ci_lo=boots[int(0.025 * draws)], ci_hi=boots[int(0.975 * draws) - 1],
                             cells_positive=sum(statistics.mean(x[0] for x in v) > 0 for v in items.values()),

@@ -392,3 +392,16 @@ def test_stage3_overhead_charged_by_activation():
     assert rep.activation("auto:r2:uni:call1") == "call1" and rep.policy_overhead_ms("auto:r2:uni:call1", o) == 98.5
     assert rep.policy_overhead_ms("hmmx@97:c2:prof", o) == 0.0
     assert rep.policy_overhead_ms("fix@95", o) == 0.0 and rep.activation("dense") == "none"
+
+
+def test_pooled_noprobe_ratio_uses_noprobe_on_both_sides():
+    from experiments import gate2e_analysis as an
+
+    def rec(score, ekc, np_call=None):
+        r = dict(score=score, effkv_per_canvas=ekc, N_over_C=2.0, N=2, C=1)
+        if np_call is not None:
+            r["accounting"] = dict(effkv_per_call_noprobe=np_call)
+        return r
+    data = {("sdar", "x"): {"a": {0: rec(1, 3.0, 1.0)}, "b": {0: rec(0, 3.0, 1.0)}}}
+    (row,) = [r for r in an.pooled_contrasts(data, (("a", "b"),), draws=10) if r["scope"] == "all"]
+    assert row["work_ratio"] == 1.0 and row["work_ratio_noprobe"] == 1.0
