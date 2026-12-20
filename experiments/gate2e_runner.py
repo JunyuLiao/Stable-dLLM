@@ -233,7 +233,8 @@ def cmd_run(args):
                     t_item = time.perf_counter()
                     line = {}
                     for a in pending:
-                        rec_n = len(layers_of(model)) if a in args.record_arms and idx in args.record_items else 0
+                        rec_n = (2 if ":call1" in a else 1) * len(layers_of(model)) \
+                            if a in args.record_arms and idx in args.record_items else 0
                         rec, shard, masks = run_arm(h, row, a, prefill_s, sub, probe, record=rec_n)
                         if masks:
                             mdir = c.private_dir(maps_dir(out, sub, a))

@@ -40,6 +40,7 @@ SUITE_ARMS = {"primal@95": "fix@95", "primal@97": "fix@97", "primal_hmmx95": "hm
               "primal_hmmx97": "hmmx@97:c2"}
 COHORT_OF = {("sdar", 8192): "ruler8k", ("sdar", 32768): "ruler32k", ("llada", 8192): "ruler8k",
              ("llada", 32768): "ruler32k", ("llada", 131072): "lbv2"}
+MIN_TOKENS = {("llada", 131072): 100000}                  # rates of the 128K configs from the long LBv2 items only
 CONFIGS = {"sdar": [(1, 8192, "real"), (4, 8192, "real"), (8, 8192, "real"), (1, 32768, "real"), (4, 32768, "real"),
                     (8, 32768, "real")],
            "llada": [(4, 8192, "real"), (8, 8192, "real"), (4, 32768, "real"), (8, 32768, "real"),
@@ -51,8 +52,27 @@ def arm_dir(name):
     return ad(name)
 
 
-def rates_of(model, cohort, arm, roots):
-    """f (refresh layer calls / denoise layer calls), N/C and mean N per request of ``arm`` on ``cohort``."""
+def events_of(leaf, layers, second=False):
+    """``gate1_16_e2e.first_events`` for the first refresh event (Call 1), or for a Call-5-activated arm the SECOND
+    event (its first refresh with the solved split; the runner records 2 x layers maps for ``:call1`` arms)."""
+    import torch
+    from experiments import gate1_16_e2e as e16
+    if not second:
+        return e16.first_events(leaf, layers)
+    out = {}
+    for f in sorted((Path(leaf) / "private").glob("masks_*.pt")):
+        ev = torch.load(f)[layers:2 * layers]
+        if len(ev) == layers and len({m["layer"] for m in ev}) == layers and len({m["length"] for m in ev}) == 1:
+            out[f.stem[len("masks_"):]] = dict(length=ev[0]["length"], m0=ev[0]["m0"],
+                                               maps=[m["keep"].bool() for m in ev])
+    if not out:
+        raise FileNotFoundError(f"no complete second refresh events under {leaf}")
+    return out
+
+
+def rates_of(model, cohort, arm, roots, min_tokens=0):
+    """f (refresh layer calls / denoise layer calls), N/C and mean N per request of ``arm`` on ``cohort`` (requests
+    with at least ``min_tokens`` prompt tokens)."""
     refresh = layer_calls = N = C = n = 0
     for root in roots:
         f = Path(root) / f"{model}_{cohort}" / arm_dir(arm) / "records.jsonl"
@@ -60,6 +80,8 @@ def rates_of(model, cohort, arm, roots):
             continue
         for line in f.read_text().splitlines():
             r = json.loads(line)
+            if r.get("prompt_tokens", min_tokens) < min_tokens:
+                continue
             a = r["accounting"]
             refresh += a["refresh_layer_calls"]
             layer_calls += a["denoise_layer_calls"]
@@ -85,12 +107,22 @@ def repoint_g3():
     return g3
 
 
-def repoint(model, auto_arm, roots):
+def parse_policies(items, default):
+    """``["primal_hmmx97=hmmx@97:c2:prof", ...]`` -> mapping (suite arm names must start with ``primal``)."""
+    out = dict(default)
+    for it in items or []:
+        k, v = it.split("=", 1)
+        assert k.startswith("primal"), k
+        out[k] = v
+    return out
+
+
+def repoint(model, auto_arm, roots, policies=None):
     from experiments import gate3_e2e_suite as es
     from experiments import gate1_16_e2e as e16
     repoint_g3()
     es.req_stats = lambda leaf, model_: dict(note="per-config rates from the Gate 2E records (cohort of the length)")
-    arms = dict(SUITE_ARMS, **({"primal_auto": auto_arm} if auto_arm else {}))
+    arms = dict(policies or SUITE_ARMS, **({"primal_auto": auto_arm} if auto_arm else {}))
     cur = {}
 
     def mapdir(arm):
@@ -99,7 +131,7 @@ def repoint(model, auto_arm, roots):
     es.LEAVES = {model: {a: mapdir for a in arms}}
 
     def real_maps(model_, batch, arms_, layers):
-        events = {a: e16.first_events(mapdir(a), layers) for a in arms_}
+        events = {a: events_of(mapdir(a), layers, second=":call1" in arms[a]) for a in arms_}
         maps, meta = e16.ragged_batch(events, batch, layers, order="primal@95")
         cur["maps"] = maps
         return maps, meta["m0"], dict(kind=f"real recorded Gate 2E maps ({model}_{COHORT_OF[(model, cur['length'])]},"
@@ -115,13 +147,14 @@ def repoint(model, auto_arm, roots):
     def serve_config(model_, eng, make_step, batch, length, source, rates, gate, args, rows, kernels_both=False):
         cur["length"] = length
         cohort = COHORT_OF[(model_, length)]
-        rates = {a: rates_of(model_, cohort, arms[a], roots) for a in arms}
+        mt = MIN_TOKENS.get((model_, length), 0)
+        rates = {a: rates_of(model_, cohort, arms[a], roots, mt) for a in arms}
         n0 = len(rows)
         out = orig_serve(model_, eng, make_step, batch, length, source, rates, gate, args, rows, kernels_both=False)
         own = dict(rates)
         for a in ("allkept_fa4",):
             try:
-                own[a] = rates_of(model_, cohort, a, roots)
+                own[a] = rates_of(model_, cohort, a, roots, mt)
             except FileNotFoundError:
                 pass
         for r in rows[n0:]:
@@ -268,7 +301,7 @@ def cmd_dg(args):
     out.mkdir(parents=True, exist_ok=True)
     install_selector_adoption(g3.S1 / "selector_adoption.json")
     roots = [Path(r) for r in (args.rate_roots or [c.STAGE1, c.STAGE2])]
-    pols = dict(DG_POLICIES, **({"primal_auto": args.auto_arm} if args.auto_arm else {}))
+    pols = dict(parse_policies(args.policy, DG_POLICIES), **({"primal_auto": args.auto_arm} if args.auto_arm else {}))
     rates = {a: rates_of("dg", args.cohort, p, roots) for a, p in pols.items()}
     rows, states = [], []
     with torch.inference_mode(), Gate() as gate, locked_clocks(args.lock) as clk:
@@ -284,7 +317,13 @@ def cmd_dg(args):
                 budgets[a] = [prefix_budget(T, T - m0, int(p[4:]) / 100)] * 5
             else:
                 sig = dg_layer_sigmas(args.cohort, p, roots)
-                budgets[a] = [ctl.budget_of(s_, T, m0) if s_ is not None else b95 for s_ in sig]
+                raw = [ctl.budget_of(s_, T, m0) if s_ is not None else b95 for s_ in sig]
+                if p.startswith("hmmx@"):                        # budget-neutral at the arm's own level
+                    lv = int(p[5:7]) / 100
+                    tot = 5 * prefix_budget(T, T - m0, lv)
+                    nb = ctl.largest_remainder({i: x * tot / sum(raw) for i, x in enumerate(raw)}, 1, m0)
+                    raw = [nb[i] for i in range(5)]
+                budgets[a] = raw
         res = ResidentPagedFA4()
         sel = {}
         maps = {}
@@ -369,7 +408,7 @@ def cmd_suite(args):
     assert out.is_relative_to(c.STUDY)
     assert c.read(c.PROTOCOL)["status"] == "frozen"
     roots = [Path(r) for r in (args.rate_roots or [c.STAGE1, c.STAGE2])]
-    es = repoint(args.model, args.auto_arm, roots)
+    es = repoint(args.model, args.auto_arm, roots, parse_policies(args.policy, SUITE_ARMS))
     if args.only:
         es.CONFIGS = {args.model: [x for x in es.CONFIGS[args.model] if f"{x[0]}x{x[1]}" in args.only]}
     ns = argparse.Namespace(model=args.model, output=str(out), rounds=args.rounds, repeats=args.repeats,
@@ -385,6 +424,7 @@ def main(argv=None):
     s.add_argument("--model", choices=("sdar", "llada"), required=True)
     s.add_argument("--output", required=True)
     s.add_argument("--auto-arm", default=None)
+    s.add_argument("--policy", nargs="*", default=None, help="suite arm overrides, e.g. primal_hmmx97=hmmx@97:c2:prof")
     s.add_argument("--rate-roots", nargs="*", default=None)
     s.add_argument("--rounds", type=int, default=21)
     s.add_argument("--repeats", type=int, default=10)
@@ -396,6 +436,7 @@ def main(argv=None):
     d.add_argument("--output", required=True)
     d.add_argument("--cohort", default="gw45k")
     d.add_argument("--auto-arm", default=None)
+    d.add_argument("--policy", nargs="*", default=None)
     d.add_argument("--rate-roots", nargs="*", default=None)
     d.add_argument("--rounds", type=int, default=21)
     d.add_argument("--repeats", type=int, default=10)

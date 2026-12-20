@@ -342,3 +342,19 @@ def test_build_profiles_leave_cohort_out():
     doc = an.build_profiles(data)
     assert doc["sdar"]["a"]["sigma"] == {"0": 0.8, "1": 0.98} and doc["sdar"]["a"]["from"] == ["b"]
     assert doc["sdar"]["all"]["sigma"]["0"] == pytest.approx(0.85)
+
+
+def test_stage3_policies_and_second_event(tmp_path):
+    from experiments import gate2e_e2e as e
+    pol = e.parse_policies(["primal_hmmx97=hmmx@97:c2:prof"], e.SUITE_ARMS)
+    assert pol["primal_hmmx97"] == "hmmx@97:c2:prof" and pol["primal@95"] == "fix@95"
+    with pytest.raises(AssertionError):
+        e.parse_policies(["hmmx=hmmx@97:c2"], e.SUITE_ARMS)
+    d = tmp_path / "leaf" / "private"
+    d.mkdir(parents=True)
+    ev = [dict(layer=l % 3, length=640, m0=9, keep=torch.ones((2, 10), dtype=torch.bool) if l < 3 else
+               torch.zeros((2, 10), dtype=torch.bool)) for l in range(6)]
+    torch.save(ev, d / "masks_000.pt")
+    first = e.events_of(tmp_path / "leaf", 3)
+    second = e.events_of(tmp_path / "leaf", 3, second=True)
+    assert all(m.all() for m in first["000"]["maps"]) and not any(m.any() for m in second["000"]["maps"])
