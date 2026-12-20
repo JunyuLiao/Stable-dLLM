@@ -487,17 +487,102 @@ def mixed_pareto(data, sig_rows=None, draws=2000, seed=20261220, cells=None):
     return sorted(rows, key=lambda r: r["work_vs_fix95"])
 
 
-def write_stage1(final=None):
+FIXED_ARMS = ("allkept_fa4",) + tuple(FIX.values())
+FID_KEYS = ("spearman_lamcap@95", "pearson_lamcap@95", "ratio_lamcap@95", "spearman_ess_r2_wmean",
+            "ratio_ess_r2_wmean", "lam_uniform@95", "lam_probe@95", "lam_call1@95", "captured@95",
+            "alloc_spearman@95", "captured@97", "c2_captured_call1@95", "c2_captured_probe@95")
+
+
+def _median_table(rows, keys, by=("model", "cohort")):
+    groups = defaultdict(list)
+    for r in rows:
+        groups[tuple(r[k] for k in by)].append(r)
+    out = []
+    for key, rr in sorted(groups.items()):
+        row = dict(zip(by, key), n=len(rr))
+        for k in keys:
+            v = [r[k] for r in rr if r.get(k) is not None]
+            row[f"{k}_median"] = statistics.median(v) if v else None
+        out.append(row)
+    return out
+
+
+def signal_summary(sig):
+    """Per (model, cohort) and pooled: mean oracle skip, each rule's mean implied skip, the per-item Spearman with the
+    oracle, the share of items where the rule is not sparser than the oracle ('safe'), and the cohort-level
+    rank agreement (do rules order the cells like the oracle does?)."""
+    rules = [k[5:] for k in (sig[0] if sig else {}) if k.startswith("skip_")]
+    out = []
+    lab = [r for r in sig if r["oracle_skip"] is not None]
+    groups = defaultdict(list)
+    for r in lab:
+        groups[(r["model"], r["cohort"])].append(r)
+    groups[("pooled", "all")] = lab
+    cell_or, cell_rule = {}, defaultdict(dict)
+    for key, rr in sorted(groups.items()):
+        row = dict(model=key[0], cohort=key[1], n=len(rr), oracle_mean_skip=statistics.mean(r["oracle_skip"] for r in rr))
+        for rule in rules:
+            v = [r[f"skip_{rule}"] for r in rr if r.get(f"skip_{rule}") is not None]
+            if not v:
+                continue
+            row[f"{rule}_mean_skip"] = statistics.mean(v)
+            row[f"{rule}_spearman"] = c.spearman([r[f"skip_{rule}"] for r in rr if r.get(f"skip_{rule}") is not None],
+                                                 [r["oracle_skip"] for r in rr if r.get(f"skip_{rule}") is not None])
+            row[f"{rule}_safe_share"] = statistics.mean(
+                float(r[f"skip_{rule}"] <= r["oracle_skip"] + 1e-9) for r in rr if r.get(f"skip_{rule}") is not None)
+            if key[0] != "pooled":
+                cell_rule[rule][key] = row[f"{rule}_mean_skip"]
+        if key[0] != "pooled":
+            cell_or[key] = row["oracle_mean_skip"]
+        out.append(row)
+    cells = sorted(cell_or)
+    agree = dict(model="pooled", cohort="cell_rank_agreement", n=len(cells))
+    for rule in rules:
+        if len(cells) >= 3 and all(k in cell_rule[rule] for k in cells):
+            agree[f"{rule}_spearman"] = c.spearman([cell_rule[rule][k] for k in cells], [cell_or[k] for k in cells])
+    out.append(agree)
+    return out
+
+
+def write_tables(final=None, roots=None):
+    """All CPU tables of the final report (Stage 1 audit + Stage 2 wave tables)."""
     final = Path(final or c.FINAL)
-    data, parity = merged((c.STAGE1,))
+    data, parity = merged(roots)
     cells = cell_rows(data)
-    c.write_csv(final / "stage1_mixed_regime_audit.csv", cells)
-    c.write_csv(final / "stage1_oracle.csv", oracle_rows(data))
+    orc = {(r["model"], r["cohort"]): r for r in oracle_rows(data)}
+    s1 = []
+    for r in cells:
+        if r["arm"] in FIXED_ARMS and r["group"] == "all":
+            o = orc.get((r["model"], r["cohort"]), {})
+            s1.append(dict(r, cell_fix95_lossless_share=o.get("fix95_lossless_share"),
+                           cell_oracle_mean_skip=o.get("oracle_mean_skip")))
+    c.write_csv(final / "stage1_mixed_regime_audit.csv", s1)
+    c.write_csv(final / "stage1_oracle.csv", list(orc.values()))
     fid = fidelity_rows(data)
-    c.write_csv(final / "stage1_prefill_fidelity.csv", fid)
+    prof = profile_rows(data, "hmmx@95:c2") + profile_rows(data, "hmmx@95:c2:call1")
+    c.write_csv(final / "stage1_prefill_fidelity_items.csv", fid)
+    c.write_csv(final / "stage1_layer_profile_items.csv", prof)
+    fsum = _median_table(fid, FID_KEYS)
+    psum = _median_table(prof, ("lam_uniform", "lam_own", "lam_loo_profile", "lam_call1_oracle", "captured_own",
+                                "captured_loo_profile"), by=("model", "cohort", "arm"))
+    c.write_csv(final / "stage1_prefill_fidelity.csv", [dict(r, table="probe_vs_call1") for r in fsum]
+                + [dict(r, table="layer_profile_loo") for r in psum])
     sig = signal_rows(data)
     c.write_csv(final / "stage1_signal_items.csv", sig)
-    return dict(parity=parity, cells=len(cells), fidelity=len(fid), signals=len(sig))
+    c.write_csv(final / "stage1_auto_signal_audit.csv", signal_summary(sig))
+    s2 = [r for r in cells if r["arm"] not in FIXED_ARMS or r["arm"] in ("fix@95", "fix@97", "allkept_fa4")]
+    c.write_csv(final / "stage2_hmmx_and_auto.csv", s2)
+    base = sorted(k for k, a in data.items() if "allkept_fa4" in a and "fix@95" in a)
+    scopes = {"all": base, "sdar_llada": [k for k in base if k[0] != "dg"]}
+    scopes.update({m: [k for k in base if k[0] == m] for m in sorted({k[0] for k in base})})
+    par = [dict(r, scope=name) for name, cl in scopes.items() if cl for r in mixed_pareto(data, sig, cells=cl)]
+    c.write_csv(final / "stage2_mixed_pareto.csv", par)
+    return dict(parity=parity, cells=len(cells), fidelity=len(fid), profile=len(prof), signals=len(sig),
+                pareto=len(par))
+
+
+def write_stage1(final=None):
+    return write_tables(final, (c.STAGE1,))
 
 
 if __name__ == "__main__":
