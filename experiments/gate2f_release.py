@@ -39,7 +39,7 @@ def clock_resets():
     """Every WS3 timing block locked the SM clock at 1755 MHz and reset it (``-rgc``) on exit; collect the receipts
     from the public WS3 timing JSONs (``clock.reset_returncode``)."""
     out = []
-    for f in sorted(c.WS3_E2E.rglob("*.json")):
+    for f in sorted((c.STUDY / "ws3_e2e").rglob("*.json")):
         if f.name.endswith(".partial.json"):                     # mid-run checkpoints, superseded by the final JSON
             continue
         try:
@@ -48,7 +48,7 @@ def clock_resets():
             continue
         clk = d.get("clock") if isinstance(d, dict) else None
         if isinstance(clk, dict) and clk.get("mhz"):
-            out.append(dict(file=f.name, locked=clk.get("locked"), mhz=clk.get("mhz"),
+            out.append(dict(file=c.rel(f), locked=clk.get("locked"), mhz=clk.get("mhz"),
                             reset_returncode=clk.get("reset_returncode"), reset_utc=clk.get("reset_utc")))
     return dict(blocks=len(out), all_reset=all(r["reset_returncode"] == 0 for r in out), detail=out)
 

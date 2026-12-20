@@ -57,7 +57,7 @@ def e2e_rows():
     probe = {(r["model"], r["length"]): r for r in bench.get("rows", [])}
     out = []
     for model in ("sdar", "llada"):
-        d = c.WS3_E2E / model
+        d = c.WS3_E2E_SUITE / model
         suite = c.read(d / f"suite_{model}.json") if (d / f"suite_{model}.json").exists() else {}
         for r in _csv(d / f"{model}_e2e_serving.csv"):
             row = {k: r.get(k) for k in KEEP}

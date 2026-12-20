@@ -36,7 +36,8 @@ WS12_SDAR = STUDY / "ws12_sdar/attempt001"
 WS12_LLADA = STUDY / "ws12_llada/attempt001"
 WS_DG = STUDY / "ws_dg/attempt001"
 WS3 = STUDY / "ws3_acc/attempt001"
-WS3_E2E = STUDY / "ws3_e2e/attempt001"
+WS3_E2E = STUDY / "ws3_e2e/attempt001"            # fused-probe bench (+ the failed first suite attempt, retained)
+WS3_E2E_SUITE = STUDY / "ws3_e2e/attempt002"      # decode-step suites (addendum 003)
 TARGET_HOURS = (6.5, 8.0)
 SOFT_CUTOFF_HOURS = 8.0
 WATCHDOG_HOURS = 8.6
@@ -129,7 +130,7 @@ def rebind_gate2e():
         return e
     e.STUDY, e.LEASE, e.PRIVATE, e.PRIVATE_CACHE = STUDY, LEASE, PRIVATE, PRIVATE_CACHE
     e.PROTOCOL, e.RECEIPTS, e.FINAL = PROTOCOL, RECEIPTS, FINAL
-    e.STAGE3 = WS3_E2E
+    e.STAGE3 = WS3_E2E_SUITE
     e.TARGET_HOURS, e.SOFT_CUTOFF_HOURS, e.WATCHDOG_HOURS, e.HARD_CAP_HOURS = \
         TARGET_HOURS, SOFT_CUTOFF_HOURS, WATCHDOG_HOURS, HARD_CAP_HOURS
     e.sealed_guard, e.read_only_clean, e.read_only_paths, e.prior_gate2_dirs = \

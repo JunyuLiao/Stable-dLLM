@@ -152,7 +152,13 @@ def load_all():
                 for i, r in recs.items():
                     if "score" not in r:                 # C1T1-only records
                         continue
-                    data[key][arm][i] = dict(r, source="gate2f")
+                    old = data[key][arm].get(i)
+                    if old and old.get("output_sha256") and old.get("output_sha256") == r.get("output_sha256"):
+                        # bit-identical re-run of an earlier record: keep its accounting fields the WS1 runner omits
+                        data[key][arm][i] = dict({k: v for k, v in old.items() if r.get(k) is None}, **r,
+                                                 source="gate2f (identical to " + str(old.get("source")) + ")")
+                    else:
+                        data[key][arm][i] = dict(r, source="gate2f")
     return data, parity
 
 
@@ -241,8 +247,9 @@ def resolve(arms, a):
     if a == "DENSE":
         return next((x for x in ("native_dense", "dense_piecewise") if x in arms), None)
     if a.startswith("PERT"):
-        s = ":s" + a[4:]
-        return next((x for x in sorted(arms) if x.startswith("pert@") and x.endswith(s)), None)
+        s = ":s" + a[4:]             # the main (largest) perturbation level of that seed
+        cand = [x for x in arms if x.startswith("pert@") and x.endswith(s)]
+        return max(cand, key=lambda x: float(x[5:].split(":")[0])) if cand else None
     return a if a in arms else None
 
 
@@ -253,10 +260,13 @@ def agreement_rows(data):
         for cohort in cells:
             arms = data.get((model, cohort), {})
             ref = arms.get("allkept_fa4", {})
-            for pa, pb in AGREE_PAIRS:
+            extra = [(x, y) for x in sorted(arms) if x.startswith("pert@") for y in ("fix@95", "fix@97", "DENSE")]
+            seen = set()
+            for pa, pb in tuple(AGREE_PAIRS) + tuple(extra):
                 a, b = resolve(arms, pa), resolve(arms, pb)
-                if not a or not b or not ref:
+                if not a or not b or not ref or (a, b) in seen or (b, a) in seen:
                     continue
+                seen.add((a, b))
                 common = sorted(set(ref) & set(arms[a]) & set(arms[b]))
                 da = [score(ref[i]) - score(arms[a][i]) for i in common]
                 db = [score(ref[i]) - score(arms[b][i]) for i in common]

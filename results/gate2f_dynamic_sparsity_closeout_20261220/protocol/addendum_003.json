@@ -1,0 +1,41 @@
+{
+ "aim": "time the upgraded H-MMX policies against fix@95 on the real H100 (locked 1755 MHz) after the first suite attempt failed before any timing",
+ "branch": "multi-models",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "experiments/gate2f_analysis.py",
+  "experiments/gate2f_common.py",
+  "experiments/gate2f_release.py",
+  "experiments/gate2f_report.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "failed_attempt": {
+  "cause": "every config errored before timing: the default suite arm primal_hmmx95=hmmx@95:c2 has no recorded Call-1 maps in Gate 2E (Gate 2E recorded maps only for fix@95, fix@97, hmmx@95:c2:prof, hmmx@97:c2, hmmx@97:c2:prof and its auto arm, and timed hmmx@95 through :prof)",
+  "clock": "both failed runs locked 1755 MHz and reset (-rgc returncode 0)",
+  "path": "ws3_e2e/attempt001/{sdar,llada}/suite_*.json (retained; the fused-probe bench in ws3_e2e/attempt001 is valid and unaffected)"
+ },
+ "gate": "2F",
+ "git_commit": "b3c7f4ab5a1d7aa86fc83ee84729245b50355fa9",
+ "out": "ws3_e2e/attempt002/{sdar,llada}",
+ "overhead_charge": "total W = W_req(own N) + batch x (fused probe, standalone figure from ws3_e2e/attempt001/probe_timing.json + live re-solves per request x live round time); the shared-key probe figure is reported in a separate column",
+ "policies": {
+  "primal@95": "fix@95",
+  "primal@97": "fix@97",
+  "primal_hmmx95": "hmmx@95:c2:prof>hmmx@95:c2",
+  "primal_hmmx95r": "hmmx@95:c2:prof>hmmx@95:c2:rob",
+  "primal_hmmx97": "hmmx@97:c2",
+  "primal_hmmx97l": "hmmx@97:c2>hmmx@97:c2:live",
+  "primal_hmmx97r": "hmmx@97:c2>hmmx@97:c2:rob"
+ },
+ "proxy_disclosure": "'<maps arm>><rates arm>' times Gate 2E's recorded Call-1 keep maps of the maps arm with the refresh fraction, calls per canvas and calls per request measured for the rates arm. Within each pair both arms are budget-neutral splits of the same nominal budget, so the per-refresh kept total is the same; only the per-layer split differs. The 95% rows therefore time the :prof split as a stand-in for the plain / robust split",
+ "suite_flags": "--skip-hygiene, as in Gate 2E's frozen suite (the bit-exact parity check of the timed kernels is kept); 1755 MHz lock and -rgc reset per suite",
+ "title": "WS3 decode-step suites: map source for the 95% H-MMX arms; relaunch in a new attempt",
+ "utc": "2026-12-20T14:11:22.875618+00:00"
+}
