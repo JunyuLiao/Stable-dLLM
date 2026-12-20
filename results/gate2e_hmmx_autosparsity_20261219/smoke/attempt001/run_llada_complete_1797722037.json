@@ -1,0 +1,27 @@
+{
+ "branch": "multi-models",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "2E",
+ "gate_cumulative": {
+  "capture": 0,
+  "cute": 2,
+  "triton": 24
+ },
+ "git_commit": "fa1e47fae2b58e6760fcbc2b28f98a72d210765a",
+ "lease_hours": 0.0997,
+ "model": "llada",
+ "out": "results/gate2e_hmmx_autosparsity_20261219/smoke/attempt001",
+ "rmsnorm_pin_end": null,
+ "status": "complete",
+ "utc": "2026-12-19T23:13:57.181034+00:00"
+}

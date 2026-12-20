@@ -1,3 +1,46 @@
+## 2026-12-20 — Gate 2E closed: H-MMX and calibration-free auto-sparsity on a mixed 4K-128K suite (D-083), exploratory; no strong Contribution 3
+
+Commits on `multi-models`, all local and not pushed:
+- Supervisor docs: `fa1e47fae`.
+- Harness, analysis, placebo arm, Stage 3 harness and fixes: `8d09b30f6` through `64d22e850`.
+- Final code, public report and this entry: the commit that adds this entry.
+
+Run facts:
+- One H100 MPS lease, 2026-12-19T23:07:58Z to 2026-12-20T07:06Z, 7.967 GPU-h, under the 11.0 h soft cutoff and
+  12.0 h hard cap. The watchdog never fired. Release verified (Default, 0 MiB, 0%, 0 apps, 0 ECC; clocks reset).
+- Exposed dev cohorts only (new LongBench v1 dev and RULER 8K/16K seed 20261220; inherited RULER 32K dev26,
+  LongBench-v2 slices, DG GW-45K dev15). Sealed and unseen Gate 2 material untouched. 26 CPU unit tests pass,
+  privacy scan 0 findings, and the frozen kernels, prior `results/gate2*` and `Global_Supervisor/` are unchanged.
+- Every arm choice was frozen in a protocol addendum (`protocol/addendum_001`-`006`) before its runs.
+- `final_complete.json` records commit `64d22e850` with the last two report/release script fixes still
+  uncommitted; they are in the commit that adds this entry.
+
+Conclusion:
+- At 97% sparsity, a per-request, budget-neutral layer split from a prefill probe (`hmmx@97:c2`) beats `fix@97`
+  by +3.0 [+0.9, +5.5] points (SDAR + LLaDA, 9 cells, 8/1 positive) at the same per-call work.
+  - A shuffled-split placebo (same budgets, random layers) loses that gain: -4.3 [-6.9, -1.8] vs the solved
+    split and -1.4 [-3.6, +0.7] vs `fix@97`. Pre-registered rule met on both models.
+  - Activating at Call 5 instead of Call 1 loses -2.9 [-5.4, -0.6]. A static per-model profile gives nothing
+    (-0.04). Wider bounds (`c = 3`) do not help.
+  - At 95% none of this matters (placebo -0.35, H-MMX@95 -0.8 vs `fix@95`).
+- On a real H100 (1755 MHz, CUDA graphs, real maps, 0 timed captures) the re-split costs nothing per decode step
+  (0.99-1.02x `fix@97`), but the probe as implemented costs 71-191 ms per request, more than the decode time
+  sparse attention saves over dense. No E2E win yet.
+- Track B (no user sparsity level) is negative: `auto:r2` matches `fix@95` on SDAR/LLaDA and overspends 2.3x on
+  DG; attention-statistic rules do not track the per-cell accuracy-safe skip (rank agreement <= 0.30).
+- DG: no probe on the vLLM path; profile / Call-1 arms within noise; DG does not reproduce across runs (0/15
+  GW-45K, 1/24 LongBench-v2 vs Gate 2D), so Gate 2D tiers were not joined there.
+
+Next steps:
+- If Contribution 3 is pursued: pre-register `hmmx@97:c2` vs `fix@97` plus the placebo on a fresh, larger split
+  with several seeds.
+- Build a fused / vectorized probe (one sort per layer instead of a per-budget top-k loop) and re-time it; the
+  discovery pass alone is about 1 ms.
+- Look for a probe objective better aligned with accuracy than the minimax residual (item-level correlation about 0).
+
+Sources: `results/gate2e_hmmx_autosparsity_20261219/final_report/attempt001/` (`summary.md`,
+`stage2_pooled_contrasts.csv`, `stage3_e2e_h100_1755mhz.csv`, `receipt.json`, `final_complete.json`).
+
 ## 2026-12-19 — Gate 2D closed: calibration-free dynamic sparsity exploration (D-081), exploratory; no strong Contribution 3
 
 Commits on `multi-models`, all local and not pushed:

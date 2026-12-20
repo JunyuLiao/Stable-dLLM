@@ -95,7 +95,8 @@ def build():
     runs = [r for r in RUNS if Path(r).exists()]
     tabs = an.write_tables(c.FINAL, tuple(runs))
     s3 = stage3_rows()
-    c.write_csv(c.FINAL / "stage3_e2e_h100_1755mhz.csv", s3)
+    cols = list(dict.fromkeys(k for r in s3 for k in r))          # union: DG module rows carry their own columns
+    c.write_csv(c.FINAL / "stage3_e2e_h100_1755mhz.csv", s3, columns=cols)
     scan = c.scan_tree(c.STUDY)
     c.write_public(c.FINAL / "privacy_scan.json", dict(utc=c.utc(), root=c.rel(c.STUDY), **scan))
     rel = c.read(c.FINAL / "gpu_release_verification.json") if (c.FINAL / "gpu_release_verification.json").exists() \

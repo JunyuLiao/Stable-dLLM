@@ -1,0 +1,187 @@
+{
+ "branch": "multi-models",
+ "clock": {
+  "after": {
+   "mem_mhz": 2619.0,
+   "power_w": 409.99,
+   "sm_mhz": 1935.0,
+   "temp_c": 55.0,
+   "throttle": "0x0000000000000024"
+  },
+  "before": {
+   "mem_mhz": 2619.0,
+   "power_w": 133.59,
+   "sm_mhz": 1755.0,
+   "temp_c": 45.0,
+   "throttle": "0x0000000000000000"
+  },
+  "locked": true,
+  "mhz": 1755,
+  "reset_returncode": 0,
+  "reset_utc": "2026-12-20T07:03:36.228588+00:00",
+  "stderr": "",
+  "stdout": "GPU clocks set to \"(gpuClkMin 1755, gpuClkMax 1755)\" for GPU 00000000:04:00.0\nAll done.",
+  "utc": "2026-12-20T07:03:10.689365+00:00"
+ },
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "2e",
+ "gate_final": {
+  "capture": 47,
+  "cute": 7,
+  "triton": 17
+ },
+ "git_commit": "64d22e85082b10b5dd2994548152162c8f19cfaa",
+ "note": "DG 5-GLOBAL attention module only (the vLLM PIECEWISE decode step around it is not graphed here); real GW-45K geometry, synthetic Q / KV, per-layer budgets from the recorded Gate 2E solves (mean equivalent skip per layer over the cohort)",
+ "rates": {
+  "primal@95": {
+   "N_req": 989.0666666666667,
+   "calls_per_canvas": 9.983849259757738,
+   "f": 0.2878808304125101,
+   "requests": 15,
+   "source": "dg_gw45k/fixat95"
+  },
+  "primal_auto": {
+   "N_req": 917.4666666666667,
+   "calls_per_canvas": 9.355540448674372,
+   "f": 0.29247202441505593,
+   "requests": 15,
+   "source": "dg_gw45k/auto_r2_uni_call1"
+  },
+  "primal_hmmx95": {
+   "N_req": 922.5333333333333,
+   "calls_per_canvas": 9.115942028985508,
+   "f": 0.29064893770776123,
+   "requests": 15,
+   "source": "dg_gw45k/hmmxat95_c2_prof"
+  },
+  "primal_hmmx97": {
+   "N_req": 984.6,
+   "calls_per_canvas": 10.046938775510204,
+   "f": 0.28688469090662877,
+   "requests": 15,
+   "source": "dg_gw45k/hmmxat97_c2_prof"
+  }
+ },
+ "stage": "stage3_dg_module",
+ "states": [
+  {
+   "b95": 31,
+   "budgets": {
+    "primal@95": [
+     31,
+     31,
+     31,
+     31,
+     31
+    ],
+    "primal_auto": [
+     145,
+     145,
+     145,
+     145,
+     145
+    ],
+    "primal_hmmx95": [
+     34,
+     41,
+     32,
+     26,
+     22
+    ],
+    "primal_hmmx97": [
+     19,
+     23,
+     17,
+     14,
+     12
+    ]
+   },
+   "dense_split": "dense|s2",
+   "em2b_tiles": 62,
+   "length": 45054,
+   "m0": 699,
+   "map_geometry": {
+    "distinct_requests": 1,
+    "layer_shift": [
+     0
+    ],
+    "length": 45054,
+    "length_spread": 0.0,
+    "m0": 699,
+    "request_lengths": [
+     45054
+    ],
+    "requests": [
+     "gw-616"
+    ],
+    "tiles": 704
+   },
+   "median_us": {
+    "dense|s1": 2479.7119140625,
+    "dense|s2": 1287.0400428771973,
+    "dense|s4": 1292.4960136413574,
+    "dense|s8": 1327.7567863464355,
+    "em2b_held": 158.5536003112793,
+    "em2b_refresh": 749.7087955474854,
+    "fp8_commit": 29.737600684165955,
+    "held|primal@95|0": 108.69760513305664,
+    "held|primal@95|1": 108.53760242462158,
+    "held|primal@95|2": 108.4928035736084,
+    "held|primal@95|3": 108.46079587936401,
+    "held|primal@95|4": 108.12480449676514,
+    "held|primal_auto|0": 293.84961128234863,
+    "held|primal_auto|1": 293.37921142578125,
+    "held|primal_auto|2": 293.4880018234253,
+    "held|primal_auto|3": 293.6415910720825,
+    "held|primal_auto|4": 293.45600605010986,
+    "held|primal_hmmx95|0": 114.6496057510376,
+    "held|primal_hmmx95|1": 124.9343991279602,
+    "held|primal_hmmx95|2": 109.13920402526855,
+    "held|primal_hmmx95|3": 100.12480020523071,
+    "held|primal_hmmx95|4": 92.39680171012878,
+    "held|primal_hmmx97|0": 87.90079951286316,
+    "held|primal_hmmx97|1": 93.51360201835632,
+    "held|primal_hmmx97|2": 83.37600231170654,
+    "held|primal_hmmx97|3": 78.22080254554749,
+    "held|primal_hmmx97|4": 74.72000122070312,
+    "refresh|primal@95|0": 558.1535816192627,
+    "refresh|primal@95|1": 558.9632034301758,
+    "refresh|primal@95|2": 558.8992118835449,
+    "refresh|primal@95|3": 558.6719989776611,
+    "refresh|primal@95|4": 559.113597869873,
+    "refresh|primal_auto|0": 960.4415893554688,
+    "refresh|primal_auto|1": 956.7168235778809,
+    "refresh|primal_auto|2": 955.7375907897949,
+    "refresh|primal_auto|3": 957.6671600341797,
+    "refresh|primal_auto|4": 958.3711624145508,
+    "refresh|primal_hmmx95|0": 573.8976001739502,
+    "refresh|primal_hmmx95|1": 583.1583976745605,
+    "refresh|primal_hmmx95|2": 561.0879898071289,
+    "refresh|primal_hmmx95|3": 549.9936103820801,
+    "refresh|primal_hmmx95|4": 541.484785079956,
+    "refresh|primal_hmmx97|0": 537.6607894897461,
+    "refresh|primal_hmmx97|1": 543.01438331604,
+    "refresh|primal_hmmx97|2": 532.7968120574951,
+    "refresh|primal_hmmx97|3": 536.9152069091797,
+    "refresh|primal_hmmx97|4": 532.6272010803223
+   },
+   "tiles": 704,
+   "untimed_counters": {
+    "capture": 47,
+    "cute": 7,
+    "triton": 17
+   }
+  }
+ ],
+ "utc": "2026-12-20T07:03:36.084914+00:00"
+}

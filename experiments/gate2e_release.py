@@ -40,6 +40,8 @@ def clock_resets():
     receipts from the public Stage 3 JSONs (``clock.reset_returncode``)."""
     out = []
     for f in sorted(c.STAGE3.rglob("*.json")):
+        if f.name.endswith(".partial.json"):                     # mid-run checkpoints, superseded by the final JSON
+            continue
         try:
             d = json.loads(f.read_text())
         except (ValueError, OSError):
@@ -116,5 +118,25 @@ def main():
     print(json.dumps(dict(verified=rec["verified"], lease_hours=rec["lease_hours_at_release"], after=final)))
 
 
+def reverify():
+    """Re-check an already released lease: live GPU state now + the clock receipts (the original record is kept under
+    ``original``). Used after the first record's clock scan wrongly counted the Stage 3 ``*.partial.json``
+    checkpoints, which are written before the timing block resets the clock."""
+    path = c.FINAL / "gpu_release_verification.json"
+    rec = c.read(path)
+    final = gpu_state()
+    clocks = clock_resets()
+    new = dict(rec, original=dict(verified=rec.get("verified"), clock_resets=rec.get("clock_resets"),
+                                  after=rec.get("after")),
+               reverify=dict(utc=c.utc(), after=final, reason="first clock scan included *.partial.json checkpoints "
+                                                              "(written before the reset); they are now skipped"),
+               clock_resets=clocks)
+    new["verified"] = bool(rec.get("released_receipt")) and final["compute_mode"] == "Default" and \
+        final["memory_used_mib"] == 0 and final["utilization_pct"] == 0 and final["compute_apps"] == 0 and \
+        final["ecc_uncorrected"] == 0 and clocks["all_reset"]
+    c.write_public(path, new)
+    print(json.dumps(dict(verified=new["verified"], blocks=clocks["blocks"], after=final)))
+
+
 if __name__ == "__main__":
-    main()
+    reverify() if "--reverify" in sys.argv[1:] else main()

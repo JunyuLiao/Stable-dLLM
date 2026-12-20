@@ -1,0 +1,221 @@
+{
+ "branch": "multi-models",
+ "cohorts": {
+  "ruler16k_dev": {
+   "base_seed": 20311220,
+   "context_tokens": 16384,
+   "max_seq_length": 15872,
+   "per_task": 2
+  },
+  "ruler8k_dev": {
+   "base_seed": 20261220,
+   "context_tokens": 8192,
+   "max_seq_length": 7680,
+   "per_task": 2
+  }
+ },
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "disjoint_from": "sealed / unseen RULER renders use seed 20261215 at 4K / 32K / 128K (never opened here)",
+ "gate": "2E",
+ "git_commit": "fa1e47fae2b58e6760fcbc2b28f98a72d210765a",
+ "jobs": [
+  {
+   "cached": false,
+   "cohort": "ruler8k_dev",
+   "max_seq_length": 7680,
+   "seed": 20261220,
+   "task": "niah_single_1"
+  },
+  {
+   "cached": false,
+   "cohort": "ruler8k_dev",
+   "max_seq_length": 7680,
+   "seed": 20262220,
+   "task": "niah_single_2"
+  },
+  {
+   "cached": false,
+   "cohort": "ruler8k_dev",
+   "max_seq_length": 7680,
+   "seed": 20263220,
+   "task": "niah_single_3"
+  },
+  {
+   "cached": false,
+   "cohort": "ruler8k_dev",
+   "max_seq_length": 7680,
+   "seed": 20264220,
+   "task": "niah_multikey_1"
+  },
+  {
+   "cached": false,
+   "cohort": "ruler8k_dev",
+   "max_seq_length": 7680,
+   "seed": 20265220,
+   "task": "niah_multikey_2"
+  },
+  {
+   "cached": false,
+   "cohort": "ruler8k_dev",
+   "max_seq_length": 7680,
+   "seed": 20266220,
+   "task": "niah_multikey_3"
+  },
+  {
+   "cached": false,
+   "cohort": "ruler8k_dev",
+   "max_seq_length": 7680,
+   "seed": 20267220,
+   "task": "niah_multivalue"
+  },
+  {
+   "cached": false,
+   "cohort": "ruler8k_dev",
+   "max_seq_length": 7680,
+   "seed": 20268220,
+   "task": "niah_multiquery"
+  },
+  {
+   "cached": false,
+   "cohort": "ruler8k_dev",
+   "max_seq_length": 7680,
+   "seed": 20269220,
+   "task": "vt"
+  },
+  {
+   "cached": false,
+   "cohort": "ruler8k_dev",
+   "max_seq_length": 7680,
+   "seed": 20270220,
+   "task": "cwe"
+  },
+  {
+   "cached": false,
+   "cohort": "ruler8k_dev",
+   "max_seq_length": 7680,
+   "seed": 20271220,
+   "task": "fwe"
+  },
+  {
+   "cached": false,
+   "cohort": "ruler8k_dev",
+   "max_seq_length": 7680,
+   "seed": 20272220,
+   "task": "qa_1"
+  },
+  {
+   "cached": false,
+   "cohort": "ruler8k_dev",
+   "max_seq_length": 7680,
+   "seed": 20273220,
+   "task": "qa_2"
+  },
+  {
+   "cached": false,
+   "cohort": "ruler16k_dev",
+   "max_seq_length": 15872,
+   "seed": 20311220,
+   "task": "niah_single_1"
+  },
+  {
+   "cached": false,
+   "cohort": "ruler16k_dev",
+   "max_seq_length": 15872,
+   "seed": 20312220,
+   "task": "niah_single_2"
+  },
+  {
+   "cached": false,
+   "cohort": "ruler16k_dev",
+   "max_seq_length": 15872,
+   "seed": 20313220,
+   "task": "niah_single_3"
+  },
+  {
+   "cached": false,
+   "cohort": "ruler16k_dev",
+   "max_seq_length": 15872,
+   "seed": 20314220,
+   "task": "niah_multikey_1"
+  },
+  {
+   "cached": false,
+   "cohort": "ruler16k_dev",
+   "max_seq_length": 15872,
+   "seed": 20315220,
+   "task": "niah_multikey_2"
+  },
+  {
+   "cached": false,
+   "cohort": "ruler16k_dev",
+   "max_seq_length": 15872,
+   "seed": 20316220,
+   "task": "niah_multikey_3"
+  },
+  {
+   "cached": false,
+   "cohort": "ruler16k_dev",
+   "max_seq_length": 15872,
+   "seed": 20317220,
+   "task": "niah_multivalue"
+  },
+  {
+   "cached": false,
+   "cohort": "ruler16k_dev",
+   "max_seq_length": 15872,
+   "seed": 20318220,
+   "task": "niah_multiquery"
+  },
+  {
+   "cached": false,
+   "cohort": "ruler16k_dev",
+   "max_seq_length": 15872,
+   "seed": 20319220,
+   "task": "vt"
+  },
+  {
+   "cached": false,
+   "cohort": "ruler16k_dev",
+   "max_seq_length": 15872,
+   "seed": 20320220,
+   "task": "cwe"
+  },
+  {
+   "cached": false,
+   "cohort": "ruler16k_dev",
+   "max_seq_length": 15872,
+   "seed": 20321220,
+   "task": "fwe"
+  },
+  {
+   "cached": false,
+   "cohort": "ruler16k_dev",
+   "max_seq_length": 15872,
+   "seed": 20322220,
+   "task": "qa_1"
+  },
+  {
+   "cached": false,
+   "cohort": "ruler16k_dev",
+   "max_seq_length": 15872,
+   "seed": 20323220,
+   "task": "qa_2"
+  }
+ ],
+ "ruler_revision": "c3f5e3b4f87f97e048793bb510a3a6b19a46bf3a",
+ "scorer_sha256": "6740467c17b8dc06b6b30f4f97e54ce8de81db0dd879f1538d0b6b5727f4bd5f",
+ "seed_rule": "per-task generator seed = base + 1000 * task_index (8K base 20261220; 16K base 20261220 + 50000)",
+ "stage": "0_ruler_generation",
+ "tokenizer": "llada22 (HF)",
+ "utc": "2026-12-19T23:04:49.949154+00:00"
+}

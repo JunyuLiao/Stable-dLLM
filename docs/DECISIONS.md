@@ -5729,3 +5729,23 @@ Sources: `results/gate2s1_paper_sota_e2e_20261215/final_report/attempt001/` (`go
     refresh;
   - a repetition-triggered rescue for DG GraphWalks runaways (capped outputs are not loops).
 - Sources: `results/gate2d_dynamic_sparsity_20261219/final_report/attempt001/summary.md` and `phase1_report.md`.
+
+## 2026-12-20 — Close Gate 2E (H-MMX and calibration-free auto-sparsity, mixed 4K-128K suite, D-083): exploratory; no strong Contribution 3
+
+- Keep `geo@95` (Stable-dLLM, r = 4 cross-step reuse inherited from Yuhan) as the frozen default (7.967 GPU-h,
+  exposed dev cohorts only).
+- Record probe-activated H-MMX at 97% (`hmmx@97:c2`) as a mechanistically supported but small lead:
+  - +3.0 [+0.9, +5.5] points vs `fix@97` at the same per-call work (SDAR + LLaDA, 9 cells);
+  - a shuffled-split placebo removes the gain (-4.3 [-6.9, -1.8]), so request-specific targeting matters;
+  - Call-1 activation matters (Call-5 activation -2.9 [-5.4, -0.6]); a static profile and wider bounds do not help;
+  - no effect at 95%; no DG support; the probe as implemented (71-191 ms per request) costs more than the decode
+    time sparse attention saves, so there is no E2E win. It needs a fused probe and a pre-registered confirmation.
+- Negative results to keep:
+  - zero-calibration automatic sparsity (Renyi-2, Shannon, knee of the equalized network curve, lambda target):
+    rules rise with context length, do not track the per-cell accuracy-safe skip (rank agreement <= 0.30), and
+    sit on the fixed-tier line; `auto:r2` matches `fix@95` on SDAR/LLaDA and overspends 2.3x on DG;
+  - the prefill probe does not predict the Call-1 optimal split (median captured share -0.23 SDAR, +0.10 LLaDA);
+  - the minimax residual is not an item-level accuracy proxy.
+- Fixed: Gate 2D's `s_ess_sh_n` overflow (support now normalized by the actual optional mass).
+- DG decoding does not reproduce across runs; cross-run DG comparisons are not paired.
+- Sources: `results/gate2e_hmmx_autosparsity_20261219/final_report/attempt001/summary.md`.
