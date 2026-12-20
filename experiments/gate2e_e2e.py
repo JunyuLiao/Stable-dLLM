@@ -125,7 +125,7 @@ def parse_policies(items, default):
     return out
 
 
-def repoint(model, auto_arm, roots, policies=None):
+def repoint(model, auto_arm, roots, policies=None, maps_run=None):
     from experiments import gate3_e2e_suite as es
     from experiments import gate1_16_e2e as e16
     repoint_g3()
@@ -133,8 +133,10 @@ def repoint(model, auto_arm, roots, policies=None):
     arms = dict(policies or SUITE_ARMS, **({"primal_auto": auto_arm} if auto_arm else {}))
     cur = {}
 
+    maps_root = c.PRIVATE / "stage3_maps" / c.run_key(maps_run) if maps_run else MAPS
+
     def mapdir(arm):
-        return MAPS / f"{model}_{COHORT_OF[(model, cur['length'])]}" / arm_dir(arms[arm])
+        return maps_root / f"{model}_{COHORT_OF[(model, cur['length'])]}" / arm_dir(arms[arm])
 
     es.LEAVES = {model: {a: mapdir for a in arms}}
 
@@ -416,7 +418,8 @@ def cmd_suite(args):
     assert out.is_relative_to(c.STUDY)
     assert c.read(c.PROTOCOL)["status"] == "frozen"
     roots = [Path(r) for r in (args.rate_roots or [c.STAGE1, c.STAGE2])]
-    es = repoint(args.model, args.auto_arm, roots, parse_policies(args.policy, SUITE_ARMS))
+    es = repoint(args.model, args.auto_arm, roots, parse_policies(args.policy, SUITE_ARMS),
+                 Path(args.maps_run).resolve() if args.maps_run else None)
     if args.only:
         es.CONFIGS = {args.model: [x for x in es.CONFIGS[args.model] if f"{x[0]}x{x[1]}" in args.only]}
     ns = argparse.Namespace(model=args.model, output=str(out), rounds=args.rounds, repeats=args.repeats,
@@ -434,6 +437,7 @@ def main(argv=None):
     s.add_argument("--auto-arm", default=None)
     s.add_argument("--policy", nargs="*", default=None, help="suite arm overrides, e.g. primal_hmmx97=hmmx@97:c2:prof")
     s.add_argument("--rate-roots", nargs="*", default=None)
+    s.add_argument("--maps-run", default=None, help="map-recording run dir (default stage3_maps/attempt001)")
     s.add_argument("--rounds", type=int, default=21)
     s.add_argument("--repeats", type=int, default=10)
     s.add_argument("--lock", type=int, default=1755)
