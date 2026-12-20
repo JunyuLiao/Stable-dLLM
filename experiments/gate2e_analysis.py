@@ -69,13 +69,19 @@ def load_gate2d(model, cohort):
 
 def merged(roots=None):
     """Gate 2E records (Stage 1 + 2) with Gate 2D fixed tiers filling missing (model, cohort, arm) cells."""
-    roots = roots or (c.STAGE1, c.STAGE2)
+    roots = roots or c.RUN_ROOTS
     data = defaultdict(lambda: defaultdict(dict))
+    rerun = defaultdict(lambda: [0, 0])                          # same arm + item in two attempts: identical?
     for root in roots:
         for key, arms in load_root(root).items():
             for arm, recs in arms.items():
+                for i, r in recs.items():
+                    old = data[key][arm].get(i)
+                    if old is not None:
+                        rerun[f"{key[0]}_{key[1]}|{arm}"][0] += 1
+                        rerun[f"{key[0]}_{key[1]}|{arm}"][1] += old.get("output_sha256") == r.get("output_sha256")
                 data[key][arm].update(recs)
-    parity = {}
+    parity = {"rerun_determinism": {k: dict(common=v[0], identical=v[1]) for k, v in sorted(rerun.items())}}
     for key in list(data) + [k for k in G2D_SUB if k not in data]:
         g = load_gate2d(*key)
         if not g:

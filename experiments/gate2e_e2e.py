@@ -310,7 +310,7 @@ def cmd_dg(args):
     assert out.is_relative_to(c.STUDY)
     out.mkdir(parents=True, exist_ok=True)
     install_selector_adoption(g3.S1 / "selector_adoption.json")
-    roots = [Path(r) for r in (args.rate_roots or [c.STAGE1, c.STAGE2])]
+    roots = [Path(r) for r in (args.rate_roots or list(c.RUN_ROOTS))]
     pols = dict(parse_policies(args.policy, DG_POLICIES), **({"primal_auto": args.auto_arm} if args.auto_arm else {}))
     rates = {a: rates_of("dg", args.cohort, p, roots) for a, p in pols.items()}
     rows, states = [], []
@@ -417,7 +417,7 @@ def cmd_suite(args):
     out = Path(args.output).resolve()
     assert out.is_relative_to(c.STUDY)
     assert c.read(c.PROTOCOL)["status"] == "frozen"
-    roots = [Path(r) for r in (args.rate_roots or [c.STAGE1, c.STAGE2])]
+    roots = [Path(r) for r in (args.rate_roots or list(c.RUN_ROOTS))]
     es = repoint(args.model, args.auto_arm, roots, parse_policies(args.policy, SUITE_ARMS),
                  Path(args.maps_run).resolve() if args.maps_run else None)
     if args.only:

@@ -20,7 +20,7 @@ if str(REPO) not in sys.path:
 from experiments import gate2e_common as c  # noqa: E402
 from experiments import gate2e_analysis as an  # noqa: E402
 
-RUNS = (c.STAGE1, c.STAGE2)
+RUNS = c.RUN_ROOTS
 S3_KEEP = ("model", "config", "batch", "length", "map_source", "arm", "policy", "cohort_rates", "step_held_ms",
            "step_refresh_ms", "step_amortized_ms", "step_ratio_vs_dense", "step_ci_lo", "step_ci_hi",
            "speedup_vs_dense", "ratio_vs_em2b", "em2b_ci_lo", "em2b_ci_hi", "attn_held_us", "attn_refresh_us",
