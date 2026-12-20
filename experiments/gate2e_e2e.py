@@ -70,12 +70,12 @@ def events_of(leaf, layers, second=False):
     return out
 
 
-def rates_of(model, cohort, arm, roots, min_tokens=0):
+def rates_of(model, cohort, arm, roots, min_tokens=0, fallback=True, _sub=None):
     """f (refresh layer calls / denoise layer calls), N/C and mean N per request of ``arm`` on ``cohort`` (requests
     with at least ``min_tokens`` prompt tokens)."""
     refresh = layer_calls = N = C = n = 0
     for root in roots:
-        f = Path(root) / f"{model}_{cohort}" / arm_dir(arm) / "records.jsonl"
+        f = Path(root) / (_sub or f"{model}_{cohort}") / arm_dir(arm) / "records.jsonl"
         if not f.exists():
             continue
         for line in f.read_text().splitlines():
@@ -88,6 +88,14 @@ def rates_of(model, cohort, arm, roots, min_tokens=0):
             N += r["N"]
             C += r["C"]
             n += 1
+    if not n and arm.startswith(("fix@", "allkept")) and fallback:
+        # fixed tiers of the inherited 32K+ cells come from Gate 2D Phase 1 (same frozen path; fix@95 parity checked)
+        from experiments.gate2e_analysis import G2D, G2D_SUB
+        sub = G2D_SUB.get((model, cohort))
+        if sub and (G2D / sub / arm_dir(arm) / "records.jsonl").exists():
+            r = rates_of(model, sub.split("_", 1)[1], arm, [G2D.parent / G2D.name], min_tokens, fallback=False,
+                         _sub=sub)
+            return dict(r, source=f"gate2d_phase1:{sub}/{arm_dir(arm)}")
     if not n:
         raise FileNotFoundError(f"no records for {model} {cohort} {arm}")
     return dict(f=refresh / layer_calls, calls_per_canvas=N / C, N_req=N / n, requests=n,
