@@ -67,8 +67,14 @@ def load_gate2d(model, cohort):
     return out
 
 
-def merged(roots=None):
-    """Gate 2E records (Stage 1 + 2) with Gate 2D fixed tiers filling missing (model, cohort, arm) cells."""
+JOIN_MIN = 0.9
+
+
+def merged(roots=None, join_min=JOIN_MIN):
+    """Gate 2E records (Stage 1 + 2) with Gate 2D fixed tiers filling missing (model, cohort, arm) cells -- only where
+    the Gate 2E ``fix@95`` re-run reproduces Gate 2D's outputs on at least ``join_min`` of the common items, so every
+    joined tier is a same-trajectory paired reference. DG (vLLM PIECEWISE) does not reproduce across runs (0/15 GW-45K,
+    1/24 LongBench-v2), so its Gate 2D tiers are left out of the paired tables."""
     roots = roots or c.RUN_ROOTS
     data = defaultdict(lambda: defaultdict(dict))
     rerun = defaultdict(lambda: [0, 0])                          # same arm + item in two attempts: identical?
@@ -89,10 +95,15 @@ def merged(roots=None):
         mine, theirs = data[key].get("fix@95", {}), g.get("fix@95", {})
         common = sorted(set(mine) & set(theirs))
         same = sum(mine[i].get("output_sha256") == theirs[i].get("output_sha256") for i in common)
-        parity[f"{key[0]}_{key[1]}"] = dict(common=len(common), identical=same)
+        joined = bool(common) and same >= join_min * len(common)
+        parity[f"{key[0]}_{key[1]}"] = dict(common=len(common), identical=same, gate2d_tiers_joined=joined,
+                                            arms_left_out=[] if joined else sorted(a for a in g if a not in data[key]))
+        if not joined:
+            continue
         for arm, recs in g.items():
             if arm not in data[key]:
-                data[key][arm] = {i: r for i, r in recs.items() if i in mine or not mine}
+                data[key][arm] = {i: r for i, r in recs.items() if i in mine}
+    data = defaultdict(lambda: defaultdict(dict), {k: v for k, v in data.items() if v})
     return data, parity
 
 

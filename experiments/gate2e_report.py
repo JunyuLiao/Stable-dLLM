@@ -104,7 +104,11 @@ def build():
     receipt = dict(gate="2E", decision="D-083", utc=c.utc(), **c.git_identity(), protocol=c.rel(c.PROTOCOL),
                    addenda=adds, runs=[c.rel(r) for r in runs] + [c.rel(c.STAGE3), c.rel(c.STUDY / "stage3_maps/attempt001")],
                    aborted_runs=["stage1/attempt001 (dynamic-arm budget-mapping bug, 15 SDAR RULER-8K items; "
-                                 "ABORTED.md; fixed tiers valid, unused)"],
+                                 "ABORTED.md; fixed tiers valid, unused)",
+                                 "stage2/attempt001 (stopped: degenerate c3 profile arms; STOPPED.md; records valid, "
+                                 "pooled, re-run determinism checked)"],
+                   gate2d_join_rule=f"Gate 2D fixed tiers joined only where the Gate 2E fix@95 re-run reproduces "
+                                    f"Gate 2D on >= {an.JOIN_MIN:.0%} of common items",
                    parity_vs_gate2d=tabs["parity"], tables=tabs, stage3_rows=len(s3),
                    gpu=None if rel is None else dict(lease_hours=rel.get("lease_hours_at_release"),
                                                      verified=rel.get("verified"),
