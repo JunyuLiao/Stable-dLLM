@@ -580,8 +580,60 @@ def write_tables(final=None, roots=None):
     scopes.update({m: [k for k in base if k[0] == m] for m in sorted({k[0] for k in base})})
     par = [dict(r, scope=name) for name, cl in scopes.items() if cl for r in mixed_pareto(data, sig, cells=cl)]
     c.write_csv(final / "stage2_mixed_pareto.csv", par)
+    c.write_csv(final / "stage2_pooled_contrasts.csv", pooled_contrasts(data))
     return dict(parity=parity, cells=len(cells), fidelity=len(fid), profile=len(prof), signals=len(sig),
                 pareto=len(par))
+
+
+CONTRASTS = (("hmmx@97:c2", "fix@97"), ("hmmx@97:c2:prof", "fix@97"), ("hmmx@97:c3:prof", "fix@97"),
+             ("hmmx@97:c2:prof", "fix@95"), ("hmmx@97:c2", "fix@95"), ("hmmx@95:c2", "fix@95"),
+             ("hmmx@95:c2:call1", "fix@95"), ("hmmx@95:c2:prof", "fix@95"), ("hmmx@95:c3:prof", "fix@95"),
+             ("hmmx@97:c3:prof", "hmmx@97:c2:prof"), ("hmmx@95:c3:prof", "hmmx@95:c2:prof"),
+             ("hmmx@97:c2:prof", "hmmx@97:c2"), ("hmmx@95:c2:prof", "hmmx@95:c2"),
+             ("hmmx@97:c2:call1", "fix@97"), ("hmmx@95:c2:prof", "hmmx@95:c2:call1"),
+             ("auto:r2:mmx:c2", "fix@95"), ("auto:r2:uni:call1", "fix@95"), ("auto:r2:mmx:c2:call1", "fix@95"),
+             ("fix@97", "fix@95"), ("fix@95", "allkept_fa4"), ("fix@97", "allkept_fa4"))
+
+
+def pooled_contrasts(data, contrasts=CONTRASTS, draws=4000, seed=20261220, scopes=None):
+    """Paired item-level contrast ``arm - ref`` (score points) pooled over cells with equal cell weight; CI by
+    cell-stratified item bootstrap; plus the work ratio sum EffKV/canvas(arm) / sum EffKV/canvas(ref) (with and
+    without the probe charge) and the per-cell deltas."""
+    import random
+    out = []
+    for arm, ref in contrasts:
+        cells = {k: v for k, v in data.items() if arm in v and ref in v}
+        groups = {"all": list(cells)}
+        groups.update({m: [k for k in cells if k[0] == m] for m in sorted({k[0] for k in cells})})
+        for scope, keys in groups.items():
+            items = {}
+            for k in keys:
+                a, b = data[k][arm], data[k][ref]
+                common = sorted(set(a) & set(b))
+                if common:
+                    items[k] = [(score(a[i]) - score(b[i]), ekc(a[i]), ekc_noprobe(a[i]), ekc(b[i])) for i in common]
+            if not items:
+                continue
+
+            def stat(sm):
+                return statistics.mean(statistics.mean(x[0] for x in v) for v in sm.values())
+            rng = random.Random(seed)
+            est = stat(items)
+            boots = sorted(stat({k: [rng.choice(v) for _ in v] for k, v in items.items()}) for _ in range(draws))
+            wr = [sum(x[1] for x in v if x[1] is not None) / max(1e-12, sum(x[3] for x in v if x[3] is not None))
+                  for v in items.values()]
+            wn = [sum(x[2] for x in v if x[2] is not None) / max(1e-12, sum(x[3] for x in v if x[3] is not None))
+                  for v in items.values()]
+            out.append(dict(arm=arm, ref=ref, scope=scope, cells=len(items), items=sum(len(v) for v in items.values()),
+                            delta=est, ci_lo=boots[int(0.025 * draws)], ci_hi=boots[int(0.975 * draws) - 1],
+                            cells_positive=sum(statistics.mean(x[0] for x in v) > 0 for v in items.values()),
+                            cells_negative=sum(statistics.mean(x[0] for x in v) < 0 for v in items.values()),
+                            wins=sum(x[0] > 0 for v in items.values() for x in v),
+                            losses=sum(x[0] < 0 for v in items.values() for x in v),
+                            work_ratio=statistics.mean(wr), work_ratio_noprobe=statistics.mean(wn),
+                            per_cell=json.dumps({f"{k[0]}_{k[1]}": round(statistics.mean(x[0] for x in v), 2)
+                                                 for k, v in sorted(items.items())})))
+    return out
 
 
 def write_stage1(final=None):
