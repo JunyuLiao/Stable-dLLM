@@ -187,9 +187,22 @@ def cmd_probe(args):
     c.write_csv(out / "probe_timing.csv", rows)
 
 
+def alias_arms(ee):
+    """Suite policy ``"<maps arm>><rates arm>"``: time the recorded Call-1 keep maps of ``<maps arm>`` (Gate 2E) with
+    the refresh fraction / calls per canvas / calls per request measured for ``<rates arm>`` (a budget-neutral variant
+    whose per-refresh total equals the maps arm's)."""
+    orig_ad, orig_rates = ee.arm_dir, ee.rates_of
+    ee.arm_dir = lambda name: orig_ad(name.split(">")[0])
+
+    def rates_of(model, cohort, arm, roots, min_tokens=0, fallback=True, _sub=None):
+        return orig_rates(model, cohort, arm.split(">")[-1], roots, min_tokens, fallback, _sub)
+    ee.rates_of = rates_of
+
+
 def cmd_suite(args):
     from experiments import gate2e_e2e as ee          # import first: its MAPS constant points at Gate 2E's maps
     c.rebind_gate2e()
+    alias_arms(ee)
     ee.cmd_suite(args)
 
 

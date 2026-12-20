@@ -200,3 +200,70 @@ def test_sealed_guard():
     with pytest.raises(SystemExit):
         c.sealed_guard("ruler32k_unseen")
     assert c.sealed_guard("sdar_ruler16k_dev")
+
+
+# ------------------------------------------------------------------------------------------------ analysis helpers
+def test_auroc_ties_and_extremes():
+    from experiments import gate2f_analysis as an
+    assert an.auroc([1, 2, 3, 4], [0, 0, 1, 1]) == 1.0
+    assert an.auroc([4, 3, 2, 1], [0, 0, 1, 1]) == 0.0
+    assert an.auroc([1, 1, 1, 1], [0, 1, 0, 1]) == 0.5
+    assert an.auroc([1, 2], [1, 1]) is None
+
+
+def test_auroc_matches_bruteforce():
+    import random as rnd
+    from experiments import gate2f_analysis as an
+    r = rnd.Random(3)
+    s = [r.choice([0.1, 0.2, 0.3, 0.5]) for _ in range(40)]
+    y = [r.random() < 0.4 for _ in range(40)]
+    pos = [a for a, b in zip(s, y) if b]
+    neg = [a for a, b in zip(s, y) if not b]
+    bf = sum((p > n) + 0.5 * (p == n) for p in pos for n in neg) / (len(pos) * len(neg))
+    assert abs(an.auroc(s, y) - bf) < 1e-12
+
+
+def test_decision_margin_modes():
+    from experiments import gate2f_analysis as an
+    conf = [0.95, 0.91, 0.5, 0.2]
+    masked = [True, True, True, True]
+    tr = [True, True, False, False]                       # threshold mode
+    assert abs(an.decision_margin(conf, masked, tr, 0.9) - 0.01) < 1e-12
+    conf2 = [0.6, 0.55, 0.3, 0.2]
+    tr2 = [True, False, False, False]                     # forced top-1: gap between 1st and 2nd matters
+    assert abs(an.decision_margin(conf2, masked, tr2, 0.9) - 0.05) < 1e-12
+
+
+def test_censored_labels(tmp_path, monkeypatch):
+    from experiments import gate2f_analysis as an
+    steps_a = [dict(c=1, t=1, in_hash="a"), dict(c=1, t=2, in_hash="b"), dict(c=1, t=3, in_hash="x")]
+    steps_b = [dict(c=1, t=1, in_hash="a"), dict(c=1, t=2, in_hash="b"), dict(c=1, t=3, in_hash="y")]
+    shards = {"fix@95": dict(steps=steps_a), "allkept_fa4": dict(steps=steps_b)}
+    monkeypatch.setattr(an, "load_shard", lambda run, sub, arm, idx: shards[arm])
+    data = {("llada", "ruler8k"): {"fix@95": {0: {}}, "allkept_fa4": {0: {}}}}
+    monkeypatch.setattr(an, "CELLS", {"llada": ("ruler8k",)})
+    out = an.censored_steps("llada", data, "run")
+    assert [s["y"] for s in out] == [False, True]          # decision at step 2 changed the next state
+    shards["fix@95"] = dict(steps=steps_b)                  # identical trajectories: no positive label
+    out = an.censored_steps("llada", data, "run")
+    assert [s["y"] for s in out] == [False, False, False]
+
+
+def test_strat_boot_point():
+    import numpy as np
+    from experiments import gate2f_analysis as an
+    b = an.strat_boot([np.array([1.0, 1.0]), np.array([-2.0, 0.0, 4.0])])
+    assert abs(b["delta"] - 0.8) < 1e-12 and b["ci_lo"] <= b["delta"] <= b["ci_hi"]
+
+
+def test_suite_alias():
+    import types
+    from experiments import gate2f_e2e as fe
+    calls = []
+    ee = types.SimpleNamespace(arm_dir=lambda n: n.replace("@", "at"),
+                               rates_of=lambda m, co, arm, roots, mt=0, fb=True, sub=None: calls.append(arm) or {})
+    fe.alias_arms(ee)
+    assert ee.arm_dir("hmmx@97:c2>hmmx@97:c2:live") == "hmmxat97:c2"
+    ee.rates_of("sdar", "ruler8k", "hmmx@97:c2>hmmx@97:c2:live", [])
+    ee.rates_of("sdar", "ruler8k", "fix@95", [])
+    assert calls == ["hmmx@97:c2:live", "fix@95"]

@@ -15,6 +15,7 @@ Public ``<out>/<model>_<cohort>/<arm_dir>/records.jsonl`` + ``parity.jsonl``; pr
 from __future__ import annotations
 
 import argparse
+import gc
 import json
 import os
 from pathlib import Path
@@ -33,6 +34,11 @@ from experiments import gate1_13_kernels as k13  # noqa: E402,F401
 from experiments import gate1_13_policy as p13  # noqa: E402,F401
 from experiments import gate3_kernels as k3  # noqa: E402,F401
 from experiments import gate2f_common as c  # noqa: E402
+from experiments import gate2f_control as fc  # noqa: E402,F401  (pre-import: harness swaps packages)
+from experiments import gate2f_policy as fp  # noqa: E402,F401
+from experiments import gate2f_fused as fz  # noqa: E402,F401
+from experiments import gate2e_policy as gp  # noqa: E402,F401
+from experiments import gate2d_runner as r2d_  # noqa: E402,F401
 
 STATE = {}
 PARITY_ARMS = ("hmmx@97:c2", "hmmx@95:c2", "hmmx@97:c1.5")
@@ -207,6 +213,7 @@ def cmd_run(args):
                         c.write_private(shard_root / arm_dir(a) / f"item_{idx:03d}.json", shard)
                         c.append_public(out / sub / arm_dir(a) / "records.jsonl", rec)
                         line[a] = (round(rec["score"], 1), rec["N"], rec["C"], round(rec["effkv_per_call"] or 0, 4))
+                        gc.collect()
                         torch.cuda.empty_cache()
                     log(f"{sub} #{idx} {row.get('stratum')} P={len(row['ids'])} prefill={prefill_s:.1f}s "
                         f"lamdiff={par['lam_max_abs_diff']:.2e} same97={par['hmmx@97:c2|same_alloc']} "

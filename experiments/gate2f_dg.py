@@ -68,6 +68,7 @@ def cmd_run(args):
     assert c.read(c.PROTOCOL).get("status") == "frozen", "Gate 2F runs require the frozen protocol"
     c.checkpoint()
     c.rebind_gate2e()
+    from experiments import gate2f_control, gate2f_policy  # noqa: F401  (pre-import before the runtime build)
     from experiments import gate2e_dg as e2dg
     from experiments import gate2d_dg as d2
     ns, r = e2dg.bind()

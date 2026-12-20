@@ -32,6 +32,7 @@ prompts / gold / ids / text). Private (0700): ``private/shards/<run key>/...`` (
 from __future__ import annotations
 
 import argparse
+import gc
 import json
 import math
 import os
@@ -462,6 +463,8 @@ def build_arm(h, name):
     if name.startswith("pert@"):
         eps, seed = name[5:].split(":s")
         return Pert(control_route(h, "allkept_fa4"), float(eps), int(seed)), (), dict()
+    if name.startswith("fix@") and "+" not in name:
+        return fixed_route(h, int(name[4:]) / 100), (), dict()
     if name == "fix@95+sh":
         inst = Instrument(fixed_route(h, 0.95, capture=True))
         dense = control_route(h, "allkept_fa4")
@@ -573,12 +576,16 @@ def cmd_run(args):
                         pub = c1t1_public(row, aud)
                         c.append_public(out / sub / "c1t1.jsonl", pub)
                         line["c1t1_err95"] = round(pub.get("fix@95|err_med", 0), 4)
+                        del aud
+                        gc.collect()
+                        torch.cuda.empty_cache()
                     for a in pending:
                         pub, shard = run_arm(h, row, a, prefill_s)
                         pub["lease_hours"] = lease_h()
                         c.write_private(shard_root / arm_dir(a) / f"item_{idx:03d}.json", shard)
                         c.append_public(out / sub / arm_dir(a) / "records.jsonl", pub)
                         line[a] = (round(pub["score"], 1), pub["N"], pub["C"], pub.get("div_canvas"), pub.get("div_call"))
+                        gc.collect()
                         torch.cuda.empty_cache()
                     log(f"{sub} #{idx} {row.get('stratum')} P={len(row['ids'])} prefill={prefill_s:.1f}s "
                         f"arms={time.perf_counter() - t_item:.1f}s lease={lease_h()} " + json.dumps(line))

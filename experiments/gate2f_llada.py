@@ -22,6 +22,7 @@ tokens, text and per-step arrays.
 from __future__ import annotations
 
 import argparse
+import gc
 import json
 import os
 from pathlib import Path
@@ -42,6 +43,11 @@ from experiments import gate1_13_kernels as k13  # noqa: E402,F401
 from experiments import gate1_13_policy as p13  # noqa: E402,F401
 from experiments import gate3_kernels as k3  # noqa: E402,F401
 from experiments import gate2f_common as c  # noqa: E402
+from experiments import gate2f_control as fc  # noqa: E402,F401  (pre-import: harness swaps packages)
+from experiments import gate2f_policy as fp  # noqa: E402,F401
+from experiments import gate2f_fused as fz  # noqa: E402,F401
+from experiments import gate2e_policy as gp  # noqa: E402,F401
+from experiments import gate2d_runner as r2d_  # noqa: E402,F401
 
 STATE = {}
 LAYERS = 20
@@ -138,9 +144,11 @@ class Inst:
         T = (L + 63) // 64
         p = F.pad(p, (0, T * 64 - L)).view(H, R, T, 64).sum(-1)
         m0 = self.rt.block_start // 64
-        kp = keep.reshape(H, -1)[:, :T].bool()
-        miss = (p[:, :, :m0] * (~kp[:, :m0])[:, None, :]).sum(-1)
         cap = (getattr(self.route.policy, "capture", None) or {}).get(layer)
+        kp = (cap["keep"] if cap else keep).reshape((cap["keep"] if cap else keep).shape[0], -1)[:, :T].bool()
+        if kp.shape[0] != H:
+            kp = kp.repeat_interleave(H // kp.shape[0], 0)
+        miss = (p[:, :, :m0] * (~kp[:, :m0])[:, None, :]).sum(-1)
         est = [cap["est_max"].float(), cap["est_mean"].float()] if cap else [miss.new_tensor(float("nan"))] * 2
         self.rows[layer] = torch.stack([err.amax(), err.mean(), miss.amax(), miss.mean(), est[0], est[1],
                                         err.argmax().float(), miss.amax(1).argmax().float()])
@@ -292,6 +300,7 @@ def cmd_run(args):
                         c.write_private(shard_root / arm_dir(a) / f"item_{idx:03d}.json", shard)
                         c.append_public(out / sub / arm_dir(a) / "records.jsonl", pub)
                         line[a] = (round(pub["score"], 1), pub["N"], pub["C"]) if "score" in pub else pub["steps"]
+                        gc.collect()
                         torch.cuda.empty_cache()
                     STATE["ref"] = None
                     log(f"{sub} #{idx} {row.get('stratum')} P={len(row['ids'])} prefill={prefill_s:.1f}s "
