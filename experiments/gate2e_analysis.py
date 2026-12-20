@@ -597,6 +597,10 @@ CONTRASTS = (("hmmx@97:c2", "fix@97"), ("hmmx@97:c2:prof", "fix@97"), ("hmmx@97:
              ("hmmx@97:c3:prof", "hmmx@97:c2:prof"), ("hmmx@95:c3:prof", "hmmx@95:c2:prof"),
              ("hmmx@97:c2:prof", "hmmx@97:c2"), ("hmmx@95:c2:prof", "hmmx@95:c2"),
              ("hmmx@97:c2:call1", "fix@97"), ("hmmx@95:c2:prof", "hmmx@95:c2:call1"),
+             ("hmmx@97:c2:shuf", "hmmx@97:c2"), ("hmmx@97:c2:shuf", "fix@97"),
+             ("hmmx@95:c2:shuf", "hmmx@95:c2"), ("hmmx@95:c2:shuf", "fix@95"),
+             ("hmmx@97:c2:call1", "hmmx@97:c2"), ("hmmx@95:c2:call1", "hmmx@95:c2"),
+             ("hmmx@97:c3", "hmmx@97:c2"), ("hmmx@97:c3", "fix@97"),
              ("auto:r2:mmx:c2", "fix@95"), ("auto:r2:uni:call1", "fix@95"), ("auto:r2:mmx:c2:call1", "fix@95"),
              ("fix@97", "fix@95"), ("fix@95", "allkept_fa4"), ("fix@97", "allkept_fa4"))
 

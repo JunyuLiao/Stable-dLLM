@@ -23,6 +23,8 @@ request while the context grows.
 from __future__ import annotations
 
 import math
+import random
+import zlib
 
 from experiments import gate2d_control as g2d
 from experiments import gate2e_spectrum as sp
@@ -119,11 +121,23 @@ def rule_target(rule, spec):
     return float(spec[key])
 
 
+def shuffle_split(alloc, lo, hi):
+    """Placebo for the minimax targeting: the solved per-layer budgets dealt to the layers in a random order (seeded by
+    the split itself, so a re-run is identical). Keeps the total and the spread of budgets; only which layer gets which
+    budget changes. Per-layer bounds are re-applied (all layers of one request share a geometry, so they normally
+    bind nowhere); a clamp can only lower the total."""
+    layers = sorted(alloc)
+    vals = [alloc[l] for l in layers]
+    random.Random(zlib.crc32(repr(sorted(alloc.items())).encode())).shuffle(vals)
+    return {l: int(min(max(v, math.ceil(lo[l] - 1e-9)), math.floor(hi[l] + 1e-9))) for l, v in zip(layers, vals)}
+
+
 class HMMX(g2d.Controller):
     family = "hmmx"
+    shuffle = False
 
-    def __init__(self, level=0.95, c_layer=2.0, act="probe", name=None, model=None):
-        self.level, self.c_layer, self.act, self.model = level, float(c_layer), act, model
+    def __init__(self, level=0.95, c_layer=2.0, act="probe", name=None, model=None, shuffle=False):
+        self.level, self.c_layer, self.act, self.model, self.shuffle = level, float(c_layer), act, model, bool(shuffle)
         super().__init__(tier=level, name=name or f"hmmx@{int(round(level * 100))}:c{c_layer:g}:{act}")
 
     # ---------------------------------------------------------------- lifecycle
@@ -176,6 +190,12 @@ class HMMX(g2d.Controller):
         curves = {l: (s["curve_b"], s["curve_lam"]) for l, s in specs.items()}
         lo, hi, total = self.bounds(specs)
         alloc, lam_max, spent = sp.solve_minimax(curves, total, lo, hi)
+        if self.shuffle:
+            solved = lam_max
+            alloc = shuffle_split(alloc, lo, hi)
+            lam_max = max(sp.lam_of(curves[l], alloc[l]) for l in curves)
+            self._finish(specs, curves, alloc, lam_max, sum(alloc.values()), total, lam_solved=solved, shuffled=True)
+            return
         self._finish(specs, curves, alloc, lam_max, spent, total)
 
     def mapped(self, tiles, m0):
@@ -230,7 +250,7 @@ class HMMX(g2d.Controller):
         return out
 
     def describe(self):
-        return dict(super().describe(), level=self.level, c_layer=self.c_layer, act=self.act)
+        return dict(super().describe(), level=self.level, c_layer=self.c_layer, act=self.act, shuffle=self.shuffle)
 
 
 class Auto(HMMX):
@@ -324,8 +344,8 @@ class Logged(g2d.Controller):
 def build(name, model, layers):
     """Gate 2E grammar on top of Gate 2D's (``fix@<s>`` -> ``Logged``):
 
-    * ``hmmx@<level>[:c<c>][:call1|:probe|:prof]``  (default ``c2``, probe activation; ``prof`` = Call-1 active
-      per-model layer profile from ``PROFILES``)
+    * ``hmmx@<level>[:c<c>][:call1|:probe|:prof][:shuf]``  (default ``c2``, probe activation; ``prof`` = Call-1
+      active per-model layer profile from ``PROFILES``; ``shuf`` = placebo: the solved budgets dealt to random layers)
     * ``auto:<rule>[:mmx|:flat|:uni][:c<c>][:call1]`` with ``rule`` in ``r2 | r2u | sh | k90 | k80 | knee | lknee | lam=<x>``
     """
     if name.startswith("fix@") and ":" not in name:
@@ -338,8 +358,12 @@ def build(name, model, layers):
                 kw["c_layer"] = float(p[1:])
             elif p in ("call1", "probe", "prof"):
                 kw["act"] = p
+            elif p == "shuf":
+                kw["shuffle"] = True
             else:
                 raise KeyError(name)
+        if kw.get("shuffle") and kw.get("act") == "prof":
+            raise KeyError(f"{name}: shuf needs a solved split (probe or call1)")
         return HMMX(name=name, model=model, **kw)
     if name.startswith("auto:"):
         parts = name.split(":")[1:]

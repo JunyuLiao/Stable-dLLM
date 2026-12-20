@@ -358,3 +358,28 @@ def test_stage3_policies_and_second_event(tmp_path):
     first = e.events_of(tmp_path / "leaf", 3)
     second = e.events_of(tmp_path / "leaf", 3, second=True)
     assert all(m.all() for m in first["000"]["maps"]) and not any(m.any() for m in second["000"]["maps"])
+
+
+def test_shuffle_placebo_same_budgets_other_layers():
+    tiles, m0 = 257, 256
+    specs = _probe_specs(L=8, m0=m0, tiles=tiles, seed=3)
+    solved = ctl.build("hmmx@97:c2", "sdar", range(8))
+    shuf = ctl.build("hmmx@97:c2:shuf", "sdar", range(8))
+    for c in (solved, shuf):
+        c.set_probe(specs)
+        c.reset_request()
+    a, b = solved.alloc0, shuf.alloc0
+    assert sorted(a.values()) == sorted(b.values())             # same budgets, same total
+    assert a != b                                               # dealt to other layers
+    assert shuf.solve_info["shuffled"] and shuf.solve_info["lam_solved"] == solved.solve_info["lam_max"]
+    assert shuf.solve_info["lam_max"] >= solved.solve_info["lam_max"] - 1e-12
+    bn = sp.prefix_budget(tiles, 1, 0.97)
+    live = [shuf.choose(l, tiles, m0, None)[1] for l in range(8)]
+    assert sum(live) <= 8 * bn
+    again = ctl.build("hmmx@97:c2:shuf", "sdar", range(8))     # deterministic re-run
+    again.set_probe(specs)
+    again.reset_request()
+    assert again.alloc0 == b
+    assert ctl.build("hmmx@95:c2:call1:shuf", "sdar", range(8)).shuffle
+    with pytest.raises(KeyError):
+        ctl.build("hmmx@95:c2:prof:shuf", "sdar", range(8))
