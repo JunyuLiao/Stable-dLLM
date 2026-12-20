@@ -383,3 +383,12 @@ def test_shuffle_placebo_same_budgets_other_layers():
     assert ctl.build("hmmx@95:c2:call1:shuf", "sdar", range(8)).shuffle
     with pytest.raises(KeyError):
         ctl.build("hmmx@95:c2:prof:shuf", "sdar", range(8))
+
+
+def test_stage3_overhead_charged_by_activation():
+    from experiments import gate2e_report as rep
+    o = dict(probe_full_ms=100.0, probe_discovery_ms=2.0, solve_ms=0.5)
+    assert rep.activation("hmmx@97:c2") == "probe" and rep.policy_overhead_ms("hmmx@97:c2", o) == 100.5
+    assert rep.activation("auto:r2:uni:call1") == "call1" and rep.policy_overhead_ms("auto:r2:uni:call1", o) == 98.5
+    assert rep.policy_overhead_ms("hmmx@97:c2:prof", o) == 0.0
+    assert rep.policy_overhead_ms("fix@95", o) == 0.0 and rep.activation("dense") == "none"

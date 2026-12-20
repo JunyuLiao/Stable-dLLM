@@ -35,6 +35,27 @@ def _csv(path):
         return list(csv.DictReader(f))
 
 
+def activation(policy):
+    """How a Stage 3 policy obtains its split: probe (prefill probe + solve before Call 1), call1 (Call-1 curves +
+    solve), prof (static per-model profile, nothing per request) or none (fixed tier / control)."""
+    p = policy or ""
+    if not (p.startswith("hmmx@") or p.startswith("auto:")):
+        return "none"
+    return "call1" if ":call1" in p else "prof" if ":prof" in p else "probe"
+
+
+def policy_overhead_ms(policy, o):
+    """Per-request controller overhead charged to W: probe = full probe + solve; call1 = the curve computation on the
+    Call-1 discovery scores (full probe minus its discovery pass) + solve; prof / none = 0."""
+    act = activation(policy)
+    full, disc, solve = (o.get(k) for k in ("probe_full_ms", "probe_discovery_ms", "solve_ms"))
+    if act == "probe" and full is not None:
+        return full + (solve or 0.0)
+    if act == "call1" and full is not None:
+        return max(full - (disc or 0.0), 0.0) + (solve or 0.0)
+    return 0.0
+
+
 def stage3_rows():
     """One table: SDAR / LLaDA serving rows (+ per-request probe / solve overhead of the config) and DG module rows."""
     out = []
@@ -46,9 +67,15 @@ def stage3_rows():
         for r in _csv(d / f"{model}_e2e_serving.csv"):
             row = {k: r.get(k) for k in S3_KEEP}
             o = ovh.get(r["config"], {})
+            ovh_ms = policy_overhead_ms(row.get("policy"), o)
+            w = float(row["W_req_own_s"]) if row.get("W_req_own_s") not in (None, "") else None
+            b = int(float(row.get("batch") or 1))
             row.update(level="decode_step_cuda_graph", clock_mhz=(suite.get("clock") or {}).get("mhz"),
+                       activation=activation(row.get("policy")),
                        probe_full_ms_per_req=o.get("probe_full_ms"), probe_discovery_ms_per_req=o.get("probe_discovery_ms"),
-                       solve_ms_per_req=o.get("solve_ms"))
+                       solve_ms_per_req=o.get("solve_ms"), overhead_ms_per_req=round(ovh_ms, 3),
+                       # conservative: the B requests of a batch run their probes / solves one after another
+                       W_req_own_plus_overhead_s=None if w is None else w + b * ovh_ms / 1e3)
             out.append(row)
     dg = c.STAGE3 / "dg"
     clk = (c.read(dg / "dg_module.json").get("clock") or {}).get("mhz") if (dg / "dg_module.json").exists() else None
