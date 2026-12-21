@@ -1,0 +1,57 @@
+{
+ "branch": "multi-models",
+ "cohorts": {
+  "humaneval": 26,
+  "lbv1": 42
+ },
+ "dg_unit_order": "head_major",
+ "dg_unit_order_corr": [
+  0.9965,
+  0.9986,
+  0.9992,
+  0.9989,
+  0.9987,
+  0.9978,
+  0.9994,
+  0.9986,
+  0.9985,
+  0.9998
+ ],
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "fa4_binding": {
+  "FA4_LOCAL_FIX": "1",
+  "FIX_51994": "1"
+ },
+ "finished_utc": "2026-12-21T00:37:55.202782+00:00",
+ "gate": "2G",
+ "gate_cumulative": {
+  "capture": 31,
+  "cute": 14,
+  "triton": 54
+ },
+ "git_commit": "1610f1e0f91c6b8935700b2cde71c64d8dd2eb51",
+ "lease_hours": 0.1222,
+ "mode": "PIECEWISE",
+ "model": "dg",
+ "observation": "first refresh of each GLOBAL layer (canvas 1, call 1), fix@95 path; one canvas",
+ "out": "results/gate2g_budget_selection_20261221/smoke/capture",
+ "read_only": {
+  "changed": {},
+  "paths_checked": 20,
+  "unchanged": true
+ },
+ "stage": "capture",
+ "status": "complete",
+ "utc": "2026-12-21T00:34:48.893816+00:00",
+ "wo_layers": 0
+}

@@ -5774,3 +5774,23 @@ Sources: `results/gate2s1_paper_sota_e2e_20261215/final_report/attempt001/` (`go
 - Engineering result: the fused H-MMX probe is exactly equivalent to Gate 2E's and 6–20x faster (5–23 ms per
   request), but still above 5 ms in all but one case.
 - Sources: `results/gate2f_dynamic_sparsity_closeout_20261220/final_report/attempt001/summary.md`.
+
+## 2026-12-21 — Close Gate 2G (benchmark-free budget selection, D-087): no Stage 1 survivor; close dynamic sparsity permanently, pivot to Path A
+
+- Close the dynamic-sparsity line permanently (1.01 GPU-h, exposed dev cohorts only). No benchmark-free rule passed
+  its frozen Stage 1 falsifier, so Stage 2 was not run and none can beat `dense_crossover + fix@95` and a fixed
+  2,048-token count across SDAR, LLaDA and DG.
+  - D1 (hardware-only fullest plan within `1 + delta`): DG fails on timing; SDAR / LLaDA fail on accuracy because
+    dense at 8K scores below fix@95 on these items.
+  - D2 (union-demand upgrades): no better than random (pooled −0.45 [−1.76, +0.90]).
+  - D3 (L2 tolerance): real signal beyond dropped mass on all three models, but no single tolerance aligns
+    HumanEval to 128K (DG reads 7x fix@95's KV at the best tolerance).
+  - Excess-Signal Top-p: wrong-sign signal on SDAR; alignment fails.
+- Keep `fix@95` (geo@95, r = 4 cross-step reuse inherited from Yuhan) as the frozen sparse default.
+- Correctness disclosure: the `lam_at` capped-minimax curve used in Gates 2D–2F omitted the cap term. The corrected
+  curve is verified by exhaustive unit tests and matches the realized greedy residual on every captured spectrum;
+  it changes the H-MMX split in 95–100% of SDAR / LLaDA long-context requests.
+- Negative results to keep: on exposed cells, extra attention budget does not reliably buy accuracy (native dense
+  below fix@95 on SDAR RULER-8K, LLaDA RULER-8K/16K and LLaDA LongBench-v1); cross-row disagreement does not
+  identify items that gain from more budget; a single error tolerance does not transfer across models.
+- Sources: `results/gate2g_budget_selection_20261221/final_report/attempt001/summary.md`.

@@ -1,0 +1,47 @@
+{
+ "branch": "multi-models",
+ "cohorts": {
+  "humaneval": 26,
+  "ruler8k": 26
+ },
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "2G",
+ "gate3": {
+  "fast_lse_adoption": "results/gate3_final_e2e_serving_20261212/final_report/attempt001/gate3_fast_lse_adoption.json",
+  "fast_lse_rows": 5,
+  "gate113_adoption": "results/gate1_13_principled_alloc_fast_lse_20261208/stage1_kernels/attempt001/fast_lse_adoption.json",
+  "selector_adoption": "results/gate3_final_e2e_serving_20261212/stage1_kernels/attempt001/selector_adoption.json",
+  "selector_geometries": 13
+ },
+ "git_commit": "1610f1e0f91c6b8935700b2cde71c64d8dd2eb51",
+ "model": "sdar",
+ "observation": "canvas 1 call 1, fix@95 path",
+ "out": "results/gate2g_budget_selection_20261221/smoke/capture",
+ "read_only": {
+  "changed": {},
+  "paths_checked": 20,
+  "unchanged": true
+ },
+ "rmsnorm_pin": {
+  "active": true,
+  "configs": {},
+  "description": "Stage 0B fix: the publisher's flash_attn Triton RMSNorm (_layer_norm_fwd_1pass_kernel; input / post-attention / q / k norms) is @triton.autotune'd over num_warps {1,2,4,8,16,32} by per-process timing, so different processes pick different reduction trees (the observed cross-session prefill-K divergence). Gate 1.16 prunes the autotuner to the legacy flash-attn heuristic num_warps = min(max(next_pow2(N) // 256, 1), 8) (N = 4096 -> 8, N = 128 -> 1): one config per key, deterministic across processes. Every Gate 1.16 SDAR arm (Primal, Dual, EM, all-kept, dense) runs under it.",
+  "kernel": "flash_attn.ops.triton.layer_norm._layer_norm_fwd_1pass_kernel",
+  "n128": 1,
+  "n4096": 8,
+  "rule": "num_warps = min(max(next_pow2(N) // 256, 1), 8)"
+ },
+ "stage": "capture",
+ "utc": "2026-12-21T00:32:45.774172+00:00",
+ "wo_layers": 36
+}

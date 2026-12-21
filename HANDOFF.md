@@ -1,3 +1,44 @@
+## 2026-12-21 — Gate 2G closed: benchmark-free budget selection (D-087) fails Stage 1; dynamic sparsity closed, pivot to Path A
+
+Commits on `multi-models`, all local and not pushed:
+- Supervisor docs (D-086 Gate 2F closeout, D-087 dispatch, advisor report): `1610f1e0f`.
+- Runners, analysis, tests, frozen protocol, final report and this entry: the commit that adds this entry.
+
+Run facts:
+- One H100 MPS lease, 2026-12-21T00:30Z to 01:31Z, 1.01 GPU-h (target 6–8, hard cap 9.0). The rest went unused
+  because no rule survived Stage 1 and the dispatch requires immediate release. Release verified (Default, 0 MiB,
+  0%, 0 apps, 0 ECC); all 4 timing blocks were locked at 1755 MHz and reset.
+- Exposed dev cohorts only (SDAR / LLaDA RULER 8K/16K/32K, LongBench-v1, HumanEval dev slice of 26; LLaDA
+  LongBench-v2; DG LongBench-v1/v2, GraphWalks-45K, HumanEval). Sealed inventory and unseen splits never opened.
+- 17 CPU unit tests pass. Privacy scan: 0 findings. Frozen kernels, prior `results/gate2*` and `Global_Supervisor/`
+  unchanged after the Stage 0A commit.
+- Matched Canvas-1 Call-1 capture on the fix@95 path for 423 items; the capture's selector matched the live fix@95
+  keep map on every item and layer.
+
+Conclusion (frozen falsifiers, `protocol/gate2g_protocol.json`):
+- **D1 (fullest plan within `1 + delta` of the fastest, exact three-vertex worst case): rejected.** DG fails on
+  timing (dense at 8K needs `delta` ≥ 0.038, which admits @90 at 64K, 1.022x @95). SDAR / LLaDA pass the timing
+  conditions in a narrow window but fail accuracy: dense at 8K scores below fix@95 (SDAR RULER-8K −1.5, LLaDA
+  LongBench-v1 −3.7 to −4.4).
+- **D2 (upgrade items with high union demand): stop.** Pooled real − random −0.45 [−1.76, +0.90]; no model beats
+  both the permuted null and random.
+- **D3 (L2 tolerance): rejected.** The L2 prediction carries real signal beyond dropped mass (partial rho 0.13 /
+  0.42 / 0.55 on SDAR / LLaDA / DG), but no single tolerance spans HumanEval to 128K (best: 10 of 16 targets; DG
+  59–64% skip, 7x fix@95's KV). **Excess-Signal Top-p: rejected** (SDAR partial rho −0.35; best 9 of 16 targets).
+- **`lam_at` cap term: confirmed and material.** The old curve ignored the cap in 80–93% of SDAR / LLaDA
+  long-context observations (Gate 2D recount 2,072 / 2,131); the corrected curve changes the H-MMX split in 95–100%
+  of those requests. Historical H-MMX / Λ*(K) allocations (Gates 2D–2F) were not the capped minimax. No corrected
+  H-MMX was run live.
+- **Exit gate: PIVOT.** No Stage 1 survivor, so no Stage 2. Dynamic sparsity is closed permanently; keep `fix@95`
+  as the frozen sparse default and move to Path A (cheaper fresh refresh information).
+
+Done: `results/gate2g_budget_selection_20261221/final_report/attempt001/` (summary, four Stage 1 CSVs, verdict,
+receipt, privacy scan, GPU release verification, completion marker).
+
+Running: nothing. GPU released.
+
+Next: Path A (dynamic refresh). If H-MMX is ever revisited, rebuild it on the corrected capped curve first.
+
 ## 2026-12-20 — Gate 2F closed: dynamic-sparsity closing study (D-085), ABANDON in high confidence; pivot to dynamic refresh (Path A)
 
 Commits on `multi-models`, all local and not pushed:

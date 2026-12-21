@@ -1,0 +1,115 @@
+{
+ "branch": "multi-models",
+ "captures": {
+  "dg_gw45k": {
+   "items": 15,
+   "parity95_all": true,
+   "projected_all": false
+  },
+  "dg_humaneval": {
+   "items": 26,
+   "parity95_all": true,
+   "projected_all": false
+  },
+  "dg_lbv1": {
+   "items": 42,
+   "parity95_all": true,
+   "projected_all": false
+  },
+  "dg_lbv2": {
+   "items": 24,
+   "parity95_all": true,
+   "projected_all": false
+  },
+  "llada_humaneval": {
+   "items": 26,
+   "parity95_all": true,
+   "projected_all": true
+  },
+  "llada_lbv1": {
+   "items": 42,
+   "parity95_all": true,
+   "projected_all": true
+  },
+  "llada_lbv2": {
+   "items": 24,
+   "parity95_all": true,
+   "projected_all": true
+  },
+  "llada_ruler16k": {
+   "items": 26,
+   "parity95_all": true,
+   "projected_all": true
+  },
+  "llada_ruler32k": {
+   "items": 26,
+   "parity95_all": true,
+   "projected_all": true
+  },
+  "llada_ruler8k": {
+   "items": 26,
+   "parity95_all": true,
+   "projected_all": true
+  },
+  "sdar_humaneval": {
+   "items": 26,
+   "parity95_all": true,
+   "projected_all": true
+  },
+  "sdar_lbv1": {
+   "items": 42,
+   "parity95_all": true,
+   "projected_all": true
+  },
+  "sdar_ruler16k": {
+   "items": 26,
+   "parity95_all": true,
+   "projected_all": true
+  },
+  "sdar_ruler32k": {
+   "items": 26,
+   "parity95_all": true,
+   "projected_all": true
+  },
+  "sdar_ruler8k": {
+   "items": 26,
+   "parity95_all": true,
+   "projected_all": true
+  }
+ },
+ "decision": "D-087",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "2G",
+ "git_commit": "1610f1e0f91c6b8935700b2cde71c64d8dd2eb51",
+ "gpu": {
+  "clock_resets": true,
+  "lease_hours": 1.0076,
+  "verified": true
+ },
+ "privacy_findings": 0,
+ "protocol": "results/gate2g_budget_selection_20261221/protocol/gate2g_protocol.json",
+ "read_only": {
+  "changed": {},
+  "paths_checked": 20,
+  "unchanged": true
+ },
+ "runs": [
+  "results/gate2g_budget_selection_20261221/capture/attempt001",
+  "results/gate2g_budget_selection_20261221/d1_timing/attempt001",
+  "results/gate2g_budget_selection_20261221/final_report/attempt001",
+  "results/gate2g_budget_selection_20261221/reservation/attempt001"
+ ],
+ "sealed_untouched": "sealed_guard on every cohort / output path; only exposed dev cohorts loaded; sealed_cohort_inventory.json and the unseen splits never opened",
+ "stage1_survivors": [],
+ "utc": "2026-12-21T01:41:21.657223+00:00"
+}
