@@ -1,0 +1,39 @@
+{
+ "amendment": 1,
+ "amends": "stage2.smoke and stage2.reference_records, DiffusionGemma only",
+ "branch": "multi-models",
+ "change": "DiffusionGemma dev smoke and dev baselines use the Gate 2E records (same build as this run and as the Stage 3 baselines of Gates 2S-2 / 2S-4). The check stays bit-exact and still aborts on any mismatch. all-kept on gw45k has no record on this build and is reported as missing.",
+ "consequence": "Gate 2H DiffusionGemma dev numbers are from the other build and are not paired with this gate's",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "experiments/gate2i_analyze.py",
+  "experiments/gate2i_common.py",
+  "experiments/gate2i_dg_runner.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "evidence": {
+  "gw45k_fix95_gate2h_equals_gate2d": "15/15",
+  "gw45k_fix95_gate2h_equals_gate2e": "0/15",
+  "gw45k_item0_this_run_equals_gate2e": true,
+  "lbv2_fix95_gate2f_equals_gate2e": "24/24",
+  "lbv2_fix95_gate2s2_equals_gate2e": "24/24",
+  "lbv2_fix95_gate2s2_equals_gate2h": "1/24"
+ },
+ "finding": "fix@95 on DiffusionGemma has two reproducible output sets in earlier gates. Gates 2D and 2H agree with each other on every item; Gates 2E, 2F, 2S-2 and this run agree with each other. The split also affects allkept_fa4, so it is not caused by any refresh policy.",
+ "gate": "2I",
+ "git_commit": "d4ac3a7025201f33d33bd858d2a2a64047551406",
+ "lease_hours": 0.785,
+ "likely_cause": "each gate has its own compile / kernel autotuning cache and reuses it across processes; the timing-based choice can differ between caches. Not proven.",
+ "rerun": "stage2_dev/attempt002; attempt001 output retained",
+ "results_seen_before_amendment": "one gw45k item (6 arms) of the stopped attempt; no DiffusionGemma cohort result",
+ "trigger": "stage2_dev/attempt001 stopped after 1 DiffusionGemma item: fix@95 was not bit-exact against the Gate 2H record",
+ "unchanged": "arms, cohorts, metrics, lock rule, Stage 3 panels, statistics",
+ "utc": "2026-12-21T21:41:53.415383+00:00"
+}

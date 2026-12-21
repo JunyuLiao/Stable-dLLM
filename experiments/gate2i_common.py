@@ -95,6 +95,14 @@ def lock_status():
     return read(STAGE2_LOCK).get("status")
 
 
+GATE2E = REPO / "results/gate2e_hmmx_autosparsity_20261219"
+# Gate 2D / 2H and Gates 2E / 2S-2 / 2S-4 / 2I ran two numerically different compiled DG builds. The dev references
+# are the ones of this gate's build (protocol/gate2i_amendment001.json).
+DG_DEV_REFERENCE = {"gw45k": GATE2E / "stage2/attempt002/dg_gw45k", "lbv1": GATE2E / "stage1/attempt002/dg_lbv1",
+                    "lbv2": GATE2E / "stage1/attempt002/dg_lbv2"}
+STAGE2_DG = STUDY / "stage2_dev/attempt002"
+
+
 def sealed_guard(*names):
     for name in names:
         low = str(name).lower()

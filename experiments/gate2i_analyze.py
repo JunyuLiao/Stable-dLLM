@@ -151,11 +151,15 @@ class StepCost:
 
 
 # ================================================================================================ Stage 2
+def stage2_root(root, model):
+    return c.STAGE2_DG if model == "dg" else Path(root)
+
+
 def stage2_cells(root):
     cells = defaultdict(dict)                                        # (model, cohort) -> arm -> {key: rec}
     for m in MODELS:
         for co in c.DEV_COHORTS[m]:
-            d = Path(root) / f"{m}_{co}"
+            d = stage2_root(root, m) / f"{m}_{co}"
             d = d / "audit" if m == "dg" else d
             for f in sorted(d.glob("*/records.jsonl")):
                 recs = load(f)
@@ -163,11 +167,12 @@ def stage2_cells(root):
                 if arm != "fix@95":
                     cells[(m, co)][arm] = recs
             for arm in ("allkept_fa4", "fix@95"):
-                cells[(m, co)][arm] = load(c.GATE2H / f"phase2_wavea/attempt001/{m}_{co}/{arm_dir(arm)}/records.jsonl")
-    old = "a2:carry:a1_std_mmean_1.35:min_t=2:cool=2"                # Gate 2H scorer before the correction
-    for co in c.DEV_COHORTS["dg"]:
-        cells[("dg", co)]["gate2h_old_scorer"] = load(
-            c.GATE2H / f"phase2_waveb/attempt001/dg_{co}/{arm_dir(old)}/records.jsonl")
+                ref = c.DG_DEV_REFERENCE[co] if m == "dg" else c.GATE2H / f"phase2_wavea/attempt001/{m}_{co}"
+                cells[(m, co)][arm] = load(ref / f"{arm_dir(arm)}/records.jsonl")
+    # all-kept of this DG build on lbv2: the same 24 items inside the Gate 2S-4 panel (joined by position)
+    by_idx = {r["idx"]: r for r in reference_arms("dg_lbv2_strat60")["allkept_fa4"].values()}
+    cells[("dg", "lbv2")]["allkept_fa4"] = {k: dict(by_idx[r["idx"]], item_key=k)
+                                            for k, r in cells[("dg", "lbv2")]["fix@95"].items()}
     return cells
 
 
@@ -187,7 +192,6 @@ STAGE2_COST = {"sdar": "8x32768", "llada": "8x32768", "dg": "1x65536"}
 def cmd_stage2(args):
     cells = stage2_cells(args.root)
     costs = {m: StepCost(read_rows(c.STAGE1 / f"timing/stage1_{m}.csv"), m, STAGE2_COST[m]) for m in MODELS}
-    root_key = c.run_key(args.root)
     rows, acc, proj = [], defaultdict(dict), defaultdict(lambda: defaultdict(list))
     for (m, co), arms in cells.items():
         fix, allk = arms["fix@95"], arms["allkept_fa4"]
@@ -209,7 +213,7 @@ def cmd_stage2(args):
                     row.update({f"d_{tag}": round(p["delta"], 3), f"d_{tag}_lo": round(p["lo"], 3),
                                 f"d_{tag}_hi": round(p["hi"], 3)})
             if arm.startswith(("a4b", "a2")):
-                tr = shard_traces(root_key, f"{m}_{co}", arm, "audit" if m == "dg" else None)
+                tr = shard_traces(c.run_key(stage2_root(args.root, m)), f"{m}_{co}", arm, "audit" if m == "dg" else None)
                 w = [costs[m].decode(arm, t, C) for t, C in tr.values()]
                 row["projected_decode_ms"] = round(mean(w), 2)
                 proj[u][m].append(mean(w))

@@ -276,8 +276,8 @@ class UnseenScorer:
 
 
 def reference_digests(stage, panel):
-    if stage == "dev":
-        p = c.GATE2H / f"phase2_wavea/attempt001/dg_{panel}/fixat95/records.jsonl"
+    if stage == "dev":                                    # protocol/gate2i_amendment001.json: same compiled DG build
+        p = c.DG_DEV_REFERENCE[panel] / "fixat95/records.jsonl"
     else:
         p = REFERENCE[panel] / "audit/geo_2_disc-fast_at_95/records.jsonl"
     return {r["item_key"]: r["output_sha256"] for r in c.load_jsonl(p)} if p.exists() else {}
