@@ -145,7 +145,17 @@ class Geom32:
             cands[s] = (lambda cc=cc: cc(qs, K[0], V[0]))
         ps = best_split(cands, gate)
         del cands
-        self.splits = dict(dense=ds, fused=fs, sparse=ps)
+        ones = torch.ones((U, T), dtype=torch.bool, device="cuda")
+
+        def allkept_at(split):
+            cc = k8.FoldedSparse(U, T, split, scale, "cuda", bos=False)
+            cc.pack(ones)
+            return cc
+        kept = {s: allkept_at(s) for s in FOLD_SPLITS}
+        ak = best_split({s: (lambda cc=cc: cc(qs, K[0], V[0])) for s, cc in kept.items()}, gate)
+        allkept = kept[ak]                                           # one list object: every layer keeps every tile
+        del kept
+        self.splits = dict(dense=ds, fused=fs, sparse=ps, allkept=ak)
         dense, fused = k8.SplitDenseFused(U, KV, length, ds, scale, "cuda"), \
             kh.FusedCommitStep0Attn(U, KV, length + 32, fs, scale, "cuda")
         self.cons = []
@@ -175,7 +185,8 @@ class Geom32:
         def anchor(l, q, k, v):
             dr.anchor(l, q, k, self.f8[l], length, cons[l].lists, hold=maps[l])
             return cons[l](q, k, v)
-        self.fns = dict(dense=lambda l, q, k, v: dense(q, k, v), held=lambda l, q, k, v: cons[l](q, k, v), ref=ref95,
+        self.fns = dict(dense=lambda l, q, k, v: dense(q, k, v), allkept=lambda l, q, k, v: allkept(q, k, v),
+                        held=lambda l, q, k, v: cons[l](q, k, v), ref=ref95,
                         anchor=anchor, drift=drift, driftcheck=drift_only)
         ids = torch.randint(1000, 150000, (batch, 32), device="cuda", generator=full.gen)
         if model == "llada":
@@ -302,6 +313,8 @@ class GeomDG:
             res.refresh(l, maps[l], st.cache, st.table, length, st.n, st.splits)
             gp.dg_anchor(st.q3, st.cache, st.table, st.f8, self.m0, length, plan, lm[l], keep[l], work)
         kp, vp, tbl = st.G.pages[..., :512], st.G.pages[..., 512:], st.table[None]
+        self.res_all = res_all = dg.ResidentPagedFA4()
+        res_all.refresh(0, torch.ones_like(maps[0]), st.cache, st.table, length, st.n, st.splits, fold=False)
 
         def held(l):
             return res.held(l, st.query, st.cache, st.table, st.output, st.n)
@@ -329,7 +342,8 @@ class GeomDG:
             return held(l)
         fp8 = l10._commit_op(st.f8, st.cache, 64 * self.m0 - 256, 64 * self.m0, table=st.table)
         each = lambda f: (lambda: [f(l) for l in range(5)][-1])
-        self.ops = dict(attn_dense=each(dense), attn_held=each(held), attn_ref=each(lambda l: anchor(l, False)),
+        allkept = lambda l: res_all.held(0, st.query, st.cache, st.table, st.output, st.n)
+        self.ops = dict(attn_dense=each(dense), attn_allkept=each(allkept), attn_held=each(held), attn_ref=each(lambda l: anchor(l, False)),
                         attn_anchor=each(anchor), attn_drift=each(drift), drift_check=each(check),
                         commit_fp8=each(lambda l: fp8()),
                         commit_kstd=each(lambda l: kstd[l].extend(st.cache, 64 * self.m0 - 256, 64 * self.m0,

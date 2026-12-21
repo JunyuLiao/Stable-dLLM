@@ -289,6 +289,213 @@ def cmd_lock(args):
     print(json.dumps(dict(choice=choice, ablation=ablation, why=why), indent=1))
 
 
+# ================================================================================================ Stage 3
+B32_REF = {                                                          # panel -> directories holding baseline arms
+    "sdar_lbv2": [c.GATE2A1 / "stage1_sdar/attempt001", c.GATE2S1 / "stage2_longbenchv2/attempt001/sdar_lbv2"],
+    "llada_lbv2_unseen108": [c.GATE2A1 / "stage2_llada/attempt001/unseen108"],
+    "llada_lbv2_strat100": [c.GATE2A1 / "stage2_llada/attempt001/seen395",
+                            c.GATE2S1 / "stage2_longbenchv2/attempt001/llada_lbv2_strat100"],
+    "sdar_ruler32k": [c.GATE2A2 / "stage1_sdar_32k/attempt001", c.GATE2S1 / "stage1_ruler/attempt001/sdar_ruler32k"],
+    "llada_ruler32k": [c.GATE2A2 / "stage2_llada_32k/attempt001",
+                       c.GATE2S1 / "stage1_ruler/attempt001/llada_ruler32k"],
+    "llada_ruler128k": [c.GATE2A2 / "stage3_llada_128k/attempt001",
+                        c.GATE2S1 / "stage1_ruler/attempt001/llada_ruler128k"],
+}
+DG_REF = {"dg_gw90k": c.GATE2S2 / "stage3_gw90k/attempt001/dg_gw90k",
+          "dg_ruler32k": c.GATE2S2 / "stage1_ruler32k/attempt001/dg_ruler32k",
+          "dg_ruler128k": c.GATE2S2 / "stage2_ruler128k/attempt001/dg_ruler128k",
+          "dg_lbv2_strat60": c.GATE2S4 / "merged/attempt001/dg_lbv2_strat60"}
+DEV_IN_PANEL = {"dg_lbv2_strat60": ("dg", "lbv2"), "llada_lbv2_strat100": ("llada", "lbv2")}
+GEO95 = {"geo_2_disc-fast-95", "geo_2_disc-fast_at_95"}
+
+
+def dg_scores(panel, arm):
+    """Per-item scores (item_key -> 0..100) of an earlier DiffusionGemma audit arm."""
+    f = (c.GATE2S4 / f"private/scores/audit__{arm}.json" if panel == "dg_lbv2_strat60" else
+         c.GATE2S2 / f"private/scores/{panel}__{arm}.json")
+    return {k: float(v["score"]) for k, v in c.read(f)["scores"].items()}
+
+
+def reference_arms(panel):
+    """arm directory name -> {item_key: record with a 0..100 ``score``} of every earlier arm on the panel."""
+    out = {}
+    if c.PANELS[panel]["model"] != "dg":
+        for root in B32_REF[panel]:
+            for f in sorted(root.glob("*/records.jsonl")):
+                recs = load(f)
+                for r in recs.values():
+                    r.setdefault("score", 100. * r["correct"] if "correct" in r else None)
+                out[f.parent.name] = recs
+        return out
+    for f in sorted((DG_REF[panel] / "audit").glob("*/records.jsonl")):
+        recs, sc = load(f), dg_scores(panel, f.parent.name)
+        for k, r in recs.items():
+            r["score"] = sc[k]
+        out[f.parent.name] = recs
+    return out
+
+
+def cmd_stage3(args):
+    lock, rows = c.read(c.STAGE2_LOCK), []
+    assert lock["status"] == "locked"
+    for panel, meta in c.PANELS.items():
+        m = meta["model"]
+        base = c.STAGE3 / panel / ("audit" if m == "dg" else "")
+        new = {next(iter(r.values()))["arm"]: r for r in (load(f) for f in sorted(base.glob("*/records.jsonl"))) if r}
+        cand, abl = (new.get(lock["arms"][m][k], {}) for k in ("candidate", "ablation"))
+        if not cand:
+            continue
+        ref = reference_arms(panel)
+        full = {k: r for k, r in new.items() if len(r) > 2 or len(cand) <= 2}      # drop the 2-item smoke arms
+        task = {k: r.get("task") for k, r in cand.items()}
+        arms = {**{("fix@95" if k in GEO95 else k): v for k, v in ref.items()}, **full}
+        dense = arms.get("dense_full_fix51994" if m == "dg" else "native_dense")
+        keyset = set(cand)
+        subsets = {"all": keyset}
+        if panel in DEV_IN_PANEL:
+            dm, dc = DEV_IN_PANEL[panel]
+            dev = set(load(c.GATE2H / f"phase2_wavea/attempt001/{dm}_{dc}/{arm_dir('fix@95')}/records.jsonl"))
+            subsets.update(exclude_dev=keyset - dev, dev_only=keyset & dev)
+        for sub, keys in subsets.items():
+            pick = lambda recs: {k: dict(r, task=task[k]) for k, r in recs.items() if k in keys}
+            A = {a: pick(r) for a, r in arms.items()}
+            for a, recs in A.items():
+                if not recs:
+                    continue
+                rs = list(recs.values())
+                role = "candidate" if a == lock["arms"][m]["candidate"] else "ablation" if a == lock["arms"][m]["ablation"] \
+                    else "baseline"
+                n, cc = sum(r["N"] for r in rs), sum(r["C"] for r in rs)
+                row = dict(panel=panel, model=m, label=meta["label"], priority=meta["priority"], subset=sub, arm=a,
+                           role=role, source="gate2i" if a in full else "earlier_record", n=len(rs),
+                           n_planned=meta["n"], accuracy=round(accuracy(rs, panel), 3), C=round(cc / len(rs), 3),
+                           N=round(n / len(rs), 3), N_over_C=round(n / cc, 3), T=round(mean(r["T"] for r in rs), 1),
+                           effkv_per_call=mean(r.get("effkv_per_call") for r in rs),
+                           f_kv_full=mean(r.get("f_kv_full") for r in rs))
+                for tag, b in (("fix95", A.get("fix@95")), ("dense", pick(dense) if dense else None),
+                               ("allkept", A.get("allkept_fa4")), ("candidate", pick(cand))):
+                    q = paired(recs, b, panel) if b and a != {"fix95": "fix@95", "allkept": "allkept_fa4"}.get(tag) \
+                        and not (tag == "candidate" and role == "candidate") else None
+                    if q:
+                        row.update({f"d_{tag}_n": q["n"], f"d_{tag}": round(q["delta"], 3), f"d_{tag}_lo": round(q["lo"], 3),
+                                    f"d_{tag}_hi": round(q["hi"], 3), f"d_{tag}_wl": f"{q['wins']}/{q['losses']}"})
+                rows.append(row)
+    out = c.STAGE3 / "analysis"
+    out.mkdir(parents=True, exist_ok=True)
+    keys = list(dict.fromkeys(k for r in rows for k in r))
+    c.write_csv(out / "stage3_panels.csv", [{k: r.get(k, "") for k in keys} for r in rows])
+    ci = lambda r, t: f"{r[f'd_{t}']:+.2f} [{r[f'd_{t}_lo']:+.2f}, {r[f'd_{t}_hi']:+.2f}]" if f"d_{t}" in r else "-"
+    for r in rows:
+        if r["role"] != "baseline" or r["arm"] in ("fix@95", "native_dense", "dense_full_fix51994", "allkept_fa4") or args.all:
+            print(f"{r['panel']:21}{r['subset']:12}{r['arm'][:34]:35} n={r['n']:3} acc={r['accuracy']:6.2f} N={r['N']:8.1f} "
+                  f"N/C={r['N_over_C']:5.2f} | fix {ci(r, 'fix95')} | dense {ci(r, 'dense')} | cand {ci(r, 'candidate')}")
+
+
+# ================================================================================================ Stage 4
+STAGE4_PANEL = {"sdar": {"1x32768": "sdar_ruler32k", "4x32768": "sdar_ruler32k", "8x32768": "sdar_ruler32k",
+                         "4x65536": "sdar_ruler32k"},
+                "llada": {"4x32768": "llada_ruler32k", "8x32768": "llada_ruler32k", "8x65536": "llada_ruler32k",
+                          "4x131072": "llada_ruler128k"},
+                "dg": {"1x32768": "dg_ruler32k", "1x98304": "dg_gw90k", "1x131072": "dg_ruler128k"}}
+SOTA_CELL = {("sdar", "1x32768"), ("sdar", "4x32768"), ("sdar", "8x32768"), ("llada", "4x32768"), ("llada", "8x32768"),
+             ("llada", "4x131072")}
+
+
+def calls_of(rec):
+    return rec.get("block_calls") or rec["canvas_calls"]
+
+
+def fixed_refresh_ms(calls, held, ref, first):
+    """Denoising cost of one request whose map is refreshed at calls ``first, first + 4, ...`` of every block."""
+    n_ref = sum(len(range(first, n + 1, 4)) for n in calls)
+    return n_ref * ref + (sum(calls) - n_ref) * held
+
+
+def cmd_stage4(args):
+    lock, out_rows = c.read(c.STAGE2_LOCK), []
+    pub = read_rows(c.GATE2S1 / "final_report/attempt001/sota_e2e_h100_latency.csv")
+    for m in MODELS:
+        f = c.STAGE4 / f"stage4_{m}.csv"
+        if not f.exists():
+            continue
+        rows, pre = read_rows(f), "attn" if m == "dg" else "step"
+        for config, panel in STAGE4_PANEL[m].items():
+            prim = [r for r in rows if r["config"] == config and r["row_type"] == "primitives"]
+            sdir = c.STAGE3 / panel / ("audit" if m == "dg" else "")
+            if not prim or not sdir.exists():
+                continue
+            p, ref = prim[0], reference_arms(panel)
+            g = lambda k: p[f"{pre}_{k}_ms"]
+            new = {next(iter(r.values()))["arm"]: r for r in (load(x) for x in sorted(sdir.glob("*/records.jsonl"))) if r}
+            dense_arm = ref.get("dense_full_fix51994") or ref["native_dense"]
+            fix = next((v for k, v in ref.items() if k in GEO95), None) or new["fix@95"]
+            cd = g("dense") if m == "dg" else g("dense") - p["lmhead_ms"]          # dense commit forward
+            fp8, kstd = p["commit_fp8_ms"], p["commit_kstd_ms"]
+            W = {}
+            W["dense_std"] = {k: (r["C"] - 1) * cd + r["N"] * g("dense") for k, r in dense_arm.items()}
+            if m != "dg":
+                W["dense_fused"] = {k: (r["C"] - 1) * g("fused") + (r["N"] - r["C"] + 1) * g("dense")
+                                    for k, r in dense_arm.items()}
+            W["allkept_fa4"] = {k: (r["C"] - 1) * cd + r["N"] * g("allkept") for k, r in ref["allkept_fa4"].items()}
+            W["fix@95"] = {k: (r["C"] - 1) * (cd + fp8) + fixed_refresh_ms(calls_of(r), g("held"), g("ref"), 1)
+                           for k, r in fix.items()}
+            counts = {"dense_std": dense_arm, "dense_fused": dense_arm, "allkept_fa4": ref["allkept_fa4"], "fix@95": fix}
+            for role in ("candidate", "ablation"):
+                arm = lock["arms"][m][role]
+                recs = new.get(arm)
+                if not recs:
+                    continue
+                spec = gp.parse(arm)
+                dr = [r for r in rows if r["config"] == config and r["row_type"] == "recorded_drift" and r["arm"] == arm]
+                tr = shard_traces(c.run_key(c.STAGE3), panel, arm, "audit" if m == "dg" else None)
+                commit = (g("fused") if spec.s0_mode == "dense_c2" else cd) + fp8 + (kstd if spec.use_a1_after else 0.)
+                w = {}
+                for k, (t, C) in tr.items():
+                    v = (C - 1) * commit
+                    for cv, call, *codes in t:
+                        act = gp.action(spec, cv, call)
+                        v += {"dense": 0., "held": g("held"), "carry": g("held"),
+                              "full": g("anchor") if spec.use_a1_after else g("ref"),
+                              "drift": dr[0][f"{pre}_drift_mean_ms"] if dr else math.nan}[act]
+                    w[k] = v
+                W[arm], counts[arm] = w, recs
+            if (m, config) in SOTA_CELL:
+                for r in pub:
+                    if r["model"] == m and r["cell"] == config and r["panel"] == panel and str(r["arm"]).startswith("sota"):
+                        recs = ref.get(r["arm"].replace(":", "_").replace("@", "-"))
+                        if not recs:
+                            continue
+                        step = r["step_amortized_ms"] * g("dense") / r["step_dense_ms"]
+                        W[r["arm"]] = {k: (x["C"] - 1) * cd + x["N"] * step for k, x in recs.items()}
+                        counts[r["arm"]] = recs
+            base, rng = W["dense_std"], np.random.default_rng(c.BOOT_SEED)
+            for arm, w in W.items():
+                keys = sorted(set(w) & set(base) & set(W["fix@95"]))
+                a, b, f95 = (np.array([x[k] for k in keys]) for x in (w, base, W["fix@95"]))
+                idx = rng.integers(0, len(keys), (4000, len(keys)))
+                boot = b[idx].sum(1) / a[idx].sum(1)
+                bfix = f95[idx].sum(1) / a[idx].sum(1)
+                R = [counts[arm][k] for k in keys]
+                out_rows.append(dict(
+                    model=m, config=config, panel=panel, arm=arm, n=len(keys), scope="5 GLOBAL attention modules" if
+                    m == "dg" else "full model", C=round(mean(r["C"] for r in R), 3), N=round(mean(r["N"] for r in R), 3),
+                    N_over_C=round(sum(r["N"] for r in R) / sum(r["C"] for r in R), 3), decode_ms=round(float(a.mean()), 2),
+                    ms_per_call=round(float(a.sum() / sum(r["N"] for r in R)), 4),
+                    speedup_vs_dense_std=round(float(b.sum() / a.sum()), 4), speedup_lo=round(float(np.quantile(boot, .025)), 4),
+                    speedup_hi=round(float(np.quantile(boot, .975)), 4),
+                    speedup_vs_fix95=round(float(f95.sum() / a.sum()), 4),
+                    vs_fix95_lo=round(float(np.quantile(bfix, .025)), 4), vs_fix95_hi=round(float(np.quantile(bfix, .975)), 4),
+                    step_cost_source="Gate 2S-1 published, scaled to this session's dense step" if
+                    arm.startswith("sota") else "this session"))
+    out = c.STAGE4 / "analysis"
+    out.mkdir(parents=True, exist_ok=True)
+    c.write_csv(out / "stage4_decode.csv", out_rows)
+    for r in out_rows:
+        print(f"{r['model']:5}{r['config']:9}{r['arm'][:34]:35} N/C={r['N_over_C']:6.2f} W={r['decode_ms']:10.1f}ms "
+              f"xdense={r['speedup_vs_dense_std']:.3f} [{r['speedup_lo']:.3f},{r['speedup_hi']:.3f}] "
+              f"xfix={r['speedup_vs_fix95']:.3f} [{r['vs_fix95_lo']:.3f},{r['vs_fix95_hi']:.3f}]")
+
+
 # ================================================================================================ traces for Stage 4
 def cmd_traces(args):
     """Private JSON ``panel -> arm -> [trace, ...]`` of the drift arms (numeric activity only)."""
@@ -312,13 +519,16 @@ def main(argv=None):
     a = s.add_parser("stage2")
     a.add_argument("--root", default=str(c.STAGE2))
     s.add_parser("lock")
+    s.add_parser("stage4")
+    a = s.add_parser("stage3")
+    a.add_argument("--all", action="store_true")
     a = s.add_parser("traces")
     a.add_argument("--root", required=True)
     a.add_argument("--panels", nargs="+", required=True)
     a.add_argument("--arms", nargs="+", required=True)
     a.add_argument("--name", required=True)
     args = p.parse_args(argv)
-    dict(stage2=cmd_stage2, lock=cmd_lock, traces=cmd_traces)[args.cmd](args)
+    dict(stage2=cmd_stage2, lock=cmd_lock, stage3=cmd_stage3, stage4=cmd_stage4, traces=cmd_traces)[args.cmd](args)
 
 
 if __name__ == "__main__":
