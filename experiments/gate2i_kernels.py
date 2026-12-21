@@ -449,52 +449,25 @@ def dg_page_lists_predicated(resident, index, keep, active, cache, table, length
 
 
 # ================================================================================================ DG BOS phantom
-@triton.jit(do_not_specialize=["N", "W", "QH", "QR", "KP", "KH", "SCALE"])
-def _dg_bos_phantom_act(Ext, Q, K, Table, Active, N, W, QH, QR, KP, KH, SCALE, QB, GROUP: tl.constexpr,
-                        D: tl.constexpr):
-    """Unit ``u = head * QB + qtile``: move token 0's exact mass from column 0 into the phantom column ``W``."""
-    u = tl.program_id(0)
-    head, qt = u // QB, u % QB
-    kvh = head // GROUP
-    if tl.load(Active + kvh) == 0:
-        return
-    rows = tl.arange(0, 128)
-    tok = qt * 128 + rows
-    live = tok < N
-    page = tl.load(Table).to(tl.int64)
-    bos = tl.zeros((128,), tl.float32)
-    for c in tl.static_range(D // 128):
-        dim = c * 128 + tl.arange(0, 128)
-        q = tl.load(Q + head.to(tl.int64) * QH + tok.to(tl.int64)[:, None] * QR + dim[None, :], live[:, None], 0.)
-        k0 = tl.load(K + page * KP + kvh * KH + dim)
-        bos += tl.sum(q.to(tl.float32) * k0.to(tl.float32)[None, :], 1)
-    bos = tl.where(live, bos * SCALE, -float("inf"))
-    e0 = Ext + u.to(tl.int64) * (W + 1) * 128 + rows
-    a = tl.load(e0)
-    ok = a > -float("inf")
-    b = tl.minimum(bos, a)
-    ratio = tl.where(ok, tl.exp(b - tl.where(ok, a, 0.)), 0.)
-    tl.store(e0 + W * 128, tl.where(ok, b, a))
-    tl.store(e0, tl.where(ok, a + tl.log(1. - tl.minimum(ratio, 1. - 9.5367431640625e-07)), a))
-
-
 def dg_bos_phantom_predicated(ext, tiles, q, k0, active, *, cache=None, table=None, scale=1.):
     """``k11.bos_phantom_inplace`` for the units of active KV heads only. ``ext`` ``[16 * qb, tiles + 1, 128]`` whose
-    active rows were just rewritten by ``dg_fast_lse_predicated`` (raw), inactive rows already carry the correction."""
+    active rows were just rewritten by ``dg_fast_lse_predicated`` (raw); inactive rows already carry the correction.
+
+    The BOS logits and the correction are the frozen torch operations (a fused Triton version summed in another order
+    and differed by up to 1e-6), applied to a copy of the two affected columns and written back under the unit mask."""
     from experiments import gate1_11_kernels as k11
-    heads, n, dim = q.shape
-    qb = (n + 127) // 128
-    kv = active.numel()
-    if not ext.is_cuda:
-        bos = torch.full((heads, qb * 128), -float("inf"), device=q.device)
-        bos[:, :n] = torch.einsum("hrd,hd->hr", q.float(), k0.float().repeat_interleave(heads // kv, 0)) * scale
-        new = k11.bos_phantom_inplace(ext.clone(), tiles, bos.view(heads * qb, 128))
-        u = active.ne(0).repeat_interleave(heads // kv * qb)
-        ext[u] = new[u]
-        return ext
-    _dg_bos_phantom_act[(heads * qb,)](ext, q, cache, table, active, n, tiles, q.stride(0), q.stride(1),
-                                       cache.stride(0), cache.stride(1), float(scale), qb, heads // kv, dim,
-                                       num_warps=4)
+    heads, n, _ = q.shape
+    qb, kv = (n + 127) // 128, active.numel()
+    if k0 is None:
+        k0 = cache.index_select(0, table[:1].long())[0, :, 0, :512].float()
+    bos = torch.full((heads, qb * 128), -float("inf"), device=q.device)
+    bos[:, :n] = torch.einsum("hrd,hd->hr", q.float(), k0.repeat_interleave(heads // kv, 0)) * scale \
+        if scale != 1. else torch.einsum("hrd,hd->hr", q.float(), k0.repeat_interleave(heads // kv, 0))
+    pair = torch.stack((ext[:, 0], ext[:, tiles]), 1)                                   # [units, 2, 128]
+    new = k11.bos_phantom_inplace(pair.clone(), 1, bos.view(heads * qb, 128))
+    live = active.ne(0).repeat_interleave(heads // kv * qb)[:, None]
+    ext[:, 0] = torch.where(live, new[:, 0], pair[:, 0])
+    ext[:, tiles] = torch.where(live, new[:, 1], pair[:, 1])
     return ext
 
 

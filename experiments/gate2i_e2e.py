@@ -468,7 +468,7 @@ def parity_dg(length, seed):
             model="dg", config=f"1x{length}", seed=seed, planted=False, pattern=name, active_kv=int(sum(act)),
             keep_diff_active=int((rkeep != keep).sum()) if any(act) else 0,
             keep_diff_inactive=0 if any(act) else int((old != keep).sum()),
-            log_mass_diff=int((rlm != lm)[..., :T, :].sum()),
+            log_mass_diff=int((rlm != lm).sum()),
             phantom_max_abs_err=float((rlm - lm)[fin].abs().max()), q_ref_diff=int((q_mix != q_ref).sum()),
             lists_equal=bool(torch.equal(a.lengths[:32], b.lengths[:32]) and torch.equal(a.bosk[:32], b.bosk[:32])
                              and ((a.pages[:32] == b.pages[:32]) | ~used).all()),
@@ -525,11 +525,19 @@ def main(argv=None):
         assert c.lock_status() == "locked"
     out.mkdir(parents=True, exist_ok=True)
     setup(out)
+    binding = None
+    if args.model == "dg":                                           # same pinned FA4 build as the live DG runner
+        from experiments import gate3_dg_e2e as d3
+        from experiments.gate0_diffusiongemma_runner import bind_runtime
+        d3._paths()
+        binding = bind_runtime(c.PRIVATE_CACHE / "fa4_local_fix")
+        assert binding["FIX_51994"] == "1" and binding["FA4_LOCAL_FIX"] == "1"
     import torch
     from experiments.gate3_stage1 import locked_clocks
     from scripts.llada_value_compile_gate import Gate
     rec = dict(gate="2I", cmd=args.cmd, model=args.model, started_utc=c.utc(), **c.git_identity(),
-               lease_hours_start=round(c.lease_hours(), 4), rounds=args.rounds, repeats=args.repeats)
+               lease_hours_start=round(c.lease_hours(), 4), rounds=args.rounds, repeats=args.repeats,
+               fa4_binding=binding and {k: v for k, v in binding.items() if k != "flash_fwd_sm90_file"})
     t0, rows = time.time(), []
     with torch.inference_mode(), Gate() as gate:
         if args.cmd == "parity":
@@ -551,7 +559,7 @@ def main(argv=None):
             if args.model != "dg":
                 eng, make_step = load_engine(args.model)
             with locked_clocks(c.LOCK_MHZ) as clk:
-                rec["clock"] = clk
+                rec["clock"], base = clk, None
                 for batch, length in GEOMS[args.cmd][args.model]:
                     key = f"{batch}x{length}"
                     g = GeomDG(length, gate) if args.model == "dg" else \
@@ -586,8 +594,11 @@ def main(argv=None):
                             print(json.dumps(r), flush=True)
                     c.write_public(out / f"{args.cmd}_{args.model}_{key}.json",
                                    [r for r in rows if r["config"] == key], exist_ok=True)
-                    del g
+                    g = sweep = static = jobs = None                 # the pattern closures hold the whole geometry
                     free()
+                    left = torch.cuda.memory_allocated() / 2 ** 30
+                    base = left if base is None else base
+                    assert left < base + 1., ("previous geometry still allocated", base, left)
         rec["gate_final"] = gate.snapshot()
     rec.update(status="complete", rows=len(rows), seconds=round(time.time() - t0, 1), finished_utc=c.utc(),
                lease_hours_end=round(c.lease_hours(), 4))
