@@ -231,9 +231,10 @@ def test_dg_bos_phantom_leaves_inactive_heads_alone():
 
 
 # ------------------------------------------------------------------------------------------------ controller
-def _run_controller(arm, qs, masks, k, tiles, m0, canvases=2):
+def _run_controller(arm, qs, masks, k, tiles, m0, canvases=2, cls=gp.Controller2I, ks=None):
     spec = gp.parse(arm)
-    ctl = gp.Controller2I(spec, "sdar", (0,), 2, 128, 128 ** -0.5)
+    ctl = cls(spec, "sdar", (0,), 2, 128, 128 ** -0.5)
+    ctl.checks = []
     parm = p13.parse_arm113("geo:2:disc=fast")
     f8 = k10.FP8Keys(2, k.shape[1] + 64, 128, "cpu").extend(k, 64 * m0)
     budget, L = 2, 64 * tiles
@@ -244,6 +245,7 @@ def _run_controller(arm, qs, masks, k, tiles, m0, canvases=2):
         ctl.new_canvas()
         for t, q in enumerate(qs, 1):
             ctl.masked_rows = masks[t - 1]
+            k = k if ks is None else ks[t - 1]                    # the block's own keys change at every step
             ctl.begin_call(t)
             if ctl.is_dense_step0():
                 ctl.record_dense_s0_layer(0, m0, tiles, 8)
@@ -252,10 +254,10 @@ def _run_controller(arm, qs, masks, k, tiles, m0, canvases=2):
             if 0 not in ctl.kstats:
                 ctl.ensure_key_stats(0, k, 64 * m0, 0, "cpu")
 
-            def full(q=q):
+            def full(q=q, k=k):
                 return k13.llada_fast_lse_reference(q, k, f8.buf, f8.chan, 128 ** -0.5, m0, L)
 
-            def sel(lm, q=q):
+            def sel(lm, q=q, k=k):
                 return _select(lm, q, k, tiles, m0, cap, 8 * quota)
             keep, _ = ctl.decide_and_select(0, q, k, f8, L, m0, tiles, must, budget, parm, discover_full_fn=full,
                                             select_fn=sel)
@@ -281,6 +283,34 @@ def test_controller_transition_plus_drift():
     rows = gp.compact_trace(ctl.trace, 1)
     st = gp.trace_stats(rows, 2)
     assert (st["full"], st["part"], st["dense"], st["held"], st["kv"]) == (2, 2, 1, 5, 6)
+
+
+def test_live_parity_check_with_changing_block_keys(monkeypatch):
+    """Idle heads keep the scores of their last rescan, taken with the block's own keys of that step. The live check
+    must reproduce this (0 differences) and must catch a head whose cached scores are wrong."""
+    from experiments import gate2i_runner as rn
+    monkeypatch.setattr(rn.k3, "fast_lse", lambda q, k, b, ch, sc, m0, length, out=None: out.copy_(
+        k13.llada_fast_lse_reference(q, k, b, ch, sc, m0, length)))
+    tiles, m0 = 6, 5
+    q0, k = _toy(9)
+    gen, ks = torch.Generator().manual_seed(1), []
+    for _ in range(5):
+        kk = k.clone()
+        kk[:, 64 * m0:] += torch.randn(kk[:, 64 * m0:].shape, generator=gen)
+        ks.append(kk)
+    q1, q2 = q0.clone(), q0.clone()
+    q1[4:] += 2.0                                                 # call 3: KV head 1; call 4: KV head 0
+    q2 += 2.0
+    args = ("a4b:c2:a1_std_mmean_1.35", [q0, q0, q1, q2, q2], [torch.ones(32, dtype=torch.bool)] * 5, k, tiles, m0)
+    ctl, _ = _run_controller(*args, cls=rn.ParityController, ks=ks)
+    assert [x[3] for x in ctl.trace if x[3] > 0] == [2, 1, 2, 1] and ctl.checks == [(0, 0)] * 4
+
+    class Broken(rn.ParityController):
+        def drift_refresh(self, layer, *a, **kw):
+            self.lm_cache[layer][:4, 0] += 0.5                    # corrupt KV head 0's cached scores
+            return super().drift_refresh(layer, *a, **kw)
+    bad, _ = _run_controller(*args, cls=Broken, ks=ks)
+    assert any(lm for _, lm in bad.checks)
 
 
 def test_controller_fixed_schedule_is_unchanged_from_gate2h():

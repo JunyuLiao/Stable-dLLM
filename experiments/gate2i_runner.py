@@ -45,21 +45,39 @@ REFERENCE = {                                                                  #
 
 
 class ParityController(gp.Controller2I):
-    """Adds the frozen-path re-derivation of every drift refresh (audit only)."""
+    """Adds the frozen-path re-derivation of every drift refresh (audit only).
+
+    A head that does not rescan keeps the scores of its last rescan: old queries AND the current block's own keys as
+    they were then (the mandatory tail tiles, which change at every denoising step). The reference therefore scores
+    every head against a per-head snapshot of those tail keys."""
 
     checks = None
+
+    def reset_request(self):
+        super().reset_request()
+        self.tail_ref = {}
+
+    def decide_and_select(self, layer, q, k_src, f8, length, m0, *a, **kw):
+        out = super().decide_and_select(layer, q, k_src, f8, length, m0, *a, **kw)
+        if m0 > 0 and self.trace[-1][3] == gp.FULL:
+            self.tail_ref[layer] = k_src[:, 64 * m0:length].clone()
+        return out
 
     def drift_refresh(self, layer, q, k, f8, length, m0, tiles, mandatory, budget, arm):
         keep, did = super().drift_refresh(layer, q, k, f8, length, m0, tiles, mandatory, budget, arm)
         if did and self.checks is not None:
             from experiments import gate1_13_policy as p13
+            act = self.drift_state[layer].active.ne(0)
+            self.tail_ref[layer][act] = k[act, 64 * m0:length]
+            kk = k.clone()
+            kk[:, 64 * m0:length] = self.tail_ref[layer]
             qr, units = self.q_ref[layer], q.shape[0]
             quota, cap, floor = p13.plan(arm, budget, m0)
-            lm = k3.fast_lse(qr, k, f8.buf, f8.chan, self.scale, m0, length,
+            lm = k3.fast_lse(qr, kk, f8.buf, f8.chan, self.scale, m0, length,
                              out=torch.empty((units, tiles, q.shape[1]), device=q.device))
             work = k10.FloorWorkspace(units, tiles, q.shape[1], cap, tiles, q.device)
             ref = k3.select_principled_fast(lm, mandatory, cap, units * quota, form=arm.rank, tiles=tiles,
-                                            mandatory_tiles=mandatory, bos=arm.bos, q=qr, k=k, scale=self.scale,
+                                            mandatory_tiles=mandatory, bos=arm.bos, q=qr, k=kk, scale=self.scale,
                                             units_per_kv=units // k.shape[0], workspace=work, floor=floor)
             self.checks.append((int((ref != keep).sum()), int((lm != self.lm_cache[layer]).sum())))
         return keep, did

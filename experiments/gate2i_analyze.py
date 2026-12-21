@@ -391,6 +391,46 @@ def cmd_stage3(args):
                   f"N/C={r['N_over_C']:5.2f} | fix {ci(r, 'fix95')} | dense {ci(r, 'dense')} | cand {ci(r, 'candidate')}")
 
 
+def cmd_live(args):
+    """GW-90K live batch-1 wall clock: this gate's clean arms paired by item with the Gate 2S-2 clean arms."""
+    def med_ratio(a, b, idx):
+        return float(np.median(a / b)), np.quantile(np.median((a / b)[idx], axis=1), [.025, .975])
+    old = {f.parent.name: load(f) for f in sorted((DG_REF["dg_gw90k"] / "clean").glob("*/records.jsonl"))}
+    new = {next(iter(r.values()))["arm"]: r for r in
+           (load(f) for f in sorted((c.STAGE3 / "dg_gw90k/clean").glob("*/records.jsonl"))) if r}
+    dense, rows, rng = old["dense_full_fix51994"], [], np.random.default_rng(c.BOOT_SEED)
+    bridge = {}
+    for a in set(new) & set(old):                                    # repeated arms: session drift per request
+        ks = sorted(set(new[a]) & set(old[a]))
+        same = [k for k in ks if new[a][k]["N"] == old[a][k]["N"]]
+        bridge[a] = dict(n=len(ks), same_calls=len(same), W_ratio_new_over_old=round(float(np.median(
+            [new[a][k]["W_seconds"] / old[a][k]["W_seconds"] for k in same])), 4) if same else None)
+    for src, arms in (("gate2s2", old), ("gate2i", {a: r for a, r in new.items() if a not in old})):
+        for a, recs in arms.items():
+            ks = sorted(set(recs) & set(dense))
+            col = lambda r, f: np.array([r[k][f] for k in ks], float)
+            w, wd = col(recs, "W_seconds"), col(dense, "W_seconds")
+            idx = rng.integers(0, len(ks), (c.BOOT_DRAWS, len(ks)))
+            tot = np.quantile(wd[idx].sum(1) / w[idx].sum(1), [.025, .975])
+            med_r, med_ci = med_ratio(wd, w, idx)
+            n, cc = col(recs, "N"), col(recs, "C")
+            rows.append(dict(panel="dg_gw90k", arm=a, source=src, n=len(ks), W_mean_s=round(w.mean(), 3),
+                             S_over_N_ms=round(1e3 * col(recs, "S_seconds").sum() / n.sum(), 3), N_total=int(n.sum()),
+                             C_total=int(cc.sum()), N_over_C=round(n.sum() / cc.sum(), 3),
+                             total_W_speedup_vs_dense_full=round(wd.sum() / w.sum(), 4), total_lo=round(tot[0], 4),
+                             total_hi=round(tot[1], 4), median_item_speedup=round(med_r, 4),
+                             median_lo=round(float(med_ci[0]), 4), median_hi=round(float(med_ci[1]), 4),
+                             captures=int(col(recs, "captures_inside").sum()), bridge_W_ratio=json.dumps(bridge)
+                             if src == "gate2i" else ""))
+    out = c.STAGE3 / "analysis"
+    out.mkdir(parents=True, exist_ok=True)
+    keys = list(dict.fromkeys(k for r in rows for k in r))
+    c.write_csv(out / "dg_gw90k_live_w.csv", [{k: r.get(k, "") for k in keys} for r in rows])
+    print("bridge", bridge)
+    for r in rows:
+        print({k: v for k, v in r.items() if k != "bridge_W_ratio"})
+
+
 # ================================================================================================ Stage 4
 STAGE4_PANEL = {"sdar": {"1x32768": "sdar_ruler32k", "4x32768": "sdar_ruler32k", "8x32768": "sdar_ruler32k",
                          "4x65536": "sdar_ruler32k"},
@@ -520,6 +560,7 @@ def main(argv=None):
     a.add_argument("--root", default=str(c.STAGE2))
     s.add_parser("lock")
     s.add_parser("stage4")
+    s.add_parser("live")
     a = s.add_parser("stage3")
     a.add_argument("--all", action="store_true")
     a = s.add_parser("traces")
@@ -528,7 +569,7 @@ def main(argv=None):
     a.add_argument("--arms", nargs="+", required=True)
     a.add_argument("--name", required=True)
     args = p.parse_args(argv)
-    dict(stage2=cmd_stage2, lock=cmd_lock, stage3=cmd_stage3, stage4=cmd_stage4, traces=cmd_traces)[args.cmd](args)
+    dict(stage2=cmd_stage2, lock=cmd_lock, stage3=cmd_stage3, stage4=cmd_stage4, live=cmd_live, traces=cmd_traces)[args.cmd](args)
 
 
 if __name__ == "__main__":
