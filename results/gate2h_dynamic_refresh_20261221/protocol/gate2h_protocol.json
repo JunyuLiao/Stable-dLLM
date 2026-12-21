@@ -1,0 +1,67 @@
+{
+ "branch": "multi-models",
+ "decision": "D-090",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "exposed_cohorts": [
+  "sdar_lbv1_dev",
+  "sdar_ruler16k_dev",
+  "sdar_ruler32k_dev26",
+  "llada_lbv1_dev",
+  "llada_lbv2_seen",
+  "llada_ruler16k_dev",
+  "llada_ruler32k_dev26",
+  "dg_lbv1_dev",
+  "dg_lbv2_strat60",
+  "dg_gw45k_dev15"
+ ],
+ "gate": "2H",
+ "git_commit": "d8b137f184aa243f0ca93d8a3c7ca005a0207339",
+ "hard_cap_hours": 10.5,
+ "notes": "Phase 1 mechanistic drift audit + 1755 MHz microbenches -> Phase 2 Wave A & creative Wave B live closed-loop validation -> Phase 3 locked-clock 1755 MHz H100 E2E timing.",
+ "read_only": {
+  "changed": {},
+  "paths_checked": 21,
+  "unchanged": true
+ },
+ "scope": "Open-ended starting-stage Path A exploration on exposed dev cohorts ONLY. Zero sealed or unseen Gate 2 confirmation splits opened. Fair dense controls (including fused-commit dense for A4b) enforced.",
+ "sealed_guard_markers": [
+  "20261215",
+  "ruler4k",
+  "ruler_4k",
+  "ruler128k",
+  "ruler_128k",
+  "unseen",
+  "parents",
+  "gw90k",
+  "gw-90k",
+  "graphwalks90k",
+  "90k_bfs",
+  "aime26",
+  "sealed_reserve",
+  "sdar_le32k",
+  "sdar_gt32k",
+  "long108",
+  "llada_long",
+  "sealed_cohort_inventory",
+  "ruler32k_unseen",
+  "ruler128k_unseen"
+ ],
+ "soft_cutoff_hours": 9.5,
+ "status": "frozen",
+ "target_hours": [
+  8.0,
+  9.5
+ ],
+ "utc": "2026-12-21T07:53:41.522250+00:00",
+ "watchdog_hours": 10.1
+}

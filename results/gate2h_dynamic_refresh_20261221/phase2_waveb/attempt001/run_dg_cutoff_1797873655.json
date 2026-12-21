@@ -1,0 +1,42 @@
+{
+ "arms": [
+  "a3:p20:from0:r4",
+  "a1:std:mmean:1.35:min_t=2:cool=2",
+  "a4b:c2:p20_r4",
+  "a2:carry:a1_std_mmean_1.35:min_t=2:cool=2"
+ ],
+ "branch": "multi-models",
+ "cohorts": {
+  "gw45k": 15,
+  "lbv1": 42,
+  "lbv2": 24
+ },
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "fa4_binding": {
+  "FA4_LOCAL_FIX": "1",
+  "FIX_51994": "1"
+ },
+ "finished_utc": "2026-12-21T17:20:53.173695+00:00",
+ "gate": "2H",
+ "gate_final": {
+  "capture": 31,
+  "cute": 14,
+  "triton": 58
+ },
+ "git_commit": "d8b137f184aa243f0ca93d8a3c7ca005a0207339",
+ "lease_hours": 8.8812,
+ "model": "dg",
+ "out": "results/gate2h_dynamic_refresh_20261221/phase2_waveb/attempt001",
+ "read_only": true,
+ "status": "cutoff"
+}

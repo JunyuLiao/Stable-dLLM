@@ -1,0 +1,78 @@
+{
+ "branch": "multi-models",
+ "clock": {
+  "after": {
+   "mem_mhz": 2619.0,
+   "power_w": 380.26,
+   "sm_mhz": 1935.0,
+   "temp_c": 54.0,
+   "throttle": "0x0000000000000024"
+  },
+  "before": {
+   "mem_mhz": 2619.0,
+   "power_w": 134.55,
+   "sm_mhz": 1755.0,
+   "temp_c": 47.0,
+   "throttle": "0x0000000000000000"
+  },
+  "locked": true,
+  "mhz": 1755,
+  "reset_returncode": 0,
+  "reset_utc": "2026-12-21T08:39:31.311309+00:00",
+  "stderr": "",
+  "stdout": "GPU clocks set to \"(gpuClkMin 1755, gpuClkMax 1755)\" for GPU 00000000:04:00.0\nAll done.",
+  "utc": "2026-12-21T08:38:30.992045+00:00"
+ },
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "finished_utc": "2026-12-21T08:39:31.311441+00:00",
+ "gate": "2H",
+ "gate_final": {
+  "capture": 86,
+  "cute": 6,
+  "triton": 25
+ },
+ "git_commit": "d8b137f184aa243f0ca93d8a3c7ca005a0207339",
+ "lease_hours_end": 0.1918,
+ "lease_hours_start": 0.1749,
+ "model": "llada",
+ "parity": {
+  "fused_attn_8x32768": {
+   "cos_commit": 1.0,
+   "cos_step0": 0.9999947547912598,
+   "max_abs_commit": 0.0,
+   "max_abs_step0": 0.015625
+  },
+  "pool_4x131072": {
+   "mand_max_diff": 0.0,
+   "pool_max_diff": 0.0
+  },
+  "pool_8x32768": {
+   "mand_max_diff": 0.0,
+   "pool_max_diff": 0.0
+  },
+  "pred_4x131072": {
+   "inactive_preserved": true,
+   "max_diff_active": 0.0,
+   "max_diff_all1": 0.0
+  },
+  "pred_8x32768": {
+   "inactive_preserved": true,
+   "max_diff_active": 0.0,
+   "max_diff_all1": 0.0
+  }
+ },
+ "seconds": 60.85,
+ "stage": "phase1_microbench",
+ "started_utc": "2026-12-21T08:38:30.544351+00:00",
+ "status": "complete"
+}

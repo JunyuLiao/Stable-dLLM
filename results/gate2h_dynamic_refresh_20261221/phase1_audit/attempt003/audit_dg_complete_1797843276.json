@@ -1,0 +1,30 @@
+{
+ "branch": "multi-models",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "fa4_binding": {
+  "FA4_LOCAL_FIX": "1",
+  "FIX_51994": "1"
+ },
+ "finished_utc": "2026-12-21T08:54:36.266224+00:00",
+ "gate": "2H",
+ "gate_final": {
+  "capture": 31,
+  "cute": 14,
+  "triton": 51
+ },
+ "git_commit": "d8b137f184aa243f0ca93d8a3c7ca005a0207339",
+ "lease_hours": 0.4431,
+ "model": "dg",
+ "stage": "phase1_audit",
+ "status": "complete"
+}

@@ -5794,3 +5794,33 @@ Sources: `results/gate2s1_paper_sota_e2e_20261215/final_report/attempt001/` (`go
   below fix@95 on SDAR RULER-8K, LLaDA RULER-8K/16K and LLaDA LongBench-v1); cross-row disagreement does not
   identify items that gain from more budget; a single error tolerance does not transfer across models.
 - Sources: `results/gate2g_budget_selection_20261221/final_report/attempt001/summary.md`.
+
+## 2026-12-21 — Close Gate 2H (Path A dynamic refresh & commit-coupled transitions, D-090): advance `A4b:c2 + A1-mmean` (`b=32`) and `A2-carry + A1-mmean` (`b=256`) to Gate 2I
+
+- Exploratory opening study on exposed dev cohorts only (9.29 GPU-h, 10 cohorts / 293 items across SDAR, LLaDA, DG;
+  release verified, all 7 locked-clock 1755 MHz timing blocks reset, privacy scan 0 findings, 10/10 unit tests pass;
+  sealed inventory and unseen Gate 2 splits never opened).
+- **Mechanisms to advance into Gate 2I Contribution 3 confirmation:**
+  - **Pure inter-block exact fused `[Commit(c) || Step 0(c+1)]` (`a4b:c2`)** for memory-bandwidth-bound blocks
+    (`b = 32`, SDAR/LLaDA): saves 9.8–16.1 ms/block on SDAR and 12.5–13.9 ms/block on LLaDA (`cos > 0.9999`), beats
+    both `dense_std` and `dense_fused` plus `fix@95` end-to-end (`1.55–1.64×` vs `dense_std`, `1.47–1.55×` vs
+    `dense_fused`, `1.05–1.20×` vs `fix@95` per block), and removes `a4b:all`'s Block-1 (`C=1`) accuracy dip.
+  - **Still-masked-row per-KV-head query-drift refresh (`a1:std:mmean:1.35:min_t=2:cool=2`)** with Hopper-wave-aware
+    `predicated_lse_launch` (`3.1–3.2×` faster at 25% active KV heads; `< 14 µs/layer` drift check across all 3 models):
+    #1 on LLaDA (`58.27`, `+1.45`; LongBench-v1 `+4.63` CI `[+0.36, +10.98]`), recovers multi-needle SDAR RULER-32K
+    (`62.37` vs `fix@95 63.14`, `+6.54` over `r=8`) at `-26%` discovery reads. Requires 2-line `ReqActive` predication
+    in `select_principled_fast` + `_fold_pack_pred` to remove `+1.6–1.8 ms/step` un-predicated select+pack overhead.
+  - **Free cross-block carry + `A1-mmean` (`a2:carry + a1_mmean`)** for compute-bound large blocks (`b = 256`, DG):
+    `+3.90` DG avg (`40.64` on GW-45K, `+14.59` vs `fix@95`, `+0.75` vs `allkept`), `1.099×` faster `W` than `fix@95`
+    (`4.886×` vs `dense_std`) at `1×128K` via `-18%` fewer denoising calls.
+- **Negative results to keep:**
+  - `A4a` (commit-pass masks) pruned in Phase 1 (ties/trails free `A2` `carry_first` across all 3 models).
+  - Layer-wide drift averaging (`layer=1`) drops `-5.77 / -6.54` on SDAR 16K/32K; per-KV-head granularity is essential.
+  - All-row drift averaging (`mean` vs `mmean`) loses `-4.6` to `-5.6` on SDAR RULER-32K.
+  - Block-1 fusion (`a4b:all`) hurts `SDAR lbv1` (`-5.3`) and `LLaDA ruler32k` (`-5.8`); keep fusion strictly `c >= 2`.
+  - Static Step-0 20% pools (`A3` / `p20_r4`) lead ALL-10 (`50.47`) and win/tie 8/10 cohorts, but fail multi-needle
+    `SDAR ruler32k` (`-8.46`) and `DG lbv2` (`-8.33`); use full-prefix `A1-mmean` for multi-needle safety.
+  - DG `b = 256, D = 512` 5-GLOBAL attention is already compute-bound at 1 block (`fused512` is `1.00–1.04×` of
+    `2×256`), so do not enable A4b on compute-bound `b = 256` attention.
+- Sources: `results/gate2h_dynamic_refresh_20261221/final_report/attempt001/summary.md`, `phase1_drift_and_microbench.csv`,
+  `phase2_live_refresh_results.csv`, `phase3_e2e_h100_1755mhz.csv`, `receipt.json`, `final_complete.json`.

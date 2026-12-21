@@ -1,0 +1,4 @@
+bench,model,config,batch,length,attn_dense256_5g_ms,attn_2x_dense256_5g_ms,attn_fused512_5g_ms,attn_fused_vs_2x_dense,attn_5g_saved_ms
+fused_commit_step0_dg_5g,dg,1x32768,1,32768,4.56438,9.12877,9.50677,1.04141,-0.378
+fused_commit_step0_dg_5g,dg,1x65536,1,65536,8.96987,17.9397,18.3463,1.02266,-0.406544
+fused_commit_step0_dg_5g,dg,1x131072,1,131072,17.895,35.79,36.4272,1.0178,-0.637135

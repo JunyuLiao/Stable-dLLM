@@ -1,3 +1,36 @@
+## 2026-12-21 — Gate 2H closed: Path A dynamic refresh & commit-coupled block transitions (D-090) — two strong Contribution 3 building blocks (`A4b:c2` + `A1-mmean`) ready for Gate 2I
+
+Commits on `multi-models`, all local and not pushed:
+- Supervisor docs (D-088 Gate 2G closeout, D-089 Path A proposal, D-090 Gate 2H handoff): `d8b137f18`.
+- Runners, kernels, policies, tests, frozen protocol, sanitized public records, final report, and this entry: the commit that adds this entry.
+
+Run facts:
+- One persistent H100 MPS lease, `2026-12-21T08:28:00Z` to `17:45:24Z`, **9.29 GPU-h** (inside `8.0–9.5 h` target, well below `10.5 h` hard cap). Release verified (`Default`, `0 MiB`, `0%`, `0` compute apps, `0` ECC); all 7 locked-clock `1755 MHz` timing blocks reset via `-rgc` rc 0; `private_cache/` purged.
+- Exposed dev cohorts ONLY (10 cohorts, 293 items: SDAR LongBench-v1/RULER-16K/32K, LLaDA LongBench-v1/v2/RULER-16K/32K, DG LongBench-v1/v2/GraphWalks-45K). Sealed inventory and unseen Gate 2 confirmation splits never opened.
+- Bit-exact `fix@95` smoke parity vs Gate 2E (`stage1/attempt002`) verified on all 3 models (SDAR RMSNorm pin active; DG `FIX_51994=1`). 10/10 CPU unit tests pass. Privacy scan: **0 findings**. Frozen kernels, prior `results/gate2*`, and `Global_Supervisor/` unchanged after `d8b137f18`.
+
+Conclusion (exploratory exposed-dev study; no unseen confirmation claim):
+- **Phase 1 (mechanistic audit + 1755 MHz microbenches):**
+  - Zero-KV-read diagonal query-drift logit bound (`dz_std`, `O(D)` state, `< 14 µs/layer`) beats V31 `unmasked_frac` across all 3 models (AUROC `0.77 / 0.76–0.82 / 0.99` vs `0.60 / 0.65 / 0.78`) and matches full key covariance `dz_cov` within `0.001` `dRmax`.
+  - Hopper-wave-aware chunk sizing (`predicated_lse_launch`) breaks the flat SM-under-occupancy wall and scales `fast_lse_predicated` `3.1–3.2×` faster at 25% active KV heads (`46.7 / 44.7 µs` vs `145.4 / 144.7 µs` frozen on SDAR `8×32K` / LLaDA `4×128K`). Parallel multi-CTA DG drift cut overhead from `192 -> 12 µs/layer`.
+  - Exact fused `[Commit(c) || Step 0(c+1)]` (`A4b`, `cos > 0.9999`) saves **9.8–16.1 ms/block** on SDAR and **12.5–13.9 ms/block** on LLaDA; on DG (`b=256, D=512`), 5 GLOBAL attention layers are already compute-bound at 256 rows (`1.00–1.04×` of `2×256`).
+  - **Pruned:** `A4a` (commit-pass masks) ties/trails free `A2` `carry_first` on all 3 models while requiring invasive FA4 edits.
+- **Phase 2 (Wave A + creative Wave B live closed-loop, 293 items):**
+  - **Still-masked-row per-KV-head logit-drift (`a1:std:mmean:1.35:min_t=2:cool=2`):** `#1` accuracy on LLaDA (`58.27`, `+1.45` vs `fix@95`; LongBench-v1 `36.93`, `+4.63` CI `[+0.36, +10.98]`), recovers multi-needle SDAR RULER-32K (`62.37` vs `fix@95 63.14`, beating `r=8` by `+6.54`) at `26%` fewer discovery reads; clean negative ablation (`layer=1`) drops `-5.77 / -6.54` on SDAR 16K/32K, proving per-KV-head granularity is essential.
+  - **DG `a2:carry + a1_mmean`:** lifts DG average to `39.24` (`+3.90` vs `fix@95`), reaching **`40.64`** on GraphWalks-45K (`+14.59` vs `fix@95`, `+0.75` vs `allkept`) with `18%` fewer denoising steps (`N = 816` vs `996`).
+  - **Pure inter-block exact fusion (`a4b:c2:p20_r4`):** `#1` Path A on SDAR (`55.91`, `-0.51`), strong on LLaDA (`57.82`, `+0.99`), eliminating `a4b:all`'s Block-1 (`C=1`) variance (`SDAR lbv1 33.41 -> 38.94`, `LLaDA ruler32k 83.33 -> 89.87`).
+  - **Nuanced `A3` (`a3:p20:from0:r4`):** highest ALL-10 mean (`50.47`, `+0.22` vs `fix@95`, `f_eff -31%`), winning/tying 8/10 cohorts, but misses late needles on `SDAR ruler32k` (`-8.46`) and `DG lbv2` (`-8.33`) — motivating full-prefix `A1-mmean` over a static Step-0 pool.
+- **Phase 3 (locked-clock 1755 MHz H100 E2E, 0 timed captures, exact-`N` accounting):**
+  - `a4b:c2:p20_r4` beats **both** `dense_std` and `dense_fused` plus `fix@95` on SDAR & LLaDA: SDAR `8×32K ruler32k` **`1.643×` vs `dense_std` / `1.554×` vs `dense_fused` / `1.112×` vs `fix@95`** per block (`W 1.081×` vs `fix@95`); LLaDA `8×32K ruler32k` **`1.276× / 1.063× / 1.194×`** per block (flipping `fix@95`'s `0.890×` deficit vs `dense_fused` into a clean win!); LLaDA `4×128K lbv1` **`1.407× / 1.341× / 1.121×`** per block.
+  - On DG `1×128K gw45k` (5 GLOBAL layers), `a2:carry + a1_mmean` reaches **`1.099×` faster `W` than `fix@95` (`4.886×` vs `dense_std`)**.
+  - **Actionable systems bottleneck for `A1`:** un-predicated frozen `select_principled_fast` + `pack` adds `~1.6–1.8 ms/step`; adding a 2-line `ReqActive` early exit unlocks `1.00–1.06×` vs `fix@95` from `A1-mmean` alone before stacking `a4b:c2`.
+
+Done: `results/gate2h_dynamic_refresh_20261221/final_report/attempt001/` (`summary.md`, `phase1_drift_and_microbench.csv`, `phase2_live_refresh_results.csv`, `phase3_e2e_h100_1755mhz.csv`, `receipt.json`, `privacy_scan.json`, `gpu_release_verification.json`, `final_complete.json`).
+
+Running: nothing. GPU released.
+
+Next: Gate 2I — wire the 2-line `ReqActive` early exit into `select_principled_fast` + `_fold_pack_pred`, combine **`A4b:c2 + A1-mmean` (`b=32`) / `A2-carry + A1-mmean` (`b=256`)**, and run pre-registered unseen confirmation against `dense_std`, `dense_fused`, and `fix@95`.
+
 ## 2026-12-21 — Gate 2G closed: benchmark-free budget selection (D-087) fails Stage 1; dynamic sparsity closed, pivot to Path A
 
 Commits on `multi-models`, all local and not pushed:
