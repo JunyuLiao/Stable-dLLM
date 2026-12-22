@@ -155,16 +155,18 @@ def live_rows():
             continue
         d = c.read(f)
         for geom, rec in d["results"].items():
+          for mode in dict.fromkeys(r.get("mode", "continuous") for r in rec["runs"]):
             by = defaultdict(lambda: defaultdict(list))
             for r in rec["runs"]:
-                by[r["arm"]][r["group"]].append(r)
+                if r.get("mode", "continuous") == mode:
+                    by[r["arm"]][r["group"]].append(r)
             W = {a: sum(median(x["W_ms"] for x in g) for g in gs.values()) for a, gs in by.items()}
             comp = {a: sum(g[0]["composed_ms"] for g in gs.values()) for a, gs in by.items()}
             for a, gs in by.items():
                 rs = [r for g in gs.values() for r in g]
                 n = sum(sum(g[0]["block_calls"]) for g in gs.values())
                 same = sum(gs[g][0]["output_sha256"] == by["dense_std"][g][0]["output_sha256"] for g in gs)
-                out.append(dict(section="live_wall_clock", source=f.name, geometry=geom, arm=a, prompts=rec["prompts"], batches=len(gs),
+                out.append(dict(section="live_wall_clock", source=f.name, geometry=geom, mode=mode, arm=a, prompts=rec["prompts"], batches=len(gs),
                                 lockstep_calls=n, live_W_ms=round(W[a], 2), composed_ms=round(comp[a], 2),
                                 live_over_composed=round(W[a] / comp[a], 4),
                                 live_speedup_vs_dense_std=round(W["dense_std"] / W[a], 4),

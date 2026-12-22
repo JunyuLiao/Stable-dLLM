@@ -382,8 +382,9 @@ def cmd_storecheck(args, eng, gate, pt):
         T, m0 = math.ceil(n / 64), length // 64
         parm, quota, cap, floor = primal_plan(prefix_budget(T, 1, .95), m0, g.NH)
         work, gen = k10.FloorWorkspace(g.U, T, 32, cap, T, "cuda"), g.full.gen
-        bad = dict(k=0, v=0, fp8=0, keep_map=0, kept_tiles=0)
+        bad, nan = dict(k=0, v=0, fp8=0, fp8_older_rows=0, keep_map=0, kept_tiles=0), dict(new_rows=0, older_rows=0)
         for l in range(g.L):
+            g.f8[l].extend(g.K[l], length - 32)                       # Geom stops at the last complete tile
             new = torch.randn((batch, 32, 2 * g.NKV, 128), device="cuda", dtype=torch.bfloat16, generator=gen) * 4
             kn, vn = new[:, :, :g.NKV].contiguous(), new[:, :, g.NKV:]   # LLaDA-like: K packed, V a strided slice
             ka, va, fa = g.K[l].clone(), g.V[l].clone(), g.f8[l].buf.clone()
@@ -403,10 +404,15 @@ def cmd_storecheck(args, eng, gate, pt):
                                                       scale=g.scale, units_per_kv=g.NH // g.NKV, floor=floor).clone())
             bad["k"] += int((ka != g.K[l]).sum())
             bad["v"] += int((va != g.V[l]).sum())
-            bad["fp8"] += int((fa[:, :length].float() != g.f8[l].buf[:, :length].float()).sum())
+            one, two = fa.view(torch.uint8), g.f8[l].buf.view(torch.uint8)        # raw bytes: a NaN equals itself
+            bad["fp8"] += int((one[:, length - 32:length] != two[:, length - 32:length]).sum())
+            bad["fp8_older_rows"] += int((one[:, :length - 32] != two[:, :length - 32]).sum())
+            nan["new_rows"] += int(torch.isnan(g.f8[l].buf[:, length - 32:length].float()).sum())
+            nan["older_rows"] += int(torch.isnan(g.f8[l].buf[:, :length - 32].float()).sum())
             bad["keep_map"] += int((maps[0] != maps[1]).sum())
             bad["kept_tiles"] += int(maps[0].sum())
-        out[g.name] = dict(mismatches={k: v for k, v in bad.items() if k != "kept_tiles"}, kept_tiles_compared=bad["kept_tiles"], layers=g.L)
+        out[g.name] = dict(mismatches={k: v for k, v in bad.items() if k != "kept_tiles"}, kept_tiles_compared=bad["kept_tiles"], fp8_nan=nan,
+                           f8_filled=int(g.f8[0].filled), layers=g.L)
         print(g.name, out[g.name], flush=True)
         del g
         free()

@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import hashlib
 from collections import Counter
 import json
 import os
@@ -276,8 +277,12 @@ class Live:
         torch.cuda.synchronize()
 
     # -------------------------------------------------------------------------------------------- decode loop
-    def decode(self, arm, seed=0):
-        """One lockstep decode after prefill. Returns (seconds, block call counts, pass counter, tokens, ended by EOS)."""
+    def decode(self, arm, seed=0, gap=0.):
+        """One lockstep decode after prefill. Returns (seconds, block call counts, pass counter, tokens, ended by EOS).
+
+        ``gap``: idle seconds after every denoising call, left out of the returned time. Continuous dense decoding at batch 8
+        draws the board's 700 W limit and loses clock, which would flatter the sparse arms; the gaps keep every arm at the
+        locked clock. The GPU is synchronized before a gap starts, so no GPU work can hide inside it."""
         import torch
         torch.manual_seed(seed)
         mask, Block, G = MASK[self.model], SAMPLER_OF[self.model], self.graphs
@@ -286,7 +291,7 @@ class Live:
         commit_key = {"dense_std": "commit_std", "fix@95": "commit_fp8"}.get(arm, "commit")
         n, calls, out, ended = Counter(), [], [[] for _ in range(self.B)], [False] * self.B
         torch.cuda.synchronize()
-        t0 = time.perf_counter()
+        slept, t0 = 0., time.perf_counter()
         for b in range(self.C):
             blocks = [Block(mask) for _ in range(self.B)]
             t = 0
@@ -308,6 +313,10 @@ class Live:
                 for r, blk in enumerate(blocks):
                     if not blk.done:
                         blk.update(x0[r], p0[r], lambda i, r=r: logits[r, i].float().cpu())
+                if gap:
+                    s0 = time.perf_counter()
+                    time.sleep(gap)
+                    slept += time.perf_counter() - s0
                 if all(x.done for x in blocks):
                     break
             prev = [x.cur for x in blocks]
@@ -322,7 +331,7 @@ class Live:
                 G[f"{commit_key}|{b}"][0].replay()
                 n[commit_key] += 1
         torch.cuda.synchronize()
-        return time.perf_counter() - t0, calls, n, out, all(ended)
+        return time.perf_counter() - t0 - slept, calls, n, out, all(ended)
 
 
 def choose(model, tag):
@@ -341,6 +350,7 @@ def main(argv=None):
     ap.add_argument("--prompts", type=int, default=16)
     ap.add_argument("--repeats", type=int, default=3)
     ap.add_argument("--arms", nargs="+", default=list(ARMS))
+    ap.add_argument("--pace-ms", type=float, default=60., help="idle gap after each call in the extra paced runs (batch > 1)")
     ap.add_argument("--tag", required=True)
     args = ap.parse_args(argv)
     os.umask(0o077)
@@ -386,18 +396,20 @@ def main(argv=None):
                 for a in args.arms:                                  # untimed warm-up
                     live.decode(a, seed=gi)
                 before = gate.snapshot()
+                modes = [("continuous", 0.)] + ([("paced", args.pace_ms / 1e3)] if B > 1 and args.pace_ms else [])
                 for rep in range(args.repeats):
-                    for a in rng.sample(args.arms, len(args.arms)):
+                    for (mode, gap), a in rng.sample([(m, a) for m in modes for a in args.arms], len(modes) * len(args.arms)):
                         time.sleep(.5)
                         w0 = time.monotonic()
-                        W, calls, n, out, ended = live.decode(a, seed=gi)
+                        W, calls, n, out, ended = live.decode(a, seed=gi, gap=gap)
                         w = pt.clock_window(w0, time.monotonic())
-                        runs.append(dict(group=gi, repeat=rep, arm=a, W_ms=W * 1e3, block_calls=calls, passes=dict(n), ended=ended,
+                        runs.append(dict(group=gi, repeat=rep, arm=a, mode=mode, W_ms=W * 1e3, block_calls=calls, passes=dict(n), ended=ended,
                                          mean_mhz=float(w[:, 1].mean()), min_mhz=int(w[:, 1].min()),
-                                         max_power_w=float(w[:, 3].max() / 1e3), output_sha256=c.json_digest(out)))
+                                         max_power_w=float(w[:, 3].max() / 1e3), output_sha256=hashlib.sha256(json.dumps(out).encode()).hexdigest()))
                         private[f"{B}|{gi}|{a}"] = out
                 assert gate.snapshot() == before, "graph capture or compile inside a timed decode"
-                line = {a: round(min(r["W_ms"] for r in runs if r["group"] == gi and r["arm"] == a), 1) for a in args.arms}
+                line = {f"{a}|{m}": round(min(r["W_ms"] for r in runs if (r["group"], r["arm"], r["mode"]) == (gi, a, m)), 1)
+                        for m, _ in modes for a in args.arms}
                 print(f"B={B} group {gi}: W ms {line}", flush=True)
             mid = args.blocks // 2                                   # step costs of the middle block, same graphs
             pt.scope = f"live|{B}"

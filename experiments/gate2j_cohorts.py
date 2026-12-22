@@ -172,6 +172,8 @@ def load_parents():
     os.environ["GATE0_SEED_CONTEXT"] = "GraphWalks"
     for i, r in enumerate(sorted(rows, key=lambda x: int(x["id"].split("-")[1]))):
         p = s2.GW_RESERVE_PREP / "private" / f"{r['id']}.json"
+        if not p.exists():                                            # attempt003 kept the manifest; same rule as Gate 2S-2
+            p = s2.GW_ROOT / "preparation/attempt002/rendered/private" / f"{r['id']}.json"
         tokens = json.loads(p.read_text())
         assert digest(json_bytes(tokens)) == r["input_sha256"] and len(tokens) == r["prompt_tokens"]
         assert len(tokens) + s2.GW_CAP + s2.RESERVE <= s2.CONTEXT
