@@ -27,6 +27,27 @@ FORBIDDEN_JSON_KEYS = {
     "output_ids", "token_ids", "input_ids", "tokens", "text",
 }
 
+# One field of the frozen protocol has a name that the key rule blocks. It describes an experiment and holds no benchmark
+# reference. The exception needs the exact file, field and text, and privacy_scan.json lists it.
+REVIEWED = {("protocol/gate2j_protocol.json", "stage1.refresh_period.reference"):
+            "Gate 2I dev records of r4 (same controllers; 2-item bit-exact smoke)"}
+
+
+def _lookup(obj, path):
+    for k in path.split("."):
+        obj = obj.get(k) if isinstance(obj, dict) else None
+    return obj
+
+
+def split_reviewed(findings, study_root):
+    """(open findings, reviewed exceptions); anything that is not an exact match stays open."""
+    keep, reviewed = [], []
+    for f in findings:
+        want = REVIEWED.get((f.get("file"), f.get("key")))
+        ok = f.get("kind") == "forbidden_json_key" and want is not None and _lookup(c.read(study_root / f["file"]), f["key"]) == want
+        (reviewed if ok else keep).append(f)
+    return keep, reviewed
+
 
 def _scan_json_obj(obj, rel, findings, path=""):
     if isinstance(obj, dict):
@@ -74,10 +95,12 @@ def privacy_scan(study_root: Path):
                     _scan_json_obj(json.loads(line), f"{rel}:{ln}", findings)
                 except Exception as e:
                     findings.append(dict(file=f"{rel}:{ln}", kind="jsonl_parse_error", detail=str(e)))
+    findings, reviewed = split_reviewed(findings, study_root)
     return dict(
         gate="2J",
         study=c.rel(study_root),
         files_scanned=scanned,
+        reviewed_exceptions=[dict(f, reason="field name only; the text describes an experiment, not benchmark content") for f in reviewed],
         canonical_scan_tree_findings=len(base.get("findings") or []),
         finding_count=len(findings),
         findings=findings,

@@ -245,3 +245,22 @@ def test_call_counts():
     before, after, chosen = step_costs(stats)
     assert set(before) == set(after) and all(after[k] <= before[k] for k in ("dense", "commit", "held", "full", "allkept"))
     assert all(v in STEP_OPS for v in chosen.values())
+
+
+def test_privacy_exception_is_exact(tmp_path):
+    from experiments import gate2j_report as r
+    (rel, key), text = next(iter(r.REVIEWED.items()))
+    (tmp_path / "protocol").mkdir()
+    hit = dict(file=rel, kind="forbidden_json_key", key=key)
+
+    def put(value):
+        obj = value
+        for k in reversed(key.split(".")):
+            obj = {k: obj}
+        (tmp_path / rel).write_text(json.dumps(obj))
+    put(text)
+    assert r.split_reviewed([hit], tmp_path) == ([], [hit])
+    put("some benchmark answer")
+    assert r.split_reviewed([hit], tmp_path) == ([hit], [])
+    other = dict(file=rel, kind="private_path", match="x")
+    assert r.split_reviewed([other], tmp_path) == ([other], [])
