@@ -1,0 +1,17 @@
+model,config,seed,planted,pattern,active_kv,keep_diff_active,keep_diff_inactive,log_mass_diff,phantom_max_abs_err,q_ref_diff,lists_equal,active_as_commanded,drift_max_rel_err,key_std_max_rel_err
+dg,1x65536,11,False,none,0,0,0,0,0,0,True,True,5.96542e-08,1.19209e-07
+dg,1x65536,11,False,kv0,1,0,0,0,0,0,True,True,5.96542e-08,1.19209e-07
+dg,1x65536,11,False,kv1,1,0,0,0,0,0,True,True,5.96542e-08,1.19209e-07
+dg,1x65536,11,False,all,2,0,0,0,0,0,True,True,5.96542e-08,1.19209e-07
+dg,1x65536,12,False,none,0,0,0,0,0,0,True,True,1.19237e-07,1.19204e-07
+dg,1x65536,12,False,kv0,1,0,0,0,0,0,True,True,1.19237e-07,1.19204e-07
+dg,1x65536,12,False,kv1,1,0,0,0,0,0,True,True,1.19237e-07,1.19204e-07
+dg,1x65536,12,False,all,2,0,0,0,0,0,True,True,1.19237e-07,1.19204e-07
+dg,1x131072,11,False,none,0,0,0,0,0,0,True,True,1.19119e-07,1.19209e-07
+dg,1x131072,11,False,kv0,1,0,0,0,0,0,True,True,1.19119e-07,1.19209e-07
+dg,1x131072,11,False,kv1,1,0,0,0,0,0,True,True,1.19119e-07,1.19209e-07
+dg,1x131072,11,False,all,2,0,0,0,0,0,True,True,1.19119e-07,1.19209e-07
+dg,1x131072,12,False,none,0,0,0,0,0,0,True,True,0,1.19204e-07
+dg,1x131072,12,False,kv0,1,0,0,0,0,0,True,True,0,1.19204e-07
+dg,1x131072,12,False,kv1,1,0,0,0,0,0,True,True,0,1.19204e-07
+dg,1x131072,12,False,all,2,0,0,0,0,0,True,True,0,1.19204e-07

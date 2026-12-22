@@ -1,0 +1,131 @@
+{
+ "ablation": "drift@1.35/cool2",
+ "arms": {
+  "dg": {
+   "ablation": "a2:carry:a1_std_mmean_1.35:cool=2",
+   "candidate": "a2:carry:r4"
+  },
+  "llada": {
+   "ablation": "a4b:c2:a1_std_mmean_1.35:cool=2",
+   "candidate": "a4b:c2:r4"
+  },
+  "sdar": {
+   "ablation": "a4b:c2:a1_std_mmean_1.35:cool=2",
+   "candidate": "a4b:c2:r4"
+  }
+ },
+ "branch": "multi-models",
+ "c3_unified": "r4",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "2I",
+ "git_commit": "2437ac83a9168f34d901905a309b0a2a6f2e6441",
+ "one_threshold_for_all_models": true,
+ "reasons": [
+  "best cooldown-1 ALL-10 51.22; within 1.0 pt: ['drift@1.20', 'drift@1.35']; cheapest: drift@1.35",
+  "drift@1.35/cool2 replaces drift@1.35: accuracy -0.13 pt, cost -3.2%",
+  "drift@1.35/cool2 vs r4: ALL-10 +1.31 pt (need >= -0.5: True); per model {'sdar': -1.8, 'llada': 2.34, 'dg': 3.06} (need >= -2.0: True); cost ratio 1.047 (cost rule: False)"
+ ],
+ "status": "locked",
+ "summary": [
+  {
+   "all10": null,
+   "cost_vs_r4": null,
+   "dg_cost_vs_r4": null,
+   "dg_mean": null,
+   "llada_cost_vs_r4": null,
+   "llada_mean": 56.35000080275814,
+   "sdar_cost_vs_r4": null,
+   "sdar_mean": 59.12909216904918,
+   "unified": "allkept_fa4"
+  },
+  {
+   "all10": 50.376093905642826,
+   "cost_vs_r4": 1.1101952438309202,
+   "dg_cost_vs_r4": 1.3085860038675134,
+   "dg_mean": 37.18724370480749,
+   "llada_cost_vs_r4": 1.0412463409731298,
+   "llada_mean": 58.20370408634893,
+   "sdar_cost_vs_r4": 1.0042511277984465,
+   "sdar_mean": 53.12813053220335,
+   "unified": "drift@1.20"
+  },
+  {
+   "all10": 51.216907391831896,
+   "cost_vs_r4": 1.0818903457769875,
+   "dg_cost_vs_r4": 1.1505988435749697,
+   "dg_mean": 39.82064766766748,
+   "llada_cost_vs_r4": 1.0597587469231113,
+   "llada_mean": 58.4008446715967,
+   "sdar_cost_vs_r4": 1.0385293942538156,
+   "sdar_mean": 53.03458407630992,
+   "unified": "drift@1.35"
+  },
+  {
+   "all10": 51.08274384781488,
+   "cost_vs_r4": 1.046790186438296,
+   "dg_cost_vs_r4": 1.0830621509154306,
+   "dg_mean": 36.4390907523865,
+   "llada_cost_vs_r4": 1.0377689059335469,
+   "llada_mean": 59.628039293829275,
+   "sdar_cost_vs_r4": 1.0205279284813056,
+   "sdar_mean": 54.332669681890735,
+   "unified": "drift@1.35/cool2"
+  },
+  {
+   "all10": 49.6002630928733,
+   "cost_vs_r4": 1.0469204424425655,
+   "dg_cost_vs_r4": 1.1595074541274468,
+   "dg_mean": 35.03677893280733,
+   "llada_cost_vs_r4": 1.0336392759546598,
+   "llada_mean": 57.59674454074839,
+   "sdar_cost_vs_r4": 0.957411174328886,
+   "sdar_mean": 53.501771989105826,
+   "unified": "drift@1.50"
+  },
+  {
+   "all10": 49.299495056989954,
+   "cost_vs_r4": null,
+   "dg_cost_vs_r4": null,
+   "dg_mean": 32.14803247583846,
+   "llada_cost_vs_r4": null,
+   "llada_mean": 56.823736862831026,
+   "sdar_cost_vs_r4": null,
+   "sdar_mean": 56.418635230353324,
+   "unified": "fix@95"
+  },
+  {
+   "all10": 49.76799322341903,
+   "cost_vs_r4": 1.0,
+   "dg_cost_vs_r4": 1.0,
+   "dg_mean": 33.37530222242764,
+   "llada_cost_vs_r4": 1.0,
+   "llada_mean": 57.28776075724282,
+   "sdar_cost_vs_r4": 1.0,
+   "sdar_mean": 56.13432751264538,
+   "unified": "r4"
+  },
+  {
+   "all10": null,
+   "cost_vs_r4": null,
+   "dg_cost_vs_r4": null,
+   "dg_mean": null,
+   "llada_cost_vs_r4": 0.949206164644933,
+   "llada_mean": 56.874140812553,
+   "sdar_cost_vs_r4": 1.0107774354234698,
+   "sdar_mean": 51.41936671413571,
+   "unified": "rinf"
+  }
+ ],
+ "unseen_panels_opened_before_lock": 0,
+ "utc": "2026-12-22T00:09:23.012623+00:00"
+}
