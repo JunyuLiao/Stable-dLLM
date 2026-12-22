@@ -368,8 +368,11 @@ def cmd_stage3(args):
 
 def cmd_parents(args):
     """Unseen GW-90K parents: live batch-1 wall clock of the clean (audit-free) passes, paired by item."""
-    root = c.STAGE2 / c.PARENTS_PANEL / "clean"
-    arms, rng, rows = by_arm(root), np.random.default_rng(c.BOOT_SEED), []
+    arms, rng, rows = {}, np.random.default_rng(c.BOOT_SEED), []
+    for attempt in ("attempt001", "attempt002"):                      # amendment002: disjoint questions per arm
+        for a, r in by_arm(c.STAGE2.parent / attempt / c.PARENTS_PANEL / "clean").items():
+            assert not set(r) & set(arms.setdefault(a, {})), "a question was run twice"
+            arms[a].update(r)
     keys = sorted(set.intersection(*(set(r) for r in arms.values())))
     idx = rng.integers(0, len(keys), (c.BOOT_DRAWS, len(keys)))
     col = lambda a, f: np.array([arms[a][k][f] for k in keys], float)

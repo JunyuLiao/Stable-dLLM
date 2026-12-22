@@ -106,11 +106,13 @@ def main(argv=None):
     p.add_argument("--smoke-arms", nargs="*", default=[])
     p.add_argument("--smoke", type=int, default=2)
     p.add_argument("--limit", type=int, default=0)
+    p.add_argument("--start", type=int, default=0, help="first row (rows before it are in an earlier attempt)")
+    p.add_argument("--attempt", default=c.STAGE2.name, help="a relaunch writes to a new attempt directory")
     p.add_argument("--stop-hours", type=float, default=c.SOFT_CUTOFF_HOURS)
     args = p.parse_args(argv)
     assert args.stage == STAGE
     os.umask(0o077)
-    out = c.STAGE1_DEV if args.stage == "dev" else c.STAGE2
+    out = c.STAGE1_DEV if args.stage == "dev" else c.STAGE2.parent / args.attempt
     assert c.read(c.PROTOCOL).get("status") == "frozen"
     full = args.mode == "FULL"
     every = args.arms + args.clean_arms + args.smoke_arms
@@ -203,6 +205,8 @@ def main(argv=None):
                     path = lambda ph, a: out / sub / ph / arm_dir(a) / "records.jsonl"
                     done = {(ph, a): set(digests(path(ph, a))) for ph in ("audit", "clean", "smoke") for a in every}
                     for pos, row in enumerate(rows[:args.limit] if args.limit else rows):
+                        if pos < args.start:
+                            continue
                         work = [("smoke", a) for a in args.smoke_arms if pos < args.smoke and a not in args.arms]
                         work += [("audit", a) for a in args.arms] + [("clean", a) for a in args.clean_arms]
                         work = [w for w in work if row["item_key"] not in done[w]]

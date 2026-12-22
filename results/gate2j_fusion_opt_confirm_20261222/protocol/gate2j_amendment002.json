@@ -1,0 +1,32 @@
+{
+ "amendment": "002",
+ "branch": "multi-models",
+ "change": "the first sparse process is stopped at a question boundary; attempt002 runs the clean (audit = False, 1755 MHz) pass only: first the dense arm on all questions, then the sparse arms on the questions that attempt001 did not reach, all with the frozen 8.2 h stop",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "experiments/gate2j_analyze.py",
+  "experiments/gate2j_dg_runner.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "frozen_plan": "audit pass and clean pass for each of the three locked arms on 38 questions, stop at 8.2 lease hours",
+ "gate": "2J",
+ "git_commit": "f84f973c0342a620795029626be5f4cb11b458d0",
+ "kept": "arms, seeds, questions, order, token limits and scoring are unchanged; attempt001 is retained and its questions are not repeated",
+ "known_when_decided": "sparse-arm results of the finished questions (every answer reached the 32,768-token limit with F1 = 0). Public records of earlier studies show the same for dense attention on this problem type, so this panel measures speed at equal output length and cannot measure accuracy",
+ "lease_hours": 7.059,
+ "measured": {
+  "questions_done": 6,
+  "seconds_per_question_two_arms_two_passes": 156.3,
+  "sparse_arms_projected_end_hours": 8.45
+ },
+ "subject": "Priority 4 (GW-90K parents): clean passes only after the first questions",
+ "utc": "2026-12-22T16:43:14.114845+00:00",
+ "why": "at the measured pace the dense arm would get no time. The clean record already holds the official F1, N, C and T; the audit pass adds tile counts"
+}
