@@ -1,0 +1,1154 @@
+{
+ "audit": false,
+ "branch": "multi-models",
+ "clock": {
+  "after": {
+   "mem_mhz": 2619.0,
+   "power_w": 187.71,
+   "sm_mhz": 1935.0,
+   "temp_c": 45.0,
+   "throttle": "0x0000000000000024"
+  },
+  "before": {
+   "mem_mhz": 2619.0,
+   "power_w": 125.67,
+   "sm_mhz": 1755.0,
+   "temp_c": 42.0,
+   "throttle": "0x0000000000000000"
+  },
+  "locked": true,
+  "mhz": 1755,
+  "reset_returncode": 0,
+  "reset_utc": "2026-12-22T16:12:01.215358+00:00",
+  "stderr": "",
+  "stdout": "GPU clocks set to \"(gpuClkMin 1755, gpuClkMax 1755)\" for GPU 00000000:04:00.0\nAll done.",
+  "utc": "2026-12-22T16:05:36.129011+00:00"
+ },
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "experiments/gate2j_live.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "2J",
+ "git_commit": "4e13e376ca74973dd18000dc6f72aa84c9a8fcf8",
+ "lease_hours": 6.5391,
+ "length": 16384,
+ "model": "sdar",
+ "results": {
+  "sdar_1x16384": {
+   "blocks": 3,
+   "config": "sdar_1x32768",
+   "prompts": 8,
+   "runs": [
+    {
+     "W_ms": 383.13448894768953,
+     "arm": "dense_fused",
+     "block_calls": [
+      11,
+      17,
+      9
+     ],
+     "composed_ms": 381.20052,
+     "ended": false,
+     "group": 0,
+     "max_power_w": 284.064,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "8d969a5ab36b83ad9ee3b55dad82acba8bcae4aa7ab98bf1cbcbbd8a1afb4bd4",
+     "passes": {
+      "dense": 35,
+      "fused": 2
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 391.87901094555855,
+     "arm": "dense_std_opt",
+     "block_calls": [
+      11,
+      16,
+      9
+     ],
+     "composed_ms": 388.88256,
+     "ended": false,
+     "group": 0,
+     "max_power_w": 269.0,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "8d969a5ab36b83ad9ee3b55dad82acba8bcae4aa7ab98bf1cbcbbd8a1afb4bd4",
+     "passes": {
+      "commit": 2,
+      "dense": 36
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 251.40482932329178,
+     "arm": "fix@95",
+     "block_calls": [
+      11,
+      7,
+      5
+     ],
+     "composed_ms": 248.65949999999998,
+     "ended": false,
+     "group": 0,
+     "max_power_w": 263.936,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "6f6737aee0f6be088e94ef98106aac66277ded2026c61da23a8be787b7fb0110",
+     "passes": {
+      "commit_fp8": 2,
+      "full": 7,
+      "held": 16
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 395.74126061052084,
+     "arm": "dense_std",
+     "block_calls": [
+      11,
+      16,
+      9
+     ],
+     "composed_ms": 393.43562,
+     "ended": false,
+     "group": 0,
+     "max_power_w": 260.011,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "8d969a5ab36b83ad9ee3b55dad82acba8bcae4aa7ab98bf1cbcbbd8a1afb4bd4",
+     "passes": {
+      "commit_std": 2,
+      "dense_std": 36
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 253.96992824971676,
+     "arm": "locked",
+     "block_calls": [
+      11,
+      7,
+      7
+     ],
+     "composed_ms": 250.99364,
+     "ended": false,
+     "group": 0,
+     "max_power_w": 214.487,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "6f6737aee0f6be088e94ef98106aac66277ded2026c61da23a8be787b7fb0110",
+     "passes": {
+      "full": 7,
+      "fused": 2,
+      "held": 16
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 627.4622343480587,
+     "arm": "locked",
+     "block_calls": [
+      32,
+      31
+     ],
+     "composed_ms": 622.99661,
+     "ended": true,
+     "group": 1,
+     "max_power_w": 297.012,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "d052b79407c0c0eae264ca87f08556f8e66fd285a55b8a0e88acd8507cc1b9fb",
+     "passes": {
+      "full": 16,
+      "fused": 1,
+      "held": 46
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 334.4023637473583,
+     "arm": "dense_std",
+     "block_calls": [
+      32
+     ],
+     "composed_ms": 332.2272,
+     "ended": true,
+     "group": 1,
+     "max_power_w": 278.602,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "bec915409ba1382c447546f84ca43cb31eb0e20d91a9cf4694f6840cc37f408a",
+     "passes": {
+      "dense_std": 32
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 330.7121368125081,
+     "arm": "dense_std_opt",
+     "block_calls": [
+      32
+     ],
+     "composed_ms": 328.75968,
+     "ended": true,
+     "group": 1,
+     "max_power_w": 269.035,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "bec915409ba1382c447546f84ca43cb31eb0e20d91a9cf4694f6840cc37f408a",
+     "passes": {
+      "dense": 32
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 635.9445918351412,
+     "arm": "fix@95",
+     "block_calls": [
+      32,
+      31
+     ],
+     "composed_ms": 631.15262,
+     "ended": true,
+     "group": 1,
+     "max_power_w": 277.524,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "d052b79407c0c0eae264ca87f08556f8e66fd285a55b8a0e88acd8507cc1b9fb",
+     "passes": {
+      "commit_fp8": 1,
+      "full": 16,
+      "held": 47
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 330.90823143720627,
+     "arm": "dense_fused",
+     "block_calls": [
+      32
+     ],
+     "composed_ms": 328.75968,
+     "ended": true,
+     "group": 1,
+     "max_power_w": 209.073,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "bec915409ba1382c447546f84ca43cb31eb0e20d91a9cf4694f6840cc37f408a",
+     "passes": {
+      "dense": 32
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 187.34918627887964,
+     "arm": "dense_std",
+     "block_calls": [
+      9,
+      3,
+      4
+     ],
+     "composed_ms": 185.79361999999998,
+     "ended": false,
+     "group": 2,
+     "max_power_w": 294.942,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "5416d4a55358c8e98f81f2e4eb1016afa9435f75cc24b507a84b69ce7c67e7ce",
+     "passes": {
+      "commit_std": 2,
+      "dense_std": 16
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 193.21720488369465,
+     "arm": "locked",
+     "block_calls": [
+      11,
+      3,
+      5
+     ],
+     "composed_ms": 190.78567999999999,
+     "ended": false,
+     "group": 2,
+     "max_power_w": 200.009,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "5416d4a55358c8e98f81f2e4eb1016afa9435f75cc24b507a84b69ce7c67e7ce",
+     "passes": {
+      "full": 5,
+      "fused": 2,
+      "held": 12
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 185.08786521852016,
+     "arm": "dense_std_opt",
+     "block_calls": [
+      9,
+      3,
+      4
+     ],
+     "composed_ms": 183.40776,
+     "ended": false,
+     "group": 2,
+     "max_power_w": 225.119,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "5416d4a55358c8e98f81f2e4eb1016afa9435f75cc24b507a84b69ce7c67e7ce",
+     "passes": {
+      "commit": 2,
+      "dense": 16
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 167.3190062865615,
+     "arm": "dense_fused",
+     "block_calls": [
+      9,
+      3,
+      4
+     ],
+     "composed_ms": 165.45198,
+     "ended": false,
+     "group": 2,
+     "max_power_w": 204.913,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "5416d4a55358c8e98f81f2e4eb1016afa9435f75cc24b507a84b69ce7c67e7ce",
+     "passes": {
+      "dense": 14,
+      "fused": 2
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 190.3921738266945,
+     "arm": "fix@95",
+     "block_calls": [
+      11,
+      2,
+      4
+     ],
+     "composed_ms": 188.45154,
+     "ended": false,
+     "group": 2,
+     "max_power_w": 204.379,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "5416d4a55358c8e98f81f2e4eb1016afa9435f75cc24b507a84b69ce7c67e7ce",
+     "passes": {
+      "commit_fp8": 2,
+      "full": 5,
+      "held": 12
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 628.6319429054856,
+     "arm": "dense_std_opt",
+     "block_calls": [
+      31,
+      29
+     ],
+     "composed_ms": 625.93836,
+     "ended": true,
+     "group": 3,
+     "max_power_w": 304.377,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "a73cb6ab6bda5067429e4aaae5766bb7ccee9a73702012495a1c6f435edbf7f3",
+     "passes": {
+      "commit": 1,
+      "dense": 60
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 636.0066840425134,
+     "arm": "dense_std",
+     "block_calls": [
+      31,
+      29
+     ],
+     "composed_ms": 632.7660099999999,
+     "ended": true,
+     "group": 3,
+     "max_power_w": 311.662,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "a73cb6ab6bda5067429e4aaae5766bb7ccee9a73702012495a1c6f435edbf7f3",
+     "passes": {
+      "commit_std": 1,
+      "dense_std": 60
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 619.8592241853476,
+     "arm": "dense_fused",
+     "block_calls": [
+      31,
+      29
+     ],
+     "composed_ms": 616.96047,
+     "ended": true,
+     "group": 3,
+     "max_power_w": 297.317,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "a73cb6ab6bda5067429e4aaae5766bb7ccee9a73702012495a1c6f435edbf7f3",
+     "passes": {
+      "dense": 59,
+      "fused": 1
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 220.4870143905282,
+     "arm": "locked",
+     "block_calls": [
+      22
+     ],
+     "composed_ms": 217.9162,
+     "ended": true,
+     "group": 3,
+     "max_power_w": 226.467,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "b7584a9407fe3f7a1ac0627cd67c70d4c1502cd7b8c7dbeb154988459459a81f",
+     "passes": {
+      "full": 6,
+      "held": 16
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 220.07015068084002,
+     "arm": "fix@95",
+     "block_calls": [
+      22
+     ],
+     "composed_ms": 217.9162,
+     "ended": true,
+     "group": 3,
+     "max_power_w": 222.062,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "b7584a9407fe3f7a1ac0627cd67c70d4c1502cd7b8c7dbeb154988459459a81f",
+     "passes": {
+      "full": 6,
+      "held": 16
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 250.21101906895638,
+     "arm": "locked",
+     "block_calls": [
+      25
+     ],
+     "composed_ms": 248.02017999999998,
+     "ended": true,
+     "group": 4,
+     "max_power_w": 283.441,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "2e2c5b1c3e9771526353e4be2a3c934db0b460693b0c83b88164c19db159d8fd",
+     "passes": {
+      "full": 7,
+      "held": 18
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 314.20684792101383,
+     "arm": "dense_std",
+     "block_calls": [
+      30
+     ],
+     "composed_ms": 311.46299999999997,
+     "ended": true,
+     "group": 4,
+     "max_power_w": 253.47,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "17e4211a2f69f35caa4a467cfc15429731c8d24f23d0482e52b6faceb542ecca",
+     "passes": {
+      "dense_std": 30
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 250.52796676754951,
+     "arm": "fix@95",
+     "block_calls": [
+      25
+     ],
+     "composed_ms": 248.02017999999998,
+     "ended": true,
+     "group": 4,
+     "max_power_w": 251.393,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "2e2c5b1c3e9771526353e4be2a3c934db0b460693b0c83b88164c19db159d8fd",
+     "passes": {
+      "full": 7,
+      "held": 18
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 310.9191255643964,
+     "arm": "dense_fused",
+     "block_calls": [
+      30
+     ],
+     "composed_ms": 308.2122,
+     "ended": true,
+     "group": 4,
+     "max_power_w": 200.755,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "17e4211a2f69f35caa4a467cfc15429731c8d24f23d0482e52b6faceb542ecca",
+     "passes": {
+      "dense": 30
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 310.8013141900301,
+     "arm": "dense_std_opt",
+     "block_calls": [
+      30
+     ],
+     "composed_ms": 308.2122,
+     "ended": true,
+     "group": 4,
+     "max_power_w": 263.544,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "17e4211a2f69f35caa4a467cfc15429731c8d24f23d0482e52b6faceb542ecca",
+     "passes": {
+      "dense": 30
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 426.6380378976464,
+     "arm": "dense_std",
+     "block_calls": [
+      23,
+      8,
+      8
+     ],
+     "composed_ms": 424.58191999999997,
+     "ended": false,
+     "group": 5,
+     "max_power_w": 286.6,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "d9ae81a42e1aaf294ce2ed919632c9e0104fbf804216b0b51f60affc7f19f664",
+     "passes": {
+      "commit_std": 2,
+      "dense_std": 39
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 421.79077584296465,
+     "arm": "dense_std_opt",
+     "block_calls": [
+      23,
+      8,
+      8
+     ],
+     "composed_ms": 419.70378,
+     "ended": false,
+     "group": 5,
+     "max_power_w": 262.103,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "d9ae81a42e1aaf294ce2ed919632c9e0104fbf804216b0b51f60affc7f19f664",
+     "passes": {
+      "commit": 2,
+      "dense": 39
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 321.5052895247936,
+     "arm": "locked",
+     "block_calls": [
+      20,
+      5,
+      7
+     ],
+     "composed_ms": 318.38993999999997,
+     "ended": false,
+     "group": 5,
+     "max_power_w": 218.249,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "642c9546ec0e4a5a556a2b911d1c1f5f64661db64f877019ac921fdc9018bd63",
+     "passes": {
+      "full": 8,
+      "fused": 2,
+      "held": 22
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 404.28050979971886,
+     "arm": "dense_fused",
+     "block_calls": [
+      23,
+      8,
+      8
+     ],
+     "composed_ms": 401.748,
+     "ended": false,
+     "group": 5,
+     "max_power_w": 238.782,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "d9ae81a42e1aaf294ce2ed919632c9e0104fbf804216b0b51f60affc7f19f664",
+     "passes": {
+      "dense": 37,
+      "fused": 2
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 348.90345204621553,
+     "arm": "fix@95",
+     "block_calls": [
+      20,
+      5,
+      8
+     ],
+     "composed_ms": 346.15978,
+     "ended": false,
+     "group": 5,
+     "max_power_w": 256.542,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "642c9546ec0e4a5a556a2b911d1c1f5f64661db64f877019ac921fdc9018bd63",
+     "passes": {
+      "commit_fp8": 2,
+      "full": 9,
+      "held": 24
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 209.27964430302382,
+     "arm": "fix@95",
+     "block_calls": [
+      12,
+      3,
+      4
+     ],
+     "composed_ms": 207.09769999999997,
+     "ended": false,
+     "group": 6,
+     "max_power_w": 286.88,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "75208b38b2be94c35c5f94ba7ae20a24822e625df59334612eaf5b4f65583370",
+     "passes": {
+      "commit_fp8": 2,
+      "full": 5,
+      "held": 14
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 216.18127822875977,
+     "arm": "dense_std_opt",
+     "block_calls": [
+      12,
+      3,
+      4
+     ],
+     "composed_ms": 214.22898,
+     "ended": false,
+     "group": 6,
+     "max_power_w": 235.232,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "75208b38b2be94c35c5f94ba7ae20a24822e625df59334612eaf5b4f65583370",
+     "passes": {
+      "commit": 2,
+      "dense": 19
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 198.3490502461791,
+     "arm": "dense_fused",
+     "block_calls": [
+      12,
+      3,
+      4
+     ],
+     "composed_ms": 196.2732,
+     "ended": false,
+     "group": 6,
+     "max_power_w": 198.615,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "75208b38b2be94c35c5f94ba7ae20a24822e625df59334612eaf5b4f65583370",
+     "passes": {
+      "dense": 17,
+      "fused": 2
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 218.85857358574867,
+     "arm": "dense_std",
+     "block_calls": [
+      12,
+      3,
+      4
+     ],
+     "composed_ms": 216.93991999999997,
+     "ended": false,
+     "group": 6,
+     "max_power_w": 199.302,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "75208b38b2be94c35c5f94ba7ae20a24822e625df59334612eaf5b4f65583370",
+     "passes": {
+      "commit_std": 2,
+      "dense_std": 19
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 193.1503163650632,
+     "arm": "locked",
+     "block_calls": [
+      12,
+      3,
+      4
+     ],
+     "composed_ms": 190.78567999999999,
+     "ended": false,
+     "group": 6,
+     "max_power_w": 226.502,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "75208b38b2be94c35c5f94ba7ae20a24822e625df59334612eaf5b4f65583370",
+     "passes": {
+      "full": 5,
+      "fused": 2,
+      "held": 12
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 915.5845250934362,
+     "arm": "locked",
+     "block_calls": [
+      32,
+      28,
+      32
+     ],
+     "composed_ms": 909.79584,
+     "ended": true,
+     "group": 7,
+     "max_power_w": 355.508,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "c12d34ea8c74915b9ecbb8d9f3579b03f48a5582acdbecfc053063b082312bc9",
+     "passes": {
+      "full": 23,
+      "fused": 2,
+      "held": 67
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 929.1930990293622,
+     "arm": "dense_std_opt",
+     "block_calls": [
+      32,
+      27,
+      29
+     ],
+     "composed_ms": 923.11704,
+     "ended": true,
+     "group": 7,
+     "max_power_w": 396.08,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "b3bd40fa8d98f482a147715fcb83a033360909f7ea61fe8b429cbae5e9a8172c",
+     "passes": {
+      "commit": 2,
+      "dense": 88
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 937.7773040905595,
+     "arm": "dense_std",
+     "block_calls": [
+      32,
+      27,
+      29
+     ],
+     "composed_ms": 933.30482,
+     "ended": true,
+     "group": 7,
+     "max_power_w": 402.651,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "b3bd40fa8d98f482a147715fcb83a033360909f7ea61fe8b429cbae5e9a8172c",
+     "passes": {
+      "commit_std": 2,
+      "dense_std": 88
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 909.5804933458567,
+     "arm": "dense_fused",
+     "block_calls": [
+      32,
+      27,
+      29
+     ],
+     "composed_ms": 905.1612600000001,
+     "ended": true,
+     "group": 7,
+     "max_power_w": 396.342,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "b3bd40fa8d98f482a147715fcb83a033360909f7ea61fe8b429cbae5e9a8172c",
+     "passes": {
+      "dense": 86,
+      "fused": 2
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 903.8350638002157,
+     "arm": "fix@95",
+     "block_calls": [
+      32,
+      31,
+      26
+     ],
+     "composed_ms": 898.13862,
+     "ended": true,
+     "group": 7,
+     "max_power_w": 366.299,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "bca0e6dc7a21382f6dc9d17467def369086b54b9d931e4a8cb3ecfdd2fbcd06c",
+     "passes": {
+      "commit_fp8": 2,
+      "full": 23,
+      "held": 66
+     },
+     "repeat": 0
+    }
+   ],
+   "step_costs": {
+    "commit": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01263,
+     "max_power_w": 185.6,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 9.51396
+    },
+    "commit_fp8": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01293,
+     "max_power_w": 215.4,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 9.64274
+    },
+    "commit_std": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00735,
+     "max_power_w": 208.5,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 9.84001
+    },
+    "dense": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00962,
+     "max_power_w": 296.9,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 10.27374
+    },
+    "dense_std": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01197,
+     "max_power_w": 188.6,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 10.3821
+    },
+    "full": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01798,
+     "max_power_w": 252.0,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 11.45782
+    },
+    "fused": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.0121,
+     "max_power_w": 211.4,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 10.80981
+    },
+    "held": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01221,
+     "max_power_w": 187.2,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 9.32308
+    }
+   }
+  },
+  "sdar_8x16384": {
+   "blocks": 3,
+   "config": "sdar_8x32768",
+   "prompts": 8,
+   "runs": [
+    {
+     "W_ms": 1345.9006799384952,
+     "arm": "dense_fused",
+     "block_calls": [
+      32,
+      31,
+      9
+     ],
+     "composed_ms": 1297.5656,
+     "ended": false,
+     "group": 0,
+     "max_power_w": 704.733,
+     "mean_mhz": 1657.2018348623853,
+     "min_mhz": 1320,
+     "output_sha256": "9effe70f56b4be1a7141e6da51a8000d7477b73913a72bae91f7cb7c1f7cfe99",
+     "passes": {
+      "dense": 70,
+      "fused": 2
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 1362.7694537863135,
+     "arm": "dense_std_opt",
+     "block_calls": [
+      32,
+      31,
+      9
+     ],
+     "composed_ms": 1319.6095,
+     "ended": false,
+     "group": 0,
+     "max_power_w": 714.55,
+     "mean_mhz": 1670.7552870090635,
+     "min_mhz": 1350,
+     "output_sha256": "9effe70f56b4be1a7141e6da51a8000d7477b73913a72bae91f7cb7c1f7cfe99",
+     "passes": {
+      "commit": 2,
+      "dense": 72
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 1469.0292095765471,
+     "arm": "fix@95",
+     "block_calls": [
+      32,
+      30,
+      31
+     ],
+     "composed_ms": 1458.62473,
+     "ended": false,
+     "group": 0,
+     "max_power_w": 689.894,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "output_sha256": "466cf4a3b463acaf3ed6548ca0841cd551cc64293a2ff4832a8675dcbc0506b1",
+     "passes": {
+      "commit_fp8": 2,
+      "full": 24,
+      "held": 69
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 1419.666082598269,
+     "arm": "dense_std",
+     "block_calls": [
+      32,
+      29,
+      12
+     ],
+     "composed_ms": 1383.0999399999998,
+     "ended": false,
+     "group": 0,
+     "max_power_w": 707.598,
+     "mean_mhz": 1687.9130434782608,
+     "min_mhz": 1350,
+     "output_sha256": "ec8be8c71a64da5b353f36df543cee1ffdfbe951ea48f7696a4b164b7074470c",
+     "passes": {
+      "commit_std": 2,
+      "dense_std": 73
+     },
+     "repeat": 0
+    },
+    {
+     "W_ms": 1437.8506867215037,
+     "arm": "locked",
+     "block_calls": [
+      32,
+      31,
+      29
+     ],
+     "composed_ms": 1424.69538,
+     "ended": false,
+     "group": 0,
+     "max_power_w": 693.128,
+     "mean_mhz": 1750.7879656160458,
+     "min_mhz": 1725,
+     "output_sha256": "7597651f8e0312aed25c5cf40e1a29e58b41401c70f960a6581c87aebed6de4c",
+     "passes": {
+      "full": 23,
+      "fused": 2,
+      "held": 67
+     },
+     "repeat": 0
+    }
+   ],
+   "step_costs": {
+    "commit": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01642,
+     "max_power_w": 270.7,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 16.51715
+    },
+    "commit_fp8": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.02843,
+     "max_power_w": 349.3,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 16.6673
+    },
+    "commit_std": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01262,
+     "max_power_w": 266.8,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 17.54608
+    },
+    "dense": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00605,
+     "max_power_w": 375.7,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 17.8691
+    },
+    "dense_std": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01162,
+     "max_power_w": 378.5,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 18.46586
+    },
+    "full": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.12862,
+     "max_power_w": 272.8,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 19.74909
+    },
+    "fused": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.13685,
+     "max_power_w": 255.6,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 23.3643
+    },
+    "held": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.0037,
+     "max_power_w": 462.4,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 13.78713
+    }
+   }
+  }
+ },
+ "stage": "stage3_live",
+ "utc": "2026-12-22T16:12:01.217969+00:00"
+}
