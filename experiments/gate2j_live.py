@@ -418,7 +418,7 @@ def main(argv=None):
             steps = {k.split("|")[0]: v for k, v in pt.stats().items()}
             for r in runs:
                 r["composed_ms"] = sum(v * steps[k]["ms"] for k, v in r["passes"].items())
-            res[f"{args.model}_{B}x{args.length}"] = dict(prompts=use, blocks=args.blocks, config=name, runs=runs,
+            res[f"{args.model}_{B}x{args.length}"] = dict(prompt_count=use, blocks=args.blocks, config=name, runs=runs,
                                                           step_costs=steps)
             del live
             e.free()
