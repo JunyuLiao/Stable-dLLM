@@ -336,3 +336,13 @@ def test_b32_geometries_use_a_supported_commit():
         cap = 2 * prefix_budget(tiles, 1, 0.95)
         bc = ki._pow2(cap)
         assert bc >= cap and per * bc <= 8192
+
+
+def test_dev_overlap_is_proven_or_refused():
+    from experiments.gate2i_analyze import overlap_keys
+    panel = {f"p{i}": dict(idx=i, output_sha256=f"h{i}") for i in range(6)}
+    dev = {f"other{i}": dict(idx=i, output_sha256=f"h{i}") for i in range(3)}          # different key scheme
+    assert overlap_keys(dev, panel) == {"p0", "p1", "p2"}
+    for bad in ({}, {**dev, "x": dict(idx=9, output_sha256="h9")}, {**dev, "x": dict(idx=4, output_sha256="other")}):
+        with pytest.raises(ValueError):
+            overlap_keys(bad, panel)

@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 from collections import defaultdict
 import csv
+import itertools
 import json
 import math
 from pathlib import Path
@@ -392,6 +393,24 @@ DEV_IN_PANEL = {"dg_lbv2_strat60": ("dg", "lbv2"), "llada_lbv2_strat100": ("llad
 GEO95 = {"geo_2_disc-fast-95", "geo_2_disc-fast_at_95"}
 
 
+def overlap_keys(dev, panel):
+    """Panel keys of the Stage 2 dev items. Item keys are gate-specific, so rows are matched by position and each match
+    must be proven by an identical output of the same arm; an empty or partial match is an error, never "no overlap"."""
+    by_idx = {r["idx"]: (k, r) for k, r in panel.items()}
+    out = {by_idx[r["idx"]][0] for r in dev.values()
+           if r["idx"] in by_idx and by_idx[r["idx"]][1]["output_sha256"] == r["output_sha256"]}
+    if not dev or len(out) != len(dev):
+        raise ValueError(f"dev overlap not proven: {len(out)} of {len(dev)} dev items matched")
+    return out
+
+
+def dev_keys(panel, cand):
+    m, cohort = DEV_IN_PANEL[panel]
+    arm = next(iter(cand.values()))["arm"]
+    root = (c.STAGE2_DG / f"dg_{cohort}/audit") if m == "dg" else c.STAGE2 / f"{m}_{cohort}"
+    return overlap_keys(load(root / arm_dir(arm) / "records.jsonl"), cand)
+
+
 def dg_scores(panel, arm):
     """Per-item scores (item_key -> 0..100) of an earlier DiffusionGemma audit arm."""
     f = (c.GATE2S4 / f"private/scores/audit__{arm}.json" if panel == "dg_lbv2_strat60" else
@@ -436,8 +455,7 @@ def cmd_stage3(args):
         keyset = set(cand)
         subsets = {"all": keyset}
         if panel in DEV_IN_PANEL:
-            dm, dc = DEV_IN_PANEL[panel]
-            dev = set(load(c.GATE2H / f"phase2_wavea/attempt001/{dm}_{dc}/{arm_dir('fix@95')}/records.jsonl"))
+            dev = dev_keys(panel, cand)
             subsets.update(exclude_dev=keyset - dev, dev_only=keyset & dev)
         for sub, keys in subsets.items():
             pick = lambda recs: {k: dict(r, task=task[k]) for k, r in recs.items() if k in keys}
@@ -467,11 +485,52 @@ def cmd_stage3(args):
     out.mkdir(parents=True, exist_ok=True)
     keys = list(dict.fromkeys(k for r in rows for k in r))
     c.write_csv(out / "stage3_panels.csv", [{k: r.get(k, "") for k in keys} for r in rows])
+    pooled_contrasts(lock, out)
     ci = lambda r, t: f"{r[f'd_{t}']:+.2f} [{r[f'd_{t}_lo']:+.2f}, {r[f'd_{t}_hi']:+.2f}]" if f"d_{t}" in r else "-"
     for r in rows:
         if r["role"] != "baseline" or r["arm"] in ("fix@95", "native_dense", "dense_full_fix51994", "allkept_fa4") or args.all:
             print(f"{r['panel']:21}{r['subset']:12}{r['arm'][:34]:35} n={r['n']:3} acc={r['accuracy']:6.2f} N={r['N']:8.1f} "
                   f"N/C={r['N_over_C']:5.2f} | fix {ci(r, 'fix95')} | dense {ci(r, 'dense')} | cand {ci(r, 'candidate')}")
+
+
+def pooled_contrasts(lock, out):
+    """Equal-panel mean of the paired differences over complete panels (dev items excluded). Descriptive: this pooled
+    contrast was not named in the frozen protocol."""
+    data = {}
+    for panel, meta in c.PANELS.items():
+        m = meta["model"]
+        base = c.STAGE3 / panel / ("audit" if m == "dg" else "")
+        new = {next(iter(r.values()))["arm"]: r for r in (load(f) for f in sorted(base.glob("*/records.jsonl"))) if r}
+        cand, abl = (new.get(lock["arms"][m][k], {}) for k in ("candidate", "ablation"))
+        if len(cand) != meta["n"] or len(abl) != meta["n"]:
+            continue
+        ref = reference_arms(panel)
+        fix = next((v for k, v in ref.items() if k in GEO95), None) or new["fix@95"]
+        dense = ref.get("dense_full_fix51994") or ref["native_dense"]
+        keys = set(cand)
+        if panel in DEV_IN_PANEL:
+            keys -= dev_keys(panel, cand)
+        cut = lambda r: {k: v for k, v in r.items() if k in keys}
+        data[panel] = dict(candidate=cut(cand), ablation=cut(abl), fix95=cut(fix), dense=cut(dense),
+                           allkept=cut(ref["allkept_fa4"]))
+    rows, groups = [], {"all_panels": list(data), "without_gw90k": [p for p in data if p != "dg_gw90k"]}
+    for m in MODELS:
+        groups[f"{m}_panels"] = [p for p in data if c.PANELS[p]["model"] == m]
+    for g, panels in groups.items():
+        if not panels:
+            continue
+        for x, y in (("candidate", "fix95"), ("candidate", "ablation"), ("candidate", "dense"), ("ablation", "fix95"),
+                     ("ablation", "dense"), ("candidate", "allkept"), ("ablation", "allkept")):
+            q = [paired(data[p][x], data[p][y], p, seed=c.BOOT_SEED + i) for i, p in enumerate(panels)]
+            boot = np.mean([v["boot"] for v in q], axis=0)
+            lo, hi = np.percentile(boot, [2.5, 97.5])
+            rows.append(dict(group=g, panels=len(panels), items=sum(v["n"] for v in q), contrast=f"{x} - {y}",
+                             delta=round(float(np.mean([v["delta"] for v in q])), 3), lo=round(float(lo), 3),
+                             hi=round(float(hi), 3), status="descriptive, not pre-registered"))
+    c.write_csv(out / "stage3_pooled.csv", rows)
+    for r in rows:
+        print(f"POOLED {r['group']:14} {r['contrast']:24} panels={r['panels']} items={r['items']} "
+              f"{r['delta']:+.2f} [{r['lo']:+.2f}, {r['hi']:+.2f}]")
 
 
 def cmd_live(args):
@@ -534,14 +593,27 @@ def fixed_refresh_ms(calls, held, ref, first):
     return n_ref * ref + (sum(calls) - n_ref) * held
 
 
+def stage4_rows(m, timing):
+    """Stage 4 step costs. ``as_run``: the planned back-to-back pass, in which the 700 W board limit pulled some bursts
+    below the 1755 MHz lock. ``power_headroom``: the same ops with 150 ms idle before each burst; its drift step is the
+    40-pattern as-run mean times the headroom / back-to-back ratio measured on one common set of 10 patterns."""
+    rows = read_rows(c.STAGE4 / f"stage4_{m}.csv")
+    if timing == "as_run":
+        return rows
+    gap, base = (read_rows(c.STAGE4.parent / f"clockcheck_{m}_{t}/stage4_{m}.csv") for t in ("gap150", "gap0"))
+    pick = lambda R, r: next(x for x in R if (x["config"], x["row_type"], x["arm"]) == (r["config"], r["row_type"], r["arm"]))
+    k, out = f"{'attn' if m == 'dg' else 'step'}_drift_mean_ms", [r for r in gap if r["row_type"] == "primitives"]
+    for r in rows:
+        if r["row_type"] == "recorded_drift":
+            out.append(dict(r, **{k: r[k] * pick(gap, r)[k] / pick(base, r)[k]}))
+    return out
+
+
 def cmd_stage4(args):
     lock, out_rows = c.read(c.STAGE2_LOCK), []
     pub = read_rows(c.GATE2S1 / "final_report/attempt001/sota_e2e_h100_latency.csv")
-    for m in MODELS:
-        f = c.STAGE4 / f"stage4_{m}.csv"
-        if not f.exists():
-            continue
-        rows, pre = read_rows(f), "attn" if m == "dg" else "step"
+    for timing, m in itertools.product(("power_headroom", "as_run"), MODELS):
+        rows, pre = stage4_rows(m, timing), "attn" if m == "dg" else "step"
         for config, panel in STAGE4_PANEL[m].items():
             prim = [r for r in rows if r["config"] == config and r["row_type"] == "primitives"]
             sdir = c.STAGE3 / panel / ("audit" if m == "dg" else "")
@@ -600,7 +672,7 @@ def cmd_stage4(args):
                 bfix = f95[idx].sum(1) / a[idx].sum(1)
                 R = [counts[arm][k] for k in keys]
                 out_rows.append(dict(
-                    model=m, config=config, panel=panel, arm=arm, n=len(keys), scope="5 GLOBAL attention modules" if
+                    timing=timing, model=m, config=config, panel=panel, arm=arm, n=len(keys), scope="5 GLOBAL attention modules" if
                     m == "dg" else "full model", C=round(mean(r["C"] for r in R), 3), N=round(mean(r["N"] for r in R), 3),
                     N_over_C=round(sum(r["N"] for r in R) / sum(r["C"] for r in R), 3), decode_ms=round(float(a.mean()), 2),
                     ms_per_call=round(float(a.sum() / sum(r["N"] for r in R)), 4),
@@ -614,7 +686,7 @@ def cmd_stage4(args):
     out.mkdir(parents=True, exist_ok=True)
     c.write_csv(out / "stage4_decode.csv", out_rows)
     for r in out_rows:
-        print(f"{r['model']:5}{r['config']:9}{r['arm'][:34]:35} N/C={r['N_over_C']:6.2f} W={r['decode_ms']:10.1f}ms "
+        print(f"{r['timing'][:5]:6}{r['model']:5}{r['config']:9}{r['arm'][:34]:35} N/C={r['N_over_C']:6.2f} W={r['decode_ms']:10.1f}ms "
               f"xdense={r['speedup_vs_dense_std']:.3f} [{r['speedup_lo']:.3f},{r['speedup_hi']:.3f}] "
               f"xfix={r['speedup_vs_fix95']:.3f} [{r['vs_fix95_lo']:.3f},{r['vs_fix95_hi']:.3f}]")
 

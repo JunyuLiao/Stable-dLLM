@@ -115,10 +115,14 @@ def tables(final_dir):
     s2 += [dict(section="all10", **{k: ("" if v is None else v) for k, v in r.items()}) for r in summ]
     s2.append(dict(section="lock", unified=lock["c3_unified"], arm=lock["ablation"], cohort=" | ".join(lock["reasons"])))
     _write(final_dir / REQUIRED[2], s2)
-    _write(final_dir / REQUIRED[3], _rows(c.STAGE3 / "analysis/stage3_panels.csv"))
+    _write(final_dir / REQUIRED[3], [dict(section="panel", **r) for r in _rows(c.STAGE3 / "analysis/stage3_panels.csv")] +
+           [dict(section="pooled_descriptive", **r) for r in _rows(c.STAGE3 / "analysis/stage3_pooled.csv")])
     s4 = [dict(section="decode_composition", **r) for r in _rows(c.STAGE4 / "analysis/stage4_decode.csv")]
     for f in sorted(c.STAGE4.glob("stage4_*.csv")):
-        s4 += [dict(section="step_costs", **r) for r in _rows(f)]
+        s4 += [dict(section="step_costs", timing="as_run", **r) for r in _rows(f)]
+    for f in sorted(c.STAGE4.parent.glob("clockcheck_*_gap150/stage4_*.csv")):
+        s4 += [dict(section="step_costs", timing="power_headroom", **r) for r in _rows(f)]
+    s4 += [dict(section="clock_check", **r) for r in _rows(c.STAGE4.parent / "clockcheck_summary.csv")]
     live = c.STAGE3 / "analysis/dg_gw90k_live_w.csv"
     if live.exists():
         s4 += [dict(section="live_wall_clock", **r) for r in _rows(live)]

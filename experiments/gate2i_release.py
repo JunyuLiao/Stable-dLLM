@@ -41,7 +41,7 @@ def gpu_state():
 
 def clock_resets():
     out = []
-    for root in (c.STAGE1, c.STAGE3, c.STAGE4):
+    for root in (c.STAGE1, c.STAGE3, c.STAGE4.parent):  # Stage 4 and its clock-check repeats
         if not root.exists():
             continue
         for f in sorted(root.rglob("*.json")):
