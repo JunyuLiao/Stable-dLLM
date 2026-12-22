@@ -1,0 +1,10 @@
+model,config,batch,length,row_type,commit_fp8_ms,attn_allkept_ms,commit_kstd_ms,attn_dense_ms,attn_anchor_ms,attn_ref_ms,drift_check_ms,attn_held_ms,attn_drift|spread0_ms,attn_drift|spread0.5_ms,attn_drift|spread1_ms,panel,arm,patterns,recorded_drift_steps,kv_active_fraction,attn_drift_mean_ms,attn_drift_min_ms,attn_drift_max_ms
+dg,1x32768,1,32768,primitives,0.13315,4.70616,0.10353,4.67846,2.24472,2.19876,0.05326,0.44233,,,,,,,,,,,
+dg,1x32768,1,32768,activity_sweep,,,,,,,,,0.92858,1.88955,2.37504,,,,,,,,
+dg,1x32768,1,32768,recorded_drift,,,,,,,,,,,,dg_ruler32k,a2:carry:a1_std_mmean_1.35:cool=2,10,377,0.07,1.04585,0.92747,1.40776
+dg,1x98304,1,98304,primitives,0.13252,13.6474,0.10212,13.6267,5.7983,5.77453,0.05129,0.93278,,,,,,,,,,,
+dg,1x98304,1,98304,activity_sweep,,,,,,,,,1.41624,4.15784,5.91311,,,,,,,,
+dg,1x98304,1,98304,recorded_drift,,,,,,,,,,,,dg_gw90k,a2:carry:a1_std_mmean_1.35:cool=2,10,18579,0.29,2.85812,1.42833,4.71651
+dg,1x131072,1,131072,primitives,0.13258,18.0553,0.10265,18.1286,6.49735,6.45046,0.05193,1.20752,,,,,,,,,,,
+dg,1x131072,1,131072,activity_sweep,,,,,,,,,1.70461,4.95022,6.70386,,,,,,,,
+dg,1x131072,1,131072,recorded_drift,,,,,,,,,,,,dg_ruler128k,a2:carry:a1_std_mmean_1.35:cool=2,10,236,0.35,3.59462,1.69714,5.67247

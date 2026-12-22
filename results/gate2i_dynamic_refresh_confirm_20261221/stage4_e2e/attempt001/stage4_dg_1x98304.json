@@ -1,0 +1,42 @@
+[
+ {
+  "attn_allkept_ms": 13.68389,
+  "attn_anchor_ms": 5.70367,
+  "attn_dense_ms": 13.62341,
+  "attn_held_ms": 0.9203,
+  "attn_ref_ms": 5.66524,
+  "batch": 1,
+  "commit_fp8_ms": 0.12956,
+  "commit_kstd_ms": 0.10236,
+  "config": "1x98304",
+  "drift_check_ms": 0.04962,
+  "length": 98304,
+  "model": "dg",
+  "row_type": "primitives"
+ },
+ {
+  "attn_drift|spread0.5_ms": 4.19124,
+  "attn_drift|spread0_ms": 1.42349,
+  "attn_drift|spread1_ms": 5.96322,
+  "batch": 1,
+  "config": "1x98304",
+  "length": 98304,
+  "model": "dg",
+  "row_type": "activity_sweep"
+ },
+ {
+  "arm": "a2:carry:a1_std_mmean_1.35:cool=2",
+  "attn_drift_max_ms": 4.70392,
+  "attn_drift_mean_ms": 2.39743,
+  "attn_drift_min_ms": 1.42043,
+  "batch": 1,
+  "config": "1x98304",
+  "kv_active_fraction": 0.1975,
+  "length": 98304,
+  "model": "dg",
+  "panel": "dg_gw90k",
+  "patterns": 40,
+  "recorded_drift_steps": 18579,
+  "row_type": "recorded_drift"
+ }
+]

@@ -1,0 +1,153 @@
+{
+ "after": {
+  "clocks_sm_mhz": 345,
+  "compute_apps": 0,
+  "compute_mode": "Default",
+  "ecc_uncorrected": 0,
+  "memory_used_mib": 0,
+  "utilization_pct": 0
+ },
+ "before": {
+  "clocks_sm_mhz": 1980,
+  "compute_apps": 2,
+  "compute_mode": "Exclusive_Process",
+  "ecc_uncorrected": 0,
+  "memory_used_mib": 587,
+  "utilization_pct": 0
+ },
+ "clock_resets": {
+  "all_reset": true,
+  "blocks": 14,
+  "detail": [
+   {
+    "file": "results/gate2i_dynamic_refresh_confirm_20261221/stage1_kernels/attempt001/timing/stage1_dg.json",
+    "locked": true,
+    "mhz": 1755,
+    "reset_returncode": 0,
+    "reset_utc": "2026-12-21T21:01:48.182594+00:00"
+   },
+   {
+    "file": "results/gate2i_dynamic_refresh_confirm_20261221/stage1_kernels/attempt001/timing/stage1_llada.json",
+    "locked": true,
+    "mhz": 1755,
+    "reset_returncode": 0,
+    "reset_utc": "2026-12-21T21:04:59.848487+00:00"
+   },
+   {
+    "file": "results/gate2i_dynamic_refresh_confirm_20261221/stage1_kernels/attempt001/timing/stage1_sdar.json",
+    "locked": true,
+    "mhz": 1755,
+    "reset_returncode": 0,
+    "reset_utc": "2026-12-21T21:03:30.436520+00:00"
+   },
+   {
+    "file": "results/gate2i_dynamic_refresh_confirm_20261221/stage3_unseen/attempt001/run_dg_complete_1797905367.json",
+    "locked": true,
+    "mhz": 1755,
+    "reset_returncode": 0,
+    "reset_utc": "2026-12-22T02:09:27.975811+00:00"
+   },
+   {
+    "file": "results/gate2i_dynamic_refresh_confirm_20261221/stage4_e2e/attempt001/stage4_dg.json",
+    "locked": true,
+    "mhz": 1755,
+    "reset_returncode": 0,
+    "reset_utc": "2026-12-22T04:44:11.605271+00:00"
+   },
+   {
+    "file": "results/gate2i_dynamic_refresh_confirm_20261221/stage4_e2e/attempt001/stage4_llada.json",
+    "locked": true,
+    "mhz": 1755,
+    "reset_returncode": 0,
+    "reset_utc": "2026-12-22T04:55:14.036126+00:00"
+   },
+   {
+    "file": "results/gate2i_dynamic_refresh_confirm_20261221/stage4_e2e/attempt001/stage4_sdar.json",
+    "locked": true,
+    "mhz": 1755,
+    "reset_returncode": 0,
+    "reset_utc": "2026-12-22T04:50:19.524919+00:00"
+   },
+   {
+    "file": "results/gate2i_dynamic_refresh_confirm_20261221/stage4_e2e/clockcheck001/stage4_llada.json",
+    "locked": true,
+    "mhz": 1755,
+    "reset_returncode": 0,
+    "reset_utc": "2026-12-22T04:58:15.605057+00:00"
+   },
+   {
+    "file": "results/gate2i_dynamic_refresh_confirm_20261221/stage4_e2e/clockcheck_dg_gap0/stage4_dg.json",
+    "locked": true,
+    "mhz": 1755,
+    "reset_returncode": 0,
+    "reset_utc": "2026-12-22T05:02:09.002578+00:00"
+   },
+   {
+    "file": "results/gate2i_dynamic_refresh_confirm_20261221/stage4_e2e/clockcheck_dg_gap150/stage4_dg.json",
+    "locked": true,
+    "mhz": 1755,
+    "reset_returncode": 0,
+    "reset_utc": "2026-12-22T05:13:12.560469+00:00"
+   },
+   {
+    "file": "results/gate2i_dynamic_refresh_confirm_20261221/stage4_e2e/clockcheck_llada_gap0/stage4_llada.json",
+    "locked": true,
+    "mhz": 1755,
+    "reset_returncode": 0,
+    "reset_utc": "2026-12-22T05:05:57.531745+00:00"
+   },
+   {
+    "file": "results/gate2i_dynamic_refresh_confirm_20261221/stage4_e2e/clockcheck_llada_gap150/stage4_llada.json",
+    "locked": true,
+    "mhz": 1755,
+    "reset_returncode": 0,
+    "reset_utc": "2026-12-22T05:23:58.160281+00:00"
+   },
+   {
+    "file": "results/gate2i_dynamic_refresh_confirm_20261221/stage4_e2e/clockcheck_sdar_gap0/stage4_sdar.json",
+    "locked": true,
+    "mhz": 1755,
+    "reset_returncode": 0,
+    "reset_utc": "2026-12-22T05:10:48.032416+00:00"
+   },
+   {
+    "file": "results/gate2i_dynamic_refresh_confirm_20261221/stage4_e2e/clockcheck_sdar_gap150/stage4_sdar.json",
+    "locked": true,
+    "mhz": 1755,
+    "reset_returncode": 0,
+    "reset_utc": "2026-12-22T05:35:52.449978+00:00"
+   }
+  ]
+ },
+ "clocks_locked_in_this_gate": true,
+ "compute_apps": 0,
+ "compute_mode": "Default",
+ "ecc_uncorrected": 0,
+ "gate": "2I",
+ "lease_hours_at_release": 8.698,
+ "lease_hours_at_release_request": 8.6977,
+ "lease_started_utc": "2026-12-21T20:54:47.252448+00:00",
+ "memory_used_mib": 0,
+ "monitors_stopped": {
+  "signal": "SIGTERM",
+  "signalled": [
+   "health.sh",
+   "watchdog.sh"
+  ]
+ },
+ "never_sigkill": true,
+ "private_cache_purged": true,
+ "release_returncode": 0,
+ "released_before_hard_cap": true,
+ "released_receipt": {
+  "restored_compute_mode": "DEFAULT",
+  "status": "released",
+  "utc": "2026-12-22T05:36:40.140021+00:00"
+ },
+ "reservation_markers_sanitized": [
+  "lease.json"
+ ],
+ "utc": "2026-12-22T05:36:43.526752+00:00",
+ "utilization_pct": 0,
+ "verified": true
+}

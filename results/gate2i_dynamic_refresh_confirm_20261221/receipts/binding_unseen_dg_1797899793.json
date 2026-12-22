@@ -1,0 +1,61 @@
+{
+ "arms": [
+  "a2:carry:r4",
+  "a2:carry:a1_std_mmean_1.35:cool=2",
+  "fix@95"
+ ],
+ "branch": "multi-models",
+ "bridge": {
+  "arms": [
+   "dense_piecewise",
+   "primal_b64"
+  ],
+  "items": 3
+ },
+ "clean_arms": [
+  "a2:carry:r4",
+  "a2:carry:a1_std_mmean_1.35:cool=2",
+  "fix@95"
+ ],
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "fa4_binding": {
+  "FA4_LOCAL_FIX": "1",
+  "FIX_51994": "1"
+ },
+ "gate": "2I",
+ "git_commit": "6017db3ab3255ea6de95eac621a5e29b75b2c8c9",
+ "lease_hours": 3.6961,
+ "model": "dg",
+ "n": {
+  "dg_gw90k": 26
+ },
+ "out": "results/gate2i_dynamic_refresh_confirm_20261221/stage3_unseen/attempt001",
+ "panels": [
+  "dg_gw90k"
+ ],
+ "read_only": {
+  "changed": {},
+  "paths_checked": 22,
+  "unchanged": true
+ },
+ "sampler_observer": {
+  "acceptance": "native eb_mask returned directly",
+  "no_rng_added": true,
+  "observed_ast_sha256": "52878ff5e92f011e2f0465630c6b81177e8933a016cdfec786713810ade8f605",
+  "original_source_sha256": "a623a3b30db3f0e70cb798d62cba7e6a4333861a7ad38931765e7c4d1045706d",
+  "probability": "native temperature-scaled, top-k/top-p filtered, softcapped model logits distribution",
+  "stripped_return_ast_identical": true
+ },
+ "stage": "unseen",
+ "utc": "2026-12-22T00:36:33.297992+00:00"
+}

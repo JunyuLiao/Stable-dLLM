@@ -1,0 +1,95 @@
+{
+ "arms": [
+  "a2:carry:r4",
+  "a2:carry:a1_std_mmean_1.35:cool=2",
+  "fix@95"
+ ],
+ "branch": "multi-models",
+ "clean_arms": [
+  "a2:carry:r4",
+  "a2:carry:a1_std_mmean_1.35:cool=2",
+  "fix@95"
+ ],
+ "clock": {
+  "after": {
+   "mem_mhz": 2619.0,
+   "power_w": 397.83,
+   "sm_mhz": 1935.0,
+   "temp_c": 55.0,
+   "throttle": "0x0000000000000024"
+  },
+  "before": {
+   "mem_mhz": 2619.0,
+   "power_w": 128.55,
+   "sm_mhz": 1755.0,
+   "temp_c": 41.0,
+   "throttle": "0x0000000000000000"
+  },
+  "locked": true,
+  "mhz": 1755,
+  "reset_returncode": 0,
+  "reset_utc": "2026-12-22T02:09:27.975811+00:00",
+  "stderr": "",
+  "stdout": "GPU clocks set to \"(gpuClkMin 1755, gpuClkMax 1755)\" for GPU 00000000:04:00.0\nAll done.",
+  "utc": "2026-12-22T00:36:35.553035+00:00"
+ },
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "2I",
+ "gate_cumulative": {
+  "capture": 31,
+  "cute": 14,
+  "triton": 55
+ },
+ "git_commit": "6017db3ab3255ea6de95eac621a5e29b75b2c8c9",
+ "lease_hours": 5.2446,
+ "model": "dg",
+ "panels": [
+  "dg_gw90k"
+ ],
+ "smoke_fix95_bit_exact": [],
+ "stage": "unseen",
+ "status": "complete",
+ "utc": "2026-12-22T02:09:27.975971+00:00",
+ "warmup": [
+  {
+   "N": 42,
+   "W_seconds": 2.8367844098247588,
+   "arm": "a2:carry:r4",
+   "compiles": 0
+  },
+  {
+   "N": 30,
+   "W_seconds": 2.5694640702567995,
+   "arm": "a2:carry:a1_std_mmean_1.35:cool=2",
+   "compiles": 0
+  },
+  {
+   "N": 35,
+   "W_seconds": 2.7163595939055085,
+   "arm": "fix@95",
+   "compiles": 0
+  },
+  {
+   "N": 32,
+   "W_seconds": 2.74407074181363,
+   "arm": "dense_piecewise",
+   "compiles": 0
+  },
+  {
+   "N": 33,
+   "W_seconds": 2.679632131010294,
+   "arm": "primal_b64",
+   "compiles": 0
+  }
+ ]
+}

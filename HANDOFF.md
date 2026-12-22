@@ -1,3 +1,28 @@
+## 2026-12-22 — Gate 2I closed (D-092): inter-block transition confirmed as a small, accuracy-neutral add-on; drift-triggered refresh rejected
+
+Commits on `multi-models`, all local and not pushed: code and analysis through `379e81a01`; results and this entry in the commit that adds this entry.
+
+Run facts:
+- H100 lease `2026-12-21T20:54:47Z` to `2026-12-22T05:36:40Z`, **8.70 GPU-h**. Release verified (Default, 0 MiB, 0%, 0 apps, 0 ECC), all 14 clock locks reset, `private_cache/` purged. 23/23 unit tests pass; privacy scan 0 findings; frozen files unchanged; sealed reserves not opened.
+
+Conclusion:
+- **Locked method:** inter-block transition + refresh every 4 steps (`a4b:c2:r4` on SDAR / LLaDA, `a2:carry:r4` on DiffusionGemma). The pre-registered rule rejected drift refresh on cost (4.7% above `r4`, limit 1%).
+- **Unseen accuracy:** against `fix@95`, +0.47 [-1.69, +2.62] over 7 panels without GW-90K; against dense, -0.53 [-2.83, +1.81]. No detectable difference, not proof of equivalence. GW-90K alone is +23.26 [+4.05, +42.89] on 26 items; do not headline it.
+- **Decode speed against `fix@95`:** SDAR 1.01-1.03x (intervals include 1), LLaDA 1.04-1.07x (clear only at 4x128K), DiffusionGemma GLOBAL attention 1.16-1.19x on RULER. Against dense: up to 1.42x SDAR and 1.38x LLaDA (full model).
+- **Live GW-90K wall clock:** 33.6 s per request against 29.5 s for `fix@95` and 45.4 s for dense (1.35x [0.85, 2.09]). Not faster than `fix@95`.
+- **Drift refresh:** beats `r4` on the LLaDA panels (+2.04 [+0.42, +4.04]), trails it on SDAR (-2.26 [-4.71, +0.12]) and DiffusionGemma. No single threshold suits all three.
+- **Timing caveat for every gate:** the 700 W limit pulls the GPU below the 1755 MHz lock in short bursts. On SDAR 8x32K this inflated dense, and the speedup, by about 4%. Gate 2I reports corrected numbers; earlier SDAR 8x32K numbers probably have the same bias and were not re-measured.
+
+Incomplete: LLaDA LongBench-v2 `unseen_108` (49 of 108 items, excluded from pooling); LLaDA `strat100` not run (7.8 h limit).
+
+Done: `results/gate2i_dynamic_refresh_confirm_20261221/final_report/attempt001/` (`summary.md`, four stage CSVs, `receipt.json`, `privacy_scan.json`, `gpu_release_verification.json`, `final_complete.json`).
+
+Running: nothing. GPU released.
+
+Next (supervisor decision): whether to keep the transition as a minor contribution, repeat GW-90K with more questions or seeds, and re-measure earlier SDAR 8x32K dense timings.
+
+---
+
 ## 2026-12-21 — Gate 2H closed: Path A dynamic refresh & commit-coupled block transitions (D-090) — two strong Contribution 3 building blocks (`A4b:c2` + `A1-mmean`) ready for Gate 2I
 
 Commits on `multi-models`, all local and not pushed:

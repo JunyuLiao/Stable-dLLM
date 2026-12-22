@@ -5824,3 +5824,20 @@ Sources: `results/gate2s1_paper_sota_e2e_20261215/final_report/attempt001/` (`go
     `2×256`), so do not enable A4b on compute-bound `b = 256` attention.
 - Sources: `results/gate2h_dynamic_refresh_20261221/final_report/attempt001/summary.md`, `phase1_drift_and_microbench.csv`,
   `phase2_live_refresh_results.csv`, `phase3_e2e_h100_1755mhz.csv`, `receipt.json`, `final_complete.json`.
+
+## 2026-12-22 — Close Gate 2I (D-092): keep the inter-block transition with `r4`; reject drift-triggered refresh as the unified Contribution 3
+
+- **Decision:** the locked method is the inter-block transition + refresh every 4 steps. The rule was frozen before Stage 2.
+  Drift 1.35 with cooldown 2 passed on accuracy (+1.31 points over 10 dev cohorts) and failed on cost (1.047 against a
+  limit of 1.00, ties within 1% going to `r4`).
+- **Unseen confirmation:** no detectable accuracy difference from `fix@95` or dense over 7 panels (672 items). Decode gain
+  over `fix@95` is 1-3% on SDAR, 4-7% on LLaDA and 1.16-1.19x in DiffusionGemma GLOBAL attention on RULER.
+- **Negative results to keep:**
+  - Few heads fire, but a drift step is not cheap: on SDAR 8x32K, 8% of heads firing costs 48% of a full refresh's extra time.
+  - One drift threshold does not transfer: it gains on LLaDA and loses on SDAR and DiffusionGemma.
+  - No live wall-clock gain over `fix@95` on GW-90K; cheaper steps were offset by 22% more of them.
+- **Measurement rule adopted for this gate's report:** a clock lock is not proof of clock. Sample the clock per timed burst
+  or leave idle time between bursts; the 700 W limit biased dense on SDAR 8x32K by about 4%.
+- **DiffusionGemma builds:** two reproducible compiled builds exist across gates (2D, 2H against 2E, 2F, 2S-2, 2S-4, 2I) with
+  different outputs. Pair items only within a build. The likely cause is the per-gate compile cache; this is not proven.
+- Sources: `results/gate2i_dynamic_refresh_confirm_20261221/final_report/attempt001/summary.md`, `receipt.json`, `final_complete.json`.

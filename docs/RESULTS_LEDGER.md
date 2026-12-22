@@ -3916,3 +3916,27 @@ Protocol `results/gate2s1_paper_sota_e2e_20261215/protocol/gate2s1_protocol.json
 [E2E latency](../results/gate2s1_paper_sota_e2e_20261215/final_report/attempt001/sota_e2e_h100_latency.csv) ·
 [Correlation](../results/gate2s1_paper_sota_e2e_20261215/final_report/attempt001/effkv_vs_e2e_correlation.json) ·
 [Receipt](../results/gate2s1_paper_sota_e2e_20261215/final_report/attempt001/receipt.json)
+
+## 2026-12-22 — Gate 2I unseen confirmation of the inter-block transition with `r4` (D-092)
+
+Paired by item, bootstrap 95% intervals. "Unseen" means held out from tuning this method; the baselines had already used
+these panels. Decode ratios are composed from step costs measured on H100 at a 1755 MHz lock with power headroom.
+
+| Panel | n | Dense | `fix@95` | Locked | Locked - `fix@95` | Locked - dense |
+|---|---|---|---|---|---|---|
+| SDAR LongBench-v2 <=32K | 116 | 43.97 | 43.97 | 44.83 | +0.86 [0.00, +2.59] | +0.86 [-2.59, +4.31] |
+| SDAR RULER 32K | 130 | 67.22 | 64.67 | 65.18 | +0.51 [-1.82, +2.90] | -2.04 [-5.92, +1.92] |
+| LLaDA RULER 32K | 130 | 89.15 | 89.86 | 89.97 | +0.12 [-0.31, +0.65] | +0.82 [-2.08, +3.95] |
+| LLaDA RULER 128K | 65 | 86.67 | 85.18 | 84.20 | -0.97 [-4.51, +1.95] | -2.46 [-7.54, +2.00] |
+| DiffusionGemma GW-90K BFS | 26 | 42.89 | 31.11 | 54.37 | +23.26 [+4.05, +42.89] | +11.48 [-8.99, +31.52] |
+| DiffusionGemma RULER 32K | 130 | 89.83 | 91.54 | 91.54 | 0.00 (identical outputs) | +1.71 [-0.73, +4.58] |
+| DiffusionGemma RULER 128K | 65 | 88.00 | 85.41 | 85.41 | 0.00 (identical outputs) | -2.59 [-7.10, +1.23] |
+| DiffusionGemma LongBench-v2 (dev items removed) | 36 | 50.00 | 47.22 | 50.00 | +2.78 [-11.11, +16.67] | 0.00 [-13.89, +13.89] |
+
+- Decode time against dense / `fix@95`: SDAR 8x32K 1.38x / 1.01x; LLaDA 4x128K 1.38x / 1.07x; DiffusionGemma 1x128K (5
+  GLOBAL attention modules only) 3.86x / 1.16x.
+- Live GW-90K wall clock: locked 33.62 s, `fix@95` 29.48 s, dense 45.39 s per request.
+- Partial and excluded: LLaDA LongBench-v2 `unseen_108`, 49 of 108 items.
+
+[Summary](../results/gate2i_dynamic_refresh_confirm_20261221/final_report/attempt001/summary.md) · [Stage 3](../results/gate2i_dynamic_refresh_confirm_20261221/final_report/attempt001/stage3_unseen_confirmation.csv) ·
+[Stage 4](../results/gate2i_dynamic_refresh_confirm_20261221/final_report/attempt001/stage4_e2e_h100_1755mhz.csv) · [Receipt](../results/gate2i_dynamic_refresh_confirm_20261221/final_report/attempt001/receipt.json)
