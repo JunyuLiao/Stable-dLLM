@@ -388,6 +388,34 @@ def cmd_parents(args):
     c.write_csv(c.STAGE2 / "analysis/dg_parents_live_w.csv", rows)
 
 
+LAYERS = dict(sdar=36, llada=20, dg=5)                            # layers whose Step 0 the transition changes
+
+
+def cmd_receipt(args):
+    """Every sparse Stage 2 record: did the block transition run exactly as designed (from the per-call route trace)?"""
+    out, bad = [], 0
+    for f in sorted(c.STAGE2.glob("**/records.jsonl")):
+        rows = [r for r in map(json.loads, open(f)) if "layer_call_kinds" in r and r.get("phase") != "clean"]
+        if not rows or rows[0]["arm"].startswith(("native_dense", "dense", "allkept")):
+            continue
+        arm, model = rows[0]["arm"], rows[0]["model"]
+        kind = "dense" if arm.startswith("a4b:c2") else "carry" if arm.startswith("a2:carry") else None
+        ok = 0
+        for r in rows:
+            k, later = r["layer_call_kinds"], LAYERS[model] * (r["C"] - 1)
+            ok += (k.get("dense", 0) == (later if kind == "dense" else 0) and k.get("carry", 0) == (later if kind == "carry" else 0)
+                   and sum(k.values()) == r["accounting"]["denoise_layer_calls"])
+        bad += len(rows) - ok
+        out.append(dict(file=f.relative_to(c.STAGE2).as_posix(), arm=arm, records=len(rows), as_designed=ok,
+                        items_where_only_the_one_call_closing_canvas_differs=sum(r["C"] == 2 and r["block_calls"][-1] == 1 for r in rows)
+                        if kind == "carry" else ""))
+        print(out[-1])
+    c.write_public(c.STAGE2 / "analysis/transition_receipt.json", dict(
+        rule="Step 0 of every later block is dense (a4b:c2) or carried (a2:carry) on every layer in scope, and never for fix@95",
+        records=sum(r["records"] for r in out), violations=bad, panels=out, utc=c.utc(), **c.git_identity()))
+    assert not bad, f"{bad} records did not follow the locked schedule"
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -396,10 +424,11 @@ def main(argv=None):
     s = sub.add_parser("stage2")
     s.add_argument("--all", action="store_true")
     sub.add_parser("parents")
+    sub.add_parser("receipt")
     s = sub.add_parser("stage3")
     s.add_argument("--costs", nargs="+", required=True, help="model=stage1 record, e.g. sdar=ablate_sdar_final.json")
     args = ap.parse_args(argv)
-    dict(period=cmd_period, stage2=cmd_stage2, stage3=cmd_stage3, parents=cmd_parents)[args.cmd](args)
+    dict(period=cmd_period, stage2=cmd_stage2, stage3=cmd_stage3, parents=cmd_parents, receipt=cmd_receipt)[args.cmd](args)
 
 
 if __name__ == "__main__":
