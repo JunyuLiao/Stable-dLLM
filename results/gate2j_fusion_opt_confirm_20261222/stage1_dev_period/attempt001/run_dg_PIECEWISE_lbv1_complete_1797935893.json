@@ -1,0 +1,65 @@
+{
+ "arms": [
+  "a2:carry:r6",
+  "a2:carry:r8"
+ ],
+ "branch": "multi-models",
+ "build_smoke_fix95_bit_exact": [],
+ "clean_arms": [],
+ "clock": null,
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "experiments/gate2j_analyze.py",
+  "experiments/gate2j_e2e.py",
+  "experiments/gate2j_kernels.py",
+  "experiments/gate2j_steps.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "2J",
+ "gate_cumulative": {
+  "capture": 31,
+  "cute": 14,
+  "triton": 56
+ },
+ "git_commit": "09db3e0aa12fa1c35279ccf773cf566b8a3f7a01",
+ "lease_hours": 0.9759,
+ "mode": "PIECEWISE",
+ "model": "dg",
+ "panels": [
+  "lbv1",
+  "lbv2"
+ ],
+ "smoke_bit_exact": [
+  [
+   "a2:carry:r4",
+   0,
+   true
+  ],
+  [
+   "a2:carry:r4",
+   1,
+   true
+  ],
+  [
+   "a2:carry:r4",
+   0,
+   true
+  ],
+  [
+   "a2:carry:r4",
+   1,
+   true
+  ]
+ ],
+ "stage": "dev",
+ "status": "complete",
+ "utc": "2026-12-22T10:38:13.925279+00:00",
+ "warmup": []
+}

@@ -1,0 +1,14 @@
+{
+ "ablation": {
+  "kernel_ablation": [
+   "ablate_sdar_b.json",
+   "ablate_llada_c.json"
+  ],
+  "kernel_ablation_superseded_clock_dips": []
+ },
+ "parity": [
+  "parity_sdar_s1d.json",
+  "parity_llada_s1d.json",
+  "parity_sdar_s8c.json"
+ ]
+}

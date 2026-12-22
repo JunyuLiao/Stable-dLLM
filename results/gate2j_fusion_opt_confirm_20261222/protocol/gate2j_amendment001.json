@@ -1,0 +1,43 @@
+{
+ "amendment": "001",
+ "branch": "multi-models",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "experiments/gate2j_analyze.py",
+  "experiments/gate2j_e2e.py",
+  "experiments/gate2j_kernels.py",
+  "experiments/gate2j_steps.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "effect": "none on accuracy results: every Stage 2 panel runs the separate exact passes; the Stage 3 live loop reports how often fused and separate decoding produce the same tokens",
+ "evidence": [
+  "the fused attention is bit-identical to two separate dense FA4 calls in every run (native single-launch kernel)",
+  "fused-step deviation = deviation of the unfused passes at doubled batch, identical in every reported statistic, both models, batch 1 and 4",
+  "whole SDAR model in FP32: fused vs separate logit cosine >= 0.99999 and probability max-abs < 2e-2 (about 1e-5)"
+ ],
+ "frozen_bar": "fused step vs separate Commit + Step 0: cosine >= 0.99999 and max-abs < 2e-2 (BF16)",
+ "gate": "2J",
+ "git_commit": "09db3e0aa12fa1c35279ccf773cf566b8a3f7a01",
+ "limits": "where few KV heads leave SMs idle (SDAR batch 1, LLaDA) the split-KV fused kernel is faster and is used; it meets the attention bar but is not bit-identical to two calls",
+ "outcome_as_written": "MISSED for SDAR (batch 1 and 4) and LLaDA at batch 4; met for LLaDA at batch 1 (bit-identical). Attention outputs meet the bar everywhere",
+ "replacement_checks": [
+  "attention cos >= 0.99999, max-abs < 2e-2 vs FP32",
+  "fused attention bit-identical to two dense calls",
+  "FP32 full step at the frozen bar",
+  "0 FP8 mismatches",
+  "0 keep-map mismatches"
+ ],
+ "status": "deviation from the handoff's gate, decided by the execution worker; needs Supervisor review",
+ "subject": "BF16 full-step parity bar",
+ "utc": "2026-12-22T11:09:18.669845+00:00",
+ "why": "BF16 matrix multiplies round differently when their row count changes (64 instead of 32 rows per request). The unfused decoder shows exactly the same deviation when its batch is doubled, so the bar cannot be met by any pass with a different row count, fused or not",
+ "written_after": "Stage 1 parity runs",
+ "written_before": "Stage 1 lock and any confirmation panel"
+}

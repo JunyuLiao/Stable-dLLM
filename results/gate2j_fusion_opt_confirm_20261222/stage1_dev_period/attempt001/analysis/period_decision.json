@@ -1,0 +1,113 @@
+{
+ "branch": "multi-models",
+ "candidates": {
+  "r6": {
+   "accuracy_loss_points": {
+    "dg": 3.1267986060147877,
+    "llada": 0.21202752232211708,
+    "sdar": 1.5504843902759262
+   },
+   "decode_time_cut": {
+    "dg": -0.07796222720679613,
+    "llada": 0.07576702240908983,
+    "sdar": 0.002585968405877437
+   },
+   "passes": false
+  },
+  "r8": {
+   "accuracy_loss_points": {
+    "dg": -2.7719179134327305,
+    "llada": 0.2846636843543848,
+    "sdar": 2.4670738609887195
+   },
+   "decode_time_cut": {
+    "dg": 0.11629667554620449,
+    "llada": 0.043192745643003794,
+    "sdar": -0.014520922618623588
+   },
+   "passes": false
+  }
+ },
+ "costs_ms": {
+  "dg": {
+   "allkept": 4.69251,
+   "carry": 0.44916,
+   "commit": 4.67004,
+   "commit_fp8": 4.80004,
+   "dense": 4.67004,
+   "full": 2.1879,
+   "held": 0.44117
+  },
+  "llada": {
+   "allkept": 20.0832,
+   "commit": 14.30278,
+   "commit_fp8": 14.34942,
+   "dense": 15.31325,
+   "full": 14.7384,
+   "fused": 18.08262,
+   "held": 12.31444
+  },
+  "sdar": {
+   "allkept": 42.22355,
+   "commit": 22.51253,
+   "commit_fp8": 22.6561,
+   "dense": 23.6115,
+   "full": 21.49349,
+   "fused": 30.32163,
+   "held": 14.23042
+  }
+ },
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "experiments/gate2j_analyze.py",
+  "experiments/gate2j_e2e.py",
+  "experiments/gate2j_kernels.py",
+  "experiments/gate2j_steps.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "2J",
+ "git_commit": "09db3e0aa12fa1c35279ccf773cf566b8a3f7a01",
+ "locked": "r4",
+ "model_mean": {
+  "r4": {
+   "dg": 40.06295333364146,
+   "llada": 61.242188181152315,
+   "sdar": 50.515593833070625
+  },
+  "r6": {
+   "dg": 36.93615472762667,
+   "llada": 61.0301606588302,
+   "sdar": 48.9651094427947
+  },
+  "r8": {
+   "dg": 42.83487124707419,
+   "llada": 60.95752449679793,
+   "sdar": 48.048519972081905
+  }
+ },
+ "projected_decode_ms": {
+  "r4": {
+   "dg": 136.88337404761904,
+   "llada": 610.231521043956,
+   "sdar": 496.44438910256406
+  },
+  "r6": {
+   "dg": 147.55510675595238,
+   "llada": 563.9960957142856,
+   "sdar": 495.1605995970697
+  },
+  "r8": {
+   "dg": 120.96429270833335,
+   "llada": 583.8739461721611,
+   "sdar": 503.6532196611722
+  }
+ },
+ "utc": "2026-12-22T11:08:23.286244+00:00"
+}
