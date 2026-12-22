@@ -1,0 +1,285 @@
+{
+ "always_sealed": [
+  "RULER 4K (seed 20261215)",
+  "GW-45K parents (n=31)",
+  "AIME26"
+ ],
+ "branch": "multi-models",
+ "decision": "D-094",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "fairness": "any speedup that also applies to standard dense decoding is applied to dense_std_opt, dense_fused and the separate Commit of fix@95. Both the unmodified dense_std and dense_std_opt are reported; the headline speedup is against the faster one",
+ "frozen_utc": "2026-12-22T09:39:34.622601+00:00",
+ "gate": "2J",
+ "git_commit": "b8f5b09da32dbd0aff54726ab6365c953aaf3e5c",
+ "lease": {
+  "hard_cap_hours": 10.5,
+  "one_worker": true,
+  "persistent_mps_reservation": true,
+  "soft_cutoff_hours": 9.5,
+  "target_hours": [
+   8.0,
+   9.5
+  ],
+  "watchdog_hours": 10.1
+ },
+ "method": {
+  "b256": "DiffusionGemma (a2:carry:r4): Step 0 of block c + 1 reuses the last map of block c; first selection at Step 1",
+  "b32": "SDAR, LLaDA (a4b:c2:r4): from block 2 on, the Commit of block c and the all-[MASK] Step 0 of block c + 1 run as one exact block-causal 64-row pass; sparse tiles are first selected at Step 1, then every r = 4 steps",
+  "retired": "drift-triggered refresh (Gate 2I); no budget is spent on it"
+ },
+ "native_decoding": "official proposal / acceptance / stopping / temperature / thinking of each model unchanged; no added forwards",
+ "privacy": "public records hold no prompt, gold, token id or text; raw shards mode 0700 under private/",
+ "read_only": {
+  "changed": [],
+  "paths_checked": 320,
+  "unchanged": true
+ },
+ "stage1": {
+  "lock": "protocol/gate2j_stage1_lock.json, written before any confirmation panel is opened",
+  "parity": {
+   "attention_vs_fp32": {
+    "cos_min": 0.99999,
+    "max_abs_max": 0.02
+   },
+   "fp8_mismatches": 0,
+   "full_step": {
+    "compared": "64-row fused step vs separate Commit + Step 0: Step 0 logits (cosine), next-token probabilities (max-abs), K / V of the committed rows (cosine)",
+    "cos_min": 0.99999,
+    "note": "raw logit max-abs is reported as well; logits are O(10), so the 2e-2 absolute bar is applied to attention outputs and probabilities",
+    "prob_max_abs_max": 0.02
+   },
+   "keep_map_mismatches": 0
+  },
+  "refresh_period": {
+   "arms": [
+    "r6",
+    "r8"
+   ],
+   "cohorts": {
+    "dg": [
+     "lbv1",
+     "lbv2"
+    ],
+    "llada": [
+     "ruler32k",
+     "lbv1"
+    ],
+    "sdar": [
+     "ruler32k",
+     "lbv1"
+    ]
+   },
+   "lock_rule": "stay on r = 4 unless a larger r loses <= 0.3 points on EVERY tested model mean (equal-cohort mean) AND cuts the projected multi-block decode time by >= 3% on every model",
+   "reference": "Gate 2I dev records of r4 (same controllers; 2-item bit-exact smoke)"
+  },
+  "timing": {
+   "idle_gap_ms": 150.0,
+   "nvml_sampling_ms": 4,
+   "reported": [
+    "mean_mhz",
+    "min_mhz",
+    "bursts_below_lock"
+   ],
+   "sm_clock_mhz": 1755,
+   "timed_graph_captures": 0
+  }
+ },
+ "stage2": {
+  "arms": {
+   "dg_gw90k_parents": [
+    "dense_full_fix51994",
+    "fix@95",
+    "a2:carry:r4"
+   ],
+   "dg_humaneval": [
+    "a2:carry:r4@50"
+   ],
+   "dg_lbv1_unseen": [
+    "dense_full_fix51994",
+    "fix@95",
+    "a2:carry:r4"
+   ],
+   "llada_humaneval": [
+    "a4b:c2:r4@50"
+   ],
+   "llada_lbv1_unseen": [
+    "native_dense",
+    "fix@95",
+    "a4b:c2:r4"
+   ],
+   "llada_lbv2_strat100": [
+    "a4b:c2:r4"
+   ],
+   "llada_lbv2_unseen108": [
+    "a4b:c2:r4 on the 59 items Gate 2I did not reach"
+   ],
+   "sdar_humaneval": [
+    "a4b:c2:r4@50",
+    "a4b:c2:r4@35"
+   ],
+   "sdar_lbv1_unseen": [
+    "native_dense",
+    "fix@95",
+    "a4b:c2:r4",
+    "allkept_fa4 on the first 25 items"
+   ]
+  },
+  "lbv1": {
+   "manifest": "results/gate2j_fusion_opt_confirm_20261222/cohorts/lbv1_confirmation_manifest.json",
+   "manifest_sha256": "f8a9ca871fa876445100757662a45c3190fac262cda12bc2dab734151224e300",
+   "n": {
+    "dg": {
+     "gov_report": 25,
+     "lcc": 25,
+     "multi_news": 5,
+     "qmsum": 25
+    },
+    "llada": {
+     "gov_report": 40,
+     "lcc": 25,
+     "multi_news": 5,
+     "qmsum": 40,
+     "repobench-p": 40
+    },
+    "sdar": {
+     "gov_report": 40,
+     "lcc": 25,
+     "multi_news": 5,
+     "qmsum": 40,
+     "repobench-p": 40
+    }
+   },
+   "note": "multi_news (5) and lcc (25) have fewer than 40 non-dev items in the 8K-32K range; all of them are used. DiffusionGemma: 25 / 5 / 25 / 25"
+  },
+  "opened_only_after": "protocol/gate2j_stage1_lock.json status == locked",
+  "order": "Priority 1 -> 2 -> 3 -> 4; Priority 4 starts only if lease < 7.5 h and stops at an item boundary at 8.2 h",
+  "panels": {
+   "dg_gw90k_parents": {
+    "label": "unseen",
+    "model": "dg",
+    "n": 38,
+    "priority": 4,
+    "source": "sealed reserve"
+   },
+   "dg_humaneval": {
+    "label": "previously_examined",
+    "model": "dg",
+    "n": 164,
+    "priority": 3,
+    "source": "2S-3"
+   },
+   "dg_lbv1_unseen": {
+    "label": "unseen",
+    "model": "dg",
+    "n": null,
+    "priority": 1,
+    "source": "2J"
+   },
+   "llada_humaneval": {
+    "label": "previously_examined",
+    "model": "llada",
+    "n": 164,
+    "priority": 3,
+    "source": "2S-3"
+   },
+   "llada_lbv1_unseen": {
+    "label": "unseen",
+    "model": "llada",
+    "n": null,
+    "priority": 1,
+    "source": "2J"
+   },
+   "llada_lbv2_strat100": {
+    "label": "previously_examined_stratified_100",
+    "model": "llada",
+    "n": 100,
+    "priority": 2,
+    "source": "2S-1"
+   },
+   "llada_lbv2_unseen108": {
+    "label": "unseen",
+    "model": "llada",
+    "n": 108,
+    "priority": 2,
+    "source": "2A-1"
+   },
+   "sdar_humaneval": {
+    "label": "previously_examined",
+    "model": "sdar",
+    "n": 164,
+    "priority": 3,
+    "source": "2S-3"
+   },
+   "sdar_lbv1_unseen": {
+    "label": "unseen",
+    "model": "sdar",
+    "n": null,
+    "priority": 1,
+    "source": "2J"
+   }
+  },
+  "smoke": "fix (and locked where Gate 2I has records) on the first 2 items, bit-exact against the earlier records, else stop; every DiffusionGemma sparse process first reproduces fix@95 on 2 Gate 2E lbv1 dev items",
+  "statistics": {
+   "contrasts": [
+    "locked - fix",
+    "locked - dense",
+    "fix - dense"
+   ],
+   "interval": "95% percentile, items resampled within task",
+   "note": "a nonsignificant difference is not reported as noninferiority",
+   "paired_bootstrap_draws": 10000,
+   "seed": 20261222,
+   "task_mean": "LongBench v1 cohort score = item mean and equal-task mean, both reported"
+  }
+ },
+ "stage3": {
+  "arms": [
+   "dense_std",
+   "dense_std_opt",
+   "dense_fused",
+   "allkept_fa4",
+   "fix@95",
+   "locked"
+  ],
+  "block_scaling": [
+   2,
+   4,
+   8,
+   16,
+   32
+  ],
+  "composition": "decode time after prefill = exact recorded call counts x measured CUDA-graph step costs",
+  "geometries": {
+   "dg": [
+    "1x32768",
+    "1x98304",
+    "1x131072"
+   ],
+   "llada": [
+    "4x32768",
+    "8x32768",
+    "8x65536",
+    "4x131072"
+   ],
+   "sdar": [
+    "1x32768",
+    "4x32768",
+    "8x32768",
+    "4x65536"
+   ]
+  },
+  "live": "audit-free multi-block decode loop, prefill excluded, SDAR and LLaDA, batch 1 and 8 / 4, LongBench v1 summarization prompts middle-truncated (official LongBench rule) to one common length per batch",
+  "sota": "Gate 2S-1 SDAR 8x32K dense and fair SOTA step costs re-timed under the same power-headroom protocol"
+ },
+ "status": "frozen"
+}
