@@ -293,6 +293,85 @@ def cmd_lock(args):
     print(json.dumps(dict(choice=choice, ablation=ablation, why=why), indent=1))
 
 
+def cmd_anchor(args):
+    """Early drift triggers after anchoring at the all-mask Step 0 (block 1) versus at Step 1 (blocks >= 2)."""
+    nkv, rows, rng = dict(sdar=8, llada=4, dg=2), [], np.random.default_rng(c.BOOT_SEED)
+    for m in MODELS:
+        for u in ("drift@1.20", "drift@1.35", "drift@1.50"):
+            arm, first, later = arm_of(u, m), dict(step0=[], step1=[]), []
+            for co in c.DEV_COHORTS[m]:
+                tr = shard_traces(c.run_key(stage2_root(args.root, m)), f"{m}_{co}", arm, "audit" if m == "dg" else None)
+                for t, _ in tr.values():
+                    f, l = dict(step0=[], step1=[]), []
+                    for cv, call, *codes in t:
+                        if any(x < 0 for x in codes):
+                            continue
+                        r = sum(bin(x).count("1") for x in codes) / (len(codes) * nkv[m])
+                        if cv == 1 and call == 2:
+                            f["step0"].append(r)
+                        elif cv >= 2 and call == 3:
+                            f["step1"].append(r)
+                        elif call > 3:
+                            l.append(r)
+                    for k, v in f.items():
+                        first[k] += [mean(v)] if v else []
+                    later += [mean(l)] if l else []
+            row = dict(model=m, setting=u)
+            for k, v in first.items():
+                v = np.array(v)
+                q = np.quantile(v[rng.integers(0, len(v), (4000, len(v)))].mean(1), [.025, .975])
+                row.update({f"{k}_anchor_n": len(v), f"{k}_anchor_rate": round(float(v.mean()), 4),
+                            f"{k}_lo": round(float(q[0]), 4), f"{k}_hi": round(float(q[1]), 4)})
+            rows.append(dict(row, later_checks_rate=round(mean(later), 4)))
+    c.write_csv(c.STAGE2 / "analysis/first_check_trigger_rates.csv", rows)
+    for r in rows:
+        print(r)
+
+
+def cmd_sensitivity(args):
+    """Drift / r4 decode-cost ratio under three readings of the Stage 1 activity sweep and every Stage 1 geometry."""
+    rows, geoms = [], {"sdar": ["1x32768", "4x32768", "8x32768"], "llada": ["8x32768", "4x131072"],
+                       "dg": ["1x65536", "1x131072"]}
+
+    def total(m, k, u):
+        arm = arm_of(u, m)
+        return np.array([mean(k.decode(arm, t, C) for t, C in shard_traces(
+            c.run_key(stage2_root(args.root, m)), f"{m}_{co}", arm, "audit" if m == "dg" else None).values())
+            for co in c.DEV_COHORTS[m]])
+    for m, gs in geoms.items():
+        src = read_rows(c.STAGE1 / f"timing/stage1_{m}.csv")
+        pre = "attn" if m == "dg" else "step"
+        for g in gs:
+            sw = next(r for r in src if r["config"] == g and r["row_type"] == "activity_sweep")
+            pts = {k.split("|")[1][:-3]: v for k, v in sw.items() if k.startswith(f"{pre}_drift|") and v != ""}
+            b0, X, y = pts["spread0"], [], []
+            for n, v in pts.items():
+                if n == "spread0":
+                    continue
+                f = float(n[6:]) if n[:5] != "whole" else int(n[5:].split("of")[0]) / int(n.split("of")[1])
+                X.append((1., f) if n.startswith("spread") else (f, f))
+                y.append(v - b0)
+            co = np.linalg.lstsq(np.array(X), np.array(y), rcond=None)[0]
+            slope = (pts["layers0.25"] - b0) / .25 if "layers0.25" in pts else pts["spread0.5"] - b0
+            for mode, fn in (("fit_used_by_lock_rule", None), ("idle_step_pinned_to_measurement",
+                             lambda fl, fk: b0 + co[0] * fl + co[1] * fk), ("cheapest_reading", lambda fl, fk: b0 + slope * fl)):
+                k = StepCost(src, m, g)
+                if fn is not None:
+                    k.drift = fn
+                r4 = total(m, k, "r4")
+                for u in ("drift@1.35/cool2", "drift@1.35", "drift@1.50"):
+                    rows.append(dict(model=m, config=g, reading=mode, setting=u, lock_geometry=g == STAGE2_COST[m],
+                                     cost_vs_r4=round(float((total(m, k, u) / r4).mean()), 4)))
+    for mode in dict.fromkeys(r["reading"] for r in rows):
+        for u in ("drift@1.35/cool2", "drift@1.35", "drift@1.50"):
+            v = [r["cost_vs_r4"] for r in rows if r["reading"] == mode and r["setting"] == u and r["lock_geometry"]]
+            rows.append(dict(model="all3", config="lock geometries", reading=mode, setting=u, lock_geometry=True,
+                             cost_vs_r4=round(float(np.exp(np.mean(np.log(v)))), 4)))
+    c.write_csv(c.STAGE2 / "analysis/lock_cost_sensitivity.csv", rows)
+    for r in rows[-9:]:
+        print(r)
+
+
 # ================================================================================================ Stage 3
 B32_REF = {                                                          # panel -> directories holding baseline arms
     "sdar_lbv2": [c.GATE2A1 / "stage1_sdar/attempt001", c.GATE2S1 / "stage2_longbenchv2/attempt001/sdar_lbv2"],
@@ -563,6 +642,9 @@ def main(argv=None):
     a = s.add_parser("stage2")
     a.add_argument("--root", default=str(c.STAGE2))
     s.add_parser("lock")
+    for name in ("anchor", "sensitivity"):
+        a = s.add_parser(name)
+        a.add_argument("--root", default=str(c.STAGE2))
     s.add_parser("stage4")
     s.add_parser("live")
     a = s.add_parser("stage3")
@@ -573,7 +655,7 @@ def main(argv=None):
     a.add_argument("--arms", nargs="+", required=True)
     a.add_argument("--name", required=True)
     args = p.parse_args(argv)
-    dict(stage2=cmd_stage2, lock=cmd_lock, stage3=cmd_stage3, stage4=cmd_stage4, live=cmd_live, traces=cmd_traces)[args.cmd](args)
+    dict(stage2=cmd_stage2, lock=cmd_lock, anchor=cmd_anchor, sensitivity=cmd_sensitivity, stage3=cmd_stage3, stage4=cmd_stage4, live=cmd_live, traces=cmd_traces)[args.cmd](args)
 
 
 if __name__ == "__main__":

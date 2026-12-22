@@ -1,0 +1,73 @@
+model,config,reading,setting,lock_geometry,cost_vs_r4
+sdar,1x32768,fit_used_by_lock_rule,drift@1.35/cool2,False,1.0551
+sdar,1x32768,fit_used_by_lock_rule,drift@1.35,False,1.072
+sdar,1x32768,fit_used_by_lock_rule,drift@1.50,False,0.9904
+sdar,1x32768,idle_step_pinned_to_measurement,drift@1.35/cool2,False,1.0547
+sdar,1x32768,idle_step_pinned_to_measurement,drift@1.35,False,1.0716
+sdar,1x32768,idle_step_pinned_to_measurement,drift@1.50,False,0.9901
+sdar,1x32768,cheapest_reading,drift@1.35/cool2,False,1.0709
+sdar,1x32768,cheapest_reading,drift@1.35,False,1.0889
+sdar,1x32768,cheapest_reading,drift@1.50,False,1.0032
+sdar,4x32768,fit_used_by_lock_rule,drift@1.35/cool2,False,1.048
+sdar,4x32768,fit_used_by_lock_rule,drift@1.35,False,1.0658
+sdar,4x32768,fit_used_by_lock_rule,drift@1.50,False,0.9836
+sdar,4x32768,idle_step_pinned_to_measurement,drift@1.35/cool2,False,1.0278
+sdar,4x32768,idle_step_pinned_to_measurement,drift@1.35,False,1.0461
+sdar,4x32768,idle_step_pinned_to_measurement,drift@1.50,False,0.9635
+sdar,4x32768,cheapest_reading,drift@1.35/cool2,False,1.0603
+sdar,4x32768,cheapest_reading,drift@1.35,False,1.0806
+sdar,4x32768,cheapest_reading,drift@1.50,False,0.9899
+sdar,8x32768,fit_used_by_lock_rule,drift@1.35/cool2,True,1.0205
+sdar,8x32768,fit_used_by_lock_rule,drift@1.35,True,1.0385
+sdar,8x32768,fit_used_by_lock_rule,drift@1.50,True,0.9574
+sdar,8x32768,idle_step_pinned_to_measurement,drift@1.35/cool2,True,0.9972
+sdar,8x32768,idle_step_pinned_to_measurement,drift@1.35,True,1.0157
+sdar,8x32768,idle_step_pinned_to_measurement,drift@1.50,True,0.9342
+sdar,8x32768,cheapest_reading,drift@1.35/cool2,True,1.0382
+sdar,8x32768,cheapest_reading,drift@1.35,True,1.0595
+sdar,8x32768,cheapest_reading,drift@1.50,True,0.9676
+llada,8x32768,fit_used_by_lock_rule,drift@1.35/cool2,True,1.0378
+llada,8x32768,fit_used_by_lock_rule,drift@1.35,True,1.0598
+llada,8x32768,fit_used_by_lock_rule,drift@1.50,True,1.0336
+llada,8x32768,idle_step_pinned_to_measurement,drift@1.35/cool2,True,1.0232
+llada,8x32768,idle_step_pinned_to_measurement,drift@1.35,True,1.0456
+llada,8x32768,idle_step_pinned_to_measurement,drift@1.50,True,1.0181
+llada,8x32768,cheapest_reading,drift@1.35/cool2,True,1.034
+llada,8x32768,cheapest_reading,drift@1.35,True,1.0575
+llada,8x32768,cheapest_reading,drift@1.50,True,1.0277
+llada,4x131072,fit_used_by_lock_rule,drift@1.35/cool2,False,1.0391
+llada,4x131072,fit_used_by_lock_rule,drift@1.35,False,1.0643
+llada,4x131072,fit_used_by_lock_rule,drift@1.50,False,1.0307
+llada,4x131072,idle_step_pinned_to_measurement,drift@1.35/cool2,False,1.0191
+llada,4x131072,idle_step_pinned_to_measurement,drift@1.35,False,1.0449
+llada,4x131072,idle_step_pinned_to_measurement,drift@1.50,False,1.0094
+llada,4x131072,cheapest_reading,drift@1.35/cool2,False,1.0398
+llada,4x131072,cheapest_reading,drift@1.35,False,1.0677
+llada,4x131072,cheapest_reading,drift@1.50,False,1.0278
+dg,1x65536,fit_used_by_lock_rule,drift@1.35/cool2,True,1.0831
+dg,1x65536,fit_used_by_lock_rule,drift@1.35,True,1.1506
+dg,1x65536,fit_used_by_lock_rule,drift@1.50,True,1.1595
+dg,1x65536,idle_step_pinned_to_measurement,drift@1.35/cool2,True,1.0831
+dg,1x65536,idle_step_pinned_to_measurement,drift@1.35,True,1.1506
+dg,1x65536,idle_step_pinned_to_measurement,drift@1.50,True,1.1595
+dg,1x65536,cheapest_reading,drift@1.35/cool2,True,1.0248
+dg,1x65536,cheapest_reading,drift@1.35,True,1.0638
+dg,1x65536,cheapest_reading,drift@1.50,True,1.1061
+dg,1x131072,fit_used_by_lock_rule,drift@1.35/cool2,False,1.0186
+dg,1x131072,fit_used_by_lock_rule,drift@1.35,False,1.0897
+dg,1x131072,fit_used_by_lock_rule,drift@1.50,False,1.0881
+dg,1x131072,idle_step_pinned_to_measurement,drift@1.35/cool2,False,1.0186
+dg,1x131072,idle_step_pinned_to_measurement,drift@1.35,False,1.0897
+dg,1x131072,idle_step_pinned_to_measurement,drift@1.50,False,1.0881
+dg,1x131072,cheapest_reading,drift@1.35/cool2,False,0.9621
+dg,1x131072,cheapest_reading,drift@1.35,False,1.0055
+dg,1x131072,cheapest_reading,drift@1.50,False,1.0363
+all3,lock geometries,fit_used_by_lock_rule,drift@1.35/cool2,True,1.0468
+all3,lock geometries,fit_used_by_lock_rule,drift@1.35,True,1.0819
+all3,lock geometries,fit_used_by_lock_rule,drift@1.50,True,1.0469
+all3,lock geometries,idle_step_pinned_to_measurement,drift@1.35/cool2,True,1.0339
+all3,lock geometries,idle_step_pinned_to_measurement,drift@1.35,True,1.0691
+all3,lock geometries,idle_step_pinned_to_measurement,drift@1.50,True,1.0332
+all3,lock geometries,cheapest_reading,drift@1.35/cool2,True,1.0323
+all3,lock geometries,cheapest_reading,drift@1.35,True,1.0603
+all3,lock geometries,cheapest_reading,drift@1.50,True,1.0323
