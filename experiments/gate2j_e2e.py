@@ -163,29 +163,42 @@ class Geom:
 
 
 # ================================================================================================ Stage 1
+# name -> (pass, attention closure, switches). ``varlen`` = the Gate 2H split-KV kernels (needed when few KV heads leave SMs
+# idle, batch 1), ``native`` = the single-launch FA4 kernels of ``gate2j_kernels``. ``fp8``: FP8 key copy in the K / V store.
+STEP_OPS = {
+    "fused_0_before": ("fused", "fused0", ()),
+    "fused_1_gqa_merge": ("fused", "fused_gqa", ()),
+    "fused_1_native_attention": ("fused", "fused1", ()),
+    "fused_2_prune": ("fused", "fused1", ("prune",)),
+    "fused_3_native_all": ("fused", "fused1", ("prune", "store", "fp8")),
+    "fused_3_gqa_all": ("fused", "fused_gqa", ("prune", "store", "fp8")),
+    "fused_3_varlen_all": ("fused", "fused0", ("prune", "store", "fp8")),
+    "dense_0_before": ("dense", "dense0", ()),
+    "dense_1_native_attention": ("dense", "dense1", ()),
+    "dense_2_native_store": ("dense", "dense1", ("store",)),
+    "dense_2_varlen_store": ("dense", "dense0", ("store",)),
+    "commit_0_before": ("commit", "dense0", ()),
+    "commit_1_prune": ("commit", "dense0", ("prune",)),
+    "commit_2_native_all": ("commit", "dense1", ("prune", "store")),
+    "commit_2_varlen_all": ("commit", "dense0", ("prune", "store")),
+    "commit_3_native_fp8": ("commit", "dense1", ("prune", "store", "fp8")),
+    "commit_3_varlen_fp8": ("commit", "dense0", ("prune", "store", "fp8")),
+    "held_0_before": ("dense", "held", ()), "held_1_store": ("dense", "held", ("store",)),
+    "refresh_0_before": ("dense", "ref", ()), "refresh_1_store": ("dense", "ref", ("store",)),
+    "allkept_0_before": ("dense", "allkept", ()), "allkept_1_store": ("dense", "allkept", ("store",)),
+}
+
+
+def switches(flags, f8):
+    return dict(prune="prune" in flags, store="store" in flags, f8=f8 if "fp8" in flags else None)
+
+
 def ablation_ops(g):
-    f8 = g.f8
-    ops = {
-        "attn_dense_before": g.attn_op("dense0"), "attn_dense_native": g.attn_op("dense1"),
-        "attn_fused_before": g.attn_op("fused0"), "attn_fused_gqa_merge": g.attn_op("fused_gqa"),
-        "attn_fused_native": g.attn_op("fused1"),
-        "fused_0_before": g.step("fused", "fused0"),
-        "fused_1_gqa_merge": g.step("fused", "fused_gqa"),
-        "fused_1_native_attention": g.step("fused", "fused1"),
-        "fused_2_prune": g.step("fused", "fused1", prune=True),
-        "fused_3_store_fp8": g.step("fused", "fused1", prune=True, store=True, f8=f8),
-        "fused_3_gqa_all": g.step("fused", "fused_gqa", prune=True, store=True, f8=f8),
-        "commit_fp8_pass": g.fp8_op(),
-        "dense_0_before": g.step("dense", "dense0"),
-        "dense_1_native_attention": g.step("dense", "dense1"),
-        "dense_2_store": g.step("dense", "dense1", store=True),
-        "commit_0_before": g.step("commit", "dense0"),
-        "commit_1_prune": g.step("commit", "dense0", prune=True),
-        "commit_2_all": g.step("commit", "dense1", prune=True, store=True),
-        "commit_2_all_fp8": g.step("commit", "dense1", prune=True, store=True, f8=f8),
-        "held_0_before": g.step("dense", "held"), "held_1_store": g.step("dense", "held", store=True),
-        "refresh_0_before": g.step("dense", "ref"), "refresh_1_store": g.step("dense", "ref", store=True),
-    }
+    ops = {"attn_dense_before": g.attn_op("dense0"), "attn_dense_native": g.attn_op("dense1"),
+           "attn_fused_before": g.attn_op("fused0"), "attn_fused_gqa_merge": g.attn_op("fused_gqa"),
+           "attn_fused_native": g.attn_op("fused1"), "commit_fp8_pass": g.fp8_op()}
+    for name, (kind, attn, flags) in STEP_OPS.items():
+        ops[name] = g.step(kind, attn, **switches(flags, g.f8))
     return ops
 
 
@@ -213,6 +226,54 @@ def compare(a, b):
     a, b = a.float().flatten(), b.float().flatten()
     return dict(cos=float(torch.nn.functional.cosine_similarity(a.double(), b.double(), dim=0)),
                 max_abs=float((a - b).abs().max()), mean_abs=float((a - b).abs().mean()))
+
+
+def noise_batch2(g, n):
+    """Separate Commit + Step 0 of one request computed inside a duplicated batch of two (BF16 noise floor)."""
+    import torch
+    from experiments import gate2j_kernels as kj
+    K2 = [torch.cat((k, k)) for k in g.K]
+    V2 = [torch.cat((v, v)) for v in g.V]
+    mk = lambda length: kj.NativeDense(2, g.NH, g.NKV, length, g.chosen["dense_native"][0], g.scale, "cuda", pool=g.pool)
+    a, b, ids = mk(g.length), mk(n), torch.cat((g.ids64, g.ids64))
+    g.sj.make_step(g.model, g.eng, 2, g.length, K2, V2, lambda l, q, k, v: a(q, k, v), kind="commit", ids=ids[:, :32])[0]()
+    lo = g.sj.make_step(g.model, g.eng, 2, n, K2, V2, lambda l, q, k, v: b(q, k, v), ids=ids[:, 32:])[0]()
+    for l in range(g.L):
+        g.K[l][:, g.length - 32:n] = K2[l][:g.KV, g.length - 32:n]
+        g.V[l][:, g.length - 32:n] = V2[l][:g.KV, g.length - 32:n]
+    return lo.reshape(2, 32, -1)[0]
+
+
+def fp32_parity(g, n):
+    """The same two schedules with the whole SDAR model, the cache and the attention in FP32: separates the mathematics
+    of the fused pass from BF16 rounding (which depends on the shape of each matrix multiply)."""
+    import torch
+    g.eng.model.float()                                                # BF16 -> FP32 is lossless; undone below
+    K, V = [k[:, :n].float() for k in g.K], [v[:, :n].float() for v in g.V]
+    KV0 = [(k[:, g.length - 32:].clone(), v[:, g.length - 32:].clone()) for k, v in zip(K, V)]
+
+    def attend(q, k, v, used):
+        r = g.NH // g.NKV
+        k, v = (x[:, :used].repeat_interleave(r, 0) for x in (k, v))
+        u = q.permute(0, 2, 1, 3).reshape(g.U, -1, 128)
+        o = torch.softmax(torch.baddbmm(torch.zeros((), device="cuda"), u, k.transpose(1, 2), beta=0, alpha=g.scale), -1) @ v
+        return o.view(g.batch, g.NH, -1, 128).transpose(1, 2)
+    L_c = g.length
+    com, s0 = (lambda l, q, k, v: attend(q, k, v, L_c)), (lambda l, q, k, v: attend(q, k, v, n))
+    mk = lambda total, fn, **kw: g.sj.make_step(g.model, g.eng, g.batch, total, K, V, fn, **kw)[0]
+    mk(L_c, com, kind="commit", ids=g.ids64[:, :32])()
+    a = mk(n, s0, ids=g.ids64[:, 32:])().float()
+    kva = [(k[:, L_c - 32:].clone(), v[:, L_c - 32:].clone()) for k, v in zip(K, V)]
+    for k, v, (k0, v0) in zip(K, V, KV0):
+        k[:, L_c - 32:], v[:, L_c - 32:] = k0, v0
+    fused = lambda l, q, k, v: torch.cat((com(l, q[:, :32], k, v), s0(l, q[:, 32:], k, v)), 1)
+    b = mk(n, fused, kind="fused", prune=True, attn_last=s0, ids=g.ids64)().float()
+    a, b = a.reshape(-1, a.shape[-1]), b.reshape(-1, b.shape[-1])
+    rec = dict(logits=compare(a, b), prob_max_abs=float((torch.softmax(a, -1) - torch.softmax(b, -1)).abs().max()),
+               argmax_agree=float((a.argmax(-1) == b.argmax(-1)).float().mean()),
+               kv_min_cos=min(compare(x, y[:, L_c - 32:])["cos"] for (p, q), k, v in zip(kva, K, V) for x, y in ((p, k), (q, v))))
+    g.eng.model.bfloat16()
+    return rec
 
 
 def cmd_parity(args, eng, gate, pt):
@@ -251,11 +312,21 @@ def cmd_parity(args, eng, gate, pt):
             f()
         fp8_ref = [f.buf[:, length - 32:length].clone() for f in g.f8]
         cases = {"separate_native": lambda: separate(True, "dense1", "last1")[0]}
+        # Controls. ``fused_two_calls``: the same 64-row model pass, but its attention is two separate dense calls (Commit
+        # rows over [0, L_c), Step 0 rows over [0, L_c + 32)): only the fused attention differs from ``fused_native``.
+        # ``noise_batch2``: the unfused passes with the batch duplicated: nothing but the matrix-multiply shapes changes.
+        two = lambda l, q, k, v: torch.cat((g.attn["dense1"][0](l, q[:, :32], k, v).clone(),
+                                            g.attn["last1"][0](l, q[:, 32:], k, v)), 1)
+        g.attn["fused_two_calls"] = (two, True)
+        cases["fused_two_calls"] = lambda: g.step("fused", "fused_two_calls")()
+        if batch == 1:
+            cases["noise_batch2"] = lambda: noise_batch2(g, n)
         for tag, kw in (("fused_before", dict(attn="fused0")), ("fused_native", dict(attn="fused1")),
                         ("fused_final", dict(attn="fused1", prune=True, store=True, f8=g.f8)),
+                        ("fused_varlen_all", dict(attn="fused0", prune=True, store=True, f8=g.f8)),
                         ("fused_gqa_all", dict(attn="fused_gqa", prune=True, store=True, f8=g.f8))):
             cases[tag] = lambda kw=kw: g.step("fused", kw["attn"], **{k: v for k, v in kw.items() if k != "attn"})()
-        shape = lambda x: x.view(batch, 32, -1).float()
+        shape, hold = (lambda x: x.view(batch, 32, -1).float()), {}
         for tag, fn in cases.items():
             for l in range(g.L):
                 g.f8[l].buf[:, length - 32:length] = fp8_before[l]
@@ -274,7 +345,15 @@ def cmd_parity(args, eng, gate, pt):
                 r["fp8_mismatches"] = int(sum((g.f8[l].buf[:, length - 32:length].float() != want[l].float()).sum()
                                               for l in range(g.L)))
             rec[tag] = r
+            hold[tag] = (lo, now)
+        a, b = hold["fused_native"], hold["fused_two_calls"]
+        rec["fused_native_vs_two_calls"] = dict(
+            logits=compare(a[0], b[0]), prob_max_abs=float((torch.softmax(a[0], -1) - torch.softmax(b[0], -1)).abs().max()),
+            kv_min_cos=min(compare(x, y)["cos"] for p, q in zip(a[1], b[1]) for x, y in zip(p, q)),
+            kv_max_abs=max(compare(x, y)["max_abs"] for p, q in zip(a[1], b[1]) for x, y in zip(p, q)))
         g.routes = native_routes
+        if args.model == "sdar" and batch * length <= 8192:
+            rec["fused_fp32_vs_separate_fp32"] = fp32_parity(g, n)
         out[g.name] = rec
         print(g.name, json.dumps(rec, indent=1), flush=True)
         del g, kv, base

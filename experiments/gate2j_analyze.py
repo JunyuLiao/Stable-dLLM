@@ -34,21 +34,21 @@ def load(path):
 
 # ================================================================================================ composition
 def calls(arm, block_calls):
-    """Counter of step kinds over one request: ``dense | held | full | carry | fused | commit``. The last block is never
+    """Counter of step kinds over one request: ``dense | held | full | carry | fused | commit | commit_fp8``. The last block is never
     committed; ``a4b:c2`` Step 0 passes of blocks >= 2 run inside the fused commit."""
     n, blocks = Counter(), list(block_calls)
     if arm in ("dense_std", "dense_std_opt"):
-        return Counter(dense=sum(blocks), commit=len(blocks) - 1)
+        return +Counter(dense=sum(blocks), commit=len(blocks) - 1)
     if arm == "allkept_fa4":
-        return Counter(allkept=sum(blocks), commit=len(blocks) - 1)
+        return +Counter(allkept=sum(blocks), commit=len(blocks) - 1)
     if arm == "dense_fused":
-        return Counter(dense=sum(blocks) - (len(blocks) - 1), fused=len(blocks) - 1)
+        return +Counter(dense=sum(blocks) - (len(blocks) - 1), fused=len(blocks) - 1)
     spec = pol.parse(arm)
     for i, k in enumerate(blocks, 1):
         for t in range(1, k + 1):
             act = gp.action(spec, i, t)
             n["fused" if act == "dense" else act] += 1
-    n["commit"] = 0 if spec.s0_mode == "dense_c2" else len(blocks) - 1
+    n["commit_fp8"] = 0 if spec.s0_mode == "dense_c2" else len(blocks) - 1
     return +n
 
 
@@ -57,19 +57,22 @@ def decode_ms(arm, block_calls, cost):
     return float(sum(k * cost[name] for name, k in calls(arm, block_calls).items()))
 
 
-def step_costs(stats, model):
-    """Arm -> {step kind: ms} from one ablation / Stage 3 record. ``before`` = Gate 2I kernels, ``after`` = Gate 2J."""
+def step_costs(stats, model=None):
+    """``(before, after, chosen)`` from one ablation record. ``before`` = the kernels of Gate 2H / 2I; ``after`` = the
+    fastest Gate 2J variant of every pass at this geometry (the unmodified kernel stays a candidate, for every arm)."""
     s = {k: v["ms"] for k, v in stats.items()}
     fp8 = s["commit_fp8_pass"]
-    dense = min((s[k], k) for k in ("dense_0_before", "dense_1_native_attention", "dense_2_store"))
-    commit = min((s[k], k) for k in ("commit_0_before", "commit_1_prune", "commit_2_all"))
-    fused = min((s[k], k) for k in ("fused_3_store_fp8", "fused_3_gqa_all"))
-    commit8 = min((s["commit_2_all_fp8"], "commit_2_all_fp8"), (s["commit_1_prune"] + fp8, "commit_1_prune + commit_fp8_pass"))
-    held, ref = (min((s[f"{k}_{i}"], f"{k}_{i}") for i in ("0_before", "1_store")) for k in ("held", "refresh"))
-    before = dict(dense=s["dense_0_before"], commit=s["commit_0_before"] + fp8, fused=s["fused_0_before"] + fp8,
-                  held=s["held_0_before"], full=s["refresh_0_before"])
-    after = dict(dense=dense[0], commit=commit8[0], commit_nofp8=commit[0], fused=fused[0], held=held[0], full=ref[0])
-    return before, after, dict(dense=dense[1], commit=commit[1], commit_fp8=commit8[1], fused=fused[1], held=held[1], full=ref[1])
+    before = dict(dense=s["dense_0_before"], commit=s["commit_0_before"], commit_fp8=s["commit_0_before"] + fp8,
+                  fused=s["fused_0_before"] + fp8, held=s["held_0_before"], full=s["refresh_0_before"],
+                  allkept=s["allkept_0_before"])
+    cand = dict(dense=["dense_0_before", "dense_1_native_attention", "dense_2_native_store", "dense_2_varlen_store"],
+                commit=["commit_0_before", "commit_1_prune", "commit_2_native_all", "commit_2_varlen_all"],
+                commit_fp8=["commit_3_native_fp8", "commit_3_varlen_fp8"],
+                fused=["fused_3_native_all", "fused_3_gqa_all", "fused_3_varlen_all"],
+                held=["held_0_before", "held_1_store"], full=["refresh_0_before", "refresh_1_store"],
+                allkept=["allkept_0_before", "allkept_1_store"])
+    chosen = {k: min(v, key=s.get) for k, v in cand.items()}
+    return before, {k: s[v] for k, v in chosen.items()}, chosen
 
 
 # ================================================================================================ refresh period
@@ -153,13 +156,224 @@ def cmd_period(args):
     print(json.dumps(res, indent=1))
 
 
+# ================================================================================================ Stage 2 tables
+LOCKED = {"sdar": "a4b:c2:r4", "llada": "a4b:c2:r4", "dg": "a2:carry:r4"}
+DENSE = {"sdar": "native_dense", "llada": "native_dense", "dg": "dense_full_fix51994"}
+HE_FIX = {"geo_2_disc-fast-50": "fix@50", "geo_2_disc-fast-35": "fix@35"}
+
+
+def by_arm(root):
+    out = {}
+    for f in sorted(Path(root).glob("*/records.jsonl")):
+        recs = load(f)
+        if recs:
+            out[next(iter(recs.values()))["arm"]] = recs
+    return out
+
+
+def with_scores(recs, scores):
+    sc = {r["item_key"]: 100. * bool(r["passed"]) for r in c.load_jsonl(scores)}
+    assert set(recs) <= set(sc), scores
+    return {k: dict(r, score=sc[k]) for k, r in recs.items()}
+
+
+def panel_arms(panel):
+    """arm -> {item key: record with a 0..100 ``score``}: this gate's records plus the earlier records of the panel."""
+    from experiments import gate2i_analyze as g
+    m, root = c.PANELS[panel]["model"], c.STAGE2 / panel
+    new = by_arm(root / "audit" if m == "dg" else root)
+    if panel.endswith("_humaneval"):
+        from experiments import gate2s3_common as s3
+        base = c.GATE2S3 / {"sdar": "stage1_sdar/attempt001/sdar_humaneval/merged164",
+                            "llada": "stage2_llada/attempt001/llada_humaneval/merged164",
+                            "dg": "stage3_dg/attempt001/dg_humaneval"}[m]
+        out = {}
+        for f in sorted(base.glob("*/records.jsonl")):
+            d = f.parent.name
+            out[HE_FIX.get(d, d)] = with_scores(load(f), c.GATE2S3 / f"scoring/attempt001/{m}/{d}/scores.jsonl")
+        for a, r in new.items():
+            out[a] = with_scores(r, root / "scoring" / arm_dir(a) / "scores.jsonl")
+        for r in out.values():
+            for x in r.values():
+                x["block_calls"] = x.get("block_calls") or x.get("canvas_calls")
+        return out
+    if panel.startswith("llada_lbv2"):
+        out = {("fix@95" if k in g.GEO95 else k): v for k, v in g.reference_arms(panel).items()}
+        lock = dict(new.get(LOCKED[m], {}))
+        if panel == "llada_lbv2_unseen108":
+            old = load(c.GATE2I / f"stage3_unseen/attempt001/{panel}/a4b_c2_r4/records.jsonl")
+            assert not set(old) & set(lock)
+            lock.update(old)
+        keys = set(lock)
+        return {**{k: {i: r for i, r in v.items() if i in keys} for k, v in out.items()}, LOCKED[m]: lock}
+    return new
+
+
+GROUPS = {"summarization": ("gov_report", "multi_news", "qmsum"), "code": ("lcc", "repobench-p")}
+
+
+def cmd_stage2(args):
+    rows = []
+    for panel, meta in c.PANELS.items():
+        m = meta["model"]
+        arms = panel_arms(panel) if (c.STAGE2 / panel).exists() else {}
+        lock = {a: r for a, r in arms.items() if a.startswith(("a4b", "a2:"))}
+        if not lock:
+            continue
+        cand = next(iter(lock.values()))
+        task = {k: r.get("task") for k, r in cand.items()}
+        subsets = {"all": set(cand)}
+        if panel.endswith("_lbv1_unseen"):
+            subsets.update({g: {k for k in cand if task[k] in t} for g, t in GROUPS.items()})
+            subsets.update({t: {k for k in cand if task[k] == t} for t in dict.fromkeys(task.values())})
+        for sub, keys in subsets.items():
+            for a, recs in arms.items():
+                rs = {k: dict(r, task=task[k]) for k, r in recs.items() if k in keys}
+                if not rs:
+                    continue
+                level = a.rsplit("@", 1)[1] if a.startswith("a") and "@" in a else "95"
+                fix, dense = f"fix@{level}", DENSE[m]
+                v, n, cc = list(rs.values()), sum(r["N"] for r in rs.values()), sum(r["C"] for r in rs.values())
+                tasks = defaultdict(list)
+                for r in v:
+                    tasks[r["task"]].append(r["score"])
+                row = dict(panel=panel, model=m, subset=sub, arm=a, n=len(v), n_planned=len(keys), score=round(mean(r["score"] for r in v), 3),
+                           task_mean=round(mean(mean(x) for x in tasks.values()), 3), C=round(cc / len(v), 2),
+                           N=round(n / len(v), 2), N_over_C=round(n / cc, 3), T=round(mean(r["T"] for r in v), 1),
+                           effkv_per_call=mean(r.get("effkv_per_call") for r in v))
+                for tag, b in (("fix", fix), ("dense", dense), ("allkept", "allkept_fa4")):
+                    if b == a or b not in arms:
+                        continue
+                    for eq in ((False, True) if sub in ("all", "summarization", "code") and len(tasks) > 1 else (False,)):
+                        q = paired(rs, {k: r for k, r in arms[b].items() if k in keys}, by_task=eq)
+                        if q:
+                            t = f"d_{tag}" + ("_taskmean" if eq else "")
+                            row.update({t: round(q["delta"], 3), f"{t}_lo": round(q["lo"], 3), f"{t}_hi": round(q["hi"], 3)})
+                            if not eq:
+                                row.update({f"{t}_n": q["n"], f"{t}_wl": f"{q['wins']}/{q['losses']}"})
+                rows.append(row)
+    keys = list(dict.fromkeys(k for r in rows for k in r))
+    c.write_csv(c.STAGE2 / "analysis/stage2_multiblock_accuracy.csv", [{k: r.get(k, "") for k in keys} for r in rows])
+    ci = lambda r, t: f"{r[t]:+.2f} [{r[t + '_lo']:+.2f}, {r[t + '_hi']:+.2f}] {r.get(t + '_wl', '')}" if t in r else "-"
+    for r in rows:
+        if args.all or not r["arm"].startswith(("sota", "em")):
+            print(f"{r['panel']:21}{r['subset']:14}{r['arm'][:22]:23} n={r['n']:3} {r['score']:6.2f} task {r['task_mean']:6.2f} C={r['C']:5.2f} "
+                  f"N/C={r['N_over_C']:5.2f} | fix {ci(r, 'd_fix')} | dense {ci(r, 'd_dense')}")
+
+
+# ================================================================================================ Stage 3 tables
+WORKLOADS = {"sdar": [("lbv1_summ", "sdar_lbv1_unseen", "summarization"), ("lbv1_code", "sdar_lbv1_unseen", "code"),
+                      ("longbench_v2", "sdar_lbv2", None), ("ruler32k", "sdar_ruler32k", None)],
+             "llada": [("lbv1_summ", "llada_lbv1_unseen", "summarization"), ("lbv1_code", "llada_lbv1_unseen", "code"),
+                       ("longbench_v2", "llada_lbv2_unseen108", None), ("ruler32k", "llada_ruler32k", None),
+                       ("ruler128k", "llada_ruler128k", None)],
+             "dg": [("lbv1_summ", "dg_lbv1_unseen", "summarization"), ("lbv1_code", "dg_lbv1_unseen", "code"),
+                    ("longbench_v2", "dg_lbv2_strat60", None), ("ruler32k", "dg_ruler32k", None),
+                    ("ruler128k", "dg_ruler128k", None)]}
+
+
+def workload_calls(model, panel, group):
+    """arm -> {item: block_calls} on the recorded trajectories of a workload (Gate 2J panels or Gate 2I / earlier ones)."""
+    if panel in c.PANELS:
+        arms = panel_arms(panel)
+        if panel.endswith("_lbv1_unseen"):
+            arms = {a: {k: r for k, r in v.items() if r["task"] in GROUPS[group]} for a, v in arms.items()}
+    else:
+        from experiments import gate2i_analyze as g
+        arms = {("fix@95" if k in g.GEO95 else k): v for k, v in g.reference_arms(panel).items()}
+        root = c.GATE2I / "stage3_unseen/attempt001" / panel
+        arms.update({a: r for a, r in by_arm(root / "audit" if model == "dg" else root).items() if a == LOCKED[model]})
+    keys = set(arms[LOCKED[model]])
+    bc = lambda r: r.get("block_calls") or r.get("canvas_calls")
+    return {a: {k: bc(r) for k, r in v.items() if k in keys} for a, v in arms.items()
+            if a in (DENSE[model], "allkept_fa4", "fix@95", LOCKED[model])}
+
+
+def arm_table(model, calls_by_arm, before, after):
+    """table arm -> (trajectory arm, cost table, schedule name)."""
+    d, lock = DENSE[model], LOCKED[model]
+    t = {"dense_std": (d, before, "dense_std"), "dense_std_opt": (d, after, "dense_std_opt"), "dense_fused": (d, after, "dense_fused"),
+         "allkept_fa4": ("allkept_fa4", after, "allkept_fa4"), "fix@95": ("fix@95", after, "fix@95"), "locked": (lock, after, lock),
+         "fix@95_gate2i_kernels": ("fix@95", before, "fix@95"), "locked_gate2i_kernels": (lock, before, lock)}
+    if model == "dg":
+        for k in ("dense_fused", "dense_std_opt"):
+            t.pop(k)
+    if len(calls_by_arm.get("allkept_fa4", {})) < len(calls_by_arm[lock]):
+        t["allkept_fa4"] = (d, after, "allkept_fa4")                     # not recorded on every item: dense trajectories
+    return t
+
+
+def dg_costs(stats):
+    s = {k: v["ms"] for k, v in stats.items()}
+    x = dict(dense=s["attn_dense"], commit=s["attn_dense"], commit_fp8=s["attn_dense"] + s["commit_fp8"], held=s["attn_held"],
+             full=s["attn_ref"], allkept=s["attn_allkept"])
+    return dict(x, carry=s["attn_carry_full"]), dict(x, carry=min(s["attn_carry_full"], s["attn_carry_append"]))
+
+
+def cmd_stage3(args):
+    rows, scale = [], []
+    for spec in args.costs:                                              # e.g. sdar=ablate_sdar_final.json
+        m, name = spec.split("=")
+        res = c.read(c.STAGE1 / name)["results"]
+        for work, panel, group in WORKLOADS[m]:
+            if panel in c.PANELS and not (c.STAGE2 / panel).exists():
+                continue
+            tr = workload_calls(m, panel, group)
+            for geom, rec in res.items():
+                before, after = dg_costs(rec["stats"]) if m == "dg" else step_costs(rec["stats"])[:2]
+                table, ref = arm_table(m, tr, before, after), {}
+                for a, (src, cost, sched) in table.items():
+                    bc = tr[src]
+                    ref[a] = {k: decode_ms(sched, v, cost) for k, v in bc.items()}
+                keys = set.intersection(*(set(x) for x in ref.values()))
+                W = {a: mean(v[k] for k in keys) for a, v in ref.items()}
+                rng, order = np.random.default_rng(c.BOOT_SEED), sorted(keys)
+                idx = rng.integers(0, len(order), (2000, len(order)))
+                col = {a: np.array([v[k] for k in order]) for a, v in ref.items()}
+                best = min((W[a], a) for a in W if a in ("dense_std", "dense_std_opt"))[1]
+                for a in table:
+                    b = [np.quantile(col[x][idx].sum(1) / col[a][idx].sum(1), [.025, .975]) for x in ("dense_std", best, "fix@95")]
+                    n = [len(x) for x in tr[table[a][0]].values()]
+                    rows.append(dict(model=m, geometry=geom, workload=work, arm=a, scope="5 GLOBAL attention layers" if m == "dg" else "whole model step",
+                                     n=len(keys), C=round(mean(len(tr[table[a][0]][k]) for k in keys), 2),
+                                     N=round(mean(sum(tr[table[a][0]][k]) for k in keys), 1), decode_ms=round(W[a], 3),
+                                     speedup_vs_dense_std=round(W["dense_std"] / W[a], 4), vs_std_lo=round(b[0][0], 4), vs_std_hi=round(b[0][1], 4),
+                                     best_dense=best, speedup_vs_best_dense=round(W[best] / W[a], 4), vs_best_lo=round(b[1][0], 4),
+                                     vs_best_hi=round(b[1][1], 4), speedup_vs_fix95=round(W["fix@95"] / W[a], 4),
+                                     vs_fix_lo=round(b[2][0], 4), vs_fix_hi=round(b[2][1], 4)))
+                if work == "lbv1_summ":                                  # block scaling: recorded per-block call counts
+                    for C in (2, 4, 8, 16, 32):
+                        w = {}
+                        for a, (src, cost, sched) in table.items():
+                            bc = [v for v in tr[src].values()]
+                            first = mean(decode_ms(sched, v[:1], cost) for v in bc)
+                            pair = [decode_ms(sched, [v[0], x], cost) - decode_ms(sched, v[:1], cost) for v in bc for x in v[1:]]
+                            w[a] = first + (C - 1) * mean(pair)
+                        for a in table:
+                            scale.append(dict(model=m, geometry=geom, blocks=C, arm=a, decode_ms=round(w[a], 3),
+                                              speedup_vs_dense_std=round(w["dense_std"] / w[a], 4),
+                                              speedup_vs_best_dense=round(min(w["dense_std"], w.get("dense_std_opt", 1e18)) / w[a], 4),
+                                              speedup_vs_fix95=round(w["fix@95"] / w[a], 4)))
+    c.write_csv(c.STAGE3 / "analysis/composed_e2e.csv", rows)
+    c.write_csv(c.STAGE3 / "analysis/block_scaling.csv", scale)
+    for r in rows:
+        if r["arm"] in ("dense_std_opt", "dense_fused", "fix@95", "locked", "locked_gate2i_kernels"):
+            print(f"{r['geometry']:16}{r['workload']:13}{r['arm']:22} C={r['C']:5.2f} W={r['decode_ms']:9.1f} std {r['speedup_vs_dense_std']:.3f} "
+                  f"best {r['speedup_vs_best_dense']:.3f} [{r['vs_best_lo']:.3f}, {r['vs_best_hi']:.3f}] fix {r['speedup_vs_fix95']:.3f} "
+                  f"[{r['vs_fix_lo']:.3f}, {r['vs_fix_hi']:.3f}]")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("period")
     s.add_argument("--costs", required=True)
+    s = sub.add_parser("stage2")
+    s.add_argument("--all", action="store_true")
+    s = sub.add_parser("stage3")
+    s.add_argument("--costs", nargs="+", required=True, help="model=stage1 record, e.g. sdar=ablate_sdar_final.json")
     args = ap.parse_args(argv)
-    dict(period=cmd_period)[args.cmd](args)
+    dict(period=cmd_period, stage2=cmd_stage2, stage3=cmd_stage3)[args.cmd](args)
 
 
 if __name__ == "__main__":

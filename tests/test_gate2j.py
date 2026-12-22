@@ -133,3 +133,115 @@ def test_protocol_is_frozen_and_public():
     p = c.read(c.PROTOCOL)
     assert p["status"] == "frozen" and "0.3 points" in p["stage1"]["refresh_period"]["lock_rule"]
     assert not c.forbidden_keys_in(p) and not c.HOST_PATH_RE.search(json.dumps(p))
+
+
+# ------------------------------------------------------------------------------------------------ live samplers
+def _llada_publisher():
+    import importlib.util
+    from transformers import AutoConfig  # noqa: F401  (the publisher module needs transformers)
+    d = REPO / "results/multi_model_value_20261030/attempt001/private/models/llada22"
+    if not (d / "modeling_llada2_moe.py").exists():
+        pytest.skip("publisher code not available")
+    sys.path.insert(0, str(d.resolve().parent))
+    pkg = "llada22_pub"
+    spec = importlib.util.spec_from_file_location(pkg, d / "__init__.py", submodule_search_locations=[str(d)])
+    if pkg not in sys.modules:
+        import types
+        m = types.ModuleType(pkg)
+        m.__path__ = [str(d)]
+        sys.modules[pkg] = m
+    import importlib
+    return importlib.import_module(pkg + ".modeling_llada2_moe").LLaDA2MoeModelLM
+
+
+def test_llada_live_sampler_equals_the_publisher_rule():
+    from types import SimpleNamespace
+    from experiments import gate2j_live as lv
+    pub = _llada_publisher()
+    vocab, mask, split, delete = 40, 36, 37, 38
+    old = lv.SPLIT, lv.DELETE
+    lv.SPLIT, lv.DELETE = split, delete
+    try:
+        for seed in range(150):
+            def logits_of(block, step, seed=seed):
+                """Deterministic toy model: depends on the block content and drifts with the step."""
+                g = torch.Generator().manual_seed(hash((seed, tuple(block), step // (1 + seed % 7))) % (2 ** 31))
+                x = torch.randn(32, vocab, generator=g) * (1 + seed % 5)
+                x[:, mask] = -20.                                    # the model never proposes [MASK]
+                if seed % 3:
+                    x[:, [split, delete]] -= 3.
+                return x
+            calls = [0]
+
+            class Fake:
+                _get_num_transfer_tokens = staticmethod(pub._get_num_transfer_tokens)
+                _apply_edit_operations_with_tracking = staticmethod(pub._apply_edit_operations_with_tracking)
+                _diffusion_sample = pub._diffusion_sample
+                _resample_to_escape_loop = pub._resample_to_escape_loop
+
+                def forward(self, x, **kw):
+                    lo = logits_of(x[0].tolist(), calls[0])
+                    calls[0] += 1
+                    return SimpleNamespace(logits=lo[None])
+            x = torch.full((1, 32), mask)
+            torch.manual_seed(seed)
+            pub._joint_decode_block(Fake(), x, 0, 32, None, None, 0., None, None, 32, .5, 0., 16, mask, delete, split, 60)
+            mine, n = lv.LladaBlock(mask), 0
+            mine.CAP = 60
+            torch.manual_seed(seed)
+            while not mine.done:
+                lo = logits_of(mine.cur, n)
+                p, t = torch.softmax(lo, -1).max(-1)
+                mine.update(t.tolist(), p.tolist(), lambda i: lo[i])
+                n += 1
+            assert mine.cur == x[0].tolist() and n == calls[0], (seed, n, calls[0])
+    finally:
+        lv.SPLIT, lv.DELETE = old
+
+
+def test_sdar_live_sampler_equals_the_native_rule():
+    from experiments import gate2j_live as lv
+    from experiments.gate1_14_sdar_runtime import transfer_counts
+    import math
+    counts, mask = transfer_counts(), 99
+    for seed in range(100):
+        g, cur, n = torch.Generator().manual_seed(seed), torch.full((32,), mask), 0
+        blk = lv.SdarBlock(mask)
+        for step in range(33):
+            masked = cur == mask
+            if not masked.any():
+                break
+            lo = torch.randn(32, 90, generator=g) * (2 + seed % 6)
+            x0 = lo.argmax(-1)
+            conf = torch.softmax(lo, -1).gather(-1, x0[:, None])[:, 0]
+            blk.update(x0.tolist(), conf.tolist(), None)
+            conf = torch.where(masked, conf, torch.full_like(conf, -math.inf))
+            high = conf > .9
+            if int(high.sum()) < counts[min(step, 31)]:
+                high = torch.zeros_like(high)
+                high[torch.topk(conf, counts[min(step, 31)]).indices] = True
+            cur[high] = x0[high]
+            n += 1
+        assert blk.done and blk.cur == cur.tolist() and blk.step == n
+
+
+def test_middle_truncation_keeps_both_ends():
+    from experiments.gate2j_live import middle_truncate
+    assert middle_truncate(range(10), 4) == [0, 1, 8, 9] and middle_truncate(range(3), 4) == [0, 1, 2]
+
+
+# ------------------------------------------------------------------------------------------------ composition
+def test_call_counts():
+    from experiments.gate2j_analyze import calls, decode_ms, step_costs
+    from experiments.gate2j_e2e import STEP_OPS
+    blocks = [6, 5, 1]
+    assert calls("dense_std", blocks) == dict(dense=12, commit=2)
+    assert calls("dense_fused", blocks) == dict(dense=10, fused=2)
+    assert calls("fix@95", blocks) == dict(full=2 + 2 + 1, held=4 + 3, commit_fp8=2)
+    assert calls("a4b:c2:r4", blocks) == dict(full=2 + 1, held=4 + 3, fused=2)
+    assert calls("a2:carry:r4", blocks) == dict(full=2 + 1, held=4 + 3, carry=2, commit_fp8=2)
+    assert decode_ms("dense_std", blocks, dict(dense=2., commit=1.)) == 26.
+    stats = {k: dict(ms=float(i + 1)) for i, k in enumerate(["commit_fp8_pass", *STEP_OPS])}
+    before, after, chosen = step_costs(stats)
+    assert set(before) == set(after) and all(after[k] <= before[k] for k in ("dense", "commit", "held", "full", "allkept"))
+    assert all(v in STEP_OPS for v in chosen.values())
