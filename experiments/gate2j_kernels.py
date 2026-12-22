@@ -135,19 +135,19 @@ class GqaMergeFused:
 
 
 # ================================================================================================ fused KV store
-@triton.jit(do_not_specialize=["P0", "KB", "KR", "KH", "CH", "CT", "OH", "OT", "CS"])
-def _kv_store(KNew, VNew, K, V, Chan, F8, P0, KB, KR, KH, CH, CT, OH, OT, CS,
+@triton.jit(do_not_specialize=["P0", "KB", "KR", "KH", "VB", "VR", "VH", "CH", "CT", "OH", "OT", "CS"])
+def _kv_store(KNew, VNew, K, V, Chan, F8, P0, KB, KR, KH, VB, VR, VH, CH, CT, OH, OT, CS,
               NKV: tl.constexpr, ROWS: tl.constexpr, QROWS: tl.constexpr, D: tl.constexpr):
     """Per KV head: ``KNew / VNew [B, ROWS, NKV, D]`` -> cache rows ``[P0, P0 + ROWS)``; rows ``[0, QROWS)`` are also
     quantized with the fixed channel scales (same arithmetic as ``gate1_10_kernels._fp8_commit``)."""
     pid = tl.program_id(0)
-    src = (pid // NKV).to(tl.int64) * KB + (pid % NKV) * KH
     row, dim = tl.arange(0, ROWS), tl.arange(0, D)
-    off = src + row[:, None] * KR + dim[None, :]
+    off_k = (pid // NKV).to(tl.int64) * KB + (pid % NKV) * KH + row[:, None] * KR + dim[None, :]
+    off_v = (pid // NKV).to(tl.int64) * VB + (pid % NKV) * VH + row[:, None] * VR + dim[None, :]
     dst = pid.to(tl.int64) * CH + (P0 + row)[:, None] * CT + dim[None, :]
-    k = tl.load(KNew + off)
+    k = tl.load(KNew + off_k)
     tl.store(K + dst, k)
-    tl.store(V + dst, tl.load(VNew + off))
+    tl.store(V + dst, tl.load(VNew + off_v))
     if QROWS > 0:
         sc = tl.load(Chan + pid * CS + dim)
         x = tl.minimum(tl.maximum(tl.math.div_rn(k.to(tl.float32), sc[None, :]), -448.), 448.)
@@ -158,13 +158,13 @@ def _kv_store(KNew, VNew, K, V, Chan, F8, P0, KB, KR, KH, CH, CT, OH, OT, CS,
 def kv_store(k_new, v_new, K, V, p0, f8=None, commit_rows=0):
     """Write ``k_new / v_new [B, rows, NKV, D]`` at token ``p0``; the first ``commit_rows`` rows also go to ``f8``."""
     b, rows, nkv, d = k_new.shape
-    assert k_new.stride() == v_new.stride() and K.stride() == V.stride()
+    assert k_new.stride(3) == v_new.stride(3) == 1 and v_new.shape == k_new.shape and K.stride() == V.stride()
     if f8 is None:
         chan, buf, oh, ot, cs, commit_rows = K, K, 0, 0, 0, 0
     else:
         chan, buf, oh, ot, cs = f8.chan, f8.buf, f8.buf.stride(0), f8.buf.stride(1), f8.chan.stride(0)
     _kv_store[(b * nkv,)](k_new, v_new, K, V, chan, buf, p0, k_new.stride(0), k_new.stride(1), k_new.stride(2),
-                          K.stride(0), K.stride(1), oh, ot, cs, nkv, rows, commit_rows, d, num_warps=4)
+                          v_new.stride(0), v_new.stride(1), v_new.stride(2), K.stride(0), K.stride(1), oh, ot, cs, nkv, rows, commit_rows, d, num_warps=4)
 
 
 # ================================================================================================ references

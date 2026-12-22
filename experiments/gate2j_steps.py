@@ -130,7 +130,7 @@ def _llada(eng, batch, rows, start, L, attn, attn_last, kind, prune, write, K, V
         return x.view(batch, rows, H)[:, BLOCK:].reshape(batch * BLOCK, H)
 
     def step():
-        x = eng.embed[ids.view(-1)]
+        x = eng.embed[ids.reshape(-1)]
         n = rows
         for l in range(L):
             p = eng.L[l]

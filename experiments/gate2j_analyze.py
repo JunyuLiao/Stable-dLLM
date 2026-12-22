@@ -363,6 +363,28 @@ def cmd_stage3(args):
                   f"[{r['vs_fix_lo']:.3f}, {r['vs_fix_hi']:.3f}]")
 
 
+def cmd_parents(args):
+    """Unseen GW-90K parents: live batch-1 wall clock of the clean (audit-free) passes, paired by item."""
+    root = c.STAGE2 / c.PARENTS_PANEL / "clean"
+    arms, rng, rows = by_arm(root), np.random.default_rng(c.BOOT_SEED), []
+    keys = sorted(set.intersection(*(set(r) for r in arms.values())))
+    idx = rng.integers(0, len(keys), (c.BOOT_DRAWS, len(keys)))
+    col = lambda a, f: np.array([arms[a][k][f] for k in keys], float)
+    for a in arms:
+        w, n, S = col(a, "W_seconds"), col(a, "N"), col(a, "S_seconds")
+        row = dict(panel=c.PARENTS_PANEL, arm=a, n=len(keys), W_mean_s=round(w.mean(), 3), S_mean_s=round(S.mean(), 3),
+                   N_mean=round(n.mean(), 2), C_mean=round(col(a, "C").mean(), 2), S_over_N_ms=round(1e3 * S.sum() / n.sum(), 3))
+        for tag, b in (("dense", DENSE["dg"]), ("fix95", "fix@95")):
+            for f in ("W_seconds", "S_seconds"):
+                x, y = col(b, f), col(a, f)
+                lo, hi = np.quantile(x[idx].sum(1) / y[idx].sum(1), [.025, .975])
+                k = f"{f[0]}_speedup_vs_{tag}"
+                row.update({k: round(x.sum() / y.sum(), 4), f"{k}_lo": round(lo, 4), f"{k}_hi": round(hi, 4)})
+        rows.append(row)
+        print(row)
+    c.write_csv(c.STAGE2 / "analysis/dg_parents_live_w.csv", rows)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -370,10 +392,11 @@ def main(argv=None):
     s.add_argument("--costs", required=True)
     s = sub.add_parser("stage2")
     s.add_argument("--all", action="store_true")
+    sub.add_parser("parents")
     s = sub.add_parser("stage3")
     s.add_argument("--costs", nargs="+", required=True, help="model=stage1 record, e.g. sdar=ablate_sdar_final.json")
     args = ap.parse_args(argv)
-    dict(period=cmd_period, stage2=cmd_stage2, stage3=cmd_stage3)[args.cmd](args)
+    dict(period=cmd_period, stage2=cmd_stage2, stage3=cmd_stage3, parents=cmd_parents)[args.cmd](args)
 
 
 if __name__ == "__main__":

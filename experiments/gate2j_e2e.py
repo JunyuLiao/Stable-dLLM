@@ -229,19 +229,21 @@ def compare(a, b):
 
 
 def noise_batch2(g, n):
-    """Separate Commit + Step 0 of one request computed inside a duplicated batch of two (BF16 noise floor)."""
+    """The unfused Commit + Step 0 with every request duplicated (batch 2B): the BF16 rounding floor, because only the
+    shape of each matrix multiply changes (2B x 32 rows, the same row count as the fused pass)."""
     import torch
     from experiments import gate2j_kernels as kj
     K2 = [torch.cat((k, k)) for k in g.K]
     V2 = [torch.cat((v, v)) for v in g.V]
-    mk = lambda length: kj.NativeDense(2, g.NH, g.NKV, length, g.chosen["dense_native"][0], g.scale, "cuda", pool=g.pool)
+    B = 2 * g.batch
+    mk = lambda length: kj.NativeDense(B, g.NH, g.NKV, length, g.chosen["dense_native"][0], g.scale, "cuda", pool=g.pool)
     a, b, ids = mk(g.length), mk(n), torch.cat((g.ids64, g.ids64))
-    g.sj.make_step(g.model, g.eng, 2, g.length, K2, V2, lambda l, q, k, v: a(q, k, v), kind="commit", ids=ids[:, :32])[0]()
-    lo = g.sj.make_step(g.model, g.eng, 2, n, K2, V2, lambda l, q, k, v: b(q, k, v), ids=ids[:, 32:])[0]()
+    g.sj.make_step(g.model, g.eng, B, g.length, K2, V2, lambda l, q, k, v: a(q, k, v), kind="commit", ids=ids[:, :32])[0]()
+    lo = g.sj.make_step(g.model, g.eng, B, n, K2, V2, lambda l, q, k, v: b(q, k, v), ids=ids[:, 32:])[0]()
     for l in range(g.L):
         g.K[l][:, g.length - 32:n] = K2[l][:g.KV, g.length - 32:n]
         g.V[l][:, g.length - 32:n] = V2[l][:g.KV, g.length - 32:n]
-    return lo.reshape(2, 32, -1)[0]
+    return lo.reshape(B, 32, -1)[:g.batch]
 
 
 def fp32_parity(g, n):
@@ -319,8 +321,7 @@ def cmd_parity(args, eng, gate, pt):
                                             g.attn["last1"][0](l, q[:, 32:], k, v)), 1)
         g.attn["fused_two_calls"] = (two, True)
         cases["fused_two_calls"] = lambda: g.step("fused", "fused_two_calls")()
-        if batch == 1:
-            cases["noise_batch2"] = lambda: noise_batch2(g, n)
+        cases["noise_batch2"] = lambda: noise_batch2(g, n)
         for tag, kw in (("fused_before", dict(attn="fused0")), ("fused_native", dict(attn="fused1")),
                         ("fused_final", dict(attn="fused1", prune=True, store=True, f8=g.f8)),
                         ("fused_varlen_all", dict(attn="fused0", prune=True, store=True, f8=g.f8)),
@@ -339,7 +340,7 @@ def cmd_parity(args, eng, gate, pt):
                      k_last_commit=compare(now[-1][0][:, :32], kv[-1][0][:, :32]),
                      v_last_commit=compare(now[-1][1][:, :32], kv[-1][1][:, :32]),
                      kv_min_cos=min(compare(x, y)["cos"] for p, q in zip(now, kv) for x, y in zip(p, q)))
-            if "all" in tag or "final" in tag:
+            if tag.endswith("_all") or tag.endswith("_final"):
                 want = [torch.minimum(torch.maximum(now[l][0][:, :32].float() / g.f8[l].chan[:, None], torch.tensor(-448., device="cuda")),
                                       torch.tensor(448., device="cuda")).to(torch.float8_e4m3fn) for l in range(g.L)]
                 r["fp8_mismatches"] = int(sum((g.f8[l].buf[:, length - 32:length].float() != want[l].float()).sum()
