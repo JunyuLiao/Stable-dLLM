@@ -331,6 +331,7 @@ def cmd_stage3(args):
                 idx = rng.integers(0, len(order), (2000, len(order)))
                 col = {a: np.array([v[k] for k in order]) for a, v in ref.items()}
                 best = min((W[a], a) for a in W if a in ("dense_std", "dense_std_opt"))[1]
+                same = {a: mean(decode_ms(sched, tr["fix@95"][k], cost) for k in keys) for a, (_, cost, sched) in table.items()}
                 for a in table:
                     b = [np.quantile(col[x][idx].sum(1) / col[a][idx].sum(1), [.025, .975]) for x in ("dense_std", best, "fix@95")]
                     n = [len(x) for x in tr[table[a][0]].values()]
@@ -340,7 +341,9 @@ def cmd_stage3(args):
                                      speedup_vs_dense_std=round(W["dense_std"] / W[a], 4), vs_std_lo=round(b[0][0], 4), vs_std_hi=round(b[0][1], 4),
                                      best_dense=best, speedup_vs_best_dense=round(W[best] / W[a], 4), vs_best_lo=round(b[1][0], 4),
                                      vs_best_hi=round(b[1][1], 4), speedup_vs_fix95=round(W["fix@95"] / W[a], 4),
-                                     vs_fix_lo=round(b[2][0], 4), vs_fix_hi=round(b[2][1], 4)))
+                                     vs_fix_lo=round(b[2][0], 4), vs_fix_hi=round(b[2][1], 4),
+                                     same_calls_speedup_vs_fix95=round(same["fix@95"] / same[a], 4),
+                                     same_calls_speedup_vs_best_dense=round(min(v for x, v in same.items() if x in ("dense_std", "dense_std_opt")) / same[a], 4)))
                 if work == "lbv1_summ":                                  # block scaling: recorded per-block call counts
                     for C in (2, 4, 8, 16, 32):
                         w = {}
@@ -360,7 +363,7 @@ def cmd_stage3(args):
         if r["arm"] in ("dense_std_opt", "dense_fused", "fix@95", "locked", "locked_gate2i_kernels"):
             print(f"{r['geometry']:16}{r['workload']:13}{r['arm']:22} C={r['C']:5.2f} W={r['decode_ms']:9.1f} std {r['speedup_vs_dense_std']:.3f} "
                   f"best {r['speedup_vs_best_dense']:.3f} [{r['vs_best_lo']:.3f}, {r['vs_best_hi']:.3f}] fix {r['speedup_vs_fix95']:.3f} "
-                  f"[{r['vs_fix_lo']:.3f}, {r['vs_fix_hi']:.3f}]")
+                  f"[{r['vs_fix_lo']:.3f}, {r['vs_fix_hi']:.3f}] | same calls: dense {r['same_calls_speedup_vs_best_dense']:.3f} fix {r['same_calls_speedup_vs_fix95']:.3f}")
 
 
 def cmd_parents(args):

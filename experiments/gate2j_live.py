@@ -17,6 +17,7 @@ LLaDA rule against the publisher's code. Prompts are middle-truncated to one com
 from __future__ import annotations
 
 import argparse
+import ast
 from collections import Counter
 import json
 import os
@@ -370,7 +371,7 @@ def main(argv=None):
             chosen = choose(args.model, args.config_tag)
             name = min((k for k in chosen if k.startswith(f"{args.model}_{B}x")), key=lambda k: abs(int(k.split("x")[1]) - args.length))
             rec = chosen[name]
-            cfg = {k: eval(v, {}) if isinstance(v, str) else v for k, v in rec["chosen"].items()}       # own tuples
+            cfg = {k: ast.literal_eval(v) if isinstance(v, str) else v for k, v in rec["chosen"].items()}
             cfg["steps"] = an.step_costs(rec["stats"], args.model)[2]
             t0 = time.time()
             live = Live(eng, args.model, B, args.length, args.blocks, cfg)

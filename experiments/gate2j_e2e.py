@@ -362,6 +362,57 @@ def cmd_parity(args, eng, gate, pt):
     return out
 
 
+def cmd_storecheck(args, eng, gate, pt):
+    """The one-launch K / V / FP8 store against the separate copies + FP8 pass, and the tile maps that the frozen
+    selector picks from either FP8 key cache (layer by layer, on K rows that end a complete tile)."""
+    import torch
+    from experiments import gate1_10_kernels as k10
+    from experiments import gate2j_kernels as kj
+    from experiments import gate3_kernels as k3
+    from experiments.gate1_10_latency import _commit_op
+    from experiments.gate1_18_screen import primal_plan
+    from experiments.gate1_bvsa_selectors import prefix_budget
+    out = {}
+    for batch, length in args.geoms:
+        assert length % 64 == 0
+        g = Geom(eng, args.model, batch, length, gate, pt, tune=False,
+                 chosen=dict(dense_varlen=args.s, fused_gate2h=args.s, dense_native=(args.s, None), fused_native=(args.s, None),
+                             sparse=2, allkept=2))
+        n = length + 32                                               # the next block's first selection reads [0, length)
+        T, m0 = math.ceil(n / 64), length // 64
+        parm, quota, cap, floor = primal_plan(prefix_budget(T, 1, .95), m0, g.NH)
+        work, gen = k10.FloorWorkspace(g.U, T, 32, cap, T, "cuda"), g.full.gen
+        bad = dict(k=0, v=0, fp8=0, keep_map=0, kept_tiles=0)
+        for l in range(g.L):
+            new = torch.randn((batch, 32, 2 * g.NKV, 128), device="cuda", dtype=torch.bfloat16, generator=gen) * 4
+            kn, vn = new[:, :, :g.NKV].contiguous(), new[:, :, g.NKV:]   # LLaDA-like: K packed, V a strided slice
+            ka, va, fa = g.K[l].clone(), g.V[l].clone(), g.f8[l].buf.clone()
+            view = lambda x: x.view(batch, g.NKV, x.shape[1], 128)[:, :, length - 32:length]
+            view(ka).copy_(kn.transpose(1, 2))
+            view(va).copy_(vn.transpose(1, 2))
+            old = k10.FP8Keys(g.KV, fa.shape[1], 128, "cuda")
+            old.buf, old.chan, old.filled = fa, g.f8[l].chan, length - 32
+            _commit_op(old, ka, length - 32, length)()
+            kj.kv_store(kn, vn, g.K[l], g.V[l], length - 32, g.f8[l], 32)
+            maps = []
+            for k, f in ((ka, fa), (g.K[l], g.f8[l].buf)):
+                kk = k[:, :n]
+                lm = k3.fast_lse(g.u32, kk, f, g.f8[l].chan, g.scale, m0, n, out=torch.empty((g.U, T, 32), device="cuda"))
+                maps.append(k3.select_principled_fast(lm, range(m0, T), cap, g.U * quota, workspace=work, q=g.u32, k=kk,
+                                                      form=parm.rank, tiles=T, mandatory_tiles=range(m0, T), batch=batch, bos=parm.bos,
+                                                      scale=g.scale, units_per_kv=g.NH // g.NKV, floor=floor).clone())
+            bad["k"] += int((ka != g.K[l]).sum())
+            bad["v"] += int((va != g.V[l]).sum())
+            bad["fp8"] += int((fa[:, :length].float() != g.f8[l].buf[:, :length].float()).sum())
+            bad["keep_map"] += int((maps[0] != maps[1]).sum())
+            bad["kept_tiles"] += int(maps[0].sum())
+        out[g.name] = dict(mismatches={k: v for k, v in bad.items() if k != "kept_tiles"}, kept_tiles_compared=bad["kept_tiles"], layers=g.L)
+        print(g.name, out[g.name], flush=True)
+        del g
+        free()
+    return out
+
+
 def free():
     import gc
     import torch
@@ -371,7 +422,7 @@ def free():
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("cmd", choices=("ablate", "parity"))
+    ap.add_argument("cmd", choices=("ablate", "parity", "storecheck"))
     ap.add_argument("--model", choices=("sdar", "llada"), required=True)
     ap.add_argument("--geoms", nargs="+", required=True, help="BxL, e.g. 8x32768")
     ap.add_argument("--rounds", type=int, default=7)
@@ -395,7 +446,7 @@ def main(argv=None):
     eng, _ = e.load_engine(args.model)
     dst = c.STAGE1 / f"{args.cmd}_{args.model}_{args.tag}.json"
     with torch.inference_mode(), Gate() as gate, locked_clocks(c.LOCK_MHZ) as clk, PowerTimer(args.tag) as pt:
-        res = dict(ablate=cmd_ablate, parity=cmd_parity)[args.cmd](args, eng, gate, pt)
+        res = dict(ablate=cmd_ablate, parity=cmd_parity, storecheck=cmd_storecheck)[args.cmd](args, eng, gate, pt)
     c.write_public(dst, c.scrub_paths(dict(gate="2J", stage=f"stage1_{args.cmd}", model=args.model, results=res, clock=clk,
                                            gap_ms=c.GAP_MS, utc=c.utc(), lease_hours=round(c.lease_hours(), 4),
                                            **c.git_identity())))
