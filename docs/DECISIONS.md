@@ -5841,3 +5841,23 @@ Sources: `results/gate2s1_paper_sota_e2e_20261215/final_report/attempt001/` (`go
 - **DiffusionGemma builds:** two reproducible compiled builds exist across gates (2D, 2H against 2E, 2F, 2S-2, 2S-4, 2I) with
   different outputs. Pair items only within a build. The likely cause is the per-gate compile cache; this is not proven.
 - Sources: `results/gate2i_dynamic_refresh_confirm_20261221/final_report/attempt001/summary.md`, `receipt.json`, `final_complete.json`.
+
+## 2026-12-22 — Close Gate 2J (D-094): keep the transition with `r4`; report it as a small, accuracy-neutral speedup
+
+- **Decision:** `a4b:c2:r4` (SDAR, LLaDA) and `a2:carry:r4` (DiffusionGemma) stay locked. The rule was frozen before any run: a longer
+  refresh period had to lose at most 0.3 points on every model. Period 6 lost 1.55 (SDAR) and 3.13 (DiffusionGemma); period 8 lost
+  2.47 (SDAR).
+- **Unseen confirmation:** +0.07 [-0.39, +0.60] against `fix@95` over 5 panels (588 questions). Gain over `fix@95` at equal step
+  counts: 2-7% on SDAR, 3-9% on LLaDA.
+- **Negative results to keep:**
+  - 5% of tiles is not enough for code on SDAR: -10.98 [-18.94, -3.46] against dense on LongBench v1 code, for both sparse arms.
+  - Kernel tuning of the fused pass is nearly exhausted: under 2% of decode time on any model.
+  - Merging query heads per KV head does not help. Native FA4 helps only on SDAR at batch 8; at batch 1 it is about 5x slower than the split kernel.
+  - The DiffusionGemma map carry gives no measurable whole-request gain on GW-90K (1.007x [0.994, 1.019]).
+- **Measurement rules adopted:**
+  - Discard and repeat timing bursts whose sampled clock left the lock, by the same rule for every arm.
+  - Report speedups at equal step counts next to totals. Blank or shorter answers otherwise look like speed.
+  - Judge full-step BF16 parity against a doubled-batch control, because BF16 rounding depends on matrix size.
+  - Check LongBench code gaps for answer format before calling them quality differences.
+- **Corrected number:** Gate 2S-1 SDAR 8x32K `fix@95` over dense per step is 1.46x, not 1.54x.
+- Sources: `results/gate2j_fusion_opt_confirm_20261222/final_report/attempt001/summary.md`, `receipt.json`, `final_complete.json`.

@@ -3940,3 +3940,29 @@ these panels. Decode ratios are composed from step costs measured on H100 at a 1
 
 [Summary](../results/gate2i_dynamic_refresh_confirm_20261221/final_report/attempt001/summary.md) · [Stage 3](../results/gate2i_dynamic_refresh_confirm_20261221/final_report/attempt001/stage3_unseen_confirmation.csv) ·
 [Stage 4](../results/gate2i_dynamic_refresh_confirm_20261221/final_report/attempt001/stage4_e2e_h100_1755mhz.csv) · [Receipt](../results/gate2i_dynamic_refresh_confirm_20261221/final_report/attempt001/receipt.json)
+
+## 2026-12-22 — Gate 2J unseen confirmation on longer outputs, fused-kernel tuning and live timing (D-094)
+
+Locked method: `a4b:c2:r4` (SDAR, LLaDA), `a2:carry:r4` (DiffusionGemma). Differences in points with paired 95% intervals.
+
+| Panel | n | Dense | `fix` | Locked | Locked - `fix` | Locked - dense |
+|---|---|---|---|---|---|---|
+| SDAR LongBench v1 | 150 | 37.01 | 32.37 | 32.26 | -0.12 [-0.77, +0.53] | -4.75 [-8.21, -1.45] |
+| LLaDA LongBench v1 | 150 | 22.23 | 26.88 | 26.29 | -0.59 [-2.15, +0.41] | +4.06 [+1.46, +7.05] |
+| DiffusionGemma LongBench v1 | 80 | 39.45 | 39.25 | 39.32 | +0.08 [-0.22, +0.43] | -0.13 [-3.07, +3.04] |
+| LLaDA LongBench-v2 `unseen_108` (49 from Gate 2I) | 108 | 25.00 | 26.85 | 26.85 | 0.00 (same result on every question) | +1.85 [0.00, +4.63] |
+| LLaDA LongBench-v2 `strat100` | 100 | 34.00 | 35.00 | 36.00 | +1.00 [0.00, +3.00] | +2.00 [-2.00, +6.00] |
+| SDAR HumanEval @35 | 164 | 71.34 | 71.34 | 72.56 | +1.22 [-3.05, +5.49] | +1.22 [-4.27, +6.71] |
+| SDAR HumanEval @50 | 164 | 71.34 | 61.59 | 66.46 | +4.88 [0.00, +9.76] | -4.88 [-11.59, +1.83] |
+| LLaDA HumanEval @50 | 164 | 81.71 | 81.71 | 78.66 | -3.05 [-9.15, +3.05] | -3.05 [-7.93, +1.83] |
+| DiffusionGemma HumanEval @50 | 164 | 94.51 | 95.73 | 94.51 | -1.22 [-4.88, +2.44] | 0.00 [-4.27, +4.27] |
+
+- LLaDA's LongBench v1 gain over dense is mostly an answer-format effect on code, not better code.
+- Decode time at equal step counts, LongBench v1 summarization, against best dense / `fix@95`: SDAR 8x32K 1.46x / 1.04x; SDAR 4x64K 1.55x / 1.05x;
+  LLaDA 8x32K 1.21x / 1.03x; LLaDA 4x128K 1.36x / 1.03x.
+- Live GW-90K parents, 30 matched questions, every arm at the token limit with F1 = 0 (speed only): locked 35.49 s, `fix@95` 35.74 s, dense 52.48 s per request.
+- Re-timed Gate 2S-1 SDAR 8x32K at a verified 1755 MHz: `fix@95` 1.458x per step over dense (was 1.544x); 7th of 27 settings in time per block, as before.
+- Protocol deviations: BF16 full-step parity bar missed (amendment 001); GW-90K timed passes only after 7 questions (amendment 002); 9.98 h lease.
+
+[Summary](../results/gate2j_fusion_opt_confirm_20261222/final_report/attempt001/summary.md) · [Accuracy](../results/gate2j_fusion_opt_confirm_20261222/final_report/attempt001/stage2_multiblock_accuracy.csv) ·
+[Timing](../results/gate2j_fusion_opt_confirm_20261222/final_report/attempt001/stage3_e2e_and_live_w_1755mhz.csv) · [Receipt](../results/gate2j_fusion_opt_confirm_20261222/final_report/attempt001/receipt.json)

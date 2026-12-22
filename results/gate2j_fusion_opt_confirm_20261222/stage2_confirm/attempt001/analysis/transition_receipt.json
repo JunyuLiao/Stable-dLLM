@@ -7,13 +7,43 @@
   "README.md",
   "docs/DECISIONS.md",
   "docs/RESULTS_LEDGER.md",
-  "experiments/gate2j_report.py",
   "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
   "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/gate2j_fusion_opt_confirm_20261222/final_report/attempt001/gpu_release_verification.json",
+  "results/gate2j_fusion_opt_confirm_20261222/receipts/binding_unseen_dg_FULL_1797965044.json",
+  "results/gate2j_fusion_opt_confirm_20261222/reservation/attempt001/lease.json",
+  "results/gate2j_fusion_opt_confirm_20261222/reservation/attempt001/release_requested.json",
+  "results/gate2j_fusion_opt_confirm_20261222/reservation/attempt001/released.json",
+  "results/gate2j_fusion_opt_confirm_20261222/stage1_kernels/attempt001/ablate_llada_final.json",
+  "results/gate2j_fusion_opt_confirm_20261222/stage1_kernels/attempt001/dg_final.json",
+  "results/gate2j_fusion_opt_confirm_20261222/stage1_kernels/attempt001/storecheck_llada_b.json",
+  "results/gate2j_fusion_opt_confirm_20261222/stage1_kernels/attempt001/storecheck_sdar_b.json",
+  "results/gate2j_fusion_opt_confirm_20261222/stage2_confirm/attempt001/analysis/stage2_multiblock_accuracy.csv",
+  "results/gate2j_fusion_opt_confirm_20261222/stage2_confirm/attempt003_clockcheck/dg_gw90k_parents/clean/dense_full_fix51994/records.jsonl",
+  "results/gate2j_fusion_opt_confirm_20261222/stage2_confirm/attempt003_clockcheck/run_dg_FULL_dg_gw90k_parents_complete_1797965164.json",
+  "results/gate2j_fusion_opt_confirm_20261222/stage3_e2e/attempt001/analysis/block_scaling.csv",
+  "results/gate2j_fusion_opt_confirm_20261222/stage3_e2e/attempt001/analysis/composed_e2e.csv",
+  "results/gate2j_fusion_opt_confirm_20261222/stage3_e2e/attempt001/live_llada_a.json",
+  "results/gate2j_fusion_opt_confirm_20261222/stage3_e2e/attempt001/sota_sdar8x32k_power_headroom.csv",
+  "results/gate2j_fusion_opt_confirm_20261222/stage3_e2e/attempt001/sota_sdar8x32k_power_headroom.json",
   "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
  ],
- "git_commit": "98bb44e51b0c03918e11d2487a52b32ca4d1e4d4",
+ "git_commit": "e528c4ed6ef7ef8a8b99212e93653e0c33a458cb",
  "panels": [
+  {
+   "arm": "a2:carry:r4",
+   "as_designed": 7,
+   "file": "dg_gw90k_parents/audit/a2_carry_r4/records.jsonl",
+   "items_where_only_the_one_call_closing_canvas_differs": 0,
+   "records": 7
+  },
+  {
+   "arm": "fix@95",
+   "as_designed": 7,
+   "file": "dg_gw90k_parents/audit/fixat95/records.jsonl",
+   "items_where_only_the_one_call_closing_canvas_differs": "",
+   "records": 7
+  },
   {
    "arm": "a2:carry:r4@50",
    "as_designed": 164,
@@ -148,8 +178,8 @@
    "records": 150
   }
  ],
- "records": 1589,
+ "records": 1603,
  "rule": "Step 0 of every later block is dense (a4b:c2) or carried (a2:carry) on every layer in scope, and never for fix@95",
- "utc": "2026-12-22T16:03:24.261245+00:00",
+ "utc": "2026-12-22T19:39:31.617773+00:00",
  "violations": 0
 }

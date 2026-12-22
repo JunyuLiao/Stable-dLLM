@@ -215,6 +215,8 @@ GROUPS = {"summarization": ("gov_report", "multi_news", "qmsum"), "code": ("lcc"
 def cmd_stage2(args):
     rows = []
     for panel, meta in c.PANELS.items():
+        if panel == c.PARENTS_PANEL:                                  # speed only (amendment002): see cmd_parents
+            continue
         m = meta["model"]
         arms = panel_arms(panel) if (c.STAGE2 / panel).exists() else {}
         lock = {a: r for a, r in arms.items() if a.startswith(("a4b", "a2:"))}
@@ -391,6 +393,30 @@ def cmd_parents(args):
     c.write_csv(c.STAGE2 / "analysis/dg_parents_live_w.csv", rows)
 
 
+def cmd_pooled(args):
+    """Descriptive (not pre-registered): mean over panels of the paired difference; questions are resampled within each panel."""
+    rng, rows = np.random.default_rng(c.BOOT_SEED), []
+    groups = {"95% sparsity: LongBench v1 x3, LongBench-v2 x2": ([p for p in c.PANELS if "_lbv" in p], "95"),
+              "50% sparsity: HumanEval x3": ([p for p in c.PANELS if p.endswith("_humaneval")], "50")}
+    for name, (panels, level) in groups.items():
+        for ref in ("fix", "dense"):
+            pts, draws, n = [], [], 0
+            for p in panels:
+                arms, m = panel_arms(p), c.PANELS[p]["model"]
+                a = arms[LOCKED[m] + ("@50" if level == "50" else "")]
+                b = arms[f"fix@{level}" if ref == "fix" else DENSE[m]]
+                keys = sorted(set(a) & set(b))
+                d = np.array([a[k]["score"] - b[k]["score"] for k in keys])
+                pts.append(d.mean())
+                draws.append(d[rng.integers(0, len(d), (c.BOOT_DRAWS, len(d)))].mean(1))
+                n += len(d)
+            lo, hi = np.quantile(np.mean(draws, 0), [.025, .975])
+            rows.append(dict(group=name, locked_minus=ref, panels=len(panels), items=n, difference=round(float(np.mean(pts)), 3), lo=round(float(lo), 3),
+                             hi=round(float(hi), 3)))
+            print(rows[-1])
+    c.write_csv(c.STAGE2 / "analysis/pooled_accuracy.csv", rows)
+
+
 LAYERS = dict(sdar=36, llada=20, dg=5)                            # layers whose Step 0 the transition changes
 
 
@@ -428,10 +454,11 @@ def main(argv=None):
     s.add_argument("--all", action="store_true")
     sub.add_parser("parents")
     sub.add_parser("receipt")
+    sub.add_parser("pooled")
     s = sub.add_parser("stage3")
     s.add_argument("--costs", nargs="+", required=True, help="model=stage1 record, e.g. sdar=ablate_sdar_final.json")
     args = ap.parse_args(argv)
-    dict(period=cmd_period, stage2=cmd_stage2, stage3=cmd_stage3, parents=cmd_parents, receipt=cmd_receipt)[args.cmd](args)
+    dict(period=cmd_period, stage2=cmd_stage2, stage3=cmd_stage3, parents=cmd_parents, receipt=cmd_receipt, pooled=cmd_pooled)[args.cmd](args)
 
 
 if __name__ == "__main__":

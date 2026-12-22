@@ -188,6 +188,8 @@ def tables(final_dir):
     for n in meta["parity"]:
         for geom, rec in c.read(c.STAGE1 / n)["results"].items():
             s1 += [dict(section="parity", source=n, geometry=geom, op=k, **flat(v)) for k, v in rec.items()]
+    for n in meta["store_check"]:
+        s1 += [dict(section="store_check", source=n, geometry=g, **flat(rec)) for g, rec in c.read(c.STAGE1 / n)["results"].items()]
     s1 += [dict(section="refresh_period_dev", **r) for r in _rows(c.STAGE1_DEV / "analysis/period_cells.csv")]
     _write(final_dir / REQUIRED[1], s1)
     _write(final_dir / REQUIRED[2], _rows(c.STAGE2 / "analysis/stage2_multiblock_accuracy.csv"))

@@ -1,3 +1,30 @@
+## 2026-12-22 — Gate 2J complete (D-094): the block transition is accuracy-neutral against `fix@95` on longer outputs; kernel tuning adds little; 95% sparsity hurts SDAR code
+
+Commits on `multi-models`, all local and not pushed: Supervisor docs `551762a57`; protocol `09e80d5ed`; Stage 1 lock `02c4eaa94`; Stage 2 `4e13e376c`; final report and this entry in the commit that adds this entry.
+
+Run facts:
+- H100 lease `2026-12-22T09:39:40Z` to `19:38Z`, **9.98 GPU-h**: past the 9.5 h soft cutoff, inside the 10.5 h hard limit. The GPU sat idle for the last 52 minutes because the worker was slow to act on the final job. Release verified (Default, 0 MiB, 0%, 0 apps, 0 ECC), clocks reset, `private_cache/` purged.
+- 22/22 unit tests pass; frozen files unchanged. RULER 4K and AIME26 were not opened. GW-45K parents were not run; their entries sit in the shared files that the GW-90K loader reads, and were discarded.
+
+Conclusion:
+- **Locked method (unchanged):** `a4b:c2:r4` on SDAR / LLaDA, `a2:carry:r4` on DiffusionGemma. Refresh periods 6 and 8 failed the pre-registered rule.
+- **Unseen accuracy against `fix@95`:** +0.07 [-0.39, +0.60] over 5 panels at 95% sparsity (588 questions). HumanEval at 50%: +0.20 [-2.64, +3.05] over 3 models. No detectable difference, not proof of equivalence.
+- **Against dense, SDAR loses on LongBench v1:** -4.75 [-8.21, -1.45], all of it on code (-10.98 [-18.94, -3.46]). `fix@95` loses the same amount, so the cause is the sparsity level. LLaDA's +9.31 on code is mostly an answer-format effect; do not claim it.
+- **Speed at equal step counts:** 1.02-1.07x over `fix@95` on SDAR and 1.03-1.09x on LLaDA. Over the best dense arm on summarization: up to 1.55x (SDAR 4x64K) and 1.36x (LLaDA 4x128K). The fused pass is 1.5-1.8x faster than separate Commit + Step 0.
+- **Kernel tuning:** 1.3-1.9% of decode time on SDAR, 0.4-1.0% on LLaDA, about 0.1% on DiffusionGemma GLOBAL attention.
+- **Live GW-90K parents (30 matched questions):** 1.48x [1.37, 1.59] over dense, of which only 1.15x is cheaper steps; 1.007x [0.994, 1.019] over `fix@95`. Every arm scored 0, so this is a speed result only.
+- **Correction to Gate 2S-1 (SDAR 8x32K):** `fix@95` is 1.46x per step over dense, not 1.54x, once the clock is held at 1755 MHz.
+
+Needs Supervisor review: the frozen BF16 full-step parity bar was missed (`protocol/gate2j_amendment001.json`; the cause is matrix-size rounding, shown by a control), and GW-90K switched to timed passes only after 7 questions (`gate2j_amendment002.json`).
+
+Done: `results/gate2j_fusion_opt_confirm_20261222/final_report/attempt001/` (`summary.md`, four CSVs, `receipt.json`, `privacy_scan.json`, `gpu_release_verification.json`, `final_complete.json`).
+
+Running: nothing. GPU released.
+
+Next (Supervisor decision): how the paper treats SDAR code at 95% sparsity (a lower sparsity level or a stated limit), and whether the transition stays a small contribution given its 2-9% gain.
+
+---
+
 ## 2026-12-22 — Gate 2I closed (D-092): inter-block transition confirmed as a small, accuracy-neutral add-on; drift-triggered refresh rejected
 
 Commits on `multi-models`, all local and not pushed: code and analysis through `379e81a01`; results and this entry in the commit that adds this entry.

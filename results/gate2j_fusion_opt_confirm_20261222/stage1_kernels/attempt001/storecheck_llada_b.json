@@ -1,0 +1,78 @@
+{
+ "branch": "multi-models",
+ "clock": {
+  "after": {
+   "mem_mhz": 2619.0,
+   "power_w": 187.09,
+   "sm_mhz": 1935.0,
+   "temp_c": 42.0,
+   "throttle": "0x0000000000000000"
+  },
+  "before": {
+   "mem_mhz": 2619.0,
+   "power_w": 125.38,
+   "sm_mhz": 1755.0,
+   "temp_c": 41.0,
+   "throttle": "0x0000000000000000"
+  },
+  "locked": true,
+  "mhz": 1755,
+  "reset_returncode": 0,
+  "reset_utc": "2026-12-22T18:41:40.585676+00:00",
+  "stderr": "",
+  "stdout": "GPU clocks set to \"(gpuClkMin 1755, gpuClkMax 1755)\" for GPU 00000000:04:00.0\nAll done.",
+  "utc": "2026-12-22T18:41:35.388165+00:00"
+ },
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gap_ms": 150.0,
+ "gate": "2J",
+ "git_commit": "e528c4ed6ef7ef8a8b99212e93653e0c33a458cb",
+ "lease_hours": 9.0333,
+ "model": "llada",
+ "results": {
+  "llada_1x8192": {
+   "f8_filled": 8160,
+   "fp8_nan": {
+    "new_rows": 0,
+    "older_rows": 0
+   },
+   "kept_tiles_compared": 2240,
+   "layers": 20,
+   "mismatches": {
+    "fp8": 0,
+    "fp8_older_rows": 0,
+    "k": 0,
+    "keep_map": 0,
+    "v": 0
+   }
+  },
+  "llada_8x32768": {
+   "f8_filled": 32736,
+   "fp8_nan": {
+    "new_rows": 0,
+    "older_rows": 0
+   },
+   "kept_tiles_compared": 130560,
+   "layers": 20,
+   "mismatches": {
+    "fp8": 0,
+    "fp8_older_rows": 0,
+    "k": 0,
+    "keep_map": 0,
+    "v": 0
+   }
+  }
+ },
+ "stage": "stage1_storecheck",
+ "utc": "2026-12-22T18:41:40.585800+00:00"
+}
