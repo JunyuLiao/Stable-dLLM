@@ -59,7 +59,8 @@ def clock_resets():
 
 
 def _own_pids(pattern):
-    out = subprocess.run(["pgrep", "-f", pattern], capture_output=True, text=True).stdout.split()
+    """This user's processes whose whole command line matches (a shell that merely mentions the script never does)."""
+    out = subprocess.run(["pgrep", "-u", str(os.getuid()), "-f", pattern], capture_output=True, text=True).stdout.split()
     return [int(p) for p in out if int(p) != os.getpid()]
 
 
@@ -74,7 +75,8 @@ def main():
     if others:
         raise SystemExit(f"refusing release: {len(others)} worker MPS client(s) still running: {others}")
     t_req = c.lease_hours()
-    before = gpu_state()
+    rgc = subprocess.run(["sudo", "-n", "nvidia-smi", "-i", GPU_UUID, "-rgc"], capture_output=True, text=True, timeout=60)
+    before = gpu_state()                                             # explicit reset: one worker was interrupted (amendment002)
     rel = subprocess.run([sys.executable, str(REPO / "scripts/gpu_reservation.py"), "release", str(c.LEASE)],
                          capture_output=True, text=True, timeout=600)
     for _ in range(120):
@@ -85,10 +87,10 @@ def main():
     time.sleep(3)
     final = gpu_state()
     stopped = []
-    for pat in (f"{c.STUDY.name}/private/health.sh", f"{c.STUDY.name}/private/watchdog.sh"):
-        for p in _own_pids(pat):
+    for name in ("health.sh", "watchdog.sh"):
+        for p in _own_pids(rf"^bash results/{c.STUDY.name}/private/{name[:-3]}\.sh$"):
             os.kill(p, signal.SIGTERM)
-            stopped.append(pat.rsplit("/", 1)[-1])
+            stopped.append(name)
     sanitized = []
     if released:
         priv = c.private_dir(c.LEASE / "private")
@@ -112,13 +114,13 @@ def main():
         memory_used_mib=final["memory_used_mib"], utilization_pct=final["utilization_pct"],
         compute_apps=final["compute_apps"], ecc_uncorrected=final["ecc_uncorrected"],
         monitors_stopped=dict(signalled=stopped, signal="SIGTERM"), never_sigkill=True,
-        clocks_locked_in_this_gate=True, clock_resets=clock_resets(),
+        clocks_locked_in_this_gate=True, clock_resets=clock_resets(), final_rgc_returncode=rgc.returncode,
         private_cache_purged=purged or not c.PRIVATE_CACHE.exists(),
         reservation_markers_sanitized=sanitized,
     )
     rec["verified"] = bool(released) and final["compute_mode"] == "Default" and final["memory_used_mib"] == 0 and \
         final["utilization_pct"] == 0 and final["compute_apps"] == 0 and final["ecc_uncorrected"] == 0 and \
-        rec["clock_resets"]["all_reset"]
+        rec["clock_resets"]["all_reset"] and rgc.returncode == 0
     rec["released_before_hard_cap"] = bool(released) and rec["lease_hours_at_release"] < c.HARD_CAP_HOURS
     c.write_public(c.FINAL / "gpu_release_verification.json", rec, exist_ok=True)
     print(json.dumps(dict(verified=rec["verified"], lease_hours=rec["lease_hours_at_release"], after=final)))
