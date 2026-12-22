@@ -151,6 +151,8 @@ def live_rows():
     from statistics import median
     out = []
     for f in sorted(c.STAGE3.glob("live_*.json")):
+        if f.stem.endswith("_smoke"):                                # short trial runs of the code path, not results
+            continue
         d = c.read(f)
         for geom, rec in d["results"].items():
             by = defaultdict(lambda: defaultdict(list))

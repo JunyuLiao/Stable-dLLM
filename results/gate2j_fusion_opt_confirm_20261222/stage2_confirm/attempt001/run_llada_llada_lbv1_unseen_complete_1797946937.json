@@ -1,0 +1,35 @@
+{
+ "arms": [
+  "native_dense",
+  "fix@95",
+  "a4b:c2:r4"
+ ],
+ "branch": "multi-models",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "2J",
+ "gate_cumulative": {
+  "capture": 0,
+  "cute": 2,
+  "triton": 18
+ },
+ "git_commit": "6c71f68ece39adb655a170ca1cf72eff7b3129cf",
+ "lease_hours": 4.0436,
+ "model": "llada",
+ "panels": [
+  "llada_lbv1_unseen"
+ ],
+ "smoke_bit_exact": [],
+ "stage": "unseen",
+ "status": "complete",
+ "utc": "2026-12-22T13:42:17.528799+00:00"
+}

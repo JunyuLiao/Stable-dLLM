@@ -1,0 +1,155 @@
+{
+ "branch": "multi-models",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "experiments/gate2j_report.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "git_commit": "98bb44e51b0c03918e11d2487a52b32ca4d1e4d4",
+ "panels": [
+  {
+   "arm": "a2:carry:r4@50",
+   "as_designed": 164,
+   "file": "dg_humaneval/audit/a2_carry_r4at50/records.jsonl",
+   "items_where_only_the_one_call_closing_canvas_differs": 2,
+   "records": 164
+  },
+  {
+   "arm": "fix@50",
+   "as_designed": 2,
+   "file": "dg_humaneval/smoke/fixat50/records.jsonl",
+   "items_where_only_the_one_call_closing_canvas_differs": "",
+   "records": 2
+  },
+  {
+   "arm": "a2:carry:r4",
+   "as_designed": 80,
+   "file": "dg_lbv1_unseen/audit/a2_carry_r4/records.jsonl",
+   "items_where_only_the_one_call_closing_canvas_differs": 50,
+   "records": 80
+  },
+  {
+   "arm": "fix@95",
+   "as_designed": 80,
+   "file": "dg_lbv1_unseen/audit/fixat95/records.jsonl",
+   "items_where_only_the_one_call_closing_canvas_differs": "",
+   "records": 80
+  },
+  {
+   "arm": "a4b:c2:r4@50",
+   "as_designed": 164,
+   "file": "llada_humaneval/a4b_c2_r4at50/records.jsonl",
+   "items_where_only_the_one_call_closing_canvas_differs": "",
+   "records": 164
+  },
+  {
+   "arm": "fix@50",
+   "as_designed": 2,
+   "file": "llada_humaneval/smoke/fixat50/records.jsonl",
+   "items_where_only_the_one_call_closing_canvas_differs": "",
+   "records": 2
+  },
+  {
+   "arm": "a4b:c2:r4",
+   "as_designed": 150,
+   "file": "llada_lbv1_unseen/a4b_c2_r4/records.jsonl",
+   "items_where_only_the_one_call_closing_canvas_differs": "",
+   "records": 150
+  },
+  {
+   "arm": "fix@95",
+   "as_designed": 150,
+   "file": "llada_lbv1_unseen/fixat95/records.jsonl",
+   "items_where_only_the_one_call_closing_canvas_differs": "",
+   "records": 150
+  },
+  {
+   "arm": "a4b:c2:r4",
+   "as_designed": 100,
+   "file": "llada_lbv2_strat100/a4b_c2_r4/records.jsonl",
+   "items_where_only_the_one_call_closing_canvas_differs": "",
+   "records": 100
+  },
+  {
+   "arm": "fix@95",
+   "as_designed": 2,
+   "file": "llada_lbv2_strat100/smoke/fixat95/records.jsonl",
+   "items_where_only_the_one_call_closing_canvas_differs": "",
+   "records": 2
+  },
+  {
+   "arm": "a4b:c2:r4",
+   "as_designed": 59,
+   "file": "llada_lbv2_unseen108/a4b_c2_r4/records.jsonl",
+   "items_where_only_the_one_call_closing_canvas_differs": "",
+   "records": 59
+  },
+  {
+   "arm": "a4b:c2:r4",
+   "as_designed": 2,
+   "file": "llada_lbv2_unseen108/smoke/a4b_c2_r4/records.jsonl",
+   "items_where_only_the_one_call_closing_canvas_differs": "",
+   "records": 2
+  },
+  {
+   "arm": "fix@95",
+   "as_designed": 2,
+   "file": "llada_lbv2_unseen108/smoke/fixat95/records.jsonl",
+   "items_where_only_the_one_call_closing_canvas_differs": "",
+   "records": 2
+  },
+  {
+   "arm": "a4b:c2:r4@35",
+   "as_designed": 164,
+   "file": "sdar_humaneval/a4b_c2_r4at35/records.jsonl",
+   "items_where_only_the_one_call_closing_canvas_differs": "",
+   "records": 164
+  },
+  {
+   "arm": "a4b:c2:r4@50",
+   "as_designed": 164,
+   "file": "sdar_humaneval/a4b_c2_r4at50/records.jsonl",
+   "items_where_only_the_one_call_closing_canvas_differs": "",
+   "records": 164
+  },
+  {
+   "arm": "fix@35",
+   "as_designed": 2,
+   "file": "sdar_humaneval/smoke/fixat35/records.jsonl",
+   "items_where_only_the_one_call_closing_canvas_differs": "",
+   "records": 2
+  },
+  {
+   "arm": "fix@50",
+   "as_designed": 2,
+   "file": "sdar_humaneval/smoke/fixat50/records.jsonl",
+   "items_where_only_the_one_call_closing_canvas_differs": "",
+   "records": 2
+  },
+  {
+   "arm": "a4b:c2:r4",
+   "as_designed": 150,
+   "file": "sdar_lbv1_unseen/a4b_c2_r4/records.jsonl",
+   "items_where_only_the_one_call_closing_canvas_differs": "",
+   "records": 150
+  },
+  {
+   "arm": "fix@95",
+   "as_designed": 150,
+   "file": "sdar_lbv1_unseen/fixat95/records.jsonl",
+   "items_where_only_the_one_call_closing_canvas_differs": "",
+   "records": 150
+  }
+ ],
+ "records": 1589,
+ "rule": "Step 0 of every later block is dense (a4b:c2) or carried (a2:carry) on every layer in scope, and never for fix@95",
+ "utc": "2026-12-22T16:03:24.261245+00:00",
+ "violations": 0
+}

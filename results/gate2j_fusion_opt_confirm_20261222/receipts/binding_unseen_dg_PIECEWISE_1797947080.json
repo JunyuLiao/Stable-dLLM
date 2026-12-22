@@ -1,0 +1,50 @@
+{
+ "arms": [
+  "fix@95",
+  "a2:carry:r4"
+ ],
+ "branch": "multi-models",
+ "clean_arms": [],
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "fa4_binding": {
+  "FA4_LOCAL_FIX": "1",
+  "FIX_51994": "1"
+ },
+ "gate": "2J",
+ "git_commit": "c5d43664c2dd6418ff57cb709c4a4493b6c04e97",
+ "lease_hours": 4.0834,
+ "mode": "PIECEWISE",
+ "model": "dg",
+ "n": {
+  "dg_lbv1_unseen": 80
+ },
+ "panels": [
+  "dg_lbv1_unseen"
+ ],
+ "read_only": {
+  "changed": [],
+  "paths_checked": 320,
+  "unchanged": true
+ },
+ "sampler_observer": {
+  "acceptance": "native eb_mask returned directly",
+  "no_rng_added": true,
+  "observed_ast_sha256": "52878ff5e92f011e2f0465630c6b81177e8933a016cdfec786713810ade8f605",
+  "original_source_sha256": "a623a3b30db3f0e70cb798d62cba7e6a4333861a7ad38931765e7c4d1045706d",
+  "probability": "native temperature-scaled, top-k/top-p filtered, softcapped model logits distribution",
+  "stripped_return_ast_identical": true
+ },
+ "seed_context": null,
+ "stage": "unseen",
+ "utc": "2026-12-22T13:44:40.761504+00:00"
+}

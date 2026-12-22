@@ -1,0 +1,42 @@
+{
+ "arms": [
+  "dense_full_fix51994"
+ ],
+ "branch": "multi-models",
+ "clean_arms": [],
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "fa4_binding": {
+  "FA4_LOCAL_FIX": "1",
+  "FIX_51994": "1"
+ },
+ "gate": "2J",
+ "git_commit": "c5d43664c2dd6418ff57cb709c4a4493b6c04e97",
+ "lease_hours": 4.179,
+ "mode": "FULL",
+ "model": "dg",
+ "n": {
+  "dg_lbv1_unseen": 80
+ },
+ "panels": [
+  "dg_lbv1_unseen"
+ ],
+ "read_only": {
+  "changed": [],
+  "paths_checked": 320,
+  "unchanged": true
+ },
+ "sampler_observer": null,
+ "seed_context": null,
+ "stage": "unseen",
+ "utc": "2026-12-22T13:50:25.124053+00:00"
+}

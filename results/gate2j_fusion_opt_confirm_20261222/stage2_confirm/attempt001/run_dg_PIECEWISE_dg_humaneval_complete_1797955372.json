@@ -1,0 +1,53 @@
+{
+ "arms": [
+  "a2:carry:r4@50"
+ ],
+ "branch": "multi-models",
+ "build_smoke_fix95_bit_exact": [
+  true,
+  true
+ ],
+ "clean_arms": [],
+ "clock": null,
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "experiments/gate2j_report.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "2J",
+ "gate_cumulative": {
+  "capture": 31,
+  "cute": 14,
+  "triton": 71
+ },
+ "git_commit": "98bb44e51b0c03918e11d2487a52b32ca4d1e4d4",
+ "lease_hours": 6.3867,
+ "mode": "PIECEWISE",
+ "model": "dg",
+ "panels": [
+  "dg_humaneval"
+ ],
+ "smoke_bit_exact": [
+  [
+   "fix@50",
+   0,
+   true
+  ],
+  [
+   "fix@50",
+   1,
+   true
+  ]
+ ],
+ "stage": "unseen",
+ "status": "complete",
+ "utc": "2026-12-22T16:02:52.645596+00:00",
+ "warmup": []
+}

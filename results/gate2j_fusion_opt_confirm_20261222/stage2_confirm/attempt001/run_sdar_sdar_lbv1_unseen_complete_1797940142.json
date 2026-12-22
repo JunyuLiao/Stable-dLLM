@@ -1,0 +1,36 @@
+{
+ "arms": [
+  "native_dense",
+  "fix@95",
+  "a4b:c2:r4"
+ ],
+ "branch": "multi-models",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "experiments/gate2j_e2e.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "2J",
+ "gate_cumulative": {
+  "capture": 0,
+  "cute": 3,
+  "triton": 23
+ },
+ "git_commit": "02c4eaa943799a008a12f6155f07dbbe800c42c9",
+ "lease_hours": 2.156,
+ "model": "sdar",
+ "panels": [
+  "sdar_lbv1_unseen"
+ ],
+ "smoke_bit_exact": [],
+ "stage": "unseen",
+ "status": "complete",
+ "utc": "2026-12-22T11:49:02.250181+00:00"
+}

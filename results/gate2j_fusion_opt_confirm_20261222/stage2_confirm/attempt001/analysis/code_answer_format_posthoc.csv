@@ -1,0 +1,15 @@
+model,task,arm,n,official,official_when_graded,pct_graded,pct_answer_blank,pct_no_gradable_line,pct_blank_line_graded_first,best_line,blocks
+llada,lcc,a4b:c2:r4,25,36.16,50.22,72,0,24,4,44.12,1.92
+llada,repobench-p,a4b:c2:r4,40,15.5,32.63,47.5,12.5,35,5,22,2.2
+llada,lcc,fix@95,25,36.04,50.06,72,0,28,0,44.12,1.84
+llada,repobench-p,fix@95,40,18.38,35,52.5,12.5,22.5,12.5,27.98,2.17
+llada,lcc,native_dense,25,29.68,46.38,64,0,12,24,51.72,2.8
+llada,repobench-p,native_dense,40,4.42,35.4,12.5,0,42.5,45,12.93,2.95
+sdar,lcc,a4b:c2:r4,25,39.28,61.38,64,16,20,0,41.4,1.96
+sdar,repobench-p,a4b:c2:r4,40,38.83,55.43,70,7.5,20,2.5,44.48,2
+sdar,lcc,allkept_fa4,5,76.4,76.4,100,0,0,0,81.2,2.8
+sdar,repobench-p,allkept_fa4,5,36.6,61,60,0,40,0,56.6,2
+sdar,lcc,fix@95,25,39.24,61.31,64,16,20,0,41.4,1.96
+sdar,repobench-p,fix@95,40,38.88,55.5,70,7.5,20,2.5,44.5,1.98
+sdar,lcc,native_dense,25,58.2,69.29,84,0,16,0,62.2,2.4
+sdar,repobench-p,native_dense,40,44.85,56.06,80,2.5,17.5,0,51.33,2.2
