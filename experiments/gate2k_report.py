@@ -235,11 +235,13 @@ def c2():
 
 
 # ================================================================================================ closed-loop tables
-def ruler_records(stage, model):
+def ruler_records(stages, model):
+    """Records per arm and item from several run directories; an item found twice (the parity items) counts once."""
     out = defaultdict(dict)
-    for p in (c.STUDY / stage / model).glob("*/records.jsonl"):
-        for r in c.load_jsonl(p):
-            out[r["arm"]][r["item_key"]] = r
+    for stage in stages:
+        for p in sorted((c.STUDY / stage / model).glob("*/records.jsonl")):
+            for r in c.load_jsonl(p):
+                out[r["arm"]].setdefault(r["item_key"], r)
     return out
 
 
@@ -248,13 +250,13 @@ def paired(recs, a, b, key="score"):
     return boot_task_mean([recs[a][k][key] - recs[b][k][key] for k in keys], [recs[a][k]["task"] for k in keys])
 
 
-def ruler_table(stages, base="geo_fp8"):
+def ruler_table(cohorts, arms, base="geo_fp8"):
     """One line per (cohort, model, arm); differences are paired by item against the production arm."""
     rows = []
-    for cohort, stage in stages:
+    for cohort, stages in cohorts.items():
         for model in ("sdar", "llada"):
-            recs = ruler_records(stage, model)
-            if base not in recs:
+            recs = {a: r for a, r in ruler_records(stages, model).items() if a == base or a in arms}
+            if len(recs) < 2 or base not in recs:
                 continue
             for arm, rr in sorted(recs.items()):
                 keys = sorted(rr)
@@ -269,7 +271,7 @@ def ruler_table(stages, base="geo_fp8"):
 
 def c3():
     out, tables = {}, []
-    rows = ruler_table([("dev26", "stage2/bf16_dev26"), ("n130", "stage2/bf16_n130")])
+    rows = ruler_table({k: (f"stage1/adakv_fm_{k}", f"stage2/keys_{k}") for k in ("dev26", "n130")}, ("geo_bf16", "raw_fp8"))
     dgr = c.load_jsonl(c.STUDY / "stage2/dg_gw45k_closed/records.jsonl")
     by = defaultdict(dict)
     for r in dgr:
@@ -434,7 +436,8 @@ def c5a():
 
 
 def c5b():
-    rows = ruler_table([("dev26", "stage3/masked_rows_dev26")])
+    rows = ruler_table({"dev26": ("stage1/adakv_fm_dev26", "stage2/keys_dev26", "stage3/masked_rows_dev26")},
+                       ("geo_fp8_r1", "geo_fp8_masked", "geo_fp8_r1_masked", "geo_bf16_r1"))
     if rows:
         table(c.S3 / "c5b_masked_rows_r1.csv", rows)
     return dict(verdict="REPORTED" if rows else "NOT RUN", rows=rows)
@@ -473,7 +476,7 @@ def c6a():
 
 
 def c6b():
-    rows = ruler_table([("dev26", "stage1/adakv_fm_dev26"), ("n130", "stage1/adakv_fm_n130")])
+    rows = ruler_table({k: (f"stage1/adakv_fm_{k}",) for k in ("dev26", "n130")}, ("fm_fp8",))
     if rows:
         table(c.S1 / "adakv_fm_ablation.csv", rows)
     return dict(verdict="REPORTED" if rows else "NOT RUN", rows=rows)
