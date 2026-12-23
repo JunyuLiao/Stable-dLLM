@@ -1,0 +1,33 @@
+{
+ "basis": "timestamps of our commands against the guard's log (read only); no process or file of the groupmate was touched by hand",
+ "effect": "the groupmate's guard stops its own job when an unknown GPU process appears; it did so twice",
+ "events": [
+  {
+   "stopped": "one parent run (7,207 s in) with two workers: 7,197 s in with 440 items saved, 2,865 s in with 379 items saved",
+   "utc": "2026-12-23T20:46:42Z"
+  },
+  {
+   "stopped": "one run, 45 s in, while loading a model",
+   "utc": "2026-12-23T20:49:28Z"
+  }
+ ],
+ "fix": "tests hide the GPU before importing torch, and every CPU command of this gate now runs with CUDA_VISIBLE_DEVICES empty",
+ "gate": "2K",
+ "not_done": "the stopped runs were not restarted: they belong to the groupmate, who has to be told",
+ "our_commands": [
+  {
+   "end": "2026-12-23T20:46:43Z",
+   "reason": "pinned host memory in the staging test",
+   "start": "2026-12-23T20:46:37Z",
+   "test": "tests/test_gate2k.py"
+  },
+  {
+   "end": "2026-12-23T20:50:05Z",
+   "reason": "a GPU test that runs whenever CUDA is visible",
+   "start": "2026-12-23T20:49:24Z",
+   "test": "tests/test_gate2m.py and test_gate2j.py"
+  }
+ ],
+ "utc": "2026-12-23T20:52:22.536914+00:00",
+ "what": "this worker's unit tests, meant to be CPU-only, opened a CUDA context while a groupmate's GPU jobs were running"
+}

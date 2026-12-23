@@ -1,11 +1,13 @@
 """CPU tests of the Gate 2K modules: statistics against brute force, selection variants against the frozen selectors, the live
 runner's schedule and staging, the matched MAGE budget, guards and the closed forms. No model, no GPU."""
 import math
+import os
 from pathlib import Path
 import sys
 
-import pytest
-import torch
+os.environ["CUDA_VISIBLE_DEVICES"] = ""                  # never open a GPU context: other people's jobs may be running there
+import pytest  # noqa: E402
+import torch  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
@@ -33,6 +35,10 @@ def log_mass(q, k, scale):
 
 
 # ------------------------------------------------------------------------------------------------ guards
+def test_the_gpu_is_hidden():
+    assert not torch.cuda.is_available()
+
+
 @pytest.mark.parametrize("name", ["aime26", "ruler4k_20261215", "gw_45k_parents", "GW45K_PARENT", "sealed_reserve"])
 def test_sealed_material_is_refused(name):
     with pytest.raises(SystemExit):
