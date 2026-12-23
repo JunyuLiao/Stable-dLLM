@@ -1,0 +1,317 @@
+{
+ "asks": "Which theory claims of the Stable-dLLM paper survive measurement, and what does the repaired live timing show?",
+ "bootstrap": {
+  "draws": 10000,
+  "seed": 20261223,
+  "unit": "item; RULER differences are resampled within task"
+ },
+ "branch": "multi-models",
+ "budget_hours": {
+  "hard": 8.5,
+  "last_new_job": 7.5,
+  "target": [
+   5.0,
+   7.0
+  ],
+  "watchdog": 8.2
+ },
+ "data": "every cohort was opened by an earlier gate, so all results are diagnostics on previously examined items; sealed material stays closed",
+ "decision": "D-099",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "Global_Supervisor/DECISION_LOG.md",
+  "Global_Supervisor/README.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "2K",
+ "git_commit": "26e02b08a4e1f18a42e9bc47e160b5f10e8d1083",
+ "keep_or_kill": {
+  "C1": {
+   "keep": "one fitted ridge: median |error| <= 15%, >= 80% of the 30 main cells within 20%, and the G b where the measured speedup crosses 1.5 is within a factor 1.5 of the fitted curve's",
+   "knee_factor": 1.5,
+   "median_err": 0.15,
+   "share": 0.8,
+   "within": 0.2
+  },
+  "C2": {
+   "keep": "all of: (i) SDAR at 95% skip: P(||dz||_inf >= theta/2) <= 5% and wrong accepts <= 1% of masked positions; (ii) variance explains at least half of the confidence drop on SDAR and on stale DiffusionGemma, and on DiffusionGemma > 90K fresh maps lower the mean entropy (95% CI below 0)",
+   "p_half": 0.05,
+   "var_share": 0.5,
+   "wrong": 0.01
+  },
+  "C3": {
+   "keep": "'beta = 1/2 is optimal' needs: value norms split into the two regimes (error follows R/R0 better in heads with a small BOS value and R better in the others, on all three models) and beta = 1/2 beats beta = 0 on DiffusionGemma (paired 95% CI above 0)"
+  },
+  "C4": {
+   "keep": "on both models the layer-mean head error or the sharpest-head error is higher at 3k, 4k and no cap than at 2k (95% CI above 0) while lambda* does not fall"
+  },
+  "C5": {
+   "keep": "Spearman correlation between dz_std(t) and |omega(t) - omega(t0)| of at least 0.8 on all three models",
+   "rho": 0.8
+  },
+  "C6": {
+   "high": 1.05,
+   "keep": "live / composed between 0.98 and 1.05 in every cell, all runs at 1755 MHz",
+   "low": 0.98
+  }
+ },
+ "locked_method": {
+  "dg": "a2:carry:r4",
+  "llada": "a4b:c2:r4",
+  "sdar": "a4b:c2:r4"
+ },
+ "native_sampler": true,
+ "order": [
+  "roofline",
+  "live",
+  "adakv + mage",
+  "same-state replay",
+  "allocator keys, beta, factorial, observations",
+  "code, masked rows, drift"
+ ],
+ "parity": "each closed-loop run must first reproduce recorded outputs of an earlier gate (SDAR, LLaDA) or of the frozen arm in the same process (DiffusionGemma)",
+ "production_method_changed": false,
+ "read_only": {
+  "new_changes": [],
+  "paths_checked": 375,
+  "pending_before_this_gate": [
+   " M Global_Supervisor/README.md",
+   "M Global_Supervisor/DECISION_LOG.md"
+  ],
+  "unchanged": true
+ },
+ "sealed": [
+  "AIME26",
+  "RULER-4K (its own generation seed)",
+  "GraphWalks-45K parents",
+  "GraphWalks-90K untouched reserve rows"
+ ],
+ "stage1": {
+  "adakv": {
+   "against": "geo_fp8",
+   "arm": "fm_fp8",
+   "cohorts": [
+    "RULER-32K dev26",
+    "RULER-32K n = 130 if time allows"
+   ],
+   "skip": 0.95
+  },
+  "c2": {
+   "arms": [
+    "allkept_fa4",
+    "geo_fp8@50",
+    "geo_fp8@75",
+    "geo_fp8@85",
+    "geo_fp8@90",
+    "geo_fp8@95",
+    "geo_fp8@97",
+    "geo_fp8_stale@95"
+   ],
+   "definitions": {
+    "false_reject": "dense accepts, sparse does not, same input state",
+    "stale": "map chosen at the first call of the block and never refreshed",
+    "wrong_accept": "sparse accepts a token that is not the dense top token"
+   },
+   "dg_arms": [
+    "allkept_fa4",
+    "geo@50",
+    "geo@75",
+    "geo@85",
+    "geo@90",
+    "geo@95",
+    "geo@97",
+    "geo@90:stale",
+    "geo@95:stale"
+   ],
+   "dg_blocks": [
+    1,
+    2,
+    3
+   ],
+   "dg_calls": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "max_calls": 12
+  },
+  "live": {
+   "arms": [
+    "dense_std",
+    "dense_fused",
+    "allkept_fa4",
+    "fix@95",
+    "locked"
+   ],
+   "batches": [
+    1,
+    8
+   ],
+   "blocks": 8,
+   "idle_gaps_ms": [
+    0.0,
+    10.0,
+    20.0,
+    40.0,
+    60.0
+   ],
+   "lengths": [
+    16384,
+    32768
+   ],
+   "prefill": "exact block-causal prefill, 512 rows per model pass",
+   "prompts_32k": "LongBench v1 government reports joined under the official template, middle-truncated, never scored",
+   "step_cost_snapshots": 6
+  },
+  "mage": {
+   "against": "recorded sota:mage@nom50_d2",
+   "arm": "mage_sparse_first_matched",
+   "items": 164,
+   "rule": "equal prefix rows read per block at the recorded 3.49 calls per block"
+  },
+  "roofline": {
+   "blocks": [
+    16,
+    32,
+    64,
+    128,
+    256
+   ],
+   "cells": {
+    "dg": 16,
+    "few": 10,
+    "main": 30
+   },
+   "groups": [
+    2,
+    4,
+    8
+   ],
+   "kv_heads": 64,
+   "lengths": [
+    32768,
+    131072
+   ],
+   "note": "64 KV heads so that one separate pass already fills the GPU, as the formula assumes; 'few' (8 KV heads) and 'dg' (width 512) are checks outside the fit"
+  }
+ },
+ "stage2": {
+  "dg_closed": {
+   "arms": [
+    "b64:geo",
+    "b64:geo_bf16",
+    "b64:raw"
+   ],
+   "budget_tiles": 64,
+   "cohort": "GW-45K dev15"
+  },
+  "dg_factorial": {
+   "arms": [
+    "fac:uni:bf16:nobos",
+    "fac:uni:bf16:bos",
+    "fac:uni:fp8:nobos",
+    "fac:uni:fp8:bos",
+    "fac:x:bf16:nobos",
+    "fac:x:bf16:bos",
+    "fac:x:fp8:nobos",
+    "fac:x:fp8:bos"
+   ],
+   "budget": "prefix_budget at 90% for all eight arms",
+   "cohort": "LongBench-v2 strat60, 20 short items"
+  },
+  "keys": {
+   "arms": [
+    "geo_fp8",
+    "geo_bf16"
+   ],
+   "cohort": "RULER-32K dev26"
+  },
+  "observations": {
+   "blocks": [
+    1,
+    2
+   ],
+   "calls": [
+    1,
+    2,
+    3,
+    5,
+    9
+   ],
+   "caps": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "inf"
+   ],
+   "dg_layers": [
+    5,
+    11,
+    17,
+    23,
+    29
+   ],
+   "layers": {
+    "llada": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15,
+     18
+    ],
+    "sdar": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     25,
+     30,
+     35
+    ]
+   },
+   "sharpest_heads": "the eighth of the heads with the largest single prefix-tile probability"
+  }
+ },
+ "stage3": {
+  "drift": "dz_std against |omega(t) - omega(t0)|, t = 1..8",
+  "masked_rows": {
+   "arms": [
+    "geo_fp8_masked",
+    "geo_fp8_r1",
+    "geo_fp8_r1_masked",
+    "geo_bf16_r1"
+   ],
+   "cohort": "RULER-32K dev26"
+  },
+  "sdar_code_items": {
+   "arms": [
+    "a4b:c2:r4@90",
+    "a4b:c2:r4@85"
+   ],
+   "items": 65
+  }
+ },
+ "status": "frozen",
+ "timing": {
+  "lock_mhz": 1755,
+  "mps": true,
+  "rule": "median of synchronized bursts of at most 50 ms; bursts below the lock are discarded; no graph capture or compile while timing; live runs below the lock are repeated and only at-lock runs are reported"
+ },
+ "utc": "2026-12-23T20:50:45.729636+00:00"
+}

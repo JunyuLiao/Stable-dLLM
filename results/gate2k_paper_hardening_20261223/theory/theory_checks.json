@@ -1,0 +1,86 @@
+{
+ "gate": "2K",
+ "stage": "phase1_theory_checks",
+ "c1": {
+  "piecewise_max_abs_error": 0.0,
+  "intensity": 128.0,
+  "equals_G_times_b": true
+ },
+ "c2": {
+  "wrong_accept_tau0.5": {
+   "events": 36200,
+   "min_slack_pairwise": 0.02380717668008603,
+   "min_slack_half_inf_norm": 0.047458628497741795,
+   "min_required_distance": 0.004580387033802258,
+   "theta": 0.0
+  },
+  "false_reject_tau0.5": {
+   "cases": 117307,
+   "all_flip": true,
+   "smallest_distance": 7.809680459658352e-06
+  },
+  "wrong_accept_tau0.9": {
+   "events": 11767,
+   "min_slack_pairwise": 0.08018497279824732,
+   "min_slack_half_inf_norm": 0.21837501604342524,
+   "min_required_distance": 2.213982899101192,
+   "theta": 2.1972245773362196
+  },
+  "false_reject_tau0.9": {
+   "cases": 37854,
+   "all_flip": true,
+   "smallest_distance": 0.00033019332322448136
+  },
+  "sigma_symmetric_noise_max_gain": 0.0,
+  "binary_entropy": {
+   "convex_from_margin": 1.5434046384182083,
+   "convex_from_probability": 0.8239591145148013,
+   "second_derivative_max_abs_error": 3.155421260392366e-08,
+   "handoff_range_p_gt": 0.73,
+   "second_derivative_at_p_0_75": -0.08450509793736469
+  },
+  "sharpening_derivative_max_abs_error": 5.0973246956687035e-08,
+  "acceptance_change_small_noise": {
+   "exact": 0.016711219224395668,
+   "formula": 0.01699465283413794
+  }
+ },
+ "c4": {
+  "violations": {
+   "lam_decreases": 0,
+   "M_increases": 0,
+   "zero_set_shrinks": 0,
+   "capped_set_grows": 0,
+   "uncapped_head_gains": 0,
+   "worst_priority_increases": 0
+  },
+  "strict_changes_seen": {
+   "lam": 3561,
+   "M": 4524,
+   "zero": 1106
+  },
+  "summed_error_went_up": 670,
+  "summed_error_went_down": 2390
+ },
+ "c5": {
+  "identity_max_abs_error": 2.886579864025407e-15,
+  "mean_key_shift_max_abs_error": 6.938893903907228e-16,
+  "logit_R_max_abs_error": 2.6645352591003757e-15,
+  "predicted_over_true_std": {
+   "median": 1.0014318704614489,
+   "p05": 0.8882462506485885,
+   "p95": 1.1551724295219343
+  },
+  "counterexample": {
+   "std_of_change": 4.757960156605564,
+   "drift": 0.0
+  }
+ },
+ "a1": {
+  "o_minus_vD_factor_error": 1.827883547647624e-15,
+  "identity_error": 1.7763568394002505e-15,
+  "max_error_over_2VR": 0.8879863823479911,
+  "cases_R_above_0_999": 1513,
+  "max_error_over_2V_there": 0.8249386135709547
+ }
+}
