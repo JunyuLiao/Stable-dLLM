@@ -1,0 +1,20 @@
+{
+ "branch": "multi-models",
+ "change": "repeat the DiffusionGemma timing check with every request run once unrecorded first",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "README.md",
+  "experiments/gate5_stage0_dg.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "effect": "projection ratios use dg_settled.jsonl; dg.jsonl is kept and not used for ratios",
+ "gate": "5-stage0",
+ "git_commit": "1d989edf6d7c5eda14c7cac63aade2310895e667",
+ "gpu_cost_hours_estimate": 0.07,
+ "items_and_arms": "unchanged",
+ "reason": "the discarded warm-up covered only the dense arm, so kernels compiled inside 6 of 16 requests (4 of 5 Stable-dLLM requests, up to 14 kernels); those are not valid timings",
+ "scored": false,
+ "utc": "2026-12-24T21:31:59.802433+00:00"
+}

@@ -2,7 +2,7 @@
 
 ``dense``   FULL build, ``dense_full_fix51994`` on every probe panel (thinking on for math / code, off for LongBench v1), after a discarded warm-up.
 ``timing``  PIECEWISE build, timing only: piecewise dense, the locked Stable-dLLM arm, MAGE and Sparse-dLLM on two math items, two code items and one
-            LongBench item. These outputs are never scored.
+            LongBench item. These outputs are never scored. ``--settle`` (protocol amendment 001) repeats it with compiled kernels.
 
 One vLLM build per process, as in Gates 2S-2 / 2J; the request paths are theirs. Resumable per item.
 """
@@ -46,6 +46,7 @@ def main():
     ap.add_argument("phase", choices=("dense", "timing"))
     ap.add_argument("--panels", nargs="+", default=list(c.PANELS), choices=c.PANELS)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--settle", action="store_true", help="amendment 001: run every timing request once unrecorded, then record it (dg_settled.jsonl)")
     ap.add_argument("--stop-hours", type=float, required=True)
     a = ap.parse_args()
     os.umask(0o077)
@@ -110,11 +111,14 @@ def main():
                         log(f"{p} #{row['_idx']} {row['stratum']} P={len(row['ids'])} T={rec['T']} N/C={rec['N_over_C']:.1f} eos={rec['eos']} W={rec['W_seconds']:.1f}s "
                             f"ms/N={rec['S_over_N_ms']:.1f} capt={rec['captures_inside']} lease={c.lease_hours():.3f}h")
             else:
-                pub = c.PROBE / "timing/dg.jsonl"
+                pub = c.PROBE / ("timing/dg_settled.jsonl" if a.settle else "timing/dg.jsonl")
                 have = {(x["item_key"], x["arm"]) for x in (c.load_jsonl(pub) if pub.exists() else [])}
                 for p, stratum, arms in timing_plan():
                     row = next(x for x in rows[p] if x["stratum"] == stratum)
                     row = dict(row, budget=min(row["budget"], c.TIMING_CAP["dg"]))
+                    for x in arms if a.settle else ():
+                        c.checkpoint(a.stop_hours)
+                        one(row, x)                                     # compiles the kernels of this length and arm
                     for x in arms:
                         if (row["item_key"], x) in have:
                             continue
@@ -127,7 +131,7 @@ def main():
             status = "cutoff"
             log(str(e))
         snap = gate.snapshot()
-    c.write_public(c.RECEIPTS / f"run_dg_{a.phase}_{int(time.time())}.json", c.scrub_paths(dict(
+    c.write_public(c.RECEIPTS / f"run_dg_{a.phase}{'_settled' if a.settle else ''}_{int(time.time())}.json", c.scrub_paths(dict(
         gate=c.GATE, model="dg", phase=a.phase, mode="FULL" if a.phase == "dense" else "PIECEWISE", panels=a.panels, status=status, requests=done,
         fa4_binding={x: binding[x] for x in ("FIX_51994", "FA4_LOCAL_FIX")}, seconds=round(time.time() - t0, 1), utc=c.utc(), lease_hours=round(c.lease_hours(), 4),
         gate_cumulative=snap, read_only=c.read_only_clean(), **c.git_identity())))
