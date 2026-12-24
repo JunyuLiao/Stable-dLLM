@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stable-dllm"
+description = "Trajectory-preserving block-sparse attention for diffusion language models"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dynamic = ["version"]
+dependencies = ["torch>=2.6", "numpy", "triton>=3.2"]
+
+[project.optional-dependencies]
+gpu = ["vllm==0.30.0", "transformers", "safetensors", "nvidia-ml-py"]
+eval = ["datasets", "human-eval", "jieba", "rouge", "fuzzywuzzy", "python-Levenshtein", "wonderwords", "nltk"]
+figures = ["matplotlib>=3.8"]
+test = ["pytest>=8"]
+
+[project.urls]
+Repository = "https://github.com/JunyuLiao/dlm"
+
+[tool.setuptools.dynamic]
+version = {attr = "stable_dllm.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["stable_dllm*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["cuda: needs an NVIDIA Hopper GPU with FlashAttention-4"]
