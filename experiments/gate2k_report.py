@@ -452,17 +452,20 @@ def c5a():
     recs = {k: {r["idx"]: r for r in c.load_jsonl(p / "records.jsonl")} for k, p in src.items() if (p / "records.jsonl").exists()}
     if not {"locked@90", "locked@85"} <= set(recs):
         return dict(verdict="NOT RUN")
-    keys = sorted(set.intersection(*[set(v) for v in recs.values()]))
+    code = {k for k, r in recs["locked@85"].items()}                          # the 65 code items; the all-kept control ran on fewer
     rows = []
     for arm, rr in recs.items():
+        keys = sorted(code & set(rr) & set(recs["dense"]))
         for task in ("lcc", "repobench-p", "both"):
             ks = [k for k in keys if task == "both" or rr[k]["task"] == task]
             tasks = [rr[k]["task"] for k in ks]
             rows.append(dict(arm=arm, task=task, items=len(ks), **flat("score", boot_task_mean([rr[k]["score"] for k in ks], tasks)),
                              **flat("minus_dense", boot_task_mean([rr[k]["score"] - recs["dense"][k]["score"] for k in ks], tasks)),
+                             **(flat("minus_locked95", boot_task_mean([rr[k]["score"] - recs["locked@95"][k]["score"] for k in ks], tasks))
+                                if len(ks) == sum(task in ("both", recs["locked@95"][k]["task"]) for k in code) and arm != "locked@95" else {}),
                              collapse_rate=float(np.mean([rr[k]["C"] == 1 and rr[k]["T"] <= 2 for k in ks])),
                              N_over_C=sum(rr[k]["N"] for k in ks) / sum(rr[k]["C"] for k in ks), T_mean=float(np.mean([rr[k]["T"] for k in ks])),
-                             skip_total=float(np.mean([rr[k].get("skip_total") or 0 for k in ks]))))
+                             tile_skip=float(np.mean([rr[k].get("fa4_tile64_skip") or 0 for k in ks]))))
     table(c.S3 / "c5a_sdar_code_recovery.csv", rows)
     return dict(verdict="REPORTED", rows=rows)
 

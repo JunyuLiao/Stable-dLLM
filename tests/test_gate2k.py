@@ -344,3 +344,20 @@ def test_frozen_input_check_stops_on_new_code_changes_only(monkeypatch):
         monkeypatch.setattr(c, "read_only_state", state(path))
         with pytest.raises(AssertionError):
             c.assert_read_only()
+
+
+def test_code_curve_pairs_each_arm_on_its_own_items(tmp_path, monkeypatch):
+    """The all-kept control ran on fewer items; it must not shrink the other arms' item set."""
+    import json
+    from experiments import gate2k_report as rp
+    monkeypatch.setattr(rp.c, "REPO", tmp_path)
+    monkeypatch.setattr(rp.c, "S3", tmp_path / "s3")
+    ref = tmp_path / "results/gate2j_fusion_opt_confirm_20261222/stage2_confirm/attempt001/sdar_lbv1_unseen"
+    rec = lambda i, sc: dict(idx=i, task=("lcc", "repobench-p")[i % 2], score=sc, C=1, T=2, N=3, fa4_tile64_skip=.9)
+    for d, n, sc in ((ref / "native_dense", 12, 50.), (ref / "allkept_fa4", 4, 50.), (ref / "a4b_c2_r4", 12, 40.),
+                     (tmp_path / "s3/code/sdar/a4b_c2_r4_90", 8, 45.), (tmp_path / "s3/code/sdar/a4b_c2_r4_85", 8, 50.)):
+        d.mkdir(parents=True)
+        (d / "records.jsonl").write_text("".join(json.dumps(rec(i, sc)) + "\n" for i in range(n)))
+    rows = {(r["arm"], r["task"]): r for r in rp.c5a()["rows"]}
+    assert rows["locked@85", "both"]["items"] == rows["dense", "both"]["items"] == 8 and rows["allkept_fa4", "both"]["items"] == 4
+    assert rows["locked@90", "both"]["minus_dense"] == -5 and rows["locked@85", "both"]["minus_locked95"] == 10

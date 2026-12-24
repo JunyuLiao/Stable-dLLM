@@ -1,0 +1,61 @@
+{
+ "arms": [
+  "a4b:c2:r4@90",
+  "a4b:c2:r4@85"
+ ],
+ "branch": "multi-models",
+ "cohort": "dev26",
+ "command": "code",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "Global_Supervisor/DECISION_LOG.md",
+  "Global_Supervisor/README.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/gate2k_paper_hardening_20261223/theory/propositions.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "2K",
+ "gate_cumulative": {
+  "capture": 0,
+  "cute": 3,
+  "triton": 29
+ },
+ "git_commit": "ce3b72883a17d97b45347ad058e1c0a3cfee4614",
+ "lease_hours": 5.1076,
+ "model": "sdar",
+ "out": "results/gate2k_paper_hardening_20261223/stage3/code",
+ "parity": [
+  true,
+  true
+ ],
+ "read_only": {
+  "new_changes": [],
+  "paths_checked": 375,
+  "pending_before_this_gate": [
+   " M Global_Supervisor/README.md",
+   "M Global_Supervisor/DECISION_LOG.md"
+  ],
+  "unchanged": false
+ },
+ "rmsnorm_pin": {
+  "active": true,
+  "configs": {
+   "(128, False, False, True, False, False, False, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32')": 1,
+   "(4096, False, False, True, False, False, False, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32')": 8
+  },
+  "description": "Stage 0B fix: the publisher's flash_attn Triton RMSNorm (_layer_norm_fwd_1pass_kernel; input / post-attention / q / k norms) is @triton.autotune'd over num_warps {1,2,4,8,16,32} by per-process timing, so different processes pick different reduction trees (the observed cross-session prefill-K divergence). Gate 1.16 prunes the autotuner to the legacy flash-attn heuristic num_warps = min(max(next_pow2(N) // 256, 1), 8) (N = 4096 -> 8, N = 128 -> 1): one config per key, deterministic across processes. Every Gate 1.16 SDAR arm (Primal, Dual, EM, all-kept, dense) runs under it.",
+  "kernel": "flash_attn.ops.triton.layer_norm._layer_norm_fwd_1pass_kernel",
+  "n128": 1,
+  "n4096": 8,
+  "rule": "num_warps = min(max(next_pow2(N) // 256, 1), 8)"
+ },
+ "seconds": 466.2,
+ "status": "complete",
+ "utc": "2026-12-24T05:10:52.760096+00:00"
+}

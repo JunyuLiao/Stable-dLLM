@@ -60,9 +60,11 @@ must run anyway, against the full price of a separate sparse pass. That sparse p
 
 - `I_r` is **one fitted number**, so the formula is not "parameter-free". Datasheet values give 283 FLOP/byte at 1755 MHz (4096
   BF16 FLOP per SM per cycle on 132 SMs, over 3.35 TB/s). What attention reaches must come from the sweep.
-- The model assumes both passes keep the whole GPU busy. With few KV heads the separate passes leave SMs idle, and fusion can
-  save up to 2x for that reason alone. Gate 2J already shows this: at the same `G b` = 128, the attention speedup is 1.69 for SDAR
-  8x32K (64 KV heads) but 1.95-2.00 with 32 or fewer. The sweep uses 64 KV heads and reports a small-batch control.
+- The model assumes the kernel keeps the whole GPU busy. A native pass over few KV heads does not, so timing only the native
+  kernel shows a false 2x gain from fusion at any block size. *Corrected 2026-12-24:* an earlier version of this note quoted
+  1.95-2.00x for 32 or fewer KV heads in Gate 2J. That was this artifact. With the fastest kernel for each pass (what production
+  uses), the same Gate 2J data give 1.69x for SDAR 8x32K and 1.70-1.90x for the smaller settings, all at `G b` = 128, where the
+  fitted formula says 1.58x. The new sweep repeats the few-head cells with the fastest kernel for each pass.
 - **The DiffusionGemma full-model claim is a prediction.** Only its five GLOBAL attention layers were ever timed fused. "Carry
   wins beyond 96K" follows from adding up a dense GLOBAL pass (13.7 ms at 98K, 18.2 ms at 131K, measured) and one avoided read of
   the MoE weights (about 13 ms from the datasheet, not measured). Write "we predict", or leave it out.
