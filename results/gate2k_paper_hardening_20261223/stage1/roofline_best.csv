@@ -1,0 +1,3 @@
+part,kv_heads,G,b,Gb,D,L,commit_ms,step0_ms,fused_ms,speedup,kernel_commit,kernel_step0,kernel_fused,bytes_per_pass,flop_commit,min_mhz,max_power_w,discarded_low_clock,lease_hours,worst_cosine_to_native,native_commit_ms,native_fused_ms,commit_tb_per_s,fused_tflop_per_s
+best,8,4,16,64,128,32768,0.06876,0.07035,0.08766,1.58693,split8,split8,split8,134217728,8589934592,1755,125.3,0,4.8423,0.999989,0.34711,0.35779,1.95197,195.983
+best,8,4,32,128,128,32768,0.07131,0.07322,0.09765,1.48008,split8,split8,split8,134217728,17179869184,1755,128.9,0,4.847,0.999988,0.34755,0.35964,1.88217,351.866

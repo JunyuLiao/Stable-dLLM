@@ -293,17 +293,21 @@ def c3():
     out, tables = {}, []
     rows = ruler_table({k: (f"stage1/adakv_fm_{k}", f"stage2/keys_{k}") for k in ("dev26", "n130")}, ("geo_bf16", "raw_fp8"))
     dgr = c.load_jsonl(c.STUDY / "stage2/dg_gw45k_closed/records.jsonl")
-    by = defaultdict(dict)
-    for r in dgr:
-        by[r["arm"]][(r["item_key"], r["seed_index"])] = r
-    items = sorted({k[0] for a in by.values() for k in a})
-    for arm, rr in by.items():
-        pair = lambda f, a=arm, b="b64:geo": [np.mean([f(by[a][k]) - f(by[b][k]) for k in by[a] if k in by[b] and k[0] == i] or [0.]) for i in items]
-        starve, live = sum(r.get("starved_units") or 0 for r in rr.values()), sum(r.get("live_units") or 0 for r in rr.values())
-        rows.append(dict(cohort="gw45k_dev15", model="dg", arm=arm, items=len({k[0] for k in rr}), **flat("score", boot_mean([np.mean(
-            [r["score"] for k, r in rr.items() if k[0] == i]) for i in items])), **(flat("minus_production", boot_mean(pair(lambda r: r["score"]))) if arm != "b64:geo" else {}),
-            N_over_C=sum(r["N"] for r in rr.values()) / sum(r["C"] for r in rr.values()), skip_total=float(np.mean([r["skip_total"] or 0 for r in rr.values()])),
-            optional_tiles=None, starvation_rate=starve / live if live else None, runs=len(rr)))
+    seeds = sorted({r["seed_index"] for r in dgr})
+    # one line per seed, then the average over all seeds an arm has; seeds were added in batches, so single seeds stay visible
+    for label, use in [(f"gw45k_dev15_seed{s}", {s}) for s in seeds] + ([("gw45k_dev15_all_seeds", set(seeds))] if len(seeds) > 1 else []):
+        by = defaultdict(dict)
+        for r in dgr:
+            if r["seed_index"] in use:
+                by[r["arm"]][(r["item_key"], r["seed_index"])] = r
+        items = sorted({k[0] for a in by.values() for k in a})
+        for arm, rr in by.items():
+            pair = lambda f, a=arm, b="b64:geo": [np.mean([f(by[a][k]) - f(by[b][k]) for k in by[a] if k in by[b] and k[0] == i] or [0.]) for i in items]
+            starve, live = sum(r.get("starved_units") or 0 for r in rr.values()), sum(r.get("live_units") or 0 for r in rr.values())
+            rows.append(dict(cohort=label, model="dg", arm=arm, items=len({k[0] for k in rr}), **flat("score", boot_mean([np.mean(
+                [r["score"] for k, r in rr.items() if k[0] == i]) for i in items])), **(flat("minus_production", boot_mean(pair(lambda r: r["score"]))) if arm != "b64:geo" else {}),
+                N_over_C=sum(r["N"] for r in rr.values()) / sum(r["C"] for r in rr.values()), skip_total=float(np.mean([r["skip_total"] or 0 for r in rr.values()])),
+                optional_tiles=None, starvation_rate=starve / live if live else None, runs=len(rr)))
     if rows:
         table(c.S2 / "c3ab_allocator_keys_beta.csv", rows)
     out["ab"] = rows
@@ -358,7 +362,7 @@ def c3():
     if nrows:
         table(c.S2 / "c3d_value_norms.csv", nrows)
     out["norms"], out["regimes"] = nrows, regimes
-    raw = next((r for r in rows if r["model"] == "dg" and r["arm"] == "b64:raw"), None)
+    raw = next((r for r in rows if r["cohort"] == "gw45k_dev15_seed0" and r["arm"] == "b64:raw"), None)     # the planned run
     if raw is None or len(regimes) < 3:
         return dict(verdict="NOT RUN", **out)
     checks = dict(norms_split_in_two_regimes=all(r["matches"] for r in regimes.values()), half_beats_zero_on_dg=raw["minus_production_hi"] < 0)

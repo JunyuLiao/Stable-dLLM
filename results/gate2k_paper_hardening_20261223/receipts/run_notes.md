@@ -29,3 +29,7 @@
   the gain from fusion and must not be quoted. A supplementary part (`best`) repeats them, and the 12 main-grid cells with
   G b <= 128, letting each operation choose between the native and the split kernels (outputs checked against native).
   The C1 verdict uses the 30 main cells of the frozen run only.
+- 2026-12-24T04:55Z, DiffusionGemma beta ablation: seed 1 reversed seed 0 (beta = 0 minus beta = 1/2: +9.2 points on seed
+  0, about -38 on seed 1; average -14.6 [-28.5, -0.9]). One seed on 15 items is far too noisy. Declared now, before
+  running them: exactly two more seeds (2 and 3) for these two arms, none after that, and all four are reported whatever
+  they show. The frozen check stays on seed 0.

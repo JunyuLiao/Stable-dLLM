@@ -1,0 +1,13 @@
+arm,items,accuracy,accuracy_lo,accuracy_hi,N_over_C,skip_total
+em:2,20,65,45,85,14.8576,0.907444
+fac:uni:bf16:bos,20,50,30,70,14.1643,0.899193
+fac:uni:bf16:nobos,20,60,40,80,14.1586,0.899172
+fac:uni:fp8:bos,20,50,30,70,13.566,0.899161
+fac:uni:fp8:nobos,20,55,35,75,13.5039,0.899174
+fac:x:bf16:bos,20,45,25,65,13.5675,0.899177
+fac:x:bf16:nobos,20,50,30,70,13.4111,0.89918
+fac:x:fp8:bos,20,45,25,65,14.9691,0.89919
+fac:x:fp8:nobos,20,60,40,80,13.881,0.899178
+main effect: cross-head minus uniform,20,-3.75,-13.75,3.75,,
+main effect: FP8 minus BF16,20,1.25,-11.25,15,,
+main effect: BOS rule minus none,20,-8.75,-20,1.25,,
