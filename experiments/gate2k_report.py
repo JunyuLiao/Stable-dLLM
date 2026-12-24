@@ -454,15 +454,18 @@ def c6a():
             for arm in dict.fromkeys(r["arm"] for r in v["runs"]):
                 rr = [r for r in v["runs"] if r["arm"] == arm]
                 good = [r for r in rr if r["min_mhz"] >= c.LOCK_MHZ]
+                n_lock = len(good)
+                if not good:                                         # show the arm with its short clock dips, flagged; the verdict fails
+                    bad.append((cell, arm))
+                    good = rr
                 best = {g: min((r for r in good if r["group"] == g), key=lambda r: r["W_ms"]) for g in sorted({r["group"] for r in good})}
                 base = {r["group"]: r["W_ms"] for r in sorted((r for r in v["runs"] if r["arm"] == "dense_std" and r["min_mhz"] >= c.LOCK_MHZ), key=lambda r: -r["W_ms"])}
                 ks = [g for g in best if g in base]
                 W, comp = [best[g]["W_ms"] for g in best], [best[g]["composed_ms"] for g in best]
-                if not W:
-                    bad.append((cell, arm))
-                    continue
-                rows.append(dict(cell=cell, model=d["model"], batch=v["batch"], length=d["length"], arm=arm, prompt_batches=len(best), runs=len(rr), runs_at_lock=len(good),
+                rows.append(dict(cell=cell, model=d["model"], batch=v["batch"], length=d["length"], arm=arm, prompt_batches=len(best), runs=len(rr), runs_at_lock=n_lock,
                                  W_ms=float(np.mean(W)), composed_ms=float(np.mean(comp)), W_over_composed=sum(W) / sum(comp),
+                                 W_over_composed_all_runs=sum(r["W_ms"] for r in rr) / sum(r["composed_ms"] for r in rr),
+                                 lowest_mean_mhz=min(r["mean_mhz"] for r in rr), lowest_mhz_all_runs=min(r["min_mhz"] for r in rr),
                                  W_over_composed_old_rule=sum(W) / sum(best[g]["composed_eot_ms"] for g in best),
                                  **flat("speedup_vs_dense_std", boot_ratio([base[g] for g in ks], [best[g]["W_ms"] for g in ks])),
                                  calls=float(np.mean([sum(best[g]["block_calls"]) for g in best])), blocks=float(np.mean([len(best[g]["block_calls"]) for g in best])),
