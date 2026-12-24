@@ -158,7 +158,7 @@ llm, router = build_llm(StableDLLMConfig.for_model("diffusiongemma"))
 print(llm.chat([{"role": "user", "content": "..."}])[0].outputs[0].text)
 ```
 
-**Choosing the transition.** `transition_mode="auto"` fuses when one block leaves the GPU underused (`queries per KV head × block size` well below 220 on an H100) and carries tiles otherwise. That gives `"fuse"` for 32-token blocks and `"carry"` for 256-token blocks.
+**Choosing the transition.** `transition_mode="auto"` fuses when one block leaves the GPU underused (`queries per KV head × block size` below ~202 on an H100) and carries tiles otherwise. That gives `"fuse"` for 32-token blocks and `"carry"` for 256-token blocks.
 
 | Setting | Default | Meaning |
 |:--|:--|:--|
@@ -204,4 +204,4 @@ Accuracy uses each benchmark's official metrics. Speed runs keep the GPU at its 
 
 Released under the [Apache License 2.0](LICENSE).
 
-Stable-dLLM builds on [FlashAttention-4](https://github.com/Dao-AILab/flash-attention), [vLLM](https://github.com/vllm-project/vllm) and [Triton](https://github.com/triton-lang/triton), and serves [SDAR](https://github.com/JetAstra/SDAR), [LLaDA2](https://github.com/inclusionAI/LLaDA2.X) and DiffusionGemma. Reusing tiles across denoising steps originates in earlier cross-step reuse work by our collaborators, which laid the foundation for this project. We thank all of these teams.
+Stable-dLLM builds on [FlashAttention-4](https://github.com/Dao-AILab/flash-attention), [vLLM](https://github.com/vllm-project/vllm) and [Triton](https://github.com/triton-lang/triton), and serves [SDAR](https://github.com/JetAstra/SDAR), [LLaDA2](https://github.com/inclusionAI/LLaDA2.X) and DiffusionGemma. We thank all of these teams.

@@ -9,7 +9,7 @@ KV_TILE = 64
 
 TRANSITION_MODES = ("auto", "fuse", "carry", "none")
 
-MACHINE_BALANCE = 220.0
+MACHINE_BALANCE = 202.0
 """Query rows that must share one key before attention is limited by compute instead of memory bandwidth
 (H100 SXM, FlashAttention-4, 1755 MHz)."""
 
