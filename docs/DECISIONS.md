@@ -5549,6 +5549,217 @@ release was verified after orphaned MPS cleanup, 28 minutes after the
 
 [Final report](../results/gate1_13_principled_alloc_fast_lse_20261208/final_report/attempt001/summary.md)
 
+## 2026-12-09 — Close Gate 1.14 (third-model onboarding, SDAR-8B-Chat-b32, D-047) as No-Go on E2E
+
+- **Scope.** Onboard a third dLLM and transfer the frozen `geo:2:disc=fast` (R1-Geo + adopted fast lse) with zero
+  parameter changes. All stages ran on the exposed development cohorts only: RULER 4K n=130, RULER 32K n=26,
+  HumanEval n=164.
+  - Stage 0: two local, zero-finding provenance commits, `82257b90` and `6e961444`. Not pushed.
+  - 2.587 GPU-h under one lease; release verified.
+- **Model choice.** `JetLM/SDAR-8B-Chat-b32` passed the pre-registered Stage 2 rule (RULER 32K 60.96 >= 60,
+  HumanEval 73.78 >= 65, native N/C 10.9 / 8.3). The DreamReasoner-8B fallback was not triggered.
+- **Loader finding.** Transformers 5.12 leaves SDAR's non-persistent RoPE `inv_freq` buffer all-zero, so RoPE is a
+  silent no-op even in the official HF forward. HF parity cannot catch this.
+  - Fix: restore the 4.x formula and assert it after load. It is required for all SDAR work under Transformers 5.x.
+- **Accuracy transfer (criterion 3) passes in all four cells.**
+  - 32K-90 62.76 and 32K-95 61.67 vs allkept 60.96, with N/C <= 0.99x. On n = 26 this is a point-estimate pass, not
+    noninferiority.
+  - 4K-97: +16.44 [+8.86, +24.08] vs em:1 and +15.28 [+7.74, +22.82] vs fsem:1.
+  - HE-50: 60.98 vs em:1 56.10, N/C 1.065x, no early-EOS collapse.
+  - At these budgets geo stays far below allkept on 4K-97 (−45.5 pp) and HE-50 (−11.0 pp), and below em:2 (which skips
+    less) on both.
+- **E2E (criterion 4) fails.** At 95 % skip the batched 36-layer CUDA-graphed step reaches 1.281x (4x32K) and 1.444x
+  (8x32K) vs SplitDenseFused, against bars of 1.40x / 1.75x. It does beat EM@2B (0.933 / 0.854, CI_hi < 1).
+  - The cause is Amdahl. SDAR attention is 43 % / 57 % of the step at 32K, so the ceiling is 1.77x / 2.33x, and the bars
+    would need about 2.9x / 4.0x attention speedups. Measured: 1.95x / 2.36x.
+  - The per-model attention share must be measured before any E2E bar is set for a new model.
+- **Negative result.** The single-request eager harness shows no per-call or per-request gain from any sparse arm.
+  S/N is 89–94 ms vs 86–90 ms allkept, because the path is launch-bound. Speed claims for SDAR rest only on the graphed
+  batched step.
+- **Process lesson.** The study's `attempt001` directories already held an earlier session's blocked closeout, and
+  write-with-overwrite calls replaced three of its files.
+  - This run's outputs moved to `attempt002`, with `overwritten_files.json` records left in `attempt001`.
+  - The report now refuses to write into a completed attempt.
+  - Check for existing attempt directories before the first write of a gate.
+- **Gate 2 decision.** NO-GO (criterion 4 fails; 1, 2, 3, 5 pass). Gate 2 reserves stay sealed. SDAR weights are kept
+  for Gate 2/3.
+- **Next.** Any change to the E2E bar for SDAR, such as an attention-share-aware bar or longer-context cells, is a new,
+  separately pre-registered decision.
+
+[Final report](../results/gate1_14_model3_sdar_onboard_20261209/final_report/attempt002/summary.md)
+
+## 2026-12-10 — Close Gate 1.15 (protocol & faithful-SOTA audit, D-049) as GO; Gate 2 still sealed
+
+- **Scope.** Before Gate 2, audit the official model and benchmark configurations and re-implement the SOTA
+  baselines faithfully.
+  - Stages 0–1 ran before the lease: a publisher-code / `reference/` audit and a paper-equation → code
+    re-implementation.
+  - Stage 2 was an exposed-dev sanity matrix on all three models. Stage 3 covered release, hygiene and deliverables.
+  - Gate 2 reserves stayed sealed: Stage 0 read them for metadata only, and Stage 2 opened only exposed-dev cohorts.
+  - 3.360 GPU-h under one lease; release verified.
+- **Official configs.**
+  - LLaDA matches the official settings. The handoff's "0.95 / 1.0 default" is refuted by the publisher code.
+  - SDAR uses the README's documented dynamic 0.9.
+  - DG matches its generation_config. No official-config dense recheck was needed.
+- **Discrepancies resolved for Gate 2.**
+  - AIME26 cap: 8192 vs 32768, unified to **32000**, seeds 1001–1003.
+  - RULER 32K exposed cohorts used a uniform cap of 128; Gate 2 locks the official per-task caps.
+  - LongBench-v2 locks the official 0-shot template and the "The correct answer is (X)" scorer.
+- **Sealing findings.**
+  - The GW-45K BFS reserve (31) was exposed by the 2026-11-23 sweep, so Gate 2 uses the GW-45K parents (31) and
+    GW-90K BFS (26) strata.
+  - AIME26 is fully exposed (Gate 0). LongBench-v2 is exposed for DG (503) and LLaDA (395), but not SDAR.
+  - No unseen RULER split exists, so Gate 2 needs fresh generation (seed 20261215).
+- **Faithful SOTAs** (`experiments/gate1_15_sota.py`): SparseD, vanilla BLASST, FlashBlock, FlashBlock + SparseD,
+  MAGE, Step-dLLM (`k_min = 1` + dense anchors), RISA (HOT/COLD, G = 8, max-after-dot, COLD recovery, ≠ MAGE), DUET
+  (prefix part) and LoSA. Tests: CPU 34/34, H100 59/59.
+  - Physical skip counts dense, anchor and seed calls as 0 %. BLASST's physical skip is 0 (all K read), and its PV
+    skip is reported separately.
+- **Finding: nominal budget ≠ physical work.** At matched nominal budget the selecting SOTAs mostly skip far less
+  than geo: RULER 27–87 % vs 95–97 %; DG 10–91 % vs 91–92 %.
+  - Decision: the Gate 2 candidate reports both matched nominal budget and matched physical skip.
+  - Each SOTA's budget knob is calibrated to geo's physical skip on exposed dev and frozen before any reserve opens.
+- **Finding: vanilla BLASST saturates.** λ ≤ 1 caps its PV skip at 91–93 %, so the 95–98 % targets are unreachable.
+- **Finding: SDAR reproducibility.** The SDAR in-house sparse selection path is not bit-reproducible across runs.
+  - geo matched Gate 1.14 on 18/26 outputs, and two same-session runs scored 65.26 and 62.24.
+  - SDAR all-kept reproduces, and LLaDA reproduces bit-for-bit (130/130, 26/26).
+  - Decision: Gate 2 must average over or pin SDAR run-to-run variation.
+- **Process.**
+  - **Source check.** The archived GraphWalks `HEAD == source_commit` check is replaced in the Gate 1.15 wrapper by an
+    ancestry check plus per-file SHA-256 identity.
+  - **Allocator retries.** For SOTA emulation arms only, allocator retries are recorded instead of aborting; in-house
+    arms keep the strict abort.
+  - **Cutoff overrun.** Runners check their cutoff only between requests, so one long request can overrun it.
+    - One graceful SIGINT (identity-verified, arm boundary, no SIGKILL) was used to stay inside the 3.5 h cutoff.
+    - Future runners should check the cutoff inside long requests.
+- **Decision.** GO (5/5 D-049 criteria).
+  - The Gate 2 candidate protocol (`gate2_candidate_protocol.json`) needs Supervisor / PI sign-off and a freeze
+    before any reserve is opened.
+  - Gate 2 stays sealed until then.
+
+[Final report](../results/gate1_15_protocol_sota_audit_20261209/final_report/attempt001/summary.md)
+
+## 2026-12-10 — Close Gate 1.16 (Dual top-p R1-Geo(λ, cap), D-052) as No-Go; Gate 2 still sealed
+
+- **Scope.** Test whether a budget-free Dual threshold rule (`k_u = min(cap, first r with S(u, r) ≤ λ)`) on the frozen
+  fast-lse discovery can replace the Primal `geo:2:disc=fast` with one universal (λ_u, cap) across LLaDA2.2, SDAR-8B
+  and DiffusionGemma.
+  - Stages: 0 forensic / determinism, 1 `select_threshold` kernel, 2A screen + freeze, 2B matrix, 3 real-mask latency
+    + E2E, 4 closeout.
+  - Exposed development cohorts only; every Gate 2 reserve stayed sealed.
+  - 4.114 GPU-h under one MPS lease; release verified.
+- **Decision: freeze `dual:geo:0.37:sq4`** by the pre-registered Wave 2A rule (max mean accuracy over the common cells
+  subject to ≥ 90 % skip at 32K).
+  - geo 76.88 vs georen 76.37.
+  - naive_topp loses on every R = 32 cell, e.g. LLaDA 32K −3.85 pp.
+- **Decision: Gate 1.16 is NO-GO** (`experiments/gate1_16_report.py final`; C1, C4, C5 pass; C2, C3 fail).
+  - C2 fails because the LLaDA 32K stress pair is significantly worse than Primal@0.97: −8.46 [−16.15, −0.77].
+  - C3 fails at LLaDA 32K (85.64 < 89.0) and DG GW-45K (27.6, 5/15 runaways). No per-block-size λ_dg rescues DG:
+    0.10 gives 45.4 with 5/15 runaways.
+- **Finding.** The Dual matches or beats Primal at moderate skip on SDAR and on short / code cells, but its LLaDA 32K
+  accuracy falls faster than Primal's above 95 % skip. Primal stays the frozen method.
+- **Finding: SDAR non-reproducibility (Gate 1.15) is fixed.**
+  - Root cause: per-process `num_warps` autotuning in the publisher's flash-attn Triton RMSNorm, not the sparse path.
+  - Pinning it to the legacy heuristic gives 26/26 identical outputs across sessions.
+  - Decision: every future SDAR arm runs under the pin.
+- **Finding: DG GW-45K accuracy is runaway-dominated at n = 15.** Neighbouring λ differ by ~20 pp. Matched-skip DG
+  claims need the larger sealed strata, not the exposed 15.
+- **Process.**
+  - The C1 CPU check now mirrors the Gate 1.13 test protocol: the plain CPU suite plus interpreter parity of the
+    selector kernel. The frozen fast-lse discovery kernel is CUDA-validated only.
+  - The first closeout computation is retained in `superseded_r1/`.
+
+Sources: `results/gate1_16_dual_topp_20261210/final_report/attempt001/` (`go_no_go.json`, `summary.md`,
+`exploration_log.md`, `dual_freeze.json`, `receipt.json`, `final_complete.json`).
+
+## 2026-12-11 — Close Gate 1.17 (conditional post-sink top-p frontier, D-054) as No-Go; Gate 2 still sealed
+
+- **Scope.** Test whether a conditional post-sink top-p threshold on the frozen fast-lse discovery can beat Primal
+  `geo:2:disc=fast` (R1-Geo(B) + fast_lse) and EM@2B on the joint accuracy–latency frontier with one shared λ.
+  - The threshold is `k_u = min(cap, first r with S(u, r) ≤ λ)`.
+  - `rel_topp` normalizes by max(R0, 1e-6); `rel_damp` normalizes by R0 + 0.01.
+  - The cap is c128 = min(m0, 128), with sq4 as the alternative.
+  - Stages: 0 commits, 1 `select_threshold` modes + dead-head check, 2A screen + freeze, 2B matrix, 3 real-mask
+    attention and CUDA-graphed E2E frontier, 4 closeout.
+  - Exposed development cohorts only. Every Gate 2 reserve stayed sealed.
+  - Run on 3.364 GPU-h under one MPS lease; release verified.
+- **Decision: freeze `cond:damp:0.50:c128` and λ_dg = 0.80** by the rules pre-registered in `wave2a_plan.json`.
+  - Fast-fail passed (88.72 at λ 0.50 and 85.06 at 0.65 vs bars 87.5 / 83.0).
+  - rel_damp won the five-cell score, 74.55 vs 73.26.
+  - The cap stayed c128 (rel_topp sq4 82.02 < c128 84.10).
+  - λ_r32 = 0.50 by the smaller margin to Primal@95.
+  - λ_dg = 0.80 by max accuracy at ≤ 4 runaways (46.03 vs 33.06 at 0.75).
+- **Decision: Gate 1.17 is NO-GO** (`experiments/gate1_17_report.py final`; C1 and C4 pass, C2 and C3 fail).
+  - C2 fails on latency. LLaDA's E2E step ÷ Primal@95 is 1.010 at 8×32K and 1.017 at 8×64K. SDAR misses 1×32K ≤ EM@2B
+    (1.011), the ≥ 1.5× dense bar at 4×64K (1.492×), and ≤ Primal@95 at B ≥ 4.
+  - C2 also fails on accuracy: SDAR 32K is 59.74 vs Primal@95 63.14, −3.40 [−6.60, −0.19].
+  - C3 fails at LLaDA HE 78.66, SDAR 32K 59.74 and SDAR 4K 84.73. DiffusionGemma passes every check.
+- **Finding: Laplace damping fixes rel_topp's dead-head failure and is better at long-context recall.**
+  - At a 99.5 % sink, rel_topp spends the full cap on dead heads; rel_damp keeps 0 tiles there, with the same needle
+    recall.
+  - rel_damp scores +2.31 / +1.35 / +4.23 pp over rel_topp on LLaDA RULER 32K at λ 0.40 / 0.50 / 0.65.
+- **Finding: one λ is not lossless across models and tasks.** λ 0.50 is lossless on LLaDA RULER 32K / 4K, but not on
+  SDAR RULER 32K / 4K or LLaDA HumanEval. On SDAR 32K the curve is not monotone at n = 26 (0.45 61.79, 0.50 59.74,
+  0.55 60.32), so the freeze's interpolation (61.06) was optimistic.
+- **Finding: per-unit caps matter for the held consumer.**
+  - rel_damp's refresh is cheaper than Primal's, and it keeps fewer optional tiles per unit on average (17.1 vs 25.8
+    at LLaDA 8×32K).
+  - Its held FoldedSparse pass is still slower, because c128 lets a few concentrated units keep up to 128 tiles against
+    Primal's balanced 52. Fewer kept tiles therefore did not mean a faster step.
+  - It wins only where Primal's cap is larger (LLaDA 4×128K, 0.933×).
+- **Process.**
+  - The SDAR E2E harness reads the RMSNorm pin receipt after the parity forward; the failed smoke is retained.
+  - A narrative-only summary correction was made by rerunning `final`; the identical first computation is in
+    `superseded_r1/`.
+
+Sources: `results/gate1_17_cond_topp_20261210/final_report/attempt001/` (`go_no_go.json`, `summary.md`,
+`exploration_log.md`, `cond_freeze.json`, `receipt.json`, `final_complete.json`).
+
+## 2026-12-11 — Close Gate 1.18 (RCE selector + BalancedSparse-SM90 co-design, D-056) as No-Go at Stage 0 FAST-FAIL; Gate 2 still sealed
+
+- **Scope.** Test two things against Primal `geo:2:disc=fast` + FoldedSparse:
+  - **Selector:** a residual-normalized centered value-contrast top-p selector (RCE), with per-tile cost
+    c = ω_h (w + δ·P) √H / σ and an uncapped stop rule k_u = min{k : max_i suffix ≤ λ}. Variants: rce_head / rce_gqa /
+    rce_layer.
+  - **Consumer:** a persistent fixed-C balanced consumer with a deterministic semaphore merge (BalancedSparse).
+  - **Process:** exposed development cohorts only, 1.106 GPU-h under one MPS lease, release verified.
+- **Decision: FAST-FAIL at Stage 0** (`stage0_decision.json`, pre-registered gates G0.1–G0.5).
+  - No variant passed. Every variant fails G0.2, G0.3 and G0.4, and the synthetic half of G0.1 is degenerate (λ is
+    transferred to the ω = 1 problem).
+  - Under the rule, Stage 2 selector generation and Stage 3 were skipped, and the Stage 1 consumer proof ran on Primal
+    and Gate 1.17 maps.
+- **Decision: Gate 1.18 is NO-GO** (`experiments/gate1_18_report.py final`). C5 passes; C1–C4 fail. The Partial-Win
+  clause is not met, so BalancedSparse is **not** recorded for adoption under D-057.
+- **Finding (negative): contrast-cost ranking is worse than mass ranking at matched work.** At equal kept tiles per
+  layer-request, the true projected error RMS ÷ Primal is:
+  - rce_head 1.21–1.58, rce_gqa 1.32–2.34, rce_layer 0.88–1.04, with 0 of 6 cells at ≤ 0.85.
+  - The exact centered oracle is 1.24–1.84; rel_damp is 0.94–1.17.
+  - The per-tile additive bound is valid (Spearman 0.98, violations ≈ 0) but 4–5× loose per head and 14–20× per
+    layer. Ranking by bound contribution ignores how dropped tiles cancel and renormalize.
+- **Finding: E2E residual hygiene needs locked clocks and shuffled order.**
+  - Unlocked boost clocks under the 700 W cap plus a fixed arm order biased the residual by 0.5–0.8 %, even for
+    identical maps.
+  - LLaDA's native MoE routing changes by arm (4.6 %); pinned routing gives ≤ 0.22 %.
+  - SDAR's −2 % offset was not resolved.
+- **Finding (negative): BalancedSparse is skew-robust but not faster than FA4 FoldedSparse on capped Primal maps.**
+  - Held, same map: LLaDA 8× 1.107; SDAR 1× / 4× / 8× 1.082 / 1.097 / 1.264.
+  - It wins only where FoldedSparse is skew-bound: LLaDA 4×, uncapped Primal and the Gate 1.17 Cond maps on LLaDA.
+  - G1.3 fails: 35–41 % growth at B = 1 and ≤ 40 % of copy bandwidth. FoldedSparse grows 159–295 %.
+- **Process.**
+  - Bugs found in Stage 1 smokes were fixed and re-verified on the GPU (the post-fix kernels are in
+    `rerun_emptyunit_fix/`):
+    - selector compile;
+    - consumer partial-tile over-read;
+    - recompile-audit warm set;
+    - empty-unit output;
+    - a CUDA test bug.
+  - The HumanEval captures were skipped once G0.3 was impossible.
+  - Closeout checks were made non-vacuous: sealed inventory, snapshot SHA comparison, weights manifest, RMSNorm pin
+    receipts and the clock-reset receipt.
+
+Sources: `results/gate1_18_rce_balanced_20261211/final_report/attempt001/` (`go_no_go.json`, `summary.md`,
+`exploration_log.md`, `stage0_decision.json`, `receipt.json`, `final_complete.json`).
+
 ## 2026-12-12 — Close Gate 3 (final E2E serving, D-058) as mechanical NO-GO: C2 fails; C1, C3, C4, C5 pass
 
 - **Scope.** Pure systems work on the frozen `Primal R1-Geo(B) + fast_lse` + `FoldLists / FoldedSparse`, with no

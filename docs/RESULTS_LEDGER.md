@@ -3785,6 +3785,206 @@ screen-mode leaves. Sub-EM controls use the same fast-lse discovery (`fsem:1`).
 [GO/NO-GO](../results/gate1_13_principled_alloc_fast_lse_20261208/final_report/attempt001/go_no_go.json) ·
 [Receipt](../results/gate1_13_principled_alloc_fast_lse_20261208/final_report/attempt001/receipt.json)
 
+## 2026-12-09 — Gate 1.14 SDAR-8B-Chat-b32 onboarding with frozen `geo:2:disc=fast` (development cohorts, NO-GO)
+
+This is a pre-registered third-model onboarding on the exposed development cohorts only. No Gate 2 reserve was opened.
+
+**Model and method.**
+
+- Model: `JetLM/SDAR-8B-Chat-b32`, rev `76fd4333…`. 36 layers, 32 Q / 8 KV heads, D = 128, native window 32K.
+- Sampler: the publisher's block-diffusion sampler (block 32, `low_confidence_dynamic` 0.9, greedy, one dense commit
+  forward per canvas).
+- Method: `geo:2:disc=fast`, frozen from Gate 1.13 with zero parameter changes. Budgets `prefix_budget(tiles, 1, skip)`,
+  refreshed at r = 4.
+- Consumer: FoldedSparse for allkept and every sparse arm.
+
+**Dense qualification (Stage 2).**
+
+- RULER 32K: native SDPA 60.96, allkept FA4 60.96 (N/C 10.90 / 10.78).
+- HumanEval: native 73.78, allkept 71.95 (N/C 8.31 / 8.32).
+- First-canvas logit parity vs native: cosine_min 0.99967 / 0.99986.
+
+**Accuracy (Stage 3).** Official scorers; 10,000-draw paired stratified bootstrap (seed 1729); diff = geo − arm.
+
+| Cell (n) | geo | Skip | N/C geo / allkept | geo − reference |
+|---|---|---|---|---|
+| RULER32K 90 (26) | 62.76 | 89.9% | 10.49 / 10.78 | allkept 60.96: +1.79 [−6.28, +9.62]; em:1 62.37: +0.38 [−5.00, +5.77]; em:2 60.64: +2.12 [−2.69, +6.92] |
+| RULER32K 95 (26) | 61.67 | 94.9% | 10.70 / 10.78 | allkept 60.96: +0.71 [−7.18, +8.59]; em:1 59.68: +1.99 [−3.53, +7.50]; fsem:1 61.92: −0.26 [−5.45, +4.94] |
+| RULER4K 97 (130) | 41.51 | 96.5% | 11.52 / 6.21 | em:1 25.08: **+16.44 [+8.86, +24.08]**; fsem:1 26.23: **+15.28 [+7.74, +22.82]**; em:2 66.36: −24.85; allkept 86.99: −45.47 |
+| HumanEval 50 (164) | 60.98 | 43.6% | 8.86 / 8.32 | em:1 56.10: +4.88 [−2.44, +12.20]; em:2 70.12 (9.5 % skip): −9.15; allkept 71.95: −10.98 [−18.29, −3.66] |
+
+**Latency (Stage 4).** Batched 36-layer CUDA-graphed step.
+
+Setup:
+
+- Real weights and real step queries; synthetic prefix K/V.
+- Amortized with each arm's measured Stage 3 refresh fraction and N/C.
+- 0 timed captures or compiles.
+- HF parity: cosine 0.99985, argmax 1.0; the graphed step is bit-identical to the eager engine.
+
+Results, as method speedup vs SplitDenseFused (method / EM@2B ratio [CI]):
+
+- 95 % skip:
+  - 1x32K 1.041x (1.032);
+  - **4x32K 1.281x (0.933 [0.926, 0.945])**;
+  - **8x32K 1.444x (0.854 [0.836, 0.871])**.
+- 90 % skip: 4x32K 1.173x, 8x32K 1.284x.
+- Scaling beyond the native window: 4x64K 1.510x, 2x128K 1.372x, 1x128K 1.135x (EM@2B faster at B = 1).
+
+Attention share at 4x / 8x32K is 0.43 / 0.57, with attention-path speedups of 1.95x / 2.36x. That caps the step below
+the 1.40x / 1.75x bars unless attention gets about 2.9x / 4.0x faster.
+
+**Kernels (Stage 1).** 89/89 H100 tests. fast lse vs exact: 1.79–2.63x on 32K–128K. At 4K B = 1 it runs at 0.41x
+of exact, and at 128K B = 1 it is 1.22x slower than the frozen lse.
+
+**Resources.** The H100 was released at 2.587 GPU-h: Default, 0 MiB, 0 clients, 0 ECC.
+
+[Report](../results/gate1_14_model3_sdar_onboard_20261209/final_report/attempt002/summary.md) ·
+[GO/NO-GO](../results/gate1_14_model3_sdar_onboard_20261209/final_report/attempt002/go_no_go.json) ·
+[Receipt](../results/gate1_14_model3_sdar_onboard_20261209/final_report/attempt002/receipt.json)
+
+## 2026-12-10 — Gate 1.15 protocol & faithful-SOTA audit (exposed-dev sanity on development cohorts, GO)
+
+This is an exposed-dev sanity matrix on previously examined development cohorts. It does not support a claim, and no
+Gate 2 reserve was opened.
+
+**Setup.**
+
+- SOTA arms are algorithmic emulations over one exact FP32 consumer: they measure accuracy and physical reads, not
+  kernel speed.
+- Physical skip counts a head × 128-row KV64 tile as skipped only if neither its K nor its V is read. Dense, anchor and
+  seed calls count as 0 %.
+- Runs were screen / audit passes; no timed replays.
+- CIs are item-paired bootstraps (10,000 draws, seed 20261210) vs `geo:2:disc=fast`.
+
+| Cell (n) | geo | Selected arms (acc, physical skip, Δ vs geo [95 % CI]) |
+|---|---|---|
+| LLaDA RULER 4K-97 (130) | 71.79, 96.6 % | allkept_fa4 81.63 (+9.83 [+4.99, +14.79]); fsem:2 74.31, 94.9 %; MAGE 71.81, 61.2 %; RISA 72.31, 65.3 %; Step-dLLM 77.46, 66.0 % (+5.67 [+0.69, +10.78]); BLASST 80.82, 0 % (PV 91.0 %); SparseD 28.87, 85.2 %; FlashBlock+SparseD 55.54, 83.7 % |
+| LLaDA RULER 32K-95 (26) | 89.10, 94.9 % | allkept_exact 90.26; MAGE 89.49, 34.2 %; FlashBlock+SparseD 89.10, 73.5 %; RISA 83.33, 64.2 %; Step-dLLM 81.79, 60.3 %; SparseD 81.79, 71.1 % (−7.31 [−16.92, −0.38]); BLASST 82.18, 0 % (PV 91.1 %) |
+| SDAR RULER 32K-95 (26) | 65.26, 94.9 % | allkept_fa4 60.96; em:2 64.68, 90.0 %; SparseD 48.53, 86.4 %; MAGE 47.76, 50.1 %; Step-dLLM 47.76, 69.0 %; RISA 50.19, 78.9 %; FlashBlock+SparseD 43.91, 86.6 %; DUET 51.60, 26.5 %; LoSA 57.12, 71.1 %. BLASST cell: geo 62.24 vs BLASST 62.88, 0 % (PV 93.0 %) |
+| DG GW-45K B=64 (5) | F1 20.0, 92.4 % | allkept_exact 60.0 (+40 [0, +80]); RISA 10.7, 64.7 % |
+| DG GW-45K B=64 gw-639 smoke (1) | 100, 90.6 % | MAGE 100, 10.3 %; BLASST 77.8; Step-dLLM, SparseD and FlashBlock+SparseD 0 |
+
+**Reproducibility.**
+
+- LLaDA geo is bit-identical to Gate 1.13 (130/130, 26/26).
+- SDAR geo / em:1 / em:2 match Gate 1.14 on only 18 / 19 / 18 of 26 items; SDAR all-kept matches on 26/26.
+
+**Resources.** The H100 was released at 3.360 GPU-h: Default, 0 MiB, 0 clients, 0 ECC.
+
+[Report](../results/gate1_15_protocol_sota_audit_20261209/final_report/attempt001/summary.md) ·
+[GO/NO-GO](../results/gate1_15_protocol_sota_audit_20261209/final_report/attempt001/go_no_go.json) ·
+[Rows](../results/gate1_15_protocol_sota_audit_20261209/final_report/attempt001/exposed_sota_sanity.csv) ·
+[Receipt](../results/gate1_15_protocol_sota_audit_20261209/final_report/attempt001/receipt.json)
+
+## 2026-12-10 — Gate 1.16 Dual top-p R1-Geo(λ, cap) vs Primal `geo:2:disc=fast` (development cohorts, NO-GO)
+
+These are exposed development cohorts, previously examined. They do not support a claim, and no Gate 2 reserve was
+opened. CIs are item-paired stratified bootstraps (10,000 draws, seed 20261210). Skip is physical eligible-tile skip.
+
+| Cell (n) | Dual λ_u = 0.37, sq4 | Reference | Δ [95 % CI] |
+|---|---|---|---|
+| LLaDA RULER 32K (26) | 85.64 @ 95.6 % | Primal 89.10 @ 94.9 % | −3.46 [−8.08, +1.15] |
+| LLaDA RULER 32K stress (26) | λ 0.54: 78.72 @ 97.6 % | Primal@0.97 87.18 @ 96.9 % | −8.46 [−16.15, −0.77] |
+| LLaDA RULER 4K (130) | 81.67 @ 90.1 % | all-kept 81.63; matched 4K-95: λ 0.77 76.24 @ 96.0 % vs Primal 75.90 @ 95.0 % | +0.35 [−2.99, +3.78] (matched) |
+| LLaDA HumanEval (164) | 81.10 @ 54.0 %, N/C 0.95× all-kept | Primal@0.50 81.71 | −0.61 [−6.10, +4.88] |
+| SDAR RULER 32K (26) | 63.33 @ 93.0 % | Primal 63.14 @ 94.9 % | +0.19 [−1.15, +1.54] |
+| SDAR RULER 4K (130) | 86.17 @ 87.8 % | all-kept 86.99 | −0.82 [−2.09, +0.33] |
+| SDAR HumanEval (164) | 73.17 @ 40.9 % | all-kept 71.34 | +1.83 [−3.05, +7.32] |
+| DG HumanEval (164) | 96.34 @ 41.6 % | Primal@0.50 95.73 | +0.61 [−3.05, +4.27] |
+| DG GW-45K (15) | 27.63 @ 86.9 %, 5/15 runaways | Primal B=64 43.02 @ 92.3 %, 4/15 | stress λ 0.73: 48.49 @ 90.6 %, 3/15 |
+
+**Real-mask speed (H100, CUDA-graph replays, 20 × 10 rounds, 0 timed captures / compiles).**
+
+- LLaDA E2E speedup vs dense at λ_u: 1.228× (8×64K) and 1.355× (4×128K). Step ÷ EM@2B CI_hi 0.905 / 0.859.
+- SDAR E2E: 1.296× / 1.470× / 1.514× at 4×32K / 8×32K / 4×64K, but 1×32K step ÷ EM@2B is 1.006. Matched-95 λ 0.54 gives
+  1.350× / 1.569× / 1.551× and 0.997.
+- DG attention ÷ dense: 0.439× at 45K real, 0.426× at stress, 0.270× at 128K planted.
+
+**Resources.** The H100 was released at 4.114 GPU-h: Default, 0 MiB, 0 clients, 0 ECC.
+
+[Report](../results/gate1_16_dual_topp_20261210/final_report/attempt001/summary.md) ·
+[GO/NO-GO](../results/gate1_16_dual_topp_20261210/final_report/attempt001/go_no_go.json) ·
+[Pareto](../results/gate1_16_dual_topp_20261210/final_report/attempt001/pareto_dual_vs_primal.csv) ·
+[Receipt](../results/gate1_16_dual_topp_20261210/final_report/attempt001/receipt.json)
+
+## 2026-12-11 — Gate 1.17 conditional post-sink top-p `cond:damp:0.50:c128` vs Primal `geo:2:disc=fast` (development cohorts, NO-GO)
+
+These are exposed development cohorts, previously examined. They do not support a claim, and no Gate 2 reserve was
+opened.
+- CIs are item-paired stratified bootstraps (10,000 draws, seed 20261210).
+- Skip is physical eligible-tile skip.
+- Every SDAR arm ran under the Gate 1.16 RMSNorm pin.
+
+| Cell (n) | rel_damp λ = 0.50, c128 (DG λ 0.80) | Reference | Δ [95 % CI] |
+|---|---|---|---|
+| LLaDA RULER 32K (26) | 88.72 @ 95.6 % | Primal@95 89.10 @ 94.9 % | −0.38 [−2.31, +1.54] |
+| LLaDA RULER 32K, λ 0.65 (26) | 85.06 @ 97.7 % | Primal@97 87.18 @ 96.9 %; rel_topp λ 0.65 80.83 | |
+| LLaDA RULER 4K (130) | 81.90 @ 89.8 % | all-kept 81.63; Primal 4K-95 75.90 | +0.27 [−1.72, +2.73] (all-kept) |
+| LLaDA HumanEval (164) | 78.66 @ 49.7 %, N/C 0.94× all-kept | all-kept 84.15; Primal@0.50 81.71 | −5.49 [−10.98, 0.00] (all-kept) |
+| SDAR RULER 32K (26) | 59.74 @ 94.3 % | Primal@95 63.14 @ 94.9 % | −3.40 [−6.60, −0.19] |
+| SDAR RULER 4K (130) | 84.73 @ 89.3 % | all-kept 86.99 | −2.26 [−4.83, −0.14] |
+| SDAR HumanEval (164) | 72.56 @ 41.7 % | all-kept 71.34 | +1.22 [−4.88, +7.32] |
+| DG HumanEval (164) | 96.95 @ 58.8 % | Primal@0.50 95.73 | +1.22 [−1.22, +3.66] |
+| DG GW-45K (15) | 46.03 @ 91.5 %, 4/15 runaways | Primal B=64 43.02 @ 92.3 %, 4/15 | |
+
+**Real-mask speed (H100, CUDA-graph replays, 20 × 10 rounds, 0 timed captures / compiles, bitwise graph parity).**
+
+- **LLaDA E2E step, 8×32K / 8×64K / 4×128K:**
+  - ÷ EM@2B: 0.955 / 0.912 / 0.826.
+  - ÷ Primal@95: 1.010 / 1.017 / 0.933.
+  - Dense speedup: 1.214× at 8×64K and 1.404× at 4×128K.
+- **SDAR E2E step, 1×32K / 4×32K / 8×32K / 4×64K:**
+  - ÷ EM@2B: 1.011 / 0.930 / 0.847 / 0.861.
+  - ÷ Primal@95: 0.987 / 1.003 / 1.014 / 1.025.
+  - Dense speedup: 1.067× / 1.298× / 1.497× / 1.492×.
+- **DG attention ÷ dense:** 0.429× at 45K real (EM@2B 0.523×, Primal 0.448×) and 0.222× at 128K stress.
+
+**Resources.** The H100 was released at 3.364 GPU-h: Default, 0 MiB, 0 clients, 0 ECC.
+
+[Report](../results/gate1_17_cond_topp_20261210/final_report/attempt001/summary.md) ·
+[GO/NO-GO](../results/gate1_17_cond_topp_20261210/final_report/attempt001/go_no_go.json) ·
+[Frontier](../results/gate1_17_cond_topp_20261210/final_report/attempt001/accuracy_latency_frontier.csv) ·
+[Receipt](../results/gate1_17_cond_topp_20261210/final_report/attempt001/receipt.json)
+
+## 2026-12-11 — Gate 1.18 RCE selector screen and BalancedSparse consumer vs Primal `geo:2:disc=fast` (development cohorts, FAST-FAIL, NO-GO)
+
+These results come from exposed development cohorts (`ruler32k_cal`, n = 26 per model) and from real maps on
+synthetic Q/K/V states. They do not support a claim. No accuracy panel ran, and no Gate 2 reserve was opened. Every
+SDAR model run carried the Gate 1.16 RMSNorm pin.
+
+**Stage 0 FP64 screen.** Unified λ: rce_head / rce_gqa 1.024, rce_layer 2.048. Every variant fails G0.2, G0.3 and
+G0.4, so the result is FAST-FAIL.
+
+| Matched-work projected error ÷ Primal (t0) | LLaDA (niah / agg / qa_vt) | SDAR (niah / agg / qa_vt) |
+|---|---|---|
+| rce_head | 1.25 / 1.31 / 1.21 | 1.37 / 1.58 / 1.50 |
+| rce_gqa | 1.52 / 1.60 / 1.32 | 2.00 / 2.34 / 1.88 |
+| rce_layer | 0.88 / 0.90 / 0.93 | 0.92 / 0.95 / 1.04 |
+| exact centered oracle | 1.28 / 1.67 / 1.31 | 1.67 / 1.84 / 1.66 |
+
+**Stage 1 consumer.** H100 at a locked 1755 MHz, CUDA-graph replays, 0 timed captures or compiles. Each entry is held
+BalancedSparse ÷ tuned FoldedSparse on the same real map:
+
+| Maps | LLaDA 1× / 4× / 8× 32K | SDAR 1× / 4× / 8× 32K |
+|---|---|---|
+| Primal@95 capped | 1.216 / 0.926 / 1.107 | 1.082 / 1.097 / 1.264 |
+| Primal uncapped | 1.040 / 0.802 / 0.971 | 0.901 / 0.956 / 1.142 |
+| Gate 1.17 Cond-Winner `cond:damp:0.50:c128` | 0.812 / 0.863 / 0.976 | 1.007 / 1.013 / 1.146 |
+
+- **Skew sweep** (fixed sum, 1–8×): GQA-mode BalancedSparse grows 1.3–41 %; FoldedSparse grows 159–295 %.
+- **E2E residual hygiene:**
+  - LLaDA, pinned routing: ≤ 0.22 %.
+  - LLaDA, native routing: 4.6 %.
+  - SDAR: −1.4 to −2.1 %.
+
+**Resources.** The H100 was released at 1.106 GPU-h: Default, 0 MiB, 0 clients, 0 ECC.
+
+[Report](../results/gate1_18_rce_balanced_20261211/final_report/attempt001/summary.md) ·
+[GO/NO-GO](../results/gate1_18_rce_balanced_20261211/final_report/attempt001/go_no_go.json) ·
+[Consumer bench](../results/gate1_18_rce_balanced_20261211/final_report/attempt001/stage1_consumer_bench.csv) ·
+[Receipt](../results/gate1_18_rce_balanced_20261211/final_report/attempt001/receipt.json)
+
 ## 2026-12-13 — Gate 2A-1 LongBench-v2 primary confirmation of `geo:2:disc=fast` on the Gate 3 stack (D-060, mechanical NO-GO)
 
 Protocol `results/gate2a1_longbenchv2_20261212/protocol/gate2a1_protocol.json`, frozen before any LongBench-v2 item.
