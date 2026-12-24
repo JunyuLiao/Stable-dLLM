@@ -79,14 +79,18 @@ class Generation:
 
 
 class _BlockState:
-    """Everything that depends on the position of the active block ``[start, end)``."""
+    """Everything that depends on the position of the active block ``[start, end)``.
+
+    It owns every buffer a pass of this block uses. CUDA graphs store raw addresses, so these buffers must live as long as
+    the graphs do.
+    """
 
     def __init__(self, engine: "Block32Engine", start: int):
         m, self.start, self.end = engine.model, start, start + engine.model.block
         self.engine, self.budget = engine, engine.config.budget(self.end, start)
         self.units = engine.batch * m.heads
         self.sparse: list[SparseAttention] | None = None
-        self._dense = None
+        self._dense = self._fused = None
 
     @property
     def dense(self):
@@ -95,6 +99,14 @@ class _BlockState:
             self._dense = make_dense(e.batch, e.model.heads, e.model.kv_heads, self.end, e.scale, e.device,
                                      dim=e.model.head_dim, block=e.model.block, pool=e.pool, dtype=e.model.dtype)
         return self._dense
+
+    @property
+    def fused(self):
+        if self._fused is None:
+            e = self.engine
+            self._fused = make_fused(e.batch, e.model.heads, e.model.kv_heads, self.end, e.scale, e.device,
+                                     dim=e.model.head_dim, block=e.model.block, pool=e.pool, dtype=e.model.dtype)
+        return self._fused
 
     def prepare_sparse(self):
         """Allocate per-layer keep maps and tile lists once."""
@@ -225,13 +237,10 @@ class Block32Engine:
         if action == COMMIT:
             return lambda: self._forward(block, start, dense, commit_rows=block, quantize=quantize)
         if action == Action.FUSED:
-            m = self.model
-            fused = make_fused(self.batch, m.heads, m.kv_heads, state.end, self.scale, self.device, dim=m.head_dim,
-                               block=block, pool=self.pool, dtype=m.dtype)
-            state.dense                                                                     # allocate before capture
+            state.fused, state.dense                                                        # allocate before capture
 
             def run():
-                return self._forward(2 * block, start - block, lambda l, q, k, v: fused(q, k, v), dense,
+                return self._forward(2 * block, start - block, lambda l, q, k, v: state.fused(q, k, v), dense,
                                      commit_rows=block, quantize=quantize)
         else:
             if action != Action.DENSE:

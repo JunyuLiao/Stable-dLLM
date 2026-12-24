@@ -44,7 +44,7 @@ def test_discovery(kv, tiles):
 def test_paged_discovery():
     g = torch.Generator("cuda").manual_seed(0)
     cache = torch.randn(300, 2, 16, 1024, generator=g, device="cuda").bfloat16()
-    table, q = torch.randperm(300, device="cuda")[:272].int(), tensors(16, 1, 1, 256, 512)[0] * 0.05
+    table, q = torch.randperm(300, device="cuda")[:272].int(), tensors(16, 1, 1, 256, 512, seed=1)[0] * 0.05
     store = sd.FP8KeyStore(2, 4352, 512, "cuda").extend(cache, 4096, table)
     got = sd.discover_tiles_paged(q, cache, table, store, 64, 4352)
     want = sd.fp8_discovery.discover_tiles_paged_reference(q, cache, table, store, 64, 4352)

@@ -216,9 +216,10 @@ def diffusiongemma_runner(args) -> Runner:
             ids += tokenizer.encode("<|channel>thought\n<channel|>", add_special_tokens=False)
         if sample.answer_prefix:
             ids += tokenizer.encode(sample.answer_prefix, add_special_tokens=False)
+        params = SamplingParams(max_tokens=sample.max_new, skip_special_tokens=False)
+        torch.manual_seed(args.seed)                                      # vLLM has no per-request seed for diffusion models
         start = time.perf_counter()
-        out = llm.generate([{"prompt_token_ids": ids}], SamplingParams(max_tokens=sample.max_new, seed=args.seed,
-                                                                       skip_special_tokens=False), use_tqdm=False)
+        out = llm.generate([{"prompt_token_ids": ids}], params, use_tqdm=False)
         text = out[0].outputs[0].text
         if "<channel|>" in text:
             text = text.rsplit("<channel|>", 1)[1]

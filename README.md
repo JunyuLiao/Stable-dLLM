@@ -158,6 +158,8 @@ llm, router = build_llm(StableDLLMConfig.for_model("diffusiongemma"))
 print(llm.chat([{"role": "user", "content": "..."}])[0].outputs[0].text)
 ```
 
+`build_llm(None)` gives the dense baseline on vLLM's full CUDA graphs. Both versions keep the local layers inside their attention window, so those layers stay cheap at long contexts.
+
 **Choosing the transition.** `transition_mode="auto"` fuses when one block leaves the GPU underused (`queries per KV head × block size` below ~202 on an H100) and carries tiles otherwise. That gives `"fuse"` for 32-token blocks and `"carry"` for 256-token blocks.
 
 | Setting | Default | Meaning |

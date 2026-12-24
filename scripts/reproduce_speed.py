@@ -161,15 +161,13 @@ def block32(args) -> dict:
         prompts = needle_prompts(tokenizer, args.prompt_tokens, args.batch, args.seed + trial)
         first = engine.prefill(prompts)
         if trial == 0:
-            engine.compile(args.prompt_tokens, blocks)
-            dense.compile(args.prompt_tokens, blocks)
-            engine.prefill(prompts)
+            engine.compile(args.prompt_tokens, blocks)                        # capture and timing leave the prompt's cache
+            dense.compile(args.prompt_tokens, blocks)                         # untouched: they only write after it
             if args.mode in ("steps", "all"):
                 with ClockedTimer(args.lock_mhz) as timer:
                     cost = step_costs(engine, dense, prompts, first, timer, args.rounds, args.seed)
                     result["pass_ms"] = {k: round(v, 3) for k, v in cost.items()}
                     result["bursts_below_lock"] = timer.below_lock
-                engine.prefill(prompts)
         if args.mode not in ("live", "all"):
             break
         arms = [("dense", dense), ("stable", engine)]
@@ -209,7 +207,8 @@ def diffusiongemma_arm(args) -> dict:
     tokenizer, seconds = llm.get_tokenizer(), []
     for trial in range(-1, args.trials):                                                     # trial -1 warms up
         ids = needle_prompts(tokenizer, args.prompt_tokens, 1, args.seed + max(0, trial))[0]
-        params = SamplingParams(max_tokens=args.new_tokens, seed=args.seed, ignore_eos=True)
+        params = SamplingParams(max_tokens=args.new_tokens, ignore_eos=True)
+        torch.manual_seed(args.seed)                                      # vLLM has no per-request seed for diffusion models
         start = time.perf_counter()
         llm.generate([{"prompt_token_ids": ids}], params, use_tqdm=False)
         if trial >= 0:

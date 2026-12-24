@@ -136,11 +136,15 @@ def _native_splits(impl, query, metadata) -> int:
 
 
 def install(config: StableDLLMConfig | None, *, max_tokens: int = 131072) -> PagedRouter | None:
-    """Patch vLLM in this process. Call it before creating the engine; ``config=None`` applies only the mask fix.
+    """Patch vLLM in this process. Call it before creating the engine.
+
+    ``config=None`` applies only the two fixes that dense decoding needs too: correct causal masks inside captured graphs,
+    and local layers that skip the context outside their window.
 
     The router starts disabled so that vLLM's warm-up and graph capture run natively. Set ``router.enabled = True`` once the
     engine exists. One sequence may run at a time (``max_num_seqs=1``) and prefix caching must be off.
     """
+    fa4_backend.skip_blocks_outside_window()
     from vllm.model_executor.models import diffusion_gemma as dg
     state_cls = dg.DiffusionGemmaModelState
     native_init = state_cls.__init__
