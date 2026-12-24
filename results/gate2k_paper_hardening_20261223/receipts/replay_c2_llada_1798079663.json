@@ -1,0 +1,51 @@
+{
+ "arms": [
+  "allkept_fa4",
+  "geo_fp8@50",
+  "geo_fp8@75",
+  "geo_fp8@85",
+  "geo_fp8@90",
+  "geo_fp8@95",
+  "geo_fp8@97",
+  "geo_fp8_stale@95"
+ ],
+ "branch": "multi-models",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "Global_Supervisor/DECISION_LOG.md",
+  "Global_Supervisor/README.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "experiments/gate2k_report.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "2K",
+ "gate_cumulative": {
+  "capture": 0,
+  "cute": 2,
+  "triton": 26
+ },
+ "git_commit": "dbc40abf3262f7bc8a38e4d7436b70b44e8f64ce",
+ "items": 26,
+ "lease_hours": 2.4994,
+ "model": "llada",
+ "read_only": {
+  "new_changes": [],
+  "paths_checked": 375,
+  "pending_before_this_gate": [
+   " M Global_Supervisor/README.md",
+   "M Global_Supervisor/DECISION_LOG.md"
+  ],
+  "unchanged": true
+ },
+ "render_sha256": "635d3b72abed41bf0e7e15a628be4a1e1cff731cf0bdf6d9d2990cc91d61a14c",
+ "rmsnorm_pin": null,
+ "stage": "c2",
+ "status": "complete",
+ "utc": "2026-12-24T02:34:23.253002+00:00"
+}

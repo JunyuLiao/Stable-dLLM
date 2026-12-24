@@ -1,0 +1,47 @@
+{
+ "arms": [],
+ "branch": "multi-models",
+ "cohort": "dev26",
+ "command": "mage",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "Global_Supervisor/DECISION_LOG.md",
+  "Global_Supervisor/README.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "experiments/gate2k_report.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "2K",
+ "gate_cumulative": {
+  "capture": 0,
+  "cute": 0,
+  "triton": 4
+ },
+ "git_commit": "dbc40abf3262f7bc8a38e4d7436b70b44e8f64ce",
+ "lease_hours": 2.2901,
+ "matched_calls_per_block": 3.4876543209876543,
+ "model": "llada",
+ "out": "results/gate2k_paper_hardening_20261223/stage1/mage_step0",
+ "parity": [
+  true,
+  true
+ ],
+ "read_only": {
+  "new_changes": [],
+  "paths_checked": 375,
+  "pending_before_this_gate": [
+   " M Global_Supervisor/README.md",
+   "M Global_Supervisor/DECISION_LOG.md"
+  ],
+  "unchanged": true
+ },
+ "seconds": 1009.0,
+ "status": "complete",
+ "utc": "2026-12-24T02:21:49.676070+00:00"
+}

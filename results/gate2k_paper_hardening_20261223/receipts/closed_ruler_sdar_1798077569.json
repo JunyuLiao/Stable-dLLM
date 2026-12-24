@@ -1,0 +1,85 @@
+{
+ "arms": [
+  "geo_fp8",
+  "fm_fp8"
+ ],
+ "branch": "multi-models",
+ "cohort": "dev26",
+ "command": "ruler",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "Global_Supervisor/DECISION_LOG.md",
+  "Global_Supervisor/README.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "2K",
+ "gate_cumulative": {
+  "capture": 0,
+  "cute": 3,
+  "triton": 13
+ },
+ "git_commit": "dbc40abf3262f7bc8a38e4d7436b70b44e8f64ce",
+ "lease_hours": 1.9178,
+ "model": "sdar",
+ "out": "results/gate2k_paper_hardening_20261223/stage1/adakv_fm_dev26",
+ "parity": [
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "read_only": {
+  "new_changes": [],
+  "paths_checked": 375,
+  "pending_before_this_gate": [
+   " M Global_Supervisor/README.md",
+   "M Global_Supervisor/DECISION_LOG.md"
+  ],
+  "unchanged": true
+ },
+ "render_sha256": "2f19840da9058db02f7803e6d09448df5f204dfcb0b916a4bdf572cdd90421f0",
+ "rmsnorm_pin": {
+  "active": true,
+  "configs": {
+   "(128, False, False, True, False, False, False, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32')": 1,
+   "(4096, False, False, True, False, False, False, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32')": 8
+  },
+  "description": "Stage 0B fix: the publisher's flash_attn Triton RMSNorm (_layer_norm_fwd_1pass_kernel; input / post-attention / q / k norms) is @triton.autotune'd over num_warps {1,2,4,8,16,32} by per-process timing, so different processes pick different reduction trees (the observed cross-session prefill-K divergence). Gate 1.16 prunes the autotuner to the legacy flash-attn heuristic num_warps = min(max(next_pow2(N) // 256, 1), 8) (N = 4096 -> 8, N = 128 -> 1): one config per key, deterministic across processes. Every Gate 1.16 SDAR arm (Primal, Dual, EM, all-kept, dense) runs under it.",
+  "kernel": "flash_attn.ops.triton.layer_norm._layer_norm_fwd_1pass_kernel",
+  "n128": 1,
+  "n4096": 8,
+  "rule": "num_warps = min(max(next_pow2(N) // 256, 1), 8)"
+ },
+ "seconds": 218.0,
+ "status": "complete",
+ "utc": "2026-12-24T01:59:29.285750+00:00"
+}

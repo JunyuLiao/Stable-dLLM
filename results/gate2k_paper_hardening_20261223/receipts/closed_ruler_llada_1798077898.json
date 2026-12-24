@@ -1,0 +1,75 @@
+{
+ "arms": [
+  "geo_fp8",
+  "fm_fp8"
+ ],
+ "branch": "multi-models",
+ "cohort": "dev26",
+ "command": "ruler",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "Global_Supervisor/DECISION_LOG.md",
+  "Global_Supervisor/README.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "experiments/gate2k_report.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "2K",
+ "gate_cumulative": {
+  "capture": 0,
+  "cute": 1,
+  "triton": 16
+ },
+ "git_commit": "dbc40abf3262f7bc8a38e4d7436b70b44e8f64ce",
+ "lease_hours": 2.0092,
+ "model": "llada",
+ "out": "results/gate2k_paper_hardening_20261223/stage1/adakv_fm_dev26",
+ "parity": [
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "read_only": {
+  "new_changes": [],
+  "paths_checked": 375,
+  "pending_before_this_gate": [
+   " M Global_Supervisor/README.md",
+   "M Global_Supervisor/DECISION_LOG.md"
+  ],
+  "unchanged": true
+ },
+ "render_sha256": "635d3b72abed41bf0e7e15a628be4a1e1cff731cf0bdf6d9d2990cc91d61a14c",
+ "rmsnorm_pin": null,
+ "seconds": 327.1,
+ "status": "complete",
+ "utc": "2026-12-24T02:04:58.495072+00:00"
+}

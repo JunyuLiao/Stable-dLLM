@@ -250,6 +250,22 @@ def paired(recs, a, b, key="score"):
     return boot_task_mean([recs[a][k][key] - recs[b][k][key] for k in keys], [recs[a][k]["task"] for k in keys])
 
 
+def recorded_production(model, recs):
+    """Production records of the 130-item cohort from the gate that first ran it. Used only when the items this gate repeated gave
+    the identical output (``bit_exact_vs_reference``), so old and new records can be paired."""
+    from experiments import gate2c_cap_ablation as g2c
+    here = recs.get("geo_fp8", {})
+    assert here and all(r.get("bit_exact_vs_reference") for r in here.values()), "production output not reproduced: no pairing"
+    any_arm = next(v for k, v in recs.items() if k != "geo_fp8")
+    ref = g2c.gate2a2_records(model, "geo:2:disc=fast@95")
+    out = {}
+    for key, r in any_arm.items():
+        x = ref[r["idx"]]
+        assert x["task"] == r["task"], (r["idx"], x["task"], r["task"])
+        out[key] = dict(x, item_key=key, skip_total=x["skip"], from_earlier_gate=True)
+    return out
+
+
 def ruler_table(cohorts, arms, base="geo_fp8"):
     """One line per (cohort, model, arm); differences are paired by item against the production arm."""
     rows = []
@@ -258,6 +274,8 @@ def ruler_table(cohorts, arms, base="geo_fp8"):
             recs = {a: r for a, r in ruler_records(stages, model).items() if a == base or a in arms}
             if len(recs) < 2 or base not in recs:
                 continue
+            if cohort == "n130":
+                recs[base] = recorded_production(model, recs)
             for arm, rr in sorted(recs.items()):
                 keys = sorted(rr)
                 acc = boot_task_mean([rr[k]["score"] for k in keys], [rr[k]["task"] for k in keys])
