@@ -187,7 +187,7 @@ class Live(lj.Live):
             kind, _, flags = STEP_OPS[chosen["steps"]["allkept"]]
             self.ops[f"allkept|{b}"] = self.step(n, lambda l, q, k, v, f=keep, n=n: f(q, k[:, :n], v[:, :n]), kind=kind,
                                                  native=False, **switches(flags, self.f8))
-        self.stage, self.trace = Staging(batch), None
+        self.stage, self.trace, self.sampler_ms, self.rows_fetched = Staging(batch), None, 0., 0
 
     def prefill(self, prompts):
         """Exact block-causal prefill, ``CHUNK`` rows per model pass (each block still sees only itself and the past)."""
@@ -212,6 +212,11 @@ class Live(lj.Live):
         mask, Block, G, trace = lj.MASK[self.model], lj.SAMPLER_OF[self.model], self.graphs, self.trace
         fused, commit = arm in ("dense_fused", "locked"), commit_of(arm)
         n, calls, out, ended = Counter(), [], [[] for _ in range(self.B)], [False] * self.B
+        self.sampler_ms, self.rows_fetched = 0., 0
+
+        def fetch(r, i):                                             # one full-vocabulary logit row, asked for by the sampler
+            self.rows_fetched += 1
+            return logits[r, i].float().cpu()
         torch.cuda.synchronize()
         slept, t0 = 0., time.perf_counter()
         for b in range(self.C):
@@ -232,10 +237,12 @@ class Live(lj.Live):
                 n[name] += 1
                 self.host.copy_(self.head, non_blocking=True)
                 torch.cuda.synchronize()
+                h0 = time.perf_counter()
                 x0, p0 = self.host[0].long().tolist(), self.host[1].tolist()
                 for r, blk in enumerate(blocks):
                     if not blk.done:
-                        blk.update(x0[r], p0[r], lambda i, r=r: logits[r, i].float().cpu())
+                        blk.update(x0[r], p0[r], lambda i, r=r: fetch(r, i))
+                self.sampler_ms += (time.perf_counter() - h0) * 1e3
                 if gap:
                     s0 = time.perf_counter()
                     time.sleep(gap)
@@ -294,7 +301,7 @@ def timed_decode(live, pt, arm, seed, gap):
         if int(w[:, 1].min()) >= c.LOCK_MHZ:
             break
         low += 1
-    return dict(arm=arm, W_ms=W * 1e3, block_calls=calls, passes=dict(n), ended=ended, gap_ms=gap * 1e3, runs_below_lock_discarded=low,
+    return dict(arm=arm, W_ms=W * 1e3, sampler_ms=live.sampler_ms, logit_rows_fetched=live.rows_fetched, block_calls=calls, passes=dict(n), ended=ended, gap_ms=gap * 1e3, runs_below_lock_discarded=low,
                 mean_mhz=float(w[:, 1].mean()), min_mhz=int(w[:, 1].min()), max_power_w=float(w[:, 3].max() / 1e3),
                 output_sha256=hashlib.sha256(json.dumps(out).encode()).hexdigest()), out
 
@@ -346,7 +353,7 @@ def cmd_run(args):
 
     def save(status):
         c.write_public(path, c.scrub_paths(dict(
-            gate="2K", stage="C6a_live", model=args.model, length=args.length, status=status, results=res, clock=clk, audit=False,
+            gate="2K", stage=args.stage, model=args.model, length=args.length, status=status, results=res, clock=clk, audit=False,
             utc=c.utc(), lease_hours=round(c.lease_hours(), 4), **c.git_identity())))
     with torch.inference_mode(), Gate() as gate, locked_clocks(c.LOCK_MHZ) as clk, PowerTimer(args.tag) as pt:
         for B in args.batches:
@@ -417,6 +424,7 @@ if __name__ == "__main__":
     ap.add_argument("--repeats8", type=int, default=2)
     ap.add_argument("--arms", nargs="+", default=list(ARMS))
     ap.add_argument("--tag", default="")
+    ap.add_argument("--stage", default="C6a_live", help="C6a_split marks a diagnostic rerun that the verdict does not read")
     ap.add_argument("--stop-hours", type=float, default=c.SOFT_CUTOFF_HOURS)
     a = ap.parse_args()
     cmd_prepare(a) if a.cmd == "prepare" else cmd_run(a)
