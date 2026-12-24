@@ -1,0 +1,17 @@
+model,config,seed,planted,pattern,active_kv,keep_diff_active,keep_diff_inactive,log_mass_diff,q_ref_diff,lists_equal,active_as_commanded,drift_max_rel_err,key_std_max_rel_err,optional_tiles_per_request,budget_per_request
+llada,8x32768,11,False,none,0,0,0,0,0,True,True,1.22619e-07,1.19209e-07,400,400
+llada,8x32768,11,False,all,32,0,0,0,0,True,True,1.22619e-07,1.19209e-07,400,400
+llada,8x32768,11,False,one,1,0,0,0,0,True,True,1.22619e-07,1.19209e-07,400,400
+llada,8x32768,11,False,rand,9,0,0,0,0,True,True,1.22619e-07,1.19209e-07,400,400
+llada,8x32768,12,True,none,0,0,0,0,0,True,True,1.79683e-07,1.19209e-07,400,400
+llada,8x32768,12,True,all,32,0,0,0,0,True,True,1.79683e-07,1.19209e-07,400,400
+llada,8x32768,12,True,one,1,0,0,0,0,True,True,1.79683e-07,1.19209e-07,400,400
+llada,8x32768,12,True,rand,9,0,0,0,0,True,True,1.79683e-07,1.19209e-07,400,400
+llada,4x131072,11,False,none,0,0,0,0,0,True,True,1.2037e-07,1.19209e-07,1632,1632
+llada,4x131072,11,False,all,16,0,0,0,0,True,True,1.2037e-07,1.19209e-07,1632,1632
+llada,4x131072,11,False,one,1,0,0,0,0,True,True,1.2037e-07,1.19209e-07,1632,1632
+llada,4x131072,11,False,rand,5,0,0,0,0,True,True,1.2037e-07,1.19209e-07,1632,1632
+llada,4x131072,12,True,none,0,0,0,0,0,True,True,1.79243e-07,1.19209e-07,1632,1632
+llada,4x131072,12,True,all,16,0,0,0,0,True,True,1.79243e-07,1.19209e-07,1632,1632
+llada,4x131072,12,True,one,1,0,0,0,0,True,True,1.79243e-07,1.19209e-07,1632,1632
+llada,4x131072,12,True,rand,5,0,0,0,0,True,True,1.79243e-07,1.19209e-07,1632,1632

@@ -1,0 +1,194 @@
+{
+  "gate": "1.18",
+  "root_cause_diagnostics": {
+    "finding": "unlocked boost clocks under the 700 W software power cap (throttle 0x4) plus a fixed rotation order (every op always preceded by the same op) biased step-minus-attention residuals by up to ~0.6-0.8 % even between two identical maps (primal vs primal_dup); native LLaDA MoE routing adds a genuine 4-6 % arm-dependent expert-load difference on synthetic states, removed by pinning the dense pass's router decisions",
+    "runs": {
+      "llada:p1:8x32768_native": {
+        "dup_vs_primal_rel": -0.00538118143766519,
+        "residual_rel_vs_dense": {
+          "dense": 0.0,
+          "primal": 0.054570960722172254,
+          "primal_dup": 0.04918977928450707,
+          "skewed": 0.027331449736441124
+        },
+        "throttle_after": "0x0000000000000004"
+      },
+      "llada:p1:8x32768_pinned": {
+        "dup_vs_primal_rel": -0.005369158933189781,
+        "residual_rel_vs_dense": {
+          "dense": 0.0,
+          "primal": 0.007993192252711386,
+          "primal_dup": 0.002624033319521605,
+          "skewed": 0.004381096392044682
+        },
+        "throttle_after": "0x0000000000000004"
+      },
+      "llada:r1:8x32768_native": {
+        "dup_vs_primal_rel": -0.008135180246847203,
+        "residual_rel_vs_dense": {
+          "dense": 0.0,
+          "primal": 0.05770880031416438,
+          "primal_dup": 0.04957362006731717,
+          "skewed": 0.028014054181805005
+        },
+        "throttle_after": "0x0000000000000004"
+      },
+      "llada:r1:8x32768_pinned": {
+        "dup_vs_primal_rel": -0.005885498888155845,
+        "residual_rel_vs_dense": {
+          "dense": 0.0,
+          "primal": 0.009209432669787413,
+          "primal_dup": 0.003323933781631567,
+          "skewed": 0.0058393276909398315
+        },
+        "throttle_after": "0x0000000000000004"
+      },
+      "llada:r2:8x32768_native": {
+        "dup_vs_primal_rel": -0.007983407400404095,
+        "residual_rel_vs_dense": {
+          "dense": 0.0,
+          "primal": 0.057527410584535435,
+          "primal_dup": 0.049544003184131345,
+          "skewed": 0.027836457881801363
+        },
+        "throttle_after": "0x0000000000000004"
+      },
+      "llada:r2:8x32768_pinned": {
+        "dup_vs_primal_rel": -0.00683874774459425,
+        "residual_rel_vs_dense": {
+          "dense": 0.0,
+          "primal": 0.010383809178553971,
+          "primal_dup": 0.0035450614339597205,
+          "skewed": 0.006142665649235912
+        },
+        "throttle_after": "0x0000000000000004"
+      }
+    }
+  },
+  "rows": {
+    "llada:8x32768_native": {
+      "dup_vs_primal_rel": [
+        -0.0001472543568503874,
+        -0.0003176721216700219,
+        6.270675418170566e-05
+      ],
+      "max_abs_rel_variation": [
+        0.04599822728424562,
+        0.04591391907997088,
+        0.04572252698687664
+      ],
+      "passes": false,
+      "processes": 3,
+      "residual_rel_vs_dense": [
+        {
+          "dense": 0.0,
+          "primal": 0.04599822728424562,
+          "primal_dup": 0.045850972927395234,
+          "skewed": 0.0226624083884412
+        },
+        {
+          "dense": 0.0,
+          "primal": 0.04591391907997088,
+          "primal_dup": 0.045596246958300855,
+          "skewed": 0.02247898669741055
+        },
+        {
+          "dense": 0.0,
+          "primal": 0.045659820232694937,
+          "primal_dup": 0.04572252698687664,
+          "skewed": 0.022309107020076623
+        }
+      ],
+      "routing": "native"
+    },
+    "llada:8x32768_pinned": {
+      "dup_vs_primal_rel": [
+        0.0007829297334325632,
+        0.0005659184120952943,
+        0.0007414844864222642
+      ],
+      "max_abs_rel_variation": [
+        0.002187283527449661,
+        0.002196130561962352,
+        0.0021438522689615014
+      ],
+      "passes": true,
+      "processes": 3,
+      "residual_rel_vs_dense": [
+        {
+          "dense": 0.0,
+          "primal": 0.00013630672119413189,
+          "primal_dup": 0.000919236454626695,
+          "skewed": 0.002187283527449661
+        },
+        {
+          "dense": 0.0,
+          "primal": 7.68518626808052e-05,
+          "primal_dup": 0.0006427702747760995,
+          "skewed": 0.002196130561962352
+        },
+        {
+          "dense": 0.0,
+          "primal": -4.8734365290576756e-05,
+          "primal_dup": 0.0006927501211316874,
+          "skewed": 0.0021438522689615014
+        }
+      ],
+      "routing": "pinned"
+    },
+    "sdar:8x32768_native": {
+      "dup_vs_primal_rel": [
+        0.002517929836083407,
+        0.006221900961068578,
+        0.005691804044777892
+      ],
+      "max_abs_rel_variation": [
+        0.020111507499837977,
+        0.019997319053048815,
+        0.022402245305288317
+      ],
+      "passes": false,
+      "processes": 3,
+      "residual_rel_vs_dense": [
+        {
+          "dense": 0.0,
+          "primal": -0.019898796397133607,
+          "primal_dup": -0.0173808665610502,
+          "skewed": -0.020111507499837977
+        },
+        {
+          "dense": 0.0,
+          "primal": -0.019997319053048815,
+          "primal_dup": -0.013775418091980235,
+          "skewed": -0.018573515637726013
+        },
+        {
+          "dense": 0.0,
+          "primal": -0.02053478304740701,
+          "primal_dup": -0.014842979002629118,
+          "skewed": -0.022402245305288317
+        }
+      ],
+      "routing": "native"
+    }
+  },
+  "sources": [
+    "results/gate1_18_rce_balanced_20261211/stage0_forensic/attempt001/hygiene/hygiene_llada_s1.json",
+    "results/gate1_18_rce_balanced_20261211/stage0_forensic/attempt001/hygiene/hygiene_llada_s2.json",
+    "results/gate1_18_rce_balanced_20261211/stage0_forensic/attempt001/hygiene/hygiene_llada_s3.json",
+    "results/gate1_18_rce_balanced_20261211/stage0_forensic/attempt001/hygiene/hygiene_sdar_s1.json",
+    "results/gate1_18_rce_balanced_20261211/stage0_forensic/attempt001/hygiene/hygiene_sdar_s2.json",
+    "results/gate1_18_rce_balanced_20261211/stage0_forensic/attempt001/hygiene/hygiene_sdar_s3.json"
+  ],
+  "stage": "stage0b_e2e_hygiene_audit",
+  "timing_protocol": "SM clock locked at the recorded MHz (sudo nvidia-smi -lgc, reset on exit), fresh seeded random op order per round, L2 flush before each replay batch",
+  "tolerance": 0.005,
+  "utc": "2026-12-11T09:54:46.564822+00:00",
+  "verdict": {
+    "harness_for_stage1_3": "unresolved",
+    "llada_native_passes": false,
+    "llada_pinned_passes": true,
+    "passes": false,
+    "sdar_passes": false
+  }
+}

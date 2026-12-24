@@ -1,0 +1,192 @@
+{
+ "C1": {
+  "geo_full_parity": {
+   "llada": {
+    "bit_exact": true,
+    "identical": 26,
+    "items": 26
+   },
+   "sdar": {
+    "bit_exact": true,
+    "identical": 26,
+    "items": 26
+   }
+  },
+  "geo_full_parity_bit_exact": true,
+  "h100_released_verified": true,
+  "lease_hours_at_release": 1.9639,
+  "nonfinite_layer_calls": 0,
+  "pass": true,
+  "prior_gate2_and_supervisor_trees_unchanged": true,
+  "read_only_tracked_unchanged": true,
+  "sdar_rmsnorm_pin_active_everywhere": true,
+  "sdar_rmsnorm_pin_receipts": 3,
+  "sealed_guard": "every runner refuses SEALED_MARKERS; cohorts RULER 32K dev26 / GW-45K dev15 only",
+  "sealed_reserves_touched": 0
+ },
+ "C2": {
+  "dilution_rows": 8,
+  "m1_items": {
+   "dg": 3,
+   "llada": 5,
+   "sdar": 5
+  },
+  "m1_required": {
+   "dg": 3,
+   "llada": 5,
+   "sdar": 5
+  },
+  "m2_counts": {
+   "dg": {
+    "m2a_items": {
+     "allkept_fa4": 3,
+     "em1_b64": 3,
+     "primal_b64": 3,
+     "sota:allkept_exact": 3,
+     "sota:flashblock_sparsed@nom95": 3,
+     "sota:mage@nom95": 3,
+     "sota:sparse_d@nom95": 3,
+     "sota:step_dllm@nom95": 3
+    },
+    "m2b": {
+     "allkept_fa4": 3,
+     "dense_piecewise": 3,
+     "em1_b64": 3,
+     "primal_b64": 3,
+     "sota:allkept_exact": 3,
+     "sota:flashblock_sparsed@nom95": 3,
+     "sota:mage@nom95": 3,
+     "sota:sparse_d@nom95": 3,
+     "sota:step_dllm@nom95": 3
+    },
+    "replay_reproduces_dense": true
+   },
+   "llada": {
+    "m2a_items": {
+     "allkept_fa4": 13,
+     "em:1@95": 13,
+     "geo:2:disc=fast@95": 13,
+     "sota:allkept_exact": 13,
+     "sota:flashblock_sparsed@nom95": 13,
+     "sota:mage@nom95": 13,
+     "sota:sparse_d@nom95": 13,
+     "sota:step_dllm@nom95": 13
+    },
+    "m2b": {
+     "allkept_fa4": 13,
+     "em:1@95": 13,
+     "geo:2:disc=fast@95": 13,
+     "native_dense": 13,
+     "sota:allkept_exact": 13,
+     "sota:flashblock_sparsed@nom95": 13,
+     "sota:mage@nom95": 13,
+     "sota:sparse_d@nom95": 13,
+     "sota:step_dllm@nom95": 13
+    },
+    "replay_reproduces_dense": true
+   },
+   "sdar": {
+    "m2a_items": {
+     "allkept_fa4": 13,
+     "em:1@95": 13,
+     "geo:2:disc=fast@95": 13,
+     "sota:allkept_exact": 13,
+     "sota:flashblock_sparsed@nom95": 13,
+     "sota:mage@nom95": 13,
+     "sota:sparse_d@nom95": 13,
+     "sota:step_dllm@nom95": 13
+    },
+    "m2b": {
+     "allkept_fa4": 13,
+     "em:1@95": 13,
+     "geo:2:disc=fast@95": 13,
+     "native_dense": 13,
+     "sota:allkept_exact": 13,
+     "sota:flashblock_sparsed@nom95": 13,
+     "sota:mage@nom95": 13,
+     "sota:sparse_d@nom95": 13,
+     "sota:step_dllm@nom95": 13
+    },
+    "replay_reproduces_dense": true
+   }
+  },
+  "m2_required": {
+   "dg": 3,
+   "llada": 13,
+   "sdar": 13
+  },
+  "missing_or_nan_all_bucket": [],
+  "pass": true
+ },
+ "C3": {
+  "correlations": 9,
+  "gamma": {
+   "dg": 0.9467757015352211,
+   "llada": 0.9214952595869559,
+   "sdar": 0.876721410813748
+  },
+  "m3_items": {
+   "dg": 3,
+   "llada": 5,
+   "sdar": 5
+  },
+  "pass": true
+ },
+ "C4": {
+  "bootstrap_cis": true,
+  "bootstrap_draws": 10000,
+  "complete_26_of_26": {
+   "llada": true,
+   "sdar": true
+  },
+  "m4_counts": {
+   "dg": {
+    "ablate_geo_nobos": 15,
+    "ablate_r_inf": 15,
+    "ablate_uniform_em": 15,
+    "allkept_fa4": 15,
+    "geo_full": 15
+   },
+   "llada": {
+    "ablate_geo_nobos": 26,
+    "ablate_r_1": 26,
+    "ablate_r_inf": 26,
+    "ablate_raw_r1": 26,
+    "ablate_rel_r1": 26,
+    "ablate_row_mean": 26,
+    "ablate_row_qprobe": 26,
+    "ablate_uniform_em": 26,
+    "allkept_fa4": 26,
+    "geo_frozen_ref": 26,
+    "geo_full": 26
+   },
+   "sdar": {
+    "ablate_geo_nobos": 26,
+    "ablate_r_1": 26,
+    "ablate_r_inf": 26,
+    "ablate_raw_r1": 26,
+    "ablate_rel_r1": 26,
+    "ablate_row_mean": 26,
+    "ablate_row_qprobe": 26,
+    "ablate_uniform_em": 26,
+    "allkept_fa4": 26,
+    "geo_frozen_ref": 26,
+    "geo_full": 26
+   }
+  },
+  "m4dg": "ran",
+  "pass": true
+ },
+ "C5": {
+  "commit": "local commit on multi-models after this report (no push); identity in final_complete.json",
+  "pass": true,
+  "privacy_findings": 0,
+  "private_cache_purged": true,
+  "private_dirs_not_0700": [],
+  "temporary_pt_files": 0
+ },
+ "decision": "D-072",
+ "gate": "2M",
+ "utc": "2026-12-17T23:24:42.141007+00:00",
+ "verdict": "GO"
+}

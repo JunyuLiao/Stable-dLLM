@@ -1,0 +1,26 @@
+[
+ {
+  "attn_anchor_ms": 6.57121,
+  "attn_dense_ms": 18.2737,
+  "attn_held_ms": 1.21078,
+  "attn_ref_ms": 6.51169,
+  "batch": 1,
+  "commit_fp8_ms": 0.13407,
+  "commit_kstd_ms": 0.10263,
+  "config": "1x131072",
+  "drift_check_ms": 0.05098,
+  "length": 131072,
+  "model": "dg",
+  "row_type": "primitives"
+ },
+ {
+  "attn_drift|spread0.5_ms": 4.93519,
+  "attn_drift|spread0_ms": 1.69981,
+  "attn_drift|spread1_ms": 6.68887,
+  "batch": 1,
+  "config": "1x131072",
+  "length": 131072,
+  "model": "dg",
+  "row_type": "activity_sweep"
+ }
+]

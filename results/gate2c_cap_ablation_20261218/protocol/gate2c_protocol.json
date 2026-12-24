@@ -1,0 +1,151 @@
+{
+ "arms": {
+  "cap_1b": {
+   "multiplier": 1,
+   "rule": "c_h = quota (uniform per-head budget)"
+  },
+  "cap_2b": {
+   "multiplier": 2,
+   "rule": "c_h = min(m0, max(3, ceil(2B))) (frozen geo:2:disc=fast@95, Policy3.refresh19 verbatim)"
+  },
+  "cap_3b": {
+   "multiplier": 3,
+   "rule": "c_h = min(m0, max(3, ceil(3B)))"
+  },
+  "cap_4b": {
+   "multiplier": 4,
+   "rule": "c_h = min(m0, max(3, ceil(4B)))"
+  },
+  "cap_inf": {
+   "multiplier": null,
+   "rule": "c_h = m0 (uncapped; layer total K = U * quota still exact)"
+  }
+ },
+ "branch": "multi-models",
+ "cap_examples_by_tiles": {
+  "483": {
+   "B": 24,
+   "cap_1b": 24,
+   "cap_2b": 48,
+   "cap_3b": 72,
+   "cap_4b": 96,
+   "cap_inf": 482,
+   "quota": 24
+  },
+  "490": {
+   "B": 24,
+   "cap_1b": 24,
+   "cap_2b": 48,
+   "cap_3b": 72,
+   "cap_4b": 96,
+   "cap_inf": 489,
+   "quota": 24
+  },
+  "500": {
+   "B": 24,
+   "cap_1b": 24,
+   "cap_2b": 48,
+   "cap_3b": 72,
+   "cap_4b": 96,
+   "cap_inf": 499,
+   "quota": 24
+  }
+ },
+ "cohort": {
+  "name": "ruler32k_unseen",
+  "order": "Gate 2A-2 pre-registered round-robin order (identical item indices 0..129)",
+  "per_model": {
+   "llada": {
+    "n": 130,
+    "prompt_tokens_max": 32226,
+    "prompt_tokens_min": 27996,
+    "render_sha256": "f63e67cb91be4c9e31abc453720d5d3d4dcb55c311e7dbcdd31a052d67cdf341"
+   },
+   "sdar": {
+    "n": 130,
+    "prompt_tokens_max": 32268,
+    "prompt_tokens_min": 27190,
+    "render_sha256": "f9c4d1edbd6e2f630799f96f3d9281f832583b551073ede1d2dafe7f1507c7d3"
+   }
+  },
+  "read_only": true,
+  "source": "results/gate2a2_ruler_long_20261214/private/cohorts"
+ },
+ "decision": "D-078",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "GENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "execution": {
+  "audit": "audit pass (instrumented); no latency timing",
+  "hard_release_h": 3.0,
+  "order": "item-major shared prefill; arms per item in order cap_1b, cap_2b, cap_3b, cap_4b, cap_inf",
+  "parity_gate": "cap_2b item 0 must equal Gate 2A-2 geo:2:disc=fast@95 (tokens sha, N, C) or abort",
+  "soft_cutoff_h": 2.5,
+  "watchdog_h": 2.75
+ },
+ "fixed": {
+  "bos_separation_and_fold": true,
+  "budget": "prefix_budget(tiles, 1, 0.95); quota = min(m0, ceil(B)); K = U * quota",
+  "discovery": "gate3_kernels.fast_lse (frozen Gate 1.13 fast lse numerics, native FP8)",
+  "refresh_r": 4,
+  "sampler": "native adaptive samplers, greedy temperature 0, block 32, seed 42, official RULER caps",
+  "selector": "r1_geo_row (beta = 0.5), gate3_kernels.select_principled_fast / gate1_13_kernels.select_principled"
+ },
+ "framing": "post-hoc sensitivity ablation of the pre-frozen cap = 2B design (not hyperparameter re-tuning)",
+ "frozen_paths": [
+  "experiments/gate1_10_policy.py",
+  "experiments/gate1_13_policy.py",
+  "experiments/gate1_13_kernels.py",
+  "experiments/gate3_kernels.py",
+  "experiments/gate1_15_sota.py",
+  "results/gate1_15_protocol_sota_audit_20261209/final_report/attempt001/sealed_cohort_inventory.json",
+  "Global_Supervisor",
+  "results/gate2a1_longbenchv2_20261212",
+  "results/gate2a2_ruler_long_20261214",
+  "results/gate2m_motivation_ablation_20261217",
+  "results/gate2s1_paper_sota_e2e_20261215",
+  "results/gate2s2_dg_fair_sota_20261216",
+  "results/gate2s3_humaneval164_20261216",
+  "results/gate2s4_dg_lbv2_complete_20261217"
+ ],
+ "gate": "2C",
+ "git_commit": "2d7d0865fd7d2f589f68cc91c0c28435db1666bf",
+ "labels_policy": "reference outputs read only after generation and GPU release (CPU scoring)",
+ "metrics": [
+  "official RULER equal-task average (reference/RULER @ c3f5e3b4)",
+  "13-task breakdown",
+  "task-stratified paired bootstrap 95% CI (10,000 draws, seed 20261218) vs cap_2b, cap_1b, Gate 2A-2 allkept_fa4 / native_dense",
+  "N, C, N/C, T, eos, at_cap, fa4_tile64_skip, EffKV/call, EffKV/canvas",
+  "cap_hit_frac, zero_opt_head_frac, head_max_over_mean (mean, p95), head_count_gini"
+ ],
+ "models": {
+  "llada": "LLaDA2.2-mini (Gate 2A-1 LladaHarness)",
+  "sdar": "SDAR-8B-Chat-b32 (pin_rmsnorm + RoPE restore, Gate 2A-1 SdarHarness)"
+ },
+ "reference_controls": {
+  "arms": [
+   "native_dense",
+   "allkept_fa4",
+   "em:1",
+   "em:2"
+  ],
+  "note": "read-only Gate 2A-2 controls; not re-run",
+  "source": "results/gate2a2_ruler_long_20261214/final_report/attempt001"
+ },
+ "sealed_not_touched": [
+  "RULER 4K seed 20261215",
+  "GW-45K parents",
+  "GW-90K parents",
+  "aime26"
+ ],
+ "status": "frozen",
+ "utc": "2026-12-18T22:02:52.088169+00:00"
+}

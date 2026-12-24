@@ -1,0 +1,11 @@
+model,cohort,ctx_len,n,fix95_lossless_share,oracle_mean_skip,oracle_below_ladder,oracle_fix@80,oracle_fix@85,oracle_fix@90,oracle_fix@95,oracle_fix@97
+dg,lbv1,4K-16K,42,0.666667,0.898571,2,1,5,3,4,27
+llada,lbv1,4K-16K,42,0.833333,0.935476,1,1,,3,5,32
+llada,lbv2,10K-128K,24,1,0.97,,,,,,24
+llada,ruler16k,16K,26,0.884615,0.93,1,,,1,,24
+llada,ruler32k,32K,26,0.923077,0.894615,2,,,,1,23
+llada,ruler8k,8K,26,0.923077,0.931923,1,,,,1,24
+sdar,lbv1,4K-16K,42,0.761905,0.885476,3,,3,2,7,27
+sdar,ruler16k,16K,26,0.846154,0.885769,2,,1,1,3,19
+sdar,ruler32k,32K,26,0.846154,0.918077,1,,3,,1,21
+sdar,ruler8k,8K,26,0.923077,0.957692,,,2,,4,20

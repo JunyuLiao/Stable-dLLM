@@ -1,0 +1,138 @@
+{
+ "after": {
+  "clocks_sm_mhz": 345,
+  "compute_apps": 0,
+  "compute_mode": "Default",
+  "ecc_uncorrected": 0,
+  "memory_used_mib": 0,
+  "utilization_pct": 0
+ },
+ "before": {
+  "clocks_sm_mhz": 1980,
+  "compute_apps": 2,
+  "compute_mode": "Exclusive_Process",
+  "ecc_uncorrected": 0,
+  "memory_used_mib": 587,
+  "utilization_pct": 0
+ },
+ "clock_resets": {
+  "all_reset": true,
+  "blocks": 3,
+  "detail": [
+   {
+    "file": "dg_module.json",
+    "locked": true,
+    "mhz": 1755,
+    "reset_returncode": 0,
+    "reset_utc": "2026-12-20T07:03:36.228588+00:00"
+   },
+   {
+    "file": "suite_llada.json",
+    "locked": true,
+    "mhz": 1755,
+    "reset_returncode": 0,
+    "reset_utc": "2026-12-20T07:03:07.435440+00:00"
+   },
+   {
+    "file": "suite_sdar.json",
+    "locked": true,
+    "mhz": 1755,
+    "reset_returncode": 0,
+    "reset_utc": "2026-12-20T06:57:49.007290+00:00"
+   }
+  ]
+ },
+ "clocks_locked_in_this_gate": true,
+ "compute_apps": 0,
+ "compute_mode": "Default",
+ "ecc_uncorrected": 0,
+ "gate": "2E",
+ "lease_hours_at_release": 7.967,
+ "lease_hours_at_release_request": 7.9666,
+ "lease_started_utc": "2026-12-19T23:07:58.384227+00:00",
+ "memory_used_mib": 0,
+ "monitors_stopped": {
+  "signal": "SIGTERM",
+  "signalled": []
+ },
+ "never_sigkill": true,
+ "original": {
+  "after": {
+   "clocks_sm_mhz": 345,
+   "compute_apps": 0,
+   "compute_mode": "Default",
+   "ecc_uncorrected": 0,
+   "memory_used_mib": 0,
+   "utilization_pct": 0
+  },
+  "clock_resets": {
+   "all_reset": false,
+   "blocks": 5,
+   "detail": [
+    {
+     "file": "dg_module.json",
+     "locked": true,
+     "mhz": 1755,
+     "reset_returncode": 0,
+     "reset_utc": "2026-12-20T07:03:36.228588+00:00"
+    },
+    {
+     "file": "suite_llada.json",
+     "locked": true,
+     "mhz": 1755,
+     "reset_returncode": 0,
+     "reset_utc": "2026-12-20T07:03:07.435440+00:00"
+    },
+    {
+     "file": "suite_llada.partial.json",
+     "locked": true,
+     "mhz": 1755,
+     "reset_returncode": null,
+     "reset_utc": null
+    },
+    {
+     "file": "suite_sdar.json",
+     "locked": true,
+     "mhz": 1755,
+     "reset_returncode": 0,
+     "reset_utc": "2026-12-20T06:57:49.007290+00:00"
+    },
+    {
+     "file": "suite_sdar.partial.json",
+     "locked": true,
+     "mhz": 1755,
+     "reset_returncode": null,
+     "reset_utc": null
+    }
+   ]
+  },
+  "verified": false
+ },
+ "private_cache_purged": true,
+ "release_returncode": 0,
+ "released_before_hard_cap": true,
+ "released_receipt": {
+  "restored_compute_mode": "DEFAULT",
+  "status": "released",
+  "utc": "2026-12-20T07:05:59.686986+00:00"
+ },
+ "reservation_markers_sanitized": [
+  "lease.json"
+ ],
+ "reverify": {
+  "after": {
+   "clocks_sm_mhz": 345,
+   "compute_apps": 0,
+   "compute_mode": "Default",
+   "ecc_uncorrected": 0,
+   "memory_used_mib": 0,
+   "utilization_pct": 0
+  },
+  "reason": "first clock scan included *.partial.json checkpoints (written before the reset); they are now skipped",
+  "utc": "2026-12-20T07:06:25.996811+00:00"
+ },
+ "rule": "release immediately after the last GPU worker, before CPU reporting; verify Default / 0 MiB / 0% / 0 compute apps / 0 ECC",
+ "utc": "2026-12-20T07:06:03.825044+00:00",
+ "utilization_pct": 0,
+ "verified": true
+}

@@ -1,0 +1,126 @@
+{
+ "after": {
+  "clocks_sm_mhz": 345,
+  "compute_apps": 0,
+  "compute_mode": "Default",
+  "ecc_uncorrected": 0,
+  "memory_used_mib": 0,
+  "utilization_pct": 0
+ },
+ "before": {
+  "clocks_sm_mhz": 1980,
+  "compute_apps": 2,
+  "compute_mode": "Exclusive_Process",
+  "ecc_uncorrected": 0,
+  "memory_used_mib": 587,
+  "utilization_pct": 0
+ },
+ "clock_reset_check": {
+  "failed": [],
+  "lock_cleared_by_final_rgc": true,
+  "lock_mhz": 1755,
+  "reason": "these receipts were written before the lock was released; the final device-wide reset ran after them",
+  "receipts_without_reset_record": [
+   "results/gate2k_paper_hardening_20261223/stage1/live_llada_16k.json",
+   "results/gate2k_paper_hardening_20261223/stage1/live_llada_32k.json",
+   "results/gate2k_paper_hardening_20261223/stage1/live_llada_32k_split.json",
+   "results/gate2k_paper_hardening_20261223/stage1/live_sdar_32k.json"
+  ],
+  "sm_clock_after_final_rgc_mhz": 1980
+ },
+ "clock_resets": {
+  "all_reset": false,
+  "blocks": 8,
+  "detail": [
+   {
+    "file": "results/gate2k_paper_hardening_20261223/stage1/live_llada_16k.json",
+    "locked": true,
+    "mhz": 1755,
+    "reset_returncode": null,
+    "reset_utc": null
+   },
+   {
+    "file": "results/gate2k_paper_hardening_20261223/stage1/live_llada_32k.json",
+    "locked": true,
+    "mhz": 1755,
+    "reset_returncode": null,
+    "reset_utc": null
+   },
+   {
+    "file": "results/gate2k_paper_hardening_20261223/stage1/live_llada_32k_split.json",
+    "locked": true,
+    "mhz": 1755,
+    "reset_returncode": null,
+    "reset_utc": null
+   },
+   {
+    "file": "results/gate2k_paper_hardening_20261223/stage1/live_sdar_32k.json",
+    "locked": true,
+    "mhz": 1755,
+    "reset_returncode": null,
+    "reset_utc": null
+   },
+   {
+    "file": "results/gate2k_paper_hardening_20261223/stage1/roofline_best_receipt.json",
+    "locked": true,
+    "mhz": 1755,
+    "reset_returncode": 0,
+    "reset_utc": "2026-12-24T05:03:05.006939+00:00"
+   },
+   {
+    "file": "results/gate2k_paper_hardening_20261223/stage1/roofline_dg_receipt.json",
+    "locked": true,
+    "mhz": 1755,
+    "reset_returncode": 0,
+    "reset_utc": "2026-12-24T00:21:32.490670+00:00"
+   },
+   {
+    "file": "results/gate2k_paper_hardening_20261223/stage1/roofline_few_receipt.json",
+    "locked": true,
+    "mhz": 1755,
+    "reset_returncode": 0,
+    "reset_utc": "2026-12-24T00:15:19.388548+00:00"
+   },
+   {
+    "file": "results/gate2k_paper_hardening_20261223/stage1/roofline_main_receipt.json",
+    "locked": true,
+    "mhz": 1755,
+    "reset_returncode": 0,
+    "reset_utc": "2026-12-24T00:11:52.667518+00:00"
+   }
+  ]
+ },
+ "clocks_locked_in_this_gate": true,
+ "compute_apps": 0,
+ "compute_mode": "Default",
+ "ecc_uncorrected": 0,
+ "final_rgc_returncode": 0,
+ "gate": "2K",
+ "lease_hours_at_release": 6.643,
+ "lease_hours_at_release_request": 6.6418,
+ "lease_started_utc": "2026-12-24T00:04:25.249970+00:00",
+ "memory_used_mib": 0,
+ "monitors_stopped": {
+  "signal": "SIGTERM",
+  "signalled": [
+   "health.sh",
+   "watchdog.sh"
+  ]
+ },
+ "never_sigkill": true,
+ "private_cache_purged": true,
+ "release_returncode": 0,
+ "released_before_hard_cap": true,
+ "released_receipt": {
+  "restored_compute_mode": "DEFAULT",
+  "status": "released",
+  "utc": "2026-12-24T06:43:00.168799+00:00"
+ },
+ "reservation_markers_sanitized": [
+  "lease.json"
+ ],
+ "utc": "2026-12-24T06:43:04.565945+00:00",
+ "utilization_pct": 0,
+ "verified": true,
+ "verified_first_pass": false
+}

@@ -1,0 +1,25 @@
+{
+ "arms": "SDAR + LLaDA, cohorts ruler8k ruler16k lbv1 ruler32k (same items as Stage 1): hmmx@97:c2:shuf hmmx@95:c2:shuf hmmx@97:c2:call1",
+ "branch": "multi-models",
+ "decision_rule_written_before_data": "targeting is supported if pooled hmmx@97:c2 - hmmx@97:c2:shuf > 0 with a 95% cell-stratified bootstrap CI excluding 0; if hmmx@97:c2:shuf - fix@97 is also > 0 with CI excluding 0, the gain is (at least partly) a redistribution / perturbation effect, not targeting",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "2E",
+ "git_commit": "a63b76c1ac16d27c375857be0f9f987e815cc75c",
+ "motivation": "Stage 1 pooled: probe-activated hmmx@97:c2 beats fix@97 by +3.38 pts [+1.13, +6.08] at the same per-call budget, yet on SDAR the probe split predicts canvas-1 Call-1 layer curves worse than a uniform split (median captured -0.30) and the static layer profile arm (hmmx@97:c2:prof) gives only +0.38 on SDAR RULER-8K. Is the gain caused by the minimax targeting (which layer gets which budget) or by any per-request redistribution of the same budgets?",
+ "output": "stage2_wave3/attempt001",
+ "placebo": "hmmx@<lv>:c2:shuf = the probe-solved per-layer budgets dealt to the layers in a random order seeded by the split itself (gate2e_control.shuffle_split; same total, same spread, deterministic re-run; solve_info records lam_solved and the shuffled lam_max). Probe activation and probe charge as hmmx@<lv>:c2",
+ "stage3": "unchanged; its queue waits for this wave",
+ "title": "Addendum 005: Stage 2 wave 3 = shuffled-split placebo and Call-5 activation at 97% (SDAR + LLaDA, 8K-32K)",
+ "utc": "2026-12-20T03:19:13.054833+00:00",
+ "written_before": "any wave-3 item"
+}

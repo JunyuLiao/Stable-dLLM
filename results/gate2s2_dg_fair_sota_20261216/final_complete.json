@@ -1,0 +1,38 @@
+{
+  "addenda": [
+    "addendum_001_flashblock_dg.json",
+    "addendum_002_stage5_soft_cutoff.json"
+  ],
+  "branch": "multi-models",
+  "decision": "D-066",
+  "dirty_tracked": true,
+  "gate": "2S-2",
+  "git_commit": "f829a38a615f00138b5c49d7abfc2b0bf7f7dc74",
+  "go_no_go": {
+    "C1": true,
+    "C2": false,
+    "C3": false,
+    "C4": false,
+    "C5": true
+  },
+  "lease": {
+    "acquired_utc": "2026-12-16T10:10:01Z",
+    "clocks_reset": true,
+    "lease_hours": 9.531,
+    "release_verified": true,
+    "released_utc": "2026-12-16T19:41:53Z"
+  },
+  "panels": {
+    "dg_gw90k": "26/26 x (5 audit + 5 clean)",
+    "dg_lbv2_strat60": "41/60 x 5 arms (guard-stopped; 5B not run)",
+    "dg_ruler128k": "65/65 x 22 arms",
+    "dg_ruler32k": "130/130 x 22 arms"
+  },
+  "privacy_scan": "0 findings",
+  "private_cache_purged": true,
+  "protocol_sha256": "a4e2466e35a2aaf78bb2d0e796c95a799ea0c6554c8dac73c2019cc55a5a2aec",
+  "pushed": false,
+  "stage4": "complete (stage4_e2e/attempt001/dg_e2e.json)",
+  "status": "complete_with_guard_stops",
+  "utc": "2026-12-16T19:45:25.214154+00:00"
+}

@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "protocol": "C1 CPU parity = (a) every tests/test_gate1_17_*.py with CUDA hidden (CPU dispatch runs the FP64 references) and (b) TRITON_INTERPRET=1 on tests/test_gate1_17_kernels.py (the _cond_tail kernel body vs the reference in the Triton interpreter), under the pinned interpreter + overlay",
+  "runs": {
+    "cpu_suite": {
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/test_gate1_17_e2e.py tests/test_gate1_17_kernels.py tests/test_gate1_17_policy.py tests/test_gate1_17_queue.py tests/test_gate1_17_report.py tests/test_gate1_17_runners.py",
+      "failed": [],
+      "returncode": 0,
+      "summary": "57 passed, 6 skipped in 2.91s"
+    },
+    "interpreter_cond_tail": {
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/test_gate1_17_kernels.py",
+      "failed": [],
+      "returncode": 0,
+      "summary": "21 passed, 5 skipped, 2 warnings in 69.87s (0:01:09)"
+    }
+  }
+}

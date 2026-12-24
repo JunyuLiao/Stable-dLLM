@@ -1,0 +1,37 @@
+{
+  "models": {
+    "llada": {
+      "argmax_agreement": 1.0,
+      "arm": "cond:damp:0.50:c128",
+      "cap_law": "c128",
+      "kept_optional_per_unit_layer0": 120.0,
+      "lam": 0.5,
+      "layers": 20,
+      "length": 33856,
+      "logits_bitwise_equal": true,
+      "max_abs": 0.0,
+      "mode": "rel_damp",
+      "model": "llada",
+      "note": "graph capture of the full fast_lse -> gate1_17 select_threshold -> FoldLists.pack -> FoldedSparse chain in every layer of the real-weight step (synthetic N(0,1) prefix K/V); parity capture happens before the timed Gate block",
+      "pass": true,
+      "selection_maps_equal_all_layers": true
+    },
+    "sdar": {
+      "argmax_agreement": 1.0,
+      "arm": "cond:damp:0.50:c128",
+      "cap_law": "c128",
+      "kept_optional_per_unit_layer0": 128.0,
+      "lam": 0.5,
+      "layers": 36,
+      "length": 32480,
+      "logits_bitwise_equal": true,
+      "max_abs": 0.0,
+      "mode": "rel_damp",
+      "model": "sdar",
+      "note": "graph capture of the full fast_lse -> gate1_17 select_threshold -> FoldLists.pack -> FoldedSparse chain in every layer of the real-weight step (synthetic N(0,1) prefix K/V); parity capture happens before the timed Gate block",
+      "pass": true,
+      "selection_maps_equal_all_layers": true
+    }
+  },
+  "passed": true
+}

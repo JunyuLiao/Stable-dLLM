@@ -1,0 +1,201 @@
+{
+  "C1": {
+    "clocks_reset": true,
+    "disjointness_all_zero": true,
+    "first_ruler_binding_utc": "2026-12-14T02:46:52.600700+00:00",
+    "frozen_before_first_unseen_ruler": true,
+    "frozen_files_unchanged": true,
+    "gate3_kernel_parity": true,
+    "lbv2_llada_full503": true,
+    "privacy_zero_findings": true,
+    "protocol_frozen_utc": "2026-12-14T02:35:22.890060+00:00",
+    "released_under_hard_cap": true,
+    "sdar_rmsnorm_pin_every_binding": true,
+    "sealed_reserves_untouched": true,
+    "stage4_zero_timed_captures": true,
+    "status": "PASS",
+    "unit_tests_pass": true
+  },
+  "C2": {
+    "complete": true,
+    "geo95_pareto_undominated": true,
+    "incomplete_arms": {},
+    "ni_lb": {
+      "geo:2:disc=fast@90": -5.012820512820512,
+      "geo:2:disc=fast@95": -5.346153846153846
+    },
+    "ni_pass": {
+      "geo:2:disc=fast@90": false,
+      "geo:2:disc=fast@95": false
+    },
+    "panel": "sdar_ruler32k",
+    "pareto_dominators": [],
+    "status": "FAIL"
+  },
+  "C3": {
+    "ruler128k": {
+      "complete_tier123": true,
+      "complete_tier4": true,
+      "geo": {
+        "geo:2:disc=fast@90": {
+          "delta_pp": -1.8461538461538463,
+          "nc_ratio": 1.0032624814631734,
+          "ok": true
+        },
+        "geo:2:disc=fast@95": {
+          "delta_pp": -3.025641025641025,
+          "nc_ratio": 0.9709736886207475,
+          "ok": false
+        }
+      },
+      "incomplete_arms": {},
+      "panel": "llada_ruler128k",
+      "status": "PASS"
+    },
+    "ruler32k": {
+      "complete": true,
+      "geo95_pareto_undominated": true,
+      "incomplete_arms": {},
+      "ni_lb": {
+        "geo:2:disc=fast@90": 0.17948717948717957,
+        "geo:2:disc=fast@95": -0.871794871794872
+      },
+      "ni_pass": {
+        "geo:2:disc=fast@90": true,
+        "geo:2:disc=fast@95": true
+      },
+      "panel": "llada_ruler32k",
+      "pareto_dominators": [],
+      "status": "PASS"
+    },
+    "status": "PASS"
+  },
+  "C4": {
+    "cells": {
+      "llada 1x131072": {
+        "em2b_ci_hi": 0.9797745776326914,
+        "ok": true,
+        "ratio_vs_em2b": 0.9770773767924001,
+        "speedup_vs_dense": 1.0827385359398924
+      },
+      "llada 4x131072": {
+        "em2b_ci_hi": 0.8765044310901029,
+        "ok": true,
+        "ratio_vs_em2b": 0.8694317976734841,
+        "speedup_vs_dense": 1.322786840824773
+      },
+      "llada 4x32768": {
+        "em2b_ci_hi": 0.9736357164398501,
+        "ok": true,
+        "ratio_vs_em2b": 0.9729051031601436,
+        "speedup_vs_dense": 1.1086168887900023
+      },
+      "llada 8x32768": {
+        "em2b_ci_hi": 0.9351586916685547,
+        "ok": true,
+        "ratio_vs_em2b": 0.9288633942393769,
+        "speedup_vs_dense": 1.1748601447439675
+      },
+      "sdar 1x32768": {
+        "em2b_ci_hi": 0.9908331030146812,
+        "ok": true,
+        "ratio_vs_em2b": 0.9897794468761919,
+        "speedup_vs_dense": 1.086884943522651
+      },
+      "sdar 4x32768": {
+        "em2b_ci_hi": 0.9075293997105454,
+        "ok": true,
+        "ratio_vs_em2b": 0.9060830100690239,
+        "speedup_vs_dense": 1.3243927581373496
+      },
+      "sdar 8x32768": {
+        "em2b_ci_hi": 0.8179710798819676,
+        "ok": true,
+        "ratio_vs_em2b": 0.8132671060641309,
+        "speedup_vs_dense": 1.5467490835925297
+      }
+    },
+    "live_B1_reported": {
+      "llada_ruler128k": {
+        "geo95_vs_allkept_fa4_SN_ratio_median": 0.9081584102310594,
+        "geo95_vs_allkept_fa4_W_ratio_median": 0.9979441974889305,
+        "geo95_vs_native_dense_SN_ratio_median": 1.0713441016566536,
+        "geo95_vs_native_dense_W_ratio_median": 1.001417986686135
+      },
+      "llada_ruler32k": {
+        "geo95_vs_allkept_fa4_SN_ratio_median": 1.0644563717366489,
+        "geo95_vs_allkept_fa4_W_ratio_median": 1.0005522906020272,
+        "geo95_vs_native_dense_SN_ratio_median": 1.0964673969914522,
+        "geo95_vs_native_dense_W_ratio_median": 1.0034487805668224
+      },
+      "sdar_ruler32k": {
+        "geo95_vs_allkept_fa4_SN_ratio_median": 1.0772478163060661,
+        "geo95_vs_allkept_fa4_W_ratio_median": 1.013606916013686,
+        "geo95_vs_native_dense_SN_ratio_median": 1.2043916552084255,
+        "geo95_vs_native_dense_W_ratio_median": 1.040605526346819
+      }
+    },
+    "llada_pinned_moe_drift": 0.0006846213898107743,
+    "llada_pinned_moe_drift_ok": true,
+    "sdar_rmsnorm_pin_active": true,
+    "status": "PASS",
+    "zero_timed_captures": {
+      "e2e_llada": true,
+      "e2e_sdar": true,
+      "live_llada_ruler128k": true,
+      "live_llada_ruler32k": true,
+      "live_sdar_ruler32k": true
+    }
+  },
+  "C5": {
+    "files": {
+      "README.md": true,
+      "clean_timing_ruler.csv": true,
+      "clock_reset.json": true,
+      "exploration_log.md": true,
+      "final_complete.json": true,
+      "go_no_go.json": true,
+      "gpu_release_verification.json": true,
+      "llada_ruler128k_unseen.csv": true,
+      "llada_ruler32k_unseen.csv": true,
+      "longbenchv2_fair_kv.csv": true,
+      "longbenchv2_llada_full503_and_fair_kv.md": true,
+      "paired_stats.json": true,
+      "per_task_breakdown.csv": true,
+      "privacy_scan.json": true,
+      "receipt.json": true,
+      "sdar_ruler32k_unseen.csv": true,
+      "summary.md": true,
+      "summary_tables.md": true
+    },
+    "note": "go_no_go.json / receipt.json / final_complete.json are written by this step",
+    "status": "PASS"
+  },
+  "branch": "multi-models",
+  "decision": "D-062",
+  "dirty_tracked": true,
+  "dirty_tracked_files": [
+    "ANDOFF.md",
+    "README.md",
+    "docs/DECISIONS.md",
+    "docs/RESULTS_LEDGER.md",
+    "experiments/gate2a2_report.py",
+    "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+    "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+    "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+  ],
+  "gate": "2A-2",
+  "git_commit": "e6a1f4029a2dcb03586a842e9a2f34c6315cb34a",
+  "mechanical": true,
+  "overall": "NO-GO",
+  "overall_rule": "GO iff C1-C5 all PASS (mechanical; clean negatives beat forced positives)",
+  "protocol": "results/gate2a2_ruler_long_20261214/protocol/gate2a2_protocol.json",
+  "summary": {
+    "C1": "PASS",
+    "C2": "FAIL",
+    "C3": "PASS",
+    "C4": "PASS",
+    "C5": "PASS"
+  },
+  "utc": "2026-12-14T09:09:46.294951+00:00"
+}

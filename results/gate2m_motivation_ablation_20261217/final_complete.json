@@ -1,0 +1,22 @@
+{
+ "branch": "multi-models",
+ "criteria": {
+  "C1": true,
+  "C2": true,
+  "C3": true,
+  "C4": true,
+  "C5": true
+ },
+ "decision": "D-072",
+ "dirty_tracked": true,
+ "gate": "2M",
+ "git_commit": "3c254387ba0db00bc53231ca1c77ffe0f3098840",
+ "label": "exposed development cohorts (RULER 32K dev26, GW-45K dev15); previously examined; descriptive",
+ "lease_hours_at_release": 1.9639,
+ "note": "git_commit is the pre-closeout HEAD; the closeout commit adds this study tree and the Gate 2M code edits",
+ "privacy_findings": 0,
+ "protocol": "protocol/gate2m_protocol.json (frozen at 3c254387b) + addendum_001 / addendum_002",
+ "status": "complete",
+ "utc": "2026-12-17T23:24:42.663483+00:00",
+ "verdict": "GO"
+}

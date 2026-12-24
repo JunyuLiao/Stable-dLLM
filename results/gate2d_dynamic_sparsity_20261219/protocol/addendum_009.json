@@ -1,0 +1,32 @@
+{
+ "addendum": "Post-hoc addition of fix@95:r8 to the GW-45K seed-44 replicate (written before seed 44 runs)",
+ "branch": "multi-models",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "GENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "experiments/gate2d_analysis.py",
+  "experiments/gate2d_control.py",
+  "experiments/gate2d_dg.py",
+  "experiments/gate2d_report.py",
+  "experiments/gate2d_runner.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md",
+  "tests/test_gate2d.py"
+ ],
+ "gate": "2D",
+ "git_commit": "4a25b8ca24340bf4fdc7838cda29b020c9ba382d",
+ "seed44_arms": [
+  "allkept_fa4",
+  "fix@95",
+  "mmx:95",
+  "fix@95:canary",
+  "fix@95:r8"
+ ],
+ "utc": "2026-12-19T15:18:26.404578+00:00",
+ "why": "seed 42 (15 items) and seed 43 (first 9 items): fix@95:r8 has the lowest output-cap (runaway) rate of all sparse arms (0.27 vs fix@95 0.53; 0.33 vs 0.67) and the highest sparse accuracy (33.4 vs 26.1; 43.9 vs 20.9); seed 44 is fresh sampling and serves as its independent check. d2s:near_any:97/95 on seed 43 (9 items) fell back to fix@95 level (21.9 vs 20.9), consistent with reading its seed-42 +13.3 as noise (addendum 007)"
+}

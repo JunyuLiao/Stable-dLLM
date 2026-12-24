@@ -1,0 +1,32 @@
+{
+ "branch": "multi-models",
+ "configs": "SDAR {1,4,8} x {8K, 32K}; LLaDA {4,8} x {8K, 32K} and 4 x 128K; DG 5-GLOBAL attention module on the exposed GW-45K geometry with per-layer budgets from the recorded GW-45K solves",
+ "dg_gw45k_wave2_change": "before any wave-2 item: GW-45K arms are fix@95, hmmx@97:c2:prof, hmmx@95:c2:prof, auto:r2:uni:call1 (hmmx@95:c2:call1 dropped for time; auto added so Track B has DG GW-45K rates for the Stage 3 DG module bench)",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "2E",
+ "git_commit": "85d5ed25e6d63872daa6e3a31c03d2524da67997",
+ "stage3_maps": "results/gate2e_hmmx_autosparsity_20261219/stage3_maps/attempt001: SDAR / LLaDA ruler8k and ruler32k items 0-7, LLaDA lbv2 items 2 5 17 23 (the four 128K-truncated items); first refresh event (Call 1) for fix / prof arms, second event (Call 5) for the Call-5-activated auto arm; maps in mode-0700 private/",
+ "stage3_policies": {
+  "baselines": "dense (best split), allkept_fa4, em@2B (frozen Gate 3 suite)",
+  "primal@95": "fix@95",
+  "primal@97": "fix@97",
+  "primal_auto": "auto:r2:uni:call1",
+  "primal_hmmx95": "hmmx@95:c2:prof",
+  "primal_hmmx97": "hmmx@97:c2:prof"
+ },
+ "stage3_rates": "f, N/C and N per request per (model, length) from the Stage 1/2 records of the cohort of that length (ruler8k -> 8K, ruler32k -> 32K, lbv2 with >= 100K prompt tokens -> 128K); fixed tiers missing in Gate 2E fall back to Gate 2D Phase 1 (same frozen path)",
+ "stage3_rule": "timing depends on per-layer budgets, f and N/C, not on which c bound won; the profile arms are the probe-free Track A candidates. If Stage 2 shows a c3 or probe arm strictly better, its overhead is reported from the same harness (probe and solve timed separately)",
+ "stage3_timing": "SM clock locked at 1755 MHz (sudo nvidia-smi -lgc) for each timing block and reset with -rgc on exit; CUDA-graph replays, 21 rounds x 10 replays, Gate asserts 0 timed captures / compiles; frozen suite parity check on, hygiene skipped (done in Gate 3); per-request probe and solve overhead timed eagerly",
+ "title": "Addendum 003: DG GW-45K wave-2 arms, Stage 3 policies and procedure (frozen before Stage 2 and Stage 3 ran)",
+ "utc": "2026-12-20T00:48:22.231758+00:00"
+}

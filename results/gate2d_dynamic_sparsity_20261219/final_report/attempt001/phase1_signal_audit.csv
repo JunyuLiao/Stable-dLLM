@@ -1,0 +1,194 @@
+direction,model,cohort,signal,granularity,n_items,n_pos,n_neg,spearman_vs_oracle_rank,spearman_vs_damage95,auroc_damage95,auroc_damage_vs_healthy,auroc_damage_vs_dense,dense_alarm_rate_at_damage_median,auroc_item_damaged_vs_not,value_mean,value_min,value_max
+D1,dg,gw45k,knee_x,request (Call-0 layer mean),15,6,9,0.0406042,0.240935,0.62963,,,,,0.34344,0.312563,0.371884
+D1,dg,gw45k,knee_gain,request (Call-0 layer mean),15,6,9,-0.0534266,-0.201407,0.444444,,,,,0.22209,0.200314,0.261879
+D1,dg,gw45k,knee_y,request (Call-0 layer mean),15,6,9,0.00427413,-0.0847039,0.407407,,,,,0.434471,0.41764,0.450885
+D1,dg,gw45k,ess_sh_n,request (Call-0 layer mean),15,6,9,-0.0577007,0.103527,0.574074,,,,,0.428655,0.348567,0.475315
+D1,dg,gw45k,ess_r2_n,request (Call-0 layer mean),15,6,9,-0.121813,0.0225877,0.537037,,,,,0.205435,0.15713,0.245546
+D1,dg,gw45k,ess_sh_umax_n,request (Call-0 layer mean),15,6,9,-0.0170965,0.00941154,0.444444,,,,,0.729701,0.675271,0.763266
+D1,dg,gw45k,k50_n,request (Call-0 layer mean),15,6,9,0.104716,0.197642,0.611111,,,,,0.129515,0.10103,0.147429
+D1,dg,gw45k,k80_n,request (Call-0 layer mean),15,6,9,0.0384672,0.137408,0.555556,,,,,0.403463,0.34859,0.430888
+D1,dg,gw45k,k90_n,request (Call-0 layer mean),15,6,9,0.0384672,0.137408,0.555556,,,,,0.584495,0.529872,0.609523
+D1,dg,gw45k,k95_n,request (Call-0 layer mean),15,6,9,-0.0427413,0.0621162,0.518519,,,,,0.722354,0.675892,0.742652
+D1,dg,gw45k,k90_umax_n,request (Call-0 layer mean),15,6,9,-0.14532,0.0395285,0.425926,,,,,0.744173,0.725765,0.753476
+D1,dg,gw45k,k95_umax_n,request (Call-0 layer mean),15,6,9,-0.0577007,0.0903508,0.481481,,,,,0.849244,0.836641,0.855337
+D1,dg,gw45k,rmax@95,request (Call-0 layer mean),15,6,9,0.151732,0.395285,0.592593,,,,,0.872653,0.855428,0.884011
+D1,dg,gw45k,rmax@90,request (Call-0 layer mean),15,6,9,0.198747,0.267288,0.574074,,,,,0.762391,0.742961,0.775971
+D1,dg,gw45k,rmax@97,request (Call-0 layer mean),15,6,9,0.113264,0.165643,0.537037,,,,,0.923824,0.908916,0.933783
+D1,dg,gw45k,relw@95,request (Call-0 layer mean),15,6,9,-0.14532,0.0470577,0.537037,,,,,0.672567,0.595944,0.712747
+D1,dg,gw45k,relw@90,request (Call-0 layer mean),15,6,9,0.0149595,0.135526,0.611111,,,,,0.580711,0.509238,0.619594
+D1,dg,gw45k,lamcap95_rel,request (Call-0 layer mean),15,6,9,-0.0106853,0.0790569,0.518519,,,,,0.829409,0.771908,0.859964
+D1,dg,gw45k,lam95_rel,request (Call-0 layer mean),15,6,9,0.00641119,0.135526,0.518519,,,,,0.845595,0.804628,0.868014
+D1,dg,gw45k,xrel@0.1,request (Call-0 layer mean),15,6,9,0.117539,0.231524,0.574074,,,,,0.777333,0.754131,0.788628
+D1,dg,gw45k,xrel@0.05,request (Call-0 layer mean),15,6,9,0.0769343,0.205172,0.555556,,,,,0.87169,0.856125,0.878725
+D1,dg,gw45k,xabs@0.05,request (Call-0 layer mean),15,6,9,0.0769343,0.205172,0.555556,,,,,0.871523,0.855928,0.878582
+D1,dg,gw45k,xabs@0.02,request (Call-0 layer mean),15,6,9,-0.0128224,0.0319992,0.518519,,,,,0.940374,0.93193,0.944466
+D1,dg,gw45k,frac_units_local,request (Call-0 layer mean),15,6,9,,,0.5,,,,,0,0,0
+D1,dg,gw45k,prompt_tokens,request (Call-0 layer mean),15,6,9,0.162562,0.342886,0.685185,,,,,44726.9,44669,44798
+D2,dg,gw45k,n_accept,step,15,60,17,,,,0.838235,0.154892,0.865555,0.522572,94.0496,,
+D2,dg,gw45k,conf_mean,step,15,60,17,,,,0.659804,0.0161665,0.989011,0.637483,0.734215,,
+D2,dg,gw45k,conf_mean_unacc,step,15,60,17,,,,0.590196,0.0364251,0.975549,0.682627,0.621305,,
+D2,dg,gw45k,conf_max_unacc,step,15,60,17,,,,0.636275,0.140656,0.884159,0.668947,0.977578,,
+D2,dg,gw45k,n_conf90_unacc,step,15,60,17,,,,0.678922,0.192524,0.856385,0.655267,44.2449,,
+D2,dg,gw45k,frac_argmax_change,step,15,17,0,,,,,0.909305,0.0543772,0.683995,0.171163,,
+D2,dg,gw45k,frac_conf_down,step,15,17,0,,,,,0.774468,0.160675,0.335157,0.222392,,
+D2,dg,gw45k,mean_dconf,step,15,17,0,,,,,0.673486,0.318401,0.670315,0.0543195,,
+D2,dg,gw45k,d_accept,step,15,17,0,,,,,0.277291,0.818442,0.671683,18.5364,,
+D2,dg,gw45k,lost_accept,step,15,17,0,,,,,0.552804,1,0.596443,0.623045,,
+D1,dg,lbv2,knee_x,request (Call-0 layer mean),24,1,23,-0.136505,-0.166812,0.26087,,,,,0.374267,0.330799,0.421903
+D1,dg,lbv2,knee_gain,request (Call-0 layer mean),24,1,23,0.0455016,0.166812,0.652174,,,,,0.253333,0.193401,0.317042
+D1,dg,lbv2,knee_y,request (Call-0 layer mean),24,1,23,0.28211,0.0417029,0.434783,,,,,0.3724,0.33789,0.398099
+D1,dg,lbv2,ess_sh_n,request (Call-0 layer mean),24,1,23,-0.30031,0.0417029,0.304348,,,,,0.375399,0.281351,0.507197
+D1,dg,lbv2,ess_r2_n,request (Call-0 layer mean),24,1,23,-0.30031,-0.0208514,0.130435,,,,,0.190087,0.128053,0.276628
+D1,dg,lbv2,ess_sh_umax_n,request (Call-0 layer mean),24,1,23,-0.154705,-0.104257,0.217391,,,,,0.659559,0.580048,0.746653
+D1,dg,lbv2,k50_n,request (Call-0 layer mean),24,1,23,-0.227508,-0.0834058,0.304348,,,,,0.107711,0.0771139,0.149938
+D1,dg,lbv2,k80_n,request (Call-0 layer mean),24,1,23,-0.227508,0.0208514,0.478261,,,,,0.328135,0.257825,0.41571
+D1,dg,lbv2,k90_n,request (Call-0 layer mean),24,1,23,-0.227508,0.104257,0.521739,,,,,0.490698,0.415349,0.586803
+D1,dg,lbv2,k95_n,request (Call-0 layer mean),24,1,23,-0.209307,0.0417029,0.391304,,,,,0.630089,0.562575,0.718779
+D1,dg,lbv2,k90_umax_n,request (Call-0 layer mean),24,1,23,0.0819028,0.0417029,0.521739,,,,,0.686208,0.646954,0.72884
+D1,dg,lbv2,k95_umax_n,request (Call-0 layer mean),24,1,23,0.118304,0.0417029,0.478261,,,,,0.803771,0.770315,0.835634
+D1,dg,lbv2,rmax@95,request (Call-0 layer mean),24,1,23,0.0273009,-0.125109,0.0434783,,,,,0.864813,0.812631,0.894976
+D1,dg,lbv2,rmax@90,request (Call-0 layer mean),24,1,23,0.136505,-0.250217,0.0434783,,,,,0.755115,0.695477,0.797807
+D1,dg,lbv2,rmax@97,request (Call-0 layer mean),24,1,23,0.0273009,-0.0834058,0.0434783,,,,,0.916578,0.875328,0.951635
+D1,dg,lbv2,relw@95,request (Call-0 layer mean),24,1,23,-0.28211,0.0417029,0.347826,,,,,0.643578,0.521277,0.765417
+D1,dg,lbv2,relw@90,request (Call-0 layer mean),24,1,23,-0.28211,-0.0417029,0.26087,,,,,0.546327,0.437966,0.664848
+D1,dg,lbv2,lamcap95_rel,request (Call-0 layer mean),24,1,23,-0.100103,-0.104257,0.130435,,,,,0.818848,0.739153,0.870307
+D1,dg,lbv2,lam95_rel,request (Call-0 layer mean),24,1,23,-0.0819028,-0.208514,0.0869565,,,,,0.840269,0.771976,0.879415
+D1,dg,lbv2,xrel@0.1,request (Call-0 layer mean),24,1,23,0.0819028,-0.166812,0.217391,,,,,0.730978,0.68627,0.774604
+D1,dg,lbv2,xrel@0.05,request (Call-0 layer mean),24,1,23,0.136505,-0.14596,0.26087,,,,,0.835309,0.802208,0.86599
+D1,dg,lbv2,xabs@0.05,request (Call-0 layer mean),24,1,23,0.118304,-0.14596,0.26087,,,,,0.835042,0.801809,0.865878
+D1,dg,lbv2,xabs@0.02,request (Call-0 layer mean),24,1,23,0.136505,-0.104257,0.347826,,,,,0.917276,0.894297,0.934596
+D1,dg,lbv2,frac_units_local,request (Call-0 layer mean),24,1,23,,,0.5,,,,,0,0,0
+D1,dg,lbv2,prompt_tokens,request (Call-0 layer mean),24,1,23,-0.21395,-0.211687,0.347826,,,,,85374.8,17592,122360
+D2,dg,lbv2,n_accept,step,24,96,39,,,,0.734909,0.212944,0.828421,0.52488,81.231,,
+D2,dg,lbv2,conf_mean,step,24,96,39,,,,0.688835,0.0478558,0.963187,0.311396,0.683634,,
+D2,dg,lbv2,conf_mean_unacc,step,24,96,39,,,,0.667201,0.089447,0.933369,0.253612,0.541951,,
+D2,dg,lbv2,conf_max_unacc,step,24,96,39,,,,0.621528,0.250256,0.848916,0.295345,0.966278,,
+D2,dg,lbv2,n_conf90_unacc,step,24,96,39,,,,0.592548,0.243826,0.829064,0.239165,28.3831,,
+D2,dg,lbv2,frac_argmax_change,step,24,34,5,,,,0.347059,0.950118,0.0170906,0.669342,0.109413,,
+D2,dg,lbv2,frac_conf_down,step,24,34,5,,,,0.291176,0.505434,0.516216,0.616372,0.282564,,
+D2,dg,lbv2,mean_dconf,step,24,34,5,,,,0.664706,0.781147,0.152873,0.370787,0.0290685,,
+D2,dg,lbv2,d_accept,step,24,34,5,,,,0.544118,0.532357,0.440452,0.35313,8.97578,,
+D2,dg,lbv2,lost_accept,step,24,34,5,,,,0.529412,0.39127,1,0.295345,0.444355,,
+D1,llada,lbv2,knee_x,request (Call-0 layer mean),24,0,24,,,,,,,,0.132298,0.105877,0.172793
+D1,llada,lbv2,knee_gain,request (Call-0 layer mean),24,0,24,,,,,,,,0.722378,0.650208,0.780925
+D1,llada,lbv2,knee_y,request (Call-0 layer mean),24,0,24,,,,,,,,0.145324,0.103385,0.191762
+D1,llada,lbv2,ess_sh_n,request (Call-0 layer mean),24,0,24,,,,,,,,,1.28304,
+D1,llada,lbv2,ess_r2_n,request (Call-0 layer mean),24,0,24,,,,,,,,0.0150396,0.00480956,0.0392007
+D1,llada,lbv2,ess_sh_umax_n,request (Call-0 layer mean),24,0,24,,,,,,,,,983.092,
+D1,llada,lbv2,k50_n,request (Call-0 layer mean),24,0,24,,,,,,,,0.00776702,0.00281095,0.0177209
+D1,llada,lbv2,k80_n,request (Call-0 layer mean),24,0,24,,,,,,,,0.0380524,0.0171463,0.0708862
+D1,llada,lbv2,k90_n,request (Call-0 layer mean),24,0,24,,,,,,,,0.0836118,0.0422497,0.144093
+D1,llada,lbv2,k95_n,request (Call-0 layer mean),24,0,24,,,,,,,,0.147363,0.0820844,0.240019
+D1,llada,lbv2,k90_umax_n,request (Call-0 layer mean),24,0,24,,,,,,,,0.238454,0.147797,0.34613
+D1,llada,lbv2,k95_umax_n,request (Call-0 layer mean),24,0,24,,,,,,,,0.354333,0.233442,0.484989
+D1,llada,lbv2,rmax@95,request (Call-0 layer mean),24,0,24,,,,,,,,0.398357,0.278964,0.513443
+D1,llada,lbv2,rmax@90,request (Call-0 layer mean),24,0,24,,,,,,,,0.284213,0.184444,0.373736
+D1,llada,lbv2,rmax@97,request (Call-0 layer mean),24,0,24,,,,,,,,0.468482,0.340908,0.595689
+D1,llada,lbv2,relw@95,request (Call-0 layer mean),24,0,24,,,,,,,,0.141338,0.0929907,0.200618
+D1,llada,lbv2,relw@90,request (Call-0 layer mean),24,0,24,,,,,,,,0.0965992,0.0589357,0.146349
+D1,llada,lbv2,lamcap95_rel,request (Call-0 layer mean),24,0,24,,,,,,,,0.215561,0.152117,0.303572
+D1,llada,lbv2,lam95_rel,request (Call-0 layer mean),24,0,24,,,,,,,,0.293876,0.208697,0.392316
+D1,llada,lbv2,xrel@0.1,request (Call-0 layer mean),24,0,24,,,,,,,,0.199358,0.127072,0.29413
+D1,llada,lbv2,xrel@0.05,request (Call-0 layer mean),24,0,24,,,,,,,,0.309176,0.204938,0.430859
+D1,llada,lbv2,xabs@0.05,request (Call-0 layer mean),24,0,24,,,,,,,,0.306878,0.204284,0.427507
+D1,llada,lbv2,xabs@0.02,request (Call-0 layer mean),24,0,24,,,,,,,,0.446295,0.313069,0.58316
+D1,llada,lbv2,frac_units_local,request (Call-0 layer mean),24,0,24,,,,,,,,0,0,0
+D1,llada,lbv2,prompt_tokens,request (Call-0 layer mean),24,0,24,,,,,,,,68614.3,13895,130904
+D2,llada,lbv2,n_masked,step,24,67,55,,,,0.742877,0.632527,0.360153,,13.1111,,
+D2,llada,lbv2,n_accept,step,24,67,55,,,,0.732564,0.764597,0.145594,,3.22222,,
+D2,llada,lbv2,forced,step,24,67,55,,,,0.504206,0.410319,1,,0.224138,,
+D2,llada,lbv2,conf_mean,step,24,67,46,,,,0.618754,0.722048,0.160714,,0.380302,,
+D2,llada,lbv2,ent_mean,step,24,67,46,,,,0.395522,0.300573,0.770089,,2.85101,,
+D2,llada,lbv2,conf_max_unacc,step,24,56,37,,,,0.769305,0.740769,0.223958,,0.400598,,
+D2,llada,lbv2,margin_min_unacc,step,24,56,37,,,,0.553089,0.63723,0.244792,,0.0282177,,
+D2,llada,lbv2,n_near10,step,24,67,55,,,,0.710312,0.668011,0.289272,,0.390805,,
+D2,llada,lbv2,n_near20,step,24,67,55,,,,0.716011,0.70205,0.450192,,0.747126,,
+D2,llada,lbv2,frac_above_half_tau,step,24,56,37,,,,0.713562,0.764811,0.164062,,0.37905,,
+D2,llada,lbv2,n_persist,step,24,13,33,,,,0.684149,0.527144,0.561947,,11.1261,,
+D2,llada,lbv2,frac_conf_down,step,24,13,24,,,,0.445513,0.323346,1,,0.23339,,
+D2,llada,lbv2,mean_dconf,step,24,13,24,,,,0.358974,0.578478,0.407008,,0.126021,,
+D2,llada,lbv2,frac_ent_up,step,24,13,24,,,,0.527244,0.357972,1,,0.185494,,
+D2,llada,lbv2,frac_argmax_change,step,24,13,24,,,,0.423077,0.464338,0.493261,,0.402227,,
+D2,llada,lbv2,max_conf_drop,step,24,13,24,,,,0.512821,0.457599,0.730458,,-0.00937013,,
+D1,llada,ruler,knee_x,request (Call-0 layer mean),26,2,24,-0.003698,0.194515,0.708333,,,,,0.144719,0.0673209,0.210003
+D1,llada,ruler,knee_gain,request (Call-0 layer mean),26,2,24,0.153467,-0.0236672,0.479167,,,,,0.69955,0.589383,0.845667
+D1,llada,ruler,knee_y,request (Call-0 layer mean),26,2,24,-0.220031,-0.0547304,0.4375,,,,,0.155731,0.0870124,0.200615
+D1,llada,ruler,ess_sh_n,request (Call-0 layer mean),26,2,24,0.005547,-0.0044376,0.479167,,,,,2.3374e+12,0.0371525,3.71824e+13
+D1,llada,ruler,ess_r2_n,request (Call-0 layer mean),26,2,24,0.146071,0.3698,0.895833,,,,,0.025618,0.00841095,0.0598638
+D1,llada,ruler,ess_sh_umax_n,request (Call-0 layer mean),26,2,24,0.022188,0.0155316,0.5,,,,,8.68183e+15,3.66885,1.20366e+17
+D1,llada,ruler,k50_n,request (Call-0 layer mean),26,2,24,0.212635,0.44376,0.979167,,,,,0.0146089,0.00455386,0.0347615
+D1,llada,ruler,k80_n,request (Call-0 layer mean),26,2,24,0.179353,0.40678,0.9375,,,,,0.0686884,0.0176259,0.139319
+D1,llada,ruler,k90_n,request (Call-0 layer mean),26,2,24,0.14792,0.38829,0.916667,,,,,0.135208,0.0362179,0.242065
+D1,llada,ruler,k95_n,request (Call-0 layer mean),26,2,24,0.131279,0.3698,0.895833,,,,,0.21645,0.0649271,0.349216
+D1,llada,ruler,k90_umax_n,request (Call-0 layer mean),26,2,24,-0.070262,0.122034,0.625,,,,,0.290426,0.101912,0.40559
+D1,llada,ruler,k95_umax_n,request (Call-0 layer mean),26,2,24,-0.070262,0.122034,0.625,,,,,0.410902,0.183786,0.534048
+D1,llada,ruler,rmax@95,request (Call-0 layer mean),26,2,24,-0.022188,0.156056,0.666667,,,,,0.436138,0.198869,0.618505
+D1,llada,ruler,rmax@90,request (Call-0 layer mean),26,2,24,-0.136826,0.040678,0.541667,,,,,0.322266,0.131716,0.472867
+D1,llada,ruler,rmax@97,request (Call-0 layer mean),26,2,24,0.044376,0.231495,0.75,,,,,0.501186,0.243069,0.691734
+D1,llada,ruler,relw@95,request (Call-0 layer mean),26,2,24,0.131279,0.3698,0.895833,,,,,0.18894,0.0579445,0.316934
+D1,llada,ruler,relw@90,request (Call-0 layer mean),26,2,24,0.097997,0.33282,0.854167,,,,,0.135738,0.0396264,0.222405
+D1,llada,ruler,lamcap95_rel,request (Call-0 layer mean),26,2,24,0.079507,0.289923,0.8125,,,,,0.243697,0.0805759,0.405983
+D1,llada,ruler,lam95_rel,request (Call-0 layer mean),26,2,24,0.012943,0.214484,0.729167,,,,,0.333294,0.125323,0.510748
+D1,llada,ruler,xrel@0.1,request (Call-0 layer mean),26,2,24,-0.186749,-0.0162712,0.479167,,,,,0.22745,0.0682638,0.353432
+D1,llada,ruler,xrel@0.05,request (Call-0 layer mean),26,2,24,-0.186749,-0.0162712,0.479167,,,,,0.33906,0.135757,0.47653
+D1,llada,ruler,xabs@0.05,request (Call-0 layer mean),26,2,24,-0.20339,-0.0362404,0.458333,,,,,0.336652,0.134316,0.475268
+D1,llada,ruler,xabs@0.02,request (Call-0 layer mean),26,2,24,-0.170108,0.0007396,0.5,,,,,0.477682,0.25663,0.611833
+D1,llada,ruler,frac_units_local,request (Call-0 layer mean),26,2,24,0.346,0.4568,0.71875,,,,,0.000360577,0,0.00625
+D1,llada,ruler,prompt_tokens,request (Call-0 layer mean),26,2,24,0.00370117,-0.193201,0.291667,,,,,32367,30301,33826
+D2,llada,ruler,n_masked,step,26,70,43,,,,0.715116,0.739629,0.230769,0.639181,9.80769,,
+D2,llada,ruler,n_accept,step,26,70,43,,,,0.715282,0.664423,0.245192,0.0637427,5.79327,,
+D2,llada,ruler,forced,step,26,70,43,,,,0.555316,0.525687,1,0.94386,0.105769,,
+D2,llada,ruler,conf_mean,step,26,70,32,,,,0.442411,0.382931,0.616883,0.0163743,0.597927,,
+D2,llada,ruler,ent_mean,step,26,70,32,,,,0.555804,0.556679,0.532468,0.97076,1.78958,,
+D2,llada,ruler,conf_max_unacc,step,26,68,22,,,,0.729278,0.683673,0.244898,0.207002,0.417299,,
+D2,llada,ruler,margin_min_unacc,step,26,68,22,,,,0.571858,0.380927,1,0.537291,0.034441,,
+D2,llada,ruler,n_near10,step,26,70,43,,,,0.787375,0.762912,0.230769,0.849708,0.350962,,
+D2,llada,ruler,n_near20,step,26,70,43,,,,0.83206,0.802198,0.163462,0.907018,0.697115,,
+D2,llada,ruler,frac_above_half_tau,step,26,68,22,,,,0.674799,0.559199,0.285714,0.187215,0.63043,,
+D2,llada,ruler,n_persist,step,26,14,18,,,,0.819444,0.864195,0.0764331,0.953216,5.15924,,
+D2,llada,ruler,frac_conf_down,step,26,14,7,,,,0.326531,0.437408,1,0.954338,0.171736,,
+D2,llada,ruler,mean_dconf,step,26,14,7,,,,0.459184,0.4838,0.453608,0.0700152,0.199124,,
+D2,llada,ruler,frac_ent_up,step,26,14,7,,,,0.438776,0.473859,1,0.910198,0.189358,,
+D2,llada,ruler,frac_argmax_change,step,26,14,7,,,,0.484694,0.603829,0.402062,0.497717,0.405093,,
+D2,llada,ruler,max_conf_drop,step,26,14,7,,,,0.285714,0.478645,0.57732,0.946728,-0.0532401,,
+D1,sdar,ruler,knee_x,request (Call-0 layer mean),26,4,22,0.146778,0.29547,0.727273,,,,,0.201438,0.171368,0.255185
+D1,sdar,ruler,knee_gain,request (Call-0 layer mean),26,4,22,-0.2035,-0.28945,0.261364,,,,,0.62055,0.540241,0.666678
+D1,sdar,ruler,knee_y,request (Call-0 layer mean),26,4,22,0.228377,0.177838,0.704545,,,,,0.178012,0.159826,0.206328
+D1,sdar,ruler,ess_sh_n,request (Call-0 layer mean),26,4,22,0.0154242,0.132915,0.602273,,,,,0.10773,0.0563765,0.163797
+D1,sdar,ruler,ess_r2_n,request (Call-0 layer mean),26,4,22,0.00248777,0.153756,0.590909,,,,,0.0429655,0.0198926,0.074232
+D1,sdar,ruler,ess_sh_umax_n,request (Call-0 layer mean),26,4,22,0.105979,0.213961,0.681818,,,,,0.217999,0.152201,0.34505
+D1,sdar,ruler,k50_n,request (Call-0 layer mean),26,4,22,0.0542334,0.131526,0.636364,,,,,0.0222389,0.0113056,0.0399157
+D1,sdar,ruler,k80_n,request (Call-0 layer mean),26,4,22,0.0243801,0.117632,0.613636,,,,,0.094784,0.0557588,0.145407
+D1,sdar,ruler,k90_n,request (Call-0 layer mean),26,4,22,-0.0144291,0.0884558,0.579545,,,,,0.175249,0.115718,0.24918
+D1,sdar,ruler,k95_n,request (Call-0 layer mean),26,4,22,-0.0273655,0.0787303,0.568182,,,,,0.267458,0.19405,0.356377
+D1,sdar,ruler,k90_umax_n,request (Call-0 layer mean),26,4,22,0.238328,0.173207,0.75,,,,,0.307535,0.249828,0.41743
+D1,sdar,ruler,k95_umax_n,request (Call-0 layer mean),26,4,22,0.262211,0.174596,0.761364,,,,,0.425969,0.363269,0.536466
+D1,sdar,ruler,rmax@95,request (Call-0 layer mean),26,4,22,0.199519,0.196826,0.715909,,,,,0.64727,0.542974,0.758705
+D1,sdar,ruler,rmax@90,request (Call-0 layer mean),26,4,22,0.346795,0.238506,0.806818,,,,,0.489084,0.387687,0.603223
+D1,sdar,ruler,rmax@97,request (Call-0 layer mean),26,4,22,0.138818,0.214887,0.681818,,,,,0.735352,0.640656,0.827334
+D1,sdar,ruler,relw@95,request (Call-0 layer mean),26,4,22,0.013434,0.131989,0.602273,,,,,0.295575,0.182922,0.390769
+D1,sdar,ruler,relw@90,request (Call-0 layer mean),26,4,22,0.0393068,0.141251,0.625,,,,,0.202228,0.126551,0.283886
+D1,sdar,ruler,lamcap95_rel,request (Call-0 layer mean),26,4,22,0.0801062,0.226928,0.659091,,,,,0.414335,0.323068,0.523898
+D1,sdar,ruler,lam95_rel,request (Call-0 layer mean),26,4,22,0.0890622,0.207014,0.647727,,,,,0.481377,0.401549,0.609964
+D1,sdar,ruler,xrel@0.1,request (Call-0 layer mean),26,4,22,0.238328,0.272314,0.75,,,,,0.311584,0.257113,0.40232
+D1,sdar,ruler,xrel@0.05,request (Call-0 layer mean),26,4,22,0.273157,0.275556,0.761364,,,,,0.429406,0.369278,0.520852
+D1,sdar,ruler,xabs@0.05,request (Call-0 layer mean),26,4,22,0.273157,0.275556,0.761364,,,,,0.429216,0.368705,0.51998
+D1,sdar,ruler,xabs@0.02,request (Call-0 layer mean),26,4,22,0.29704,0.26583,0.772727,,,,,0.562813,0.502151,0.644978
+D1,sdar,ruler,frac_units_local,request (Call-0 layer mean),26,4,22,-0.0757167,0.101799,0.488636,,,,,0.000233707,0,0.000868056
+D1,sdar,ruler,prompt_tokens,request (Call-0 layer mean),26,4,22,0.254013,0.13282,0.630682,,,,,31922.1,29798,32472
+D2,sdar,ruler,n_masked,step,26,100,202,,,,0.514752,0.633902,0.289982,0.256254,14.9525,,
+D2,sdar,ruler,n_accept,step,26,100,202,,,,0.558094,0.517812,1,0.332319,1.76977,,
+D2,sdar,ruler,forced,step,26,100,202,,,,0.49297,0.514077,0.551845,0.656525,0.551845,,
+D2,sdar,ruler,conf_mean,step,26,100,202,,,,0.640347,0.601916,0.360281,0.276538,0.457538,,
+D2,sdar,ruler,ent_mean,step,26,100,202,,,,0.346485,0.439402,0.520211,0.775524,2.74677,,
+D2,sdar,ruler,conf_max_unacc,step,26,98,198,,,,0.609745,0.611447,0.253259,0.216362,0.663205,,
+D2,sdar,ruler,margin_min_unacc,step,26,98,198,,,,0.459802,0.502024,0.445065,0.374577,0.085012,,
+D2,sdar,ruler,n_near10,step,26,100,202,,,,0.627772,0.622583,0.323374,0.412103,0.659051,,
+D2,sdar,ruler,n_near20,step,26,100,202,,,,0.635644,0.632144,0.275923,0.384719,1.45167,,
+D2,sdar,ruler,frac_above_half_tau,step,26,98,198,,,,0.646155,0.650743,0.292365,0.273834,0.377243,,
+D2,sdar,ruler,n_persist,step,26,68,126,,,,0.499183,0.631672,0.343629,0.279919,13.8745,,
+D2,sdar,ruler,frac_conf_down,step,26,68,126,,,,0.368697,0.39368,0.723938,0.529412,0.309926,,
+D2,sdar,ruler,mean_dconf,step,26,68,126,,,,0.644725,0.620429,0.339768,0.461799,0.0996533,,
+D2,sdar,ruler,frac_ent_up,step,26,68,126,,,,0.388772,0.395313,0.675676,0.548343,0.269097,,
+D2,sdar,ruler,frac_argmax_change,step,26,68,126,,,,0.462885,0.470815,0.604247,0.720757,0.240873,,
+D2,sdar,ruler,max_conf_drop,step,26,68,126,,,,0.454715,0.493499,0.403475,0.637593,0.0341669,,

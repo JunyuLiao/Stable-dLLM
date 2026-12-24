@@ -1,0 +1,34 @@
+{
+ "branch": "multi-models",
+ "decision": "D-087",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "files": [
+  "summary.md",
+  "stage1_d1_hardware_plans.csv",
+  "stage1_d2_union_demand.csv",
+  "stage1_d3_l2_and_excess_topp.csv",
+  "stage1_lamcap_audit.csv",
+  "stage1_verdict.json",
+  "receipt.json",
+  "privacy_scan.json",
+  "gpu_release_verification.json"
+ ],
+ "gate": "2G",
+ "git_commit": "1610f1e0f91c6b8935700b2cde71c64d8dd2eb51",
+ "gpu_release_verified": true,
+ "lease_hours": 1.0076,
+ "privacy_findings": 0,
+ "stage1_survivors": [],
+ "status": "complete: exploratory exposed-dev final study (no confirmation claim)",
+ "utc": "2026-12-21T01:42:21.232874+00:00"
+}

@@ -1,218 +1,255 @@
-# `R1-Geo + fast_lse`: Training-Free Block-Sparse Attention for Adaptive Block-Diffusion LLMs
+# Stable-dLLM (`dlm`)
 
-This repository implements **`R1-Geo + fast_lse`** (`geo:2:disc=fast`), a unified, training-free, zero-calibration block-sparse attention algorithm and Hopper (SM90) Triton/FlashAttention-4 kernel stack for modern block-diffusion LLMs under **unchanged native adaptive denoising**:
+Inference, evaluation, and training-free block-sparse attention codebase for diffusion LLMs (dLLMs), implementing **Stable-dLLM** for adaptive block-diffusion models on NVIDIA Hopper (SM90) GPUs.
 
-- **`DiffusionGemma-26B-A4B`** — hybrid 5/30 global-attention MoE (`D = 512`, `16Q / 2KV` GQA 8:1, 256-token canvas),
-- **`LLaDA2.2-mini`** — all-global 20/20 MoE (`D = 128`, `16Q / 4KV` GQA 4:1, 32-token block),
-- **`SDAR-8B-Chat-b32`** — all-global 36/36 dense `Qwen3-8B` (`D = 128`, `32Q / 8KV` GQA 4:1, 32-token block).
+This repository has two main parts:
 
-All native model proposal, acceptance, remasking/editing, stopping, and temperature schedules are preserved untouched. Sparsity operates only on committed immutable prefix `KV64` tiles during denoising, with periodic cross-step map reuse (`r = 4`, inherited from the V31 cross-step-reuse baseline) and **zero offline threshold calibration**, **zero retention floor**, **zero `cummin` scan**, and **zero query-row subsampling**.
+1. **`src/dllm` (`dllm-inference`)** — a model-independent inference and evaluation package with model adapters, attention backends, and official RULER evaluation CLIs.
+2. **`experiments/`** — the **Stable-dLLM** Triton/FlashAttention-4 block-sparse attention kernel stack, evaluation runners, SOTA comparison harnesses, and unit tests for `SDAR-8B-Chat-b32`, `LLaDA2.2-mini`, and `DiffusionGemma-26B-A4B`.
 
----
-
-## 1. Method Overview & Key Formulas
-
-### 1.1 Why Adaptive Block-dLLMs Break Naive Sparsity
-
-During block-diffusion decoding, an active canvas of $Q$ tokens performs $N/C \approx 3.4\text{–}15$ iterative denoising passes against an immutable committed KV prefix of length $L$, partitioned into $J = \lceil L / 64 \rceil$ physical `KV64` tiles with mandatory active-canvas interval $M = [m_0, J)$ and optional prefix tiles $\{0, \dots, m_0 - 1\}$.
-
-For a live query row $i$ in scheduling unit $u = (h, b)$ ($Q_B = \lceil Q / 128 \rceil$ `Q128` blocks per head) with omitted optional tiles $D_u$ carrying exact omitted attention mass $R_{i, k} = \sum_{j \in D_u} p_{i, j}$, the sparse attention output perturbation satisfies the exact identity:
-
-$$
-\hat{o}_i - o_i = \frac{R_{i, k}}{1 - R_{i, k}}\,\bigl(o_i - \mu_{i, D_u}\bigr), \qquad \|\hat{o}_i - o_i\|_2 \le 2 V_{\max}\,\frac{R_{i, k}}{1 - R_{i, k}},
-$$
-
-where $\mu_{i, D_u}$ is the exact attention-weighted mean value over the dropped tiles. Because $\frac{R}{1 - R}$ diverges superlinearly as $R \to 1$:
-
-1. **Uniform per-head budgets (`Exact Mass @ B`)** waste tiles on sharp/local heads ($R_{u, 1} \approx 0.02$) while starving multi-needle/multi-hop heads ($R_u \to 0.85$), inflating adaptive denoising steps $N/C$ or collapsing accuracy.
-2. **Marginal-mass competition** (multiplying by tile mass $p$) lets $p$'s $\sim 500\times$ dynamic range overwhelm $R$'s $\sim 5\times$ range, spiking worst-head residual $R_{\max}$.
-3. **Unbounded cross-head dynamic budgets** induce $3.5\text{–}3.8\times$ Hopper FA4 CTA wave-skew slowdowns, while **exact BF16 full-KV discovery** costs $1.0\text{–}1.4\times$ dense split-KV FA4 and erases held-step gains.
-
-### 1.2 The Three Components of `R1-Geo + fast_lse`
-
-At each refresh call ($t = 0$ every $r = 4$ denoising calls within a canvas), every global layer executes three hardware-aligned stages and reuses the packed sparse index lists across held calls ($t \in \{1, 2, 3\}$):
-
-#### (1) Single-Launch All-Row Native-FP8 `fast_lse` Discovery
-
-When a canvas commits, its newly immutable prefix keys are quantized once per canvas into per-channel-scaled FP8 `e4m3fn` keys (`FP8Keys`). At refresh, a single Triton kernel folds the per-channel scales into all $G \cdot R$ query rows sharing a KV head, quantizes $Q$ per row to FP8, streams optional `KV64` tiles through SM90 FP8×FP8 WGMMA (`cp.async`-pipelined via stride specialization while keeping sequence lengths `do_not_specialize` for zero unseen-length recompiles), computes mandatory tiles $M$ in exact BF16 in the same launch, and reduces per-tile log-masses with inline PTX `lg2.approx.ftz.f32`:
-
-$$
-\ell_{u, j, i} = \operatorname{LSE}_{\tau \in T_j}\!\bigl(s \, q_{h, i}^\top k_{g(h), \tau}\bigr) \approx \ln 2 \cdot \Bigl(m_{i, j} + \operatorname{lg2.approx}\!\sum_{\tau \in T_j} 2^{\,s\,\hat{q}_{h, i}^\top \hat{k}_{g(h), \tau} / \ln 2 - m_{i, j}}\Bigr).
-$$
-
-This eliminates Triton's slow `__nv_log2f` libdevice routine, achieving **$0.0$ max absolute error** against the frozen FP8 `lse` reference across 485 real trajectory events (`130/130` identical output hashes on `LLaDA 4K-97`) and **$1.65\text{–}2.63\times$ discovery speedup** over exact BF16 GQA discovery.
-
-#### (2) Parameter-Free $\chi^2$-Normalized Minimax Residual Allocation (`R1-Geo`)
-
-Normalize each live row $i \in I_u$ to tile probabilities $p_{u, j, i}$ with exact logical BOS token `0` subtracted from Tile `0` and accounted into mandatory mass (`bos_subtract`), leaving total optional prefix mass $R_{i, 0} = 1 - P_i^{\text{mand}}$. Sort optional tiles within unit $u$ descending by worst-row tile mass $s_{u, j} = \max_{i \in I_u} p_{u, j, i}$ up to the hardware wave cap $\text{cap} = \min(m_0, \max(3, 2B))$, yielding order $\pi_u(0), \dots, \pi_u(\text{cap} - 1)$ and remaining row residual before rank $r$:
-
-$$
-R_{i, r} = R_{i, 0} - \sum_{m=0}^{r-1} p_{u, \pi_u(m), i}.
-$$
-
-Assign each candidate `(unit, rank)` pair the parameter-free **`R1-Geo`** priority:
-
-$$
-S_{\text{geo}}(u, r) = \max_{i \in I_u \text{ live}} \frac{R_{i, r}}{\sqrt{\max(R_{i, 0},\, 10^{-6})}},
-$$
-
-and commit the global top $K = U_{\text{req}} \cdot B$ `(u, r)` pairs per request-layer (**zero floor**, deterministic tie-breaking by lower rank then lower unit).
-
-- **Exact prefix closure (zero `cummin`):** For every fixed row $i$, $R_{i, r}$ is non-increasing in $r$ while $\sqrt{R_{i, 0}}$ is constant in $r$; taking the pointwise maximum over $i$ preserves monotonicity, so any global threshold selects a contiguous prefix $\{0, \dots, k_u - 1\}$ in every unit without an associative `cummin` scan.
-- **Exact $\chi^2$ / geometric-mean equilibrium:** At global threshold $\lambda^*$, every uncapped unit satisfies
-
-$$
-R_{i, k_u} \le \lambda^* \sqrt{R_{i, 0}} \quad \Longleftrightarrow \quad \sqrt{R_{i, k_u} \cdot \frac{R_{i, k_u}}{R_{i, 0}}} \le \lambda^*,
-$$
-
-balancing absolute output residual $R_{i, k_u}$ and relative prefix erasure $R_{i, k_u}/R_{i, 0}$. Sharp high-BOS heads ($R_{i, 0} > (\lambda^*)^2$) keep their critical needle tile without a flat floor, 1-tile needle heads stop immediately once covered, truly local heads ($R_{i, 0} \to 0$) receive $0$ tiles smoothly, and multi-hop heads retain minimax $R_{\max}$ protection.
-
-#### (3) Round-Robin Folded Sparse FA4 Consumer + Zero-Copy BOS-0 Fold
-
-At refresh, `FoldLists.pack(keep)` deals each unit's kept tiles round-robin across `splits` FA4 batch copies in one Triton launch to balance Hopper SM utilization at small $Q = 32$. On every denoising step, SM90 sparse FlashAttention-4 runs with `return_lse=True`, and single-launch `fused_split_merge` merges partitions by exact online softmax while reading $(k_{g(h), 0}, v_{g(h), 0})$ directly from the existing KV cache to fold exact current-query BOS-0 whenever Tile `0` is omitted ($0 \notin K_u$).
+Every model's native adaptive denoising loop — proposal, acceptance, remasking/editing, stopping criterion, and temperature schedule — is preserved untouched.
 
 ---
 
-## 2. Verified Exposed-Dev Results (1× NVIDIA H100 80 GB)
+## 1. Stable-dLLM Method Overview
 
-All numbers below are from the verified exposed-dev studies (`results/gate1_13_principled_alloc_fast_lse_20261208/final_report/attempt001/` and `results/gate1_14_model3_sdar_onboard_20261209/final_report/attempt002/`) with **0 timed CUDA-graph captures or Triton compiles** and unchanged native adaptive stopping. One frozen arm (`geo:2:disc=fast`) runs across all three models with zero per-model retuning.
+Block-diffusion models run multiple iterative denoising calls over an active block of $b$ tokens against a committed immutable KV prefix divided into physical `KV64` tiles. **Stable-dLLM** applies sparsity only to optional committed prefix tiles (keeping active-block tiles and logical BOS token `0` exact) through four components:
 
-### 2.1 Accuracy & Adaptive-Stopping Stability (`R1-Geo + fast_lse` vs. Controls)
+1. **Per-block FP8 key discovery (`fast_lse`):** Committed prefix keys are quantized once per block into per-channel-scaled FP8 `e4m3fn` (`FP8Keys` / fused `kv_store`). On refresh steps, a single Triton WGMMA kernel scores all optional `KV64` prefix tiles in FP8 with fast `lg2.approx.ftz.f32` log-sum-exp reduction and exact BF16 on mandatory active-block tiles, costing no accuracy relative to exact BF16 keys.
+2. **Normalized cross-head budget allocation (`select_principled_fast`):** Logical BOS-0 is subtracted from Tile `0` before ranking. Optional tiles within each head/Q-block unit $u$ are sorted by worst-row attention mass up to a per-head cap of $2B$ (where $B$ is the mean optional tile budget per unit), and the shared layer budget is allocated by normalized remaining mass $\max_i (R_{i,r} / \sqrt{\max(R_{i,0}, 10^{-6})})$ via bitwise-exact radix/search commit. The $2B$ cap limits Hopper SM load skew and lowers mean head error relative to uncapped allocation.
+3. **Sparse FlashAttention-4 consumer with zero-copy BOS-0 fold:**
+   - **SDAR & LLaDA (contiguous KV):** `FoldedSparse` deals each unit's kept tiles round-robin across split-KV FA4 batch copies and folds exact current-query BOS-0 during the single-launch LSE merge whenever Tile `0` is skipped.
+   - **DiffusionGemma (vLLM paged KV):** `ResidentPagedFA4` packs queries, runs one zero-allocation paged FA4 launch across both KV groups on the 5 GLOBAL layers, and folds BOS-0 directly into vLLM's output buffer.
+4. **Inter-block transition and periodic refresh (`r = 4`):**
+   - **Memory-bound small blocks (`a4b:c2:r4`, SDAR & LLaDA, `b = 32`, `G·b = 128`):** Starting at block 2, fuse the previous block's commit pass with the next block's Step 0 (`FusedCommitStep0Attn` / `NativeFused` + single-launch `kv_store`), defer tile selection to Step 1 (after the Step-0 unmasking burst), and refresh every 4 steps.
+   - **Compute-bound large blocks (`a2:carry:r4`, DiffusionGemma, `b = 256`, `G·b = 2048`):** Carry the previous block's tile map into Step 0 and refresh starting at Step 1 every 4 steps.
 
-| Model | Exposed-Dev Cell (`n`) | Dense / All-Kept | `EM@B` / `Sub-EM@B` | `EM@2B` | **`R1-Geo + fast_lse`** | Global Skip | `N/C` |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`LLaDA2.2-mini`** | RULER 32K-90 (`26`) | `90.26` | — | — | **`89.49`** | `89.9%` | `3.94` |
-| **`LLaDA2.2-mini`** | RULER 32K-95 (`26`) | `90.26` | `89.10` (`Sub-EM@B_lat`) | `90.26` | **`89.10`** | `94.9%` | `3.82` |
-| **`LLaDA2.2-mini`** | HumanEval-50 (`164`) | `85.98 / 84.15` | `75.00` (`Sub-EM@B`) | `81.10` | **`81.71`** | `45.7%` | `3.45` |
-| **`LLaDA2.2-mini`** | RULER 4K-97 stress (`130`) | `81.63` | `50.38` (`Sub-EM@B`) | `72.47` | **`71.79`** | `96.7%` | `4.77` |
-| **`SDAR-8B-Chat-b32`** | RULER 32K-90 (`26`) | `60.96` | `62.37` / `61.15` | `60.64` | **`62.76`** | `89.9%` | `10.49` |
-| **`SDAR-8B-Chat-b32`** | RULER 32K-95 (`26`) | `60.96` | `59.68` / `61.92` | `60.26` | **`61.67`** | `94.9%` | `10.70` |
-| **`SDAR-8B-Chat-b32`** | RULER 4K-97 stress (`130`) | `86.99` | `25.08` / `26.23` | `66.36` | **`41.51`** | `96.5%` | `11.52` |
-| **`SDAR-8B-Chat-b32`** | HumanEval-50 (`164`) | `73.78 / 71.95` | `56.10` / `54.88` | `70.12` | **`60.98`** | `43.6%` | `8.86` |
-| **`DiffusionGemma-26B`** | HumanEval-50 (`164`) | `94.51` | — | `94.51` | **`95.73`** | `47.0%` | `8.34` |
-| **`DiffusionGemma-26B`** | GW-45K `B=64` stress (`15`) | `53.05` | `13.13` / `39.74` (`B_lat`) | `48.11` | **`43.02`** | `92.3%` | `10.17` |
-
-### 2.2 Clean CUDA-Graphed Attention-Module & Full-Model Batched E2E Speedups (`95%` Skip)
-
-All decode steps are timed inside full-model CUDA graphs (`SplitDenseFused` split-KV FA4 baseline, real weights, measured native `f` and `N/C`, including amortized FP8 key commits):
-
-| Model & Serving Config | Dense Attn Share | Attention Speedup vs. Dense | Full-Model E2E Speedup vs. Dense | E2E Latency Ratio vs. `EM@2B` `[95% CI]` |
-| :--- | :---: | :---: | :---: | :---: |
-| **`SDAR-8B-Chat-b32`** `4×32K` (native 32K) | `43.4%` | **`1.95×`** | **`1.281×`** (`12.29 vs 15.75 ms`) | **`0.933`** `[0.926, 0.945]` |
-| **`SDAR-8B-Chat-b32`** `8×32K` (native 32K) | `57.1%` | **`2.36×`** | **`1.444×`** (`16.83 vs 24.31 ms`) | **`0.854`** `[0.836, 0.871]` |
-| **`SDAR-8B-Chat-b32`** `4×64K` (scaling probe) | `59.8%` | **`2.32×`** | **`1.510×`** (`14.54 vs 21.96 ms`) | **`0.832`** `[0.814, 0.842]` |
-| **`LLaDA2.2-mini`** `8×64K` (20L MoE) | `~34%` | **`1.91×`** (`32K B=8`) | **`1.225×`** | **`0.903`** `[0.898, 0.907]` |
-| **`LLaDA2.2-mini`** `4×128K` (20L MoE) | `~42%` | **`2.11×`** (`128K B=8`) | **`1.291×`** | **`0.893`** `[0.888, 0.904]` |
-| **`DiffusionGemma-26B`** `45K B=64` / `128K` (own-mask attn) | hybrid 5/30 | **`2.24×` / `3.52×`** | *(vLLM resident consumer pending)* | `0.855` / `0.828` (attn) |
-
-**Scope & Honest Disclosures:**
-- Results above are on exposed development cohorts; held-out confirmation splits remain separate.
-- On `DiffusionGemma` `GW-45K B=256` (`cap = 512 / 704`, where sparse attention is `1.08×` slower than dense), zero-floor cross-head allocation exhibits `5/15` runaways (`33.07%`); DiffusionGemma's physical speedup regime is `B ≤ 128` at `45K` and `128K`.
-- On `LLaDA2.2-mini` (MoE weight-bound) and `SDAR-8B` at `32K` (`43–57%` attention share), whole-step E2E speedups follow the Amdahl roofline of non-attention projections/FFNs.
-- For `SDAR-8B-Chat-b32` under `transformers >= 5.12`, see [`experiments/gate1_14_sdar_runtime.py`](experiments/gate1_14_sdar_runtime.py) for the post-load `RotaryEmbedding.inv_freq` restoration fix (Transformers 5.12 otherwise materializes the non-persistent RoPE buffer as zeros).
+Earlier research lines preserved in this repository include value-direction-aware routing (`experiments/value_direction_hopper/`) and prior cross-step reuse harnesses (`experiments/numerical_qk_reuse/`).
 
 ---
 
-## 3. Codebase Map
+## 2. Verified Results Snapshot (1× NVIDIA H100 80 GB)
 
-| Path | Role |
+Results below are from the latest completed studies ([Gate 3](results/gate3_final_e2e_serving_20261212/final_report/attempt001/summary.md), [Gate 2S-1](results/gate2s1_paper_sota_e2e_20261215/final_report/attempt001/summary.md), [Gate 2S-4](results/gate2s4_dg_lbv2_complete_20261217/final_report/attempt001/summary.md), [Gate 2J](results/gate2j_fusion_opt_confirm_20261222/final_report/attempt001/summary.md), and [Gate 2K](results/gate2k_paper_hardening_20261223/final_report/attempt001/summary.md)), timed at a locked 1755 MHz SM clock with 0 timed CUDA-graph captures or Triton compiles. Differences are in points with paired 95% bootstrap intervals.
+
+### 2.1 Accuracy (Stable-dLLM vs. Dense and `fix@95`)
+
+| Model | Benchmark (`n`) | Skip | Dense | `fix@95` / `fix` | **Stable-dLLM** (`a4b:c2:r4` / `a2:carry:r4`) | Stable-dLLM − Dense `[95% CI]` |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **`SDAR-8B-Chat-b32`** | LongBench v1 unseen (`150`) | `95%` | `37.01` | `32.37` | `32.26` | `-4.75 [-8.21, -1.45]`* |
+| **`SDAR-8B-Chat-b32`** | LongBench v1 code (`65`, Gate 2K) | `85%` | `ref` | — | `81.5%` tiles skipped | `-1.2 [-7.5, +4.7]` |
+| **`SDAR-8B-Chat-b32`** | HumanEval (`164`) | `35%` | `71.34` | `71.34` | `72.56` | `+1.22 [-4.27, +6.71]` |
+| **`LLaDA2.2-mini`** | LongBench v1 unseen (`150`) | `95%` | `22.23` | `26.88` | `26.29` | `+4.06 [+1.46, +7.05]` |
+| **`LLaDA2.2-mini`** | LongBench-v2 stratified (`100`) | `95%` | `34.00` | `35.00` | `36.00` | `+2.00 [-2.00, +6.00]` |
+| **`LLaDA2.2-mini`** | HumanEval (`164`) | `50%` | `81.71` | `81.71` | `78.66` | `-3.05 [-7.93, +1.83]` |
+| **`DiffusionGemma-26B`** | LongBench v1 unseen (`80`) | `95%` | `39.45` | `39.25` | `39.32` | `-0.13 [-3.07, +3.04]` |
+| **`DiffusionGemma-26B`** | HumanEval (`164`) | `50%` | `94.51` | `95.73` | `94.51` | `0.00 [-4.27, +4.27]` |
+
+*\*On SDAR LongBench v1 at 95% skip, the drop comes from code tasks (`-10.98 [-18.94, -3.46]`) under both `fix@95` and Stable-dLLM; lowering the skip target to 85% largely recovers code accuracy (`-1.2 [-7.5, +4.7]`, Gate 2K).*
+
+### 2.2 Full-Model Decode Speedup (Locked-Clock 1755 MHz, 95% Skip)
+
+Measured pass times composed over LongBench v1 summarization step counts (Gate 2J); Gate 2K confirmed that live multi-block decode wall-clock time matches composed step timing within `0.98–1.06×` across 16K and 32K contexts once mid-decode token snapshots are used.
+
+| Model & Geometry | Stable-dLLM vs. Best Dense (equal steps) | Stable-dLLM vs. `fix@95` (equal steps) | Stable-dLLM vs. `dense_std` (own steps) |
+| :--- | :---: | :---: | :---: |
+| **`SDAR-8B-Chat-b32`** `1×32K` / `4×32K` / `8×32K` | `1.15×` / `1.36×` / `1.46×` | `1.07×` / `1.05×` / `1.04×` | `1.23×` / `1.46×` / `1.59×` |
+| **`SDAR-8B-Chat-b32`** `4×64K` | `1.55×` | `1.05×` | `1.65×` |
+| **`LLaDA2.2-mini`** `4×32K` / `8×32K` | `1.15×` / `1.21×` | `1.03×` / `1.03×` | `1.23×` / `1.29×` |
+| **`LLaDA2.2-mini`** `8×64K` / `4×128K` | `1.34×` / `1.36×` | `1.03×` / `1.03×` | `1.43×` / `1.46×` |
+
+- **Fused `[Commit || Step 0]` pass:** `1.5–1.8×` faster than separate Commit + Step 0 on SDAR and LLaDA (`G·b = 128`), occurring once per block (`2–9%` net decode gain over `fix@95`).
+- **DiffusionGemma-26B-A4B:** 5 GLOBAL attention layers achieve `3–5.7×` step speedup at 71K–122K contexts; on live `GW-90K` (`30` matched questions), whole-request decode reaches `1.48× [1.37, 1.59]` over dense (`1.15×` from cheaper steps, `1.34×` from fewer steps; speed-only panel).
+- **SOTA comparisons (Gates 2S-1 to 2S-4):** Full matched-backend and official-kernel comparisons against SparseD, Step-dLLM, MAGE, RISA, FlashBlock, and BLASST are archived under `results/gate2s*/final_report/`.
+
+---
+
+## 3. Repository Layout
+
+| Path | Description |
 | :--- | :--- |
-| [`experiments/gate1_13_kernels.py`](experiments/gate1_13_kernels.py) | **Core production kernels:** zero-`cummin` `select_principled` (`form="r1_geo_row"`) and single-launch FP8 `llada_fp8_fast_lse_discovery` / `dg_fp8_fast_lse_discovery` (`lg2.approx.ftz.f32`). |
-| [`experiments/gate1_11_kernels.py`](experiments/gate1_11_kernels.py) | Reference single-launch all-row FP8 WGMMA discovery & scratch buffers (imported read-only by Gate 1.13). |
-| [`experiments/gate1_10_kernels.py`](experiments/gate1_10_kernels.py) | Committed `FP8Keys` cache, `FloorWorkspace`, and `_floor_commit` / capture-safe `_floor_commit_torch`. |
-| [`experiments/gate1_8_kernels.py`](experiments/gate1_8_kernels.py) | `FoldLists`, `FoldedSparse` (round-robin sparse FA4 + zero-copy BOS-0 merge), `SplitDenseFused`, and exact BF16 GQA discovery baseline. |
-| [`experiments/gate1_13_policy.py`](experiments/gate1_13_policy.py) | Unified arm grammar (`geo:2:disc=fast`) and `Policy113` / `Policy113DG` layer policies. |
-| [`experiments/gate1_13_batched_e2e.py`](experiments/gate1_13_batched_e2e.py) | Standalone 20-layer CUDA-graphed batched `LLaDA2.2-mini` decode benchmark + HF parity check. |
-| [`experiments/gate1_14_sdar_e2e.py`](experiments/gate1_14_sdar_e2e.py) | Standalone 36-layer CUDA-graphed batched `SDAR-8B-Chat-b32` decode benchmark + HF parity check. |
-| [`experiments/gate1_14_sdar_runtime.py`](experiments/gate1_14_sdar_runtime.py) | Native `SDAR-8B-Chat-b32` block-diffusion engine (`block_length=32`, `low_confidence_dynamic`, Transformers 5.12 RoPE fix). |
-| [`experiments/gate1_13_llada_runner.py`](experiments/gate1_13_llada_runner.py), [`experiments/gate1_13_dg_runner.py`](experiments/gate1_13_dg_runner.py), [`experiments/gate1_14_sdar_runner.py`](experiments/gate1_14_sdar_runner.py) | Per-model accuracy & clean-timing runners (`LLaDA2.2-mini`, `DiffusionGemma-26B-A4B`, `SDAR-8B-Chat-b32`). |
-| [`tests/test_gate1_13_kernels.py`](tests/test_gate1_13_kernels.py), [`tests/test_gate1_13_policy.py`](tests/test_gate1_13_policy.py), [`tests/test_gate1_14_sdar_kernels.py`](tests/test_gate1_14_sdar_kernels.py), [`tests/test_gate1_14_runtime.py`](tests/test_gate1_14_runtime.py) | CPU (`TRITON_INTERPRET` / FP64 reference) and H100 CUDA parity, zero-recompile, and 1-graph capture unit tests. |
-| [`patches/vllm_0.30.0_fa4_sm90_paged_block_sparse_tma.patch`](patches/vllm_0.30.0_fa4_sm90_paged_block_sparse_tma.patch) | SM90 paged block-sparse TMA fix for vLLM FlashAttention-4 (DiffusionGemma). |
-| [`results/gate1_13_principled_alloc_fast_lse_20261208/stage1_kernels/attempt001/fast_lse_adoption.json`](results/gate1_13_principled_alloc_fast_lse_20261208/stage1_kernels/attempt001/fast_lse_adoption.json) | Frozen Hopper `fast_lse` launch table & adoption receipt (`split=0`, `lg2.approx.ftz.f32`). |
-| [`results/gate1_13_principled_alloc_fast_lse_20261208/final_report/attempt001/summary.md`](results/gate1_13_principled_alloc_fast_lse_20261208/final_report/attempt001/summary.md) & [`results/gate1_14_model3_sdar_onboard_20261209/final_report/attempt002/summary.md`](results/gate1_14_model3_sdar_onboard_20261209/final_report/attempt002/summary.md) | Complete sanitized receipts, CSVs, paired bootstrap CIs, and hygiene reports. |
-
-Earlier research lines preserved in this repository:
-- **General `dllm` framework:** [`src/dllm/`](src/dllm/) (adapters, attention bindings, official RULER scorer).
-- **Prior `Gaussian32` / `C_gate` value-direction routing:** [`experiments/value_direction_hopper/`](experiments/value_direction_hopper/).
-- **Inherited cross-step reuse / V31 harnesses:** [`experiments/numerical_qk_reuse/`](experiments/numerical_qk_reuse/).
+| [`src/dllm/`](src/dllm/) | Installable `dllm` Python package: model registry/adapters (`diffusion_gemma`, `llada21`, `fast_dllm_v1`, `fast_dllm_v2`), dense/BLASST attention backends, and `dllm-prepare-ruler` / `dllm-eval-ruler` CLIs. |
+| [`experiments/gate3_kernels.py`](experiments/gate3_kernels.py) | Production `fast_lse` FP8 discovery wrapper and bitwise-exact `select_principled_fast` radix/search allocator. |
+| [`experiments/gate3_dg_consumer.py`](experiments/gate3_dg_consumer.py) | Zero-copy resident paged FA4 consumer (`ResidentPagedFA4`) for DiffusionGemma GLOBAL layers in vLLM. |
+| [`experiments/gate1_8_kernels.py`](experiments/gate1_8_kernels.py), [`experiments/gate1_10_kernels.py`](experiments/gate1_10_kernels.py), [`experiments/gate1_13_kernels.py`](experiments/gate1_13_kernels.py) | Core Triton/FA4 primitives: `FoldedSparse`, `SplitDenseFused`, `FP8Keys`, `FloorWorkspace`, and `select_principled`. |
+| [`experiments/gate2h_kernels.py`](experiments/gate2h_kernels.py), [`experiments/gate2j_kernels.py`](experiments/gate2j_kernels.py) | Inter-block fusion kernels (`FusedCommitStep0Attn`, `NativeFused`, `NativeDense`, fused `kv_store`). |
+| [`experiments/gate2i_policy.py`](experiments/gate2i_policy.py), [`experiments/gate2j_policy.py`](experiments/gate2j_policy.py) | Locked schedule and arm grammar (`fix@95`, `a4b:c2:r4`, `a2:carry:r4`, and skip-level overrides). |
+| [`experiments/gate2j_runner.py`](experiments/gate2j_runner.py), [`experiments/gate2j_dg_runner.py`](experiments/gate2j_dg_runner.py), [`experiments/gate2j_e2e.py`](experiments/gate2j_e2e.py) | Unseen accuracy runners and CUDA-graphed kernel parity / ablation benchmarks. |
+| [`experiments/gate2k_live.py`](experiments/gate2k_live.py), [`experiments/gate2k_roofline.py`](experiments/gate2k_roofline.py), [`experiments/gate2k_closed.py`](experiments/gate2k_closed.py) | Live multi-block decode timing (16K/32K), `G·b` fusion roofline sweep, and Gate 2K ablations (FP8 keys, Ada-KV ranking, cap sensitivity, SDAR code skip sweep). |
+| [`experiments/gate2s1_runner.py`](experiments/gate2s1_runner.py) – [`experiments/gate2s4_dg_runner.py`](experiments/gate2s4_dg_runner.py) | Paper-best SOTA comparison runners on RULER, LongBench-v2, and HumanEval. |
+| [`patches/vllm_0.30.0_fa4_sm90_paged_block_sparse_tma.patch`](patches/vllm_0.30.0_fa4_sm90_paged_block_sparse_tma.patch) | SM90 TMA page-table translation fix for vLLM 0.30.0 paged block-sparse FlashAttention-4 (required for DiffusionGemma). |
+| [`tests/`](tests/) | CPU reference/guard unit tests and H100 CUDA parity, zero-recompile, and single-graph capture tests. |
+| [`results/`](results/) | Sanitized public final reports, CSVs, adoption receipts, and frozen protocols for all verified gates. |
+| `fast_dllm_v1/`, `fast_dllm_v2/`, `fast_ddrive/`, `fast_dvlm/`, `benchmarks/`, `scripts/` | Companion model implementations, benchmark utilities, and standalone diagnostic scripts. |
 
 ---
 
-## 4. Reproduction Quickstart
+## 4. Installation & Prerequisites
 
-### 4.1 Environment & Hardware Prerequisites
-
-- **GPU:** 1× NVIDIA H100 80 GB (SM90 Hopper; required for native FP8 `e4m3fn` WGMMA and FlashAttention-4 CuTe SM90).
-- **Software:** Python 3.12, PyTorch with CUDA 12.8+/13.0, Triton 3.x, `transformers`, `safetensors`, and vLLM with SM90 FlashAttention-4 (`FA4_LOCAL_FIX=1`, `FIX_51994=1`, plus [`patches/vllm_0.30.0_fa4_sm90_paged_block_sparse_tma.patch`](patches/vllm_0.30.0_fa4_sm90_paged_block_sparse_tma.patch) for DiffusionGemma paged sparse attention).
-- **Models (download locally via HuggingFace Hub; weights and raw benchmark prompts stay private and untracked):**
-  - `inclusionAI/LLaDA2.2-mini`
+- **Hardware:** 1× NVIDIA H100 80 GB (SM90 Hopper; required for native FP8 `e4m3fn` WGMMA and FlashAttention-4 SM90).
+- **Software:**
+  - Python `>= 3.10` (`3.12` tested), PyTorch `>= 2.4` with CUDA `12.8+`, Triton `3.x`, `transformers`, `safetensors`.
+  - For **DiffusionGemma-26B-A4B**, vLLM with SM90 FlashAttention-4, `FA4_LOCAL_FIX=1`, `FIX_51994=1`, and [`patches/vllm_0.30.0_fa4_sm90_paged_block_sparse_tma.patch`](patches/vllm_0.30.0_fa4_sm90_paged_block_sparse_tma.patch) applied (see [`patches/README.md`](patches/README.md)).
+  - For **SDAR-8B-Chat-b32** on `transformers >= 5.12`, see [`experiments/gate1_14_sdar_runtime.py`](experiments/gate1_14_sdar_runtime.py) for the post-load `RotaryEmbedding.inv_freq` restoration fix.
+- **Model Checkpoints (stored locally; never tracked in Git):**
   - `JetLM/SDAR-8B-Chat-b32`
-  - `DiffusionGemma-26B-A4B`
+  - `inclusionAI/LLaDA2.2-mini`
+  - `google/diffusiongemma-26B-A4B-it`
 
-Install the local package in editable mode:
-
-```bash
-pip install -e .
-```
-
-### 4.2 Verify Kernels & Policies (Unit Tests)
-
-Run CPU reference and policy tests (no GPU required for pure-PyTorch reference checks):
+Install the core package and evaluation/test extras in editable mode:
 
 ```bash
-pytest tests/test_gate1_13_policy.py tests/test_gate1_14_report.py
+pip install -e ".[eval,test]"
 ```
-
-Run the full H100 CUDA kernel parity, zero-recompile, and single-CUDA-graph capture test suite:
-
-```bash
-pytest tests/test_gate1_13_kernels.py tests/test_gate1_14_sdar_kernels.py tests/test_gate1_14_runtime.py
-```
-
-### 4.3 Standalone Operator Microbenchmark (`SDAR` `32Q/8KV` & `LLaDA`/`DG`)
-
-```bash
-# SDAR-8B-Chat-b32 geometry (32Q/8KV, R=32, D=128): fast_lse vs exact BF16 + R1-Geo selector
-python experiments/gate1_14_kernel_bench.py /tmp/sdar_kernel_bench_out
-
-# LLaDA2.2-mini & DiffusionGemma-26B-A4B fast_lse + allocator microbench
-python experiments/gate1_13_stage1_bench.py /tmp/g13_stage1_out
-```
-
-### 4.4 Standalone CUDA-Graphed Batched E2E Serving Benchmarks
-
-```bash
-# 20-layer CUDA-graphed batched LLaDA2.2-mini decode step + HF logit parity
-python experiments/gate1_13_batched_e2e.py /tmp/llada_e2e_out \
-  --arm geo:2:disc=fast --skip 0.95
-
-# 36-layer CUDA-graphed batched SDAR-8B-Chat-b32 decode step + HF logit parity
-python experiments/gate1_14_sdar_e2e.py /tmp/sdar_e2e_out \
-  --stage3 results/gate1_14_model3_sdar_onboard_20261209/stage3_method_verify/attempt001
-```
-
-### 4.5 Accuracy Evaluation Runners (Exposed-Dev Cohorts)
-
-```bash
-# LLaDA2.2-mini (RULER 32K at 95% skip, or ruler4k / humaneval)
-python experiments/gate1_13_llada_runner.py ruler32k 95 /tmp/llada_32k_95 \
-  --arms geo:2:disc=fast --mode full
-
-# SDAR-8B-Chat-b32 (RULER 32K at 95% skip, or ruler4k / humaneval)
-python experiments/gate1_14_sdar_runner.py ruler32k 95 /tmp/sdar_32k_95 \
-  --arms allkept_fa4 em:1 fsem:1 em:2 geo:2:disc=fast
-
-# DiffusionGemma-26B-A4B (GraphWalks 45K B=64 or HumanEval-50; requires vLLM FA4 fixes)
-python experiments/gate1_13_dg_runner.py graphwalks45k 64 /tmp/dg_gw64 \
-  --arms geo:2:disc=fast --mode full
-```
-
-*(Note: The benchmark runners expect local model directories and locally rendered private benchmark JSONs; see the path constants at the top of `experiments/gate1_13_common.py` and `experiments/gate1_14_common.py`. Raw prompts, gold answers, token IDs, and generated text are never committed to this repository.)*
 
 ---
 
-## 5. Attribution & License
+## 5. Integration Guide
 
-- **Cross-step map reuse (`r = 4`) and initial V31 DiffusionGemma harness:** inherited from Yuhan's V31 baseline.
-- **Prior `Gaussian32` value-direction router & `C_gate` query-sensitivity protection:** preserved in [`experiments/value_direction_hopper/`](experiments/value_direction_hopper/).
-- **License:** [Apache-2.0](LICENSE).
+### 5.1 Integrating Stable-dLLM into a Block-Diffusion Decode Loop
+
+For a contiguous-KV block-diffusion layer (batch `B`, query heads `H`, KV heads `KV`, group size `G = H // KV`, block length `R = 32`, head dim `D = 128`, total `KV64` tiles `T`, optional prefix tiles `m0 = T - 1`), wire the four stages into your decode loop as follows:
+
+```python
+import torch
+from experiments.gate1_8_kernels import FoldedSparse
+from experiments.gate1_10_kernels import FP8Keys
+from experiments.gate2h_kernels import FusedCommitStep0Attn
+from experiments.gate2j_kernels import kv_store
+from experiments.gate3_kernels import fast_lse, select_principled_fast
+
+U = B * H
+scale = D ** -0.5
+
+# 1. Per-layer persistent buffers (allocated once per request/batch)
+fp8_keys = FP8Keys(kv=B * KV, capacity=max_length, dim=D, device="cuda")
+consumer = FoldedSparse(units=U, tiles=T, splits=4, scale=scale, device="cuda", rows=R, dim=D, bos=True)
+fused_attn = FusedCommitStep0Attn(units=U, kv=B * KV, length=cur_len + R, splits=4, scale=scale, device="cuda")
+
+# 2. On block commit (or fused into [Commit || Step 0]):
+#    Write new K/V and quantize committed prefix keys once into FP8
+fp8_keys.extend(K, upto=64 * m0)
+#    Or fuse K/V write + FP8 quantization in one launch:
+#    kv_store(k_new, v_new, K, V, p0=commit_pos, f8=fp8_keys, commit_rows=R)
+
+# 3. On inter-block transition (block >= 1, memory-bound small blocks b = 32):
+#    Run Commit(block - 1) and Step 0(block) together in one pass:
+#    y_fused = fused_attn(q_commit_and_step0, K, V)   # q shape: [U, 64, D]
+
+# 4. On refresh steps (Step 1 of each fused block, then every r = 4 steps):
+log_mass = fast_lse(q, K, fp8_keys.buf, fp8_keys.chan, scale, m0=m0, length=cur_len)
+keep = select_principled_fast(
+    log_mass,
+    mandatory_cols=slice(m0, T),
+    cap=min(m0, max(3, 2 * budget_per_head)),
+    total=H * budget_per_head,
+    form="r1_geo_row",
+    tiles=T,
+    mandatory_tiles=slice(m0, T),
+    batch=B,
+    bos=True,
+    q=q,
+    k=K,
+    scale=scale,
+    units_per_kv=G,
+)
+consumer.pack(keep)
+
+# 5. On every sparse denoising step (refresh and held steps):
+out = consumer(q, K, V)  # q: [U, R, D], K/V: [B * KV, cur_len, D] -> out: [R, U, D]
+```
+
+- For **vLLM paged-KV models (DiffusionGemma GLOBAL layers)**, replace `FoldedSparse` with `ResidentPagedFA4` in [`experiments/gate3_dg_consumer.py`](experiments/gate3_dg_consumer.py), which consumes the same `keep` map on static buffers with zero per-step allocations.
+- To load the pre-tuned Hopper `fast_lse` adoption table before running, call `install_fast_lse_adoption(...)` in [`experiments/gate3_kernels.py`](experiments/gate3_kernels.py) with [`results/gate3_final_e2e_serving_20261212/final_report/attempt001/gate3_fast_lse_adoption.json`](results/gate3_final_e2e_serving_20261212/final_report/attempt001/gate3_fast_lse_adoption.json).
+
+### 5.2 Using the General `dllm` Evaluation CLI
+
+For model-independent RULER dataset preparation and dense/BLASST evaluation via `src/dllm`:
+
+```bash
+dllm-prepare-ruler --help
+dllm-eval-ruler \
+  --model-adapter llada21 \
+  --model-path /path/to/model \
+  --manifest /path/to/ruler_manifest.json \
+  --ruler-root /path/to/ruler_data \
+  --context-length 32768 \
+  --num-samples 130 \
+  --attention-backend dense \
+  --output-dir /tmp/ruler_eval_out
+```
+
+---
+
+## 6. Reproduction Guide
+
+### 6.1 Unit Tests (CPU & CUDA)
+
+Run CPU-only reference, policy, and guard tests without opening a GPU context:
+
+```bash
+CUDA_VISIBLE_DEVICES="" pytest -q tests/test_gate2j.py tests/test_gate2k.py tests/test_gate1_13_policy.py
+```
+
+Run H100 CUDA kernel parity, zero-recompile, and single-CUDA-graph capture tests:
+
+```bash
+pytest -q tests/test_gate3_kernels.py tests/test_gate3_dg.py tests/test_gate1_13_kernels.py tests/test_gate1_14_sdar_kernels.py
+```
+
+### 6.2 Kernel Parity, Fused-Transition Microbench & Roofline Sweep (H100)
+
+```bash
+# Exactness parity and kernel ablation for fused [Commit || Step 0] + kv_store (Gate 2J)
+python experiments/gate2j_e2e.py parity --model sdar --geoms 8x32768 --tag verify
+python experiments/gate2j_e2e.py ablate --model sdar --geoms 8x32768 --tag repro
+python experiments/gate2j_e2e.py ablate --model llada --geoms 8x32768 4x131072 --tag repro
+
+# Dual-roofline fusion crossover sweep across (G, b, kv_heads) (Gate 2K C1)
+python experiments/gate2k_roofline.py best
+```
+
+### 6.3 End-to-End Batched & Live Multi-Block Decode Benchmarks (H100)
+
+```bash
+# Full-model CUDA-graphed batched E2E decode suite (Gate 3)
+python experiments/gate3_e2e_suite.py suite sdar /tmp/gate3_sdar
+python experiments/gate3_e2e_suite.py suite llada /tmp/gate3_llada
+
+# Live multi-block decode at 16K and 32K with mid-decode MoE snapshot timing (Gate 2K C6)
+python experiments/gate2k_live.py prepare
+python experiments/gate2k_live.py run --model sdar --batches 1 8 --length 32768 --tag repro
+python experiments/gate2k_live.py run --model llada --batches 1 8 --length 32768 --tag repro
+```
+
+### 6.4 Accuracy, SOTA Comparisons, and Ablations
+
+```bash
+# Stable-dLLM vs. dense and fix@95 on unseen LongBench v1 / v2 and HumanEval (Gate 2J)
+python experiments/gate2j_runner.py unseen --model sdar --panels sdar_lbv1_unseen \
+  --arms native_dense fix@95 a4b:c2:r4
+python experiments/gate2j_runner.py unseen --model llada --panels llada_lbv1_unseen \
+  --arms native_dense fix@95 a4b:c2:r4
+python experiments/gate2j_dg_runner.py unseen --mode PIECEWISE --panels dg_lbv1_unseen \
+  --arms fix@95 a2:carry:r4
+
+# Paper-best SOTA comparisons (SparseD, Step-dLLM, MAGE, RISA, FlashBlock, BLASST; Gate 2S)
+python experiments/gate2s1_runner.py run sdar_ruler32k /tmp/sota_sdar_ruler32k
+python experiments/gate2s1_runner.py run llada_ruler32k /tmp/sota_llada_ruler32k
+
+# Gate 2K ablations: FP8 vs. BF16 keys, Ada-KV ranking, head cap, SDAR code skip sweep (85/90/95%)
+python experiments/gate2k_closed.py ruler --model sdar --cohort n130 --out stage1/repro_ruler
+python experiments/gate2k_closed.py code --model sdar --out stage1/repro_code
+```
+
+**Data and privacy note:** Experiment runners expect local model checkpoints and locally prepared benchmark JSONs configured via the path constants in `experiments/gate1_13_common.py`, `experiments/gate1_14_common.py`, `experiments/gate2j_common.py`, and `experiments/gate2k_common.py`. Raw prompts, gold answers, token IDs, and generated text are never committed to this repository; only sanitized metrics, receipts, and protocols are stored under `results/`.
+
+---
+
+## 7. Reports & License
+
+- **Gate 3 (production fused kernels & E2E serving):** [`results/gate3_final_e2e_serving_20261212/final_report/attempt001/summary.md`](results/gate3_final_e2e_serving_20261212/final_report/attempt001/summary.md)
+- **Gate 2S (paper-best SOTA comparisons):** [`results/gate2s1_paper_sota_e2e_20261215/final_report/attempt001/summary.md`](results/gate2s1_paper_sota_e2e_20261215/final_report/attempt001/summary.md), [`results/gate2s4_dg_lbv2_complete_20261217/final_report/attempt001/summary.md`](results/gate2s4_dg_lbv2_complete_20261217/final_report/attempt001/summary.md)
+- **Gate 2J (inter-block fusion & unseen confirmation):** [`results/gate2j_fusion_opt_confirm_20261222/final_report/attempt001/summary.md`](results/gate2j_fusion_opt_confirm_20261222/final_report/attempt001/summary.md)
+- **Gate 2K (roofline, cap, FP8, Ada-KV, live decode checks):** [`results/gate2k_paper_hardening_20261223/final_report/attempt001/summary.md`](results/gate2k_paper_hardening_20261223/final_report/attempt001/summary.md)
+- **License:** [Apache-2.0](LICENSE)

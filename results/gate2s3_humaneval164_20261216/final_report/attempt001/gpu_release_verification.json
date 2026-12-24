@@ -1,0 +1,45 @@
+{
+  "after": {
+    "clocks_max_sm_mhz": 1980,
+    "clocks_sm_mhz": 345,
+    "compute_apps": 0,
+    "compute_mode": "Default",
+    "ecc_uncorrected": 0,
+    "memory_used_mib": 0,
+    "utilization_pct": 0
+  },
+  "before": {
+    "clocks_max_sm_mhz": 1980,
+    "clocks_sm_mhz": 1980,
+    "compute_apps": 2,
+    "compute_mode": "Exclusive_Process",
+    "ecc_uncorrected": 0,
+    "memory_used_mib": 587,
+    "utilization_pct": 0
+  },
+  "clock_reset_ok": true,
+  "compute_apps": 0,
+  "compute_mode": "Default",
+  "ecc_uncorrected": 0,
+  "gate": "2S-3",
+  "health_monitor_stopped": {
+    "signal": "SIGTERM",
+    "signalled": 1
+  },
+  "lease_hours_at_release": 7.5081,
+  "lease_hours_at_release_request": 7.5073,
+  "lease_started_utc": "2026-12-16T22:14:18.760730+00:00",
+  "memory_used_mib": 0,
+  "never_sigkill": true,
+  "private_cache_purged": true,
+  "release_returncode": 0,
+  "released_receipt": {
+    "restored_compute_mode": "DEFAULT",
+    "status": "released",
+    "utc": "2026-12-17T05:44:48.044878+00:00"
+  },
+  "rule": "release immediately after Stage 3, before CPU scoring; graceful MPS exit; verify Default / 0 MiB / 0 compute apps / 0 ECC",
+  "utc": "2026-12-17T05:45:01.004540+00:00",
+  "verified": true,
+  "watchdog_exited": true
+}

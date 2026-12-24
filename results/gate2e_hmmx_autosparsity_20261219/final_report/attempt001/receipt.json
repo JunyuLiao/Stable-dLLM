@@ -1,0 +1,198 @@
+{
+ "aborted_runs": [
+  "stage1/attempt001 (dynamic-arm budget-mapping bug, 15 SDAR RULER-8K items; ABORTED.md; fixed tiers valid, unused)",
+  "stage2/attempt001 (stopped: degenerate c3 profile arms; STOPPED.md; records valid, pooled, re-run determinism checked)"
+ ],
+ "addenda": [
+  "addendum_001.json",
+  "addendum_002.json",
+  "addendum_003.json",
+  "addendum_004.json",
+  "addendum_005.json",
+  "addendum_006.json"
+ ],
+ "branch": "multi-models",
+ "decision": "D-083",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "experiments/gate2e_release.py",
+  "experiments/gate2e_report.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "2E",
+ "gate2d_join_rule": "Gate 2D fixed tiers joined only where the Gate 2E fix@95 re-run reproduces Gate 2D on >= 90% of common items",
+ "git_commit": "64d22e85082b10b5dd2994548152162c8f19cfaa",
+ "gpu": {
+  "clock_resets": true,
+  "lease_hours": 7.967,
+  "verified": true
+ },
+ "parity_vs_gate2d": {
+  "dg_gw45k": {
+   "arms_left_out": [
+    "allkept_fa4",
+    "fix@85",
+    "fix@90",
+    "fix@97"
+   ],
+   "common": 15,
+   "gate2d_tiers_joined": false,
+   "identical": 0
+  },
+  "dg_lbv2": {
+   "arms_left_out": [
+    "allkept_fa4",
+    "fix@85",
+    "fix@90",
+    "fix@97"
+   ],
+   "common": 24,
+   "gate2d_tiers_joined": false,
+   "identical": 1
+  },
+  "llada_lbv2": {
+   "arms_left_out": [],
+   "common": 24,
+   "gate2d_tiers_joined": true,
+   "identical": 24
+  },
+  "llada_ruler32k": {
+   "arms_left_out": [],
+   "common": 26,
+   "gate2d_tiers_joined": true,
+   "identical": 26
+  },
+  "rerun_determinism": {
+   "sdar_ruler16k|auto:r2:uni:call1": {
+    "common": 24,
+    "identical": 24
+   },
+   "sdar_ruler16k|hmmx@95:c2:prof": {
+    "common": 25,
+    "identical": 25
+   },
+   "sdar_ruler16k|hmmx@97:c2:prof": {
+    "common": 25,
+    "identical": 25
+   },
+   "sdar_ruler8k|auto:r2:uni:call1": {
+    "common": 26,
+    "identical": 26
+   },
+   "sdar_ruler8k|hmmx@95:c2:prof": {
+    "common": 26,
+    "identical": 26
+   },
+   "sdar_ruler8k|hmmx@97:c2:prof": {
+    "common": 26,
+    "identical": 26
+   }
+  },
+  "sdar_ruler32k": {
+   "arms_left_out": [],
+   "common": 26,
+   "gate2d_tiers_joined": true,
+   "identical": 26
+  }
+ },
+ "privacy_findings": 0,
+ "protocol": "results/gate2e_hmmx_autosparsity_20261219/protocol/gate2e_protocol.json",
+ "read_only": {
+  "changed": {},
+  "paths_checked": 18,
+  "unchanged": true
+ },
+ "runs": [
+  "results/gate2e_hmmx_autosparsity_20261219/stage1/attempt002",
+  "results/gate2e_hmmx_autosparsity_20261219/stage2/attempt001",
+  "results/gate2e_hmmx_autosparsity_20261219/stage2/attempt002",
+  "results/gate2e_hmmx_autosparsity_20261219/stage2_wave3/attempt001",
+  "results/gate2e_hmmx_autosparsity_20261219/stage3_e2e/attempt001",
+  "results/gate2e_hmmx_autosparsity_20261219/stage3_maps/attempt001"
+ ],
+ "sealed_untouched": "sealed_guard on every cohort / output path; no sealed or unseen-confirmation cohort was loaded",
+ "stage3_rows": 105,
+ "tables": {
+  "cells": 310,
+  "fidelity": 264,
+  "pareto": 118,
+  "parity": {
+   "dg_gw45k": {
+    "arms_left_out": [
+     "allkept_fa4",
+     "fix@85",
+     "fix@90",
+     "fix@97"
+    ],
+    "common": 15,
+    "gate2d_tiers_joined": false,
+    "identical": 0
+   },
+   "dg_lbv2": {
+    "arms_left_out": [
+     "allkept_fa4",
+     "fix@85",
+     "fix@90",
+     "fix@97"
+    ],
+    "common": 24,
+    "gate2d_tiers_joined": false,
+    "identical": 1
+   },
+   "llada_lbv2": {
+    "arms_left_out": [],
+    "common": 24,
+    "gate2d_tiers_joined": true,
+    "identical": 24
+   },
+   "llada_ruler32k": {
+    "arms_left_out": [],
+    "common": 26,
+    "gate2d_tiers_joined": true,
+    "identical": 26
+   },
+   "rerun_determinism": {
+    "sdar_ruler16k|auto:r2:uni:call1": {
+     "common": 24,
+     "identical": 24
+    },
+    "sdar_ruler16k|hmmx@95:c2:prof": {
+     "common": 25,
+     "identical": 25
+    },
+    "sdar_ruler16k|hmmx@97:c2:prof": {
+     "common": 25,
+     "identical": 25
+    },
+    "sdar_ruler8k|auto:r2:uni:call1": {
+     "common": 26,
+     "identical": 26
+    },
+    "sdar_ruler8k|hmmx@95:c2:prof": {
+     "common": 26,
+     "identical": 26
+    },
+    "sdar_ruler8k|hmmx@97:c2:prof": {
+     "common": 26,
+     "identical": 26
+    }
+   },
+   "sdar_ruler32k": {
+    "arms_left_out": [],
+    "common": 26,
+    "gate2d_tiers_joined": true,
+    "identical": 26
+   }
+  },
+  "profile": 504,
+  "signals": 330
+ },
+ "utc": "2026-12-20T07:14:29.906444+00:00"
+}

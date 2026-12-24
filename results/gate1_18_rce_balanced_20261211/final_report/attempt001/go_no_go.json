@@ -1,0 +1,96 @@
+{
+  "C1": {
+    "checks": {
+      "e2e_graph_parity": false,
+      "e2e_residual_llada": true,
+      "e2e_residual_sdar": false,
+      "g11_parity_batch_invariance": true,
+      "gate117_commits_clean": true,
+      "sdar_rmsnorm_pin": true,
+      "zero_recompiles_spills": false,
+      "zero_timed_captures": true
+    },
+    "note": "e2e_graph_parity is a Stage 3 check: not run under the Stage 0 FAST-FAIL rule",
+    "passed": false,
+    "rmsnorm_pin_records": {
+      "results/gate1_18_rce_balanced_20261211/stage0_forensic/attempt001/capture_sdar_cal/capture_receipt.json": true,
+      "results/gate1_18_rce_balanced_20261211/stage0_forensic/attempt001/hygiene/hygiene_sdar_s1.json": true,
+      "results/gate1_18_rce_balanced_20261211/stage0_forensic/attempt001/hygiene/hygiene_sdar_s2.json": true,
+      "results/gate1_18_rce_balanced_20261211/stage0_forensic/attempt001/hygiene/hygiene_sdar_s3.json": true,
+      "results/gate1_18_rce_balanced_20261211/stage0_forensic/attempt001/smoke_sdar_cal/capture_receipt.json": true
+    }
+  },
+  "C2": {
+    "checks": {
+      "g13_skew_immunity": false,
+      "stage1_beats_folded_real_maps": false,
+      "stage3_beats_folded": false
+    },
+    "held_ratios": {},
+    "passed": false,
+    "stage3_cells": {
+      "llada_8x": false,
+      "sdar_1x": false,
+      "sdar_4x": false,
+      "sdar_8x": false
+    }
+  },
+  "C3": {
+    "checks": {
+      "dg_gw45k": false,
+      "dg_humaneval": false,
+      "llada128k": false,
+      "llada32k": false,
+      "llada64k": false,
+      "llada_he": false,
+      "sdar32k": false,
+      "sdar_humaneval": false,
+      "sdar_ruler4k": false
+    },
+    "lambda_locked": {},
+    "note": "DG cells were not run in Gate 1.18 (no DG Stage 0 capture / Tier 2 budget); unevaluated cells count as failed",
+    "passed": false,
+    "winner_arm": null
+  },
+  "C4": {
+    "cells": {},
+    "passed": false,
+    "primary_checks": {}
+  },
+  "C5": {
+    "checks": {
+      "clean_release": true,
+      "clocks_reset": true,
+      "frozen_kernels": true,
+      "global_supervisor_untouched": true,
+      "gpu_hours_lt_10": true,
+      "privacy_zero_findings": true,
+      "private_dirs_0700": true,
+      "purge_receipts": true,
+      "sealed_untouched": true,
+      "weights_untouched": true
+    },
+    "passed": true
+  },
+  "decision": "NO-GO",
+  "fast_fail": true,
+  "gate": "1.18",
+  "lambda_locked": null,
+  "partial_win_clause": {
+    "balanced_c1_c2_symmetric_on_primal": false,
+    "c1_consumer_only": {
+      "checks": {
+        "e2e_residual_llada": true,
+        "e2e_residual_sdar": false,
+        "g11_parity_batch_invariance": true,
+        "g12_consumer_edges_recompiles_spills": true,
+        "zero_timed_captures": true
+      },
+      "passed": false
+    },
+    "record_for_D057": false,
+    "rule": "BalancedSparse passes C1 (consumer-only checks) and C2 on Primal maps"
+  },
+  "stage0_winner": null,
+  "utc": "2026-12-11T10:37:34.811873+00:00"
+}

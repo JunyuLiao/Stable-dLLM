@@ -1,0 +1,29 @@
+{
+  "arms": {
+    "dual:geo:0.30:c128": {
+      "discovery_interpreter_vs_reference_max_abs": 14874429440.0,
+      "select_threshold_equals_reference_on_interpreter_logmass": true,
+      "select_threshold_equals_reference_on_reference_logmass": true,
+      "tiles": 656,
+      "tiles_differing_between_logmasses": 456
+    },
+    "dual:l4:0.25:sq4": {
+      "discovery_interpreter_vs_reference_max_abs": 14874429440.0,
+      "select_threshold_equals_reference_on_interpreter_logmass": true,
+      "select_threshold_equals_reference_on_reference_logmass": true,
+      "tiles": 656,
+      "tiles_differing_between_logmasses": 416
+    },
+    "dual:naive:0.20:c64": {
+      "discovery_interpreter_vs_reference_max_abs": 14874429440.0,
+      "select_threshold_equals_reference_on_interpreter_logmass": true,
+      "select_threshold_equals_reference_on_reference_logmass": true,
+      "tiles": 656,
+      "tiles_differing_between_logmasses": 513
+    }
+  },
+  "command": "CUDA_VISIBLE_DEVICES='' TRITON_INTERPRET=1 python experiments/gate1_16_report.py interp-diagnosis",
+  "finding": "full-suite TRITON_INTERPRET=1 failure of test_dual_refresh_matches_reference is the frozen Gate 1.13 fast-lse discovery kernel run in the interpreter (outside its documented interpreter scope); select_threshold equals its reference bit-for-bit on either log-mass",
+  "gate": "1.16",
+  "utc": "2026-12-10T13:32:09.907515+00:00"
+}

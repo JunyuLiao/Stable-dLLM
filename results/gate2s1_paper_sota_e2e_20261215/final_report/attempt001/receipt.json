@@ -1,0 +1,88 @@
+{
+  "branch": "multi-models",
+  "decision": "D-064",
+  "dirty_tracked": true,
+  "dirty_tracked_files": [
+    "ANDOFF.md",
+    "README.md",
+    "docs/DECISIONS.md",
+    "docs/RESULTS_LEDGER.md",
+    "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+    "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+    "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+  ],
+  "gate": "2S-1",
+  "git_commit": "ed16352b0acfc2a3d66161b93d22773349c6c2ab",
+  "gpu": {
+    "lease_hours_at_release": 9.151238315370348,
+    "lease_started_utc": "2026-12-15T07:01:10.055255+00:00",
+    "lock_mhz": 1755,
+    "uuid": "GPU-1ef41b0c-39fa-fea6-ec30-392d06c5e0ee"
+  },
+  "protocol": "results/gate2s1_paper_sota_e2e_20261215/protocol/gate2s1_protocol.json",
+  "protocol_frozen_utc": "2026-12-15T07:13:32.046937+00:00",
+  "read_only_inputs": [
+    "experiments/gate1_11_kernels.py",
+    "experiments/gate1_13_kernels.py",
+    "experiments/gate3_kernels.py",
+    "experiments/gate3_dg_consumer.py",
+    "experiments/gate1_15_sota.py",
+    "Global_Supervisor",
+    "results/gate1_15_protocol_sota_audit_20261209/final_report/attempt001/sealed_cohort_inventory.json",
+    "results/gate2a1_longbenchv2_20261212",
+    "results/gate2a2_ruler_long_20261214"
+  ],
+  "source_files": [
+    "experiments/gate2s1_common.py",
+    "experiments/gate2s1_runner.py",
+    "experiments/gate2s1_e2e_sota.py",
+    "experiments/gate2s1_kernel_spotcheck.py",
+    "experiments/gate2s1_report.py",
+    "tests/test_gate2s1.py"
+  ],
+  "stages": {
+    "llada_humaneval": {
+      "arms": 16,
+      "complete_arms": 0,
+      "planned_items": 164
+    },
+    "llada_lbv2_strat100": {
+      "arms": 15,
+      "complete_arms": 15,
+      "planned_items": 100
+    },
+    "llada_ruler128k": {
+      "arms": 7,
+      "complete_arms": 7,
+      "planned_items": 65
+    },
+    "llada_ruler32k": {
+      "arms": 7,
+      "complete_arms": 7,
+      "planned_items": 130
+    },
+    "sdar_humaneval": {
+      "arms": 16,
+      "complete_arms": 0,
+      "planned_items": 164
+    },
+    "sdar_lbv2": {
+      "arms": 11,
+      "complete_arms": 11,
+      "planned_items": 116
+    },
+    "sdar_ruler32k": {
+      "arms": 7,
+      "complete_arms": 7,
+      "planned_items": 130
+    }
+  },
+  "utc": "2026-12-15T16:12:35.545247+00:00",
+  "verdict": {
+    "C1": "PASS",
+    "C2": "FAIL",
+    "C3": "FAIL",
+    "C4": "PASS",
+    "C5": "PASS"
+  }
+}

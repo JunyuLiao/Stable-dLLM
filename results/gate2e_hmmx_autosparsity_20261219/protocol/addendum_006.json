@@ -1,0 +1,22 @@
+{
+ "branch": "multi-models",
+ "change": "SDAR + LLaDA map recording adds hmmx@97:c2 (probe activation, recorded maps from the live probe split); suites add policy primal_hmmx97probe=hmmx@97:c2 next to the addendum-003 policies (primal_hmmx95 = hmmx@95:c2:prof, primal_hmmx97 = hmmx@97:c2:prof, primal_auto = auto:r2:uni:call1). DG unchanged (no probe on the vLLM path)",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "evidence": "Stage 1 + Stage 2 pooled (SDAR + LLaDA, 9 cells): hmmx@97:c2 - fix@97 = +3.04 pts [+0.92, +5.55], 8/1 cells, per-call work 1.02x (no probe charge); hmmx@97:c2:prof - fix@97 = +0.23 [-1.44, +1.90]. The profile arms chosen for Stage 3 in addendum 003 do not carry the Track A effect",
+ "gate": "2E",
+ "git_commit": "3e2c7a5e2e9ae4c64b7a206af561221553187429",
+ "overhead_rule": "the measured per-request probe time (probe_full_ms, eager, all layers) and solve time are added to the request time W of probe-activated policies only",
+ "title": "Addendum 006: Stage 3 also times the probe-activated hmmx@97:c2 (strongest Track A policy in Stage 2)",
+ "utc": "2026-12-20T05:03:27.376902+00:00",
+ "written_before": "any Stage 3 timing"
+}

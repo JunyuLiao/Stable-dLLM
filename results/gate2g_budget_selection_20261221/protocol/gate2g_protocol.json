@@ -1,0 +1,214 @@
+{
+ "gate": "2G",
+ "decision": "D-087",
+ "status": "frozen",
+ "frozen_utc": "2026-12-21T00:29:26+00:00",
+ "git_commit_at_freeze": "1610f1e0f91c6b8935700b2cde71c64d8dd2eb51",
+ "branch": "multi-models",
+ "handoff": "Global_Supervisor/GATE2G_BUDGET_WITHOUT_BENCHMARK_HANDOFF.md",
+ "advisor_report": "results/dynamic_sparsity_review_20261220/advisor_report.md",
+ "label": "exploratory fast-falsification on exposed dev cohorts only; no held-out claim",
+ "budget": {
+  "target_gpu_hours": [
+   6.0,
+   8.0
+  ],
+  "soft_cutoff_hours": 8.0,
+  "watchdog_hours": 8.6,
+  "hard_release_hours": 9.0,
+  "gpu": "GPU-1ef41b0c-39fa-fea6-ec30-392d06c5e0ee (1x H100 80GB)"
+ },
+ "cohorts": {
+  "sdar": [
+   "ruler8k_dev (26)",
+   "ruler16k_dev (26)",
+   "ruler32k_dev26 (26)",
+   "lbv1_dev (42)",
+   "humaneval dev slice (first 26 of the Gate 2S-1 order)"
+  ],
+  "llada": [
+   "ruler8k_dev (26)",
+   "ruler16k_dev (26)",
+   "ruler32k_dev26 (26)",
+   "lbv1_dev (42)",
+   "lbv2 slice (24, <=128K)",
+   "humaneval dev slice (26)"
+  ],
+  "dg": [
+   "lbv1_dev (42)",
+   "lbv2 strat slice (24)",
+   "gw45k_dev15 (15)",
+   "humaneval dev slice (first 26 of the Gate 2S-3 order)"
+  ],
+  "never_opened": [
+   "sealed_cohort_inventory.json",
+   "ruler32k_unseen",
+   "ruler128k_unseen",
+   "any seed-20261215 render",
+   "any sealed reserve"
+  ]
+ },
+ "frozen_path": "Stable-dLLM within-layer allocator geo:2:disc=fast (cap = max(3, 2B), BOS fold, r=4 FP8 key-only discovery, static balanced FA4), unchanged",
+ "observation_timing": "matched across all three models: first refresh = Canvas 1, Call 1, on the frozen fix@95 path (SDAR one Call-1 forward on the shared prefill; LLaDA native sampler aborted after Call 1; DG one canvas, first refresh of each GLOBAL layer)",
+ "baselines": {
+  "dense_crossover_fix95": "native dense when prompt length < L*(batch) from the frozen Gate 3 crossover table (SDAR L*=0 at the benched batches: sparse at every benched length; LLaDA 7074/5589/4401 at batch 1/4/8; HumanEval prompts are below the shortest benched length -> dense), else fix@95",
+  "fixed_count_b32": "B = 32 kept KV tiles per unit including the mandatory canvas tile(s) (2,048 tokens), dense when J <= B",
+  "controls": [
+   "allkept_fa4",
+   "native_dense"
+  ]
+ },
+ "timing": {
+  "clock_mhz": 1755,
+  "rounds": 15,
+  "repeats": 10,
+  "graphs": "CUDA-graph replays, fresh seeded random order per round",
+  "timed_captures_required": 0,
+  "clock_reset": "nvidia-smi -rgc after every timing block",
+  "sdar_llada_component_times": "F = refresh decode step, U = held decode step, A = dense commit forward (dense step - LM head) + FP8 key commit for sparse plans; synthetic K/V and synthetic balanced maps (task-label free)",
+  "dg_component_times": "5-GLOBAL module per plan on synthetic DG geometries (canvas 256, 4 mandatory tiles) + the length-independent non-GLOBAL step of a 256-token canvas from the Gate 2S-4 anchor (20.84 ms; disclosed); A = non-GLOBAL + dense 5-GLOBAL (+ FP8 commit)"
+ },
+ "D1": {
+  "rule": "per model x batch x context, worst ratio of each plan to the fastest plan at the same block length n over n >= 1 (exact via the three vertices n=1, n=4, n->inf of T(n)/n with T(n) = A + nU + ceil(n/4)(F-U)); choose the fullest plan (dense fullest, then kept tiles) with worst ratio <= 1 + delta; infeasible -> minimum worst ratio, flagged",
+  "configs": {
+   "sdar": [
+    "1x8K",
+    "8x8K",
+    "1x16K",
+    "8x16K",
+    "1x32K",
+    "8x32K"
+   ],
+   "llada": [
+    "1x8K",
+    "8x8K",
+    "1x16K",
+    "8x16K",
+    "1x32K",
+    "8x32K",
+    "4x128K"
+   ],
+   "dg": [
+    "1x8K",
+    "1x16K",
+    "1x32K",
+    "1x64K",
+    "1x128K"
+   ]
+  },
+  "menus": {
+   "tier (primary)": [
+    "dense",
+    "@85",
+    "@90",
+    "@95",
+    "@97"
+   ],
+   "extended (reported)": [
+    "dense",
+    "@85",
+    "@90",
+    "@95",
+    "@97",
+    "B16",
+    "B32",
+    "B64"
+   ]
+  },
+  "delta_grid": "0.0000 to 0.5000 step 0.0025, one delta per model (never per length)",
+  "variants": [
+   "per-config choice",
+   "batch-invariant: one plan per (model, context) whose worst ratio <= 1+delta in every batch config of that context"
+  ],
+  "falsifier": {
+   "a_dense_short": "dense chosen at the batch-1 8K configs of SDAR and LLaDA and at DG 8K (8x8K reported)",
+   "b_sdar16k_fuller": "at every SDAR 16K config the chosen plan keeps at least @90's tile count (@85 reported)",
+   "c_long_speed": "at every 32K / 128K config (DG 64K / 128K) the chosen plan's worst ratio to @95 over the three vertices is <= 1.02 (timing uncertainty allowance)",
+   "d_accuracy": "on every recorded exposed cell, the per-item tier the rule selects (item mapped to the timed context nearest in log2 length; batch 1 for per-config) scores >= dense_crossover+fix@95 - 1.0 point (cell mean, recorded deterministic trajectories); cells where the rule selects an unrecorded B plan are 'unverified' and need Stage 2",
+   "pass": "SDAR, LLaDA and DG each admit a delta meeting a, b (SDAR only), c and d in at least one variant; else REJECT D1"
+  }
+ },
+ "D2": {
+  "signal": "item mean over layers and units of D_u = sum_j max_i p_{u,i,j} (FP8 masses, optional tiles, live rows) at the matched observation",
+  "controls": {
+   "within_row_permuted": "16 seeds; each (unit,row) optional tile identities permuted independently (row entropy / coverage preserved); gain averaged over the 16 seed rankings",
+   "random": "exact expectation f x cell-mean gain"
+  },
+  "action": "within each (model, cell), upgrade the top f share of items by signal from fix@95 to fix@85 (recorded per-item scores; deterministic exact replay); gain = cell mean of (s85 - s95) x selected; pooled item-weighted",
+  "cells": {
+   "sdar": [
+    "ruler8k",
+    "ruler16k",
+    "ruler32k",
+    "lbv1"
+   ],
+   "llada": [
+    "ruler8k",
+    "ruler16k",
+    "ruler32k",
+    "lbv1",
+    "lbv2"
+   ],
+   "dg": [
+    "lbv1",
+    "lbv2 (Gate 2D labels)",
+    "gw45k (Gate 2D labels)"
+   ]
+  },
+  "f_primary": 0.25,
+  "f_secondary": [
+   0.1,
+   0.5
+  ],
+  "pass": "pooled real gain > permuted-null gain and > random gain with item-clustered cell-stratified bootstrap 95% CIs of both differences > 0 (10,000 draws, seed 20261221), AND real > both controls in >= 2 of 3 models; else STOP D2",
+  "reported_alternatives": [
+   "row-max envelope perplexity",
+   "row-averaged perplexity",
+   "row-averaged k80"
+  ]
+ },
+ "D3": {
+  "i_signal": "points = (item, layer); widening @95 -> @85 on the capture ladder; actual = reduction of projected relative output error ||W_o e||^2/||W_o o||^2 (row mean; DG every 8th canvas row; if W_o unavailable, the head-sum relative error) ; predictor = reduction of the deployable FP8-mass L2 prediction summed over heads; controls = reduction of exact dropped mass and the @95 exact dropped mass (head means). Partial Spearman; item-clustered bootstrap",
+  "i_pass": "partial rho >= 0.10 with bootstrap 95% CI lower bound > 0 on each of SDAR, LLaDA, DG",
+  "ii_alignment": "single tolerance eps (log grid 1e-5..1): per layer the cheapest ladder budget whose worst-row (max over canvas rows of the mean over heads) predicted error <= eps (default all-kept); item skip = 1 - mean_layers kept_tiles / tiles; cell median",
+  "ii_targets": {
+   "humaneval (all models)": "<= 0.50",
+   "8K/16K RULER and LBv1 (SDAR, LLaDA, DG LBv1)": "[0.79, 0.90]",
+   "32K RULER, LLaDA LBv2, DG LBv2 / GW45K": "[0.93, 0.98]",
+   "DG kv traffic": "DG mean kept tiles per call over its long cells <= 2x fix@95's"
+  },
+  "ii_pass": "one eps meets every target simultaneously",
+  "pass": "i and ii"
+ },
+ "excess_signal_topp": {
+  "definition": "per row e_j = (q_j - 1/J)_+ over the prefix-conditioned optional distribution (J = optional tiles); count = smallest k whose top-k excess reaches p x sum e; per unit the max over rows (mean reported); per layer mean over units",
+  "i_signal": "as D3 i with predictor = reduction of the exact above-uniform excess left out",
+  "ii_alignment": "single p in {0.5, 0.7, 0.8, 0.9, 0.95, 0.99}; same targets as D3 ii",
+  "pass": "i and ii"
+ },
+ "lam_at_audit": "disclosure only: unit tests (exhaustive allocation, advisor counterexample); share of captured (item, layer, budget) with cap term active; corrected == realized greedy check; H-MMX c2 splits at 95/97 from the prefill probe with original vs corrected curves (share of requests whose split changes, mean |log ratio|); recount of the Gate 2D logged impossible ordering",
+ "stage2": {
+  "trigger": "only rules passing Stage 1 (at most 2)",
+  "arms": [
+   "survivor rule(s), one frozen parameter per model",
+   "allkept_fa4",
+   "native_dense",
+   "dense_crossover_fix95",
+   "fixed_count_b32"
+  ],
+  "cohorts": "HumanEval dev slice, LBv1, RULER 8K/16K/32K, LBv2 dev, DG LBv1/LBv2",
+  "timing": "1755 MHz CUDA-graphed decode steps, 0 timed captures, -rgc, all selection/padding overhead charged"
+ },
+ "exit_gate": {
+  "promote": "a Stage 2 rule, on each of SDAR, LLaDA and DG: pooled paired accuracy vs dense_crossover+fix@95 and vs B32 >= -0.5 (point) with lower 95% CI >= -3.0; modeled request time W <= 1.02x both baselines in >= 2/3 of timed configs; and strictly better than at least one baseline (accuracy CI > 0 or W <= 0.95x) on >= 2 models",
+  "pivot": "otherwise: close dynamic sparsity / Top-p permanently and pivot to Path A (dynamic refresh)"
+ },
+ "hygiene": [
+  "exposed dev cohorts only",
+  "no edits to frozen kernels / policies, prior results/gate2*, Global_Supervisor/ after Stage 0A",
+  "raw data in mode-0700 private/",
+  "purge private_cache/",
+  "privacy scan 0 findings",
+  "local commits only, no push"
+ ]
+}

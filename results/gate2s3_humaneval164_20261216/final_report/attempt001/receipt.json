@@ -1,0 +1,40 @@
+{
+  "branch": "multi-models",
+  "cohort_manifest_sha256": "7182e969a77b98586ff290021f6432de9b1beea24151a024b94f9dca99cc0cc1",
+  "decision": "D-068",
+  "dirty_tracked": true,
+  "files": [
+    "accuracy_summaries.json",
+    "clock_reset.json",
+    "exploration_log.md",
+    "final_complete.json",
+    "go_no_go.json",
+    "gpu_release_verification.json",
+    "humaneval164_dg_full17.csv",
+    "humaneval164_llada_full16.csv",
+    "humaneval164_sdar_full16.csv",
+    "master_humaneval164_3model.md",
+    "paired_stats.json",
+    "privacy_scan.json",
+    "receipt.json",
+    "summary.md",
+    "summary_tables.md"
+  ],
+  "gate": "2S-3",
+  "git_commit": "1d656ab9792c3b9ad4f55dcd261120ed1be4660a",
+  "label": "previously_examined_short_context_stress_test (HumanEval n = 164 was run in Gates 0-2S-1; L < L*, below the serving dense-fallback crossover, where production serving falls back to dense FA4)",
+  "lease_hours_at_release": 7.5081,
+  "mechanical": "GO",
+  "protocol_sha256": "c1104e949a14d7b50794f58d22b6533a36fd55364006b4a960015f393392aafd",
+  "read_only_unchanged": true,
+  "scoring_receipt_sha256": "4b77267260d541a3a8d7e039af654046589cec5cf75f2db9fe2ba632fa869f24",
+  "stage": "4_report",
+  "utc": "2026-12-17T05:51:31.247762+00:00",
+  "verdict": {
+    "C1": "PASS",
+    "C2": "PASS",
+    "C3": "PASS",
+    "C4": "PASS",
+    "C5": "PASS"
+  }
+}

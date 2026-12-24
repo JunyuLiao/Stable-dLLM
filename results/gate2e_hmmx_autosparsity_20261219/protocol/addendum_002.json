@@ -1,0 +1,33 @@
+{
+ "branch": "multi-models",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "2E",
+ "git_commit": "6f0caf6304f8e3020453c18c1b142342fcad9259",
+ "primary_wave2_comparisons": "hmmx@97:c*:prof vs fix@97 (matched kept budget, no probe work) and vs fix@95 (does 97%-budget profile H-MMX reach fix@95 accuracy at fix@97 work?); hmmx@95:c*:prof vs fix@95; c3 vs c2; auto:r2:uni:call1 vs fix@95 and on the mixed-workload Pareto. All paired by item; pooled with equal cell weight",
+ "stage1_evidence_used": {
+  "auto_rules": "every attention-statistics rule's implied skip rises with context (SDAR r2 0.938 / 0.951 / 0.961 at 8K / 16K / 32K) while the per-item lossless tier does not (0.958 / 0.886 / 0.918)",
+  "layer_profile": "66-75% of the variance of solved per-layer equivalent skips is between layers (a stable per-model profile, near identical across 8K / 16K / LBv1 / 32K); the leave-one-out mean of OTHER requests' Call-1-solved splits recovers 0.51 (SDAR) / 0.42 (LLaDA) of a request's Call-1 oracle reduction",
+  "prefill_fidelity": "probe-solved split, evaluated on the request's own canvas-1 Call-1 curves, recovers a median -0.20 (SDAR, n=120) / 0.36 (LLaDA, n=37) of the Call-1 oracle's worst-layer residual reduction; Spearman of per-layer lamcap@95 0.65-0.70 (SDAR) / 0.47 (LLaDA)",
+  "residual_vs_accuracy": "per item, the probe split's Call-1 residual change does not predict its score change vs the fixed tier (Spearman -0.00 @97, -0.14 @95, n=131)"
+ },
+ "title": "Addendum 002: Stage 2 wave 2 (closed-loop refinement), frozen before Stage 1 completed",
+ "utc": "2026-12-20T00:45:28.917230+00:00",
+ "wave2_arms": {
+  "cohorts": "SDAR: ruler8k ruler16k lbv1 ruler32k; LLaDA: same + lbv2 (8 per bucket, 3 arms: hmmx@97:c2:prof hmmx@95:c2:prof auto:r2:uni:call1); DG: lbv1 + lbv2 (24) with hmmx@97:c2:prof hmmx@95:c2:prof auto:r2:uni:call1; DG GW-45K exposed dev15 with fix@95 (parity vs Gate 2D, Logged curves), hmmx@95:c2:call1, hmmx@97:c2:prof, hmmx@95:c2:prof (fixed tiers from Gate 2D Phase 1)",
+  "out": "results/gate2e_hmmx_autosparsity_20261219/stage2/attempt001",
+  "profile_file": "protocol/layer_profiles_001.json, written by gate2e_analysis.build_profiles from the Stage 1 hmmx@95:c2:call1 records (no accuracy labels) immediately after Stage 1 completes and before any wave-2 item: per model and cohort the mean equivalent skip per layer over the OTHER cohorts' requests (leave-cohort-out); DG GW-45K uses the DG 'all' entry (LBv1 + LBv2), which excludes GW-45K by construction",
+  "track_a_profile_activation": "hmmx@97:c2:prof, hmmx@95:c2:prof (Fix 1 replacement: Call-1 active from a per-model layer profile, no prefill probe and no probe work); Fix 2 bound c=3: hmmx@97:c3:prof, hmmx@95:c3:prof (SDAR + LLaDA, not LLaDA LBv2 / DG)",
+  "track_b": "auto:r2:uni:call1 (zero-calibration request total from canvas-1 Call-1 Renyi-2 support, uniform layer split, no probe; isolates the rule from the minimax split; identical on all three models)"
+ },
+ "written_before": "Stage 2 wave 2 generation; Stage 1 SDAR (all cohorts) and LLaDA RULER-8K/16K complete, LLaDA LBv1+ and DG pending"
+}

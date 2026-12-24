@@ -1,0 +1,77 @@
+{
+ "after": {
+  "clocks_sm_mhz": 345,
+  "compute_apps": 0,
+  "compute_mode": "Default",
+  "ecc_uncorrected": 0,
+  "memory_used_mib": 0,
+  "utilization_pct": 0
+ },
+ "before": {
+  "clocks_sm_mhz": 1980,
+  "compute_apps": 2,
+  "compute_mode": "Exclusive_Process",
+  "ecc_uncorrected": 0,
+  "memory_used_mib": 587,
+  "utilization_pct": 0
+ },
+ "clock_resets": {
+  "all_reset": true,
+  "blocks": 3,
+  "detail": [
+   {
+    "file": "results/gate2g_budget_selection_20261221/d1_timing/attempt001/d1_dg.json",
+    "locked": true,
+    "mhz": 1755,
+    "reset_returncode": 0,
+    "reset_utc": "2026-12-21T00:51:15.944538+00:00"
+   },
+   {
+    "file": "results/gate2g_budget_selection_20261221/d1_timing/attempt001/d1_llada.json",
+    "locked": true,
+    "mhz": 1755,
+    "reset_returncode": 0,
+    "reset_utc": "2026-12-21T00:49:45.990075+00:00"
+   },
+   {
+    "file": "results/gate2g_budget_selection_20261221/d1_timing/attempt001/d1_sdar.json",
+    "locked": true,
+    "mhz": 1755,
+    "reset_returncode": 0,
+    "reset_utc": "2026-12-21T00:44:48.291192+00:00"
+   }
+  ]
+ },
+ "clocks_locked_in_this_gate": true,
+ "compute_apps": 0,
+ "compute_mode": "Default",
+ "ecc_uncorrected": 0,
+ "gate": "2G",
+ "lease_hours_at_release": 1.0076,
+ "lease_hours_at_release_request": 1.0071,
+ "lease_started_utc": "2026-12-21T00:30:35.399701+00:00",
+ "memory_used_mib": 0,
+ "monitors_stopped": {
+  "signal": "SIGTERM",
+  "signalled": [
+   "health.sh",
+   "watchdog.sh"
+  ]
+ },
+ "never_sigkill": true,
+ "private_cache_purged": true,
+ "release_returncode": 0,
+ "released_before_hard_cap": true,
+ "released_receipt": {
+  "restored_compute_mode": "DEFAULT",
+  "status": "released",
+  "utc": "2026-12-21T01:31:02.855309+00:00"
+ },
+ "reservation_markers_sanitized": [
+  "lease.json"
+ ],
+ "rule": "release immediately after the last GPU worker, before CPU reporting; verify Default / 0 MiB / 0% / 0 compute apps / 0 ECC",
+ "utc": "2026-12-21T01:31:06.631780+00:00",
+ "utilization_pct": 0,
+ "verified": true
+}

@@ -1,0 +1,366 @@
+{
+  "aborted": false,
+  "cap_law": "c128",
+  "computed_by": "experiments/gate1_17_report.py final",
+  "cond_winner": "cond:damp:0.50:c128",
+  "criteria": {
+    "C1": {
+      "checks": {
+        "cpu_parity_tests": true,
+        "cuda_parity_tests": true,
+        "e2e_graph_parity_bitwise": true,
+        "gate116_commits_landed": true,
+        "one_graph_capture_three_models": true,
+        "sdar_rmsnorm_pin_active": true,
+        "selector_le_080_principled": true,
+        "zero_ptx_spills": true,
+        "zero_unseen_recompiles": true
+      },
+      "e2e_parity": {
+        "llada": {
+          "max_abs": 0.0,
+          "pass_": true
+        },
+        "sdar": {
+          "max_abs": 0.0,
+          "pass_": true
+        }
+      },
+      "passed": true,
+      "sdar_arms_pinned": 14,
+      "selector_ratios": {
+        "llada_131072_b1": 0.7171136419238724,
+        "sdar_33856_b1": 0.44763441864895764
+      }
+    },
+    "C2": {
+      "models": {
+        "dg": {
+          "accuracy": 46.02601006746084,
+          "arm": "cond:damp:0.80:c128",
+          "checks": {
+            "gw45k_acc_ge_43": true,
+            "real_lt_050_dense": true,
+            "real_lt_em2b": true,
+            "stress128k_le_030_dense": true,
+            "stress128k_lt_em2b": true
+          },
+          "passed": true,
+          "real": {
+            "ratio_vs_dense": 0.42877319747774933,
+            "ratio_vs_em2b": 0.8205176975430774
+          },
+          "stress": {
+            "ratio_vs_dense": 0.22179134219812596,
+            "ratio_vs_em2b": 0.6517789171457294
+          }
+        },
+        "llada": {
+          "accuracy": 88.71794871794872,
+          "arm": "cond:damp:0.50:c128",
+          "checks": {
+            "4x131072_dense_speedup_ge_1.28": true,
+            "4x131072_em2b_ci_hi_lt_1": true,
+            "4x131072_le_primal95": true,
+            "8x65536_dense_speedup_ge_1.2": true,
+            "8x65536_em2b_ci_hi_lt_1": true,
+            "8x65536_le_primal95": false,
+            "8xreal_em2b_ci_hi_lt_1": true,
+            "8xreal_le_primal95": false,
+            "acc": true,
+            "aggressive_0.65_acc_ge_85": true,
+            "aggressive_4x131072_faster_than_primal97": true,
+            "aggressive_8x65536_faster_than_primal97": false,
+            "aggressive_8xreal_faster_than_primal97": false,
+            "ci_hi_vs_primal95": true
+          },
+          "passed": false,
+          "vs_primal95": {
+            "ci_hi": 1.5384615384615385,
+            "ci_lo": -2.3076923076923075,
+            "diff": -0.3846153846153868,
+            "n": 26,
+            "nc_ratio": 1.118981624063238,
+            "p_le_0": 0.6905,
+            "strata": 13
+          }
+        },
+        "sdar": {
+          "accuracy": 59.74358974358974,
+          "all_points": {
+            "cond:damp:0.45:c128": {
+              "1xreal_le_em2b": false,
+              "1xreal_le_primal95": true,
+              "4x65536_dense_speedup_ge_1.5": false,
+              "4x65536_le_primal95": false,
+              "4xreal_dense_speedup_ge_1.28": false,
+              "4xreal_em2b_ci_hi_lt_1": true,
+              "4xreal_le_primal95": false,
+              "8xreal_dense_speedup_ge_1.48": false,
+              "8xreal_em2b_ci_hi_lt_1": true,
+              "8xreal_le_primal95": false,
+              "acc": false,
+              "ci_hi_vs_primal95": true
+            },
+            "cond:damp:0.50:c128": {
+              "1xreal_le_em2b": false,
+              "1xreal_le_primal95": true,
+              "4x65536_dense_speedup_ge_1.5": false,
+              "4x65536_le_primal95": false,
+              "4xreal_dense_speedup_ge_1.28": true,
+              "4xreal_em2b_ci_hi_lt_1": true,
+              "4xreal_le_primal95": false,
+              "8xreal_dense_speedup_ge_1.48": true,
+              "8xreal_em2b_ci_hi_lt_1": true,
+              "8xreal_le_primal95": false,
+              "acc": false,
+              "ci_hi_vs_primal95": false
+            },
+            "cond:damp:0.55:c128": {
+              "1xreal_le_em2b": false,
+              "1xreal_le_primal95": true,
+              "4x65536_dense_speedup_ge_1.5": true,
+              "4x65536_le_primal95": false,
+              "4xreal_dense_speedup_ge_1.28": true,
+              "4xreal_em2b_ci_hi_lt_1": true,
+              "4xreal_le_primal95": true,
+              "8xreal_dense_speedup_ge_1.48": true,
+              "8xreal_em2b_ci_hi_lt_1": true,
+              "8xreal_le_primal95": true,
+              "acc": false,
+              "ci_hi_vs_primal95": true
+            },
+            "cond:damp:0.65:c128": {
+              "1xreal_le_em2b": true,
+              "1xreal_le_primal95": true,
+              "4x65536_dense_speedup_ge_1.5": true,
+              "4x65536_le_primal95": false,
+              "4xreal_dense_speedup_ge_1.28": true,
+              "4xreal_em2b_ci_hi_lt_1": true,
+              "4xreal_le_primal95": true,
+              "8xreal_dense_speedup_ge_1.48": true,
+              "8xreal_em2b_ci_hi_lt_1": true,
+              "8xreal_le_primal95": true,
+              "acc": false,
+              "ci_hi_vs_primal95": true
+            }
+          },
+          "arm": "cond:damp:0.50:c128",
+          "at_lambda_r32": true,
+          "checks": {
+            "1xreal_le_em2b": false,
+            "1xreal_le_primal95": true,
+            "4x65536_dense_speedup_ge_1.5": false,
+            "4x65536_le_primal95": false,
+            "4xreal_dense_speedup_ge_1.28": true,
+            "4xreal_em2b_ci_hi_lt_1": true,
+            "4xreal_le_primal95": false,
+            "8xreal_dense_speedup_ge_1.48": true,
+            "8xreal_em2b_ci_hi_lt_1": true,
+            "8xreal_le_primal95": false,
+            "acc": false,
+            "ci_hi_vs_primal95": false
+          },
+          "passed": false,
+          "vs_primal95": {
+            "ci_hi": -0.19230769230769232,
+            "ci_lo": -6.602564102564103,
+            "diff": -3.397435897435898,
+            "n": 26,
+            "nc_ratio": 1.009784735812133,
+            "p_le_0": 0.9841,
+            "strata": 13
+          }
+        }
+      },
+      "passed": false
+    },
+    "C3": {
+      "cells": {
+        "dg_gw45k": {
+          "N_over_C": 9.475930971843779,
+          "accuracy": 46.02601006746084,
+          "arm": "cond:damp:0.80:c128",
+          "bar": 43.0,
+          "n": 15,
+          "passed": true,
+          "runaways": 4,
+          "skip": 0.9152933283948255
+        },
+        "dg_humaneval": {
+          "N_over_C": 7.917495029821073,
+          "accuracy": 96.95121951219512,
+          "arm": "cond:damp:0.80:c128",
+          "bar": 94.5,
+          "n": 164,
+          "passed": true,
+          "skip": 0.588062043215761
+        },
+        "llada_humaneval": {
+          "N_over_C": 3.3569876900796523,
+          "accuracy": 78.65853658536585,
+          "arm": "cond:damp:0.50:c128",
+          "bar": 81.0,
+          "n": 164,
+          "nc_over_allkept": 0.9374549361584746,
+          "passed": false,
+          "skip": 0.4970945270016074
+        },
+        "llada_ruler32k": {
+          "N_over_C": 4.2745098039215685,
+          "accuracy": 88.71794871794872,
+          "arm": "cond:damp:0.50:c128",
+          "bar": 88.5,
+          "n": 26,
+          "nc_over_allkept": 1.0480769230769231,
+          "passed": true,
+          "skip": 0.9563805726914271
+        },
+        "llada_ruler4k": {
+          "N_over_C": 3.8333333333333335,
+          "accuracy": 81.89743589743588,
+          "arm": "cond:damp:0.50:c128",
+          "bar": 80.5,
+          "n": 130,
+          "nc_over_allkept": 1.0228675645342313,
+          "passed": true,
+          "skip": 0.897689345094381
+        },
+        "sdar_humaneval": {
+          "N_over_C": 8.118811881188119,
+          "accuracy": 72.5609756097561,
+          "arm": "cond:damp:0.50:c128",
+          "bar": 70.0,
+          "n": 164,
+          "nc_over_allkept": 0.9636000974755634,
+          "passed": true,
+          "skip": 0.41657384254763596
+        },
+        "sdar_ruler32k": {
+          "N_over_C": 10.97872340425532,
+          "accuracy": 59.74358974358974,
+          "arm": "cond:damp:0.50:c128",
+          "bar": 61.5,
+          "n": 26,
+          "nc_over_allkept": 0.9840332049508284,
+          "passed": false,
+          "skip": 0.9428424006481535
+        },
+        "sdar_ruler4k": {
+          "N_over_C": 5.978021978021978,
+          "accuracy": 84.73076923076923,
+          "arm": "cond:damp:0.50:c128",
+          "bar": 85.0,
+          "n": 130,
+          "nc_over_allkept": 0.9629500423151216,
+          "passed": false,
+          "skip": 0.8932353319113501
+        }
+      },
+      "lambda_dg": 0.8,
+      "lambda_r32": 0.5,
+      "passed": false
+    },
+    "C4": {
+      "checks": {
+        "clean_release": true,
+        "frozen_kernels": true,
+        "gate116_sources_untouched": true,
+        "global_supervisor_untouched": true,
+        "gpu_hours_lt_6": true,
+        "privacy_zero_findings": true,
+        "private_dirs_0700": true,
+        "purge_receipts": true,
+        "sealed_untouched": true,
+        "weights_untouched": true,
+        "zero_timed_captures_compiles": true
+      },
+      "passed": true
+    }
+  },
+  "criteria_reading": {
+    "accuracy": "paired item-stratified 10,000-draw bootstrap (seed 20261210) of Cond - in-session Primal @95 on the model's RULER 32K cohort; 'CI upper bound >= 0' = not significantly worse",
+    "c3": {
+      "dg": {
+        "dg_gw45k": 43.0,
+        "dg_humaneval": 94.5
+      },
+      "dg_runaways_max": 4,
+      "llada": {
+        "llada_humaneval": 81.0,
+        "llada_ruler32k": 88.5,
+        "llada_ruler4k": 80.5
+      },
+      "nc_ratio_max": 1.05,
+      "nc_rule": "N/C <= 1.05x the matched allkept control on HumanEval (where the spec places it; LLaDA: archived allkept_fa4, SDAR: in-session allkept_fa4); the N/C ratio is reported for every cell with an allkept control",
+      "sdar": {
+        "sdar_humaneval": 70.0,
+        "sdar_ruler32k": 61.5,
+        "sdar_ruler4k": 85.0
+      }
+    },
+    "dg": {
+      "gw45k_acc_min": 43.0,
+      "point": "lambda_dg",
+      "real": "attention / dense median < 0.50 and attention / EM@2B median < 1.00",
+      "stress_128k": "attention / dense median <= 0.30 and attention / EM@2B median < 1.00"
+    },
+    "latency": "E2E = median CUDA-graphed full decode step, amortized (1 - f) held + f refresh + FP8 commit / (N/C) with each arm's measured f and N/C; ratio = median ratio with the paired-round 95 % bootstrap interval (gate1_7_latency.ratio_ci); 'strictly faster than EM@2B' = ratio CI_hi < 1.0; '<= 1.00x Primal' and 'faster than Primal 97 %' = median ratio <= 1.00 / < 1.00; dense bars = median speedup; DG = real-mask GLOBAL-layer attention module (5 layers, amortized) with median ratios",
+    "llada": {
+      "acc_min": 88.5,
+      "aggressive": {
+        "acc_min": 85.0,
+        "configs": [
+          "8xreal",
+          "8x65536",
+          "4x131072"
+        ],
+        "lam": 0.65,
+        "primal97_ratio_lt": 1.0
+      },
+      "ci_hi_vs_primal95_min": 0.0,
+      "configs": [
+        "8xreal",
+        "8x65536",
+        "4x131072"
+      ],
+      "dense_min": {
+        "4x131072": 1.28,
+        "8x65536": 1.2
+      },
+      "em2b_ci_hi_lt": 1.0,
+      "point": "lambda_r32",
+      "primal95_ratio_max": 1.0
+    },
+    "pre_registered": "written by `gate1_17_report.py prereg-criteria` before any Stage 2A accuracy or Stage 3 latency was read; `final` applies it mechanically",
+    "sdar": {
+      "acc_min": 62.0,
+      "ci_hi_vs_primal95_min": 0.0,
+      "configs": [
+        "1xreal",
+        "4xreal",
+        "8xreal",
+        "4x65536"
+      ],
+      "dense_min": {
+        "4x65536": 1.5,
+        "4xreal": 1.28,
+        "8xreal": 1.48
+      },
+      "em2b": {
+        "1xreal": "median <= 1.00",
+        "4xreal": "CI_hi < 1.0",
+        "8xreal": "CI_hi < 1.0"
+      },
+      "point": "lambda_r32; else any Cond-Winner SDAR curve point (0.45, 0.55, 0.65, lambda_r32) meeting every SDAR check (the 'Pareto point' clause)",
+      "primal95_ratio_max": 1.0
+    }
+  },
+  "decision": "NO-GO",
+  "gate": "1.17",
+  "lambda_dg": 0.8,
+  "lambda_r32": 0.5,
+  "source_sha256": "58ebafd353353f3020d29760e5a0e3b060f5292e43492bad085ebeee1d5e2942",
+  "utc": "2026-12-11T00:11:19.603108+00:00",
+  "winner_mode": "rel_damp"
+}

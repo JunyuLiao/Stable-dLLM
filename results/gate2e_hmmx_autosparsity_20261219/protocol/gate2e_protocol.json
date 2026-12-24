@@ -1,0 +1,110 @@
+{
+ "accounting": {
+  "ci": "item-paired bootstrap, 10,000 draws, seed 20261219",
+  "effkv_per_call": "(kept tiles + 0.25 x discovery-scanned optional tiles [+ 0.25 x probe tiles]) / eligible tiles; dense / all-kept = 1",
+  "effkv_per_canvas": "N/C x EffKV/call"
+ },
+ "arms": {
+  "controls": [
+   "allkept_fa4",
+   "fix@97",
+   "fix@95",
+   "fix@90",
+   "fix@85",
+   "fix@80"
+  ],
+  "track_a": {
+   "arms": [
+    "hmmx@95:c2",
+    "hmmx@97:c2",
+    "hmmx@95:c2:call1"
+   ],
+   "rule": "H-MMX: per request, greedy minimax water-filling of the per-layer capped residual lam_l(b) over fine integer budgets, sum_l b_l <= sum_l b_nom(level), b_l in [b_nom / c, c b_nom]; probe = prefill last prompt block (Call-1 activation, SDAR / LLaDA); call1 = Gate 2D timing (solve after Call 1, apply from Call 5); DG uses call1 only"
+  },
+  "track_b": {
+   "initial": [
+    "auto:r2:mmx:c2"
+   ],
+   "rule": "Auto: total per-unit budget = sum_l N_eff^(2)_l (Renyi-2 effective support of the probe, activity weighted, fixed normalization), split by H-MMX (c = 2); per-layer skip clamped to [0.50, 0.995]; refinements in addenda after Stage 1"
+  }
+ },
+ "branch": "multi-models",
+ "cohorts": {
+  "inherited_exposed": {
+   "dg_gw45k_dev15": "DG",
+   "dg_lbv2_strat60": "DG",
+   "llada_lbv2_seen": "LLaDA (Gate 2D slice)",
+   "ruler32k_dev26": "SDAR / LLaDA (Gate 2D)"
+  },
+  "new": {
+   "lbv1_dev": "SDAR / LLaDA / DG, LongBench v1 GovReport, MultiNews, LCC, RepoBench-P, HotpotQA, 2WikiMQA, MuSiQue x 6 (4K-16K, label-free first-in-file selection), official metrics",
+   "ruler16k_dev": "SDAR / LLaDA, 13 tasks x 2, seed 20261220 + 50000 + 1000 ti, context 16384",
+   "ruler8k_dev": "SDAR / LLaDA, 13 tasks x 2, RULER c3f5e3b4, seed 20261220 + 1000 ti, context 8192"
+  },
+  "refused": [
+   "20261215",
+   "ruler4k",
+   "ruler_4k",
+   "ruler128k",
+   "ruler_128k",
+   "unseen",
+   "parents",
+   "gw90k",
+   "gw-90k",
+   "graphwalks90k",
+   "90k_bfs",
+   "aime26",
+   "sealed_reserve",
+   "sdar_le32k",
+   "sdar_gt32k",
+   "long108",
+   "llada_long"
+  ]
+ },
+ "decision": "D-083",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "frozen_stack": {
+  "allocator": "Stable-dLLM geo:2:disc=fast (r1_geo_row, FP8 fast_lse discovery, balanced cap = 2B)",
+  "frozen_files": [
+   "experiments/gate1_10_policy.py",
+   "experiments/gate1_11_kernels.py",
+   "experiments/gate1_13_kernels.py",
+   "experiments/gate1_13_policy.py",
+   "experiments/gate3_kernels.py",
+   "experiments/gate3_dg_consumer.py",
+   "experiments/gate1_15_sota.py",
+   "results/gate1_15_protocol_sota_audit_20261209/final_report/attempt001/sealed_cohort_inventory.json",
+   "Global_Supervisor"
+  ],
+  "refresh": "r = 4 within canvas, every canvas Call 1 (inherited V31 cross-step reuse; initial implementation by Yuhan)"
+ },
+ "frozen_utc": "2026-12-19T23:07:49.373815+00:00",
+ "gate": "2E",
+ "git_commit": "fa1e47fae2b58e6760fcbc2b28f98a72d210765a",
+ "handoff": "Global_Supervisor/GATE2E_HMMX_AUTOSPARSITY_HANDOFF.md",
+ "lease": {
+  "gpu": "GPU-1ef41b0c-39fa-fea6-ec30-392d06c5e0ee",
+  "hard_release_hours": 12.0,
+  "soft_cutoff_hours": 11.0,
+  "target_hours": [
+   8.0,
+   11.0
+  ],
+  "watchdog_hours": 11.6
+ },
+ "mode": "exploratory, exposed / newly generated dev cohorts only; no confirmation claim",
+ "stage3": {
+  "timing": "locked SM clock 1755 MHz, CUDA-graphed decode steps, real recorded keep maps, 0 timed captures, clocks reset with -rgc after"
+ },
+ "status": "frozen"
+}

@@ -1,0 +1,733 @@
+{
+  "gate": "2A-1",
+  "protocol_frozen_utc": "2026-12-12T20:17:44.970935+00:00",
+  "sota_calibration": {
+    "llada": {
+      "blasst": {
+        "c": 6589.918124402411,
+        "fit": {
+          "alpha": 0.04689190385842872,
+          "beta": 12.477059418160529,
+          "c": 6589.918124402411,
+          "grid": [
+            {
+              "c": 0.001,
+              "skip": 0.01569507615168901
+            },
+            {
+              "c": 0.001333521432163324,
+              "skip": 0.017694460546785973
+            },
+            {
+              "c": 0.0017782794100389228,
+              "skip": 0.019938507634987168
+            },
+            {
+              "c": 0.0023713737056616554,
+              "skip": 0.022426350367133387
+            },
+            {
+              "c": 0.0031622776601683794,
+              "skip": 0.02516830043501095
+            },
+            {
+              "c": 0.004216965034285823,
+              "skip": 0.02820795802491156
+            },
+            {
+              "c": 0.005623413251903491,
+              "skip": 0.03160276514363289
+            },
+            {
+              "c": 0.007498942093324558,
+              "skip": 0.03531240400527166
+            },
+            {
+              "c": 0.01,
+              "skip": 0.039384562313584434
+            },
+            {
+              "c": 0.01333521432163324,
+              "skip": 0.04384314585253228
+            },
+            {
+              "c": 0.01778279410038923,
+              "skip": 0.048726211886996246
+            },
+            {
+              "c": 0.023713737056616554,
+              "skip": 0.054080302377201066
+            },
+            {
+              "c": 0.03162277660168379,
+              "skip": 0.0599098764331084
+            },
+            {
+              "c": 0.042169650342858224,
+              "skip": 0.0662635817057582
+            },
+            {
+              "c": 0.05623413251903491,
+              "skip": 0.07316628392639496
+            },
+            {
+              "c": 0.07498942093324558,
+              "skip": 0.0806981232101628
+            },
+            {
+              "c": 0.1,
+              "skip": 0.08890638470228009
+            },
+            {
+              "c": 0.1333521432163324,
+              "skip": 0.09790960640922738
+            },
+            {
+              "c": 0.1778279410038923,
+              "skip": 0.10775309164957342
+            },
+            {
+              "c": 0.23713737056616552,
+              "skip": 0.11862381338129353
+            },
+            {
+              "c": 0.31622776601683794,
+              "skip": 0.13065136448764827
+            },
+            {
+              "c": 0.4216965034285822,
+              "skip": 0.14396053811548104
+            },
+            {
+              "c": 0.5623413251903491,
+              "skip": 0.158667209191712
+            },
+            {
+              "c": 0.7498942093324559,
+              "skip": 0.1749036027131207
+            },
+            {
+              "c": 1.0,
+              "skip": 0.19271988366677567
+            },
+            {
+              "c": 1.333521432163324,
+              "skip": 0.2122512497894309
+            },
+            {
+              "c": 1.7782794100389228,
+              "skip": 0.2336075066638921
+            },
+            {
+              "c": 2.371373705661655,
+              "skip": 0.2567618067322651
+            },
+            {
+              "c": 3.1622776601683795,
+              "skip": 0.28165011222093406
+            },
+            {
+              "c": 4.216965034285822,
+              "skip": 0.3081987858834488
+            },
+            {
+              "c": 5.623413251903491,
+              "skip": 0.3362993536767839
+            },
+            {
+              "c": 7.498942093324558,
+              "skip": 0.36576574065816464
+            },
+            {
+              "c": 10.0,
+              "skip": 0.39634383949185964
+            },
+            {
+              "c": 13.33521432163324,
+              "skip": 0.4277184778084961
+            },
+            {
+              "c": 17.78279410038923,
+              "skip": 0.4595474189185172
+            },
+            {
+              "c": 23.71373705661655,
+              "skip": 0.49156116536361566
+            },
+            {
+              "c": 31.622776601683793,
+              "skip": 0.5234258103193714
+            },
+            {
+              "c": 42.169650342858226,
+              "skip": 0.5547720837420851
+            },
+            {
+              "c": 56.23413251903491,
+              "skip": 0.585363559905665
+            },
+            {
+              "c": 74.98942093324558,
+              "skip": 0.6150885442987802
+            },
+            {
+              "c": 100.0,
+              "skip": 0.6437424752519397
+            },
+            {
+              "c": 133.3521432163324,
+              "skip": 0.6711611398475975
+            },
+            {
+              "c": 177.82794100389228,
+              "skip": 0.6972465924968043
+            },
+            {
+              "c": 237.13737056616552,
+              "skip": 0.721929995689527
+            },
+            {
+              "c": 316.22776601683796,
+              "skip": 0.7450914489134636
+            },
+            {
+              "c": 421.6965034285823,
+              "skip": 0.7668070666983758
+            },
+            {
+              "c": 562.341325190349,
+              "skip": 0.7869683750012386
+            },
+            {
+              "c": 749.8942093324558,
+              "skip": 0.8056134930190156
+            },
+            {
+              "c": 1000.0,
+              "skip": 0.8228951452678934
+            },
+            {
+              "c": 1333.521432163324,
+              "skip": 0.8389782259183289
+            },
+            {
+              "c": 1778.2794100389228,
+              "skip": 0.8540399845912978
+            },
+            {
+              "c": 2371.373705661655,
+              "skip": 0.8683403502383147
+            },
+            {
+              "c": 3162.2776601683795,
+              "skip": 0.8820927717827521
+            },
+            {
+              "c": 4216.965034285822,
+              "skip": 0.895491437270232
+            },
+            {
+              "c": 5623.413251903491,
+              "skip": 0.9087429521289773
+            },
+            {
+              "c": 7498.942093324558,
+              "skip": 0.9217537060158348
+            },
+            {
+              "c": 10000.0,
+              "skip": 0.9345067605061586
+            }
+          ],
+          "points_in_bounds": 46,
+          "target": 0.95
+        },
+        "rule": "reused frozen Gate 1.15 Algorithm-2 calibration (exposed RULER-32K dev26 dense trajectory, label-free); handoff Stage 0C item 1",
+        "source": "results/gate1_15_protocol_sota_audit_20261209/stage2_exposed_sanity/attempt001/llada_ruler32k_95/blasst_calibration_llada_ruler32k.json"
+      },
+      "dev_input_sha256": "635d3b72abed41bf0e7e15a628be4a1e1cff731cf0bdf6d9d2990cc91d61a14c",
+      "dev_items": 8,
+      "geo95_reference_physical_skip_dev": 0.9486819663636953,
+      "matched": {
+        "flashblock_sparsed": {
+          "dense_layer_call_fraction_dev": 0.1574074074074074,
+          "flag": "capped_by_dense_calls",
+          "grid": {
+            "0.95": {
+              "dense_layer_call_fraction": 0.1452991452991453,
+              "n": 8,
+              "physical_skip": 0.8116830190282025,
+              "pv_skip": 0.8116830190282025
+            },
+            "max_sparse_1tile": {
+              "dense_layer_call_fraction": 0.1574074074074074,
+              "n": 8,
+              "physical_skip": 0.8390055870810841,
+              "pv_skip": 0.8390055870810841
+            }
+          },
+          "knob": "max_sparse_1tile",
+          "physical_skip_dev": 0.8390055870810841,
+          "rule": "sparsest setting stays below the geo@95 reference skip; flag capped_by_dense_calls when dense first / anchor calls exist (dense-call fraction > 0), else capped_by_method_minimum_reads (protected / grace pages bound the reads)",
+          "target": 0.9486819663636953
+        },
+        "mage": {
+          "dense_layer_call_fraction_dev": 0.11180124223602485,
+          "flag": "capped_by_dense_calls",
+          "grid": {
+            "0.95": {
+              "dense_layer_call_fraction": 0.17346938775510204,
+              "n": 8,
+              "physical_skip": 0.3465220567347105,
+              "pv_skip": 0.3465220567347105
+            },
+            "max_sparse_1tile": {
+              "dense_layer_call_fraction": 0.11180124223602485,
+              "n": 8,
+              "physical_skip": 0.8647639438535741,
+              "pv_skip": 0.8647639438535741
+            }
+          },
+          "knob": "max_sparse_1tile",
+          "physical_skip_dev": 0.8647639438535741,
+          "rule": "sparsest setting stays below the geo@95 reference skip; flag capped_by_dense_calls when dense first / anchor calls exist (dense-call fraction > 0), else capped_by_method_minimum_reads (protected / grace pages bound the reads)",
+          "target": 0.9486819663636953
+        },
+        "risa": {
+          "dense_layer_call_fraction_dev": 0.0,
+          "flag": "capped_by_method_minimum_reads",
+          "grid": {
+            "0.95": {
+              "dense_layer_call_fraction": 0.0,
+              "n": 8,
+              "physical_skip": 0.6980173895346208,
+              "pv_skip": 0.6980173895346208
+            },
+            "max_sparse_1tile": {
+              "dense_layer_call_fraction": 0.0,
+              "n": 8,
+              "physical_skip": 0.8442387471478946,
+              "pv_skip": 0.8442387471478946
+            }
+          },
+          "knob": "max_sparse_1tile",
+          "physical_skip_dev": 0.8442387471478946,
+          "rule": "sparsest setting stays below the geo@95 reference skip; flag capped_by_dense_calls when dense first / anchor calls exist (dense-call fraction > 0), else capped_by_method_minimum_reads (protected / grace pages bound the reads)",
+          "target": 0.9486819663636953
+        },
+        "sparse_d": {
+          "dense_layer_call_fraction_dev": 0.10215053763440861,
+          "flag": "capped_by_dense_calls",
+          "grid": {
+            "0.95": {
+              "dense_layer_call_fraction": 0.17,
+              "n": 8,
+              "physical_skip": 0.788287443620974,
+              "pv_skip": 0.788287443620974
+            },
+            "max_sparse_1tile": {
+              "dense_layer_call_fraction": 0.10215053763440861,
+              "n": 8,
+              "physical_skip": 0.8941723829605509,
+              "pv_skip": 0.8941723829605509
+            }
+          },
+          "knob": "max_sparse_1tile",
+          "physical_skip_dev": 0.8941723829605509,
+          "rule": "sparsest setting stays below the geo@95 reference skip; flag capped_by_dense_calls when dense first / anchor calls exist (dense-call fraction > 0), else capped_by_method_minimum_reads (protected / grace pages bound the reads)",
+          "target": 0.9486819663636953
+        },
+        "step_dllm": {
+          "dense_layer_call_fraction_dev": 0.2702702702702703,
+          "flag": "capped_by_dense_calls",
+          "grid": {
+            "0.95": {
+              "dense_layer_call_fraction": 0.26595744680851063,
+              "n": 8,
+              "physical_skip": 0.6288895600203459,
+              "pv_skip": 0.6288895600203459
+            },
+            "max_sparse_1tile": {
+              "dense_layer_call_fraction": 0.2702702702702703,
+              "n": 8,
+              "physical_skip": 0.7253938300522624,
+              "pv_skip": 0.7253938300522624
+            }
+          },
+          "knob": "max_sparse_1tile",
+          "physical_skip_dev": 0.7253938300522624,
+          "rule": "sparsest setting stays below the geo@95 reference skip; flag capped_by_dense_calls when dense first / anchor calls exist (dense-call fraction > 0), else capped_by_method_minimum_reads (protected / grace pages bound the reads)",
+          "target": 0.9486819663636953
+        }
+      },
+      "nominal": {
+        "knob": 0.95,
+        "rule": "build(skip=0.95) + prefix_budget(T, 1, 0.95) (Gate 1.15)"
+      }
+    },
+    "sdar": {
+      "blasst": {
+        "c": 12448.922175123136,
+        "fit": {
+          "alpha": 0.1505060694419818,
+          "beta": 11.91909599258339,
+          "c": 12448.922175123136,
+          "grid": [
+            {
+              "c": 0.001,
+              "skip": 0.01861642495779466
+            },
+            {
+              "c": 0.001333521432163324,
+              "skip": 0.020118213002864697
+            },
+            {
+              "c": 0.0017782794100389228,
+              "skip": 0.0217284774618959
+            },
+            {
+              "c": 0.0023713737056616554,
+              "skip": 0.023466494317910695
+            },
+            {
+              "c": 0.0031622776601683794,
+              "skip": 0.025345677701141767
+            },
+            {
+              "c": 0.004216965034285823,
+              "skip": 0.027375980549138368
+            },
+            {
+              "c": 0.005623413251903491,
+              "skip": 0.029559777812126178
+            },
+            {
+              "c": 0.007498942093324558,
+              "skip": 0.031920841488507476
+            },
+            {
+              "c": 0.01,
+              "skip": 0.03445688982637398
+            },
+            {
+              "c": 0.01333521432163324,
+              "skip": 0.037213432528223275
+            },
+            {
+              "c": 0.01778279410038923,
+              "skip": 0.04019637965287136
+            },
+            {
+              "c": 0.023713737056616554,
+              "skip": 0.04341469109372712
+            },
+            {
+              "c": 0.03162277660168379,
+              "skip": 0.04689210671184201
+            },
+            {
+              "c": 0.042169650342858224,
+              "skip": 0.05067037613966759
+            },
+            {
+              "c": 0.05623413251903491,
+              "skip": 0.05478611667472928
+            },
+            {
+              "c": 0.07498942093324558,
+              "skip": 0.05928048662222354
+            },
+            {
+              "c": 0.1,
+              "skip": 0.06418155153062231
+            },
+            {
+              "c": 0.1333521432163324,
+              "skip": 0.06955984324377246
+            },
+            {
+              "c": 0.1778279410038923,
+              "skip": 0.0754712004087254
+            },
+            {
+              "c": 0.23713737056616552,
+              "skip": 0.08197752599063256
+            },
+            {
+              "c": 0.31622776601683794,
+              "skip": 0.08915577930350493
+            },
+            {
+              "c": 0.4216965034285822,
+              "skip": 0.09710056306695429
+            },
+            {
+              "c": 0.5623413251903491,
+              "skip": 0.10595085846834106
+            },
+            {
+              "c": 0.7498942093324559,
+              "skip": 0.11579200945650546
+            },
+            {
+              "c": 1.0,
+              "skip": 0.12673532695975107
+            },
+            {
+              "c": 1.333521432163324,
+              "skip": 0.13892226995518664
+            },
+            {
+              "c": 1.7782794100389228,
+              "skip": 0.15250940197480678
+            },
+            {
+              "c": 2.371373705661655,
+              "skip": 0.16763768065304743
+            },
+            {
+              "c": 3.1622776601683795,
+              "skip": 0.18443616637707058
+            },
+            {
+              "c": 4.216965034285822,
+              "skip": 0.2030747532519914
+            },
+            {
+              "c": 5.623413251903491,
+              "skip": 0.22365159517468733
+            },
+            {
+              "c": 7.498942093324558,
+              "skip": 0.24627395376725852
+            },
+            {
+              "c": 10.0,
+              "skip": 0.27098855352406365
+            },
+            {
+              "c": 13.33521432163324,
+              "skip": 0.2976942903394198
+            },
+            {
+              "c": 17.78279410038923,
+              "skip": 0.32633694528875695
+            },
+            {
+              "c": 23.71373705661655,
+              "skip": 0.3566732193439497
+            },
+            {
+              "c": 31.622776601683793,
+              "skip": 0.38848647140937864
+            },
+            {
+              "c": 42.169650342858226,
+              "skip": 0.4215470351211367
+            },
+            {
+              "c": 56.23413251903491,
+              "skip": 0.4555670273043046
+            },
+            {
+              "c": 74.98942093324558,
+              "skip": 0.490187049537181
+            },
+            {
+              "c": 100.0,
+              "skip": 0.5250869752407679
+            },
+            {
+              "c": 133.3521432163324,
+              "skip": 0.5598017673074803
+            },
+            {
+              "c": 177.82794100389228,
+              "skip": 0.5940187036039494
+            },
+            {
+              "c": 237.13737056616552,
+              "skip": 0.6274344332483056
+            },
+            {
+              "c": 316.22776601683796,
+              "skip": 0.6597408008247319
+            },
+            {
+              "c": 421.6965034285823,
+              "skip": 0.6906309364114437
+            },
+            {
+              "c": 562.341325190349,
+              "skip": 0.7199992495285836
+            },
+            {
+              "c": 749.8942093324558,
+              "skip": 0.7477232775871133
+            },
+            {
+              "c": 1000.0,
+              "skip": 0.7737555633610753
+            },
+            {
+              "c": 1333.521432163324,
+              "skip": 0.7980583968830164
+            },
+            {
+              "c": 1778.2794100389228,
+              "skip": 0.8206391890260357
+            },
+            {
+              "c": 2371.373705661655,
+              "skip": 0.8416131329104161
+            },
+            {
+              "c": 3162.2776601683795,
+              "skip": 0.8610590968088073
+            },
+            {
+              "c": 4216.965034285822,
+              "skip": 0.8791311953870715
+            },
+            {
+              "c": 5623.413251903491,
+              "skip": 0.8959457626414454
+            },
+            {
+              "c": 7498.942093324558,
+              "skip": 0.9116496148454198
+            },
+            {
+              "c": 10000.0,
+              "skip": 0.9263605450309588
+            }
+          ],
+          "points_in_bounds": 44,
+          "target": 0.95
+        },
+        "rule": "Algorithm 2 refit on exposed RULER-32K dev26 (dense allkept_exact trajectory, label-free) under the Gate 1.16 RMSNorm pin",
+        "source": "results/gate2a1_longbenchv2_20261212/stage0/calibration/sdar/blasst_calibration_sdar_ruler32k.json"
+      },
+      "dev_input_sha256": "2f19840da9058db02f7803e6d09448df5f204dfcb0b916a4bdf572cdd90421f0",
+      "dev_items": 8,
+      "geo95_reference_physical_skip_dev": 0.9487708577210769,
+      "matched": {
+        "flashblock_sparsed": {
+          "dense_layer_call_fraction_dev": 0.0728476821192053,
+          "flag": "capped_by_dense_calls",
+          "grid": {
+            "0.95": {
+              "dense_layer_call_fraction": 0.10576923076923077,
+              "n": 8,
+              "physical_skip": 0.8493126656340315,
+              "pv_skip": 0.8493126656340315
+            },
+            "max_sparse_1tile": {
+              "dense_layer_call_fraction": 0.0728476821192053,
+              "n": 8,
+              "physical_skip": 0.9234909067869624,
+              "pv_skip": 0.9234909067869624
+            }
+          },
+          "knob": "max_sparse_1tile",
+          "physical_skip_dev": 0.9234909067869624,
+          "rule": "sparsest setting stays below the geo@95 reference skip; flag capped_by_dense_calls when dense first / anchor calls exist (dense-call fraction > 0), else capped_by_method_minimum_reads (protected / grace pages bound the reads)",
+          "target": 0.9487708577210769
+        },
+        "mage": {
+          "dense_layer_call_fraction_dev": 0.08870967741935484,
+          "flag": "capped_by_dense_calls",
+          "grid": {
+            "0.95": {
+              "dense_layer_call_fraction": 0.10185185185185185,
+              "n": 8,
+              "physical_skip": 0.48779386411520487,
+              "pv_skip": 0.48779386411520487
+            },
+            "max_sparse_1tile": {
+              "dense_layer_call_fraction": 0.08870967741935484,
+              "n": 8,
+              "physical_skip": 0.8722386361592287,
+              "pv_skip": 0.8722386361592287
+            }
+          },
+          "knob": "max_sparse_1tile",
+          "physical_skip_dev": 0.8722386361592287,
+          "rule": "sparsest setting stays below the geo@95 reference skip; flag capped_by_dense_calls when dense first / anchor calls exist (dense-call fraction > 0), else capped_by_method_minimum_reads (protected / grace pages bound the reads)",
+          "target": 0.9487708577210769
+        },
+        "risa": {
+          "dense_layer_call_fraction_dev": 0.0,
+          "flag": "capped_by_method_minimum_reads",
+          "grid": {
+            "0.95": {
+              "dense_layer_call_fraction": 0.0,
+              "n": 8,
+              "physical_skip": 0.7880097465789044,
+              "pv_skip": 0.7880097465789044
+            },
+            "max_sparse_1tile": {
+              "dense_layer_call_fraction": 0.0,
+              "n": 8,
+              "physical_skip": 0.9083319177932413,
+              "pv_skip": 0.9083319177932413
+            }
+          },
+          "knob": "max_sparse_1tile",
+          "physical_skip_dev": 0.9083319177932413,
+          "rule": "sparsest setting stays below the geo@95 reference skip; flag capped_by_dense_calls when dense first / anchor calls exist (dense-call fraction > 0), else capped_by_method_minimum_reads (protected / grace pages bound the reads)",
+          "target": 0.9487708577210769
+        },
+        "sparse_d": {
+          "dense_layer_call_fraction_dev": 0.052132701421800945,
+          "flag": "capped_by_dense_calls",
+          "grid": {
+            "0.95": {
+              "dense_layer_call_fraction": 0.09565217391304348,
+              "n": 8,
+              "physical_skip": 0.8593444502887371,
+              "pv_skip": 0.8593444502887371
+            },
+            "max_sparse_1tile": {
+              "dense_layer_call_fraction": 0.052132701421800945,
+              "n": 8,
+              "physical_skip": 0.9441136858824877,
+              "pv_skip": 0.9441136858824877
+            }
+          },
+          "knob": "max_sparse_1tile",
+          "physical_skip_dev": 0.9441136858824877,
+          "rule": "sparsest setting stays below the geo@95 reference skip; flag capped_by_dense_calls when dense first / anchor calls exist (dense-call fraction > 0), else capped_by_method_minimum_reads (protected / grace pages bound the reads)",
+          "target": 0.9487708577210769
+        },
+        "step_dllm": {
+          "dense_layer_call_fraction_dev": 0.21014492753623187,
+          "flag": "capped_by_dense_calls",
+          "grid": {
+            "0.95": {
+              "dense_layer_call_fraction": 0.21100917431192662,
+              "n": 8,
+              "physical_skip": 0.6822719345147163,
+              "pv_skip": 0.6822719345147163
+            },
+            "max_sparse_1tile": {
+              "dense_layer_call_fraction": 0.21014492753623187,
+              "n": 8,
+              "physical_skip": 0.7866381359387262,
+              "pv_skip": 0.7866381359387262
+            }
+          },
+          "knob": "max_sparse_1tile",
+          "physical_skip_dev": 0.7866381359387262,
+          "rule": "sparsest setting stays below the geo@95 reference skip; flag capped_by_dense_calls when dense first / anchor calls exist (dense-call fraction > 0), else capped_by_method_minimum_reads (protected / grace pages bound the reads)",
+          "target": 0.9487708577210769
+        }
+      },
+      "nominal": {
+        "knob": 0.95,
+        "rule": "build(skip=0.95) + prefix_budget(T, 1, 0.95) (Gate 1.15)"
+      }
+    }
+  },
+  "source": "results/gate2a1_longbenchv2_20261212/protocol/gate2a1_protocol.json"
+}

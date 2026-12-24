@@ -1,0 +1,2344 @@
+{
+ "branch": "multi-models",
+ "clock": {
+  "after": {
+   "mem_mhz": 2619.0,
+   "power_w": 155.19,
+   "sm_mhz": 1935.0,
+   "temp_c": 44.0,
+   "throttle": "0x0000000000000024"
+  },
+  "before": {
+   "mem_mhz": 2619.0,
+   "power_w": 124.97,
+   "sm_mhz": 1755.0,
+   "temp_c": 41.0,
+   "throttle": "0x0000000000000000"
+  },
+  "locked": true,
+  "mhz": 1755,
+  "reset_returncode": 0,
+  "reset_utc": "2026-12-22T16:23:12.095256+00:00",
+  "stderr": "",
+  "stdout": "GPU clocks set to \"(gpuClkMin 1755, gpuClkMax 1755)\" for GPU 00000000:04:00.0\nAll done.",
+  "utc": "2026-12-22T16:14:47.971683+00:00"
+ },
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gap_ms": 150.0,
+ "gate": "2J",
+ "git_commit": "f84f973c0342a620795029626be5f4cb11b458d0",
+ "lease_hours": 6.7254,
+ "model": "sdar",
+ "results": {
+  "sdar_1x16384": {
+   "chosen": {
+    "allkept": "4",
+    "dense_native": "(1, None)",
+    "dense_varlen": "8",
+    "fused_gate2h": "8",
+    "fused_native": "(1, 160)",
+    "sparse": "4"
+   },
+   "seconds": 76.4,
+   "stats": {
+    "allkept_0_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.02187,
+     "max_power_w": 185.9,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 10.5044
+    },
+    "allkept_1_store": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01319,
+     "max_power_w": 195.2,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 10.35434
+    },
+    "attn_dense_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00846,
+     "max_power_w": 190.5,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 1.54455
+    },
+    "attn_dense_native": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.03247,
+     "max_power_w": 285.6,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 6.2523
+    },
+    "attn_fused_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00351,
+     "max_power_w": 185.4,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 1.7037
+    },
+    "attn_fused_gqa_merge": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.03612,
+     "max_power_w": 197.6,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 6.6007
+    },
+    "attn_fused_native": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.03416,
+     "max_power_w": 187.6,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 6.3691
+    },
+    "commit_0_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01332,
+     "max_power_w": 184.1,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 9.2399
+    },
+    "commit_1_prune": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00634,
+     "max_power_w": 191.6,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 9.01462
+    },
+    "commit_2_native_all": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.03484,
+     "max_power_w": 185.1,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 13.44866
+    },
+    "commit_2_varlen_all": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00899,
+     "max_power_w": 301.6,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 8.91712
+    },
+    "commit_3_native_fp8": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.03028,
+     "max_power_w": 182.5,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 13.54952
+    },
+    "commit_3_varlen_fp8": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00756,
+     "max_power_w": 184.7,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 8.99346
+    },
+    "commit_fp8_pass": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00223,
+     "max_power_w": 178.9,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 0.33022
+    },
+    "dense_0_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01102,
+     "max_power_w": 170.6,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 9.66955
+    },
+    "dense_1_native_attention": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.03859,
+     "max_power_w": 184.9,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 14.37381
+    },
+    "dense_2_native_store": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.03514,
+     "max_power_w": 188.4,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 14.22687
+    },
+    "dense_2_varlen_store": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01084,
+     "max_power_w": 186.2,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 9.57378
+    },
+    "fused_0_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.02441,
+     "max_power_w": 190.8,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 9.95394
+    },
+    "fused_1_gqa_merge": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.05372,
+     "max_power_w": 176.5,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 14.87332
+    },
+    "fused_1_native_attention": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.0418,
+     "max_power_w": 236.4,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 14.49574
+    },
+    "fused_2_prune": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.04876,
+     "max_power_w": 190.9,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 14.49785
+    },
+    "fused_3_gqa_all": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.07947,
+     "max_power_w": 183.8,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 14.7975
+    },
+    "fused_3_native_all": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.03849,
+     "max_power_w": 175.0,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 14.52326
+    },
+    "fused_3_varlen_all": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01168,
+     "max_power_w": 186.7,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 10.08459
+    },
+    "held_0_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.0025,
+     "max_power_w": 186.0,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 8.85499
+    },
+    "held_1_store": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00706,
+     "max_power_w": 180.1,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 8.6917
+    },
+    "refresh_0_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00998,
+     "max_power_w": 303.7,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 10.77026
+    },
+    "refresh_1_store": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01269,
+     "max_power_w": 178.6,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 10.60886
+    }
+   },
+   "tuning": {
+    "allkept": {
+     "best": "4",
+     "ms_per_layer": {
+      "1": 0.22301,
+      "2": 0.11784,
+      "4": 0.06788,
+      "8": 0.07589
+     }
+    },
+    "dense_native": {
+     "best": "(1, None)",
+     "ms_per_layer": {
+      "(1, None)": 0.17822,
+      "(16, None)": 0.1838,
+      "(2, None)": 0.18319,
+      "(32, None)": 0.19062,
+      "(4, None)": 0.18335,
+      "(8, None)": 0.18353
+     }
+    },
+    "dense_native_tile": {
+     "best": "(1, None)",
+     "ms_per_layer": {
+      "(1, 160)": 0.18187,
+      "(1, 176)": 0.18165,
+      "(1, None)": 0.17872
+     }
+    },
+    "dense_varlen": {
+     "best": "8",
+     "ms_per_layer": {
+      "1": 0.17843,
+      "16": 0.05481,
+      "2": 0.1044,
+      "32": 0.08102,
+      "4": 0.06369,
+      "8": 0.04867
+     }
+    },
+    "fused_gate2h": {
+     "best": "8",
+     "ms_per_layer": {
+      "1": 0.18672,
+      "16": 0.07079,
+      "2": 0.10681,
+      "32": 0.10361,
+      "4": 0.06624,
+      "8": 0.05345
+     }
+    },
+    "fused_native": {
+     "best": "(1, None)",
+     "ms_per_layer": {
+      "(1, None)": 0.18535,
+      "(16, None)": 0.20322,
+      "(2, None)": 0.20288,
+      "(32, None)": 0.20336,
+      "(4, None)": 0.20293,
+      "(8, None)": 0.20325
+     }
+    },
+    "fused_native_tile": {
+     "best": "(1, 160)",
+     "ms_per_layer": {
+      "(1, 160)": 0.1813,
+      "(1, 176)": 0.18338,
+      "(1, None)": 0.18552
+     }
+    },
+    "sparse": {
+     "best": "4",
+     "ms_per_layer": {
+      "1": 0.02313,
+      "2": 0.02012,
+      "4": 0.01902,
+      "8": 0.02455
+     }
+    }
+   }
+  },
+  "sdar_1x32768": {
+   "chosen": {
+    "allkept": "4",
+    "dense_native": "(1, None)",
+    "dense_varlen": "8",
+    "fused_gate2h": "8",
+    "fused_native": "(1, 160)",
+    "sparse": "4"
+   },
+   "seconds": 105.1,
+   "stats": {
+    "allkept_0_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.0102,
+     "max_power_w": 191.3,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 12.44566
+    },
+    "allkept_1_store": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.0156,
+     "max_power_w": 196.7,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 12.30874
+    },
+    "attn_dense_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01468,
+     "max_power_w": 183.7,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 2.34572
+    },
+    "attn_dense_native": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01017,
+     "max_power_w": 238.0,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 12.29424
+    },
+    "attn_fused_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00598,
+     "max_power_w": 189.7,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 2.57529
+    },
+    "attn_fused_gqa_merge": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00321,
+     "max_power_w": 197.2,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 12.73004
+    },
+    "attn_fused_native": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00782,
+     "max_power_w": 190.8,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 12.34087
+    },
+    "commit_0_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.0073,
+     "max_power_w": 195.1,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 10.0395
+    },
+    "commit_1_prune": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00548,
+     "max_power_w": 197.5,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 9.80776
+    },
+    "commit_2_native_all": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.0081,
+     "max_power_w": 197.2,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 19.32925
+    },
+    "commit_2_varlen_all": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01224,
+     "max_power_w": 190.9,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 9.70268
+    },
+    "commit_3_native_fp8": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01246,
+     "max_power_w": 196.3,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 19.43862
+    },
+    "commit_3_varlen_fp8": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01044,
+     "max_power_w": 189.8,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 9.78053
+    },
+    "commit_fp8_pass": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00055,
+     "max_power_w": 191.5,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 0.3297
+    },
+    "dense_0_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00831,
+     "max_power_w": 191.8,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 10.47422
+    },
+    "dense_1_native_attention": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01578,
+     "max_power_w": 182.4,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 20.41443
+    },
+    "dense_2_native_store": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00754,
+     "max_power_w": 342.2,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 20.27746
+    },
+    "dense_2_varlen_store": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.0083,
+     "max_power_w": 186.9,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 10.36282
+    },
+    "fused_0_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.0088,
+     "max_power_w": 183.8,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 10.83352
+    },
+    "fused_1_gqa_merge": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01002,
+     "max_power_w": 201.0,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 21.06224
+    },
+    "fused_1_native_attention": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01242,
+     "max_power_w": 186.9,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 20.53237
+    },
+    "fused_2_prune": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01364,
+     "max_power_w": 326.5,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 20.51978
+    },
+    "fused_3_gqa_all": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01399,
+     "max_power_w": 182.5,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 20.84038
+    },
+    "fused_3_native_all": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01889,
+     "max_power_w": 183.2,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 20.53138
+    },
+    "fused_3_varlen_all": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.008,
+     "max_power_w": 192.3,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 10.94246
+    },
+    "held_0_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00788,
+     "max_power_w": 282.0,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 9.06979
+    },
+    "held_1_store": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.0068,
+     "max_power_w": 195.1,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 8.92583
+    },
+    "refresh_0_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00864,
+     "max_power_w": 200.2,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 11.31129
+    },
+    "refresh_1_store": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00534,
+     "max_power_w": 193.3,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 11.14714
+    }
+   },
+   "tuning": {
+    "allkept": {
+     "best": "4",
+     "ms_per_layer": {
+      "1": 0.43512,
+      "2": 0.22594,
+      "4": 0.12288,
+      "8": 0.12953
+     }
+    },
+    "dense_native": {
+     "best": "(1, None)",
+     "ms_per_layer": {
+      "(1, None)": 0.34936,
+      "(16, None)": 0.3556,
+      "(2, None)": 0.35546,
+      "(32, None)": 0.36191,
+      "(4, None)": 0.35678,
+      "(8, None)": 0.35488
+     }
+    },
+    "dense_native_tile": {
+     "best": "(1, None)",
+     "ms_per_layer": {
+      "(1, 160)": 0.35343,
+      "(1, 176)": 0.35318,
+      "(1, None)": 0.34886
+     }
+    },
+    "dense_varlen": {
+     "best": "8",
+     "ms_per_layer": {
+      "1": 0.34892,
+      "16": 0.07719,
+      "2": 0.19076,
+      "32": 0.10632,
+      "4": 0.10774,
+      "8": 0.07294
+     }
+    },
+    "fused_gate2h": {
+     "best": "8",
+     "ms_per_layer": {
+      "1": 0.36221,
+      "16": 0.09737,
+      "2": 0.19332,
+      "32": 0.12992,
+      "4": 0.11078,
+      "8": 0.07927
+     }
+    },
+    "fused_native": {
+     "best": "(1, None)",
+     "ms_per_layer": {
+      "(1, None)": 0.35994,
+      "(16, None)": 0.39066,
+      "(2, None)": 0.38926,
+      "(32, None)": 0.3902,
+      "(4, None)": 0.39135,
+      "(8, None)": 0.3905
+     }
+    },
+    "fused_native_tile": {
+     "best": "(1, 160)",
+     "ms_per_layer": {
+      "(1, 160)": 0.35025,
+      "(1, 176)": 0.35606,
+      "(1, None)": 0.35917
+     }
+    },
+    "sparse": {
+     "best": "4",
+     "ms_per_layer": {
+      "1": 0.03469,
+      "2": 0.02607,
+      "4": 0.02353,
+      "8": 0.02823
+     }
+    }
+   }
+  },
+  "sdar_4x32768": {
+   "chosen": {
+    "allkept": "1",
+    "dense_native": "(1, None)",
+    "dense_varlen": "4",
+    "fused_gate2h": "2",
+    "fused_native": "(1, 160)",
+    "sparse": "1"
+   },
+   "seconds": 78.8,
+   "stats": {
+    "allkept_0_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.15219,
+     "max_power_w": 246.1,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 25.51411
+    },
+    "allkept_1_store": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.10661,
+     "max_power_w": 251.0,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 25.20627
+    },
+    "attn_dense_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00256,
+     "max_power_w": 246.1,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 7.07588
+    },
+    "attn_dense_native": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01171,
+     "max_power_w": 248.7,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 12.48144
+    },
+    "attn_fused_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.02515,
+     "max_power_w": 519.7,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 8.07886
+    },
+    "attn_fused_gqa_merge": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.07077,
+     "max_power_w": 258.9,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 12.94471
+    },
+    "attn_fused_native": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01418,
+     "max_power_w": 249.4,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 12.52402
+    },
+    "commit_0_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.03303,
+     "max_power_w": 246.5,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 16.20625
+    },
+    "commit_1_prune": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01171,
+     "max_power_w": 248.1,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 15.81554
+    },
+    "commit_2_native_all": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.0744,
+     "max_power_w": 444.5,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 20.46598
+    },
+    "commit_2_varlen_all": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.0126,
+     "max_power_w": 241.4,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 15.63925
+    },
+    "commit_3_native_fp8": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.03134,
+     "max_power_w": 256.8,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 20.57832
+    },
+    "commit_3_varlen_fp8": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01981,
+     "max_power_w": 255.8,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 15.68653
+    },
+    "commit_fp8_pass": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00206,
+     "max_power_w": 253.3,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 0.34507
+    },
+    "dense_0_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.02338,
+     "max_power_w": 262.2,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 16.64864
+    },
+    "dense_1_native_attention": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.15194,
+     "max_power_w": 252.7,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 21.58974
+    },
+    "dense_2_native_store": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.08774,
+     "max_power_w": 248.4,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 21.4517
+    },
+    "dense_2_varlen_store": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.03258,
+     "max_power_w": 244.9,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 16.46633
+    },
+    "fused_0_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.04383,
+     "max_power_w": 254.0,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 19.47906
+    },
+    "fused_1_gqa_merge": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.18472,
+     "max_power_w": 605.2,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 24.23509
+    },
+    "fused_1_native_attention": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.12004,
+     "max_power_w": 245.5,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 23.47955
+    },
+    "fused_2_prune": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.19965,
+     "max_power_w": 346.4,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 23.4625
+    },
+    "fused_3_gqa_all": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.04693,
+     "max_power_w": 250.0,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 24.07778
+    },
+    "fused_3_native_all": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.13506,
+     "max_power_w": 244.6,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 23.292
+    },
+    "fused_3_varlen_all": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.04948,
+     "max_power_w": 278.5,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 19.43114
+    },
+    "held_0_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00631,
+     "max_power_w": 258.6,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 11.30031
+    },
+    "held_1_store": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.02524,
+     "max_power_w": 250.7,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 11.14892
+    },
+    "refresh_0_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 1,
+     "iqr_ms": 0.02084,
+     "max_power_w": 246.0,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 15.83715
+    },
+    "refresh_1_store": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.04869,
+     "max_power_w": 248.2,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 15.68164
+    }
+   },
+   "tuning": {
+    "allkept": {
+     "best": "1",
+     "ms_per_layer": {
+      "1": 0.43438,
+      "2": 0.43443,
+      "4": 0.44207,
+      "8": 0.45832
+     }
+    },
+    "dense_native": {
+     "best": "(1, None)",
+     "ms_per_layer": {
+      "(1, None)": 0.34782,
+      "(16, None)": 0.37862,
+      "(2, None)": 0.35294,
+      "(32, None)": 0.40352,
+      "(4, None)": 0.35364,
+      "(8, None)": 0.36429
+     }
+    },
+    "dense_native_tile": {
+     "best": "(1, None)",
+     "ms_per_layer": {
+      "(1, 160)": 0.34856,
+      "(1, 176)": 0.35001,
+      "(1, None)": 0.34699
+     }
+    },
+    "dense_varlen": {
+     "best": "4",
+     "ms_per_layer": {
+      "1": 0.34826,
+      "16": 0.2475,
+      "2": 0.20142,
+      "32": 0.30358,
+      "4": 0.20037,
+      "8": 0.21598
+     }
+    },
+    "fused_gate2h": {
+     "best": "2",
+     "ms_per_layer": {
+      "1": 0.36046,
+      "16": 0.31846,
+      "2": 0.22814,
+      "32": 0.41506,
+      "4": 0.24346,
+      "8": 0.26833
+     }
+    },
+    "fused_native": {
+     "best": "(1, None)",
+     "ms_per_layer": {
+      "(1, None)": 0.35962,
+      "(16, None)": 0.39322,
+      "(2, None)": 0.39125,
+      "(32, None)": 0.3944,
+      "(4, None)": 0.39163,
+      "(8, None)": 0.39175
+     }
+    },
+    "fused_native_tile": {
+     "best": "(1, 160)",
+     "ms_per_layer": {
+      "(1, 160)": 0.35118,
+      "(1, 176)": 0.35395,
+      "(1, None)": 0.36016
+     }
+    },
+    "sparse": {
+     "best": "1",
+     "ms_per_layer": {
+      "1": 0.05355,
+      "2": 0.05535,
+      "4": 0.06263,
+      "8": 0.0746
+     }
+    }
+   }
+  },
+  "sdar_4x65536": {
+   "chosen": {
+    "allkept": "2",
+    "dense_native": "(1, None)",
+    "dense_varlen": "4",
+    "fused_gate2h": "2",
+    "fused_native": "(1, 160)",
+    "sparse": "1"
+   },
+   "seconds": 82.5,
+   "stats": {
+    "allkept_0_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.13488,
+     "max_power_w": 252.1,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 40.62016
+    },
+    "allkept_1_store": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.29096,
+     "max_power_w": 361.7,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 40.31152
+    },
+    "attn_dense_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00254,
+     "max_power_w": 247.0,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 13.2099
+    },
+    "attn_dense_native": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.17302,
+     "max_power_w": 238.0,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 24.5849
+    },
+    "attn_fused_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 1,
+     "iqr_ms": 0.07705,
+     "max_power_w": 242.1,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 15.57676
+    },
+    "attn_fused_gqa_merge": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.15336,
+     "max_power_w": 235.4,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 25.38928
+    },
+    "attn_fused_native": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.14533,
+     "max_power_w": 264.0,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 24.70246
+    },
+    "commit_0_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.02431,
+     "max_power_w": 240.8,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 22.37795
+    },
+    "commit_1_prune": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00845,
+     "max_power_w": 234.6,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 21.78586
+    },
+    "commit_2_native_all": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.14813,
+     "max_power_w": 244.8,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 32.28381
+    },
+    "commit_2_varlen_all": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 1,
+     "iqr_ms": 0.02066,
+     "max_power_w": 237.3,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 21.62008
+    },
+    "commit_3_native_fp8": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.24445,
+     "max_power_w": 251.0,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 32.52102
+    },
+    "commit_3_varlen_fp8": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.02114,
+     "max_power_w": 642.3,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 21.71098
+    },
+    "commit_fp8_pass": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00398,
+     "max_power_w": 557.8,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 0.34512
+    },
+    "dense_0_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.03916,
+     "max_power_w": 246.8,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 22.79555
+    },
+    "dense_1_native_attention": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.20026,
+     "max_power_w": 219.4,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 33.79158
+    },
+    "dense_2_native_store": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.17322,
+     "max_power_w": 255.7,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 33.60858
+    },
+    "dense_2_varlen_store": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.02593,
+     "max_power_w": 250.9,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 22.62035
+    },
+    "fused_0_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.03211,
+     "max_power_w": 249.5,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 26.6856
+    },
+    "fused_1_gqa_merge": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.24933,
+     "max_power_w": 251.2,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 36.49779
+    },
+    "fused_1_native_attention": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.10046,
+     "max_power_w": 276.7,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 35.6935
+    },
+    "fused_2_prune": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.22042,
+     "max_power_w": 448.4,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 35.70826
+    },
+    "fused_3_gqa_all": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.1519,
+     "max_power_w": 238.0,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 36.27968
+    },
+    "fused_3_native_all": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.13467,
+     "max_power_w": 245.9,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 35.65629
+    },
+    "fused_3_varlen_all": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 1,
+     "iqr_ms": 0.03749,
+     "max_power_w": 234.6,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 26.63734
+    },
+    "held_0_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.02952,
+     "max_power_w": 233.7,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 12.56277
+    },
+    "held_1_store": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.0316,
+     "max_power_w": 231.4,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 12.36133
+    },
+    "refresh_0_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.04517,
+     "max_power_w": 254.2,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 20.74315
+    },
+    "refresh_1_store": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.02122,
+     "max_power_w": 255.4,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 20.5603
+    }
+   },
+   "tuning": {
+    "allkept": {
+     "best": "2",
+     "ms_per_layer": {
+      "1": 0.85774,
+      "2": 0.85258,
+      "4": 0.8582,
+      "8": 0.87286
+     }
+    },
+    "dense_native": {
+     "best": "(1, None)",
+     "ms_per_layer": {
+      "(1, None)": 0.68433,
+      "(16, None)": 0.71605,
+      "(2, None)": 0.69262,
+      "(32, None)": 0.74242,
+      "(4, None)": 0.69404,
+      "(8, None)": 0.70318
+     }
+    },
+    "dense_native_tile": {
+     "best": "(1, None)",
+     "ms_per_layer": {
+      "(1, 160)": 0.69043,
+      "(1, 176)": 0.69052,
+      "(1, None)": 0.68542
+     }
+    },
+    "dense_varlen": {
+     "best": "4",
+     "ms_per_layer": {
+      "1": 0.69034,
+      "16": 0.41774,
+      "2": 0.38158,
+      "32": 0.47713,
+      "4": 0.37339,
+      "8": 0.38708
+     }
+    },
+    "fused_gate2h": {
+     "best": "2",
+     "ms_per_layer": {
+      "1": 0.70748,
+      "16": 0.52622,
+      "2": 0.43211,
+      "32": 0.62222,
+      "4": 0.44896,
+      "8": 0.47792
+     }
+    },
+    "fused_native": {
+     "best": "(1, None)",
+     "ms_per_layer": {
+      "(1, None)": 0.70775,
+      "(16, None)": 0.77127,
+      "(2, None)": 0.76385,
+      "(32, None)": 0.77253,
+      "(4, None)": 0.7647,
+      "(8, None)": 0.77091
+     }
+    },
+    "fused_native_tile": {
+     "best": "(1, 160)",
+     "ms_per_layer": {
+      "(1, 160)": 0.68651,
+      "(1, 176)": 0.6926,
+      "(1, None)": 0.70566
+     }
+    },
+    "sparse": {
+     "best": "1",
+     "ms_per_layer": {
+      "1": 0.08356,
+      "2": 0.09162,
+      "4": 0.09795,
+      "8": 0.10992
+     }
+    }
+   }
+  },
+  "sdar_8x16384": {
+   "chosen": {
+    "allkept": "2",
+    "dense_native": "(1, 160)",
+    "dense_varlen": "1",
+    "fused_gate2h": "1",
+    "fused_native": "(1, 160)",
+    "sparse": "1"
+   },
+   "seconds": 78.7,
+   "stats": {
+    "allkept_0_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.05992,
+     "max_power_w": 290.0,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 27.36394
+    },
+    "allkept_1_store": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.02149,
+     "max_power_w": 249.0,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 27.09059
+    },
+    "attn_dense_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 1,
+     "iqr_ms": 0.00675,
+     "max_power_w": 245.8,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 6.6412
+    },
+    "attn_dense_native": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00468,
+     "max_power_w": 249.0,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 6.5617
+    },
+    "attn_fused_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00741,
+     "max_power_w": 250.2,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 7.86288
+    },
+    "attn_fused_gqa_merge": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01863,
+     "max_power_w": 242.9,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 7.77123
+    },
+    "attn_fused_native": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.17467,
+     "max_power_w": 255.8,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 7.76158
+    },
+    "commit_0_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 1,
+     "iqr_ms": 0.01903,
+     "max_power_w": 257.4,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 17.52083
+    },
+    "commit_1_prune": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00822,
+     "max_power_w": 260.5,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 17.12294
+    },
+    "commit_2_native_all": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.05952,
+     "max_power_w": 256.2,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 16.554
+    },
+    "commit_2_varlen_all": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.0123,
+     "max_power_w": 649.0,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 16.89952
+    },
+    "commit_3_native_fp8": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.02766,
+     "max_power_w": 246.9,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 16.63874
+    },
+    "commit_3_varlen_fp8": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.02234,
+     "max_power_w": 250.8,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 16.98242
+    },
+    "commit_fp8_pass": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00045,
+     "max_power_w": 259.5,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 0.35204
+    },
+    "dense_0_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.02454,
+     "max_power_w": 256.1,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 18.01541
+    },
+    "dense_1_native_attention": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.03147,
+     "max_power_w": 553.9,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 17.6924
+    },
+    "dense_2_native_store": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.02666,
+     "max_power_w": 230.7,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 17.47123
+    },
+    "dense_2_varlen_store": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.02135,
+     "max_power_w": 250.3,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 17.79109
+    },
+    "fused_0_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.06384,
+     "max_power_w": 250.2,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 23.796
+    },
+    "fused_1_gqa_merge": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 1,
+     "iqr_ms": 0.09684,
+     "max_power_w": 243.0,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 23.72462
+    },
+    "fused_1_native_attention": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.04596,
+     "max_power_w": 242.9,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 23.1191
+    },
+    "fused_2_prune": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.03336,
+     "max_power_w": 257.2,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 22.99621
+    },
+    "fused_3_gqa_all": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 1,
+     "iqr_ms": 0.0851,
+     "max_power_w": 256.5,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 23.63062
+    },
+    "fused_3_native_all": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.11497,
+     "max_power_w": 346.2,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 22.93933
+    },
+    "fused_3_varlen_all": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.05038,
+     "max_power_w": 249.5,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 23.61971
+    },
+    "held_0_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.0163,
+     "max_power_w": 451.9,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 13.20692
+    },
+    "held_1_store": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 1,
+     "iqr_ms": 0.01235,
+     "max_power_w": 238.3,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 13.00948
+    },
+    "refresh_0_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.1386,
+     "max_power_w": 258.3,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 18.84766
+    },
+    "refresh_1_store": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.05365,
+     "max_power_w": 249.4,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 18.59837
+    }
+   },
+   "tuning": {
+    "allkept": {
+     "best": "2",
+     "ms_per_layer": {
+      "1": 0.44275,
+      "2": 0.44237,
+      "4": 0.45686,
+      "8": 0.48814
+     }
+    },
+    "dense_native": {
+     "best": "(1, None)",
+     "ms_per_layer": {
+      "(1, None)": 0.18948,
+      "(16, None)": 0.25947,
+      "(2, None)": 0.19774,
+      "(32, None)": 0.32,
+      "(4, None)": 0.21202,
+      "(8, None)": 0.22786
+     }
+    },
+    "dense_native_tile": {
+     "best": "(1, 160)",
+     "ms_per_layer": {
+      "(1, 160)": 0.18664,
+      "(1, 176)": 0.18813,
+      "(1, None)": 0.18916
+     }
+    },
+    "dense_varlen": {
+     "best": "1",
+     "ms_per_layer": {
+      "1": 0.18929,
+      "16": 0.29017,
+      "2": 0.1998,
+      "32": 0.38716,
+      "4": 0.21367,
+      "8": 0.24149
+     }
+    },
+    "fused_gate2h": {
+     "best": "1",
+     "ms_per_layer": {
+      "1": 0.22141,
+      "16": 0.41888,
+      "2": 0.2472,
+      "32": 0.61914,
+      "4": 0.27151,
+      "8": 0.32222
+     }
+    },
+    "fused_native": {
+     "best": "(1, None)",
+     "ms_per_layer": {
+      "(1, None)": 0.22199,
+      "(16, None)": 0.35474,
+      "(2, None)": 0.2421,
+      "(32, None)": 0.4776,
+      "(4, None)": 0.25769,
+      "(8, None)": 0.29361
+     }
+    },
+    "fused_native_tile": {
+     "best": "(1, 160)",
+     "ms_per_layer": {
+      "(1, 160)": 0.21816,
+      "(1, 176)": 0.21941,
+      "(1, None)": 0.22125
+     }
+    },
+    "sparse": {
+     "best": "1",
+     "ms_per_layer": {
+      "1": 0.05337,
+      "2": 0.06138,
+      "4": 0.0718,
+      "8": 0.0965
+     }
+    }
+   }
+  },
+  "sdar_8x32768": {
+   "chosen": {
+    "allkept": "2",
+    "dense_native": "(1, 160)",
+    "dense_varlen": "1",
+    "fused_gate2h": "1",
+    "fused_native": "(1, 160)",
+    "sparse": "1"
+   },
+   "seconds": 80.8,
+   "stats": {
+    "allkept_0_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.08381,
+     "max_power_w": 286.5,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 42.38899
+    },
+    "allkept_1_store": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.04397,
+     "max_power_w": 273.1,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 42.20915
+    },
+    "attn_dense_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01303,
+     "max_power_w": 664.0,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 12.92208
+    },
+    "attn_dense_native": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01438,
+     "max_power_w": 269.2,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 12.71507
+    },
+    "attn_fused_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.113,
+     "max_power_w": 256.6,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 15.2877
+    },
+    "attn_fused_gqa_merge": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.03691,
+     "max_power_w": 270.2,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 15.21119
+    },
+    "attn_fused_native": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.12963,
+     "max_power_w": 265.9,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 15.09058
+    },
+    "commit_0_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.02327,
+     "max_power_w": 263.7,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 23.81582
+    },
+    "commit_1_prune": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.05615,
+     "max_power_w": 263.0,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 23.228
+    },
+    "commit_2_native_all": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 2,
+     "iqr_ms": 0.02002,
+     "max_power_w": 577.5,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 22.5608
+    },
+    "commit_2_varlen_all": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.02564,
+     "max_power_w": 268.4,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 23.02258
+    },
+    "commit_3_native_fp8": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.02869,
+     "max_power_w": 329.8,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 22.63758
+    },
+    "commit_3_varlen_fp8": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01414,
+     "max_power_w": 266.5,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 23.07854
+    },
+    "commit_fp8_pass": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00088,
+     "max_power_w": 260.7,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 0.35456
+    },
+    "dense_0_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.09749,
+     "max_power_w": 272.3,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 24.35069
+    },
+    "dense_1_native_attention": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 1,
+     "iqr_ms": 0.03397,
+     "max_power_w": 270.0,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 23.86698
+    },
+    "dense_2_native_store": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 1,
+     "iqr_ms": 0.0531,
+     "max_power_w": 262.9,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 23.61182
+    },
+    "dense_2_varlen_store": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.031,
+     "max_power_w": 265.0,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 24.11282
+    },
+    "fused_0_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.02443,
+     "max_power_w": 507.9,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 30.91494
+    },
+    "fused_1_gqa_merge": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.03755,
+     "max_power_w": 268.1,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 30.91507
+    },
+    "fused_1_native_attention": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.06893,
+     "max_power_w": 266.3,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 30.52275
+    },
+    "fused_2_prune": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 1,
+     "iqr_ms": 0.0543,
+     "max_power_w": 429.9,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 30.32989
+    },
+    "fused_3_gqa_all": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.08938,
+     "max_power_w": 272.9,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 30.84781
+    },
+    "fused_3_native_all": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.03864,
+     "max_power_w": 257.7,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 30.23488
+    },
+    "fused_3_varlen_all": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.04442,
+     "max_power_w": 271.6,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 30.75533
+    },
+    "held_0_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01513,
+     "max_power_w": 273.7,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 14.39101
+    },
+    "held_1_store": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 1,
+     "iqr_ms": 0.01266,
+     "max_power_w": 262.3,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 14.21403
+    },
+    "refresh_0_before": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.0411,
+     "max_power_w": 265.8,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 21.66214
+    },
+    "refresh_1_store": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.03445,
+     "max_power_w": 256.2,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 21.45488
+    }
+   },
+   "tuning": {
+    "allkept": {
+     "best": "2",
+     "ms_per_layer": {
+      "1": 0.85795,
+      "2": 0.8524,
+      "4": 0.86636,
+      "8": 0.89664
+     }
+    },
+    "dense_native": {
+     "best": "(1, None)",
+     "ms_per_layer": {
+      "(1, None)": 0.36346,
+      "(16, None)": 0.43574,
+      "(2, None)": 0.3721,
+      "(32, None)": 0.49546,
+      "(4, None)": 0.38542,
+      "(8, None)": 0.40036
+     }
+    },
+    "dense_native_tile": {
+     "best": "(1, 160)",
+     "ms_per_layer": {
+      "(1, 160)": 0.35814,
+      "(1, 176)": 0.3611,
+      "(1, None)": 0.36346
+     }
+    },
+    "dense_varlen": {
+     "best": "1",
+     "ms_per_layer": {
+      "1": 0.36529,
+      "16": 0.46219,
+      "2": 0.36966,
+      "32": 0.56205,
+      "4": 0.38251,
+      "8": 0.41095
+     }
+    },
+    "fused_gate2h": {
+     "best": "1",
+     "ms_per_layer": {
+      "1": 0.42347,
+      "16": 0.62215,
+      "2": 0.44807,
+      "32": 0.81217,
+      "4": 0.47701,
+      "8": 0.52555
+     }
+    },
+    "fused_native": {
+     "best": "(1, None)",
+     "ms_per_layer": {
+      "(1, None)": 0.43504,
+      "(16, None)": 0.56376,
+      "(2, None)": 0.45973,
+      "(32, None)": 0.68916,
+      "(4, None)": 0.46863,
+      "(8, None)": 0.50091
+     }
+    },
+    "fused_native_tile": {
+     "best": "(1, 160)",
+     "ms_per_layer": {
+      "(1, 160)": 0.42979,
+      "(1, 176)": 0.43162,
+      "(1, None)": 0.43628
+     }
+    },
+    "sparse": {
+     "best": "1",
+     "ms_per_layer": {
+      "1": 0.08659,
+      "2": 0.0959,
+      "4": 0.1076,
+      "8": 0.12646
+     }
+    }
+   }
+  }
+ },
+ "stage": "stage1_ablate",
+ "utc": "2026-12-22T16:23:12.095383+00:00"
+}

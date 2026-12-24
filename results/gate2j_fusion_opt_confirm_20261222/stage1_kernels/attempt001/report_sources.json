@@ -1,0 +1,28 @@
+{
+ "ablation": {
+  "dg_global_attention": [
+   "dg_final.json"
+  ],
+  "final_step_costs": [
+   "ablate_sdar_final.json",
+   "ablate_llada_final.json"
+  ],
+  "kernel_ablation": [
+   "ablate_sdar_b.json",
+   "ablate_llada_c.json"
+  ]
+ },
+ "parity": [
+  "parity_sdar_s1d.json",
+  "parity_llada_s1d.json",
+  "parity_sdar_s8c.json"
+ ],
+ "store_check": [
+  "storecheck_sdar_b.json",
+  "storecheck_llada_b.json"
+ ],
+ "superseded": {
+  "ablate_sdar_a.json": "some batch-8 bursts ran below the clock lock",
+  "storecheck_sdar_a.json / storecheck_llada_a.json": "the check compared uninitialized rows and counted NaN as unequal"
+ }
+}

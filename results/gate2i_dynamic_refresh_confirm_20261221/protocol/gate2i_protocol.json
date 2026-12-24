@@ -1,0 +1,295 @@
+{
+ "always_sealed": [
+  "ruler4k",
+  "ruler_4k",
+  "ruler-4k",
+  "4k_unseen",
+  "unseen_4k",
+  "parents",
+  "aime26",
+  "aime_26",
+  "confirmation_reserve",
+  "sealed_reserve",
+  "sealed_cohort_inventory",
+  "sdar_gt32k"
+ ],
+ "branch": "multi-models",
+ "decision": "D-092",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "frozen_utc": "2026-12-21T20:54:37.773274+00:00",
+ "gate": "2I",
+ "git_commit": "53825ef9dbe40ec9632f72fb40d6de4baee151ad",
+ "lease": {
+  "hard_cap_hours": 10.5,
+  "one_worker": true,
+  "persistent_mps_reservation": true,
+  "soft_cutoff_hours": 9.5,
+  "target_hours": [
+   7.5,
+   9.0
+  ],
+  "watchdog_hours": 10.1
+ },
+ "method": {
+  "correction": "Gate 2H scored heads that did not rescan inconsistently (DiffusionGemma: the BOS term was subtracted again from already corrected cached scores; SDAR / LLaDA: BOS term at the current query beside cached scores at the old query). Gate 2I scores every head at its own last-rescan query. Fixed, r4 and rinf arms are unaffected; Gate 2H's published partial-refresh arms used the old rule.",
+  "drift": "after the first discovery, at every step: per KV head, the mean over its query heads and the still-masked rows of scale * ||(q - q_ref) * std(K)||_2 (all rows if none is masked); rescan the head when the value exceeds tau. std(K) = per-channel standard deviation of the committed prefix keys, kept as running sums. No prefix KV is read by the check.",
+  "transition": "b = 32 (SDAR, LLaDA): blocks c >= 2 run exact dense Step 0 (to be fused with Commit(c-1)), first sparse discovery at Step 1. b = 256 (DiffusionGemma): blocks c >= 2 reuse the previous block's last map at Step 0, first discovery at Step 1. Block 1 discovers at its own Step 0 on every model.",
+  "universal_threshold": "one tau and one cooldown for all three models; no per-model setting, no static candidate pool, no minimum step"
+ },
+ "native_decoding": "official proposal / acceptance / stopping of each model unchanged; no added forwards",
+ "privacy": "public records hold no prompt, gold, token id or text; raw shards mode 0700 under private/",
+ "read_only": {
+  "changed": {},
+  "paths_checked": 22,
+  "unchanged": true
+ },
+ "stage1": {
+  "geometries": {
+   "dg": [
+    "1x65536",
+    "1x131072"
+   ],
+   "llada": [
+    "8x32768",
+    "4x131072"
+   ],
+   "sdar": [
+    "1x32768",
+    "4x32768",
+    "8x32768"
+   ]
+  },
+  "on_failure": "a parity failure is fixed before Stage 2; a missed latency target is reported, not hidden",
+  "parity_bars": {
+   "activity_as_commanded": true,
+   "drift_rel_err_max": 0.001,
+   "fa4_lists_equal": true,
+   "keep_map_diff_active_requests": 0,
+   "keep_map_diff_inactive_requests": 0,
+   "key_std_rel_err_max": 0.0001,
+   "log_mass_diff": 0,
+   "q_ref_diff": 0
+  },
+  "timing": {
+   "dg_drift_check_us_per_layer_target": 15,
+   "host_syncs_in_chain": 0,
+   "sm_clock_mhz": 1755,
+   "timed_graph_captures": 0
+  }
+ },
+ "stage2": {
+  "arms": {
+   "b32": [
+    "a4b:c2:r4",
+    "a4b:c2:rinf",
+    "a4b:c2:a1_std_mmean_1.20",
+    "a4b:c2:a1_std_mmean_1.35",
+    "a4b:c2:a1_std_mmean_1.50",
+    "a4b:c2:a1_std_mmean_1.35:cool=2"
+   ],
+   "dg": [
+    "a2:carry:r4",
+    "a2:carry:a1_std_mmean_1.20",
+    "a2:carry:a1_std_mmean_1.35",
+    "a2:carry:a1_std_mmean_1.50",
+    "a2:carry:a1_std_mmean_1.35:cool=2"
+   ]
+  },
+  "caveat": "293 exposed items; differences of 1-2 pt are within noise, so the rule encodes simplicity and cost preferences rather than significance",
+  "cohorts": {
+   "dg": {
+    "gw45k": 15,
+    "lbv1": 42,
+    "lbv2": 24
+   },
+   "llada": {
+    "lbv1": 42,
+    "lbv2": 24,
+    "ruler16k": 26,
+    "ruler32k": 26
+   },
+   "sdar": {
+    "lbv1": 42,
+    "ruler16k": 26,
+    "ruler32k": 26
+   }
+  },
+  "items": 293,
+  "label": "exposed dev",
+  "lock_rule": [
+   "1. Drift setting: take the highest ALL-10 accuracy; settings within 1.0 pt of it are tied and the cheapest tied setting wins. cooldown = 1 unless cooldown = 2 is better by > 1.0 pt ALL-10 or >= 3% cheaper at a loss <= 0.5 pt.",
+   "2. Lock the drift refresh as c3_unified only if (a) ALL-10 >= r4 - 0.5 pt, (b) no model mean is > 2.0 pt below r4, and (c) its projected cost is not above r4 (ratio <= 1.00; within 1% is a tie and the simpler r4 wins unless drift is > 1.0 pt more accurate).",
+   "3. Otherwise lock the r4 variants and report that r4 dominated; the best drift setting is then the Stage 3 ablation. rinf is an ablation only (not run on DiffusionGemma).",
+   "The other of {drift, r4} always runs in Stage 3 as the controlled ablation."
+  ],
+  "metrics": {
+   "all10": "equal-cohort mean over the 10 cohorts",
+   "cohort": "official metric; RULER = equal-task mean",
+   "cost": "projected decode time with the arm's exact call counts and Stage 1 1755 MHz step costs (SDAR 8x32K, LLaDA 8x32K, DG 1x64K module), combined as the geometric mean of ratios to r4",
+   "model_mean": "equal-cohort mean of the model"
+  },
+  "reference_records": "Gate 2H allkept_fa4 and fix@95 (not rerun)",
+  "smoke": "fix@95 on the first 2 items per cohort, bit-exact against the Gate 2H records"
+ },
+ "stage3": {
+  "gw90k": {
+   "bridge": "dense_piecewise and primal_b64 repeated on the first 3 items to check that the Gate 2S-2 wall clocks are comparable to this session",
+   "clean": "audit = False, SM clock 1755 MHz, batch 1, warm-up discarded, passes with captures / compiles / allocation retries discarded; W = full request wall clock including prefill",
+   "extra_arm": "fix@95 (no record exists on this panel): audit + clean"
+  },
+  "label": "unseen = never used by any Contribution 3 design decision; the panels were opened once by Gates 2A-1 / 2A-2 / 2S-1 / 2S-2 / 2S-4 for the baselines joined here",
+  "opened_only_after": "protocol/gate2i_stage2_lock.json status == locked",
+  "overlap_with_dev": {
+   "dg_lbv2_strat60": "its first 24 rows are the Stage 2 dev cohort: also report the other 36",
+   "llada_lbv2_strat100": "contains the Stage 2 lbv2 dev items: also report the remainder"
+  },
+  "panels": {
+   "dg_gw90k": {
+    "label": "unseen",
+    "model": "dg",
+    "n": 26,
+    "priority": 1,
+    "source": "2S-2"
+   },
+   "dg_lbv2_strat60": {
+    "label": "previously_examined_stratified_60",
+    "model": "dg",
+    "n": 60,
+    "priority": 2,
+    "source": "2S-4"
+   },
+   "dg_ruler128k": {
+    "label": "unseen",
+    "model": "dg",
+    "n": 65,
+    "priority": 2,
+    "source": "2S-2"
+   },
+   "dg_ruler32k": {
+    "label": "unseen",
+    "model": "dg",
+    "n": 130,
+    "priority": 2,
+    "source": "2S-2"
+   },
+   "llada_lbv2_strat100": {
+    "label": "previously_examined_stratified_100",
+    "model": "llada",
+    "n": 100,
+    "priority": 2,
+    "source": "2S-1"
+   },
+   "llada_lbv2_unseen108": {
+    "label": "unseen",
+    "model": "llada",
+    "n": 108,
+    "priority": 2,
+    "source": "2A-1"
+   },
+   "llada_ruler128k": {
+    "label": "unseen",
+    "model": "llada",
+    "n": 65,
+    "priority": 1,
+    "source": "2A-2"
+   },
+   "llada_ruler32k": {
+    "label": "unseen",
+    "model": "llada",
+    "n": 130,
+    "priority": 1,
+    "source": "2A-2"
+   },
+   "sdar_lbv2": {
+    "label": "unseen",
+    "model": "sdar",
+    "n": 116,
+    "priority": 1,
+    "source": "2A-1"
+   },
+   "sdar_ruler32k": {
+    "label": "unseen",
+    "model": "sdar",
+    "n": 130,
+    "priority": 1,
+    "source": "2A-2"
+   }
+  },
+  "priority1": [
+   "sdar_lbv2",
+   "sdar_ruler32k",
+   "llada_ruler32k",
+   "llada_ruler128k",
+   "dg_gw90k"
+  ],
+  "priority2": {
+   "order": [
+    "dg_ruler32k",
+    "dg_ruler128k",
+    "dg_lbv2_strat60",
+    "llada_lbv2_unseen108",
+    "llada_lbv2_strat100"
+   ],
+   "reason": "the DiffusionGemma panels share the already built GW-90K process",
+   "rule": "stop at an item boundary once lease >= 7.8 h",
+   "stop_hours": 7.8
+  },
+  "smoke": "fix@95 on the first 2 items per panel where a record exists, bit-exact, else stop",
+  "statistics": {
+   "contrasts": [
+    "candidate - fix@95",
+    "candidate - dense reference",
+    "candidate - ablation"
+   ],
+   "interval": "95% percentile, items resampled within task for RULER",
+   "noninferiority_margin_pts": -2.0,
+   "note": "a nonsignificant difference is not reported as noninferiority",
+   "paired_bootstrap_draws": 10000,
+   "seed": 20261221
+  }
+ },
+ "stage4": {
+  "ablations": [
+   "dense_fused",
+   "a4b:c2:r4 / a2:carry:r4"
+  ],
+  "composition": "W_decode = sum of exact call counts x measured CUDA-graph step costs at fixed context; drift steps timed on recorded Stage 3 activity patterns, no interpolation; prefill excluded",
+  "geometries": {
+   "dg": [
+    "1x32768",
+    "1x98304",
+    "1x131072"
+   ],
+   "llada": [
+    "4x32768",
+    "8x32768",
+    "8x65536",
+    "4x131072"
+   ],
+   "sdar": [
+    "1x32768",
+    "4x32768",
+    "8x32768",
+    "4x65536"
+   ]
+  },
+  "headline": [
+   "dense_std",
+   "allkept_fa4",
+   "fix@95",
+   "Gate 2S-1 / 2S-2 fair SOTAs (published 1755 MHz rows)"
+  ],
+  "timed_graph_captures": 0
+ },
+ "status": "frozen"
+}

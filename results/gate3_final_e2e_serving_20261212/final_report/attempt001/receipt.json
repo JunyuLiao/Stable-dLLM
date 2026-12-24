@@ -1,0 +1,103 @@
+{
+  "branch": "multi-models",
+  "clock": {
+    "locked_mhz": 1755,
+    "reset": "sudo -n nvidia-smi -i <uuid> -rgc in try/finally of every timed block; closeout verified (clock_reset.json)"
+  },
+  "cohorts": {
+    "gw45k": "dev15 stratified n=5 (gw-605, gw-601, gw-600, gw-630, gw-608; warm-up gw-639)",
+    "gw90k": "exposed pilot n=3 (gw-654, gw-678, gw-693)",
+    "ruler32k": "exposed recorded SDAR / LLaDA RULER-32K Primal maps (Gate 1.17 leaves)",
+    "synthetic": "64K / 128K Primal-budget maps; planted DG states"
+  },
+  "decision": "NO-GO",
+  "directive": "D-058",
+  "dirty_tracked": true,
+  "gate": "3",
+  "git_commit": "d3c12c23a0cf59a555d20ff86f86df7828cee92a",
+  "lease": {
+    "dir": "results/gate3_final_e2e_serving_20261212/reservation/attempt001",
+    "gpu_hours": 1.8566286275000001,
+    "mode": "NVIDIA EXCLUSIVE_PROCESS + private MPS",
+    "released_utc": "2026-12-12T07:58:57.817764+00:00",
+    "started_utc": "2026-12-12T06:07:33.954705+00:00"
+  },
+  "method": "Primal R1-Geo(B) + fast_lse (geo:2:disc=fast) + FoldLists / FoldedSparse (frozen; Gate 3 = launch configuration, bitwise commit, consumer plumbing only)",
+  "read_only": {
+    "paths": {
+      "Global_Supervisor": {
+        "diff": "",
+        "status": ""
+      },
+      "experiments/gate1_11_kernels.py": {
+        "diff": "",
+        "status": ""
+      },
+      "experiments/gate1_13_kernels.py": {
+        "diff": "",
+        "status": ""
+      },
+      "results/gate1_15_protocol_sota_audit_20261209/final_report/attempt001/sealed_cohort_inventory.json": {
+        "diff": "",
+        "status": ""
+      }
+    },
+    "unchanged": true
+  },
+  "run_commit": "d3c12c23a0cf59a555d20ff86f86df7828cee92a",
+  "runtime": {
+    "interpreter": "ljy_dlm python 3.12 + pinned v31 vLLM/FA4 overlay via scripts/gpu_reservation.py exec",
+    "vllm_dg": "VLLM_USE_V2_MODEL_RUNNER=1; dense_full_fix51994 cudagraph FULL; other DG arms PIECEWISE (Tier 2)"
+  },
+  "sealing": {
+    "gw90k_guard": {
+      "inventory_exposed": 12,
+      "inventory_untouched": 26,
+      "overlap_with_untouched": 0,
+      "per_id_pilot_artifacts": 12,
+      "pilot_ids": 12,
+      "requested": [
+        "gw-654",
+        "gw-678",
+        "gw-693"
+      ],
+      "rule": "requested IDs are the inventory's exposed 90k/bfs rows (pilot result artifacts exist), hence disjoint from the 26 untouched reserve rows; the reserve manifest is never opened"
+    },
+    "gw90k_ids_served": [
+      "gw-654",
+      "gw-678",
+      "gw-693"
+    ],
+    "inventory_unchanged": true,
+    "rule": "reserves are never opened; checks use the public inventory, the served IDs and the Gate 3 tree",
+    "sealed_marker_paths": [],
+    "sources_naming_reserve_manifest": [],
+    "untouched": true
+  },
+  "sources": [
+    "experiments/gate3_common.py",
+    "experiments/gate3_kernels.py",
+    "experiments/gate3_stage1.py",
+    "experiments/gate3_dg_consumer.py",
+    "experiments/gate3_dg_e2e.py",
+    "experiments/gate3_e2e_suite.py",
+    "experiments/gate3_report.py",
+    "tests/test_gate3_kernels.py",
+    "tests/test_gate3_dg.py",
+    "tests/test_gate3_suite.py"
+  ],
+  "stage0_commits": {
+    "code_tests": "31d1e8e33",
+    "docs_report": "d3c12c23a"
+  },
+  "stages": {
+    "stage1": "results/gate3_final_e2e_serving_20261212/stage1_kernels/attempt001 (lse/, selector_adoption.json, insitu/, crossover.json, crossover_sdar128k/; lse_pass1_coarse_bins/ = diagnostic)",
+    "stage2": "results/gate3_final_e2e_serving_20261212/stage2_dg/attempt001 (bench/, serve_full/, serve_piecewise/; debug_bench_r1/ + debug_bench_r2/ = debug)",
+    "stage3": "results/gate3_final_e2e_serving_20261212/stage3_e2e/attempt001 (suite_sdar.json, suite_llada.json; ../debug_smoke_sdar, ../debug_smoke_sdar2 = debug)"
+  },
+  "tests": {
+    "cpu": "tests/test_gate3_suite.py: 7 passed",
+    "cuda": "tests/test_gate3_kernels.py + tests/test_gate3_dg.py on the leased H100: 14 passed"
+  },
+  "utc": "2026-12-12T08:01:21.090956+00:00"
+}

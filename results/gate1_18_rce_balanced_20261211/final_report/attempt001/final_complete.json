@@ -1,0 +1,64 @@
+{
+  "criteria": {
+    "C1": false,
+    "C2": false,
+    "C3": false,
+    "C4": false,
+    "C5": true
+  },
+  "decision": "NO-GO",
+  "fast_fail": true,
+  "files": {
+    "budget_regret.json": "da5aaa390f37a4c7a88f33032029305a1a39ee63f85c29be3121591dda25c6b0",
+    "clock_reset.json": "7a3395d978cbf61feca918217f7df483bb333275a99d11c60ee3a9dca7bdae4e",
+    "e2e_hygiene_audit.json": "d9e372a6937702fbc0e5de3b416e021fc407fec282374aaec06ab4108333c5eb",
+    "e2e_parity.json": "da5aaa390f37a4c7a88f33032029305a1a39ee63f85c29be3121591dda25c6b0",
+    "exploration_log.md": "000103768aeb7bef9a6b5b01c47d5428c487fc420e84ef9fffec599ef93bd31f",
+    "go_no_go.json": "4ca3fad55f93165c36617dc56c114c4c9da1947896a9b69851feda2b6d633b73",
+    "gpu_release_verification.json": "711c15738ea5e659f74a613b27ac341d5b219cff39be95a55f9b109bf7fe1a43",
+    "hygiene.json": "68b6fbe29ca747103ae2074d6994274dc0728ccb2e4d39820af5704ed0df7fa5",
+    "lambda_freeze.json": "7edbff8f67d79cef57a7906e5f201118164e05d571ef305693e73da130ccc705",
+    "per_request_frontier.csv": "645a2e22f6cfe83e8433c47f9a19d71d622f782066f62cb0275aa6fd9d42575c",
+    "physics_audit.json": "ef9646b7f98e7635fd39014905de3cdc4c43a90671fdc4dab5ddf3b8ea57aa2d",
+    "privacy_scan.json": "19c5a712a690a1bc2234e402e0d3d2f063d825c77b87f9bde7ccc4a10f962493",
+    "purge_receipt.json": "1aeca5c763b8df08762abd34b576258f002ac56c4ace41fd0603243cd089ffb4",
+    "receipt.json": "7cf49e14f23c16214b9375934c86b96e605c6e89c48bd7d16f4a12b8641f39d7",
+    "stage0_decision.json": "d73ae3da84d92aec94294dc534186896dda8058e61f564cf497dc3436e6a094e",
+    "stage1_consumer_bench.csv": "8f319f259df30f71d15a4bc18f1602eba308a60dbc06ad346aefd7ab7f4f6ca2",
+    "stage2_matrix.csv": "645a2e22f6cfe83e8433c47f9a19d71d622f782066f62cb0275aa6fd9d42575c",
+    "summary.md": "71d594ad54795d5c7bb4790e10b9d361b6d4b9219b7d3f7bc8f228c3765fc36a",
+    "task_clustered_comparisons.json": "da5aaa390f37a4c7a88f33032029305a1a39ee63f85c29be3121591dda25c6b0"
+  },
+  "frozen": {
+    "experiments/gate1_11_kernels.py": "e4fdf1e8e2c10324f4066791a68ccf9e01fb495ac0ff12f1ff768e30b5f2e668",
+    "experiments/gate1_13_kernels.py": "146f175093389c1414be5d37347a3ed98a8ebd98521fac789813fea28a52593c"
+  },
+  "gate": "1.18",
+  "gpu_hours": 1.1059684877777778,
+  "partial_win_for_D057": false,
+  "privacy_scan": {
+    "files_scanned": 103,
+    "findings": 0,
+    "private_dirs_not_0700": 0
+  },
+  "release_status": "verified",
+  "source_sha256": {
+    "experiments/gate1_18_capture.py": "1776b213fb7b42eda031527ce84cb455f6d9a73eccddaa403a6835867465eaa0",
+    "experiments/gate1_18_cohorts.py": "3a9065daea1bc5d970eda6a8d9fe263c400a749de802fa1a58641674550df6b8",
+    "experiments/gate1_18_common.py": "f0310dd73f21a7613395d5af486f9933a383b045f34c075ee6ba9b5325821833",
+    "experiments/gate1_18_consumer.py": "382758ad227b7a6c94463e303afdfabc126c07ffa1389bc86ba155203d044f00",
+    "experiments/gate1_18_e2e.py": "574341fcefe985915dc3af571a7c0380d2d540043110719977b14722000944e5",
+    "experiments/gate1_18_git.py": "9d3015555ad805889b8944461c823d29841945aa0989303c80d1d2911306a7bd",
+    "experiments/gate1_18_kernels.py": "40d03577d1f62d3aaf38a958d3df14215b7ba5870641a5ce7bd6ccdd5a63c113",
+    "experiments/gate1_18_llada_runner.py": "3711451a28f7d73cb03a0d3651dc5a289707db9482b354a638b430bbf190fab9",
+    "experiments/gate1_18_policy.py": "fad309ad576cdd64d1bd56bf559648395eb79b42b7c258fd4e05c55d81cad70b",
+    "experiments/gate1_18_queue.py": "84b310da20875b37f5aaaf164e3b4c9318f814d555c5bd6ebbabef5e45d64610",
+    "experiments/gate1_18_report.py": "490b92676100e60e41a48d6c9f7509987bb9857a48c11e6751012510c1048bea",
+    "experiments/gate1_18_screen.py": "9241c817e957d54ce72de01dc59360d154188b303f6874a1d6967234997b56cb",
+    "experiments/gate1_18_sdar_runner.py": "c5ce881b32b05e524bec5296e39c7f94d4aed62c33919379f965f9989f652084",
+    "experiments/gate1_18_stage1.py": "051ea98f636485b980a8db39495cb98321c9f7fd43e20581b5b27008bf45709f"
+  },
+  "stage0_winner": null,
+  "status": "complete",
+  "utc": "2026-12-11T10:40:11.481051+00:00"
+}

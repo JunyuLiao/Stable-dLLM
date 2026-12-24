@@ -1,0 +1,31 @@
+{
+  "models": {
+    "llada": {
+      "argmax_agreement": 1.0,
+      "arm": "dual:geo:0.37:sq4",
+      "kept_optional_per_unit_layer0": 86.25,
+      "layers": 20,
+      "length": 33856,
+      "logits_bitwise_equal": true,
+      "max_abs": 0.0,
+      "model": "llada",
+      "note": "graph capture of the full fast_lse -> select_threshold -> FoldLists.pack -> FoldedSparse chain in every layer of the real-weight step (synthetic N(0,1) prefix K/V)",
+      "pass": true,
+      "selection_maps_equal_all_layers": true
+    },
+    "sdar": {
+      "argmax_agreement": 1.0,
+      "arm": "dual:geo:0.37:sq4",
+      "kept_optional_per_unit_layer0": 91.0,
+      "layers": 36,
+      "length": 32480,
+      "logits_bitwise_equal": true,
+      "max_abs": 0.0,
+      "model": "sdar",
+      "note": "graph capture of the full fast_lse -> select_threshold -> FoldLists.pack -> FoldedSparse chain in every layer of the real-weight step (synthetic N(0,1) prefix K/V)",
+      "pass": true,
+      "selection_maps_equal_all_layers": true
+    }
+  },
+  "passed": true
+}

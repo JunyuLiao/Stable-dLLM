@@ -1,0 +1,5 @@
+model,config,batch,length,row_type,commit_fp8_ms,attn_ref_ms,drift_check_ms,attn_held_ms,attn_anchor_ms,commit_kstd_ms,attn_dense_ms,attn_drift|spread0_ms,attn_drift|spread0.5_ms,attn_drift|spread1_ms
+dg,1x65536,1,65536,primitives,0.13375,3.75237,0.05091,0.68508,3.81012,0.10356,9.27175,,,
+dg,1x65536,1,65536,activity_sweep,,,,,,,,1.1551,2.9137,3.91617
+dg,1x131072,1,131072,primitives,0.13407,6.51169,0.05098,1.21078,6.57121,0.10263,18.2737,,,
+dg,1x131072,1,131072,activity_sweep,,,,,,,,1.69981,4.93519,6.68887

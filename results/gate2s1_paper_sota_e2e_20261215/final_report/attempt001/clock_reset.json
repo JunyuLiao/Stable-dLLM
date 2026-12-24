@@ -1,0 +1,47 @@
+{
+  "command": "sudo -n nvidia-smi -i <uuid> -rgc",
+  "expected_range_mhz": [
+    345,
+    1980
+  ],
+  "gate": "2S-1",
+  "idle_sm_mhz_samples_10s": [
+    345,
+    345,
+    345,
+    345,
+    345,
+    345,
+    345,
+    345,
+    345,
+    345,
+    345,
+    345,
+    345,
+    345,
+    345,
+    345,
+    345,
+    345,
+    345,
+    345
+  ],
+  "lease_hours": 9.159200665833334,
+  "locked_mhz_during_timing": 1755,
+  "passed": true,
+  "returncode": 0,
+  "stage": "5_clock_reset",
+  "state": {
+    "clocks_applications_graphics_mhz": "[Requested functionality has been deprecated]",
+    "clocks_max_sm_mhz": 1980,
+    "clocks_sm_mhz": 345,
+    "compute_apps": 0,
+    "compute_mode": "Default",
+    "ecc_uncorrected_volatile": 0,
+    "memory_used_mib": 0,
+    "utc": "2026-12-15T16:10:43.177155+00:00",
+    "utilization_pct": 0
+  },
+  "stdout": "All done."
+}

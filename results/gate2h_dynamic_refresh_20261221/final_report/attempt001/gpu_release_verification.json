@@ -1,0 +1,101 @@
+{
+ "after": {
+  "clocks_sm_mhz": 345,
+  "compute_apps": 0,
+  "compute_mode": "Default",
+  "ecc_uncorrected": 0,
+  "memory_used_mib": 0,
+  "utilization_pct": 0
+ },
+ "before": {
+  "clocks_sm_mhz": 1980,
+  "compute_apps": 2,
+  "compute_mode": "Exclusive_Process",
+  "ecc_uncorrected": 0,
+  "memory_used_mib": 587,
+  "utilization_pct": 0
+ },
+ "clock_resets": {
+  "all_reset": true,
+  "blocks": 7,
+  "detail": [
+   {
+    "file": "results/gate2h_dynamic_refresh_20261221/phase1_bench/attempt004/bench_dg.json",
+    "locked": true,
+    "mhz": 1755,
+    "reset_returncode": 0,
+    "reset_utc": "2026-12-21T08:39:58.781353+00:00"
+   },
+   {
+    "file": "results/gate2h_dynamic_refresh_20261221/phase1_bench/attempt004/bench_llada.json",
+    "locked": true,
+    "mhz": 1755,
+    "reset_returncode": 0,
+    "reset_utc": "2026-12-21T08:39:31.311309+00:00"
+   },
+   {
+    "file": "results/gate2h_dynamic_refresh_20261221/phase1_bench/attempt004/bench_sdar.json",
+    "locked": true,
+    "mhz": 1755,
+    "reset_returncode": 0,
+    "reset_utc": "2026-12-21T08:38:27.972169+00:00"
+   },
+   {
+    "file": "results/gate2h_dynamic_refresh_20261221/phase3_e2e/attempt001/phase3_sdar.json",
+    "locked": true,
+    "mhz": 1755,
+    "reset_returncode": 0,
+    "reset_utc": "2026-12-21T17:33:34.584544+00:00"
+   },
+   {
+    "file": "results/gate2h_dynamic_refresh_20261221/phase3_e2e/attempt002/phase3_dg.json",
+    "locked": true,
+    "mhz": 1755,
+    "reset_returncode": 0,
+    "reset_utc": "2026-12-21T17:44:51.106051+00:00"
+   },
+   {
+    "file": "results/gate2h_dynamic_refresh_20261221/phase3_e2e/attempt002/phase3_llada.json",
+    "locked": true,
+    "mhz": 1755,
+    "reset_returncode": 0,
+    "reset_utc": "2026-12-21T17:43:49.645402+00:00"
+   },
+   {
+    "file": "results/gate2h_dynamic_refresh_20261221/phase3_e2e/attempt002/phase3_sdar.json",
+    "locked": true,
+    "mhz": 1755,
+    "reset_returncode": 0,
+    "reset_utc": "2026-12-21T17:40:28.330808+00:00"
+   }
+  ]
+ },
+ "clocks_locked_in_this_gate": true,
+ "compute_apps": 0,
+ "compute_mode": "Default",
+ "ecc_uncorrected": 0,
+ "gate": "2H",
+ "lease_hours_at_release": 9.29,
+ "lease_hours_at_release_request": 9.2896,
+ "lease_started_utc": "2026-12-21T08:28:00.984707+00:00",
+ "memory_used_mib": 0,
+ "monitors_stopped": {
+  "signal": "SIGTERM",
+  "signalled": []
+ },
+ "never_sigkill": true,
+ "private_cache_purged": true,
+ "release_returncode": 0,
+ "released_before_hard_cap": true,
+ "released_receipt": {
+  "restored_compute_mode": "DEFAULT",
+  "status": "released",
+  "utc": "2026-12-21T17:45:24.873494+00:00"
+ },
+ "reservation_markers_sanitized": [
+  "lease.json"
+ ],
+ "utc": "2026-12-21T17:45:29.087611+00:00",
+ "utilization_pct": 0,
+ "verified": true
+}

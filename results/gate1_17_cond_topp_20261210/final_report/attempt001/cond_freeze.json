@@ -1,0 +1,152 @@
+{
+  "aborted": false,
+  "cap_law": "c128",
+  "cap_reason": "rel_topp sq4 LLaDA 32K mean 82.02 vs c128 84.10 (no > 0.3 pp gain)",
+  "cells": {
+    "damp": {
+      "llada_ruler32k@0.50": 88.71794871794872,
+      "llada_ruler32k@0.65": 85.06410256410255,
+      "llada_ruler4k@0.50": 81.89743589743588,
+      "sdar_ruler32k@0.55": 60.32051282051282,
+      "sdar_ruler32k@0.65": 56.73076923076923
+    },
+    "rel": {
+      "llada_ruler32k@0.50": 87.37179487179486,
+      "llada_ruler32k@0.65": 80.83333333333333,
+      "llada_ruler4k@0.50": 82.02564102564104,
+      "sdar_ruler32k@0.55": 59.35897435897436,
+      "sdar_ruler32k@0.65": 56.73076923076923
+    }
+  },
+  "cond_winner": "cond:damp:0.50:c128",
+  "cond_winner_dg": "cond:damp:0.80:c128",
+  "curves": {
+    "llada": [
+      "cond:damp:0.40:c128",
+      "cond:damp:0.50:c128",
+      "cond:damp:0.65:c128"
+    ],
+    "sdar": [
+      "cond:damp:0.45:c128",
+      "cond:damp:0.55:c128",
+      "cond:damp:0.65:c128"
+    ]
+  },
+  "damp_clearly_less_work": false,
+  "decision": "D-054",
+  "fast_fail": {
+    "abort": false,
+    "bars": {
+      "at_0_50": 87.5,
+      "at_0_65": 83.0
+    },
+    "best_at_0_50": 88.71794871794872,
+    "best_at_0_65": 85.06410256410255,
+    "passed": true
+  },
+  "gate": "1.17",
+  "keep_fraction_32k": {
+    "damp": [
+      0.03315096893701136,
+      0.040023389708968904
+    ],
+    "rel": [
+      0.03554334017509814,
+      0.04220356655358909
+    ]
+  },
+  "keep_fraction_32k_mean": {
+    "damp": 0.03658717932299013,
+    "rel": 0.03887345336434361
+  },
+  "lambda_dg": 0.8,
+  "lambda_dg_rows": {
+    "0.75": {
+      "N_over_C": 12.359098228663447,
+      "accuracy": 33.06217057217248,
+      "arm": "cond:damp:0.75:c128",
+      "runaways": 4,
+      "skip": 0.9107612468252494
+    },
+    "0.8": {
+      "N_over_C": 9.475930971843779,
+      "accuracy": 46.02601006746084,
+      "arm": "cond:damp:0.80:c128",
+      "runaways": 4,
+      "skip": 0.9152933283948255
+    }
+  },
+  "lambda_r32": 0.5,
+  "lambda_r32_estimates": {
+    "llada_32k": {
+      "0.5": 88.71794871794872,
+      "0.55": 87.5
+    },
+    "margin": {
+      "0.5": -0.4423076923076934,
+      "0.55": -1.1794871794871824
+    },
+    "sdar_32k": {
+      "0.5": 61.05769230769231,
+      "0.55": 60.32051282051282
+    }
+  },
+  "lambda_r32_reason": "margins {0.5: -0.4423076923076934, 0.55: -1.1794871794871824}; argmax (ties -> 0.50)",
+  "report_source_sha256": "b9783eefe92982efff21ee11959564811e6919c646e5c00ca7d69a7dc581841b",
+  "rules": {
+    "cap": "c128 is primary; if the winner is rel_topp and rel_topp sq4's mean LLaDA 32K accuracy over lambda (0.50, 0.65) exceeds rel_topp c128's by > 0.3 pp the cap law becomes sq4 (its missing SDAR / LLaDA 4K / DG cells are then run in Stage 2B); rel_damp keeps c128",
+    "cohorts": "exposed development only: LLaDA RULER 32K (26), SDAR RULER 32K (26, RMSNorm pin), LLaDA RULER 4K (130), DG GW-45K dev15 (15); Stage 2B LLaDA / SDAR / DG HumanEval (164), SDAR RULER 4K (130). Gate 2 reserves sealed",
+    "dg_adaptive": "after LLaDA / SDAR 32K: m(v) = mean accuracy over LLaDA 32K (0.50, 0.65) + SDAR 32K (0.55, 0.65) for v in {rel_topp c128, rel_damp c128}; if |m(rel) - m(damp)| > 1.5 pp only the leader runs DG GW-45K (lambda_dg in {0.75, 0.80}, c128), else both variants run",
+    "fast_fail": "ABORT after Stage 2A (skip 2B / 3) unless at least one cond variant (rel_topp c128, rel_damp c128, rel_topp sq4) reaches >= 87.5 % on LLaDA RULER 32K at lambda = 0.50 AND at least one reaches >= 83.0 % at lambda = 0.65 (each bar must be met by some variant)",
+    "lambda_dg": "ONE lambda_dg in {0.75, 0.80} (winner variant, its cap): among values with <= 4 / 15 runaways (T >= 32768) maximize GW-45K accuracy, ties within 0.3 pp -> 0.80 (sparser); if none has <= 4 / 15 runaways maximize accuracy; a winner without DG arms gets them in Stage 2B first",
+    "lambda_r32": "ONE shared lambda_r32 in {0.50, 0.55} for every LLaDA and SDAR task: acc_L(lambda) = LLaDA 32K accuracy (0.50 measured; 0.55 linearly interpolated between 0.50 and 0.65), acc_S(lambda) = SDAR 32K accuracy (0.55 measured; 0.50 interpolated between 0.45 and 0.55); margin(lambda) = min(acc_L - 88.5, acc_S - 61.5) (the C3 bars); lambda_r32 = argmax margin (ties -> 0.50); the unmeasured cell(s) at lambda_r32 (LLaDA 32K / 4K at 0.55 or SDAR 32K at 0.50) are run in Stage 2B and the measured value is what the criteria use",
+    "order": "Stage 3 runs after the mask-recording steps and before the Stage 2B accuracy matrix so the core frontier is protected by the time cutoffs; every step has an admission limit (lease hours) below the 5.5 h cutoff",
+    "pre_registered": "Gate 1.17 (D-054) Wave 2A rules, written by `gate1_17_report.py prereg` before the lease and before any Stage 2A result exists; the queue applies them mechanically",
+    "stage2b": "frozen Cond-Winner at (lambda_r32, cap) on LLaDA HumanEval, SDAR RULER 4K + HumanEval (+ allkept_fa4 in session), at (lambda_dg, cap) on DG HumanEval; full mode (audit + clean replays, 0 timed captures / compiles); zero per-benchmark tuning",
+    "stage3_masks": "Primal real maps: LLaDA 32K @95 (Wave 2A, in session), @90 / @97 (Stage 2B in session, record 20); SDAR 32K @95 (Wave 2A), @90 (Stage 2B, record 36); DG GW-45K B=64 (Gate 1.13, read-only, as Gate 1.16). Cond maps: Wave 2A curve points (+ lambda_r32 when it is not on the curve)",
+    "winner": "score(v) = mean accuracy over LLaDA 32K (0.50, 0.65) + SDAR 32K (0.55, 0.65) + LLaDA 4K (0.50) for v in {rel_topp c128, rel_damp c128}; Cond-Winner = argmax; if |score difference| <= 0.3 pp the winner is the zero-extra-constant rel_topp UNLESS rel_damp has clearly lower work: its mean physical optional keep fraction (1 - GLOBAL skip) over the four 32K cells is <= 0.90 x rel_topp's"
+  },
+  "score_diff_rel_minus_damp": -1.2820512820512846,
+  "scores": {
+    "damp": 74.54615384615384,
+    "rel": 73.26410256410256
+  },
+  "sources": {
+    "dg_gw45k": {
+      "cond:damp:0.75:c128": "results/gate1_17_cond_topp_20261210/stage2_screen/attempt001/dg_gw45k_l075/cond_damp_0.75_c128",
+      "cond:damp:0.80:c128": "results/gate1_17_cond_topp_20261210/stage2_screen/attempt001/dg_gw45k_l080/cond_damp_0.80_c128"
+    },
+    "llada_ruler32k": {
+      "cond:damp:0.40:c128": "results/gate1_17_cond_topp_20261210/stage2_screen/attempt001/llada_ruler32k/cond_damp_0.40_c128",
+      "cond:damp:0.50:c128": "results/gate1_17_cond_topp_20261210/stage2_screen/attempt001/llada_ruler32k/cond_damp_0.50_c128",
+      "cond:damp:0.65:c128": "results/gate1_17_cond_topp_20261210/stage2_screen/attempt001/llada_ruler32k/cond_damp_0.65_c128",
+      "cond:rel:0.40:c128": "results/gate1_17_cond_topp_20261210/stage2_screen/attempt001/llada_ruler32k/cond_rel_0.40_c128",
+      "cond:rel:0.50:c128": "results/gate1_17_cond_topp_20261210/stage2_screen/attempt001/llada_ruler32k/cond_rel_0.50_c128",
+      "cond:rel:0.50:sq4": "results/gate1_17_cond_topp_20261210/stage2_screen/attempt001/llada_ruler32k/cond_rel_0.50_sq4",
+      "cond:rel:0.65:c128": "results/gate1_17_cond_topp_20261210/stage2_screen/attempt001/llada_ruler32k/cond_rel_0.65_c128",
+      "cond:rel:0.65:sq4": "results/gate1_17_cond_topp_20261210/stage2_screen/attempt001/llada_ruler32k/cond_rel_0.65_sq4",
+      "geo:2:disc=fast": "results/gate1_17_cond_topp_20261210/stage2_screen/attempt001/llada_ruler32k/geo_2_disc-fast"
+    },
+    "llada_ruler4k": {
+      "cond:damp:0.50:c128": "results/gate1_17_cond_topp_20261210/stage2_screen/attempt001/llada_ruler4k/cond_damp_0.50_c128",
+      "cond:damp:0.80:c128": "results/gate1_17_cond_topp_20261210/stage2_screen/attempt001/llada_ruler4k/cond_damp_0.80_c128",
+      "cond:rel:0.50:c128": "results/gate1_17_cond_topp_20261210/stage2_screen/attempt001/llada_ruler4k/cond_rel_0.50_c128",
+      "cond:rel:0.80:c128": "results/gate1_17_cond_topp_20261210/stage2_screen/attempt001/llada_ruler4k/cond_rel_0.80_c128"
+    },
+    "sdar_ruler32k": {
+      "allkept_fa4": "results/gate1_17_cond_topp_20261210/stage2_screen/attempt001/sdar_ruler32k/allkept_fa4",
+      "cond:damp:0.45:c128": "results/gate1_17_cond_topp_20261210/stage2_screen/attempt001/sdar_ruler32k/cond_damp_0.45_c128",
+      "cond:damp:0.55:c128": "results/gate1_17_cond_topp_20261210/stage2_screen/attempt001/sdar_ruler32k/cond_damp_0.55_c128",
+      "cond:damp:0.65:c128": "results/gate1_17_cond_topp_20261210/stage2_screen/attempt001/sdar_ruler32k/cond_damp_0.65_c128",
+      "cond:rel:0.45:c128": "results/gate1_17_cond_topp_20261210/stage2_screen/attempt001/sdar_ruler32k/cond_rel_0.45_c128",
+      "cond:rel:0.55:c128": "results/gate1_17_cond_topp_20261210/stage2_screen/attempt001/sdar_ruler32k/cond_rel_0.55_c128",
+      "cond:rel:0.65:c128": "results/gate1_17_cond_topp_20261210/stage2_screen/attempt001/sdar_ruler32k/cond_rel_0.65_c128",
+      "geo:2:disc=fast": "results/gate1_17_cond_topp_20261210/stage2_screen/attempt001/sdar_ruler32k/geo_2_disc-fast"
+    }
+  },
+  "stage": "2A",
+  "utc": "2026-12-10T22:18:15.873835+00:00",
+  "winner_family": "damp",
+  "winner_mode": "rel_damp",
+  "winner_reason": "argmax score (diff rel - damp = -1.28 pp)"
+}

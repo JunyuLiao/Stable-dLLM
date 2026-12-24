@@ -1,0 +1,34 @@
+{
+ "addendum": "DG Wave A readout; post-hoc additions to the GW-45K seed-43 replicate (written before it runs)",
+ "branch": "multi-models",
+ "dg_gw45k_waveA": "15 items: all sparse arms run to the 32768-token cap far more often than dense (0.27-0.53 vs 0.13). d2s:near_any:97/95 (mean tier 0.952, i.e. nearly fix@95) scored 39.3 vs fix@95 26.1 (+13.3 [-0.1, 33.3]): read as the GW single-seed noise floor, not as an effect",
+ "dg_lbv2_waveA": "24 items: every dynamic arm within -4.2 / 0.0 points of fix@95 (CIs +/-12-20); 22/24 items score the same under every arm (multiple-choice answers fixed by the item; outputs differ). EffKV/canvas: fix@95 1.92, mmx:95 1.78, fix@95:canary 1.65, mmx:95:canary 1.65, fix@95:r8 1.52",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "GENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "experiments/gate2d_analysis.py",
+  "experiments/gate2d_control.py",
+  "experiments/gate2d_dg.py",
+  "experiments/gate2d_report.py",
+  "experiments/gate2d_runner.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md",
+  "tests/test_gate2d.py"
+ ],
+ "gate": "2D",
+ "git_commit": "4a25b8ca24340bf4fdc7838cda29b020c9ba382d",
+ "gw_runaway_not_loops": "capped outputs are not repetition loops: distinct-16-gram share of the last 8K tokens 0.90 (capped) vs 0.72 (stopped); a repetition-triggered rescue would rarely fire and was not run",
+ "seed43_additions": {
+  "arms": [
+   "d2s:near_any:97/95",
+   "fix@95:r8"
+  ],
+  "why": "post-hoc: the two arms with the largest seed-42 GW point estimates / lowest cap rate; the seed-43 replicate is fresh sampling and is their independent check; pre-registered arms (addendum 006) unchanged"
+ },
+ "utc": "2026-12-19T13:05:51.980128+00:00"
+}

@@ -1,0 +1,195 @@
+{
+  "branch": "multi-models",
+  "decision": "D-062",
+  "dirty_tracked": true,
+  "dirty_tracked_files": [
+    "ANDOFF.md",
+    "README.md",
+    "docs/DECISIONS.md",
+    "docs/RESULTS_LEDGER.md",
+    "experiments/gate2a2_report.py",
+    "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+    "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+    "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+  ],
+  "files": [
+    "README.md",
+    "clean_timing_ruler.csv",
+    "clock_reset.json",
+    "cohort_summaries.json",
+    "exploration_log.md",
+    "final_complete.json",
+    "go_no_go.json",
+    "gpu_release_verification.json",
+    "llada_ruler128k_unseen.csv",
+    "llada_ruler32k_unseen.csv",
+    "longbenchv2_fair_kv.csv",
+    "longbenchv2_full503.json",
+    "longbenchv2_llada_full503_and_fair_kv.md",
+    "paired_stats.json",
+    "per_task_breakdown.csv",
+    "privacy_scan.json",
+    "receipt.json",
+    "sdar_ruler32k_unseen.csv",
+    "summary.md",
+    "summary_tables.md",
+    "timing_summary.json"
+  ],
+  "gate": "2A-2",
+  "git_commit": "e6a1f4029a2dcb03586a842e9a2f34c6315cb34a",
+  "go_no_go": {
+    "C1": "PASS",
+    "C2": "FAIL",
+    "C3": "PASS",
+    "C4": "PASS",
+    "C5": "PASS"
+  },
+  "lease": {
+    "gpu_seconds": 23968.84107375145,
+    "gpu_uuid": "GPU-1ef41b0c-39fa-fea6-ec30-392d06c5e0ee",
+    "hours_at_release": 6.658011409375403,
+    "started_utc": "2026-12-14T02:28:56.238769+00:00"
+  },
+  "partial_arms": {
+    "llada_ruler128k": [],
+    "llada_ruler32k": [],
+    "sdar_ruler32k": []
+  },
+  "protocol_frozen_utc": "2026-12-14T02:35:22.890060+00:00",
+  "protocol_git_commit": "e6a1f4029a2dcb03586a842e9a2f34c6315cb34a",
+  "read_only": {
+    "gate2a1_tree": {
+      "bytes": 1046117690,
+      "files": 7784,
+      "newest_mtime_ns": 1797136278797062514
+    },
+    "paths": {
+      "Global_Supervisor": {
+        "diff": "",
+        "status": ""
+      },
+      "experiments/gate1_11_kernels.py": {
+        "diff": "",
+        "status": ""
+      },
+      "experiments/gate1_13_kernels.py": {
+        "diff": "",
+        "status": ""
+      },
+      "experiments/gate1_15_sota.py": {
+        "diff": "",
+        "status": ""
+      },
+      "experiments/gate3_dg_consumer.py": {
+        "diff": "",
+        "status": ""
+      },
+      "experiments/gate3_kernels.py": {
+        "diff": "",
+        "status": ""
+      },
+      "results/gate1_15_protocol_sota_audit_20261209/final_report/attempt001/sealed_cohort_inventory.json": {
+        "diff": "",
+        "status": ""
+      },
+      "results/gate2a1_longbenchv2_20261212": {
+        "diff": "",
+        "status": ""
+      }
+    },
+    "unchanged": true
+  },
+  "sealed": {
+    "guard": "gate2a2_common.sealed_guard on every entry point",
+    "unblinded": [
+      "RULER 32K seed 20261215 (n=130)",
+      "RULER 128K seed 20261215+50000 (n=65)",
+      "LLaDA LongBench-v2 previously_examined items 388-394 (7)"
+    ],
+    "untouched": [
+      "RULER 4K seed 20261215 (Gate 2B)",
+      "DG GW-45K parents n=31",
+      "DG GW-90K BFS n=26"
+    ]
+  },
+  "stages": {
+    "lbv2_stage0d": [
+      "results/gate2a2_ruler_long_20261214/stage0_lbv2_complete/attempt001/allkept_fa4/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage0_lbv2_complete/attempt001/em_1/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage0_lbv2_complete/attempt001/em_2/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage0_lbv2_complete/attempt001/geo_2_disc-fast-90/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage0_lbv2_complete/attempt001/geo_2_disc-fast-95/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage0_lbv2_complete/attempt001/native_dense/final_complete.json"
+    ],
+    "llada_ruler128k": [
+      "results/gate2a2_ruler_long_20261214/stage3_llada_128k/attempt001/allkept_fa4/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage3_llada_128k/attempt001/em_1/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage3_llada_128k/attempt001/em_2/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage3_llada_128k/attempt001/geo_2_disc-fast-90/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage3_llada_128k/attempt001/geo_2_disc-fast-95/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage3_llada_128k/attempt001/native_dense/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage3_llada_128k/attempt001/sota_allkept_exact/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage3_llada_128k/attempt001/sota_blasst-cal90/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage3_llada_128k/attempt001/sota_blasst-cal95/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage3_llada_128k/attempt001/sota_flashblock_sparsed-nom90/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage3_llada_128k/attempt001/sota_flashblock_sparsed-nom95/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage3_llada_128k/attempt001/sota_mage-nom90/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage3_llada_128k/attempt001/sota_mage-nom95/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage3_llada_128k/attempt001/sota_mage-paper_k512/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage3_llada_128k/attempt001/sota_risa-nom90/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage3_llada_128k/attempt001/sota_risa-nom95/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage3_llada_128k/attempt001/sota_risa-paper_def/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage3_llada_128k/attempt001/sota_sparse_d-nom90/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage3_llada_128k/attempt001/sota_sparse_d-nom95/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage3_llada_128k/attempt001/sota_step_dllm-nom90/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage3_llada_128k/attempt001/sota_step_dllm-nom95/final_complete.json"
+    ],
+    "llada_ruler32k": [
+      "results/gate2a2_ruler_long_20261214/stage2_llada_32k/attempt001/allkept_fa4/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage2_llada_32k/attempt001/em_1/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage2_llada_32k/attempt001/em_2/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage2_llada_32k/attempt001/geo_2_disc-fast-90/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage2_llada_32k/attempt001/geo_2_disc-fast-95/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage2_llada_32k/attempt001/native_dense/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage2_llada_32k/attempt001/sota_allkept_exact/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage2_llada_32k/attempt001/sota_blasst-cal90/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage2_llada_32k/attempt001/sota_blasst-cal95/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage2_llada_32k/attempt001/sota_flashblock_sparsed-nom90/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage2_llada_32k/attempt001/sota_flashblock_sparsed-nom95/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage2_llada_32k/attempt001/sota_mage-nom90/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage2_llada_32k/attempt001/sota_mage-nom95/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage2_llada_32k/attempt001/sota_mage-paper_k512/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage2_llada_32k/attempt001/sota_risa-nom90/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage2_llada_32k/attempt001/sota_risa-nom95/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage2_llada_32k/attempt001/sota_risa-paper_def/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage2_llada_32k/attempt001/sota_sparse_d-nom90/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage2_llada_32k/attempt001/sota_sparse_d-nom95/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage2_llada_32k/attempt001/sota_step_dllm-nom90/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage2_llada_32k/attempt001/sota_step_dllm-nom95/final_complete.json"
+    ],
+    "sdar_ruler32k": [
+      "results/gate2a2_ruler_long_20261214/stage1_sdar_32k/attempt001/allkept_fa4/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage1_sdar_32k/attempt001/em_1/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage1_sdar_32k/attempt001/em_2/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage1_sdar_32k/attempt001/geo_2_disc-fast-90/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage1_sdar_32k/attempt001/geo_2_disc-fast-95/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage1_sdar_32k/attempt001/native_dense/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage1_sdar_32k/attempt001/sota_allkept_exact/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage1_sdar_32k/attempt001/sota_blasst-cal90/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage1_sdar_32k/attempt001/sota_blasst-cal95/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage1_sdar_32k/attempt001/sota_flashblock_sparsed-nom90/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage1_sdar_32k/attempt001/sota_flashblock_sparsed-nom95/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage1_sdar_32k/attempt001/sota_mage-nom90/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage1_sdar_32k/attempt001/sota_mage-nom95/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage1_sdar_32k/attempt001/sota_mage-paper_k512/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage1_sdar_32k/attempt001/sota_risa-nom90/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage1_sdar_32k/attempt001/sota_risa-nom95/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage1_sdar_32k/attempt001/sota_risa-paper_def/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage1_sdar_32k/attempt001/sota_sparse_d-nom90/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage1_sdar_32k/attempt001/sota_sparse_d-nom95/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage1_sdar_32k/attempt001/sota_step_dllm-nom90/final_complete.json",
+      "results/gate2a2_ruler_long_20261214/stage1_sdar_32k/attempt001/sota_step_dllm-nom95/final_complete.json"
+    ]
+  },
+  "utc": "2026-12-14T09:09:46.389765+00:00"
+}

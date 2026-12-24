@@ -1,0 +1,261 @@
+{
+  "decision": "GO",
+  "criteria": {
+    "1_official_audit": {
+      "passed": true,
+      "statuses_checked": 43,
+      "status_counts": {
+        "discrepancy_resolved": 5,
+        "documented_choice": 5,
+        "handoff_claim_refuted": 1,
+        "match": 32
+      },
+      "unresolved": [],
+      "aime26_cap_unified": 32000,
+      "evidence": [
+        "results/gate1_15_protocol_sota_audit_20261209/stage0_config_audit/attempt001/official_config_audit.md",
+        "results/gate1_15_protocol_sota_audit_20261209/stage0_config_audit/attempt001/official_config_matrix.json"
+      ]
+    },
+    "2_faithful_sota_tests": {
+      "passed": true,
+      "h100_passed": 59,
+      "h100_failed": false,
+      "cpu_passed": 34,
+      "cpu_failed": false,
+      "h100_receipt": "results/gate1_15_protocol_sota_audit_20261209/stage2_exposed_sanity/attempt001/h100_tests.txt",
+      "retained_failed_attempt": "results/gate1_15_protocol_sota_audit_20261209/stage2_exposed_sanity/attempt001/h100_tests_attempt1_failed_tf32_pv.txt",
+      "traceability": "results/gate1_15_protocol_sota_audit_20261209/stage1_sota_audit/attempt001/sota_fidelity_audit.md"
+    },
+    "3_exposed_dev_clean_all_models": {
+      "passed": true,
+      "queue_returncodes": {
+        "sdar_ruler32k_95_blasst": 0,
+        "dg_gw45k_b64": 1,
+        "llada_ruler32k_95": 0,
+        "dg_gw45k_b64_attempt002": 1,
+        "dg_gw45k_b64_attempt003": 1,
+        "dg_gw45k_b64_attempt004": 0
+      },
+      "skipped_steps": [],
+      "llada4k_complete": true,
+      "cells": {
+        "llada_ruler4k_97": {
+          "arms": [
+            "allkept_fa4",
+            "fsem:1",
+            "fsem:2",
+            "geo:2:disc=fast",
+            "sota:allkept_exact",
+            "sota:blasst",
+            "sota:flashblock_sparsed",
+            "sota:mage",
+            "sota:risa",
+            "sota:sparse_d",
+            "sota:step_dllm"
+          ],
+          "complete_arms": [
+            "allkept_fa4",
+            "fsem:1",
+            "fsem:2",
+            "geo:2:disc=fast",
+            "sota:allkept_exact",
+            "sota:blasst",
+            "sota:flashblock_sparsed",
+            "sota:mage",
+            "sota:risa",
+            "sota:sparse_d",
+            "sota:step_dllm"
+          ],
+          "incomplete_arms": [],
+          "nonfinite": 0,
+          "geo_present": true,
+          "core_sota_present": [
+            "sota:blasst",
+            "sota:flashblock_sparsed",
+            "sota:mage",
+            "sota:risa",
+            "sota:sparse_d",
+            "sota:step_dllm"
+          ],
+          "core_sota_missing": []
+        },
+        "llada_ruler32k_95": {
+          "arms": [
+            "geo:2:disc=fast",
+            "sota:allkept_exact",
+            "sota:blasst",
+            "sota:flashblock_sparsed",
+            "sota:mage",
+            "sota:risa",
+            "sota:sparse_d",
+            "sota:step_dllm"
+          ],
+          "complete_arms": [
+            "geo:2:disc=fast",
+            "sota:allkept_exact",
+            "sota:blasst",
+            "sota:flashblock_sparsed",
+            "sota:mage",
+            "sota:risa",
+            "sota:sparse_d",
+            "sota:step_dllm"
+          ],
+          "incomplete_arms": [],
+          "nonfinite": 0,
+          "geo_present": true,
+          "core_sota_present": [
+            "sota:blasst",
+            "sota:flashblock_sparsed",
+            "sota:mage",
+            "sota:risa",
+            "sota:sparse_d",
+            "sota:step_dllm"
+          ],
+          "core_sota_missing": []
+        },
+        "sdar_ruler32k_95": {
+          "arms": [
+            "allkept_fa4",
+            "em:1",
+            "em:2",
+            "geo:2:disc=fast",
+            "sota:allkept_exact",
+            "sota:blasst",
+            "sota:duet",
+            "sota:flashblock",
+            "sota:flashblock_sparsed",
+            "sota:losa",
+            "sota:mage",
+            "sota:risa",
+            "sota:sparse_d",
+            "sota:step_dllm"
+          ],
+          "complete_arms": [
+            "allkept_fa4",
+            "em:1",
+            "em:2",
+            "geo:2:disc=fast",
+            "geo:2:disc=fast",
+            "sota:allkept_exact",
+            "sota:blasst",
+            "sota:duet",
+            "sota:flashblock",
+            "sota:flashblock_sparsed",
+            "sota:losa",
+            "sota:mage",
+            "sota:risa",
+            "sota:sparse_d",
+            "sota:step_dllm"
+          ],
+          "incomplete_arms": [],
+          "nonfinite": 0,
+          "geo_present": true,
+          "core_sota_present": [
+            "sota:blasst",
+            "sota:flashblock_sparsed",
+            "sota:mage",
+            "sota:risa",
+            "sota:sparse_d",
+            "sota:step_dllm"
+          ],
+          "core_sota_missing": []
+        },
+        "dg_gw45k_b64": {
+          "arms": [
+            "geo:2:disc=fast",
+            "sota:allkept_exact",
+            "sota:blasst",
+            "sota:flashblock_sparsed",
+            "sota:mage",
+            "sota:risa",
+            "sota:sparse_d",
+            "sota:step_dllm"
+          ],
+          "complete_arms": [
+            "geo:2:disc=fast",
+            "geo:2:disc=fast",
+            "sota:allkept_exact",
+            "sota:blasst",
+            "sota:flashblock_sparsed",
+            "sota:mage",
+            "sota:risa",
+            "sota:sparse_d",
+            "sota:step_dllm"
+          ],
+          "incomplete_arms": [],
+          "nonfinite": 0,
+          "geo_present": true,
+          "core_sota_present": [
+            "sota:blasst",
+            "sota:flashblock_sparsed",
+            "sota:mage",
+            "sota:risa",
+            "sota:sparse_d",
+            "sota:step_dllm"
+          ],
+          "core_sota_missing": []
+        }
+      },
+      "crashed_steps": {},
+      "superseded_nonzero_steps": {
+        "dg_gw45k_b64": {
+          "returncode": 1,
+          "superseded_by": "dg_gw45k_b64_attempt002",
+          "reason": "pre-flight refusal before model load: the archived GraphWalks protocol requires git HEAD == source_commit e182b410 and HEAD is 6e961444 (Gate 1.14 local commits); gate1_15_dg_runner now checks ancestor + all 43 per-file SHA-256 (all identical); failed attempt directory retained"
+        },
+        "dg_gw45k_b64_attempt002": {
+          "returncode": 1,
+          "superseded_by": "dg_gw45k_b64_attempt003",
+          "reason": "geo arm complete and scored (kept as the same-session DG reference); the first SOTA audit request hit a CUDA caching-allocator retry (successful re-allocation, not an OOM) and the inherited Gate 1.8 timing guard aborted; attempt003 runs the SOTA arms with retries recorded as sota_emulation_allocation_retries (in-house arms keep the strict abort); attempt002 retained"
+        },
+        "dg_gw45k_b64_attempt003": {
+          "returncode": 1,
+          "superseded_by": "dg_gw45k_b64_attempt004",
+          "reason": "graceful SIGINT stop after the sota:allkept_exact and sota:risa arms completed at n=5 (see graceful_stop); the interrupted sota:step_dllm directory has 0 completed requests and is retained; the five remaining arms run in attempt004 on gw-639 (n=1) with the frozen attempt003 BLASST calibration"
+        }
+      },
+      "graceful_stops": [
+        {
+          "event": "graceful_stop",
+          "step": "dg_gw45k_b64_attempt003",
+          "pid": 3710729,
+          "process_start": "Thu Dec 10 04:00:42 2026",
+          "signal": "SIGINT",
+          "utc": "2026-12-10T04:31:02.888546041Z",
+          "reason": "sota:allkept_exact and sota:risa arms complete (n=5, final_complete); the remaining five arms at n=5 would start a request past 3.4 h whose length (up to ~10 min on gw-640) could overrun the strict 3.5 h worker cutoff, and the runner checks its cutoff only between requests; SIGINT raises KeyboardInterrupt for a clean Python unwind (finally writes the BLASST calibration); no SIGKILL; the remaining arms run as attempt004 on n=1 (gw-639)"
+        }
+      ],
+      "interrupted_arm_dirs": [
+        {
+          "cell": "dg_gw45k_b64_attempt003",
+          "arm": "sota:step_dllm",
+          "requests_completed": 0,
+          "note": "arm directory created, no request completed (worker stopped); retained, no row"
+        }
+      ],
+      "crash_rule": "a nonzero step counts as a crash unless its chain of queue 'superseded' records ends in a relaunch in a new directory that exited 0 (failed directories are retained)",
+      "timing": {
+        "timed_replays": 0,
+        "timed_captures_compiles": 0,
+        "dg_audit_inside_request": {
+          "captures": 0,
+          "compiles": 4
+        },
+        "mode": "screen / audit only (no clean timing replays); S and W are instrumented audit-pass times",
+        "passed": true
+      }
+    },
+    "4_inventory_and_protocol": {
+      "passed": true
+    },
+    "5_hygiene_sealing_release": {
+      "passed": true,
+      "hygiene": true,
+      "privacy": true,
+      "release": "verified",
+      "gpu_hours": 3.3595909825
+    }
+  },
+  "utc": "2026-12-10T04:53:15.808512+00:00"
+}

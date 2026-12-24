@@ -1,0 +1,192 @@
+{
+  "gate": "3",
+  "live_gw45k": {
+    "all_finite": true,
+    "bitwise_equal": 2580,
+    "calls": 2580,
+    "length_mod_64_nonzero": 2580,
+    "max_abs_diff": 0.0,
+    "min_cosine": 0.9999997615814209,
+    "tile0_dropped_calls": 1644
+  },
+  "pass": true,
+  "rule": "max|diff| <= 2e-3 and cosine >= 0.99999 (handoff); observed bitwise equality reported",
+  "synthetic": {
+    "all_finite": true,
+    "bitwise_equal_cases": 420,
+    "cases": 420,
+    "gate": "3",
+    "held_allocations": [
+      {
+        "allocations": 0,
+        "calls": 10,
+        "op": "resident_held",
+        "pool_buffers": 4,
+        "state": "gw45k_real_45054_b64"
+      },
+      {
+        "allocations": 120,
+        "calls": 10,
+        "op": "legacy_held",
+        "pool_buffers": 4,
+        "state": "gw45k_real_45054_b64"
+      },
+      {
+        "allocations": 0,
+        "calls": 10,
+        "op": "em2b_held",
+        "pool_buffers": 4,
+        "state": "gw45k_real_45054_b64"
+      },
+      {
+        "allocations": 0,
+        "calls": 10,
+        "op": "resident_held",
+        "pool_buffers": 4,
+        "state": "planted_45056_b64"
+      },
+      {
+        "allocations": 120,
+        "calls": 10,
+        "op": "legacy_held",
+        "pool_buffers": 4,
+        "state": "planted_45056_b64"
+      },
+      {
+        "allocations": 0,
+        "calls": 10,
+        "op": "em2b_held",
+        "pool_buffers": 4,
+        "state": "planted_45056_b64"
+      },
+      {
+        "allocations": 0,
+        "calls": 10,
+        "op": "resident_held",
+        "pool_buffers": 4,
+        "state": "planted_45056_b128"
+      },
+      {
+        "allocations": 120,
+        "calls": 10,
+        "op": "legacy_held",
+        "pool_buffers": 4,
+        "state": "planted_45056_b128"
+      },
+      {
+        "allocations": 0,
+        "calls": 10,
+        "op": "em2b_held",
+        "pool_buffers": 4,
+        "state": "planted_45056_b128"
+      },
+      {
+        "allocations": 0,
+        "calls": 10,
+        "op": "resident_held",
+        "pool_buffers": 4,
+        "state": "planted_90112_b64"
+      },
+      {
+        "allocations": 120,
+        "calls": 10,
+        "op": "legacy_held",
+        "pool_buffers": 4,
+        "state": "planted_90112_b64"
+      },
+      {
+        "allocations": 0,
+        "calls": 10,
+        "op": "em2b_held",
+        "pool_buffers": 4,
+        "state": "planted_90112_b64"
+      },
+      {
+        "allocations": 0,
+        "calls": 10,
+        "op": "resident_held",
+        "pool_buffers": 4,
+        "state": "planted_90112_b128"
+      },
+      {
+        "allocations": 120,
+        "calls": 10,
+        "op": "legacy_held",
+        "pool_buffers": 4,
+        "state": "planted_90112_b128"
+      },
+      {
+        "allocations": 0,
+        "calls": 10,
+        "op": "em2b_held",
+        "pool_buffers": 4,
+        "state": "planted_90112_b128"
+      },
+      {
+        "allocations": 0,
+        "calls": 10,
+        "op": "resident_held",
+        "pool_buffers": 4,
+        "state": "planted_131072_b64"
+      },
+      {
+        "allocations": 120,
+        "calls": 10,
+        "op": "legacy_held",
+        "pool_buffers": 4,
+        "state": "planted_131072_b64"
+      },
+      {
+        "allocations": 0,
+        "calls": 10,
+        "op": "em2b_held",
+        "pool_buffers": 4,
+        "state": "planted_131072_b64"
+      },
+      {
+        "allocations": 0,
+        "calls": 10,
+        "op": "resident_held",
+        "pool_buffers": 4,
+        "state": "planted_131072_b128"
+      },
+      {
+        "allocations": 120,
+        "calls": 10,
+        "op": "legacy_held",
+        "pool_buffers": 4,
+        "state": "planted_131072_b128"
+      },
+      {
+        "allocations": 0,
+        "calls": 10,
+        "op": "em2b_held",
+        "pool_buffers": 4,
+        "state": "planted_131072_b128"
+      }
+    ],
+    "length_mod_64_nonzero_cases": 60,
+    "max_abs_diff": 0.0,
+    "min_cosine": 0.9999998211860657,
+    "partial_canvas_cases": 280,
+    "pass": true,
+    "pass_rule": "max|diff| <= 2e-3, cosine >= 0.99999, finite; resident held allocations == 0",
+    "tile0_dropped_cases": 306,
+    "tile0_kept_cases": 105
+  },
+  "trajectory_replay": {
+    "dense_full_eq_piecewise_eq_allkept": {
+      "equal": 5,
+      "items": 5
+    },
+    "gw90k_dense_full_replays_pilot": {
+      "equal": 3,
+      "items": 3
+    },
+    "primal_b64_vs_gate1_13": {
+      "equal": 5,
+      "items": 5
+    },
+    "source_gate1_13": "results/gate1_13_principled_alloc_fast_lse_20261208/stage3_full_verify/attempt001/dg_graphwalks45k_64/geo_2_disc-fast"
+  }
+}

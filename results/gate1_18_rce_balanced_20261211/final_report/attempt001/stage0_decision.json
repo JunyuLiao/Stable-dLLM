@@ -1,0 +1,60 @@
+{
+  "consequence": "FAST-FAIL: no new selector clears G0.1-G0.5; skip Stage 2 selector generation, run the Stage 1 symmetric consumer proof on Primal + Gate 1.17 maps, close out early",
+  "consumer": "per-head fixed-C persistent BalancedSparse",
+  "fast_fail": true,
+  "frozen": {
+    "experiments/gate1_11_kernels.py": "e4fdf1e8e2c10324f4066791a68ccf9e01fb495ac0ff12f1ff768e30b5f2e668",
+    "experiments/gate1_13_kernels.py": "146f175093389c1414be5d37347a3ed98a8ebd98521fac789813fea28a52593c"
+  },
+  "gate": "1.18",
+  "gates": {
+    "rce_gqa": {
+      "G0_1": false,
+      "G0_2": false,
+      "G0_3": false,
+      "G0_4": false,
+      "G0_5": false
+    },
+    "rce_head": {
+      "G0_1": false,
+      "G0_2": false,
+      "G0_3": false,
+      "G0_4": false,
+      "G0_5": false
+    },
+    "rce_layer": {
+      "G0_1": false,
+      "G0_2": false,
+      "G0_3": false,
+      "G0_4": false,
+      "G0_5": false
+    }
+  },
+  "passing": [],
+  "phi": {
+    "llada": {
+      "events": 1035,
+      "primal": 2.3862652998704177,
+      "rce_head_at_lambda": 2.5332955339680545,
+      "rce_head_median": 2.467398166656494
+    },
+    "sdar": {
+      "events": 2571,
+      "primal": 2.2412038970692656,
+      "rce_head_at_lambda": 2.7635256888939685,
+      "rce_head_median": 2.7333335876464844
+    }
+  },
+  "phi_le_2p5": false,
+  "phi_max": 2.5,
+  "screen_sha256": "eb4ce35779120986801e86ea74e0177524eaabdd42fe7157cb5205d2278ffd58",
+  "sources": [
+    "results/gate1_18_rce_balanced_20261211/stage0_forensic/attempt001/capture_llada_cal",
+    "results/gate1_18_rce_balanced_20261211/stage0_forensic/attempt001/capture_sdar_cal"
+  ],
+  "stage": "stage0_decision",
+  "utc": "2026-12-11T10:23:14.888521+00:00",
+  "winner": null,
+  "winner_lambda": null,
+  "winner_lambda_unified": null
+}

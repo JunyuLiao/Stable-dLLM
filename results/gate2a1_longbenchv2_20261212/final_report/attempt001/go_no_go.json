@@ -1,0 +1,152 @@
+{
+  "C1": {
+    "clocks_reset": true,
+    "first_longbench_binding_utc": "2026-12-12T20:18:25.188936+00:00",
+    "frozen_before_first_longbench": true,
+    "frozen_files_unchanged": true,
+    "gate3_kernel_parity": true,
+    "privacy_zero_findings": true,
+    "protocol_frozen_utc": "2026-12-12T20:17:44.970935+00:00",
+    "released_under_hard_cap": true,
+    "sdar_prior_exposure_zero": true,
+    "sdar_rmsnorm_pin_every_binding": true,
+    "sealed_reserves_untouched": true,
+    "stage3_zero_timed_captures": true,
+    "status": "PASS",
+    "unit_tests_pass": true,
+    "unseen108_overlap_zero": true
+  },
+  "C2": {
+    "best_delta_vs_allkept": 0.0,
+    "complete": true,
+    "delta_ok": true,
+    "geo95_physical_skip": 0.9487554687693106,
+    "incomplete_arms": {},
+    "skip_ok": true,
+    "status": "PASS",
+    "within_noise_or_dominates": {
+      "em:2": true,
+      "sota:flashblock_sparsed@match": true,
+      "sota:mage@match": true,
+      "sota:risa@match": true,
+      "sota:sparse_d@match": true,
+      "sota:step_dllm@match": true
+    }
+  },
+  "C3": {
+    "complete_seen395_inhouse": false,
+    "complete_unseen108": true,
+    "full503_ni_geo90": true,
+    "full503_ni_geo95": true,
+    "geo95_full503_physical_skip": 0.9496379234055992,
+    "items_seen395": {
+      "allkept_fa4": 388,
+      "em:1": 388,
+      "em:2": 388,
+      "geo:2:disc=fast@90": 388,
+      "geo:2:disc=fast@95": 388,
+      "native_dense": 388
+    },
+    "items_unseen108": {
+      "allkept_fa4": 108,
+      "em:1": 108,
+      "em:2": 108,
+      "geo:2:disc=fast@90": 108,
+      "geo:2:disc=fast@95": 108,
+      "native_dense": 108,
+      "sota:allkept_exact": 108,
+      "sota:blasst@cal95": 108,
+      "sota:flashblock_sparsed@match": 108,
+      "sota:flashblock_sparsed@nom95": 108,
+      "sota:mage@match": 108,
+      "sota:mage@nom95": 108,
+      "sota:risa@match": 108,
+      "sota:risa@nom95": 108,
+      "sota:sparse_d@match": 108,
+      "sota:sparse_d@nom95": 108,
+      "sota:step_dllm@match": 108,
+      "sota:step_dllm@nom95": 108
+    },
+    "skip_ok": true,
+    "status": "FAIL",
+    "unseen108_pareto_dominates_matched": {
+      "sota:flashblock_sparsed@match": true,
+      "sota:mage@match": true,
+      "sota:risa@match": true,
+      "sota:sparse_d@match": true,
+      "sota:step_dllm@match": true
+    }
+  },
+  "C4": {
+    "e2e_speedup_ok": {
+      "llada 4x131072": true,
+      "sdar 4x32768": true,
+      "sdar 8x32768": true
+    },
+    "live_SN_ok": {
+      "llada": true,
+      "sdar": false
+    },
+    "pinned_moe_drift_ok": {
+      "llada": true,
+      "sdar": true
+    },
+    "sdar_rmsnorm_pin_active": true,
+    "status": "FAIL",
+    "zero_timed_captures": {
+      "live_llada": true,
+      "live_sdar": true,
+      "llada": true,
+      "sdar": true
+    }
+  },
+  "C5": {
+    "files": {
+      "README.md": true,
+      "clean_timing_longbenchv2.csv": true,
+      "clock_reset.json": true,
+      "exploration_log.md": true,
+      "final_complete.json": true,
+      "go_no_go.json": true,
+      "gpu_release_verification.json": true,
+      "llada_full_503.csv": true,
+      "llada_seen_395.csv": true,
+      "llada_unseen_108.csv": true,
+      "paired_stats.json": true,
+      "privacy_scan.json": true,
+      "receipt.json": true,
+      "sdar_unseen_le32k.csv": true,
+      "sota_calibration_frozen.json": true,
+      "summary.md": true,
+      "summary_tables.md": true
+    },
+    "note": "go_no_go.json / receipt.json / final_complete.json are written by this step",
+    "status": "PASS"
+  },
+  "branch": "multi-models",
+  "decision": "D-060",
+  "dirty_tracked": true,
+  "dirty_tracked_files": [
+    "ANDOFF.md",
+    "README.md",
+    "docs/DECISIONS.md",
+    "docs/RESULTS_LEDGER.md",
+    "experiments/gate2a1_longbench_runner.py",
+    "experiments/gate2a1_report.py",
+    "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+    "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+    "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+  ],
+  "gate": "2A-1",
+  "git_commit": "b4148e6f35993d03ab0cbc6f26d641768573539f",
+  "mechanical": true,
+  "protocol": "results/gate2a1_longbenchv2_20261212/protocol/gate2a1_protocol.json",
+  "summary": {
+    "C1": "PASS",
+    "C2": "PASS",
+    "C3": "FAIL",
+    "C4": "FAIL",
+    "C5": "PASS"
+  },
+  "utc": "2026-12-13T04:31:10.674505+00:00"
+}

@@ -1,0 +1,29 @@
+{
+ "addendum": "Temporal (refresh) control arms, SDAR Wave A3",
+ "arms": {
+  "canary": "fix@95:canary / fix@97:canary: adaptive temporal control: at each frozen within-canvas refresh only the first GLOBAL layer re-runs discovery; the other layers refresh only if the canary's fresh vs held keep map turned over by more than half (Jaccard < 0.5, majority rule); otherwise they hold (no discovery)",
+  "r8": "fix@95:r8 / fix@97:r8: static diagnostic (refresh every 8 calls within a canvas; call 1 of every canvas always refreshes): what the frozen r = 4 discovery frequency buys"
+ },
+ "attribution": "re-observation driven by a progress / support-change clock belongs to the inherited cross-step-reuse family (initial implementation by Yuhan; 'progress clock' variants in the merged method). The canary majority-turnover gate is a new named variant of that family, not a new method family",
+ "branch": "multi-models",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "GENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "evidence": {
+  "effkv_composition": "fix@95 SDAR item accounting: kept 0.051 + discovery 0.071 of EffKV/call 0.123 -> the r = 4 discovery schedule is ~58% of EffKV at the 95% operating point (more at 97%): the dominant cost lever is temporal, not the per-call budget tier",
+  "refresh_value": "within-canvas refreshes of fix@95 (SDAR 100, LLaDA 21): mass-weighted relative residual improves by only 0.006 / 0.014 (max residual 0.076 / 0.094) although 36-51% of the kept support turns over; commits in the window predict refresh gain (Spearman 0.50 SDAR) and support turnover (-0.58 SDAR, -0.74 LLaDA); near-threshold fragility does not (|rho| <= 0.11 SDAR)",
+  "sdar_waveA": "mmx:95 63.53 vs fix@95 63.14 (+0.4 [0.0, 1.2]) at equal EffKV; d2s:near_any:97/95 61.99 at EffKV/canvas -0.12 [-0.22, -0.03] vs fix@95 (accuracy -1.2 [-4.6, 1.2]); d2s 97/90 and 95/90 dominated; mmx:97 bit-identical to fix@97 (equivalence check)"
+ },
+ "gate": "2D",
+ "git_commit": "4a25b8ca24340bf4fdc7838cda29b020c9ba382d",
+ "llada_note": "LLaDA canvases rarely reach call 5 (N/C 3.8 RULER), so within-canvas temporal control rarely acts there; temporal arms are run on SDAR and DG only",
+ "utc": "2026-12-19T09:35:00.809135+00:00"
+}

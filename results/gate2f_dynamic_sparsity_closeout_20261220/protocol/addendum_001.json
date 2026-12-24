@@ -1,0 +1,91 @@
+{
+ "addendum": 1,
+ "branch": "multi-models",
+ "dg_ws3": {
+  "arms": [
+   "fix@95",
+   "fix@97",
+   "hmmx@97:c2:uni:live",
+   "hmmx@97:c2:call1"
+  ],
+  "cell": "DG LongBench-v2 slice (Gate 2D/2E 24 items) in ws_dg/attempt002, one process",
+  "finding": "on DG LongBench v1 the per-unit budget is 1 tile at both 95% and 97% for most items, so the H-MMX bounds leave nothing to reallocate (smoke: hmmx@97:c2:uni:live == fix@95 on item 1)"
+ },
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "experiments/gate2f_analysis.py",
+  "experiments/gate2f_report.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "2F",
+ "git_commit": "2bd7d398e9109c973751bac3034bb6f598614150",
+ "pert_llada": {
+  "rule": "same statistic on ws12_llada/attempt002 fix@95 step 0 (layers err_med), fixed in addendum 002 before the LLaDA pert runs; arms pert@<eL>:s1, pert@<eL>:s2"
+ },
+ "pert_sdar": {
+  "arms": [
+   "pert@0.254:s1",
+   "pert@0.254:s2",
+   "pert@0.0635:s1",
+   "pert@0.0159:s1"
+  ],
+  "dose_response": "eps/4 and eps/16 (seed 1) test whether a much smaller information-neutral perturbation already produces the same changed-item share (bifurcation saturation)",
+  "eps": 0.254,
+  "n_items": 121,
+  "rule": "median over SDAR items of fix@95's median-layer (mean-over-heads) relative attention-output error at Canvas 1 Call 1 (ws12_sdar c1t1.jsonl, field fix@95|err_med)"
+ },
+ "relaunches": {
+  "ws12_llada": "attempt001 stopped by the operator after 2 items (same leak); full run in ws12_llada/attempt002",
+  "ws12_sdar": "attempt001 stopped by CUDA OOM at RULER-32K item 12 (route reference cycles, no gc; fixed in 2bd7d398e); its 106 complete items are used; RULER-32K items 12-25 in ws12_sdar/attempt002, same arms"
+ },
+ "splices": {
+  "arms": [
+   "splice@2",
+   "splice@3",
+   "splice@5",
+   "head@2"
+  ],
+  "items": "SDAR items with |all-kept - fix@95| >= 10 points in the Gate 2E records (16 damaged, 10 improved): ruler8k 9,22,24; ruler16k 9,18,22,23,20; lbv1 3,17,23,34,37,41,4,5,15,33,38,40; ruler32k 0,1,3,25,7,14"
+ },
+ "title": "WS1 perturbation levels and splice set; DG LBv2 WS3 cell; relaunch of stopped attempts",
+ "utc": "2026-12-20T11:04:59.467799+00:00",
+ "written_before": [
+  "ws1b/attempt001 (all pert / splice arms)",
+  "ws_dg/attempt002 (DG LBv2)"
+ ],
+ "ws1_interim_note": "interim SDAR coupled-signal AUROC (0.71, false alarms 47% at 80% recall) is below the frozen closed-loop rule; no live coupled trigger will be run unless the final LLaDA data change this",
+ "ws3_timing": {
+  "probe_bench": "ws3_e2e/attempt001/probe_timing.json (done: fused 4.6-9.7 ms with FP8 keys shared with the policy, 6.8-22.8 ms standalone, vs 72-193 ms Gate 2E; live round 1.5-4.5 ms)",
+  "suite_note": "Gate 2E's recorded Call-1 maps of the maps arm, timed with the rates (refresh fraction, calls per canvas, calls per request) of the rates arm; budget-neutral splits share the maps arm's per-refresh total. Total W = W_req(own N) + batch x (fused probe [shared-key figure reported separately] + live rounds x round time)",
+  "suite_policies": {
+   "primal@95": "fix@95",
+   "primal@97": "fix@97",
+   "primal_hmmx95": "hmmx@95:c2",
+   "primal_hmmx97": "hmmx@97:c2",
+   "primal_hmmx97l": "hmmx@97:c2>hmmx@97:c2:live",
+   "primal_hmmx97r": "hmmx@97:c2>hmmx@97:c2:rob"
+  }
+ },
+ "ws3_wave2": {
+  "arms_95": [
+   "hmmx@95:c2:rob",
+   "hmmx@95:c2:live"
+  ],
+  "arms_95_cells": "SDAR ruler8k/16k/lbv1/ruler32k; LLaDA ruler8k/16k/ruler32k/lbv1/lbv2",
+  "arms_97_lbv1": [
+   "hmmx@97:c2:rob",
+   "hmmx@97:c2:live"
+  ],
+  "arms_97_lbv1_note": "completes the 9-cell pooled contrast of the wave 1 variants (LLaDA lbv1 only)",
+  "out": "ws3_acc/attempt002",
+  "rule_applied": "best 97 variant = plain hmmx@97:c2 (already on every cell incl. LLaDA lbv1, bit-identical to Gate 2E); 98 not unlocked (97 is not within 0.5 of fix@95 and SDAR is -4.8)",
+  "wave1_result": "pooled vs fix@95 (SDAR 4 + LLaDA 4-5 cells): hmmx@97:c2 -0.8 [-3.3, +1.9] (SDAR -4.8, LLaDA +2.5); :rob -2.4; :live -2.7; c1.5 -5.0. No shift fix beats plain hmmx@97:c2; fused-probe parity exact on every item (lambda diff 0, identical allocations)"
+ }
+}

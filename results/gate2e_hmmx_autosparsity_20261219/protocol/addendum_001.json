@@ -1,0 +1,33 @@
+{
+ "analysis_definitions": {
+  "auto_rules_offline": "request-level implied skip of each zero-calibration rule (per-layer statistic as budget, averaged): r2, r2u, sh, k90, k80, knee (per-layer uncapped score knee), lknee (Kneedle knee of the equalized network curve Lambda*(K) over the fixed skip range [0.50, 0.995]); lam<x> thresholds are reported as a sensitivity sweep only (a free constant, not zero-calibration); simulated by the nearest denser tested tier per item",
+  "lossless_oracle": "per item, the sparsest TESTED fixed tier whose score is >= all-kept - 1.0 point (0-100 scale); 'below_ladder' if none; items without all-kept or a tested tier are unlabeled. 32K+ cells use the Gate 2D Phase 1 fixed tiers (allkept, 97, 95, 90, 85) joined by cohort index after a fix@95 output_sha256 parity check",
+  "mixed_workload": "equal weight per (model, cohort) cell; accuracy change vs all-kept (points) and work ratio sum EffKV/canvas / sum EffKV/canvas(fix@95) per cell, averaged over cells; CI by cell-stratified item bootstrap; work reported with and without the prefill probe's discovery charge",
+  "prefill_fidelity": "probe (last prompt block, frozen FP8 fast_lse) vs canvas-1 Call-1 spectra of the fix@95 Logged arm: per-layer Spearman / Pearson of lamcap@95/97, Renyi-2 and Shannon support; probe-solved vs Call-1-solved vs uniform worst-layer residual evaluated ON the Call-1 curves ('captured' = (uniform - probe) / (uniform - call1 oracle)); persistence to canvas 2 Call 1",
+  "primary_comparisons": "paired by item: each dynamic arm vs fix@95 at its own level (H-MMX@95, auto) and vs fix@97 (H-MMX@97); also vs all-kept. 95% percentile bootstrap (gate2m_common.paired_bootstrap)"
+ },
+ "branch": "multi-models",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "2E",
+ "git_commit": "1c1e3fc15c8993e7f97847be1964f451788fa23f",
+ "stage1_dynamic_arms_are_stage2_wave1": "the Track A / Track B arms run in the Stage 1 queue on every cohort (hmmx@95:c2, hmmx@97:c2 [probe activation], hmmx@95:c2:call1 [curves from Call 1, active from Call 5], auto:r2:mmx:c2) are reported as Stage 2 wave 1 (closed-loop validation); the activation naming 'call1' = curves collected at canvas-1 Call 1, applied from the next refresh (Call 5) = the handoff's Call-5 activation; 'probe' = solved from the prefill probe before Call 1 = Call-1 activation",
+ "stage1_relaunch": {
+  "attempt001": "aborted after 15 SDAR RULER-8K items (retained, ABORTED.md). Dynamic arms re-applied the solved per-layer split through an equivalent skip and prefix_budget's ceil, inflating small budgets by one tile when the geometry grew by one tile (probe at P0 vs Call 1 at P0 + 32): H-MMX@95 spent about 1.2x fix@95 at 8K.",
+  "attempt002": "same queue, same cohorts and arms; fixed-tier code path unchanged",
+  "fix": "commit b9f71bd43: proportional largest-remainder re-application of the split per geometry (H-MMX: b_l = b_l0 / b_nom(geo0) * b_nom(geo); auto: proportional to m0); per-refresh total never exceeds the fixed tier's. Unit-tested."
+ },
+ "stage3_maps": "keep maps for Stage 3 recorded in a separate run results/gate2e_hmmx_autosparsity_20261219/stage3_maps/attempt001 (gate2e_runner --record-arms/--record-items; first refresh event = canvas-1 Call 1, all layers; maps under mode-0700 private/), 8 items per (model, cohort) for SDAR {ruler8k, ruler32k} and LLaDA {ruler8k, ruler32k, lbv2 longest}; DG: 5-GLOBAL module bench on the Gate 1.13 exposed GW-45K geometry with per-layer budgets from the recorded Gate 2E solves",
+ "title": "Addendum 001: Stage 1 relaunch, analysis definitions fixed before Stage 2, Stage 3 map recording",
+ "utc": "2026-12-19T23:35:22.865833+00:00",
+ "written_before": "any Stage 2 run; Stage 1 attempt002 SDAR RULER-8K/16K in progress"
+}

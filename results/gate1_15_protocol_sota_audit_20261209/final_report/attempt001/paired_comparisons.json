@@ -1,0 +1,598 @@
+{
+  "reference": "geo:2:disc=fast",
+  "comparisons": [
+    {
+      "model": "llada",
+      "cell": "llada_ruler4k_97",
+      "arm": "sota:allkept_exact",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 130,
+      "mean_diff_pp": 9.115384615384615,
+      "ci95_pp": [
+        4.371794871794872,
+        14.025641025641026
+      ],
+      "wins": 33,
+      "losses": 7,
+      "ties": 90,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    },
+    {
+      "model": "llada",
+      "cell": "llada_ruler4k_97",
+      "arm": "sota:sparse_d",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 130,
+      "mean_diff_pp": -42.92307692307692,
+      "ci95_pp": [
+        -51.47435897435898,
+        -34.358974358974365
+      ],
+      "wins": 5,
+      "losses": 75,
+      "ties": 50,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    },
+    {
+      "model": "llada",
+      "cell": "llada_ruler4k_97",
+      "arm": "sota:mage",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 130,
+      "mean_diff_pp": 0.012820512820513075,
+      "ci95_pp": [
+        -6.346153846153846,
+        6.217948717948718
+      ],
+      "wins": 28,
+      "losses": 19,
+      "ties": 83,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    },
+    {
+      "model": "llada",
+      "cell": "llada_ruler4k_97",
+      "arm": "sota:step_dllm",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 130,
+      "mean_diff_pp": 5.666666666666666,
+      "ci95_pp": [
+        0.6923076923076923,
+        10.782051282051283
+      ],
+      "wins": 28,
+      "losses": 12,
+      "ties": 90,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    },
+    {
+      "model": "llada",
+      "cell": "llada_ruler4k_97",
+      "arm": "sota:risa",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 130,
+      "mean_diff_pp": 0.512820512820513,
+      "ci95_pp": [
+        -6.1923076923076925,
+        6.871794871794872
+      ],
+      "wins": 25,
+      "losses": 16,
+      "ties": 89,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    },
+    {
+      "model": "llada",
+      "cell": "llada_ruler4k_97",
+      "arm": "sota:blasst",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 130,
+      "mean_diff_pp": 9.025641025641026,
+      "ci95_pp": [
+        4.576923076923077,
+        13.73076923076923
+      ],
+      "wins": 30,
+      "losses": 5,
+      "ties": 95,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    },
+    {
+      "model": "llada",
+      "cell": "llada_ruler4k_97",
+      "arm": "sota:flashblock_sparsed",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 130,
+      "mean_diff_pp": -16.25641025641026,
+      "ci95_pp": [
+        -24.28205128205128,
+        -8.576923076923077
+      ],
+      "wins": 16,
+      "losses": 39,
+      "ties": 75,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    },
+    {
+      "model": "llada",
+      "cell": "llada_ruler4k_97",
+      "arm": "allkept_fa4",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 130,
+      "mean_diff_pp": 9.833333333333334,
+      "ci95_pp": [
+        4.987179487179487,
+        14.794871794871794
+      ],
+      "wins": 34,
+      "losses": 7,
+      "ties": 89,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    },
+    {
+      "model": "llada",
+      "cell": "llada_ruler4k_97",
+      "arm": "fsem:1",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 130,
+      "mean_diff_pp": -21.410256410256412,
+      "ci95_pp": [
+        -28.525641025641026,
+        -14.5
+      ],
+      "wins": 3,
+      "losses": 44,
+      "ties": 83,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    },
+    {
+      "model": "llada",
+      "cell": "llada_ruler4k_97",
+      "arm": "fsem:2",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 130,
+      "mean_diff_pp": 2.5128205128205128,
+      "ci95_pp": [
+        -1.7692307692307692,
+        6.782051282051283
+      ],
+      "wins": 20,
+      "losses": 12,
+      "ties": 98,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    },
+    {
+      "model": "llada",
+      "cell": "llada_ruler32k_95",
+      "arm": "sota:allkept_exact",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 26,
+      "mean_diff_pp": 1.1538461538461537,
+      "ci95_pp": [
+        0.0,
+        3.076923076923077
+      ],
+      "wins": 2,
+      "losses": 0,
+      "ties": 24,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    },
+    {
+      "model": "llada",
+      "cell": "llada_ruler32k_95",
+      "arm": "sota:risa",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 26,
+      "mean_diff_pp": -5.769230769230769,
+      "ci95_pp": [
+        -15.384615384615385,
+        0.7692307692307693
+      ],
+      "wins": 1,
+      "losses": 2,
+      "ties": 23,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    },
+    {
+      "model": "llada",
+      "cell": "llada_ruler32k_95",
+      "arm": "sota:step_dllm",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 26,
+      "mean_diff_pp": -7.3076923076923075,
+      "ci95_pp": [
+        -19.23076923076923,
+        0.7692307692307693
+      ],
+      "wins": 1,
+      "losses": 2,
+      "ties": 23,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    },
+    {
+      "model": "llada",
+      "cell": "llada_ruler32k_95",
+      "arm": "sota:mage",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 26,
+      "mean_diff_pp": 0.38461538461538464,
+      "ci95_pp": [
+        0.0,
+        1.1538461538461537
+      ],
+      "wins": 1,
+      "losses": 0,
+      "ties": 25,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    },
+    {
+      "model": "llada",
+      "cell": "llada_ruler32k_95",
+      "arm": "sota:sparse_d",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 26,
+      "mean_diff_pp": -7.3076923076923075,
+      "ci95_pp": [
+        -16.923076923076923,
+        -0.38461538461538464
+      ],
+      "wins": 0,
+      "losses": 4,
+      "ties": 22,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    },
+    {
+      "model": "llada",
+      "cell": "llada_ruler32k_95",
+      "arm": "sota:blasst",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 26,
+      "mean_diff_pp": -6.923076923076923,
+      "ci95_pp": [
+        -18.846153846153847,
+        1.1538461538461537
+      ],
+      "wins": 2,
+      "losses": 2,
+      "ties": 22,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    },
+    {
+      "model": "llada",
+      "cell": "llada_ruler32k_95",
+      "arm": "sota:flashblock_sparsed",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 26,
+      "mean_diff_pp": 0.0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "losses": 0,
+      "ties": 26,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    },
+    {
+      "model": "sdar",
+      "cell": "sdar_ruler32k_95",
+      "arm": "allkept_fa4",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 26,
+      "mean_diff_pp": -4.294871794871795,
+      "ci95_pp": [
+        -16.987179487179485,
+        6.153846153846154
+      ],
+      "wins": 4,
+      "losses": 3,
+      "ties": 19,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    },
+    {
+      "model": "sdar",
+      "cell": "sdar_ruler32k_95",
+      "arm": "em:1",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 26,
+      "mean_diff_pp": -5.256410256410256,
+      "ci95_pp": [
+        -14.679487179487179,
+        1.6025641025641033
+      ],
+      "wins": 1,
+      "losses": 4,
+      "ties": 21,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    },
+    {
+      "model": "sdar",
+      "cell": "sdar_ruler32k_95",
+      "arm": "em:2",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 26,
+      "mean_diff_pp": -0.5769230769230769,
+      "ci95_pp": [
+        -2.8846153846153846,
+        1.1538461538461537
+      ],
+      "wins": 1,
+      "losses": 1,
+      "ties": 24,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    },
+    {
+      "model": "sdar",
+      "cell": "sdar_ruler32k_95",
+      "arm": "sota:allkept_exact",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 26,
+      "mean_diff_pp": -0.44871794871794835,
+      "ci95_pp": [
+        -10.576923076923077,
+        7.756410256410257
+      ],
+      "wins": 4,
+      "losses": 2,
+      "ties": 20,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    },
+    {
+      "model": "sdar",
+      "cell": "sdar_ruler32k_95",
+      "arm": "sota:sparse_d",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 26,
+      "mean_diff_pp": -16.73076923076923,
+      "ci95_pp": [
+        -29.615384615384617,
+        -5.576923076923077
+      ],
+      "wins": 0,
+      "losses": 7,
+      "ties": 19,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    },
+    {
+      "model": "sdar",
+      "cell": "sdar_ruler32k_95",
+      "arm": "sota:mage",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 26,
+      "mean_diff_pp": -17.5,
+      "ci95_pp": [
+        -29.935897435897434,
+        -6.666666666666667
+      ],
+      "wins": 1,
+      "losses": 8,
+      "ties": 17,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    },
+    {
+      "model": "sdar",
+      "cell": "sdar_ruler32k_95",
+      "arm": "sota:step_dllm",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 26,
+      "mean_diff_pp": -17.5,
+      "ci95_pp": [
+        -30.192307692307693,
+        -6.730769230769231
+      ],
+      "wins": 1,
+      "losses": 8,
+      "ties": 17,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    },
+    {
+      "model": "sdar",
+      "cell": "sdar_ruler32k_95",
+      "arm": "sota:risa",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 26,
+      "mean_diff_pp": -15.064102564102562,
+      "ci95_pp": [
+        -27.884615384615383,
+        -3.525641025641025
+      ],
+      "wins": 1,
+      "losses": 7,
+      "ties": 18,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    },
+    {
+      "model": "sdar",
+      "cell": "sdar_ruler32k_95",
+      "arm": "sota:flashblock_sparsed",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 26,
+      "mean_diff_pp": -21.346153846153847,
+      "ci95_pp": [
+        -36.73076923076923,
+        -7.6923076923076925
+      ],
+      "wins": 1,
+      "losses": 7,
+      "ties": 18,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    },
+    {
+      "model": "sdar",
+      "cell": "sdar_ruler32k_95",
+      "arm": "sota:flashblock",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 26,
+      "mean_diff_pp": -41.28205128205128,
+      "ci95_pp": [
+        -59.102564102564095,
+        -23.974358974358974
+      ],
+      "wins": 1,
+      "losses": 13,
+      "ties": 12,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    },
+    {
+      "model": "sdar",
+      "cell": "sdar_ruler32k_95",
+      "arm": "sota:duet",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 26,
+      "mean_diff_pp": -13.653846153846153,
+      "ci95_pp": [
+        -25.96153846153846,
+        -3.397435897435898
+      ],
+      "wins": 1,
+      "losses": 7,
+      "ties": 18,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    },
+    {
+      "model": "sdar",
+      "cell": "sdar_ruler32k_95",
+      "arm": "sota:losa",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 26,
+      "mean_diff_pp": -8.14102564102564,
+      "ci95_pp": [
+        -20.192307692307693,
+        1.6025641025641033
+      ],
+      "wins": 2,
+      "losses": 4,
+      "ties": 20,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    },
+    {
+      "model": "sdar",
+      "cell": "sdar_ruler32k_95_blasst",
+      "arm": "sota:blasst",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 26,
+      "mean_diff_pp": 0.6410256410256417,
+      "ci95_pp": [
+        -9.487179487179487,
+        8.653846153846157
+      ],
+      "wins": 5,
+      "losses": 2,
+      "ties": 19,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    },
+    {
+      "model": "dg",
+      "cell": "dg_gw45k_b64_attempt003",
+      "arm": "sota:allkept_exact",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 5,
+      "mean_diff_pp": 40.0,
+      "ci95_pp": [
+        0.0,
+        80.0
+      ],
+      "wins": 2,
+      "losses": 0,
+      "ties": 3,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    },
+    {
+      "model": "dg",
+      "cell": "dg_gw45k_b64_attempt003",
+      "arm": "sota:risa",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 5,
+      "mean_diff_pp": -9.333333333333332,
+      "ci95_pp": [
+        -28.0,
+        0.0
+      ],
+      "wins": 0,
+      "losses": 1,
+      "ties": 4,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    },
+    {
+      "model": "dg",
+      "cell": "dg_gw45k_b64_attempt004",
+      "arm": "sota:step_dllm",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 1,
+      "mean_diff_pp": -100.0,
+      "ci95_pp": [
+        -100.0,
+        -100.0
+      ],
+      "wins": 0,
+      "losses": 1,
+      "ties": 0,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    },
+    {
+      "model": "dg",
+      "cell": "dg_gw45k_b64_attempt004",
+      "arm": "sota:mage",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 1,
+      "mean_diff_pp": 0.0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "losses": 0,
+      "ties": 1,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    },
+    {
+      "model": "dg",
+      "cell": "dg_gw45k_b64_attempt004",
+      "arm": "sota:sparse_d",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 1,
+      "mean_diff_pp": -100.0,
+      "ci95_pp": [
+        -100.0,
+        -100.0
+      ],
+      "wins": 0,
+      "losses": 1,
+      "ties": 0,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    },
+    {
+      "model": "dg",
+      "cell": "dg_gw45k_b64_attempt004",
+      "arm": "sota:blasst",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 1,
+      "mean_diff_pp": -22.222222222222214,
+      "ci95_pp": [
+        -22.222222222222214,
+        -22.222222222222214
+      ],
+      "wins": 0,
+      "losses": 1,
+      "ties": 0,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    },
+    {
+      "model": "dg",
+      "cell": "dg_gw45k_b64_attempt004",
+      "arm": "sota:flashblock_sparsed",
+      "reference": "geo:2:disc=fast",
+      "n_paired": 1,
+      "mean_diff_pp": -100.0,
+      "ci95_pp": [
+        -100.0,
+        -100.0
+      ],
+      "wins": 0,
+      "losses": 1,
+      "ties": 0,
+      "method": "item-paired percentile bootstrap, 10000 resamples, seed 20261210; each item is its own cluster (one seed per item); exposed dev, not a claim"
+    }
+  ],
+  "note": "Exposed-dev sanity panels (previously examined prompts); nonsignificance does not establish noninferiority."
+}

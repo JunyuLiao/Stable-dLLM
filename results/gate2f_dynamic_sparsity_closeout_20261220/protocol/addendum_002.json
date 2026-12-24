@@ -1,0 +1,30 @@
+{
+ "aim": "fix the information-neutral perturbation size for the LLaDA bifurcation arms from the completed ws12_llada attempt002 run, by the same rule as SDAR (addendum 001)",
+ "branch": "multi-models",
+ "cells": "LLaDA ruler8k, ruler16k, ruler32k, lbv1 (same items as ws12_llada/attempt002)",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "2F",
+ "git_commit": "0b01adf61a671e0deb358116f0b3f7c1bf7d1b05",
+ "out": "ws1b/attempt001",
+ "pert_llada": {
+  "arms": [
+   "pert@0.1235:s1",
+   "pert@0.1235:s2"
+  ],
+  "eps": 0.1235,
+  "n_items": 120,
+  "rule": "median over LLaDA items of fix@95's median-layer (mean-over-heads) relative attention-output error at the first denoising step (ws12_llada/attempt002 fix@95 step 0 layers)"
+ },
+ "title": "LLaDA WS1 perturbation level",
+ "utc": "2026-12-20T11:45:07.055684+00:00"
+}

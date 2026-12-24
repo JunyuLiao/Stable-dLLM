@@ -1,0 +1,46 @@
+{
+  "branch": "multi-models",
+  "criteria": {
+    "C1": true,
+    "C2": false,
+    "C3": true,
+    "C4": true,
+    "C5": true
+  },
+  "decision": "NO-GO",
+  "dirty_tracked": true,
+  "files": [
+    "clock_reset.json",
+    "crossover_table.csv",
+    "dg_attention_bench.csv",
+    "dg_e2e_serving.csv",
+    "dg_parity.json",
+    "e2e_parity.json",
+    "exploration_log.md",
+    "final_complete.json",
+    "gate3_fast_lse_adoption.json",
+    "go_no_go.json",
+    "gpu_release_verification.json",
+    "hygiene.json",
+    "llada_e2e_serving.csv",
+    "privacy_scan.json",
+    "ragged_batch_serving.csv",
+    "receipt.json",
+    "sdar_e2e_serving.csv",
+    "selector_fast_bench.csv",
+    "summary.md",
+    "summary_tables.md"
+  ],
+  "gate": "3",
+  "git_commit": "d3c12c23a0cf59a555d20ff86f86df7828cee92a",
+  "gpu_hours": 1.8566286275000001,
+  "privacy_scan": {
+    "files_scanned": 70,
+    "findings": 0,
+    "private_dirs_not_0700": []
+  },
+  "required_files_missing": [],
+  "run_commit": "d3c12c23a0cf59a555d20ff86f86df7828cee92a",
+  "status": "complete",
+  "utc": "2026-12-12T08:01:21.345998+00:00"
+}

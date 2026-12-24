@@ -1,0 +1,33 @@
+{
+ "branch": "multi-models",
+ "complete": true,
+ "decision": "D-090",
+ "deliverables": {
+  "gpu_release_verification.json": true,
+  "phase1_drift_and_microbench.csv": true,
+  "phase2_live_refresh_results.csv": true,
+  "phase3_e2e_h100_1755mhz.csv": true,
+  "privacy_scan.json": true,
+  "receipt.json": true,
+  "summary.md": true
+ },
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "2H",
+ "git_commit": "d8b137f184aa243f0ca93d8a3c7ca005a0207339",
+ "gpu_release_verified": true,
+ "privacy_findings": 0,
+ "private_cache_purged": true,
+ "private_dir_mode": "0o700",
+ "read_only_unchanged": true,
+ "utc": "2026-12-21T17:50:08.775308+00:00"
+}

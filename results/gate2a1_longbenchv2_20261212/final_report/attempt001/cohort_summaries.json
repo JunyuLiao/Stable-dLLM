@@ -1,0 +1,2787 @@
+{
+  "branch": "multi-models",
+  "dirty_tracked": true,
+  "dirty_tracked_files": [
+    "ANDOFF.md",
+    "README.md",
+    "docs/DECISIONS.md",
+    "docs/RESULTS_LEDGER.md",
+    "experiments/gate2a1_report.py",
+    "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+    "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+    "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+  ],
+  "gate": "2A-1",
+  "git_commit": "b4148e6f35993d03ab0cbc6f26d641768573539f",
+  "summaries": {
+    "llada_full503": {
+      "allkept_fa4": {
+        "C": 2.6129032258064515,
+        "N": 20.399193548387096,
+        "N_over_C": 7.807098765432099,
+        "S": 2.740336844076087,
+        "S_over_N_ms": 134.33554799977657,
+        "T": 46.608870967741936,
+        "W": 30.104738492083985,
+        "cap_count": 130,
+        "compensated": false,
+        "dense_call_frac": 0.0,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 36.0,
+            "n": 50
+          },
+          "Long In-context Learning": {
+            "acc": 39.24050632911393,
+            "n": 79
+          },
+          "Long Structured Data Understanding": {
+            "acc": 12.121212121212121,
+            "n": 33
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 21.05263157894737,
+            "n": 38
+          },
+          "Multi-Document QA": {
+            "acc": 29.032258064516128,
+            "n": 124
+          },
+          "Single-Document QA": {
+            "acc": 33.72093023255814,
+            "n": 172
+          }
+        },
+        "easy": 31.21693121693122,
+        "eligible_tiles": 4794440320,
+        "eos_count": 366,
+        "hard": 31.270358306188925,
+        "long": 24.074074074074073,
+        "max_alloc_gb": 41.19699478149414,
+        "medium": 27.830188679245282,
+        "n": 496,
+        "n_easy": 189,
+        "n_hard": 307,
+        "n_long": 108,
+        "n_medium": 212,
+        "n_short": 176,
+        "overall": 31.25,
+        "physical_skip": 0.0,
+        "prompt_tokens_mean": 88649.28629032258,
+        "pv_skip": 0.0,
+        "short": 39.77272727272727,
+        "skipped_tiles": 0,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 84
+      },
+      "em:1": {
+        "C": 2.1471774193548385,
+        "N": 12.588709677419354,
+        "N_over_C": 5.862910798122066,
+        "S": 1.669400912901056,
+        "S_over_N_ms": 132.61096297228121,
+        "T": 31.780241935483872,
+        "W": 29.033802560908953,
+        "cap_count": 77,
+        "compensated": false,
+        "dense_call_frac": 0.0,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 34.0,
+            "n": 50
+          },
+          "Long In-context Learning": {
+            "acc": 40.50632911392405,
+            "n": 79
+          },
+          "Long Structured Data Understanding": {
+            "acc": 18.181818181818183,
+            "n": 33
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 18.42105263157895,
+            "n": 38
+          },
+          "Multi-Document QA": {
+            "acc": 30.64516129032258,
+            "n": 124
+          },
+          "Single-Document QA": {
+            "acc": 33.13953488372093,
+            "n": 172
+          }
+        },
+        "easy": 32.804232804232804,
+        "eligible_tiles": 3352304320,
+        "eos_count": 419,
+        "hard": 30.944625407166125,
+        "long": 25.925925925925927,
+        "max_alloc_gb": 41.19699478149414,
+        "medium": 27.358490566037737,
+        "n": 496,
+        "n_easy": 189,
+        "n_hard": 307,
+        "n_long": 108,
+        "n_medium": 212,
+        "n_short": 176,
+        "overall": 31.653225806451612,
+        "physical_skip": 0.9496438079941382,
+        "prompt_tokens_mean": 88649.28629032258,
+        "pv_skip": 0.9496438079941382,
+        "short": 40.34090909090909,
+        "skipped_tiles": 3183495040,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 68
+      },
+      "em:2": {
+        "C": 2.1754032258064515,
+        "N": 13.141129032258064,
+        "N_over_C": 6.040778498609824,
+        "S": 1.7151087689290438,
+        "S_over_N_ms": 130.51456725817823,
+        "T": 32.70564516129032,
+        "W": 29.07951041693694,
+        "cap_count": 79,
+        "compensated": false,
+        "dense_call_frac": 0.0,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 36.0,
+            "n": 50
+          },
+          "Long In-context Learning": {
+            "acc": 39.24050632911393,
+            "n": 79
+          },
+          "Long Structured Data Understanding": {
+            "acc": 15.151515151515152,
+            "n": 33
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 21.05263157894737,
+            "n": 38
+          },
+          "Multi-Document QA": {
+            "acc": 30.64516129032258,
+            "n": 124
+          },
+          "Single-Document QA": {
+            "acc": 34.30232558139535,
+            "n": 172
+          }
+        },
+        "easy": 32.27513227513227,
+        "eligible_tiles": 3388812480,
+        "eos_count": 417,
+        "hard": 31.921824104234528,
+        "long": 26.85185185185185,
+        "max_alloc_gb": 41.19699478149414,
+        "medium": 28.77358490566038,
+        "n": 496,
+        "n_easy": 189,
+        "n_hard": 307,
+        "n_long": 108,
+        "n_medium": 212,
+        "n_short": 176,
+        "overall": 32.056451612903224,
+        "physical_skip": 0.8998810108253614,
+        "prompt_tokens_mean": 88649.28629032258,
+        "pv_skip": 0.8998810108253614,
+        "short": 39.20454545454545,
+        "skipped_tiles": 3049528000,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 69
+      },
+      "geo:2:disc=fast@90": {
+        "C": 2.254032258064516,
+        "N": 14.711693548387096,
+        "N_over_C": 6.526833631484794,
+        "S": 1.9197014869348477,
+        "S_over_N_ms": 130.48813725088178,
+        "T": 35.4375,
+        "W": 29.284103134942743,
+        "cap_count": 91,
+        "compensated": false,
+        "dense_call_frac": 0.0,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 36.0,
+            "n": 50
+          },
+          "Long In-context Learning": {
+            "acc": 39.24050632911393,
+            "n": 79
+          },
+          "Long Structured Data Understanding": {
+            "acc": 12.121212121212121,
+            "n": 33
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 18.42105263157895,
+            "n": 38
+          },
+          "Multi-Document QA": {
+            "acc": 30.64516129032258,
+            "n": 124
+          },
+          "Single-Document QA": {
+            "acc": 34.30232558139535,
+            "n": 172
+          }
+        },
+        "easy": 31.21693121693122,
+        "eligible_tiles": 3826152000,
+        "eos_count": 405,
+        "hard": 31.921824104234528,
+        "long": 25.925925925925927,
+        "max_alloc_gb": 42.74925184249878,
+        "medium": 27.358490566037737,
+        "n": 496,
+        "n_easy": 189,
+        "n_hard": 307,
+        "n_long": 108,
+        "n_medium": 212,
+        "n_short": 176,
+        "overall": 31.653225806451612,
+        "physical_skip": 0.8997540714535126,
+        "prompt_tokens_mean": 88649.28629032258,
+        "pv_skip": 0.8997540714535126,
+        "short": 40.34090909090909,
+        "skipped_tiles": 3442595840,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 72
+      },
+      "geo:2:disc=fast@95": {
+        "C": 2.1431451612903225,
+        "N": 12.622983870967742,
+        "N_over_C": 5.889934148635936,
+        "S": 1.68311942796666,
+        "S_over_N_ms": 133.33768348050845,
+        "T": 31.504032258064516,
+        "W": 29.047521075974558,
+        "cap_count": 77,
+        "compensated": false,
+        "dense_call_frac": 0.0,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 34.0,
+            "n": 50
+          },
+          "Long In-context Learning": {
+            "acc": 37.9746835443038,
+            "n": 79
+          },
+          "Long Structured Data Understanding": {
+            "acc": 12.121212121212121,
+            "n": 33
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 15.789473684210526,
+            "n": 38
+          },
+          "Multi-Document QA": {
+            "acc": 30.64516129032258,
+            "n": 124
+          },
+          "Single-Document QA": {
+            "acc": 34.30232558139535,
+            "n": 172
+          }
+        },
+        "easy": 30.158730158730158,
+        "eligible_tiles": 3339757440,
+        "eos_count": 419,
+        "hard": 31.596091205211728,
+        "long": 26.85185185185185,
+        "max_alloc_gb": 42.74925184249878,
+        "medium": 25.471698113207548,
+        "n": 496,
+        "n_easy": 189,
+        "n_hard": 307,
+        "n_long": 108,
+        "n_medium": 212,
+        "n_short": 176,
+        "overall": 31.048387096774192,
+        "physical_skip": 0.9496379234055992,
+        "prompt_tokens_mean": 88649.28629032258,
+        "pv_skip": 0.9496379234055992,
+        "short": 40.34090909090909,
+        "skipped_tiles": 3171560320,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 69
+      },
+      "native_dense": {
+        "C": 2.620967741935484,
+        "N": 21.032258064516128,
+        "N_over_C": 8.024615384615384,
+        "S": 2.457038842289025,
+        "S_over_N_ms": 116.82239894318984,
+        "T": 46.87096774193548,
+        "W": 29.821440490296922,
+        "cap_count": 133,
+        "compensated": false,
+        "dense_call_frac": 0.0,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 36.0,
+            "n": 50
+          },
+          "Long In-context Learning": {
+            "acc": 35.44303797468354,
+            "n": 79
+          },
+          "Long Structured Data Understanding": {
+            "acc": 12.121212121212121,
+            "n": 33
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 13.157894736842104,
+            "n": 38
+          },
+          "Multi-Document QA": {
+            "acc": 29.838709677419356,
+            "n": 124
+          },
+          "Single-Document QA": {
+            "acc": 33.13953488372093,
+            "n": 172
+          }
+        },
+        "easy": 28.571428571428573,
+        "eligible_tiles": 5052159360,
+        "eos_count": 363,
+        "hard": 30.944625407166125,
+        "long": 25.0,
+        "max_alloc_gb": 41.19699478149414,
+        "medium": 25.0,
+        "n": 496,
+        "n_easy": 189,
+        "n_hard": 307,
+        "n_long": 108,
+        "n_medium": 212,
+        "n_short": 176,
+        "overall": 30.04032258064516,
+        "physical_skip": 0.0,
+        "prompt_tokens_mean": 88649.28629032258,
+        "pv_skip": 0.0,
+        "short": 39.20454545454545,
+        "skipped_tiles": 0,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 84
+      }
+    },
+    "llada_long108": {
+      "allkept_fa4": {
+        "C": 2.6666666666666665,
+        "N": 18.046296296296298,
+        "N_over_C": 6.767361111111111,
+        "S": 2.657820581553366,
+        "S_over_N_ms": 147.2778977977237,
+        "T": 40.120370370370374,
+        "W": 44.01074532061574,
+        "cap_count": 23,
+        "compensated": false,
+        "dense_call_frac": 0.0,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 31.03448275862069,
+            "n": 29
+          },
+          "Long In-context Learning": {
+            "acc": 26.923076923076923,
+            "n": 26
+          },
+          "Long Structured Data Understanding": {
+            "acc": 16.666666666666668,
+            "n": 6
+          },
+          "Multi-Document QA": {
+            "acc": 26.08695652173913,
+            "n": 23
+          },
+          "Single-Document QA": {
+            "acc": 12.5,
+            "n": 24
+          }
+        },
+        "easy": 26.666666666666668,
+        "eligible_tiles": 1276475840,
+        "eos_count": 85,
+        "hard": 22.22222222222222,
+        "long": 24.074074074074073,
+        "max_alloc_gb": 41.19699478149414,
+        "medium": null,
+        "n": 108,
+        "n_easy": 45,
+        "n_hard": 63,
+        "n_long": 108,
+        "n_medium": 0,
+        "n_short": 0,
+        "overall": 24.074074074074073,
+        "physical_skip": 0.0,
+        "prompt_tokens_mean": 130903.69444444444,
+        "pv_skip": 0.0,
+        "short": null,
+        "skipped_tiles": 0,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 17
+      },
+      "em:1": {
+        "C": 2.388888888888889,
+        "N": 12.842592592592593,
+        "N_over_C": 5.375968992248062,
+        "S": 1.7487000707209248,
+        "S_over_N_ms": 136.16410067617872,
+        "T": 29.36111111111111,
+        "W": 43.101624809783296,
+        "cap_count": 14,
+        "compensated": false,
+        "dense_call_frac": 0.0,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 31.03448275862069,
+            "n": 29
+          },
+          "Long In-context Learning": {
+            "acc": 30.76923076923077,
+            "n": 26
+          },
+          "Long Structured Data Understanding": {
+            "acc": 16.666666666666668,
+            "n": 6
+          },
+          "Multi-Document QA": {
+            "acc": 30.434782608695652,
+            "n": 23
+          },
+          "Single-Document QA": {
+            "acc": 12.5,
+            "n": 24
+          }
+        },
+        "easy": 31.11111111111111,
+        "eligible_tiles": 908360000,
+        "eos_count": 94,
+        "hard": 22.22222222222222,
+        "long": 25.925925925925927,
+        "max_alloc_gb": 41.19699478149414,
+        "medium": null,
+        "n": 108,
+        "n_easy": 45,
+        "n_hard": 63,
+        "n_long": 108,
+        "n_medium": 0,
+        "n_short": 0,
+        "overall": 25.925925925925927,
+        "physical_skip": 0.949672464661588,
+        "prompt_tokens_mean": 130903.69444444444,
+        "pv_skip": 0.949672464661588,
+        "short": null,
+        "skipped_tiles": 862644480,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 11
+      },
+      "em:2": {
+        "C": 2.388888888888889,
+        "N": 12.324074074074074,
+        "N_over_C": 5.158914728682171,
+        "S": 1.672690563360919,
+        "S_over_N_ms": 135.72545517879735,
+        "T": 29.38888888888889,
+        "W": 43.02561530242329,
+        "cap_count": 14,
+        "compensated": false,
+        "dense_call_frac": 0.0,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 34.48275862068966,
+            "n": 29
+          },
+          "Long In-context Learning": {
+            "acc": 30.76923076923077,
+            "n": 26
+          },
+          "Long Structured Data Understanding": {
+            "acc": 16.666666666666668,
+            "n": 6
+          },
+          "Multi-Document QA": {
+            "acc": 30.434782608695652,
+            "n": 23
+          },
+          "Single-Document QA": {
+            "acc": 12.5,
+            "n": 24
+          }
+        },
+        "easy": 31.11111111111111,
+        "eligible_tiles": 871660800,
+        "eos_count": 94,
+        "hard": 23.80952380952381,
+        "long": 26.85185185185185,
+        "max_alloc_gb": 41.19699478149414,
+        "medium": null,
+        "n": 108,
+        "n_easy": 45,
+        "n_hard": 63,
+        "n_long": 108,
+        "n_medium": 0,
+        "n_short": 0,
+        "overall": 26.85185185185185,
+        "physical_skip": 0.8998307598552098,
+        "prompt_tokens_mean": 130903.69444444444,
+        "pv_skip": 0.8998307598552098,
+        "short": null,
+        "skipped_tiles": 784347200,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 10
+      },
+      "geo:2:disc=fast@90": {
+        "C": 2.490740740740741,
+        "N": 14.12962962962963,
+        "N_over_C": 5.672862453531598,
+        "S": 1.910175079298723,
+        "S_over_N_ms": 135.18932409191487,
+        "T": 33.5,
+        "W": 43.2630998183611,
+        "cap_count": 17,
+        "compensated": false,
+        "dense_call_frac": 0.0,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 34.48275862068966,
+            "n": 29
+          },
+          "Long In-context Learning": {
+            "acc": 26.923076923076923,
+            "n": 26
+          },
+          "Long Structured Data Understanding": {
+            "acc": 16.666666666666668,
+            "n": 6
+          },
+          "Multi-Document QA": {
+            "acc": 30.434782608695652,
+            "n": 23
+          },
+          "Single-Document QA": {
+            "acc": 12.5,
+            "n": 24
+          }
+        },
+        "easy": 28.88888888888889,
+        "eligible_tiles": 999399360,
+        "eos_count": 91,
+        "hard": 23.80952380952381,
+        "long": 25.925925925925927,
+        "max_alloc_gb": 42.74925184249878,
+        "medium": null,
+        "n": 108,
+        "n_easy": 45,
+        "n_hard": 63,
+        "n_long": 108,
+        "n_medium": 0,
+        "n_short": 0,
+        "overall": 25.925925925925927,
+        "physical_skip": 0.8998342364357728,
+        "prompt_tokens_mean": 130903.69444444444,
+        "pv_skip": 0.8998342364357728,
+        "short": null,
+        "skipped_tiles": 899293760,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 11
+      },
+      "geo:2:disc=fast@95": {
+        "C": 2.388888888888889,
+        "N": 14.037037037037036,
+        "N_over_C": 5.875968992248062,
+        "S": 1.8882336593707334,
+        "S_over_N_ms": 134.51796517944538,
+        "T": 29.083333333333332,
+        "W": 43.24115839843311,
+        "cap_count": 14,
+        "compensated": false,
+        "dense_call_frac": 0.0,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 31.03448275862069,
+            "n": 29
+          },
+          "Long In-context Learning": {
+            "acc": 30.76923076923077,
+            "n": 26
+          },
+          "Long Structured Data Understanding": {
+            "acc": 16.666666666666668,
+            "n": 6
+          },
+          "Multi-Document QA": {
+            "acc": 30.434782608695652,
+            "n": 23
+          },
+          "Single-Document QA": {
+            "acc": 16.666666666666668,
+            "n": 24
+          }
+        },
+        "easy": 31.11111111111111,
+        "eligible_tiles": 992861760,
+        "eos_count": 94,
+        "hard": 23.80952380952381,
+        "long": 26.85185185185185,
+        "max_alloc_gb": 42.74925184249878,
+        "medium": null,
+        "n": 108,
+        "n_easy": 45,
+        "n_hard": 63,
+        "n_long": 108,
+        "n_medium": 0,
+        "n_short": 0,
+        "overall": 26.85185185185185,
+        "physical_skip": 0.9496733966267369,
+        "prompt_tokens_mean": 130903.69444444444,
+        "pv_skip": 0.9496733966267369,
+        "short": null,
+        "skipped_tiles": 942894400,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 12
+      },
+      "native_dense": {
+        "C": 2.787037037037037,
+        "N": 19.962962962962962,
+        "N_over_C": 7.162790697674419,
+        "S": 2.4113409151754306,
+        "S_over_N_ms": 120.79073230006796,
+        "T": 44.120370370370374,
+        "W": 43.7642656542378,
+        "cap_count": 27,
+        "compensated": false,
+        "dense_call_frac": 0.0,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 31.03448275862069,
+            "n": 29
+          },
+          "Long In-context Learning": {
+            "acc": 26.923076923076923,
+            "n": 26
+          },
+          "Long Structured Data Understanding": {
+            "acc": 16.666666666666668,
+            "n": 6
+          },
+          "Multi-Document QA": {
+            "acc": 30.434782608695652,
+            "n": 23
+          },
+          "Single-Document QA": {
+            "acc": 12.5,
+            "n": 24
+          }
+        },
+        "easy": 28.88888888888889,
+        "eligible_tiles": 1412074880,
+        "eos_count": 81,
+        "hard": 22.22222222222222,
+        "long": 25.0,
+        "max_alloc_gb": 41.19699478149414,
+        "medium": null,
+        "n": 108,
+        "n_easy": 45,
+        "n_hard": 63,
+        "n_long": 108,
+        "n_medium": 0,
+        "n_short": 0,
+        "overall": 25.0,
+        "physical_skip": 0.0,
+        "prompt_tokens_mean": 130903.69444444444,
+        "pv_skip": 0.0,
+        "short": null,
+        "skipped_tiles": 0,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 17
+      },
+      "sota:allkept_exact": {
+        "C": 2.7314814814814814,
+        "N": 19.185185185185187,
+        "N_over_C": 7.023728813559322,
+        "S": 3.3594755901075484,
+        "S_over_N_ms": 175.10780102877183,
+        "T": 42.03703703703704,
+        "W": 44.712400329169924,
+        "cap_count": 25,
+        "compensated": false,
+        "dense_call_frac": 1.0,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 34.48275862068966,
+            "n": 29
+          },
+          "Long In-context Learning": {
+            "acc": 26.923076923076923,
+            "n": 26
+          },
+          "Long Structured Data Understanding": {
+            "acc": 16.666666666666668,
+            "n": 6
+          },
+          "Multi-Document QA": {
+            "acc": 30.434782608695652,
+            "n": 23
+          },
+          "Single-Document QA": {
+            "acc": 12.5,
+            "n": 24
+          }
+        },
+        "easy": 31.11111111111111,
+        "eligible_tiles": 1357072640.0,
+        "eos_count": 83,
+        "hard": 22.22222222222222,
+        "long": 25.925925925925927,
+        "max_alloc_gb": 42.74925184249878,
+        "medium": null,
+        "n": 108,
+        "n_easy": 45,
+        "n_hard": 63,
+        "n_long": 108,
+        "n_medium": 0,
+        "n_short": 0,
+        "overall": 25.925925925925927,
+        "physical_skip": 0.0,
+        "prompt_tokens_mean": 130903.69444444444,
+        "pv_skip": 0.0,
+        "short": null,
+        "skipped_tiles": 0.0,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 16
+      },
+      "sota:blasst@cal95": {
+        "C": 2.4722222222222223,
+        "N": 16.39814814814815,
+        "N_over_C": 6.632958801498128,
+        "S": 3.55455391266366,
+        "S_over_N_ms": 216.76556892584713,
+        "T": 32.361111111111114,
+        "W": 44.90747865172603,
+        "cap_count": 16,
+        "compensated": false,
+        "dense_call_frac": 0.0,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 31.03448275862069,
+            "n": 29
+          },
+          "Long In-context Learning": {
+            "acc": 30.76923076923077,
+            "n": 26
+          },
+          "Long Structured Data Understanding": {
+            "acc": 16.666666666666668,
+            "n": 6
+          },
+          "Multi-Document QA": {
+            "acc": 30.434782608695652,
+            "n": 23
+          },
+          "Single-Document QA": {
+            "acc": 12.5,
+            "n": 24
+          }
+        },
+        "easy": 31.11111111111111,
+        "eligible_tiles": 1159894720.0,
+        "eos_count": 92,
+        "hard": 22.22222222222222,
+        "long": 25.925925925925927,
+        "max_alloc_gb": 42.74925184249878,
+        "medium": null,
+        "n": 108,
+        "n_easy": 45,
+        "n_hard": 63,
+        "n_long": 108,
+        "n_medium": 0,
+        "n_short": 0,
+        "overall": 25.925925925925927,
+        "physical_skip": 0.0,
+        "prompt_tokens_mean": 130903.69444444444,
+        "pv_skip": 0.9190565157499812,
+        "short": null,
+        "skipped_tiles": 0.0,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 14
+      },
+      "sota:flashblock_sparsed@match": {
+        "C": 2.8703703703703702,
+        "N": 33.0,
+        "N_over_C": 11.496774193548386,
+        "S": 6.4463913530387265,
+        "S_over_N_ms": 195.34519251632503,
+        "T": 46.2962962962963,
+        "W": 47.7993160921011,
+        "cap_count": 26,
+        "compensated": false,
+        "dense_call_frac": 0.08698092031425365,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 37.93103448275862,
+            "n": 29
+          },
+          "Long In-context Learning": {
+            "acc": 23.076923076923077,
+            "n": 26
+          },
+          "Long Structured Data Understanding": {
+            "acc": 16.666666666666668,
+            "n": 6
+          },
+          "Multi-Document QA": {
+            "acc": 26.08695652173913,
+            "n": 23
+          },
+          "Single-Document QA": {
+            "acc": 16.666666666666668,
+            "n": 24
+          }
+        },
+        "easy": 28.88888888888889,
+        "eligible_tiles": 2334342080.0,
+        "eos_count": 82,
+        "hard": 23.80952380952381,
+        "long": 25.925925925925927,
+        "max_alloc_gb": 42.74925184249878,
+        "medium": null,
+        "n": 108,
+        "n_easy": 45,
+        "n_hard": 63,
+        "n_long": 108,
+        "n_medium": 0,
+        "n_short": 0,
+        "overall": 25.925925925925927,
+        "physical_skip": 0.9120680581656653,
+        "prompt_tokens_mean": 130903.69444444444,
+        "pv_skip": 0.9120680581656653,
+        "short": null,
+        "skipped_tiles": 2129078848.0,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 16
+      },
+      "sota:flashblock_sparsed@nom95": {
+        "C": 2.7777777777777777,
+        "N": 21.833333333333332,
+        "N_over_C": 7.86,
+        "S": 4.501220123725943,
+        "S_over_N_ms": 206.16275375844015,
+        "T": 43.611111111111114,
+        "W": 45.85414486278832,
+        "cap_count": 27,
+        "compensated": false,
+        "dense_call_frac": 0.1272264631043257,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 37.93103448275862,
+            "n": 29
+          },
+          "Long In-context Learning": {
+            "acc": 30.76923076923077,
+            "n": 26
+          },
+          "Long Structured Data Understanding": {
+            "acc": 16.666666666666668,
+            "n": 6
+          },
+          "Multi-Document QA": {
+            "acc": 30.434782608695652,
+            "n": 23
+          },
+          "Single-Document QA": {
+            "acc": 12.5,
+            "n": 24
+          }
+        },
+        "easy": 35.55555555555556,
+        "eligible_tiles": 1544416640.0,
+        "eos_count": 81,
+        "hard": 22.22222222222222,
+        "long": 27.77777777777778,
+        "max_alloc_gb": 42.74925184249878,
+        "medium": null,
+        "n": 108,
+        "n_easy": 45,
+        "n_hard": 63,
+        "n_long": 108,
+        "n_medium": 0,
+        "n_short": 0,
+        "overall": 27.77777777777778,
+        "physical_skip": 0.8286310085340702,
+        "prompt_tokens_mean": 130903.69444444444,
+        "pv_skip": 0.8286310085340702,
+        "short": null,
+        "skipped_tiles": 1279751518.0,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 16
+      },
+      "sota:mage@match": {
+        "C": 2.490740740740741,
+        "N": 17.09259259259259,
+        "N_over_C": 6.862453531598513,
+        "S": 3.3276629459837244,
+        "S_over_N_ms": 194.68450604888528,
+        "T": 32.74074074074074,
+        "W": 44.6805876850461,
+        "cap_count": 18,
+        "compensated": false,
+        "dense_call_frac": 0.1457204767063922,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 37.93103448275862,
+            "n": 29
+          },
+          "Long In-context Learning": {
+            "acc": 26.923076923076923,
+            "n": 26
+          },
+          "Long Structured Data Understanding": {
+            "acc": 16.666666666666668,
+            "n": 6
+          },
+          "Multi-Document QA": {
+            "acc": 30.434782608695652,
+            "n": 23
+          },
+          "Single-Document QA": {
+            "acc": 0.0,
+            "n": 24
+          }
+        },
+        "easy": 24.444444444444443,
+        "eligible_tiles": 1209024640.0,
+        "eos_count": 90,
+        "hard": 23.80952380952381,
+        "long": 24.074074074074073,
+        "max_alloc_gb": 42.74925184249878,
+        "medium": null,
+        "n": 108,
+        "n_easy": 45,
+        "n_hard": 63,
+        "n_long": 108,
+        "n_medium": 0,
+        "n_short": 0,
+        "overall": 24.074074074074073,
+        "physical_skip": 0.849729520814398,
+        "prompt_tokens_mean": 130903.69444444444,
+        "pv_skip": 0.849729520814398,
+        "short": null,
+        "skipped_tiles": 1027343928.0,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 17
+      },
+      "sota:mage@nom95": {
+        "C": 2.638888888888889,
+        "N": 18.35185185185185,
+        "N_over_C": 6.954385964912281,
+        "S": 3.5817380259848304,
+        "S_over_N_ms": 195.17038688514717,
+        "T": 38.675925925925924,
+        "W": 44.9346627650472,
+        "cap_count": 22,
+        "compensated": false,
+        "dense_call_frac": 0.1437941473259334,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 31.03448275862069,
+            "n": 29
+          },
+          "Long In-context Learning": {
+            "acc": 26.923076923076923,
+            "n": 26
+          },
+          "Long Structured Data Understanding": {
+            "acc": 16.666666666666668,
+            "n": 6
+          },
+          "Multi-Document QA": {
+            "acc": 30.434782608695652,
+            "n": 23
+          },
+          "Single-Document QA": {
+            "acc": 12.5,
+            "n": 24
+          }
+        },
+        "easy": 28.88888888888889,
+        "eligible_tiles": 1298112320.0,
+        "eos_count": 86,
+        "hard": 22.22222222222222,
+        "long": 25.0,
+        "max_alloc_gb": 42.74925184249878,
+        "medium": null,
+        "n": 108,
+        "n_easy": 45,
+        "n_hard": 63,
+        "n_long": 108,
+        "n_medium": 0,
+        "n_short": 0,
+        "overall": 25.0,
+        "physical_skip": 0.4838781470004075,
+        "prompt_tokens_mean": 130903.69444444444,
+        "pv_skip": 0.4838781470004075,
+        "short": null,
+        "skipped_tiles": 628128184.0,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 16
+      },
+      "sota:risa@match": {
+        "C": 2.462962962962963,
+        "N": 14.444444444444445,
+        "N_over_C": 5.864661654135339,
+        "S": 2.996769828213103,
+        "S_over_N_ms": 207.46868041475327,
+        "T": 32.0462962962963,
+        "W": 44.34969456727548,
+        "cap_count": 17,
+        "compensated": false,
+        "dense_call_frac": 0.0,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 37.93103448275862,
+            "n": 29
+          },
+          "Long In-context Learning": {
+            "acc": 30.76923076923077,
+            "n": 26
+          },
+          "Long Structured Data Understanding": {
+            "acc": 0.0,
+            "n": 6
+          },
+          "Multi-Document QA": {
+            "acc": 30.434782608695652,
+            "n": 23
+          },
+          "Single-Document QA": {
+            "acc": 8.333333333333334,
+            "n": 24
+          }
+        },
+        "easy": 33.333333333333336,
+        "eligible_tiles": 1021671040.0,
+        "eos_count": 91,
+        "hard": 20.634920634920636,
+        "long": 25.925925925925927,
+        "max_alloc_gb": 42.74925184249878,
+        "medium": null,
+        "n": 108,
+        "n_easy": 45,
+        "n_hard": 63,
+        "n_long": 108,
+        "n_medium": 0,
+        "n_short": 0,
+        "overall": 25.925925925925927,
+        "physical_skip": 0.8262357245635542,
+        "prompt_tokens_mean": 130903.69444444444,
+        "pv_skip": 0.8262357245635542,
+        "short": null,
+        "skipped_tiles": 844141112.0,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 16
+      },
+      "sota:risa@nom95": {
+        "C": 2.564814814814815,
+        "N": 16.77777777777778,
+        "N_over_C": 6.541516245487364,
+        "S": 3.427039973248072,
+        "S_over_N_ms": 204.26066065716986,
+        "T": 35.49074074074074,
+        "W": 44.779964712310445,
+        "cap_count": 20,
+        "compensated": false,
+        "dense_call_frac": 0.0,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 41.37931034482759,
+            "n": 29
+          },
+          "Long In-context Learning": {
+            "acc": 26.923076923076923,
+            "n": 26
+          },
+          "Long Structured Data Understanding": {
+            "acc": 16.666666666666668,
+            "n": 6
+          },
+          "Multi-Document QA": {
+            "acc": 30.434782608695652,
+            "n": 23
+          },
+          "Single-Document QA": {
+            "acc": 12.5,
+            "n": 24
+          }
+        },
+        "easy": 35.55555555555556,
+        "eligible_tiles": 1186751360.0,
+        "eos_count": 88,
+        "hard": 22.22222222222222,
+        "long": 27.77777777777778,
+        "max_alloc_gb": 42.74925184249878,
+        "medium": null,
+        "n": 108,
+        "n_easy": 45,
+        "n_hard": 63,
+        "n_long": 108,
+        "n_medium": 0,
+        "n_short": 0,
+        "overall": 27.77777777777778,
+        "physical_skip": 0.7483585441182894,
+        "prompt_tokens_mean": 130903.69444444444,
+        "pv_skip": 0.7483585441182894,
+        "short": null,
+        "skipped_tiles": 888115520.0,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 15
+      },
+      "sota:sparse_d@match": {
+        "C": 2.787037037037037,
+        "N": 34.138888888888886,
+        "N_over_C": 12.249169435215947,
+        "S": 6.238082209748596,
+        "S_over_N_ms": 182.72657408539416,
+        "T": 41.361111111111114,
+        "W": 47.591006948810964,
+        "cap_count": 11,
+        "compensated": false,
+        "dense_call_frac": 0.08163818822891239,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 31.03448275862069,
+            "n": 29
+          },
+          "Long In-context Learning": {
+            "acc": 26.923076923076923,
+            "n": 26
+          },
+          "Long Structured Data Understanding": {
+            "acc": 0.0,
+            "n": 6
+          },
+          "Multi-Document QA": {
+            "acc": 26.08695652173913,
+            "n": 23
+          },
+          "Single-Document QA": {
+            "acc": 16.666666666666668,
+            "n": 24
+          }
+        },
+        "easy": 26.666666666666668,
+        "eligible_tiles": 2414600640.0,
+        "eos_count": 97,
+        "hard": 22.22222222222222,
+        "long": 24.074074074074073,
+        "max_alloc_gb": 42.74925184249878,
+        "medium": null,
+        "n": 108,
+        "n_easy": 45,
+        "n_hard": 63,
+        "n_long": 108,
+        "n_medium": 0,
+        "n_short": 0,
+        "overall": 24.074074074074073,
+        "physical_skip": 0.9173865045442877,
+        "prompt_tokens_mean": 130903.69444444444,
+        "pv_skip": 0.9173865045442877,
+        "short": null,
+        "skipped_tiles": 2215122041.0,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 22
+      },
+      "sota:sparse_d@nom95": {
+        "C": 2.564814814814815,
+        "N": 16.11111111111111,
+        "N_over_C": 6.281588447653429,
+        "S": 3.245740889144751,
+        "S_over_N_ms": 201.4597793262259,
+        "T": 35.43518518518518,
+        "W": 44.59866562820712,
+        "cap_count": 20,
+        "compensated": false,
+        "dense_call_frac": 0.15919540229885057,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 34.48275862068966,
+            "n": 29
+          },
+          "Long In-context Learning": {
+            "acc": 26.923076923076923,
+            "n": 26
+          },
+          "Long Structured Data Understanding": {
+            "acc": 16.666666666666668,
+            "n": 6
+          },
+          "Multi-Document QA": {
+            "acc": 30.434782608695652,
+            "n": 23
+          },
+          "Single-Document QA": {
+            "acc": 12.5,
+            "n": 24
+          }
+        },
+        "easy": 31.11111111111111,
+        "eligible_tiles": 1139586880.0,
+        "eos_count": 88,
+        "hard": 22.22222222222222,
+        "long": 25.925925925925927,
+        "max_alloc_gb": 42.74925184249878,
+        "medium": null,
+        "n": 108,
+        "n_easy": 45,
+        "n_hard": 63,
+        "n_long": 108,
+        "n_medium": 0,
+        "n_short": 0,
+        "overall": 25.925925925925927,
+        "physical_skip": 0.7982729109692803,
+        "prompt_tokens_mean": 130903.69444444444,
+        "pv_skip": 0.7982729109692803,
+        "short": null,
+        "skipped_tiles": 909701336.0,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 16
+      },
+      "sota:step_dllm@match": {
+        "C": 1.9722222222222223,
+        "N": 7.62962962962963,
+        "N_over_C": 3.868544600938967,
+        "S": 1.5982522638945806,
+        "S_over_N_ms": 209.4796656560858,
+        "T": 12.046296296296296,
+        "W": 42.95117700295695,
+        "cap_count": 0,
+        "compensated": false,
+        "dense_call_frac": 0.2949029126213592,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 24.137931034482758,
+            "n": 29
+          },
+          "Long In-context Learning": {
+            "acc": 19.23076923076923,
+            "n": 26
+          },
+          "Long Structured Data Understanding": {
+            "acc": 0.0,
+            "n": 6
+          },
+          "Multi-Document QA": {
+            "acc": 30.434782608695652,
+            "n": 23
+          },
+          "Single-Document QA": {
+            "acc": 16.666666666666668,
+            "n": 24
+          }
+        },
+        "easy": 22.22222222222222,
+        "eligible_tiles": 539495040.0,
+        "eos_count": 108,
+        "hard": 20.634920634920636,
+        "long": 21.296296296296298,
+        "max_alloc_gb": 42.74925184249878,
+        "medium": null,
+        "n": 108,
+        "n_easy": 45,
+        "n_hard": 63,
+        "n_long": 108,
+        "n_medium": 0,
+        "n_short": 0,
+        "overall": 21.296296296296298,
+        "physical_skip": 0.704360420069849,
+        "prompt_tokens_mean": 130903.69444444444,
+        "pv_skip": 0.704360420069849,
+        "short": null,
+        "skipped_tiles": 379998953.0,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 17
+      },
+      "sota:step_dllm@nom95": {
+        "C": 2.4537037037037037,
+        "N": 15.425925925925926,
+        "N_over_C": 6.286792452830189,
+        "S": 3.1683542873425825,
+        "S_over_N_ms": 205.39151442556957,
+        "T": 31.462962962962962,
+        "W": 44.521279026404954,
+        "cap_count": 16,
+        "compensated": false,
+        "dense_call_frac": 0.24489795918367346,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 34.48275862068966,
+            "n": 29
+          },
+          "Long In-context Learning": {
+            "acc": 23.076923076923077,
+            "n": 26
+          },
+          "Long Structured Data Understanding": {
+            "acc": 16.666666666666668,
+            "n": 6
+          },
+          "Multi-Document QA": {
+            "acc": 30.434782608695652,
+            "n": 23
+          },
+          "Single-Document QA": {
+            "acc": 12.5,
+            "n": 24
+          }
+        },
+        "easy": 33.333333333333336,
+        "eligible_tiles": 1091110400.0,
+        "eos_count": 92,
+        "hard": 19.047619047619047,
+        "long": 25.0,
+        "max_alloc_gb": 42.74925184249878,
+        "medium": null,
+        "n": 108,
+        "n_easy": 45,
+        "n_hard": 63,
+        "n_long": 108,
+        "n_medium": 0,
+        "n_short": 0,
+        "overall": 25.0,
+        "physical_skip": 0.6516211164333142,
+        "prompt_tokens_mean": 130903.69444444444,
+        "pv_skip": 0.6516211164333142,
+        "short": null,
+        "skipped_tiles": 710990577.0,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 15
+      }
+    },
+    "llada_seen395": {
+      "allkept_fa4": {
+        "C": 2.597938144329897,
+        "N": 21.054123711340207,
+        "N_over_C": 8.104166666666666,
+        "S": 2.7633052882834424,
+        "S_over_N_ms": 131.24769884367433,
+        "T": 48.41494845360825,
+        "W": 26.23399432331741,
+        "cap_count": 107,
+        "compensated": false,
+        "dense_call_frac": 0.0,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 42.857142857142854,
+            "n": 21
+          },
+          "Long In-context Learning": {
+            "acc": 45.283018867924525,
+            "n": 53
+          },
+          "Long Structured Data Understanding": {
+            "acc": 11.11111111111111,
+            "n": 27
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 21.05263157894737,
+            "n": 38
+          },
+          "Multi-Document QA": {
+            "acc": 29.702970297029704,
+            "n": 101
+          },
+          "Single-Document QA": {
+            "acc": 37.16216216216216,
+            "n": 148
+          }
+        },
+        "easy": 32.638888888888886,
+        "eligible_tiles": 3517964480,
+        "eos_count": 281,
+        "hard": 33.60655737704918,
+        "long": null,
+        "max_alloc_gb": 36.83118295669556,
+        "medium": 27.830188679245282,
+        "n": 388,
+        "n_easy": 144,
+        "n_hard": 244,
+        "n_long": 0,
+        "n_medium": 212,
+        "n_short": 176,
+        "overall": 33.24742268041237,
+        "physical_skip": 0.0,
+        "prompt_tokens_mean": 76887.75,
+        "pv_skip": 0.0,
+        "short": 39.77272727272727,
+        "skipped_tiles": 0,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 67
+      },
+      "em:1": {
+        "C": 2.079896907216495,
+        "N": 12.518041237113403,
+        "N_over_C": 6.018587360594796,
+        "S": 1.647327951446041,
+        "S_over_N_ms": 131.5963033067869,
+        "T": 32.45360824742268,
+        "W": 25.11801698648001,
+        "cap_count": 63,
+        "compensated": false,
+        "dense_call_frac": 0.0,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 38.095238095238095,
+            "n": 21
+          },
+          "Long In-context Learning": {
+            "acc": 45.283018867924525,
+            "n": 53
+          },
+          "Long Structured Data Understanding": {
+            "acc": 18.51851851851852,
+            "n": 27
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 18.42105263157895,
+            "n": 38
+          },
+          "Multi-Document QA": {
+            "acc": 30.693069306930692,
+            "n": 101
+          },
+          "Single-Document QA": {
+            "acc": 36.486486486486484,
+            "n": 148
+          }
+        },
+        "easy": 33.333333333333336,
+        "eligible_tiles": 2443944320,
+        "eos_count": 325,
+        "hard": 33.19672131147541,
+        "long": null,
+        "max_alloc_gb": 36.83118295669556,
+        "medium": 27.358490566037737,
+        "n": 388,
+        "n_easy": 144,
+        "n_hard": 244,
+        "n_long": 0,
+        "n_medium": 212,
+        "n_short": 176,
+        "overall": 33.24742268041237,
+        "physical_skip": 0.949633156945245,
+        "prompt_tokens_mean": 76887.75,
+        "pv_skip": 0.949633156945245,
+        "short": 40.34090909090909,
+        "skipped_tiles": 2320850560,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 57
+      },
+      "em:2": {
+        "C": 2.115979381443299,
+        "N": 13.368556701030927,
+        "N_over_C": 6.317904993909866,
+        "S": 1.7269158983139858,
+        "S_over_N_ms": 129.17743754498295,
+        "T": 33.628865979381445,
+        "W": 25.197604933347957,
+        "cap_count": 65,
+        "compensated": false,
+        "dense_call_frac": 0.0,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 38.095238095238095,
+            "n": 21
+          },
+          "Long In-context Learning": {
+            "acc": 43.39622641509434,
+            "n": 53
+          },
+          "Long Structured Data Understanding": {
+            "acc": 14.814814814814815,
+            "n": 27
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 21.05263157894737,
+            "n": 38
+          },
+          "Multi-Document QA": {
+            "acc": 30.693069306930692,
+            "n": 101
+          },
+          "Single-Document QA": {
+            "acc": 37.83783783783784,
+            "n": 148
+          }
+        },
+        "easy": 32.638888888888886,
+        "eligible_tiles": 2517151680,
+        "eos_count": 323,
+        "hard": 34.01639344262295,
+        "long": null,
+        "max_alloc_gb": 36.83118295669556,
+        "medium": 28.77358490566038,
+        "n": 388,
+        "n_easy": 144,
+        "n_hard": 244,
+        "n_long": 0,
+        "n_medium": 212,
+        "n_short": 176,
+        "overall": 33.50515463917526,
+        "physical_skip": 0.8998984121608437,
+        "prompt_tokens_mean": 76887.75,
+        "pv_skip": 0.8998984121608437,
+        "short": 39.20454545454545,
+        "skipped_tiles": 2265180800,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 59
+      },
+      "geo:2:disc=fast@90": {
+        "C": 2.1881443298969074,
+        "N": 14.873711340206185,
+        "N_over_C": 6.797408716136632,
+        "S": 1.9223531674108822,
+        "S_over_N_ms": 129.24502321182158,
+        "T": 35.97680412371134,
+        "W": 25.393042202444853,
+        "cap_count": 74,
+        "compensated": false,
+        "dense_call_frac": 0.0,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 38.095238095238095,
+            "n": 21
+          },
+          "Long In-context Learning": {
+            "acc": 45.283018867924525,
+            "n": 53
+          },
+          "Long Structured Data Understanding": {
+            "acc": 11.11111111111111,
+            "n": 27
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 18.42105263157895,
+            "n": 38
+          },
+          "Multi-Document QA": {
+            "acc": 30.693069306930692,
+            "n": 101
+          },
+          "Single-Document QA": {
+            "acc": 37.83783783783784,
+            "n": 148
+          }
+        },
+        "easy": 31.944444444444443,
+        "eligible_tiles": 2826752640,
+        "eos_count": 314,
+        "hard": 34.01639344262295,
+        "long": null,
+        "max_alloc_gb": 37.091779708862305,
+        "medium": 27.358490566037737,
+        "n": 388,
+        "n_easy": 144,
+        "n_hard": 244,
+        "n_long": 0,
+        "n_medium": 212,
+        "n_short": 176,
+        "overall": 33.24742268041237,
+        "physical_skip": 0.8997257290966924,
+        "prompt_tokens_mean": 76887.75,
+        "pv_skip": 0.8997257290966924,
+        "short": 40.34090909090909,
+        "skipped_tiles": 2543302080,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 61
+      },
+      "geo:2:disc=fast@95": {
+        "C": 2.0747422680412373,
+        "N": 12.22938144329897,
+        "N_over_C": 5.894409937888199,
+        "S": 1.6260257759263508,
+        "S_over_N_ms": 132.96059031810836,
+        "T": 32.17783505154639,
+        "W": 25.09671481096032,
+        "cap_count": 63,
+        "compensated": false,
+        "dense_call_frac": 0.0,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 38.095238095238095,
+            "n": 21
+          },
+          "Long In-context Learning": {
+            "acc": 41.509433962264154,
+            "n": 53
+          },
+          "Long Structured Data Understanding": {
+            "acc": 11.11111111111111,
+            "n": 27
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 15.789473684210526,
+            "n": 38
+          },
+          "Multi-Document QA": {
+            "acc": 30.693069306930692,
+            "n": 101
+          },
+          "Single-Document QA": {
+            "acc": 37.16216216216216,
+            "n": 148
+          }
+        },
+        "easy": 29.86111111111111,
+        "eligible_tiles": 2346895680,
+        "eos_count": 325,
+        "hard": 33.60655737704918,
+        "long": null,
+        "max_alloc_gb": 37.091779708862305,
+        "medium": 25.471698113207548,
+        "n": 388,
+        "n_easy": 144,
+        "n_hard": 244,
+        "n_long": 0,
+        "n_medium": 212,
+        "n_short": 176,
+        "overall": 32.21649484536083,
+        "physical_skip": 0.9496229163453912,
+        "prompt_tokens_mean": 76887.75,
+        "pv_skip": 0.9496229163453912,
+        "short": 40.34090909090909,
+        "skipped_tiles": 2228665920,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 57
+      },
+      "native_dense": {
+        "C": 2.5747422680412373,
+        "N": 21.329896907216494,
+        "N_over_C": 8.284284284284285,
+        "S": 2.4697588838567266,
+        "S_over_N_ms": 115.78859919482962,
+        "T": 47.63659793814433,
+        "W": 25.940447918890698,
+        "cap_count": 106,
+        "compensated": false,
+        "dense_call_frac": 0.0,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 42.857142857142854,
+            "n": 21
+          },
+          "Long In-context Learning": {
+            "acc": 39.62264150943396,
+            "n": 53
+          },
+          "Long Structured Data Understanding": {
+            "acc": 11.11111111111111,
+            "n": 27
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 13.157894736842104,
+            "n": 38
+          },
+          "Multi-Document QA": {
+            "acc": 29.702970297029704,
+            "n": 101
+          },
+          "Single-Document QA": {
+            "acc": 36.486486486486484,
+            "n": 148
+          }
+        },
+        "easy": 28.47222222222222,
+        "eligible_tiles": 3640084480,
+        "eos_count": 282,
+        "hard": 33.19672131147541,
+        "long": null,
+        "max_alloc_gb": 36.83118295669556,
+        "medium": 25.0,
+        "n": 388,
+        "n_easy": 144,
+        "n_hard": 244,
+        "n_long": 0,
+        "n_medium": 212,
+        "n_short": 176,
+        "overall": 31.443298969072163,
+        "physical_skip": 0.0,
+        "prompt_tokens_mean": 76887.75,
+        "pv_skip": 0.0,
+        "short": 39.20454545454545,
+        "skipped_tiles": 0,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 67
+      }
+    },
+    "sdar_le32k": {
+      "allkept_fa4": {
+        "C": 1.353448275862069,
+        "N": 5.172413793103448,
+        "N_over_C": 3.821656050955414,
+        "S": 0.5917616938080253,
+        "S_over_N_ms": 114.40726080288489,
+        "T": 11.060344827586206,
+        "W": 3.114645329886116,
+        "cap_count": 0,
+        "compensated": false,
+        "dense_call_frac": 0.0,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 66.66666666666667,
+            "n": 3
+          },
+          "Long In-context Learning": {
+            "acc": 57.142857142857146,
+            "n": 7
+          },
+          "Long Structured Data Understanding": {
+            "acc": 0.0,
+            "n": 1
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 50.0,
+            "n": 12
+          },
+          "Multi-Document QA": {
+            "acc": 37.5,
+            "n": 32
+          },
+          "Single-Document QA": {
+            "acc": 45.90163934426229,
+            "n": 61
+          }
+        },
+        "easy": 57.142857142857146,
+        "eligible_tiles": 239604480,
+        "eos_count": 116,
+        "hard": 37.83783783783784,
+        "long": null,
+        "max_alloc_gb": 36.29456377029419,
+        "medium": null,
+        "n": 116,
+        "n_easy": 42,
+        "n_hard": 74,
+        "n_long": 0,
+        "n_medium": 0,
+        "n_short": 116,
+        "overall": 44.827586206896555,
+        "physical_skip": 0.0,
+        "prompt_tokens_mean": 21453.922413793105,
+        "pv_skip": 0.0,
+        "short": 44.827586206896555,
+        "skipped_tiles": 0.0,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 0
+      },
+      "em:1": {
+        "C": 1.3362068965517242,
+        "N": 5.103448275862069,
+        "N_over_C": 3.8193548387096774,
+        "S": 0.6286393089605302,
+        "S_over_N_ms": 123.17932405307688,
+        "T": 10.370689655172415,
+        "W": 3.151522945038621,
+        "cap_count": 0,
+        "compensated": false,
+        "dense_call_frac": 0.0,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 66.66666666666667,
+            "n": 3
+          },
+          "Long In-context Learning": {
+            "acc": 57.142857142857146,
+            "n": 7
+          },
+          "Long Structured Data Understanding": {
+            "acc": 0.0,
+            "n": 1
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 50.0,
+            "n": 12
+          },
+          "Multi-Document QA": {
+            "acc": 34.375,
+            "n": 32
+          },
+          "Single-Document QA": {
+            "acc": 44.26229508196721,
+            "n": 61
+          }
+        },
+        "easy": 57.142857142857146,
+        "eligible_tiles": 237465216,
+        "eos_count": 116,
+        "hard": 35.13513513513514,
+        "long": null,
+        "max_alloc_gb": 36.29456377029419,
+        "medium": null,
+        "n": 116,
+        "n_easy": 42,
+        "n_hard": 74,
+        "n_long": 0,
+        "n_medium": 0,
+        "n_short": 116,
+        "overall": 43.10344827586207,
+        "physical_skip": 0.9487466829668224,
+        "prompt_tokens_mean": 21453.922413793105,
+        "pv_skip": 0.9487466829668224,
+        "short": 43.10344827586207,
+        "skipped_tiles": 225294336.0,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 0
+      },
+      "em:2": {
+        "C": 1.353448275862069,
+        "N": 5.189655172413793,
+        "N_over_C": 3.8343949044585988,
+        "S": 0.6232103714237696,
+        "S_over_N_ms": 120.08704831421474,
+        "T": 10.793103448275861,
+        "W": 3.14609400750186,
+        "cap_count": 0,
+        "compensated": false,
+        "dense_call_frac": 0.0,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 66.66666666666667,
+            "n": 3
+          },
+          "Long In-context Learning": {
+            "acc": 57.142857142857146,
+            "n": 7
+          },
+          "Long Structured Data Understanding": {
+            "acc": 0.0,
+            "n": 1
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 50.0,
+            "n": 12
+          },
+          "Multi-Document QA": {
+            "acc": 34.375,
+            "n": 32
+          },
+          "Single-Document QA": {
+            "acc": 45.90163934426229,
+            "n": 61
+          }
+        },
+        "easy": 57.142857142857146,
+        "eligible_tiles": 241112448,
+        "eos_count": 116,
+        "hard": 36.486486486486484,
+        "long": null,
+        "max_alloc_gb": 36.29456377029419,
+        "medium": null,
+        "n": 116,
+        "n_easy": 42,
+        "n_hard": 74,
+        "n_long": 0,
+        "n_medium": 0,
+        "n_short": 116,
+        "overall": 43.96551724137931,
+        "physical_skip": 0.9003817505100359,
+        "prompt_tokens_mean": 21453.922413793105,
+        "pv_skip": 0.9003817505100359,
+        "short": 43.96551724137931,
+        "skipped_tiles": 217093248.0,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 0
+      },
+      "geo:2:disc=fast@90": {
+        "C": 1.353448275862069,
+        "N": 5.008620689655173,
+        "N_over_C": 3.700636942675159,
+        "S": 0.632577619085827,
+        "S_over_N_ms": 126.29776904295342,
+        "T": 10.956896551724139,
+        "W": 3.155461255163918,
+        "cap_count": 0,
+        "compensated": false,
+        "dense_call_frac": 0.0,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 66.66666666666667,
+            "n": 3
+          },
+          "Long In-context Learning": {
+            "acc": 57.142857142857146,
+            "n": 7
+          },
+          "Long Structured Data Understanding": {
+            "acc": 0.0,
+            "n": 1
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 50.0,
+            "n": 12
+          },
+          "Multi-Document QA": {
+            "acc": 37.5,
+            "n": 32
+          },
+          "Single-Document QA": {
+            "acc": 45.90163934426229,
+            "n": 61
+          }
+        },
+        "easy": 57.142857142857146,
+        "eligible_tiles": 232981632,
+        "eos_count": 116,
+        "hard": 37.83783783783784,
+        "long": null,
+        "max_alloc_gb": 36.29456377029419,
+        "medium": null,
+        "n": 116,
+        "n_easy": 42,
+        "n_hard": 74,
+        "n_long": 0,
+        "n_medium": 0,
+        "n_short": 116,
+        "overall": 44.827586206896555,
+        "physical_skip": 0.8987594009127724,
+        "prompt_tokens_mean": 21453.922413793105,
+        "pv_skip": 0.8987594009127724,
+        "short": 44.827586206896555,
+        "skipped_tiles": 209394432.0,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 0
+      },
+      "geo:2:disc=fast@95": {
+        "C": 1.353448275862069,
+        "N": 5.0,
+        "N_over_C": 3.694267515923567,
+        "S": 0.6628441693389724,
+        "S_over_N_ms": 132.56883386779447,
+        "T": 10.637931034482758,
+        "W": 3.1857278054170632,
+        "cap_count": 0,
+        "compensated": false,
+        "dense_call_frac": 0.0,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 66.66666666666667,
+            "n": 3
+          },
+          "Long In-context Learning": {
+            "acc": 57.142857142857146,
+            "n": 7
+          },
+          "Long Structured Data Understanding": {
+            "acc": 0.0,
+            "n": 1
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 50.0,
+            "n": 12
+          },
+          "Multi-Document QA": {
+            "acc": 37.5,
+            "n": 32
+          },
+          "Single-Document QA": {
+            "acc": 44.26229508196721,
+            "n": 61
+          }
+        },
+        "easy": 57.142857142857146,
+        "eligible_tiles": 233032320,
+        "eos_count": 116,
+        "hard": 36.486486486486484,
+        "long": null,
+        "max_alloc_gb": 37.02894353866577,
+        "medium": null,
+        "n": 116,
+        "n_easy": 42,
+        "n_hard": 74,
+        "n_long": 0,
+        "n_medium": 0,
+        "n_short": 116,
+        "overall": 43.96551724137931,
+        "physical_skip": 0.9487554687693106,
+        "prompt_tokens_mean": 21453.922413793105,
+        "pv_skip": 0.9487554687693106,
+        "short": 43.96551724137931,
+        "skipped_tiles": 221090688.0,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 0
+      },
+      "native_dense": {
+        "C": 1.353448275862069,
+        "N": 5.172413793103448,
+        "N_over_C": 3.821656050955414,
+        "S": 0.5123891664211285,
+        "S_over_N_ms": 99.06190550808485,
+        "T": 11.068965517241379,
+        "W": 3.035272802499219,
+        "cap_count": 0,
+        "compensated": false,
+        "dense_call_frac": 0.0,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 66.66666666666667,
+            "n": 3
+          },
+          "Long In-context Learning": {
+            "acc": 57.142857142857146,
+            "n": 7
+          },
+          "Long Structured Data Understanding": {
+            "acc": 0.0,
+            "n": 1
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 50.0,
+            "n": 12
+          },
+          "Multi-Document QA": {
+            "acc": 34.375,
+            "n": 32
+          },
+          "Single-Document QA": {
+            "acc": 45.90163934426229,
+            "n": 61
+          }
+        },
+        "easy": 54.76190476190476,
+        "eligible_tiles": 239529600,
+        "eos_count": 116,
+        "hard": 37.83783783783784,
+        "long": null,
+        "max_alloc_gb": 36.29456377029419,
+        "medium": null,
+        "n": 116,
+        "n_easy": 42,
+        "n_hard": 74,
+        "n_long": 0,
+        "n_medium": 0,
+        "n_short": 116,
+        "overall": 43.96551724137931,
+        "physical_skip": 0.0,
+        "prompt_tokens_mean": 21453.922413793105,
+        "pv_skip": 0.0,
+        "short": 43.96551724137931,
+        "skipped_tiles": 0.0,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 0
+      },
+      "sota:allkept_exact": {
+        "C": 1.3620689655172413,
+        "N": 5.163793103448276,
+        "N_over_C": 3.7911392405063293,
+        "S": 1.0666770130347718,
+        "S_over_N_ms": 206.56850335898753,
+        "T": 11.21551724137931,
+        "W": 3.5895606491128627,
+        "cap_count": 0,
+        "compensated": false,
+        "dense_call_frac": 1.0,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 66.66666666666667,
+            "n": 3
+          },
+          "Long In-context Learning": {
+            "acc": 57.142857142857146,
+            "n": 7
+          },
+          "Long Structured Data Understanding": {
+            "acc": 0.0,
+            "n": 1
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 33.333333333333336,
+            "n": 12
+          },
+          "Multi-Document QA": {
+            "acc": 34.375,
+            "n": 32
+          },
+          "Single-Document QA": {
+            "acc": 45.90163934426229,
+            "n": 61
+          }
+        },
+        "easy": 52.38095238095238,
+        "eligible_tiles": 239096448.0,
+        "eos_count": 116,
+        "hard": 36.486486486486484,
+        "long": null,
+        "max_alloc_gb": 37.02894353866577,
+        "medium": null,
+        "n": 116,
+        "n_easy": 42,
+        "n_hard": 74,
+        "n_long": 0,
+        "n_medium": 0,
+        "n_short": 116,
+        "overall": 42.241379310344826,
+        "physical_skip": 0.0,
+        "prompt_tokens_mean": 21453.922413793105,
+        "pv_skip": 0.0,
+        "short": 42.241379310344826,
+        "skipped_tiles": 0.0,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 0
+      },
+      "sota:blasst@cal95": {
+        "C": 1.3275862068965518,
+        "N": 5.568965517241379,
+        "N_over_C": 4.194805194805195,
+        "S": 1.544307978261776,
+        "S_over_N_ms": 277.30607659189786,
+        "T": 9.922413793103448,
+        "W": 4.067191614339867,
+        "cap_count": 1,
+        "compensated": false,
+        "dense_call_frac": 0.0,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 66.66666666666667,
+            "n": 3
+          },
+          "Long In-context Learning": {
+            "acc": 57.142857142857146,
+            "n": 7
+          },
+          "Long Structured Data Understanding": {
+            "acc": 0.0,
+            "n": 1
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 41.666666666666664,
+            "n": 12
+          },
+          "Multi-Document QA": {
+            "acc": 28.125,
+            "n": 32
+          },
+          "Single-Document QA": {
+            "acc": 45.90163934426229,
+            "n": 61
+          }
+        },
+        "easy": 50.0,
+        "eligible_tiles": 264536064.0,
+        "eos_count": 115,
+        "hard": 36.486486486486484,
+        "long": null,
+        "max_alloc_gb": 37.02894353866577,
+        "medium": null,
+        "n": 116,
+        "n_easy": 42,
+        "n_hard": 74,
+        "n_long": 0,
+        "n_medium": 0,
+        "n_short": 116,
+        "overall": 41.37931034482759,
+        "physical_skip": 0.0,
+        "prompt_tokens_mean": 21453.922413793105,
+        "pv_skip": 0.9446428446141846,
+        "short": 41.37931034482759,
+        "skipped_tiles": 0.0,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 0
+      },
+      "sota:flashblock_sparsed@match": {
+        "C": 1.4482758620689655,
+        "N": 11.629310344827585,
+        "N_over_C": 8.029761904761905,
+        "S": 3.0216736421069323,
+        "S_over_N_ms": 259.8325741174234,
+        "T": 14.767241379310345,
+        "W": 5.544557278185023,
+        "cap_count": 2,
+        "compensated": false,
+        "dense_call_frac": 0.1245366938472943,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 66.66666666666667,
+            "n": 3
+          },
+          "Long In-context Learning": {
+            "acc": 57.142857142857146,
+            "n": 7
+          },
+          "Long Structured Data Understanding": {
+            "acc": 0.0,
+            "n": 1
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 16.666666666666668,
+            "n": 12
+          },
+          "Multi-Document QA": {
+            "acc": 31.25,
+            "n": 32
+          },
+          "Single-Document QA": {
+            "acc": 40.98360655737705,
+            "n": 61
+          }
+        },
+        "easy": 45.23809523809524,
+        "eligible_tiles": 516858624.0,
+        "eos_count": 114,
+        "hard": 32.432432432432435,
+        "long": null,
+        "max_alloc_gb": 37.02894353866577,
+        "medium": null,
+        "n": 116,
+        "n_easy": 42,
+        "n_hard": 74,
+        "n_long": 0,
+        "n_medium": 0,
+        "n_short": 116,
+        "overall": 37.06896551724138,
+        "physical_skip": 0.8671112180184886,
+        "prompt_tokens_mean": 21453.922413793105,
+        "pv_skip": 0.8671112180184886,
+        "short": 37.06896551724138,
+        "skipped_tiles": 448173911.0,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 0
+      },
+      "sota:flashblock_sparsed@nom95": {
+        "C": 1.3275862068965518,
+        "N": 5.008620689655173,
+        "N_over_C": 3.772727272727273,
+        "S": 1.4625868610234867,
+        "S_over_N_ms": 292.01389996338116,
+        "T": 9.818965517241379,
+        "W": 3.9854704971015775,
+        "cap_count": 0,
+        "compensated": false,
+        "dense_call_frac": 0.26506024096385544,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 66.66666666666667,
+            "n": 3
+          },
+          "Long In-context Learning": {
+            "acc": 57.142857142857146,
+            "n": 7
+          },
+          "Long Structured Data Understanding": {
+            "acc": 0.0,
+            "n": 1
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 41.666666666666664,
+            "n": 12
+          },
+          "Multi-Document QA": {
+            "acc": 34.375,
+            "n": 32
+          },
+          "Single-Document QA": {
+            "acc": 49.18032786885246,
+            "n": 61
+          }
+        },
+        "easy": 57.142857142857146,
+        "eligible_tiles": 229189248.0,
+        "eos_count": 116,
+        "hard": 37.83783783783784,
+        "long": null,
+        "max_alloc_gb": 37.02894353866577,
+        "medium": null,
+        "n": 116,
+        "n_easy": 42,
+        "n_hard": 74,
+        "n_long": 0,
+        "n_medium": 0,
+        "n_short": 116,
+        "overall": 44.827586206896555,
+        "physical_skip": 0.6981630220279793,
+        "prompt_tokens_mean": 21453.922413793105,
+        "pv_skip": 0.6981630220279793,
+        "short": 44.827586206896555,
+        "skipped_tiles": 160011458.0,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 0
+      },
+      "sota:mage@match": {
+        "C": 1.3448275862068966,
+        "N": 6.732758620689655,
+        "N_over_C": 5.006410256410256,
+        "S": 1.630715052039234,
+        "S_over_N_ms": 242.2060768713843,
+        "T": 10.663793103448276,
+        "W": 4.153598688117325,
+        "cap_count": 1,
+        "compensated": false,
+        "dense_call_frac": 0.1997439180537772,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 66.66666666666667,
+            "n": 3
+          },
+          "Long In-context Learning": {
+            "acc": 57.142857142857146,
+            "n": 7
+          },
+          "Long Structured Data Understanding": {
+            "acc": 0.0,
+            "n": 1
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 50.0,
+            "n": 12
+          },
+          "Multi-Document QA": {
+            "acc": 37.5,
+            "n": 32
+          },
+          "Single-Document QA": {
+            "acc": 45.90163934426229,
+            "n": 61
+          }
+        },
+        "easy": 59.523809523809526,
+        "eligible_tiles": 294293376.0,
+        "eos_count": 115,
+        "hard": 36.486486486486484,
+        "long": null,
+        "max_alloc_gb": 37.02894353866577,
+        "medium": null,
+        "n": 116,
+        "n_easy": 42,
+        "n_hard": 74,
+        "n_long": 0,
+        "n_medium": 0,
+        "n_short": 116,
+        "overall": 44.827586206896555,
+        "physical_skip": 0.7561924873225825,
+        "prompt_tokens_mean": 21453.922413793105,
+        "pv_skip": 0.7561924873225825,
+        "short": 44.827586206896555,
+        "skipped_tiles": 222542440.0,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 0
+      },
+      "sota:mage@nom95": {
+        "C": 1.396551724137931,
+        "N": 7.681034482758621,
+        "N_over_C": 5.5,
+        "S": 1.8436737681763118,
+        "S_over_N_ms": 240.02935702407652,
+        "T": 11.948275862068966,
+        "W": 4.366557404254403,
+        "cap_count": 2,
+        "compensated": false,
+        "dense_call_frac": 0.18181818181818182,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 66.66666666666667,
+            "n": 3
+          },
+          "Long In-context Learning": {
+            "acc": 57.142857142857146,
+            "n": 7
+          },
+          "Long Structured Data Understanding": {
+            "acc": 0.0,
+            "n": 1
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 50.0,
+            "n": 12
+          },
+          "Multi-Document QA": {
+            "acc": 37.5,
+            "n": 32
+          },
+          "Single-Document QA": {
+            "acc": 47.540983606557376,
+            "n": 61
+          }
+        },
+        "easy": 57.142857142857146,
+        "eligible_tiles": 389145600.0,
+        "eos_count": 114,
+        "hard": 39.189189189189186,
+        "long": null,
+        "max_alloc_gb": 37.02894353866577,
+        "medium": null,
+        "n": 116,
+        "n_easy": 42,
+        "n_hard": 74,
+        "n_long": 0,
+        "n_medium": 0,
+        "n_short": 116,
+        "overall": 45.689655172413794,
+        "physical_skip": 0.48783231777514635,
+        "prompt_tokens_mean": 21453.922413793105,
+        "pv_skip": 0.48783231777514635,
+        "short": 45.689655172413794,
+        "skipped_tiles": 189837800.0,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 0
+      },
+      "sota:risa@match": {
+        "C": 1.3017241379310345,
+        "N": 4.594827586206897,
+        "N_over_C": 3.5298013245033113,
+        "S": 1.43682225013216,
+        "S_over_N_ms": 312.70427957848136,
+        "T": 9.086206896551724,
+        "W": 3.9597058862102505,
+        "cap_count": 0,
+        "compensated": false,
+        "dense_call_frac": 0.0,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 66.66666666666667,
+            "n": 3
+          },
+          "Long In-context Learning": {
+            "acc": 42.857142857142854,
+            "n": 7
+          },
+          "Long Structured Data Understanding": {
+            "acc": 0.0,
+            "n": 1
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 50.0,
+            "n": 12
+          },
+          "Multi-Document QA": {
+            "acc": 53.125,
+            "n": 32
+          },
+          "Single-Document QA": {
+            "acc": 47.540983606557376,
+            "n": 61
+          }
+        },
+        "easy": 59.523809523809526,
+        "eligible_tiles": 211453056.0,
+        "eos_count": 116,
+        "hard": 43.24324324324324,
+        "long": null,
+        "max_alloc_gb": 37.02894353866577,
+        "medium": null,
+        "n": 116,
+        "n_easy": 42,
+        "n_hard": 74,
+        "n_long": 0,
+        "n_medium": 0,
+        "n_short": 116,
+        "overall": 49.13793103448276,
+        "physical_skip": 0.7034135652312351,
+        "prompt_tokens_mean": 21453.922413793105,
+        "pv_skip": 0.7034135652312351,
+        "short": 49.13793103448276,
+        "skipped_tiles": 148738948.0,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 0
+      },
+      "sota:risa@nom95": {
+        "C": 1.3189655172413792,
+        "N": 4.844827586206897,
+        "N_over_C": 3.673202614379085,
+        "S": 1.500785338166491,
+        "S_over_N_ms": 309.77063919450705,
+        "T": 9.89655172413793,
+        "W": 4.023668974244582,
+        "cap_count": 0,
+        "compensated": false,
+        "dense_call_frac": 0.0,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 66.66666666666667,
+            "n": 3
+          },
+          "Long In-context Learning": {
+            "acc": 57.142857142857146,
+            "n": 7
+          },
+          "Long Structured Data Understanding": {
+            "acc": 0.0,
+            "n": 1
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 50.0,
+            "n": 12
+          },
+          "Multi-Document QA": {
+            "acc": 37.5,
+            "n": 32
+          },
+          "Single-Document QA": {
+            "acc": 44.26229508196721,
+            "n": 61
+          }
+        },
+        "easy": 59.523809523809526,
+        "eligible_tiles": 222641280.0,
+        "eos_count": 116,
+        "hard": 35.13513513513514,
+        "long": null,
+        "max_alloc_gb": 37.02894353866577,
+        "medium": null,
+        "n": 116,
+        "n_easy": 42,
+        "n_hard": 74,
+        "n_long": 0,
+        "n_medium": 0,
+        "n_short": 116,
+        "overall": 43.96551724137931,
+        "physical_skip": 0.6341170693952173,
+        "prompt_tokens_mean": 21453.922413793105,
+        "pv_skip": 0.6341170693952173,
+        "short": 43.96551724137931,
+        "skipped_tiles": 141180636.0,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 0
+      },
+      "sota:sparse_d@match": {
+        "C": 1.3879310344827587,
+        "N": 10.422413793103448,
+        "N_over_C": 7.509316770186335,
+        "S": 2.4910742315295122,
+        "S_over_N_ms": 239.01125794658677,
+        "T": 10.163793103448276,
+        "W": 5.013957867607603,
+        "cap_count": 0,
+        "compensated": false,
+        "dense_call_frac": 0.13316790736145576,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 33.333333333333336,
+            "n": 3
+          },
+          "Long In-context Learning": {
+            "acc": 42.857142857142854,
+            "n": 7
+          },
+          "Long Structured Data Understanding": {
+            "acc": 0.0,
+            "n": 1
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 0.0,
+            "n": 12
+          },
+          "Multi-Document QA": {
+            "acc": 12.5,
+            "n": 32
+          },
+          "Single-Document QA": {
+            "acc": 18.0327868852459,
+            "n": 61
+          }
+        },
+        "easy": 9.523809523809524,
+        "eligible_tiles": 466460928.0,
+        "eos_count": 116,
+        "hard": 20.27027027027027,
+        "long": null,
+        "max_alloc_gb": 37.02894353866577,
+        "medium": null,
+        "n": 116,
+        "n_easy": 42,
+        "n_hard": 74,
+        "n_long": 0,
+        "n_medium": 0,
+        "n_short": 116,
+        "overall": 16.379310344827587,
+        "physical_skip": 0.8597925526572721,
+        "prompt_tokens_mean": 21453.922413793105,
+        "pv_skip": 0.8597925526572721,
+        "short": 16.379310344827587,
+        "skipped_tiles": 401059632.0,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 67
+      },
+      "sota:sparse_d@nom95": {
+        "C": 1.3189655172413792,
+        "N": 4.818965517241379,
+        "N_over_C": 3.65359477124183,
+        "S": 1.2548513593561625,
+        "S_over_N_ms": 260.3984931758763,
+        "T": 9.810344827586206,
+        "W": 3.7777349954342534,
+        "cap_count": 0,
+        "compensated": false,
+        "dense_call_frac": 0.2737030411449016,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 66.66666666666667,
+            "n": 3
+          },
+          "Long In-context Learning": {
+            "acc": 57.142857142857146,
+            "n": 7
+          },
+          "Long Structured Data Understanding": {
+            "acc": 0.0,
+            "n": 1
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 50.0,
+            "n": 12
+          },
+          "Multi-Document QA": {
+            "acc": 37.5,
+            "n": 32
+          },
+          "Single-Document QA": {
+            "acc": 45.90163934426229,
+            "n": 61
+          }
+        },
+        "easy": 57.142857142857146,
+        "eligible_tiles": 221651712.0,
+        "eos_count": 116,
+        "hard": 37.83783783783784,
+        "long": null,
+        "max_alloc_gb": 37.02894353866577,
+        "medium": null,
+        "n": 116,
+        "n_easy": 42,
+        "n_hard": 74,
+        "n_long": 0,
+        "n_medium": 0,
+        "n_short": 116,
+        "overall": 44.827586206896555,
+        "physical_skip": 0.6898102686434473,
+        "prompt_tokens_mean": 21453.922413793105,
+        "pv_skip": 0.6898102686434473,
+        "short": 44.827586206896555,
+        "skipped_tiles": 152897627.0,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 0
+      },
+      "sota:step_dllm@match": {
+        "C": 1.353448275862069,
+        "N": 6.922413793103448,
+        "N_over_C": 5.114649681528663,
+        "S": 1.7297138947600113,
+        "S_over_N_ms": 249.87149662784722,
+        "T": 9.663793103448276,
+        "W": 4.252597530838102,
+        "cap_count": 1,
+        "compensated": false,
+        "dense_call_frac": 0.2640099626400996,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 66.66666666666667,
+            "n": 3
+          },
+          "Long In-context Learning": {
+            "acc": 28.571428571428573,
+            "n": 7
+          },
+          "Long Structured Data Understanding": {
+            "acc": 0.0,
+            "n": 1
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 25.0,
+            "n": 12
+          },
+          "Multi-Document QA": {
+            "acc": 25.0,
+            "n": 32
+          },
+          "Single-Document QA": {
+            "acc": 34.42622950819672,
+            "n": 61
+          }
+        },
+        "easy": 40.476190476190474,
+        "eligible_tiles": 310739328.0,
+        "eos_count": 115,
+        "hard": 25.675675675675677,
+        "long": null,
+        "max_alloc_gb": 37.02894353866577,
+        "medium": null,
+        "n": 116,
+        "n_easy": 42,
+        "n_hard": 74,
+        "n_long": 0,
+        "n_medium": 0,
+        "n_short": 116,
+        "overall": 31.03448275862069,
+        "physical_skip": 0.7292979857380654,
+        "prompt_tokens_mean": 21453.922413793105,
+        "pv_skip": 0.7292979857380654,
+        "short": 31.03448275862069,
+        "skipped_tiles": 226621566.0,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 24
+      },
+      "sota:step_dllm@nom95": {
+        "C": 1.4051724137931034,
+        "N": 6.525862068965517,
+        "N_over_C": 4.644171779141105,
+        "S": 1.6776113012235547,
+        "S_over_N_ms": 257.0712165679423,
+        "T": 11.793103448275861,
+        "W": 4.200494937301645,
+        "cap_count": 1,
+        "compensated": false,
+        "dense_call_frac": 0.26023778071334214,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 66.66666666666667,
+            "n": 3
+          },
+          "Long In-context Learning": {
+            "acc": 42.857142857142854,
+            "n": 7
+          },
+          "Long Structured Data Understanding": {
+            "acc": 0.0,
+            "n": 1
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 41.666666666666664,
+            "n": 12
+          },
+          "Multi-Document QA": {
+            "acc": 34.375,
+            "n": 32
+          },
+          "Single-Document QA": {
+            "acc": 42.622950819672134,
+            "n": 61
+          }
+        },
+        "easy": 52.38095238095238,
+        "eligible_tiles": 316144512.0,
+        "eos_count": 115,
+        "hard": 33.78378378378378,
+        "long": null,
+        "max_alloc_gb": 37.02894353866577,
+        "medium": null,
+        "n": 116,
+        "n_easy": 42,
+        "n_hard": 74,
+        "n_long": 0,
+        "n_medium": 0,
+        "n_short": 116,
+        "overall": 40.51724137931034,
+        "physical_skip": 0.6449232305509703,
+        "prompt_tokens_mean": 21453.922413793105,
+        "pv_skip": 0.6449232305509703,
+        "short": 40.51724137931034,
+        "skipped_tiles": 203888940.0,
+        "timing_label": "instrumented audit pass (audit=True)",
+        "unparsed_count": 0
+      }
+    }
+  },
+  "utc": "2026-12-13T04:05:35.774563+00:00"
+}

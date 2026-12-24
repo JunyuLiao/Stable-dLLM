@@ -1,0 +1,37 @@
+{
+ "branch": "multi-models",
+ "decision": "D-090",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "exposed_cohorts": 10,
+ "exposed_items": 293,
+ "fix95_smoke_parity": "bit-exact on SDAR, LLaDA, and DG vs Gate 2E stage1/attempt002",
+ "gate": "2H",
+ "git_commit": "d8b137f184aa243f0ca93d8a3c7ca005a0207339",
+ "gpu_release_verified": true,
+ "lease_hours": 9.29,
+ "phase1_rows": 344,
+ "phase2_rows": 157,
+ "phase3_rows": 719,
+ "private_cache_purged": true,
+ "private_dir_mode": "0o700",
+ "protocol": "results/gate2h_dynamic_refresh_20261221/protocol/gate2h_protocol.json",
+ "read_only_clean": {
+  "changed": {},
+  "paths_checked": 21,
+  "unchanged": true
+ },
+ "recommended_contribution3": "A4b:c2 + A1-mmean (b=32) / A2-carry + A1-mmean (b=256) with predicated select+pack for Gate 2I",
+ "sealed_untouched": "sealed_guard enforced on every cohort and output path; only exposed dev cohorts opened; sealed_cohort_inventory.json and unseen Gate 2 splits never opened",
+ "status": "complete",
+ "utc": "2026-12-21T17:50:05.747559+00:00"
+}

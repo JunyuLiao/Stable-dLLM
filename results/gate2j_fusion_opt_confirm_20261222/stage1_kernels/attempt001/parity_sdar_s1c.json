@@ -1,0 +1,497 @@
+{
+ "branch": "multi-models",
+ "clock": {
+  "after": {
+   "mem_mhz": 2619.0,
+   "power_w": 193.71,
+   "sm_mhz": 1935.0,
+   "temp_c": 43.0,
+   "throttle": "0x0000000000000024"
+  },
+  "before": {
+   "mem_mhz": 2619.0,
+   "power_w": 124.93,
+   "sm_mhz": 1755.0,
+   "temp_c": 41.0,
+   "throttle": "0x0000000000000000"
+  },
+  "locked": true,
+  "mhz": 1755,
+  "reset_returncode": 0,
+  "reset_utc": "2026-12-22T11:00:49.580275+00:00",
+  "stderr": "",
+  "stdout": "GPU clocks set to \"(gpuClkMin 1755, gpuClkMax 1755)\" for GPU 00000000:04:00.0\nAll done.",
+  "utc": "2026-12-22T11:00:38.630917+00:00"
+ },
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "experiments/gate2j_analyze.py",
+  "experiments/gate2j_e2e.py",
+  "experiments/gate2j_kernels.py",
+  "experiments/gate2j_steps.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gap_ms": 150.0,
+ "gate": "2J",
+ "git_commit": "09db3e0aa12fa1c35279ccf773cf566b8a3f7a01",
+ "lease_hours": 1.3525,
+ "model": "sdar",
+ "results": {
+  "sdar_1x8192": {
+   "attn_dense0_vs_fp32": {
+    "cos": 0.9999984198716555,
+    "max_abs": 0.006876707077026367,
+    "mean_abs": 0.0002779745263978839
+   },
+   "attn_dense1_vs_fp32": {
+    "cos": 0.9999984198716555,
+    "max_abs": 0.006876707077026367,
+    "mean_abs": 0.0002779745263978839
+   },
+   "attn_fused0_vs_fp32": {
+    "commit": {
+     "cos": 0.9999984237697815,
+     "max_abs": 0.007542610168457031,
+     "mean_abs": 0.00027580439927987754
+    },
+    "step0": {
+     "cos": 0.9999976572998167,
+     "max_abs": 0.01410222053527832,
+     "mean_abs": 0.00033588436781428754
+    }
+   },
+   "attn_fused1_vs_fp32": {
+    "commit": {
+     "cos": 0.9999984237697815,
+     "max_abs": 0.007542610168457031,
+     "mean_abs": 0.00027580439927987754
+    },
+    "step0": {
+     "cos": 0.9999984297376172,
+     "max_abs": 0.007567405700683594,
+     "mean_abs": 0.00028107286198064685
+    }
+   },
+   "attn_fused_gqa_vs_fp32": {
+    "commit": {
+     "cos": 0.9999984237697815,
+     "max_abs": 0.007542610168457031,
+     "mean_abs": 0.00027580439927987754
+    },
+    "step0": {
+     "cos": 0.9999976572998167,
+     "max_abs": 0.01410222053527832,
+     "mean_abs": 0.00033588436781428754
+    }
+   },
+   "fused_before": {
+    "argmax_agree": 0.84375,
+    "k_last_commit": {
+     "cos": 0.9997566030709228,
+     "max_abs": 0.75,
+     "mean_abs": 0.039328768849372864
+    },
+    "kv_min_cos": 0.9986155808114935,
+    "logits": {
+     "cos": 0.9978668301655451,
+     "max_abs": 2.09375,
+     "mean_abs": 0.16884948313236237
+    },
+    "prob_max_abs": 0.12318113446235657,
+    "top1_prob_max_abs": 0.12318113446235657,
+    "v_last_commit": {
+     "cos": 0.9988573823378551,
+     "max_abs": 1.96875,
+     "mean_abs": 0.2119343876838684
+    }
+   },
+   "fused_final": {
+    "argmax_agree": 0.9375,
+    "fp8_mismatches": 0,
+    "k_last_commit": {
+     "cos": 0.9997566030709228,
+     "max_abs": 0.75,
+     "mean_abs": 0.039328768849372864
+    },
+    "kv_min_cos": 0.9989301897108849,
+    "logits": {
+     "cos": 0.9988911519539654,
+     "max_abs": 1.09375,
+     "mean_abs": 0.12289212644100189
+    },
+    "prob_max_abs": 0.07647252082824707,
+    "top1_prob_max_abs": 0.07647252082824707,
+    "v_last_commit": {
+     "cos": 0.9988573823378551,
+     "max_abs": 1.96875,
+     "mean_abs": 0.2119343876838684
+    }
+   },
+   "fused_fp32_vs_separate_fp32": {
+    "argmax_agree": 1.0,
+    "kv_min_cos": 0.9999999999858089,
+    "logits": {
+     "cos": 0.9999999999793536,
+     "max_abs": 0.00020551681518554688,
+     "mean_abs": 1.6163248801603913e-05
+    },
+    "prob_max_abs": 1.1228024959564209e-05
+   },
+   "fused_gqa_all": {
+    "argmax_agree": 0.84375,
+    "fp8_mismatches": 0,
+    "k_last_commit": {
+     "cos": 0.9997566030709228,
+     "max_abs": 0.75,
+     "mean_abs": 0.039328768849372864
+    },
+    "kv_min_cos": 0.9986924969170714,
+    "logits": {
+     "cos": 0.9981679513870818,
+     "max_abs": 1.75,
+     "mean_abs": 0.15643998980522156
+    },
+    "prob_max_abs": 0.15584200620651245,
+    "top1_prob_max_abs": 0.15584200620651245,
+    "v_last_commit": {
+     "cos": 0.9988573823378551,
+     "max_abs": 1.96875,
+     "mean_abs": 0.2119343876838684
+    }
+   },
+   "fused_native": {
+    "argmax_agree": 0.9375,
+    "k_last_commit": {
+     "cos": 0.9997566030709228,
+     "max_abs": 0.75,
+     "mean_abs": 0.039328768849372864
+    },
+    "kv_min_cos": 0.9989301897108849,
+    "logits": {
+     "cos": 0.9988911519539654,
+     "max_abs": 1.09375,
+     "mean_abs": 0.12289212644100189
+    },
+    "prob_max_abs": 0.07647252082824707,
+    "top1_prob_max_abs": 0.07647252082824707,
+    "v_last_commit": {
+     "cos": 0.9988573823378551,
+     "max_abs": 1.96875,
+     "mean_abs": 0.2119343876838684
+    }
+   },
+   "fused_native_vs_two_calls": {
+    "kv_max_abs": 0.0,
+    "kv_min_cos": 0.9999999999999997,
+    "logits": {
+     "cos": 0.9999999999999999,
+     "max_abs": 0.0,
+     "mean_abs": 0.0
+    },
+    "prob_max_abs": 0.0
+   },
+   "fused_two_calls": {
+    "argmax_agree": 0.9375,
+    "k_last_commit": {
+     "cos": 0.9997566030709228,
+     "max_abs": 0.75,
+     "mean_abs": 0.039328768849372864
+    },
+    "kv_min_cos": 0.9989301897108849,
+    "logits": {
+     "cos": 0.9988911519539654,
+     "max_abs": 1.09375,
+     "mean_abs": 0.12289212644100189
+    },
+    "prob_max_abs": 0.07647252082824707,
+    "top1_prob_max_abs": 0.07647252082824707,
+    "v_last_commit": {
+     "cos": 0.9988573823378551,
+     "max_abs": 1.96875,
+     "mean_abs": 0.2119343876838684
+    }
+   },
+   "fused_varlen_all": {
+    "argmax_agree": 0.84375,
+    "fp8_mismatches": 0,
+    "k_last_commit": {
+     "cos": 0.9997566030709228,
+     "max_abs": 0.75,
+     "mean_abs": 0.039328768849372864
+    },
+    "kv_min_cos": 0.9986155808114935,
+    "logits": {
+     "cos": 0.9978648485223731,
+     "max_abs": 2.09375,
+     "mean_abs": 0.16895410418510437
+    },
+    "prob_max_abs": 0.12291333079338074,
+    "top1_prob_max_abs": 0.12291333079338074,
+    "v_last_commit": {
+     "cos": 0.9988573823378551,
+     "max_abs": 1.96875,
+     "mean_abs": 0.2119343876838684
+    }
+   },
+   "noise_batch2": {
+    "argmax_agree": 0.9375,
+    "k_last_commit": {
+     "cos": 0.9997566030709228,
+     "max_abs": 0.75,
+     "mean_abs": 0.039328768849372864
+    },
+    "kv_min_cos": 0.9989301897108849,
+    "logits": {
+     "cos": 0.9988911519539654,
+     "max_abs": 1.09375,
+     "mean_abs": 0.12289212644100189
+    },
+    "prob_max_abs": 0.07647252082824707,
+    "top1_prob_max_abs": 0.07647252082824707,
+    "v_last_commit": {
+     "cos": 0.9988573823378551,
+     "max_abs": 1.96875,
+     "mean_abs": 0.2119343876838684
+    }
+   },
+   "separate_native": {
+    "argmax_agree": 1.0,
+    "k_last_commit": {
+     "cos": 1.0,
+     "max_abs": 0.0,
+     "mean_abs": 0.0
+    },
+    "kv_min_cos": 0.9999999999999998,
+    "logits": {
+     "cos": 0.9999999999999999,
+     "max_abs": 0.0,
+     "mean_abs": 0.0
+    },
+    "prob_max_abs": 0.0,
+    "top1_prob_max_abs": 0.0,
+    "v_last_commit": {
+     "cos": 1.0,
+     "max_abs": 0.0,
+     "mean_abs": 0.0
+    }
+   }
+  },
+  "sdar_4x4096": {
+   "attn_dense0_vs_fp32": {
+    "cos": 0.9999984134693534,
+    "max_abs": 0.007765531539916992,
+    "mean_abs": 0.00032417706097476184
+   },
+   "attn_dense1_vs_fp32": {
+    "cos": 0.9999984134693534,
+    "max_abs": 0.007765531539916992,
+    "mean_abs": 0.00032417706097476184
+   },
+   "attn_fused0_vs_fp32": {
+    "commit": {
+     "cos": 0.9999984039573492,
+     "max_abs": 0.007685184478759766,
+     "mean_abs": 0.00032300694147124887
+    },
+    "step0": {
+     "cos": 0.9999974099814423,
+     "max_abs": 0.013758659362792969,
+     "mean_abs": 0.00039791440940462053
+    }
+   },
+   "attn_fused1_vs_fp32": {
+    "commit": {
+     "cos": 0.9999984039573492,
+     "max_abs": 0.007685184478759766,
+     "mean_abs": 0.00032300694147124887
+    },
+    "step0": {
+     "cos": 0.9999984170881657,
+     "max_abs": 0.007726192474365234,
+     "mean_abs": 0.0003228570567443967
+    }
+   },
+   "attn_fused_gqa_vs_fp32": {
+    "commit": {
+     "cos": 0.9999984039573492,
+     "max_abs": 0.007685184478759766,
+     "mean_abs": 0.00032300694147124887
+    },
+    "step0": {
+     "cos": 0.9999974101042803,
+     "max_abs": 0.013758659362792969,
+     "mean_abs": 0.0003979087923653424
+    }
+   },
+   "fused_before": {
+    "argmax_agree": 0.765625,
+    "k_last_commit": {
+     "cos": 0.9954978719448278,
+     "max_abs": 4.296875,
+     "mean_abs": 0.11887578666210175
+    },
+    "kv_min_cos": 0.9855508971594233,
+    "logits": {
+     "cos": 0.9945639033192853,
+     "max_abs": 4.78515625,
+     "mean_abs": 0.2817433178424835
+    },
+    "prob_max_abs": 0.2710930109024048,
+    "top1_prob_max_abs": 0.2710930109024048,
+    "v_last_commit": {
+     "cos": 0.9802290552203117,
+     "max_abs": 11.515625,
+     "mean_abs": 0.5799099206924438
+    }
+   },
+   "fused_final": {
+    "argmax_agree": 0.8046875,
+    "fp8_mismatches": 0,
+    "k_last_commit": {
+     "cos": 0.9954978719448278,
+     "max_abs": 4.296875,
+     "mean_abs": 0.11887578666210175
+    },
+    "kv_min_cos": 0.9856057330387518,
+    "logits": {
+     "cos": 0.9946492215702935,
+     "max_abs": 4.828125,
+     "mean_abs": 0.2769975960254669
+    },
+    "prob_max_abs": 0.22749897837638855,
+    "top1_prob_max_abs": 0.22749897837638855,
+    "v_last_commit": {
+     "cos": 0.9802290552203117,
+     "max_abs": 11.515625,
+     "mean_abs": 0.5799099206924438
+    }
+   },
+   "fused_gqa_all": {
+    "argmax_agree": 0.7890625,
+    "fp8_mismatches": 0,
+    "k_last_commit": {
+     "cos": 0.9954978719448278,
+     "max_abs": 4.296875,
+     "mean_abs": 0.11887578666210175
+    },
+    "kv_min_cos": 0.9855601918467415,
+    "logits": {
+     "cos": 0.9945721269928345,
+     "max_abs": 4.8203125,
+     "mean_abs": 0.27857914566993713
+    },
+    "prob_max_abs": 0.2539127469062805,
+    "top1_prob_max_abs": 0.2539127469062805,
+    "v_last_commit": {
+     "cos": 0.9802290552203117,
+     "max_abs": 11.515625,
+     "mean_abs": 0.5799099206924438
+    }
+   },
+   "fused_native": {
+    "argmax_agree": 0.8046875,
+    "k_last_commit": {
+     "cos": 0.9954978719448278,
+     "max_abs": 4.296875,
+     "mean_abs": 0.11887578666210175
+    },
+    "kv_min_cos": 0.9856057330387518,
+    "logits": {
+     "cos": 0.9946492215702935,
+     "max_abs": 4.828125,
+     "mean_abs": 0.2769975960254669
+    },
+    "prob_max_abs": 0.22749897837638855,
+    "top1_prob_max_abs": 0.22749897837638855,
+    "v_last_commit": {
+     "cos": 0.9802290552203117,
+     "max_abs": 11.515625,
+     "mean_abs": 0.5799099206924438
+    }
+   },
+   "fused_native_vs_two_calls": {
+    "kv_max_abs": 0.0,
+    "kv_min_cos": 0.9999999999999996,
+    "logits": {
+     "cos": 1.0000000000000002,
+     "max_abs": 0.0,
+     "mean_abs": 0.0
+    },
+    "prob_max_abs": 0.0
+   },
+   "fused_two_calls": {
+    "argmax_agree": 0.8046875,
+    "k_last_commit": {
+     "cos": 0.9954978719448278,
+     "max_abs": 4.296875,
+     "mean_abs": 0.11887578666210175
+    },
+    "kv_min_cos": 0.9856057330387518,
+    "logits": {
+     "cos": 0.9946492215702935,
+     "max_abs": 4.828125,
+     "mean_abs": 0.2769975960254669
+    },
+    "prob_max_abs": 0.22749897837638855,
+    "top1_prob_max_abs": 0.22749897837638855,
+    "v_last_commit": {
+     "cos": 0.9802290552203117,
+     "max_abs": 11.515625,
+     "mean_abs": 0.5799099206924438
+    }
+   },
+   "fused_varlen_all": {
+    "argmax_agree": 0.78125,
+    "fp8_mismatches": 0,
+    "k_last_commit": {
+     "cos": 0.9954978719448278,
+     "max_abs": 4.296875,
+     "mean_abs": 0.11887578666210175
+    },
+    "kv_min_cos": 0.9855508971594233,
+    "logits": {
+     "cos": 0.9945613691405342,
+     "max_abs": 4.77734375,
+     "mean_abs": 0.2818247079849243
+    },
+    "prob_max_abs": 0.2718052268028259,
+    "top1_prob_max_abs": 0.2718052268028259,
+    "v_last_commit": {
+     "cos": 0.9802290552203117,
+     "max_abs": 11.515625,
+     "mean_abs": 0.5799099206924438
+    }
+   },
+   "separate_native": {
+    "argmax_agree": 1.0,
+    "k_last_commit": {
+     "cos": 0.9999999999999999,
+     "max_abs": 0.0,
+     "mean_abs": 0.0
+    },
+    "kv_min_cos": 0.9999999999999997,
+    "logits": {
+     "cos": 1.0,
+     "max_abs": 0.0,
+     "mean_abs": 0.0
+    },
+    "prob_max_abs": 0.0,
+    "top1_prob_max_abs": 0.0,
+    "v_last_commit": {
+     "cos": 1.0,
+     "max_abs": 0.0,
+     "mean_abs": 0.0
+    }
+   }
+  }
+ },
+ "stage": "stage1_parity",
+ "utc": "2026-12-22T11:00:49.580410+00:00"
+}

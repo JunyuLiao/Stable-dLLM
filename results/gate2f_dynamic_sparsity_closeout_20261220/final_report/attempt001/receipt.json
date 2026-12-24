@@ -1,0 +1,153 @@
+{
+ "addenda": [
+  "addendum_001.json",
+  "addendum_002.json",
+  "addendum_003.json"
+ ],
+ "branch": "multi-models",
+ "decision": "D-085",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/README.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "e2e_rows": 110,
+ "gate": "2F",
+ "gate2e_join": {
+  "dg_gw45k": {
+   "arms_left_out": [
+    "allkept_fa4",
+    "fix@85",
+    "fix@90",
+    "fix@97"
+   ],
+   "common": 15,
+   "gate2d_tiers_joined": false,
+   "identical": 0
+  },
+  "dg_lbv2": {
+   "arms_left_out": [
+    "allkept_fa4",
+    "fix@85",
+    "fix@90",
+    "fix@97"
+   ],
+   "common": 24,
+   "gate2d_tiers_joined": false,
+   "identical": 1
+  },
+  "llada_lbv2": {
+   "arms_left_out": [],
+   "common": 24,
+   "gate2d_tiers_joined": true,
+   "identical": 24
+  },
+  "llada_ruler32k": {
+   "arms_left_out": [],
+   "common": 26,
+   "gate2d_tiers_joined": true,
+   "identical": 26
+  },
+  "rerun_determinism": {
+   "sdar_ruler16k|auto:r2:uni:call1": {
+    "common": 24,
+    "identical": 24
+   },
+   "sdar_ruler16k|hmmx@95:c2:prof": {
+    "common": 25,
+    "identical": 25
+   },
+   "sdar_ruler16k|hmmx@97:c2:prof": {
+    "common": 25,
+    "identical": 25
+   },
+   "sdar_ruler8k|auto:r2:uni:call1": {
+    "common": 26,
+    "identical": 26
+   },
+   "sdar_ruler8k|hmmx@95:c2:prof": {
+    "common": 26,
+    "identical": 26
+   },
+   "sdar_ruler8k|hmmx@97:c2:prof": {
+    "common": 26,
+    "identical": 26
+   }
+  },
+  "sdar_ruler32k": {
+   "arms_left_out": [],
+   "common": 26,
+   "gate2d_tiers_joined": true,
+   "identical": 26
+  }
+ },
+ "git_commit": "389590f13d8b309fa2598ed01cba55a75770c540",
+ "gpu": {
+  "clock_resets": true,
+  "lease_hours": 5.1406,
+  "verified": true
+ },
+ "privacy_findings": 0,
+ "protocol": "results/gate2f_dynamic_sparsity_closeout_20261220/protocol/gate2f_protocol.json",
+ "read_only": {
+  "changed": {},
+  "paths_checked": 19,
+  "unchanged": true
+ },
+ "runs": [
+  "results/gate2f_dynamic_sparsity_closeout_20261220/smoke/attempt001/dg_lbv1",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/smoke/attempt001/llada_ruler8k",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/smoke/attempt001/sdar_ruler8k",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws12_llada/attempt001/llada_ruler8k",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws12_llada/attempt002/llada_lbv1",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws12_llada/attempt002/llada_ruler16k",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws12_llada/attempt002/llada_ruler32k",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws12_llada/attempt002/llada_ruler8k",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws12_sdar/attempt001/sdar_lbv1",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws12_sdar/attempt001/sdar_ruler16k",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws12_sdar/attempt001/sdar_ruler32k",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws12_sdar/attempt001/sdar_ruler8k",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws12_sdar/attempt002/sdar_ruler32k",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws1b/attempt001/llada_lbv1",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws1b/attempt001/llada_ruler16k",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws1b/attempt001/llada_ruler32k",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws1b/attempt001/llada_ruler8k",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws1b/attempt001/sdar_lbv1",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws1b/attempt001/sdar_ruler16k",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws1b/attempt001/sdar_ruler32k",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws1b/attempt001/sdar_ruler8k",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws3_acc/attempt001/llada_lbv2",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws3_acc/attempt001/llada_ruler16k",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws3_acc/attempt001/llada_ruler32k",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws3_acc/attempt001/llada_ruler8k",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws3_acc/attempt001/sdar_lbv1",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws3_acc/attempt001/sdar_ruler16k",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws3_acc/attempt001/sdar_ruler32k",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws3_acc/attempt001/sdar_ruler8k",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws3_acc/attempt002/llada_lbv1",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws3_acc/attempt002/llada_lbv2",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws3_acc/attempt002/llada_ruler16k",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws3_acc/attempt002/llada_ruler32k",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws3_acc/attempt002/llada_ruler8k",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws3_acc/attempt002/sdar_lbv1",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws3_acc/attempt002/sdar_ruler16k",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws3_acc/attempt002/sdar_ruler32k",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws3_acc/attempt002/sdar_ruler8k",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws_dg/attempt001/dg_lbv1",
+  "results/gate2f_dynamic_sparsity_closeout_20261220/ws_dg/attempt002/dg_lbv2"
+ ],
+ "sealed_untouched": "sealed_guard on every cohort / output path; only Gate 2E's exposed dev cohorts were loaded; sealed_cohort_inventory.json never opened",
+ "steps": {
+  "dg": 52,
+  "llada": 227,
+  "sdar": 2651
+ },
+ "utc": "2026-12-20T14:32:59.100642+00:00"
+}

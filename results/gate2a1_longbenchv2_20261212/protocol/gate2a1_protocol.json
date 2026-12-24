@@ -1,0 +1,1975 @@
+{
+  "arms": {
+    "llada": {
+      "llada_long108": [
+        "native_dense",
+        "allkept_fa4",
+        "em:1",
+        "em:2",
+        "geo:2:disc=fast@90",
+        "geo:2:disc=fast@95",
+        "sota:allkept_exact",
+        "sota:sparse_d@nom95",
+        "sota:blasst@cal95",
+        "sota:flashblock_sparsed@nom95",
+        "sota:mage@nom95",
+        "sota:step_dllm@nom95",
+        "sota:risa@nom95",
+        "sota:sparse_d@match",
+        "sota:flashblock_sparsed@match",
+        "sota:mage@match",
+        "sota:step_dllm@match",
+        "sota:risa@match"
+      ],
+      "llada_seen395": [
+        "native_dense",
+        "allkept_fa4",
+        "em:1",
+        "em:2",
+        "geo:2:disc=fast@90",
+        "geo:2:disc=fast@95",
+        "sota:sparse_d@match",
+        "sota:flashblock_sparsed@match",
+        "sota:mage@match",
+        "sota:step_dllm@match",
+        "sota:risa@match",
+        "sota:blasst@cal95",
+        "sota:allkept_exact"
+      ]
+    },
+    "sdar": {
+      "sdar_gt32k": [
+        "native_dense",
+        "allkept_fa4",
+        "em:1",
+        "em:2",
+        "geo:2:disc=fast@90",
+        "geo:2:disc=fast@95"
+      ],
+      "sdar_le32k": [
+        "native_dense",
+        "allkept_fa4",
+        "em:1",
+        "em:2",
+        "geo:2:disc=fast@90",
+        "geo:2:disc=fast@95",
+        "sota:allkept_exact",
+        "sota:sparse_d@nom95",
+        "sota:blasst@cal95",
+        "sota:flashblock_sparsed@nom95",
+        "sota:mage@nom95",
+        "sota:step_dllm@nom95",
+        "sota:risa@nom95",
+        "sota:sparse_d@match",
+        "sota:flashblock_sparsed@match",
+        "sota:mage@match",
+        "sota:step_dllm@match",
+        "sota:risa@match"
+      ]
+    }
+  },
+  "branch": "multi-models",
+  "cohorts": {
+    "labels": "cohorts rendered label-free (no gold read) after the Stage 0C calibration; gold attached only at scoring time after this freeze",
+    "llada_long108": {
+      "difficulty": {
+        "easy": 45,
+        "hard": 63
+      },
+      "domains": {
+        "Code Repository Understanding": 29,
+        "Long In-context Learning": 26,
+        "Long Structured Data Understanding": 6,
+        "Multi-Document QA": 23,
+        "Single-Document QA": 24
+      },
+      "id_commitment": "72dbad99571a9b12db7968d837d8f5b1b9e8ea089bfd6f2e210262f79a6e4750",
+      "lengths": {
+        "long": 108
+      },
+      "n": 108,
+      "order_seed": 2026121202,
+      "original_prompt_tokens_max": 4812221,
+      "overlap_vs_20261104": {
+        "exposed_commitment": "c7fc1e5b5e71cdddbba503d4e4e7aa3c4817c13484fa725aa5fc10da9eaa2146",
+        "exposed_n": 395,
+        "exposed_source": "results/multimodel_longbench_v2_20261104/attempt002/data/llada22_manifest.json",
+        "overlap": 0,
+        "unseen_commitment": "72dbad99571a9b12db7968d837d8f5b1b9e8ea089bfd6f2e210262f79a6e4750",
+        "unseen_n": 108
+      },
+      "private_sha256": "39e14f75121801e6fa4c34f157841c4b9442104c1c6d3854ac91a7a00b5c5b6d",
+      "prompt_tokens": {
+        "max": 130905,
+        "mean": 130903.69444444444,
+        "min": 130875
+      },
+      "tokenizer_sha256": "d4bf00cd6e1a32509f5b7c6a0d81d330b861a172adbcbd8b882ad621ccbe56e1",
+      "truncated": 108
+    },
+    "llada_seen395": {
+      "difficulty": {
+        "easy": 147,
+        "hard": 248
+      },
+      "domains": {
+        "Code Repository Understanding": 21,
+        "Long In-context Learning": 55,
+        "Long Structured Data Understanding": 27,
+        "Long-dialogue History Understanding": 39,
+        "Multi-Document QA": 102,
+        "Single-Document QA": 151
+      },
+      "equals_20261104_manifest": true,
+      "id_commitment": "c7fc1e5b5e71cdddbba503d4e4e7aa3c4817c13484fa725aa5fc10da9eaa2146",
+      "inputs_identical_to_20261104": 296,
+      "lengths": {
+        "medium": 215,
+        "short": 180
+      },
+      "n": 395,
+      "order_seed": 2026121203,
+      "original_prompt_tokens_max": 809775,
+      "private_sha256": "6560156cbf97f216bfeed7741ba24e4ca406dcbcfa12af8a16cb6eef11f2468f",
+      "prompt_tokens": {
+        "max": 130905,
+        "mean": 76732.22531645569,
+        "min": 10352
+      },
+      "stretch_c1_slice": {
+        "item_keys": [
+          "6f943bcedc0114bf",
+          "4e89daf16645c5cf",
+          "61a520c2dfc8a6ef",
+          "147a973a9cfd8edb",
+          "47ebadabc6284227",
+          "0d4e42a2ba208a5d",
+          "a35ccd0f3cff48ba",
+          "bfd6578208cd5109",
+          "5a1e11c65904c803",
+          "be042ebd8da17bb4",
+          "9f245da6a2f514bc",
+          "45ea3946a98e7539",
+          "385d27c57f7cf0c0",
+          "b487c77136c4c745",
+          "495d118d1614f886",
+          "8f982d5a79b9c953",
+          "ddc8c7a6a915f917",
+          "7046b8bf16bbaa63",
+          "96fe2c1a197d606c",
+          "a3a46eb13ba7d9aa",
+          "89ce56ea4e7a341c",
+          "a82219ed74d823a2",
+          "ad5f8df3f8147830",
+          "65cbe7422f330a16",
+          "3b83403ae6002ca2",
+          "08028b803075df1c",
+          "0d607c9c82e2dfd6",
+          "5fc66fd417c22f3c",
+          "b2f0ba2262e0328e",
+          "28d2829f6f126c1b",
+          "673f7c899e96670c",
+          "01c1f85e1a43d229",
+          "48aea02accc19d68",
+          "8418a9d103bc1efe",
+          "554737e92645ffab",
+          "044f3f4eda27089d",
+          "927353463bfd1bec",
+          "321287fe2aac8ec7",
+          "59ef5d4031ebffbf",
+          "556637af6c615a3a",
+          "fb869470d75f3754",
+          "952fbf01262969c9",
+          "55644a12c6454a39",
+          "06aa564e452256b5",
+          "823700a76e0f21d4",
+          "309308f3b9390231",
+          "efe48e3c68b82f38",
+          "56c2824860914e00",
+          "1c889fa86cb0c92c",
+          "79f7cfed96b49596",
+          "75983d72567875b1",
+          "dacb21bd87cf1227",
+          "38c25db69ad98a2a",
+          "d768a9bf0094ec5c",
+          "b64f65c5e82531af",
+          "466019f409ae16da",
+          "5cd971f190e4697f",
+          "f2e55958f004489a",
+          "4822c755000916e9",
+          "19aa6c57f3e88230",
+          "ef62ab74f8d03b31",
+          "5087a67bcb4b68cc",
+          "48b8b61154b6e6f6",
+          "7599188d31643f8a",
+          "3e13ee8ea01333a3",
+          "b73339b07b7104a9",
+          "4362e571c5c547df",
+          "6b88a0faafdda12c",
+          "72f964a4be4615bb",
+          "468932e90893f1a7",
+          "f7c3882cddb1a495",
+          "5aa1037622bc8958",
+          "70532e7fabcee0aa",
+          "fe4fefb2ca14ecf7",
+          "f5a2501ce202eb7e",
+          "53e891c7d1311876",
+          "d52242ac5ee92703",
+          "663ae322f0a093ca",
+          "6ebfa884e46594cc",
+          "437e3efa515f4c8a",
+          "5dcf89cac988b31c",
+          "4ccb6ad792517804",
+          "8e9733293cf96d8a",
+          "585f7e2e10f6ad7a",
+          "6ac3ea24c232a85f",
+          "78d2c78f3db4ed92",
+          "15d3f1aa06f4b107",
+          "68fc033441e8e55c",
+          "d76a335b3bdf2738",
+          "2f2017aac642ba4d",
+          "50b68a0d6b348d38",
+          "ce01954711c78132",
+          "4fb1b998d7ea6b01",
+          "0496efb017becee3",
+          "2a05d3d934078d73",
+          "e63ce9bb4fd6c123",
+          "a1efae1cfb34a78d",
+          "0d08ccac22f5a27f",
+          "c85d34248f180610",
+          "419a1fb57192b8cc"
+        ],
+        "n": 100,
+        "rule": "first 50 short + first 50 medium in the pre-registered order"
+      },
+      "tokenizer_sha256": "d4bf00cd6e1a32509f5b7c6a0d81d330b861a172adbcbd8b882ad621ccbe56e1",
+      "truncated": 99
+    },
+    "manifest": "results/gate2a1_longbenchv2_20261212/cohorts/cohort_manifest.json",
+    "sdar_gt32k": {
+      "difficulty": {
+        "easy": 150,
+        "hard": 237
+      },
+      "domains": {
+        "Code Repository Understanding": 47,
+        "Long In-context Learning": 74,
+        "Long Structured Data Understanding": 32,
+        "Long-dialogue History Understanding": 27,
+        "Multi-Document QA": 93,
+        "Single-Document QA": 114
+      },
+      "id_commitment": "92ce1ca2134d9d10fca8902db8a4df51dd07c8551ccc71695c0712b2a7b458b9",
+      "lengths": {
+        "long": 108,
+        "medium": 215,
+        "short": 64
+      },
+      "n": 387,
+      "order_seed": 2026121204,
+      "original_prompt_tokens_max": 4163923,
+      "private_sha256": "8f39e921d54b6572f30a5d10f8c9a01844af3d3679551b68f3b77db52e71aed2",
+      "prompt_tokens": {
+        "max": 32601,
+        "mean": 32599.909560723514,
+        "min": 32576
+      },
+      "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "truncated": 387
+    },
+    "sdar_le32k": {
+      "difficulty": {
+        "easy": 42,
+        "hard": 74
+      },
+      "domains": {
+        "Code Repository Understanding": 3,
+        "Long In-context Learning": 7,
+        "Long Structured Data Understanding": 1,
+        "Long-dialogue History Understanding": 12,
+        "Multi-Document QA": 32,
+        "Single-Document QA": 61
+      },
+      "id_commitment": "4da881090acd001c53f72978a6732d2b13fa7ae874b5d00f76c0313ace98cb35",
+      "lengths": {
+        "short": 116
+      },
+      "n": 116,
+      "order_seed": 2026121201,
+      "original_prompt_tokens_max": 31848,
+      "private_sha256": "9b4cded6935260bbb059ce4c1d15f1884310e6c54a6dfa52a2ce5542a58dc2e4",
+      "prompt_tokens": {
+        "max": 31848,
+        "mean": 21453.922413793105,
+        "min": 10150
+      },
+      "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "truncated": 0
+    },
+    "sdar_prior_exposure": "0/503 (sealed_cohort_inventory.json: 'sdar: 0/503 runs found')"
+  },
+  "criteria": "handoff section 4 (C1-C5), evaluated mechanically by experiments/gate2a1_report.py report",
+  "criteria_operationalization": {
+    "C1": "protocol frozen_utc earlier than every LongBench binding started_utc; unseen_108 overlap 0 and SDAR 0/503 prior exposure; unit tests rc 0; every SDAR binding / final record carries the active RMSNorm pin; gputest Gate 3 parity (lse 0.0, 0 keep mismatches, tokens equal) for both models; Stage 3 timed compile / capture deltas all 0; git diff of the read-only paths empty; privacy scan 0 findings; clock_reset.json default range; gpu_release_verification.json Default / 0 MiB / 0 apps / 0 ECC at lease hours < 10.5; no sealed-reserve path opened",
+    "C2": "complete = every pre-registered sdar_le32k arm has all planned items; PASS iff complete AND max(delta(geo@90 vs allkept_fa4), delta(geo@95 vs allkept_fa4)) >= -3.0 pp (point) AND geo@95 eligible-weighted physical skip >= 0.90 AND for every X in {em:2} + matched SOTAs: geo@95 is within noise (paired two-sided 95% CI upper bound of geo@95 - X >= 0) or Pareto-dominates X (accuracy and physical skip both >= X's)",
+    "C3": "complete = every pre-registered llada_long108 arm has all 108 items AND every in-house arm has all 395 seen items; PASS iff complete AND on full_503 geo@90 or geo@95 vs allkept_fa4 has two-sided 95% CI lower bound > -2.0 pp (conservative reading of 'CI_lo'; the one-sided 95% LB is reported alongside) or point >= -1.5 pp with unseen_108 point >= -3.0 pp, AND geo@95 full_503 physical skip >= 0.90, AND every matched SOTA on unseen_108 is Pareto-dominated by geo@90 or geo@95 (accuracy and physical skip both >=)",
+    "C4": "PASS iff Stage 3 timed spans have 0 compiles / captures, LLaDA pinned-MoE |residual drift| <= 0.5 %, SDAR RMSNorm pin active, AND primal@95 speedup_vs_dense > 1.0 with ratio_vs_em2b CI upper bound < 1.0 on SDAR 4x32K and 8x32K and LLaDA 4x128K (real LongBench-v2 maps, measured N/C and f), AND live B = 1 geo@95 median S/N over the 14 timed items below allkept_fa4's on both models (native_dense reported)",
+    "C5": "every file listed in handoff C5 present in final_report/attempt001/"
+  },
+  "cross_process_determinism": {
+    "llada": {
+      "calibration_sha": "953ab0f76d02eebd08b35697ad89684ccd8797d1ec5a59b88a16f549aef9e228",
+      "gputest_sha": "953ab0f76d02eebd08b35697ad89684ccd8797d1ec5a59b88a16f549aef9e228",
+      "identical": true
+    },
+    "sdar": {
+      "calibration_sha": "b7c240c2dddbabe422b23c5c93c4a55b1c550de347e890ebf5577056d833d468",
+      "gputest_sha": "b7c240c2dddbabe422b23c5c93c4a55b1c550de347e890ebf5577056d833d468",
+      "identical": true
+    }
+  },
+  "decision": "D-060",
+  "dirty_tracked": true,
+  "dirty_tracked_files": [
+    "ANDOFF.md",
+    "README.md",
+    "docs/DECISIONS.md",
+    "docs/RESULTS_LEDGER.md",
+    "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+    "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+    "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+  ],
+  "execution": {
+    "available_hours_for_stages_1_2": 7.6662038430555555,
+    "branch": "multi-models",
+    "dirty_tracked": true,
+    "dirty_tracked_files": [
+      "ANDOFF.md",
+      "README.md",
+      "docs/DECISIONS.md",
+      "docs/RESULTS_LEDGER.md",
+      "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+      "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+      "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+    ],
+    "estimates": {
+      "llada_long108": {
+        "N_per_item": 27.32515337423313,
+        "inhouse_h": 1.8139374789927727,
+        "items": 108,
+        "prefill_h": 0.7337157184910094,
+        "sota_h": 2.0350046956610552,
+        "total_h": 4.582657893144838
+      },
+      "llada_seen395": {
+        "N_per_item": 16.36637931034483,
+        "inhouse_h": 2.79120131911482,
+        "items": 395,
+        "prefill_h": 1.6922079658948228,
+        "sota_h": 0.0,
+        "total_h": 4.4834092850096425
+      },
+      "sdar_le32k": {
+        "N_per_item": 25.0,
+        "inhouse_h": 0.5690659052811506,
+        "items": 116,
+        "prefill_h": 0.16368254093013496,
+        "sota_h": 2.139953088899925,
+        "total_h": 2.8727015351112106
+      }
+    },
+    "fits": {
+      "llada": {
+        "inhouse": {
+          "a": 0.10361008175407407,
+          "b": 2.0258157532733943e-06,
+          "length_spread": 1.2946505230327137,
+          "n": 18
+        },
+        "prefill": {
+          "a": 2.625511973647015,
+          "b": 0.00016677664244216787,
+          "length_spread": 1.2946505230327137,
+          "n": 3
+        },
+        "sota": {
+          "a": 0.20687133001094676,
+          "b": 0.0,
+          "length_spread": 0.0,
+          "n": 8
+        }
+      },
+      "sdar": {
+        "inhouse": {
+          "a": 0.11773777350644492,
+          "b": 0.0,
+          "length_spread": 0.0010191318849307454,
+          "n": 12
+        },
+        "prefill": {
+          "a": 5.079802994383499,
+          "b": 0.0,
+          "length_spread": 0.0010191318849307454,
+          "n": 2
+        },
+        "sota": {
+          "a": 0.22137445747240628,
+          "b": 0.0,
+          "length_spread": 0.0010191318849307454,
+          "n": 6
+        }
+      }
+    },
+    "gate": "2A-1",
+    "git_commit": "7b3dda6634320c5be7620aa9bb0cccd35d826ebf",
+    "handoff_priority": "handoff Stage 2 'Strict Priority Order (Unseen Reserve FIRST!)': the primary unseen family (Stage 1 + 2A, every arm) is completed before the previously examined 395; 2B then runs in its seeded order (a cutoff leaves an unbiased random subset, reported as partial)",
+    "historical_N": {
+      "ge100k": 27.32515337423313,
+      "lt100k": 16.36637931034483
+    },
+    "lease_hours": 0.48379615694444444,
+    "note": "estimates from label-free exposed-dev probes (RULER 32K / 64K / 128K at output cap 128, first-call FA4 specialization included, hence conservative) and historical calls per item; cohort token counts are label-free",
+    "order": [
+      "stage1 sdar_le32k: every pre-registered arm, all 116 items (item-major, shared prefill, seeded order)",
+      "stage2A llada_long108: every pre-registered arm, all 108 items (item-major, shared prefill, seeded order)",
+      "stage2B llada_seen395: the 6 in-house arms, seeded order, until the Stage 3/4 reserve",
+      "stage2C (handoff stretch): only if 2B completes with < 7.5 h elapsed (C1 slice, then SDAR > 32K)",
+      "stage3 clean locked-clock timing (live B = 1 + Gate 3 E2E with real maps)",
+      "stage4 closeout"
+    ],
+    "projected": {
+      "stage1_end_h": 3.456497692055655,
+      "stage2a_end_h": 8.039155585200493,
+      "stage2b_fraction_feasible": 0.047027697316073404
+    },
+    "safety_net": {
+      "cutoff_hours": 9.5,
+      "reserve_hours": 1.25,
+      "rule": "BudgetRule (monotone): in-house arms always run; sota arms of item i run only while now + c_sota + remaining in-house items x c_in + later_h + reserve_h <= 9.5 h. Stage 1 protects the Stage 2A in-house work, Stage 2A only the Stage 3/4 reserve; it is a safety net that stays inactive when the estimates hold",
+      "stage1": {
+        "budget_rule": true,
+        "later_hours": 2.548
+      },
+      "stage2a": {
+        "budget_rule": true,
+        "later_hours": 0.0
+      },
+      "stage2b": {
+        "stop_hours": 8.25
+      }
+    },
+    "sota_arms": {
+      "llada": [
+        "sota:allkept_exact",
+        "sota:sparse_d@nom95",
+        "sota:blasst@cal95",
+        "sota:flashblock_sparsed@nom95",
+        "sota:mage@nom95",
+        "sota:step_dllm@nom95",
+        "sota:risa@nom95",
+        "sota:sparse_d@match",
+        "sota:flashblock_sparsed@match",
+        "sota:mage@match",
+        "sota:step_dllm@match",
+        "sota:risa@match"
+      ],
+      "sdar": [
+        "sota:allkept_exact",
+        "sota:sparse_d@nom95",
+        "sota:blasst@cal95",
+        "sota:flashblock_sparsed@nom95",
+        "sota:mage@nom95",
+        "sota:step_dllm@nom95",
+        "sota:risa@nom95",
+        "sota:sparse_d@match",
+        "sota:flashblock_sparsed@match",
+        "sota:mage@match",
+        "sota:step_dllm@match",
+        "sota:risa@match"
+      ]
+    },
+    "stage": "0C_execution_plan",
+    "utc": "2026-12-12T20:16:22.902114+00:00"
+  },
+  "frozen_utc": "2026-12-12T20:17:44.970935+00:00",
+  "gate": "2A-1",
+  "git_commit": "6e555f7540131be2974aa10ab8c498b5feb5f296",
+  "handoff": "Global_Supervisor/GATE2A_1_LONGBENCHV2_HANDOFF.md",
+  "lease_hours_at_freeze": 0.5065931094444445,
+  "method": {
+    "adoption": {
+      "fast_lse": "results/gate3_final_e2e_serving_20261212/final_report/attempt001/gate3_fast_lse_adoption.json",
+      "selector": "results/gate3_final_e2e_serving_20261212/stage1_kernels/attempt001/selector_adoption.json"
+    },
+    "budgets": {
+      "@90": 0.9,
+      "@95": 0.95
+    },
+    "description": "Frozen Primal R1-Geo(B) + fast_lse discovery + FoldLists / FoldedSparse (Gate 3 serving kernels gate3_kernels.fast_lse + select_principled_fast, bitwise identical to the frozen gate1_13 kernels; r = 4 refresh cadence inherited from Yuhan's V31 cross-step reuse)",
+    "name": "geo:2:disc=fast"
+  },
+  "models": {
+    "llada": {
+      "harness": "Gate 1.8 harness (scripts/ruler/llada4k worker, static K/V pool); live sparse consumer = inherited block-sparse FA4 llada_fa4 + exact BOS-0 merge (Gates 1.13-1.18)",
+      "max_prompt": 130912,
+      "sampler": "publisher generate: block 32, steps 32, threshold 0.5, editing_threshold 0, max_post_steps 16, temperature 0, eos_early_stop",
+      "weights": "results/multi_model_value_20261030/attempt001/private/models/llada22 (read-only)",
+      "window": 131072
+    },
+    "sdar": {
+      "harness": "gate1_14_sdar_runtime.Engine (static K/V, FA4 + exact FP32 block-causal prefill)",
+      "max_prompt": 32608,
+      "rmsnorm_pin": {
+        "active": true,
+        "configs": {
+          "(128, False, False, True, False, False, False, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32')": 1,
+          "(4096, False, False, True, False, False, False, False, 'torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32')": 8
+        },
+        "description": "Stage 0B fix: the publisher's flash_attn Triton RMSNorm (_layer_norm_fwd_1pass_kernel; input / post-attention / q / k norms) is @triton.autotune'd over num_warps {1,2,4,8,16,32} by per-process timing, so different processes pick different reduction trees (the observed cross-session prefill-K divergence). Gate 1.16 prunes the autotuner to the legacy flash-attn heuristic num_warps = min(max(next_pow2(N) // 256, 1), 8) (N = 4096 -> 8, N = 128 -> 1): one config per key, deterministic across processes. Every Gate 1.16 SDAR arm (Primal, Dual, EM, all-kept, dense) runs under it.",
+        "kernel": "flash_attn.ops.triton.layer_norm._layer_norm_fwd_1pass_kernel",
+        "n128": 1,
+        "n4096": 8,
+        "rule": "num_warps = min(max(next_pow2(N) // 256, 1), 8)"
+      },
+      "sampler": "publisher block_diffusion_generate: block 32, 32 steps, low_confidence_dynamic 0.9, greedy, stop ids [151645, 151643]",
+      "weights": "results/gate1_14_model3_sdar_onboard_20261209/private/models/sdar_8b_chat_b32 (read-only)",
+      "window": 32768
+    }
+  },
+  "official": {
+    "data_sha256": "15d61c22d92c96900b3c4948b6aeea218d3214b676a65df48e7b8555604c7fe2",
+    "decoding": "greedy native sampler of each model (official pred.py uses an API at temperature 0.1; the native dLLM samplers are run at their fixed greedy settings)",
+    "max_new_tokens": 128,
+    "reference_pin": "2e00731f8d0bff23dc4325161044d0ed8af94c1e",
+    "scorer": "pred.py extract_answer (regex 'The correct answer is (X)', '*' stripped) exact match; result.py Overall / Easy / Hard / Short / Medium / Long, compensated = False",
+    "template": "reference/LongBench/prompts/0shot.txt",
+    "template_sha256": "68a162252bc9ff71d5d7abca3d69bb31aac3c35f832d657a2866f2018b8a6950",
+    "truncation": "official pred.py middle truncation (first / last halves of the raw prompt tokens) sized so the chat-templated prompt <= window - 128 - 32"
+  },
+  "read_only": {
+    "paths": {
+      "Global_Supervisor": {
+        "diff": "",
+        "status": ""
+      },
+      "experiments/gate1_11_kernels.py": {
+        "diff": "",
+        "status": ""
+      },
+      "experiments/gate1_13_kernels.py": {
+        "diff": "",
+        "status": ""
+      },
+      "experiments/gate1_15_sota.py": {
+        "diff": "",
+        "status": ""
+      },
+      "experiments/gate3_dg_consumer.py": {
+        "diff": "",
+        "status": ""
+      },
+      "experiments/gate3_kernels.py": {
+        "diff": "",
+        "status": ""
+      },
+      "results/gate1_15_protocol_sota_audit_20261209/final_report/attempt001/sealed_cohort_inventory.json": {
+        "diff": "",
+        "status": ""
+      }
+    },
+    "unchanged": true
+  },
+  "sealed": {
+    "guard": "gate2a1_common.sealed_guard on every entry point",
+    "untouched": [
+      "RULER 32K/128K/4K seed 20261215",
+      "DG GW-45K parents n=31",
+      "DG GW-90K BFS n=26"
+    ]
+  },
+  "sota_calibration": {
+    "llada": {
+      "blasst": {
+        "c": 6589.918124402411,
+        "fit": {
+          "alpha": 0.04689190385842872,
+          "beta": 12.477059418160529,
+          "c": 6589.918124402411,
+          "grid": [
+            {
+              "c": 0.001,
+              "skip": 0.01569507615168901
+            },
+            {
+              "c": 0.001333521432163324,
+              "skip": 0.017694460546785973
+            },
+            {
+              "c": 0.0017782794100389228,
+              "skip": 0.019938507634987168
+            },
+            {
+              "c": 0.0023713737056616554,
+              "skip": 0.022426350367133387
+            },
+            {
+              "c": 0.0031622776601683794,
+              "skip": 0.02516830043501095
+            },
+            {
+              "c": 0.004216965034285823,
+              "skip": 0.02820795802491156
+            },
+            {
+              "c": 0.005623413251903491,
+              "skip": 0.03160276514363289
+            },
+            {
+              "c": 0.007498942093324558,
+              "skip": 0.03531240400527166
+            },
+            {
+              "c": 0.01,
+              "skip": 0.039384562313584434
+            },
+            {
+              "c": 0.01333521432163324,
+              "skip": 0.04384314585253228
+            },
+            {
+              "c": 0.01778279410038923,
+              "skip": 0.048726211886996246
+            },
+            {
+              "c": 0.023713737056616554,
+              "skip": 0.054080302377201066
+            },
+            {
+              "c": 0.03162277660168379,
+              "skip": 0.0599098764331084
+            },
+            {
+              "c": 0.042169650342858224,
+              "skip": 0.0662635817057582
+            },
+            {
+              "c": 0.05623413251903491,
+              "skip": 0.07316628392639496
+            },
+            {
+              "c": 0.07498942093324558,
+              "skip": 0.0806981232101628
+            },
+            {
+              "c": 0.1,
+              "skip": 0.08890638470228009
+            },
+            {
+              "c": 0.1333521432163324,
+              "skip": 0.09790960640922738
+            },
+            {
+              "c": 0.1778279410038923,
+              "skip": 0.10775309164957342
+            },
+            {
+              "c": 0.23713737056616552,
+              "skip": 0.11862381338129353
+            },
+            {
+              "c": 0.31622776601683794,
+              "skip": 0.13065136448764827
+            },
+            {
+              "c": 0.4216965034285822,
+              "skip": 0.14396053811548104
+            },
+            {
+              "c": 0.5623413251903491,
+              "skip": 0.158667209191712
+            },
+            {
+              "c": 0.7498942093324559,
+              "skip": 0.1749036027131207
+            },
+            {
+              "c": 1.0,
+              "skip": 0.19271988366677567
+            },
+            {
+              "c": 1.333521432163324,
+              "skip": 0.2122512497894309
+            },
+            {
+              "c": 1.7782794100389228,
+              "skip": 0.2336075066638921
+            },
+            {
+              "c": 2.371373705661655,
+              "skip": 0.2567618067322651
+            },
+            {
+              "c": 3.1622776601683795,
+              "skip": 0.28165011222093406
+            },
+            {
+              "c": 4.216965034285822,
+              "skip": 0.3081987858834488
+            },
+            {
+              "c": 5.623413251903491,
+              "skip": 0.3362993536767839
+            },
+            {
+              "c": 7.498942093324558,
+              "skip": 0.36576574065816464
+            },
+            {
+              "c": 10.0,
+              "skip": 0.39634383949185964
+            },
+            {
+              "c": 13.33521432163324,
+              "skip": 0.4277184778084961
+            },
+            {
+              "c": 17.78279410038923,
+              "skip": 0.4595474189185172
+            },
+            {
+              "c": 23.71373705661655,
+              "skip": 0.49156116536361566
+            },
+            {
+              "c": 31.622776601683793,
+              "skip": 0.5234258103193714
+            },
+            {
+              "c": 42.169650342858226,
+              "skip": 0.5547720837420851
+            },
+            {
+              "c": 56.23413251903491,
+              "skip": 0.585363559905665
+            },
+            {
+              "c": 74.98942093324558,
+              "skip": 0.6150885442987802
+            },
+            {
+              "c": 100.0,
+              "skip": 0.6437424752519397
+            },
+            {
+              "c": 133.3521432163324,
+              "skip": 0.6711611398475975
+            },
+            {
+              "c": 177.82794100389228,
+              "skip": 0.6972465924968043
+            },
+            {
+              "c": 237.13737056616552,
+              "skip": 0.721929995689527
+            },
+            {
+              "c": 316.22776601683796,
+              "skip": 0.7450914489134636
+            },
+            {
+              "c": 421.6965034285823,
+              "skip": 0.7668070666983758
+            },
+            {
+              "c": 562.341325190349,
+              "skip": 0.7869683750012386
+            },
+            {
+              "c": 749.8942093324558,
+              "skip": 0.8056134930190156
+            },
+            {
+              "c": 1000.0,
+              "skip": 0.8228951452678934
+            },
+            {
+              "c": 1333.521432163324,
+              "skip": 0.8389782259183289
+            },
+            {
+              "c": 1778.2794100389228,
+              "skip": 0.8540399845912978
+            },
+            {
+              "c": 2371.373705661655,
+              "skip": 0.8683403502383147
+            },
+            {
+              "c": 3162.2776601683795,
+              "skip": 0.8820927717827521
+            },
+            {
+              "c": 4216.965034285822,
+              "skip": 0.895491437270232
+            },
+            {
+              "c": 5623.413251903491,
+              "skip": 0.9087429521289773
+            },
+            {
+              "c": 7498.942093324558,
+              "skip": 0.9217537060158348
+            },
+            {
+              "c": 10000.0,
+              "skip": 0.9345067605061586
+            }
+          ],
+          "points_in_bounds": 46,
+          "target": 0.95
+        },
+        "rule": "reused frozen Gate 1.15 Algorithm-2 calibration (exposed RULER-32K dev26 dense trajectory, label-free); handoff Stage 0C item 1",
+        "source": "results/gate1_15_protocol_sota_audit_20261209/stage2_exposed_sanity/attempt001/llada_ruler32k_95/blasst_calibration_llada_ruler32k.json"
+      },
+      "dev_input_sha256": "635d3b72abed41bf0e7e15a628be4a1e1cff731cf0bdf6d9d2990cc91d61a14c",
+      "dev_items": 8,
+      "geo95_reference_physical_skip_dev": 0.9486819663636953,
+      "matched": {
+        "flashblock_sparsed": {
+          "dense_layer_call_fraction_dev": 0.1574074074074074,
+          "flag": "capped_by_dense_calls",
+          "grid": {
+            "0.95": {
+              "dense_layer_call_fraction": 0.1452991452991453,
+              "n": 8,
+              "physical_skip": 0.8116830190282025,
+              "pv_skip": 0.8116830190282025
+            },
+            "max_sparse_1tile": {
+              "dense_layer_call_fraction": 0.1574074074074074,
+              "n": 8,
+              "physical_skip": 0.8390055870810841,
+              "pv_skip": 0.8390055870810841
+            }
+          },
+          "knob": "max_sparse_1tile",
+          "physical_skip_dev": 0.8390055870810841,
+          "rule": "sparsest setting stays below the geo@95 reference skip; flag capped_by_dense_calls when dense first / anchor calls exist (dense-call fraction > 0), else capped_by_method_minimum_reads (protected / grace pages bound the reads)",
+          "target": 0.9486819663636953
+        },
+        "mage": {
+          "dense_layer_call_fraction_dev": 0.11180124223602485,
+          "flag": "capped_by_dense_calls",
+          "grid": {
+            "0.95": {
+              "dense_layer_call_fraction": 0.17346938775510204,
+              "n": 8,
+              "physical_skip": 0.3465220567347105,
+              "pv_skip": 0.3465220567347105
+            },
+            "max_sparse_1tile": {
+              "dense_layer_call_fraction": 0.11180124223602485,
+              "n": 8,
+              "physical_skip": 0.8647639438535741,
+              "pv_skip": 0.8647639438535741
+            }
+          },
+          "knob": "max_sparse_1tile",
+          "physical_skip_dev": 0.8647639438535741,
+          "rule": "sparsest setting stays below the geo@95 reference skip; flag capped_by_dense_calls when dense first / anchor calls exist (dense-call fraction > 0), else capped_by_method_minimum_reads (protected / grace pages bound the reads)",
+          "target": 0.9486819663636953
+        },
+        "risa": {
+          "dense_layer_call_fraction_dev": 0.0,
+          "flag": "capped_by_method_minimum_reads",
+          "grid": {
+            "0.95": {
+              "dense_layer_call_fraction": 0.0,
+              "n": 8,
+              "physical_skip": 0.6980173895346208,
+              "pv_skip": 0.6980173895346208
+            },
+            "max_sparse_1tile": {
+              "dense_layer_call_fraction": 0.0,
+              "n": 8,
+              "physical_skip": 0.8442387471478946,
+              "pv_skip": 0.8442387471478946
+            }
+          },
+          "knob": "max_sparse_1tile",
+          "physical_skip_dev": 0.8442387471478946,
+          "rule": "sparsest setting stays below the geo@95 reference skip; flag capped_by_dense_calls when dense first / anchor calls exist (dense-call fraction > 0), else capped_by_method_minimum_reads (protected / grace pages bound the reads)",
+          "target": 0.9486819663636953
+        },
+        "sparse_d": {
+          "dense_layer_call_fraction_dev": 0.10215053763440861,
+          "flag": "capped_by_dense_calls",
+          "grid": {
+            "0.95": {
+              "dense_layer_call_fraction": 0.17,
+              "n": 8,
+              "physical_skip": 0.788287443620974,
+              "pv_skip": 0.788287443620974
+            },
+            "max_sparse_1tile": {
+              "dense_layer_call_fraction": 0.10215053763440861,
+              "n": 8,
+              "physical_skip": 0.8941723829605509,
+              "pv_skip": 0.8941723829605509
+            }
+          },
+          "knob": "max_sparse_1tile",
+          "physical_skip_dev": 0.8941723829605509,
+          "rule": "sparsest setting stays below the geo@95 reference skip; flag capped_by_dense_calls when dense first / anchor calls exist (dense-call fraction > 0), else capped_by_method_minimum_reads (protected / grace pages bound the reads)",
+          "target": 0.9486819663636953
+        },
+        "step_dllm": {
+          "dense_layer_call_fraction_dev": 0.2702702702702703,
+          "flag": "capped_by_dense_calls",
+          "grid": {
+            "0.95": {
+              "dense_layer_call_fraction": 0.26595744680851063,
+              "n": 8,
+              "physical_skip": 0.6288895600203459,
+              "pv_skip": 0.6288895600203459
+            },
+            "max_sparse_1tile": {
+              "dense_layer_call_fraction": 0.2702702702702703,
+              "n": 8,
+              "physical_skip": 0.7253938300522624,
+              "pv_skip": 0.7253938300522624
+            }
+          },
+          "knob": "max_sparse_1tile",
+          "physical_skip_dev": 0.7253938300522624,
+          "rule": "sparsest setting stays below the geo@95 reference skip; flag capped_by_dense_calls when dense first / anchor calls exist (dense-call fraction > 0), else capped_by_method_minimum_reads (protected / grace pages bound the reads)",
+          "target": 0.9486819663636953
+        }
+      },
+      "nominal": {
+        "knob": 0.95,
+        "rule": "build(skip=0.95) + prefix_budget(T, 1, 0.95) (Gate 1.15)"
+      }
+    },
+    "sdar": {
+      "blasst": {
+        "c": 12448.922175123136,
+        "fit": {
+          "alpha": 0.1505060694419818,
+          "beta": 11.91909599258339,
+          "c": 12448.922175123136,
+          "grid": [
+            {
+              "c": 0.001,
+              "skip": 0.01861642495779466
+            },
+            {
+              "c": 0.001333521432163324,
+              "skip": 0.020118213002864697
+            },
+            {
+              "c": 0.0017782794100389228,
+              "skip": 0.0217284774618959
+            },
+            {
+              "c": 0.0023713737056616554,
+              "skip": 0.023466494317910695
+            },
+            {
+              "c": 0.0031622776601683794,
+              "skip": 0.025345677701141767
+            },
+            {
+              "c": 0.004216965034285823,
+              "skip": 0.027375980549138368
+            },
+            {
+              "c": 0.005623413251903491,
+              "skip": 0.029559777812126178
+            },
+            {
+              "c": 0.007498942093324558,
+              "skip": 0.031920841488507476
+            },
+            {
+              "c": 0.01,
+              "skip": 0.03445688982637398
+            },
+            {
+              "c": 0.01333521432163324,
+              "skip": 0.037213432528223275
+            },
+            {
+              "c": 0.01778279410038923,
+              "skip": 0.04019637965287136
+            },
+            {
+              "c": 0.023713737056616554,
+              "skip": 0.04341469109372712
+            },
+            {
+              "c": 0.03162277660168379,
+              "skip": 0.04689210671184201
+            },
+            {
+              "c": 0.042169650342858224,
+              "skip": 0.05067037613966759
+            },
+            {
+              "c": 0.05623413251903491,
+              "skip": 0.05478611667472928
+            },
+            {
+              "c": 0.07498942093324558,
+              "skip": 0.05928048662222354
+            },
+            {
+              "c": 0.1,
+              "skip": 0.06418155153062231
+            },
+            {
+              "c": 0.1333521432163324,
+              "skip": 0.06955984324377246
+            },
+            {
+              "c": 0.1778279410038923,
+              "skip": 0.0754712004087254
+            },
+            {
+              "c": 0.23713737056616552,
+              "skip": 0.08197752599063256
+            },
+            {
+              "c": 0.31622776601683794,
+              "skip": 0.08915577930350493
+            },
+            {
+              "c": 0.4216965034285822,
+              "skip": 0.09710056306695429
+            },
+            {
+              "c": 0.5623413251903491,
+              "skip": 0.10595085846834106
+            },
+            {
+              "c": 0.7498942093324559,
+              "skip": 0.11579200945650546
+            },
+            {
+              "c": 1.0,
+              "skip": 0.12673532695975107
+            },
+            {
+              "c": 1.333521432163324,
+              "skip": 0.13892226995518664
+            },
+            {
+              "c": 1.7782794100389228,
+              "skip": 0.15250940197480678
+            },
+            {
+              "c": 2.371373705661655,
+              "skip": 0.16763768065304743
+            },
+            {
+              "c": 3.1622776601683795,
+              "skip": 0.18443616637707058
+            },
+            {
+              "c": 4.216965034285822,
+              "skip": 0.2030747532519914
+            },
+            {
+              "c": 5.623413251903491,
+              "skip": 0.22365159517468733
+            },
+            {
+              "c": 7.498942093324558,
+              "skip": 0.24627395376725852
+            },
+            {
+              "c": 10.0,
+              "skip": 0.27098855352406365
+            },
+            {
+              "c": 13.33521432163324,
+              "skip": 0.2976942903394198
+            },
+            {
+              "c": 17.78279410038923,
+              "skip": 0.32633694528875695
+            },
+            {
+              "c": 23.71373705661655,
+              "skip": 0.3566732193439497
+            },
+            {
+              "c": 31.622776601683793,
+              "skip": 0.38848647140937864
+            },
+            {
+              "c": 42.169650342858226,
+              "skip": 0.4215470351211367
+            },
+            {
+              "c": 56.23413251903491,
+              "skip": 0.4555670273043046
+            },
+            {
+              "c": 74.98942093324558,
+              "skip": 0.490187049537181
+            },
+            {
+              "c": 100.0,
+              "skip": 0.5250869752407679
+            },
+            {
+              "c": 133.3521432163324,
+              "skip": 0.5598017673074803
+            },
+            {
+              "c": 177.82794100389228,
+              "skip": 0.5940187036039494
+            },
+            {
+              "c": 237.13737056616552,
+              "skip": 0.6274344332483056
+            },
+            {
+              "c": 316.22776601683796,
+              "skip": 0.6597408008247319
+            },
+            {
+              "c": 421.6965034285823,
+              "skip": 0.6906309364114437
+            },
+            {
+              "c": 562.341325190349,
+              "skip": 0.7199992495285836
+            },
+            {
+              "c": 749.8942093324558,
+              "skip": 0.7477232775871133
+            },
+            {
+              "c": 1000.0,
+              "skip": 0.7737555633610753
+            },
+            {
+              "c": 1333.521432163324,
+              "skip": 0.7980583968830164
+            },
+            {
+              "c": 1778.2794100389228,
+              "skip": 0.8206391890260357
+            },
+            {
+              "c": 2371.373705661655,
+              "skip": 0.8416131329104161
+            },
+            {
+              "c": 3162.2776601683795,
+              "skip": 0.8610590968088073
+            },
+            {
+              "c": 4216.965034285822,
+              "skip": 0.8791311953870715
+            },
+            {
+              "c": 5623.413251903491,
+              "skip": 0.8959457626414454
+            },
+            {
+              "c": 7498.942093324558,
+              "skip": 0.9116496148454198
+            },
+            {
+              "c": 10000.0,
+              "skip": 0.9263605450309588
+            }
+          ],
+          "points_in_bounds": 44,
+          "target": 0.95
+        },
+        "rule": "Algorithm 2 refit on exposed RULER-32K dev26 (dense allkept_exact trajectory, label-free) under the Gate 1.16 RMSNorm pin",
+        "source": "results/gate2a1_longbenchv2_20261212/stage0/calibration/sdar/blasst_calibration_sdar_ruler32k.json"
+      },
+      "dev_input_sha256": "2f19840da9058db02f7803e6d09448df5f204dfcb0b916a4bdf572cdd90421f0",
+      "dev_items": 8,
+      "geo95_reference_physical_skip_dev": 0.9487708577210769,
+      "matched": {
+        "flashblock_sparsed": {
+          "dense_layer_call_fraction_dev": 0.0728476821192053,
+          "flag": "capped_by_dense_calls",
+          "grid": {
+            "0.95": {
+              "dense_layer_call_fraction": 0.10576923076923077,
+              "n": 8,
+              "physical_skip": 0.8493126656340315,
+              "pv_skip": 0.8493126656340315
+            },
+            "max_sparse_1tile": {
+              "dense_layer_call_fraction": 0.0728476821192053,
+              "n": 8,
+              "physical_skip": 0.9234909067869624,
+              "pv_skip": 0.9234909067869624
+            }
+          },
+          "knob": "max_sparse_1tile",
+          "physical_skip_dev": 0.9234909067869624,
+          "rule": "sparsest setting stays below the geo@95 reference skip; flag capped_by_dense_calls when dense first / anchor calls exist (dense-call fraction > 0), else capped_by_method_minimum_reads (protected / grace pages bound the reads)",
+          "target": 0.9487708577210769
+        },
+        "mage": {
+          "dense_layer_call_fraction_dev": 0.08870967741935484,
+          "flag": "capped_by_dense_calls",
+          "grid": {
+            "0.95": {
+              "dense_layer_call_fraction": 0.10185185185185185,
+              "n": 8,
+              "physical_skip": 0.48779386411520487,
+              "pv_skip": 0.48779386411520487
+            },
+            "max_sparse_1tile": {
+              "dense_layer_call_fraction": 0.08870967741935484,
+              "n": 8,
+              "physical_skip": 0.8722386361592287,
+              "pv_skip": 0.8722386361592287
+            }
+          },
+          "knob": "max_sparse_1tile",
+          "physical_skip_dev": 0.8722386361592287,
+          "rule": "sparsest setting stays below the geo@95 reference skip; flag capped_by_dense_calls when dense first / anchor calls exist (dense-call fraction > 0), else capped_by_method_minimum_reads (protected / grace pages bound the reads)",
+          "target": 0.9487708577210769
+        },
+        "risa": {
+          "dense_layer_call_fraction_dev": 0.0,
+          "flag": "capped_by_method_minimum_reads",
+          "grid": {
+            "0.95": {
+              "dense_layer_call_fraction": 0.0,
+              "n": 8,
+              "physical_skip": 0.7880097465789044,
+              "pv_skip": 0.7880097465789044
+            },
+            "max_sparse_1tile": {
+              "dense_layer_call_fraction": 0.0,
+              "n": 8,
+              "physical_skip": 0.9083319177932413,
+              "pv_skip": 0.9083319177932413
+            }
+          },
+          "knob": "max_sparse_1tile",
+          "physical_skip_dev": 0.9083319177932413,
+          "rule": "sparsest setting stays below the geo@95 reference skip; flag capped_by_dense_calls when dense first / anchor calls exist (dense-call fraction > 0), else capped_by_method_minimum_reads (protected / grace pages bound the reads)",
+          "target": 0.9487708577210769
+        },
+        "sparse_d": {
+          "dense_layer_call_fraction_dev": 0.052132701421800945,
+          "flag": "capped_by_dense_calls",
+          "grid": {
+            "0.95": {
+              "dense_layer_call_fraction": 0.09565217391304348,
+              "n": 8,
+              "physical_skip": 0.8593444502887371,
+              "pv_skip": 0.8593444502887371
+            },
+            "max_sparse_1tile": {
+              "dense_layer_call_fraction": 0.052132701421800945,
+              "n": 8,
+              "physical_skip": 0.9441136858824877,
+              "pv_skip": 0.9441136858824877
+            }
+          },
+          "knob": "max_sparse_1tile",
+          "physical_skip_dev": 0.9441136858824877,
+          "rule": "sparsest setting stays below the geo@95 reference skip; flag capped_by_dense_calls when dense first / anchor calls exist (dense-call fraction > 0), else capped_by_method_minimum_reads (protected / grace pages bound the reads)",
+          "target": 0.9487708577210769
+        },
+        "step_dllm": {
+          "dense_layer_call_fraction_dev": 0.21014492753623187,
+          "flag": "capped_by_dense_calls",
+          "grid": {
+            "0.95": {
+              "dense_layer_call_fraction": 0.21100917431192662,
+              "n": 8,
+              "physical_skip": 0.6822719345147163,
+              "pv_skip": 0.6822719345147163
+            },
+            "max_sparse_1tile": {
+              "dense_layer_call_fraction": 0.21014492753623187,
+              "n": 8,
+              "physical_skip": 0.7866381359387262,
+              "pv_skip": 0.7866381359387262
+            }
+          },
+          "knob": "max_sparse_1tile",
+          "physical_skip_dev": 0.7866381359387262,
+          "rule": "sparsest setting stays below the geo@95 reference skip; flag capped_by_dense_calls when dense first / anchor calls exist (dense-call fraction > 0), else capped_by_method_minimum_reads (protected / grace pages bound the reads)",
+          "target": 0.9487708577210769
+        }
+      },
+      "nominal": {
+        "knob": 0.95,
+        "rule": "build(skip=0.95) + prefix_budget(T, 1, 0.95) (Gate 1.15)"
+      }
+    }
+  },
+  "stage0b": {
+    "gputest": {
+      "llada": {
+        "determinism": {
+          "identical": true,
+          "runs": [
+            "953ab0f76d02eebd08b35697ad89684ccd8797d1ec5a59b88a16f549aef9e228",
+            "953ab0f76d02eebd08b35697ad89684ccd8797d1ec5a59b88a16f549aef9e228",
+            "953ab0f76d02eebd08b35697ad89684ccd8797d1ec5a59b88a16f549aef9e228"
+          ]
+        },
+        "gate3_parity": {
+          "fast_commits": {
+            "radix": 220
+          },
+          "frozen_sha": "953ab0f76d02eebd08b35697ad89684ccd8797d1ec5a59b88a16f549aef9e228",
+          "gate3_sha": "953ab0f76d02eebd08b35697ad89684ccd8797d1ec5a59b88a16f549aef9e228",
+          "keep_mismatched_tiles": 0,
+          "lse_max_abs_diff": 0.0,
+          "lse_same_nonfinite": true,
+          "refresh_events": 220,
+          "tokens_equal_vs_frozen_policy113": true
+        },
+        "passed": true,
+        "shared_prefill": {
+          "N_equal": true,
+          "arm": "geo:2:disc=fast@95",
+          "fresh_sha": "953ab0f76d02eebd08b35697ad89684ccd8797d1ec5a59b88a16f549aef9e228",
+          "max_abs_diff": 0.0,
+          "prefix_k_bitwise_equal": null,
+          "shared_sha": "953ab0f76d02eebd08b35697ad89684ccd8797d1ec5a59b88a16f549aef9e228",
+          "tokens_equal": true
+        }
+      },
+      "sdar": {
+        "determinism": {
+          "identical": true,
+          "runs": [
+            "b7c240c2dddbabe422b23c5c93c4a55b1c550de347e890ebf5577056d833d468",
+            "b7c240c2dddbabe422b23c5c93c4a55b1c550de347e890ebf5577056d833d468",
+            "b7c240c2dddbabe422b23c5c93c4a55b1c550de347e890ebf5577056d833d468"
+          ]
+        },
+        "gate3_parity": {
+          "fast_commits": {
+            "search": 144
+          },
+          "frozen_sha": "b7c240c2dddbabe422b23c5c93c4a55b1c550de347e890ebf5577056d833d468",
+          "gate3_sha": "b7c240c2dddbabe422b23c5c93c4a55b1c550de347e890ebf5577056d833d468",
+          "keep_mismatched_tiles": 0,
+          "lse_max_abs_diff": 0.0,
+          "lse_same_nonfinite": true,
+          "refresh_events": 144,
+          "tokens_equal_vs_frozen_policy113": true
+        },
+        "passed": true,
+        "shared_prefill": {
+          "N_equal": true,
+          "arm": "geo:2:disc=fast@95",
+          "fresh_sha": "b7c240c2dddbabe422b23c5c93c4a55b1c550de347e890ebf5577056d833d468",
+          "max_abs_diff": 0.0,
+          "prefix_k_bitwise_equal": true,
+          "shared_sha": "b7c240c2dddbabe422b23c5c93c4a55b1c550de347e890ebf5577056d833d468",
+          "tokens_equal": true
+        }
+      }
+    },
+    "unit_tests": "25 passed, 1 deselected in 8.12s"
+  },
+  "stats": {
+    "best_matched_skip_sota": "the @match / capped selecting SOTA with the highest accuracy on the cohort (reported with every other SOTA; no selection advantage claimed)",
+    "bootstrap": {
+      "draws": 10000,
+      "kind": "item-paired, 95 % two-sided percentile CI + one-sided 95 % lower bound (NI test: LB > margin)",
+      "seed": 20261212
+    },
+    "comparisons": {
+      "geo:2:disc=fast@90": [
+        "native_dense",
+        "allkept_fa4"
+      ],
+      "geo:2:disc=fast@95": [
+        "native_dense",
+        "allkept_fa4",
+        "em:2",
+        "best_matched_skip_sota"
+      ]
+    },
+    "holm": "Holm-Bonferroni over every primary-family comparison (2 cohorts x {geo@90 vs 2 refs, geo@95 vs 4 refs} = 12 McNemar tests); secondary cohorts (seen395, full503, sdar_gt32k) reported with their own Holm family",
+    "mcnemar": "exact two-sided (binomial on discordant pairs)",
+    "ni_margin_pp": {
+      "llada_full503": -2.0,
+      "unseen": -3.0
+    },
+    "physical_skip": "eligible-tile weighted (sum skipped / sum eligible over the cohort's denoising layer calls; GLOBAL scope = every layer for both models); PV skip separately",
+    "primary_family": [
+      "sdar_le32k",
+      "llada_long108"
+    ]
+  },
+  "status": "frozen",
+  "throughput_probe": {
+    "llada_ruler128k_r3": {
+      "arms": {
+        "allkept_fa4": {
+          "N": [
+            11
+          ],
+          "S": [
+            4.49305884540081
+          ],
+          "prefill": [
+            25.10775346122682
+          ],
+          "prompt_tokens": [
+            130775
+          ]
+        },
+        "em:1": {
+          "N": [
+            14
+          ],
+          "S": [
+            5.16594435274601
+          ],
+          "prefill": [
+            25.10775346122682
+          ],
+          "prompt_tokens": [
+            130775
+          ]
+        },
+        "em:2": {
+          "N": [
+            12
+          ],
+          "S": [
+            4.044286012183875
+          ],
+          "prefill": [
+            25.10775346122682
+          ],
+          "prompt_tokens": [
+            130775
+          ]
+        },
+        "geo:2:disc=fast@90": {
+          "N": [
+            11
+          ],
+          "S": [
+            6.004030712880194
+          ],
+          "prefill": [
+            25.10775346122682
+          ],
+          "prompt_tokens": [
+            130775
+          ]
+        },
+        "geo:2:disc=fast@95": {
+          "N": [
+            14
+          ],
+          "S": [
+            5.117820539046079
+          ],
+          "prefill": [
+            25.10775346122682
+          ],
+          "prompt_tokens": [
+            130775
+          ]
+        },
+        "native_dense": {
+          "N": [
+            11
+          ],
+          "S": [
+            1.4811214050278068
+          ],
+          "prefill": [
+            25.10775346122682
+          ],
+          "prompt_tokens": [
+            130775
+          ]
+        },
+        "sota:allkept_exact": {
+          "N": [
+            11
+          ],
+          "S": [
+            2.0494741876609623
+          ],
+          "prefill": [
+            25.10775346122682
+          ],
+          "prompt_tokens": [
+            130775
+          ]
+        },
+        "sota:blasst@cal95": {
+          "N": [
+            11
+          ],
+          "S": [
+            2.5302524771541357
+          ],
+          "prefill": [
+            25.10775346122682
+          ],
+          "prompt_tokens": [
+            130775
+          ]
+        },
+        "sota:flashblock_sparsed@k0.95": {
+          "N": [
+            14
+          ],
+          "S": [
+            3.0551919606514275
+          ],
+          "prefill": [
+            25.10775346122682
+          ],
+          "prompt_tokens": [
+            130775
+          ]
+        },
+        "sota:mage@k0.95": {
+          "N": [
+            13
+          ],
+          "S": [
+            2.626692977268249
+          ],
+          "prefill": [
+            25.10775346122682
+          ],
+          "prompt_tokens": [
+            130775
+          ]
+        },
+        "sota:risa@k0.95": {
+          "N": [
+            9
+          ],
+          "S": [
+            2.026101340074092
+          ],
+          "prefill": [
+            25.10775346122682
+          ],
+          "prompt_tokens": [
+            130775
+          ]
+        },
+        "sota:sparse_d@k0.95": {
+          "N": [
+            13
+          ],
+          "S": [
+            2.7150632101111114
+          ],
+          "prefill": [
+            25.10775346122682
+          ],
+          "prompt_tokens": [
+            130775
+          ]
+        },
+        "sota:sparse_d@kmax_sparse_1tile": {
+          "N": [
+            18
+          ],
+          "S": [
+            3.1725132442079484
+          ],
+          "prefill": [
+            25.10775346122682
+          ],
+          "prompt_tokens": [
+            130775
+          ]
+        },
+        "sota:step_dllm@k0.95": {
+          "N": [
+            13
+          ],
+          "S": [
+            2.705643540248275
+          ],
+          "prefill": [
+            25.10775346122682
+          ],
+          "prompt_tokens": [
+            130775
+          ]
+        }
+      },
+      "items": 1,
+      "model": "llada",
+      "panel": "ruler128k"
+    },
+    "llada_ruler32k": {
+      "arms": {
+        "allkept_fa4": {
+          "N": [
+            39
+          ],
+          "S": [
+            7.067406842019409
+          ],
+          "prefill": [
+            9.340302744880319
+          ],
+          "prompt_tokens": [
+            32259
+          ]
+        },
+        "em:1": {
+          "N": [
+            45
+          ],
+          "S": [
+            8.557159462943673
+          ],
+          "prefill": [
+            9.340302744880319
+          ],
+          "prompt_tokens": [
+            32259
+          ]
+        },
+        "em:2": {
+          "N": [
+            29
+          ],
+          "S": [
+            4.697497907094657
+          ],
+          "prefill": [
+            9.340302744880319
+          ],
+          "prompt_tokens": [
+            32259
+          ]
+        },
+        "geo:2:disc=fast@90": {
+          "N": [
+            40
+          ],
+          "S": [
+            6.090056605171412
+          ],
+          "prefill": [
+            9.340302744880319
+          ],
+          "prompt_tokens": [
+            32259
+          ]
+        },
+        "geo:2:disc=fast@95": {
+          "N": [
+            35
+          ],
+          "S": [
+            4.122484851162881
+          ],
+          "prefill": [
+            9.340302744880319
+          ],
+          "prompt_tokens": [
+            32259
+          ]
+        },
+        "native_dense": {
+          "N": [
+            41
+          ],
+          "S": [
+            4.495792475994676
+          ],
+          "prefill": [
+            9.340302744880319
+          ],
+          "prompt_tokens": [
+            32259
+          ]
+        }
+      },
+      "items": 1,
+      "model": "llada",
+      "panel": "ruler32k"
+    },
+    "llada_ruler64k_r3": {
+      "arms": {
+        "allkept_fa4": {
+          "N": [
+            22
+          ],
+          "S": [
+            5.236925885081291
+          ],
+          "prefill": [
+            11.500918758101761
+          ],
+          "prompt_tokens": [
+            65250
+          ]
+        },
+        "em:1": {
+          "N": [
+            11
+          ],
+          "S": [
+            4.513334075920284
+          ],
+          "prefill": [
+            11.500918758101761
+          ],
+          "prompt_tokens": [
+            65250
+          ]
+        },
+        "em:2": {
+          "N": [
+            6
+          ],
+          "S": [
+            1.8275913652032614
+          ],
+          "prefill": [
+            11.500918758101761
+          ],
+          "prompt_tokens": [
+            65250
+          ]
+        },
+        "geo:2:disc=fast@90": {
+          "N": [
+            14
+          ],
+          "S": [
+            3.311815401073545
+          ],
+          "prefill": [
+            11.500918758101761
+          ],
+          "prompt_tokens": [
+            65250
+          ]
+        },
+        "geo:2:disc=fast@95": {
+          "N": [
+            11
+          ],
+          "S": [
+            2.942285432945937
+          ],
+          "prefill": [
+            11.500918758101761
+          ],
+          "prompt_tokens": [
+            65250
+          ]
+        },
+        "native_dense": {
+          "N": [
+            22
+          ],
+          "S": [
+            2.4026788440532982
+          ],
+          "prefill": [
+            11.500918758101761
+          ],
+          "prompt_tokens": [
+            65250
+          ]
+        }
+      },
+      "items": 1,
+      "model": "llada",
+      "panel": "ruler64k"
+    },
+    "sdar_ruler32k": {
+      "arms": {
+        "allkept_fa4": {
+          "N": [
+            26,
+            26
+          ],
+          "S": [
+            3.9792653270997107,
+            2.1862153499387205
+          ],
+          "prefill": [
+            6.258052758406848,
+            3.9015532303601503
+          ],
+          "prompt_tokens": [
+            32364,
+            32397
+          ]
+        },
+        "em:1": {
+          "N": [
+            16,
+            24
+          ],
+          "S": [
+            3.4032164020463824,
+            2.1654579332098365
+          ],
+          "prefill": [
+            6.258052758406848,
+            3.9015532303601503
+          ],
+          "prompt_tokens": [
+            32364,
+            32397
+          ]
+        },
+        "em:2": {
+          "N": [
+            28,
+            28
+          ],
+          "S": [
+            3.7716569150798023,
+            2.5112059940584004
+          ],
+          "prefill": [
+            6.258052758406848,
+            3.9015532303601503
+          ],
+          "prompt_tokens": [
+            32364,
+            32397
+          ]
+        },
+        "geo:2:disc=fast@90": {
+          "N": [
+            23,
+            31
+          ],
+          "S": [
+            3.8007640088908374,
+            2.8425626819953322
+          ],
+          "prefill": [
+            6.258052758406848,
+            3.9015532303601503
+          ],
+          "prompt_tokens": [
+            32364,
+            32397
+          ]
+        },
+        "geo:2:disc=fast@95": {
+          "N": [
+            14,
+            29
+          ],
+          "S": [
+            1.4313488332554698,
+            2.7055068989284337
+          ],
+          "prefill": [
+            6.258052758406848,
+            3.9015532303601503
+          ],
+          "prompt_tokens": [
+            32364,
+            32397
+          ]
+        },
+        "native_dense": {
+          "N": [
+            26,
+            27
+          ],
+          "S": [
+            3.166391027159989,
+            2.0017804419621825
+          ],
+          "prefill": [
+            6.258052758406848,
+            3.9015532303601503
+          ],
+          "prompt_tokens": [
+            32364,
+            32397
+          ]
+        },
+        "sota:allkept_exact": {
+          "N": [
+            26,
+            27
+          ],
+          "S": [
+            4.678981994278729,
+            4.872058541979641
+          ],
+          "prefill": [
+            6.258052758406848,
+            3.9015532303601503
+          ],
+          "prompt_tokens": [
+            32364,
+            32397
+          ]
+        },
+        "sota:blasst@cal95": {
+          "N": [
+            38,
+            32
+          ],
+          "S": [
+            10.102121877949685,
+            8.061684478074312
+          ],
+          "prefill": [
+            6.258052758406848,
+            3.9015532303601503
+          ],
+          "prompt_tokens": [
+            32364,
+            32397
+          ]
+        },
+        "sota:sparse_d@k0.95": {
+          "N": [
+            31,
+            19
+          ],
+          "S": [
+            6.897128986660391,
+            4.323987735901028
+          ],
+          "prefill": [
+            6.258052758406848,
+            3.9015532303601503
+          ],
+          "prompt_tokens": [
+            32364,
+            32397
+          ]
+        }
+      },
+      "items": 2,
+      "model": "sdar",
+      "panel": "ruler32k"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+ "addendum": "001",
+ "branch": "multi-models",
+ "changes": [
+  {
+   "change": "add allkept_fa4 (in-house FA4 consumer, every tile kept) and sota:allkept_exact (Gate 1.15 exact SOTA consumer, every row read) to M2A and M2B on all 3 models",
+   "item": "M2 control arms",
+   "why": "LLaDA smoke: at Call 0 the four SOTA arms (exactly dense there, Rmax = 0) agree with each other but differ from native SDPA by 2 borderline accepts near p = 0.5; all-kept controls separate the dense-kernel numerics floor from sparsity error (AGENTS.md all-kept rule)"
+  },
+  {
+   "change": "M3 records label t = call - 1 (0-based, as the protocol states); the smoke labelled t with the 1-based call and admitted t = 0 into the row-heterogeneity diagnostic",
+   "item": "M3 state label",
+   "why": "bug fix; the selected states were already the protocol's (t in {0, 1, 3})"
+  },
+  {
+   "change": "DenseObserver carries arm name native_dense_observer (Gate 1.8 install contract)",
+   "item": "LLaDA observer route",
+   "why": "bug fix"
+  },
+  {
+   "change": "host paths scrubbed from binding receipts (repo-relative / <host>/basename)",
+   "item": "receipts",
+   "why": "privacy"
+  },
+  {
+   "change": "none (frozen state set kept)",
+   "item": "M3 canvas-4 states",
+   "why": "SDAR / LLaDA RULER outputs are short (C ~ 2), so (4, t) states exist only where a trajectory reaches canvas 4; disclosed in the report"
+  }
+ ],
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "ANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "experiments/gate2m_common.py",
+  "experiments/gate2m_dg.py",
+  "experiments/gate2m_runner.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "frozen_protocol_unchanged": true,
+ "gate": "2M",
+ "git_commit": "3c254387ba0db00bc53231ca1c77ffe0f3098840",
+ "lease_hours": 0.1317,
+ "reason": "smoke findings before any full run (smoke outputs under smoke/ are diagnostics only)",
+ "utc": "2026-12-17T21:31:15.334652+00:00"
+}

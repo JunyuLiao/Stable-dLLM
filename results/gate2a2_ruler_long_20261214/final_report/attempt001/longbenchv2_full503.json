@@ -1,0 +1,846 @@
+{
+  "branch": "multi-models",
+  "dirty_tracked": true,
+  "dirty_tracked_files": [
+    "ANDOFF.md",
+    "README.md",
+    "docs/DECISIONS.md",
+    "docs/RESULTS_LEDGER.md",
+    "experiments/gate2a2_report.py",
+    "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+    "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+    "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+  ],
+  "gate": "2A-2",
+  "git_commit": "e6a1f4029a2dcb03586a842e9a2f34c6315cb34a",
+  "n_full503": {
+    "allkept_fa4": 503,
+    "em:1": 503,
+    "em:2": 503,
+    "geo:2:disc=fast@90": 503,
+    "geo:2:disc=fast@95": 503,
+    "native_dense": 503
+  },
+  "new_items": {
+    "allkept_fa4": 7,
+    "em:1": 7,
+    "em:2": 7,
+    "geo:2:disc=fast@90": 7,
+    "geo:2:disc=fast@95": 7,
+    "native_dense": 7
+  },
+  "paired": {
+    "llada_full503": {
+      "geo:2:disc=fast@90 vs allkept_fa4": {
+        "ci_hi": 2.584493041749503,
+        "ci_lo": -1.3916500994035785,
+        "delta_pp": 0.5964214711729622,
+        "draws": 10000,
+        "mcnemar": {
+          "a_only": 15,
+          "b_only": 12,
+          "p": 0.7011080384254456
+        },
+        "n": 503,
+        "ni_margin_pp": -2.0,
+        "ni_pass": true,
+        "one_sided_lb95": -0.9940357852882704,
+        "seed": 20261212
+      },
+      "geo:2:disc=fast@90 vs em:2": {
+        "ci_hi": 0.9940357852882704,
+        "ci_lo": -2.3856858846918487,
+        "delta_pp": -0.5964214711729622,
+        "draws": 10000,
+        "mcnemar": {
+          "a_only": 8,
+          "b_only": 11,
+          "p": 0.6476058959960938
+        },
+        "n": 503,
+        "one_sided_lb95": -1.9880715705765408,
+        "seed": 20261212
+      },
+      "geo:2:disc=fast@90 vs native_dense": {
+        "ci_hi": 3.7773359840954273,
+        "ci_lo": -0.3976143141153082,
+        "delta_pp": 1.5904572564612327,
+        "draws": 10000,
+        "mcnemar": {
+          "a_only": 18,
+          "b_only": 10,
+          "p": 0.1849333420395851
+        },
+        "n": 503,
+        "one_sided_lb95": -0.1988071570576541,
+        "seed": 20261212
+      },
+      "geo:2:disc=fast@95 vs allkept_fa4": {
+        "ci_hi": 1.7942345924452556,
+        "ci_lo": -2.3856858846918487,
+        "delta_pp": -0.1988071570576541,
+        "draws": 10000,
+        "mcnemar": {
+          "a_only": 14,
+          "b_only": 15,
+          "p": 1.0
+        },
+        "n": 503,
+        "ni_margin_pp": -2.0,
+        "ni_pass": true,
+        "one_sided_lb95": -1.9880715705765408,
+        "seed": 20261212
+      },
+      "geo:2:disc=fast@95 vs em:2": {
+        "ci_hi": 0.5964214711729622,
+        "ci_lo": -3.3797216699801194,
+        "delta_pp": -1.3916500994035785,
+        "draws": 10000,
+        "mcnemar": {
+          "a_only": 9,
+          "b_only": 16,
+          "p": 0.2295229434967041
+        },
+        "n": 503,
+        "one_sided_lb95": -2.982107355864811,
+        "seed": 20261212
+      },
+      "geo:2:disc=fast@95 vs native_dense": {
+        "ci_hi": 2.783300198807157,
+        "ci_lo": -1.1928429423459244,
+        "delta_pp": 0.7952286282306164,
+        "draws": 10000,
+        "mcnemar": {
+          "a_only": 16,
+          "b_only": 12,
+          "p": 0.5715881884098053
+        },
+        "n": 503,
+        "one_sided_lb95": -0.9940357852882704,
+        "seed": 20261212
+      }
+    },
+    "llada_seen395": {
+      "geo:2:disc=fast@90 vs allkept_fa4": {
+        "ci_hi": 2.5316455696202533,
+        "ci_lo": -2.0253164556962027,
+        "delta_pp": 0.25316455696202533,
+        "draws": 10000,
+        "mcnemar": {
+          "a_only": 12,
+          "b_only": 11,
+          "p": 1.0
+        },
+        "n": 395,
+        "ni_margin_pp": -2.0,
+        "ni_pass": true,
+        "one_sided_lb95": -1.7721518987341771,
+        "seed": 20261212
+      },
+      "geo:2:disc=fast@90 vs em:2": {
+        "ci_hi": 1.518987341772152,
+        "ci_lo": -2.5316455696202533,
+        "delta_pp": -0.5063291139240507,
+        "draws": 10000,
+        "mcnemar": {
+          "a_only": 8,
+          "b_only": 10,
+          "p": 0.8145294189453125
+        },
+        "n": 395,
+        "one_sided_lb95": -2.278481012658228,
+        "seed": 20261212
+      },
+      "geo:2:disc=fast@90 vs native_dense": {
+        "ci_hi": 4.050632911392405,
+        "ci_lo": -0.5063291139240507,
+        "delta_pp": 1.7721518987341771,
+        "draws": 10000,
+        "mcnemar": {
+          "a_only": 15,
+          "b_only": 8,
+          "p": 0.21003961563110352
+        },
+        "n": 395,
+        "one_sided_lb95": -0.25316455696202533,
+        "seed": 20261212
+      },
+      "geo:2:disc=fast@95 vs allkept_fa4": {
+        "ci_hi": 1.518987341772152,
+        "ci_lo": -3.5443037974683542,
+        "delta_pp": -1.0126582278481013,
+        "draws": 10000,
+        "mcnemar": {
+          "a_only": 11,
+          "b_only": 15,
+          "p": 0.557197093963623
+        },
+        "n": 395,
+        "ni_margin_pp": -2.0,
+        "ni_pass": false,
+        "one_sided_lb95": -3.037974683544304,
+        "seed": 20261212
+      },
+      "geo:2:disc=fast@95 vs em:2": {
+        "ci_hi": 0.5063291139240507,
+        "ci_lo": -4.050632911392405,
+        "delta_pp": -1.7721518987341771,
+        "draws": 10000,
+        "mcnemar": {
+          "a_only": 7,
+          "b_only": 14,
+          "p": 0.18924713134765625
+        },
+        "n": 395,
+        "one_sided_lb95": -3.7974683544303796,
+        "seed": 20261212
+      },
+      "geo:2:disc=fast@95 vs native_dense": {
+        "ci_hi": 3.037974683544304,
+        "ci_lo": -2.0253164556962027,
+        "delta_pp": 0.5063291139240507,
+        "draws": 10000,
+        "mcnemar": {
+          "a_only": 14,
+          "b_only": 12,
+          "p": 0.8450189828872681
+        },
+        "n": 395,
+        "one_sided_lb95": -1.518987341772152,
+        "seed": 20261212
+      }
+    }
+  },
+  "stage": "0D_lbv2_report",
+  "summaries": {
+    "llada_full503": {
+      "allkept_fa4": {
+        "N_over_C": 7.8969696969696965,
+        "accounting": [
+          "control = 1.000"
+        ],
+        "cap_count": 134,
+        "compensated": false,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 36.0,
+            "n": 50
+          },
+          "Long In-context Learning": {
+            "acc": 38.27160493827161,
+            "n": 81
+          },
+          "Long Structured Data Understanding": {
+            "acc": 12.121212121212121,
+            "n": 33
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 20.512820512820515,
+            "n": 39
+          },
+          "Multi-Document QA": {
+            "acc": 29.6,
+            "n": 125
+          },
+          "Single-Document QA": {
+            "acc": 33.142857142857146,
+            "n": 175
+          }
+        },
+        "easy": 31.25,
+        "effkv_per_call": 1.0,
+        "effkv_per_canvas": 7.8969696969696965,
+        "effkv_saving": 0.0,
+        "eos_count": 369,
+        "fa4_tile64_skip": 0.0,
+        "hard": 30.868167202572348,
+        "long": 24.074074074074073,
+        "medium": 27.441860465116278,
+        "n": 503,
+        "n_easy": 192,
+        "n_hard": 311,
+        "n_long": 108,
+        "n_medium": 215,
+        "n_short": 180,
+        "overall": 31.013916500994036,
+        "short": 39.44444444444444,
+        "unparsed_count": 86
+      },
+      "em:1": {
+        "N_over_C": 5.837812789620019,
+        "accounting": [
+          "exact"
+        ],
+        "cap_count": 78,
+        "compensated": false,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 34.0,
+            "n": 50
+          },
+          "Long In-context Learning": {
+            "acc": 39.50617283950617,
+            "n": 81
+          },
+          "Long Structured Data Understanding": {
+            "acc": 18.181818181818183,
+            "n": 33
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 17.94871794871795,
+            "n": 39
+          },
+          "Multi-Document QA": {
+            "acc": 31.2,
+            "n": 125
+          },
+          "Single-Document QA": {
+            "acc": 33.714285714285715,
+            "n": 175
+          }
+        },
+        "easy": 33.333333333333336,
+        "effkv_per_call": 0.20366818622637436,
+        "effkv_per_canvas": 1.18897674239104,
+        "effkv_saving": 0.7963318137736256,
+        "eos_count": 425,
+        "fa4_tile64_skip": 0.9496422903752436,
+        "hard": 30.868167202572348,
+        "long": 25.925925925925927,
+        "medium": 27.441860465116278,
+        "n": 503,
+        "n_easy": 192,
+        "n_hard": 311,
+        "n_long": 108,
+        "n_medium": 215,
+        "n_short": 180,
+        "overall": 31.809145129224653,
+        "short": 40.55555555555556,
+        "unparsed_count": 69
+      },
+      "em:2": {
+        "N_over_C": 6.033851784080512,
+        "accounting": [
+          "exact"
+        ],
+        "cap_count": 80,
+        "compensated": false,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 36.0,
+            "n": 50
+          },
+          "Long In-context Learning": {
+            "acc": 38.27160493827161,
+            "n": 81
+          },
+          "Long Structured Data Understanding": {
+            "acc": 15.151515151515152,
+            "n": 33
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 20.512820512820515,
+            "n": 39
+          },
+          "Multi-Document QA": {
+            "acc": 31.2,
+            "n": 125
+          },
+          "Single-Document QA": {
+            "acc": 34.857142857142854,
+            "n": 175
+          }
+        },
+        "easy": 32.8125,
+        "effkv_per_call": 0.2530852002779291,
+        "effkv_per_canvas": 1.5270785872213561,
+        "effkv_saving": 0.7469147997220709,
+        "eos_count": 423,
+        "fa4_tile64_skip": 0.8998797205686279,
+        "hard": 31.832797427652732,
+        "long": 26.85185185185185,
+        "medium": 28.837209302325583,
+        "n": 503,
+        "n_easy": 192,
+        "n_hard": 311,
+        "n_long": 108,
+        "n_medium": 215,
+        "n_short": 180,
+        "overall": 32.20675944333996,
+        "short": 39.44444444444444,
+        "unparsed_count": 70
+      },
+      "geo:2:disc=fast@90": {
+        "N_over_C": 6.531277533039647,
+        "accounting": [
+          "exact"
+        ],
+        "cap_count": 93,
+        "compensated": false,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 36.0,
+            "n": 50
+          },
+          "Long In-context Learning": {
+            "acc": 38.27160493827161,
+            "n": 81
+          },
+          "Long Structured Data Understanding": {
+            "acc": 12.121212121212121,
+            "n": 33
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 17.94871794871795,
+            "n": 39
+          },
+          "Multi-Document QA": {
+            "acc": 31.2,
+            "n": 125
+          },
+          "Single-Document QA": {
+            "acc": 34.285714285714285,
+            "n": 175
+          }
+        },
+        "easy": 31.770833333333332,
+        "effkv_per_call": 0.1757790605232742,
+        "effkv_per_canvas": 1.148061828774477,
+        "effkv_saving": 0.8242209394767258,
+        "eos_count": 410,
+        "fa4_tile64_skip": 0.8997536840615927,
+        "hard": 31.511254019292604,
+        "long": 25.925925925925927,
+        "medium": 26.976744186046513,
+        "n": 503,
+        "n_easy": 192,
+        "n_hard": 311,
+        "n_long": 108,
+        "n_medium": 215,
+        "n_short": 180,
+        "overall": 31.610337972167,
+        "short": 40.55555555555556,
+        "unparsed_count": 74
+      },
+      "geo:2:disc=fast@95": {
+        "N_over_C": 5.913888888888889,
+        "accounting": [
+          "exact"
+        ],
+        "cap_count": 79,
+        "compensated": false,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 34.0,
+            "n": 50
+          },
+          "Long In-context Learning": {
+            "acc": 37.03703703703704,
+            "n": 81
+          },
+          "Long Structured Data Understanding": {
+            "acc": 12.121212121212121,
+            "n": 33
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 15.384615384615385,
+            "n": 39
+          },
+          "Multi-Document QA": {
+            "acc": 31.2,
+            "n": 125
+          },
+          "Single-Document QA": {
+            "acc": 33.714285714285715,
+            "n": 175
+          }
+        },
+        "easy": 30.208333333333332,
+        "effkv_per_call": 0.12742354103587578,
+        "effkv_per_canvas": 0.7535686635149431,
+        "effkv_saving": 0.8725764589641243,
+        "eos_count": 424,
+        "fa4_tile64_skip": 0.9496366889290068,
+        "hard": 31.189710610932476,
+        "long": 26.85185185185185,
+        "medium": 25.11627906976744,
+        "n": 503,
+        "n_easy": 192,
+        "n_hard": 311,
+        "n_long": 108,
+        "n_medium": 215,
+        "n_short": 180,
+        "overall": 30.81510934393638,
+        "short": 40.0,
+        "unparsed_count": 71
+      },
+      "native_dense": {
+        "N_over_C": 8.026495079485239,
+        "accounting": [
+          "control = 1.000"
+        ],
+        "cap_count": 136,
+        "compensated": false,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 36.0,
+            "n": 50
+          },
+          "Long In-context Learning": {
+            "acc": 35.80246913580247,
+            "n": 81
+          },
+          "Long Structured Data Understanding": {
+            "acc": 12.121212121212121,
+            "n": 33
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 12.820512820512821,
+            "n": 39
+          },
+          "Multi-Document QA": {
+            "acc": 30.4,
+            "n": 125
+          },
+          "Single-Document QA": {
+            "acc": 32.57142857142857,
+            "n": 175
+          }
+        },
+        "easy": 28.645833333333332,
+        "effkv_per_call": 1.0,
+        "effkv_per_canvas": 8.026495079485239,
+        "effkv_saving": 0.0,
+        "eos_count": 367,
+        "fa4_tile64_skip": 0.0,
+        "hard": 30.868167202572348,
+        "long": 25.0,
+        "medium": 24.651162790697676,
+        "n": 503,
+        "n_easy": 192,
+        "n_hard": 311,
+        "n_long": 108,
+        "n_medium": 215,
+        "n_short": 180,
+        "overall": 30.019880715705764,
+        "short": 39.44444444444444,
+        "unparsed_count": 86
+      }
+    },
+    "llada_seen395": {
+      "allkept_fa4": {
+        "N_over_C": 8.212209302325581,
+        "accounting": [
+          "control = 1.000"
+        ],
+        "cap_count": 111,
+        "compensated": false,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 42.857142857142854,
+            "n": 21
+          },
+          "Long In-context Learning": {
+            "acc": 43.63636363636363,
+            "n": 55
+          },
+          "Long Structured Data Understanding": {
+            "acc": 11.11111111111111,
+            "n": 27
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 20.512820512820515,
+            "n": 39
+          },
+          "Multi-Document QA": {
+            "acc": 30.392156862745097,
+            "n": 102
+          },
+          "Single-Document QA": {
+            "acc": 36.42384105960265,
+            "n": 151
+          }
+        },
+        "easy": 32.6530612244898,
+        "effkv_per_call": 1.0,
+        "effkv_per_canvas": 8.212209302325581,
+        "effkv_saving": 0.0,
+        "eos_count": 284,
+        "fa4_tile64_skip": 0.0,
+        "hard": 33.064516129032256,
+        "long": null,
+        "medium": 27.441860465116278,
+        "n": 395,
+        "n_easy": 147,
+        "n_hard": 248,
+        "n_long": 0,
+        "n_medium": 215,
+        "n_short": 180,
+        "overall": 32.91139240506329,
+        "short": 39.44444444444444,
+        "unparsed_count": 69
+      },
+      "em:1": {
+        "N_over_C": 5.982947624847746,
+        "accounting": [
+          "exact"
+        ],
+        "cap_count": 64,
+        "compensated": false,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 38.095238095238095,
+            "n": 21
+          },
+          "Long In-context Learning": {
+            "acc": 43.63636363636363,
+            "n": 55
+          },
+          "Long Structured Data Understanding": {
+            "acc": 18.51851851851852,
+            "n": 27
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 17.94871794871795,
+            "n": 39
+          },
+          "Multi-Document QA": {
+            "acc": 31.372549019607842,
+            "n": 102
+          },
+          "Single-Document QA": {
+            "acc": 37.086092715231786,
+            "n": 151
+          }
+        },
+        "easy": 34.01360544217687,
+        "effkv_per_call": 0.20135241155105135,
+        "effkv_per_canvas": 1.2046809324467287,
+        "effkv_saving": 0.7986475884489487,
+        "eos_count": 331,
+        "fa4_tile64_skip": 0.949631148068791,
+        "hard": 33.064516129032256,
+        "long": null,
+        "medium": 27.441860465116278,
+        "n": 395,
+        "n_easy": 147,
+        "n_hard": 248,
+        "n_long": 0,
+        "n_medium": 215,
+        "n_short": 180,
+        "overall": 33.41772151898734,
+        "short": 40.55555555555556,
+        "unparsed_count": 58
+      },
+      "em:2": {
+        "N_over_C": 6.304191616766467,
+        "accounting": [
+          "exact"
+        ],
+        "cap_count": 66,
+        "compensated": false,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 38.095238095238095,
+            "n": 21
+          },
+          "Long In-context Learning": {
+            "acc": 41.81818181818182,
+            "n": 55
+          },
+          "Long Structured Data Understanding": {
+            "acc": 14.814814814814815,
+            "n": 27
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 20.512820512820515,
+            "n": 39
+          },
+          "Multi-Document QA": {
+            "acc": 31.372549019607842,
+            "n": 102
+          },
+          "Single-Document QA": {
+            "acc": 38.41059602649007,
+            "n": 151
+          }
+        },
+        "easy": 33.333333333333336,
+        "effkv_per_call": 0.2501530986871488,
+        "effkv_per_canvas": 1.577013067651678,
+        "effkv_saving": 0.7498469013128513,
+        "eos_count": 329,
+        "fa4_tile64_skip": 0.899896546416595,
+        "hard": 33.87096774193548,
+        "long": null,
+        "medium": 28.837209302325583,
+        "n": 395,
+        "n_easy": 147,
+        "n_hard": 248,
+        "n_long": 0,
+        "n_medium": 215,
+        "n_short": 180,
+        "overall": 33.67088607594937,
+        "short": 39.44444444444444,
+        "unparsed_count": 60
+      },
+      "geo:2:disc=fast@90": {
+        "N_over_C": 6.797921478060046,
+        "accounting": [
+          "exact"
+        ],
+        "cap_count": 76,
+        "compensated": false,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 38.095238095238095,
+            "n": 21
+          },
+          "Long In-context Learning": {
+            "acc": 43.63636363636363,
+            "n": 55
+          },
+          "Long Structured Data Understanding": {
+            "acc": 11.11111111111111,
+            "n": 27
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 17.94871794871795,
+            "n": 39
+          },
+          "Multi-Document QA": {
+            "acc": 31.372549019607842,
+            "n": 102
+          },
+          "Single-Document QA": {
+            "acc": 37.74834437086093,
+            "n": 151
+          }
+        },
+        "easy": 32.6530612244898,
+        "effkv_per_call": 0.17474458932241727,
+        "effkv_per_canvas": 1.1878999969296427,
+        "effkv_saving": 0.8252554106775827,
+        "eos_count": 319,
+        "fa4_tile64_skip": 0.8997257474373426,
+        "hard": 33.46774193548387,
+        "long": null,
+        "medium": 26.976744186046513,
+        "n": 395,
+        "n_easy": 147,
+        "n_hard": 248,
+        "n_long": 0,
+        "n_medium": 215,
+        "n_short": 180,
+        "overall": 33.164556962025316,
+        "short": 40.55555555555556,
+        "unparsed_count": 63
+      },
+      "geo:2:disc=fast@95": {
+        "N_over_C": 5.925790754257908,
+        "accounting": [
+          "exact"
+        ],
+        "cap_count": 65,
+        "compensated": false,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 38.095238095238095,
+            "n": 21
+          },
+          "Long In-context Learning": {
+            "acc": 40.0,
+            "n": 55
+          },
+          "Long Structured Data Understanding": {
+            "acc": 11.11111111111111,
+            "n": 27
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 15.384615384615385,
+            "n": 39
+          },
+          "Multi-Document QA": {
+            "acc": 31.372549019607842,
+            "n": 102
+          },
+          "Single-Document QA": {
+            "acc": 36.42384105960265,
+            "n": 151
+          }
+        },
+        "easy": 29.931972789115648,
+        "effkv_per_call": 0.1264552122819285,
+        "effkv_per_canvas": 0.7493471277679729,
+        "effkv_saving": 0.8735447877180715,
+        "eos_count": 330,
+        "fa4_tile64_skip": 0.9496215400613416,
+        "hard": 33.064516129032256,
+        "long": null,
+        "medium": 25.11627906976744,
+        "n": 395,
+        "n_easy": 147,
+        "n_hard": 248,
+        "n_long": 0,
+        "n_medium": 215,
+        "n_short": 180,
+        "overall": 31.89873417721519,
+        "short": 40.0,
+        "unparsed_count": 59
+      },
+      "native_dense": {
+        "N_over_C": 8.281372549019608,
+        "accounting": [
+          "control = 1.000"
+        ],
+        "cap_count": 109,
+        "compensated": false,
+        "domain": {
+          "Code Repository Understanding": {
+            "acc": 42.857142857142854,
+            "n": 21
+          },
+          "Long In-context Learning": {
+            "acc": 40.0,
+            "n": 55
+          },
+          "Long Structured Data Understanding": {
+            "acc": 11.11111111111111,
+            "n": 27
+          },
+          "Long-dialogue History Understanding": {
+            "acc": 12.820512820512821,
+            "n": 39
+          },
+          "Multi-Document QA": {
+            "acc": 30.392156862745097,
+            "n": 102
+          },
+          "Single-Document QA": {
+            "acc": 35.76158940397351,
+            "n": 151
+          }
+        },
+        "easy": 28.571428571428573,
+        "effkv_per_call": 1.0,
+        "effkv_per_canvas": 8.281372549019608,
+        "effkv_saving": 0.0,
+        "eos_count": 286,
+        "fa4_tile64_skip": 0.0,
+        "hard": 33.064516129032256,
+        "long": null,
+        "medium": 24.651162790697676,
+        "n": 395,
+        "n_easy": 147,
+        "n_hard": 248,
+        "n_long": 0,
+        "n_medium": 215,
+        "n_short": 180,
+        "overall": 31.39240506329114,
+        "short": 39.44444444444444,
+        "unparsed_count": 69
+      }
+    }
+  },
+  "utc": "2026-12-14T02:51:42.726020+00:00"
+}

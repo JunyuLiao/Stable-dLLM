@@ -1,0 +1,144 @@
+{
+ "arms": [
+  "cap_1b",
+  "cap_2b",
+  "cap_3b",
+  "cap_4b",
+  "cap_inf"
+ ],
+ "bindings": {
+  "llada": [
+   "binding_1797633525.json"
+  ],
+  "sdar": [
+   "binding_1797631723.json"
+  ]
+ },
+ "branch": "multi-models",
+ "budget_conservation": {
+  "llada/cap_1b": {
+   "budget_violations": 0,
+   "cap_violations": 0
+  },
+  "llada/cap_2b": {
+   "budget_violations": 0,
+   "cap_violations": 0
+  },
+  "llada/cap_3b": {
+   "budget_violations": 0,
+   "cap_violations": 0
+  },
+  "llada/cap_4b": {
+   "budget_violations": 0,
+   "cap_violations": 0
+  },
+  "llada/cap_inf": {
+   "budget_violations": 0,
+   "cap_violations": 0
+  },
+  "sdar/cap_1b": {
+   "budget_violations": 0,
+   "cap_violations": 0
+  },
+  "sdar/cap_2b": {
+   "budget_violations": 0,
+   "cap_violations": 0
+  },
+  "sdar/cap_3b": {
+   "budget_violations": 0,
+   "cap_violations": 0
+  },
+  "sdar/cap_4b": {
+   "budget_violations": 0,
+   "cap_violations": 0
+  },
+  "sdar/cap_inf": {
+   "budget_violations": 0,
+   "cap_violations": 0
+  }
+ },
+ "cap_rules": {
+  "cap_1b": "c_h = quota (uniform per-head budget)",
+  "cap_2b": "c_h = min(m0, max(3, ceil(2B))) (frozen geo:2:disc=fast@95, Policy3.refresh19 verbatim)",
+  "cap_3b": "c_h = min(m0, max(3, ceil(3B)))",
+  "cap_4b": "c_h = min(m0, max(3, ceil(4B)))",
+  "cap_inf": "c_h = m0 (uncapped; layer total K = U * quota still exact)"
+ },
+ "cohort": "ruler32k_unseen",
+ "decision": "D-078",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "GENTS.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "2C",
+ "git_commit": "2d7d0865fd7d2f589f68cc91c0c28435db1666bf",
+ "gpu_release_verified": true,
+ "lease_hours_at_release": 1.1185,
+ "parity_cap2b_vs_gate2a2": {
+  "llada": {
+   "all_bit_exact": true,
+   "bit_exact": 130,
+   "fields": [
+    "output_sha256",
+    "N",
+    "C",
+    "T",
+    "eos",
+    "kept_tiles",
+    "refresh_opt_tiles",
+    "score"
+   ],
+   "items": 130
+  },
+  "sdar": {
+   "all_bit_exact": true,
+   "bit_exact": 130,
+   "fields": [
+    "output_sha256",
+    "N",
+    "C",
+    "T",
+    "eos",
+    "kept_tiles",
+    "refresh_opt_tiles",
+    "score"
+   ],
+   "items": 130
+  }
+ },
+ "private_cache_present": false,
+ "private_dirs": [
+  {
+   "dir": "results/gate2c_cap_ablation_20261218/private",
+   "mode": "0o700"
+  },
+  {
+   "dir": "results/gate2c_cap_ablation_20261218/reservation/attempt001/private",
+   "mode": "0o700"
+  }
+ ],
+ "protocol": "results/gate2c_cap_ablation_20261218/protocol/gate2c_protocol.json",
+ "read_only": {
+  "changed": {},
+  "gate2a2_tree": {
+   "bytes": 316602703,
+   "files": 7872,
+   "newest_mtime_ns": 1797239478343493429
+  },
+  "paths_checked": 14,
+  "unchanged": true
+ },
+ "run_complete": {
+  "llada": true,
+  "sdar": true
+ },
+ "scorer": "reference/RULER @ c3f5e3b4 string_match_all / string_match_part via gate2a2_common.judge",
+ "utc": "2026-12-18T23:12:27.252185+00:00"
+}

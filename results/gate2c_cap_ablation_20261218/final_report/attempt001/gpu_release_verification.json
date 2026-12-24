@@ -1,0 +1,49 @@
+{
+ "after": {
+  "clocks_max_sm_mhz": 1980,
+  "clocks_sm_mhz": 345,
+  "compute_apps": 0,
+  "compute_mode": "Default",
+  "ecc_uncorrected": 0,
+  "memory_used_mib": 0,
+  "utilization_pct": 0
+ },
+ "before": {
+  "clocks_max_sm_mhz": 1980,
+  "clocks_sm_mhz": 1980,
+  "compute_apps": 2,
+  "compute_mode": "Exclusive_Process",
+  "ecc_uncorrected": 0,
+  "memory_used_mib": 587,
+  "utilization_pct": 0
+ },
+ "clocks_locked_in_this_gate": false,
+ "compute_apps": 0,
+ "compute_mode": "Default",
+ "ecc_uncorrected": 0,
+ "gate": "2C",
+ "health_monitor_stopped": {
+  "signal": "SIGTERM",
+  "signalled": 1
+ },
+ "lease_hours_at_release": 1.1185,
+ "lease_hours_at_release_request": 1.1181,
+ "lease_started_utc": "2026-12-18T22:03:04.494811+00:00",
+ "memory_used_mib": 0,
+ "never_sigkill": true,
+ "private_cache_purged": true,
+ "release_returncode": 0,
+ "released_before_hard_cap": true,
+ "released_receipt": {
+  "restored_compute_mode": "DEFAULT",
+  "status": "released",
+  "utc": "2026-12-18T23:10:10.972498+00:00"
+ },
+ "reservation_markers_sanitized": [
+  "lease.json"
+ ],
+ "rule": "release immediately after generation, before CPU scoring / reporting; verify Default / 0 MiB / 0% / 0 compute apps / 0 ECC",
+ "utc": "2026-12-18T23:10:15.022071+00:00",
+ "utilization_pct": 0,
+ "verified": true
+}
