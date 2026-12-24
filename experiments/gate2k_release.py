@@ -64,8 +64,30 @@ def _own_pids(pattern):
     return [int(p) for p in out if int(p) != os.getpid()]
 
 
+def recheck():
+    """The live-decode receipts were written inside the clock lock, before its reset, so they hold no reset record. The lock is
+    device-wide: one successful ``-rgc`` after the last timed block clears it, and an SM clock above the lock right after proves it.
+    Uses only what the release recorded; the first-pass result stays in the file."""
+    path = c.FINAL / "gpu_release_verification.json"
+    rec = c.read(path)
+    detail = rec["clock_resets"]["detail"]
+    failed = [r["file"] for r in detail if r["reset_returncode"] not in (0, None)]
+    missing = [r["file"] for r in detail if r["reset_returncode"] is None]
+    lock_cleared = rec["final_rgc_returncode"] == 0 and rec["before"]["clocks_sm_mhz"] > c.LOCK_MHZ
+    device = rec["after"]["compute_mode"] == "Default" and not any(rec["after"][k] for k in ("memory_used_mib", "utilization_pct", "compute_apps", "ecc_uncorrected"))
+    rec.setdefault("verified_first_pass", rec["verified"])
+    rec["clock_reset_check"] = dict(failed=failed, receipts_without_reset_record=missing, lock_cleared_by_final_rgc=lock_cleared,
+                                    sm_clock_after_final_rgc_mhz=rec["before"]["clocks_sm_mhz"], lock_mhz=c.LOCK_MHZ,
+                                    reason="these receipts were written before the lock was released; the final device-wide reset ran after them")
+    rec["verified"] = bool(rec["released_receipt"]) and device and lock_cleared and not failed
+    c.write_public(path, rec, exist_ok=True)
+    print(json.dumps(dict(verified=rec["verified"], first_pass=rec["verified_first_pass"], missing=len(missing), failed=len(failed))))
+
+
 def main():
     os.umask(0o077)
+    if sys.argv[1:] == ["recheck"]:
+        return recheck()
     from scripts.gpu_reservation import control, environment
     lease_path = c.LEASE / "lease.json"
     lease = c.read(lease_path)

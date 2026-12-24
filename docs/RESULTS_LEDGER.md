@@ -3966,3 +3966,21 @@ Locked method: `a4b:c2:r4` (SDAR, LLaDA), `a2:carry:r4` (DiffusionGemma). Differ
 
 [Summary](../results/gate2j_fusion_opt_confirm_20261222/final_report/attempt001/summary.md) · [Accuracy](../results/gate2j_fusion_opt_confirm_20261222/final_report/attempt001/stage2_multiblock_accuracy.csv) ·
 [Timing](../results/gate2j_fusion_opt_confirm_20261222/final_report/attempt001/stage3_e2e_and_live_w_1755mhz.csv) · [Receipt](../results/gate2j_fusion_opt_confirm_20261222/final_report/attempt001/receipt.json)
+
+## Gate 2K (D-099, 2026-12-24): paper-hardening ablations and diagnostics
+
+All items were seen in earlier gates. Differences in accuracy points with 95% question-bootstrap intervals; 95% skip unless noted.
+
+| Comparison | Items | SDAR | LLaDA |
+|---|---|---|---|
+| Ada-KV-style ranking minus ours, RULER-32K | 130 | -0.37 [-4.04, +3.42] | -1.68 [-4.17, +0.42] |
+| Exact BF16 keys minus FP8, RULER-32K | 130 | -2.82 [-5.64, -0.24] | -0.78 [-2.71, +0.77] |
+| Only undecoded positions choose tiles, RULER-32K | 26 | -13.01 [-19.30, -6.41] | -6.92 [-14.62, +0.77] |
+| Refresh every step instead of every 4, RULER-32K | 26 | -4.42 [-9.23, +0.39] | -4.23 [-9.23, +0.77] |
+
+- SDAR LongBench v1 code against dense, 65 questions: -10.98 [-19.23, -3.28] at 95%, -7.46 [-14.09, -1.45] at 90%, -1.22 [-7.54, +4.66] at 85%.
+- DiffusionGemma GW-45K, 15 items, 4 seeds: `beta = 0` minus `beta = 1/2` -14.64 [-27.40, -2.28].
+- LLaDA MAGE HumanEval, 164 items: sparse minus dense first step 0.00 [-3.66, +3.05] at 33-34% skip.
+- Live over composed decode time at 1755 MHz: 0.977-1.062 over 30 cells; 27 inside 0.98-1.05.
+
+[Summary](../results/gate2k_paper_hardening_20261223/final_report/attempt001/summary.md) · [Receipt](../results/gate2k_paper_hardening_20261223/final_report/attempt001/receipt.json)

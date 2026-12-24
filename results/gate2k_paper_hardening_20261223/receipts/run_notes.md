@@ -37,3 +37,9 @@
   above 0.9999, all at 1755 MHz). The 2x values of the "few heads" and DiffusionGemma parts were an artifact of the slow
   native kernel: with the fastest kernel per operation they fall to 1.02-1.17 for G b >= 256, as the formula says.
   This part was added after seeing the first results, so it is supplementary; the C1 verdict still uses the frozen cells.
+- 2026-12-24T06:42Z, DiffusionGemma seeds 2 and 3 done. beta = 0 minus beta = 1/2 by seed: +9.2, -38.5, -7.2, -22.1. All four
+  seeds: -14.6 [-27.4, -2.3]. The two seeds declared in advance, alone: -14.7 [-34.5, +4.1]. The frozen check (seed 0) stays failed.
+- 2026-12-24T06:43Z, release: 6.64 lease hours; Default, 0 MiB, 0%, 0 apps, 0 ECC. The first automatic check said "not verified"
+  because the four live-decode receipts were written just before their clock lock was released and so hold no reset record.
+  The final `-rgc` ran after all of them and returned 0, and the SM clock read 1980 MHz right after it. `gate2k_release.py recheck`
+  records this; the first result is kept in the file.

@@ -1,3 +1,29 @@
+## 2026-12-24 — Gate 2K complete (D-099): fusion rule and head cap kept; threshold theorem, "beta = 1/2 optimal" and drift predictor dropped
+
+Commits on `multi-models`, all local and not pushed: `6678ff0df` through the commit that adds this entry.
+
+Run facts:
+- H100 lease 2026-12-24T00:04Z to 06:43Z, **6.64 GPU-h**. Release verified (Default, 0 MiB, 0%, 0 apps, 0 ECC, clocks reset). Privacy scan 0 findings; frozen code unchanged;
+  AIME26, RULER-4K and the GW-45K parents not opened. Production method unchanged.
+- **Incident:** on 2026-12-23 my unit tests opened the GPU and `dyh`'s guard stopped four of their runs. Receipt in `receipts/peer_interruption_20261223.json`.
+
+Conclusion:
+- **Keep C1:** fusion speeds up attention only while query heads per KV head times block size is below a fitted limit (27 of 30 cells within 20%).
+- **Keep C4:** a cap above twice the average budget raises the mean head error by 3.6-6.7%. It lowers the worst single-head error on SDAR; say so.
+- **Kill C2, C3, C5 drift:** the measurements do not support them. Use per-model rejection curves for Figure 1b.
+- **Ada-KV-style ranking is a tie on accuracy** (130 items: SDAR -0.4 [-4.0, +3.4], LLaDA -1.7 [-4.2, +0.4] against ours). Do not claim an advantage.
+- **FP8 keys cost no accuracy** against exact keys with the final allocator (130 items per model).
+- **SDAR code:** the loss against dense is 11.0 points at 95% skip, 7.5 at 90% and 1.2 [-4.7, +7.5] at 85%.
+- **Live timing:** the old LLaDA 14-18% gap was a benchmark bug; live time is now 0.98-1.06 of composed time (27 of 30 cells inside the strict bar).
+
+Done: `results/gate2k_paper_hardening_20261223/final_report/attempt001/` (`summary.md` with include/drop instructions, `verdicts.json`, `receipt.json`, `final_complete.json`).
+
+Running: nothing. GPU released.
+
+Next (Supervisor decision): audit the verdicts, then Gate 4C edits the paper. Open choices: whether SDAR code is reported at 85% skip, and how prominent the Ada-KV tie is.
+
+---
+
 ## 2026-12-22 — Gate 2J complete (D-094): the block transition is accuracy-neutral against `fix@95` on longer outputs; kernel tuning adds little; 95% sparsity hurts SDAR code
 
 Commits on `multi-models`, all local and not pushed: Supervisor docs `551762a57`; protocol `09e80d5ed`; Stage 1 lock `02c4eaa94`; Stage 2 `4e13e376c`; final report and this entry in the commit that adds this entry.

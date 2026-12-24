@@ -5861,3 +5861,21 @@ Sources: `results/gate2s1_paper_sota_e2e_20261215/final_report/attempt001/` (`go
   - Check LongBench code gaps for answer format before calling them quality differences.
 - **Corrected number:** Gate 2S-1 SDAR 8x32K `fix@95` over dense per step is 1.46x, not 1.54x.
 - Sources: `results/gate2j_fusion_opt_confirm_20261222/final_report/attempt001/summary.md`, `receipt.json`, `final_complete.json`.
+
+## 2026-12-24 — Close Gate 2K (D-099): keep the fusion rule and the head cap; drop three theory claims
+
+- **Decision:** the locked method is unchanged. Bars were frozen before any GPU run.
+- **Kept:** the fusion rule (attention gains only while query heads per KV head times block size is below a fitted 202 FLOP/byte; median error
+  0.8%), and the cap at twice the average budget (a higher cap raises mean head error on SDAR and LLaDA).
+- **Negative results to keep:**
+  - The threshold bound does not explain rare wrong acceptances: the logit change exceeds it at 99.95% of SDAR positions.
+  - "beta = 1/2 is optimal" failed. `beta = 1/2` still beats `beta = 0` on DiffusionGemma over four seeds (15 development items, +14.6 [+2.3, +27.4]).
+  - Query movement does not predict omitted-mass drift reliably (rank correlation 0.81, 0.64, 0.30).
+  - Ada-KV-style ranking is not measurably less accurate than ours. MAGE loses nothing with a sparse first step at matched skip.
+  - Letting only undecoded positions choose tiles costs SDAR 13.0 points [6.4, 19.3].
+- **Rules adopted:**
+  - Never conclude from one seed on the 15 DiffusionGemma GraphWalks items: one comparison ranged from +9 to -38 points across four seeds.
+  - Time each pass with its fastest kernel. The native kernel alone shows a false 2x fusion gain when there are few KV heads.
+  - `em:2` and `geo@90` have different tile budgets; do not call that comparison matched.
+- **Corrected:** the "LLaDA runs 14-18% slower live" statement was a benchmark bug.
+- Sources: `results/gate2k_paper_hardening_20261223/final_report/attempt001/summary.md`, `receipt.json`, `final_complete.json`.

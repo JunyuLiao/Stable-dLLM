@@ -463,6 +463,7 @@ def c5a():
                              **flat("minus_dense", boot_task_mean([rr[k]["score"] - recs["dense"][k]["score"] for k in ks], tasks)),
                              **(flat("minus_locked95", boot_task_mean([rr[k]["score"] - recs["locked@95"][k]["score"] for k in ks], tasks))
                                 if len(ks) == sum(task in ("both", recs["locked@95"][k]["task"]) for k in code) and arm != "locked@95" else {}),
+                             **flat("minus_dense_per_question", boot_mean([rr[k]["score"] - recs["dense"][k]["score"] for k in ks])),   # paper's convention
                              collapse_rate=float(np.mean([rr[k]["C"] == 1 and rr[k]["T"] <= 2 for k in ks])),
                              N_over_C=sum(rr[k]["N"] for k in ks) / sum(rr[k]["C"] for k in ks), T_mean=float(np.mean([rr[k]["T"] for k in ks])),
                              tile_skip=float(np.mean([rr[k].get("fa4_tile64_skip") or 0 for k in ks]))))
