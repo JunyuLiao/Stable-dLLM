@@ -33,3 +33,7 @@
   0, about -38 on seed 1; average -14.6 [-28.5, -0.9]). One seed on 15 items is far too noisy. Declared now, before
   running them: exactly two more seeds (2 and 3) for these two arms, none after that, and all four are reported whatever
   they show. The frozen check stays on seed 0.
+- 2026-12-24T05:03Z, roofline `best` part finished (38 cells, every kernel's output checked against native, worst row cosine
+  above 0.9999, all at 1755 MHz). The 2x values of the "few heads" and DiffusionGemma parts were an artifact of the slow
+  native kernel: with the fastest kernel per operation they fall to 1.02-1.17 for G b >= 256, as the formula says.
+  This part was added after seeing the first results, so it is supplementary; the C1 verdict still uses the frozen cells.

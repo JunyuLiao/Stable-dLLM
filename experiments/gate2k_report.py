@@ -146,10 +146,17 @@ def c1():
     k, f = CRITERIA["C1"], fit(main, "err_fitted")
     best = [{x: r[x] for x in ("kv_heads", "G", "b", "Gb", "D", "L", "speedup", "commit_ms", "step0_ms", "fused_ms", "kernel_commit", "kernel_step0",
                                "kernel_fused", "worst_cosine_to_native")} for r in rows if r["part"] == "best"]
+    # supplementary: best kernel per operation where measured, the frozen main cells (G b >= 256) elsewhere; ridge from the frozen fit
+    key = lambda r: tuple(int(r[x]) for x in ("kv_heads", "G", "b", "D", "L"))
+    b_rows = [r for r in rows if r["part"] == "best"]
+    pooled = b_rows + [r for r in main if key(r) not in {key(x) for x in b_rows}]
+    by_heads = {f"kv{kv}_D{D}": fit([r for r in pooled if r["kv_heads"] == kv and r["D"] == D], "err_fitted")
+                for kv, D in sorted({(int(r["kv_heads"]), int(r["D"])) for r in pooled})} if b_rows else None
     checks = dict(median_error=f["median"] <= k["median_err"], share_within=f["within20"] >= k["share"],
                   knee=seen is not None and 1 / k["knee_factor"] <= seen / want <= k["knee_factor"], clock=min(r["min_mhz"] for r in rows) >= c.LOCK_MHZ)
     return dict(verdict="KEEP" if all(checks.values()) else "KILL", checks=checks, ridge_fitted=ridge, ridge_datasheet=sheet, knee_measured=seen,
                 knee_formula=want, main=f, main_datasheet=fit(main, "err_datasheet"), held_out=held_out, best_kernels=best,
+                best_kernels_fit=fit(pooled, "err_fitted") if b_rows else None, best_kernels_by_heads=by_heads,
                 few={"fitted": fit([r for r in rows if r["part"] == "few"], "err_fitted")} if any(r["part"] == "few" for r in rows) else None,
                 dg={"fitted": fit([r for r in rows if r["part"] == "dg"], "err_fitted")} if any(r["part"] == "dg" for r in rows) else None)
 
