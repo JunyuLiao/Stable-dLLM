@@ -1,0 +1,56 @@
+{
+ "arms": [
+  "geo_fp8_masked",
+  "geo_fp8_r1",
+  "geo_fp8_r1_masked",
+  "geo_bf16_r1"
+ ],
+ "branch": "multi-models",
+ "cohort": "dev26",
+ "command": "ruler",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "Global_Supervisor/DECISION_LOG.md",
+  "Global_Supervisor/README.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/gate2k_paper_hardening_20261223/stage3/masked_rows_dev26/sdar/geo_bf16_r1/records.jsonl",
+  "results/gate2k_paper_hardening_20261223/stage3/masked_rows_dev26/sdar/geo_fp8_masked/records.jsonl",
+  "results/gate2k_paper_hardening_20261223/stage3/masked_rows_dev26/sdar/geo_fp8_r1/records.jsonl",
+  "results/gate2k_paper_hardening_20261223/stage3/masked_rows_dev26/sdar/geo_fp8_r1_masked/records.jsonl",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "2K",
+ "gate_cumulative": {
+  "capture": 0,
+  "cute": 1,
+  "triton": 14
+ },
+ "git_commit": "1d8cf432321155022d68aab46683bb8ae27b61d8",
+ "lease_hours": 5.3252,
+ "model": "llada",
+ "out": "results/gate2k_paper_hardening_20261223/stage3/masked_rows_dev26",
+ "parity": [
+  true,
+  true
+ ],
+ "read_only": {
+  "new_changes": [],
+  "paths_checked": 375,
+  "pending_before_this_gate": [
+   " M Global_Supervisor/README.md",
+   "M Global_Supervisor/DECISION_LOG.md"
+  ],
+  "unchanged": false
+ },
+ "render_sha256": "635d3b72abed41bf0e7e15a628be4a1e1cff731cf0bdf6d9d2990cc91d61a14c",
+ "rmsnorm_pin": null,
+ "seconds": 414.2,
+ "status": "complete",
+ "utc": "2026-12-24T05:23:56.111163+00:00"
+}
