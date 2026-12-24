@@ -1,0 +1,56 @@
+{
+ "after": {
+  "clocks_sm_mhz": 345,
+  "compute_apps": 0,
+  "compute_mode": "Default",
+  "ecc_uncorrected": 0,
+  "memory_used_mib": 0,
+  "utilization_pct": 0
+ },
+ "before": {
+  "clocks_sm_mhz": 1980,
+  "compute_apps": 2,
+  "compute_mode": "Exclusive_Process",
+  "ecc_uncorrected": 0,
+  "memory_used_mib": 587,
+  "utilization_pct": 6
+ },
+ "clock_resets": {
+  "all_reset": true,
+  "blocks": 0,
+  "detail": []
+ },
+ "clocks_locked_in_this_gate": false,
+ "compute_apps": 0,
+ "compute_mode": "Default",
+ "decision": "D-104",
+ "ecc_uncorrected": 0,
+ "final_rgc_returncode": 0,
+ "gate": "5-stage0",
+ "lease_hours_at_release": 1.5362,
+ "lease_hours_at_release_request": 1.5359,
+ "lease_started_utc": "2026-12-24T21:16:49.434551+00:00",
+ "memory_used_mib": 0,
+ "monitors_stopped": {
+  "signal": "SIGTERM",
+  "signalled": [
+   "health.sh",
+   "watchdog.sh"
+  ]
+ },
+ "never_sigkill": true,
+ "private_cache_purged": true,
+ "release_returncode": 0,
+ "released_before_hard_cap": true,
+ "released_receipt": {
+  "restored_compute_mode": "DEFAULT",
+  "status": "released",
+  "utc": "2026-12-24T22:48:59.876739+00:00"
+ },
+ "reservation_markers_sanitized": [
+  "lease.json"
+ ],
+ "utc": "2026-12-24T22:49:03.206264+00:00",
+ "utilization_pct": 0,
+ "verified": true
+}

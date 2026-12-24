@@ -1,0 +1,61 @@
+{
+ "arms": {
+  "dense": "native_dense",
+  "timing": [
+   "a4b:c2:r4",
+   "sota:mage@paper_k1024_d2",
+   "sota:sparse_d@paper_r30"
+  ]
+ },
+ "branch": "multi-models",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "README.md",
+  "experiments/gate5_stage0_report.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "5-stage0",
+ "gate3": {
+  "fast_lse_adoption": "results/gate3_final_e2e_serving_20261212/final_report/attempt001/gate3_fast_lse_adoption.json",
+  "fast_lse_rows": 5,
+  "gate113_adoption": "results/gate1_13_principled_alloc_fast_lse_20261208/stage1_kernels/attempt001/fast_lse_adoption.json",
+  "selector_adoption": "results/gate3_final_e2e_serving_20261212/stage1_kernels/attempt001/selector_adoption.json",
+  "selector_geometries": 13
+ },
+ "gate_cumulative": {
+  "capture": 0,
+  "cute": 2,
+  "triton": 29
+ },
+ "git_commit": "338da75182532bfce433eae254b6347fde8d29ea",
+ "lease_hours": 1.4626,
+ "model": "llada",
+ "panels": [
+  "lbv1",
+  "lbv1_raw",
+  "math",
+  "lcb",
+  "aime"
+ ],
+ "phase": "both",
+ "read_only": {
+  "new_changes": [],
+  "paths_checked": 390,
+  "pending_before_this_gate": [],
+  "unchanged": true
+ },
+ "requests": {
+  "aime": 5,
+  "lbv1": 16,
+  "lbv1_raw": 5,
+  "lcb": 15,
+  "math": 25,
+  "timing": 16
+ },
+ "rmsnorm_pin": null,
+ "seconds": 3437.5,
+ "status": "complete",
+ "utc": "2026-12-24T22:44:34.630696+00:00"
+}

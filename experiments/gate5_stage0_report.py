@@ -23,12 +23,14 @@ from experiments import gate5_stage0_common as c  # noqa: E402
 RES = REPO / "results"
 S1, S2, S3 = (RES / x for x in ("gate2s1_paper_sota_e2e_20261215", "gate2s2_dg_fair_sota_20261216", "gate2s3_humaneval164_20261216"))
 THINK = ("math", "lcb", "aime")
+MATH_SUBSET = 100                                                 # MATH-500 items (official level mix) for the baselines on SDAR / LLaDA
+SUBSET = 50                                                        # LongBench items per task in the cheaper baseline option
 OFFICIAL = dict(math=dict(level1=43, level2=90, level3=105, level4=128, level5=134), aime=dict(aime24=30, aime25=30),
                 lcb_v6_increment_175=dict(easy=43, medium=52, hard=80), lcb_v5_window_279=dict(easy=67, medium=89, hard=123), lcb_full_window_454=dict(easy=110, medium=141, hard=203))
-# Length from which the locked sparse step beats dense at B = 1: Gate 3 crossover table (LLaDA interpolated); DG sparse arms run under PIECEWISE and
-# were slower than dense at 32K (Gate 2S-2) and faster at a median of 107K (Gate 2S-2 LongBench v2), so only a bracket is known.
+# Length from which the locked sparse step beats dense at B = 1: Gate 3 crossover table (LLaDA interpolated); DG has only a
+# bracket: on matched LongBench v2 items (Gate 2S-2) the sparse step costs 1.16x dense below 60K, 1.05x at 60-100K and 0.87x above 100K.
 LSTAR = dict(sdar=4096, llada=7074, dg=None)
-DG_BRACKET = (32768, 106000)
+DG_BRACKET = (60000, 100000)
 FAMILIES = {"MAGE": ("sota:mage@paper_k1024_d2", "sota:mage@paper_k1024"), "Sparse-dLLM": ("sota:sparse_d@paper_r30",), "Step-dLLM": ("sota:step_dllm@paper_d4",),
             "FlashBlock": ("sota:flashblock@tau2",), "RISA": ("sota:risa@paper_def",), "BLASST": ("sota:blasst@paper_cal70",)}
 SHORT = {"MAGE": ("sota:mage@paper_k512_d2", "sota:mage@paper_k512_d5"), "Sparse-dLLM": ("sota:sparse_d@paper_short",), "Step-dLLM": ("sota:step_dllm@paper_short",),
@@ -132,7 +134,7 @@ def timing_file(model):
 
 
 def timing_ratios(model):
-    """(panel kind, arm) -> step-time ratio to the dense arm of the same item, geometric mean over items."""
+    """(panel kind, arm) -> step-time ratio to the dense arm of the same item, median over items (robust to a first-use compile)."""
     f = timing_file(model)
     rows = [r for r in (c.load_jsonl(f) if f.exists() else []) if not r.get("compiles_inside")]
     base, out = {}, collections.defaultdict(list)
@@ -143,7 +145,7 @@ def timing_ratios(model):
     for r in rows:
         if r["arm"] != ref and r["item_key"] in base:
             out["lbv1" if r["panel"] == "lbv1" else "think", r["arm"]].append(r["S_over_N_ms"] / base[r["item_key"]]["S_over_N_ms"])
-    return {k: float(np.exp(np.mean(np.log(v)))) for k, v in out.items()}, base
+    return {k: float(np.median(v)) for k, v in out.items()}, base
 
 
 def full_over_piecewise(base):
@@ -159,6 +161,13 @@ def pick(table, names):
     return next((table[n] for n in names if n in table), None)
 
 
+def stable_ratio(model):
+    """Locked arm over dense, pooled step time on the paired LongBench items of Gate 2J (150 / 150 / 80 items, same runner and arm)."""
+    d = lb_data(model)
+    ms = lambda a: sum(x[4] for x in d[a] if x[6] == "gate2j") / sum(x[3] for x in d[a] if x[6] == "gate2j")
+    return float(ms(c.STABLE[model]) / ms(c.DENSE[model]))
+
+
 def think_ratios(model):
     """family -> decode-time ratio to the headline dense arm at the short lengths of thinking panels."""
     t, base = timing_ratios(model)
@@ -169,8 +178,9 @@ def think_ratios(model):
     mage = t.get(("think", c.MAGE[model]))
     scale = mage / earlier["MAGE"] if mage else 1.
     out = {f: runner * (mage if f == "MAGE" and mage else earlier[f] * scale) for f in FAMILIES}
-    stable = t.get(("think", c.STABLE[model]))
-    return dict(stable=runner * (stable or 1.1), sota=out, runner_factor=runner, mage_probe_over_earlier=scale, timed=dict(stable=bool(stable), mage=bool(mage)))
+    probe, pooled = t.get(("think", c.STABLE[model])), stable_ratio(model)
+    return dict(stable=runner * probe if model == "dg" and probe else pooled, stable_probe_median=runner * probe if probe else None, stable_earlier_pooled=pooled, sota=out, runner_factor=runner,
+                mage_probe_over_earlier=scale, timed=dict(stable=bool(probe), mage=bool(mage)))
 
 
 # ================================================================================================ projection
@@ -212,11 +222,7 @@ def lb_cost(model):
     dense_step = fit([d[1] for d in D], [d[4] / d[3] for d in D], 1)
     prefill = fit([d[1] for d in D], [d[5] for d in D], 2 if model != "sdar" else 1)
     known = {t: np.mean([d[3] for d in D if d[0] == t]) for t in {d[0] for d in D}}
-    t, base = timing_ratios(model)
-    runner = full_over_piecewise(base) if model == "dg" else 1.
-    stable = np.sum([d[4] for d in data[c.STABLE[model]]]) / np.sum([d[3] for d in data[c.STABLE[model]]]) if data[c.STABLE[model]] else None
-    dense_ms = np.sum([d[4] for d in D if d[6] == "gate2j"]) / max(1, np.sum([d[3] for d in D if d[6] == "gate2j"]))
-    stable = stable / dense_ms if stable else runner * t.get(("lbv1", c.STABLE[model]), 1.1)
+    stable = stable_ratio(model)
     anchors = [prior(model, w) for w in PRIOR[model]]
     limit = c.WINDOW[model] - c.RESERVE[model]
 
@@ -242,6 +248,12 @@ def lb_cost(model):
         for f, v in row["sota_h"].items():
             tot["sota_" + f] += v
     arms, sota = 10, sum(tot["sota_" + f] for f in FAMILIES)
+    count = collections.Counter(d[0] for d in D)
+    cv = float(np.median([np.std([d[3] for d in D if d[0] == t], ddof=1) / known[t] for t in known if count[t] >= 5]))
+    cost = {t: r["dense_h"] + 3 * r["stable_each_h"] + sum(r["sota_h"].values()) for t, r in out.items()}
+    rel = float(np.sqrt(sum((v * cv / np.sqrt(max(1, count[t]))) ** 2 for t, v in cost.items())) / (sum(cost.values()) + tot["prefill_h"]))
+    sub = {t: min(1., SUBSET / r["items"]) for t, r in out.items()}      # baselines on at most SUBSET items per task
+    sota_sub = sum(sub[t] * (sum(r["sota_h"].values()) + (6 * r["prefill_h"] if model == "dg" else 0)) for t, r in out.items())
     shared = model != "dg"                                             # the vLLM worker prefills every request again
     decode = tot["dense_h"] + 3 * tot["stable_each_h"] + sota
     check = [d for d in D if d[6] == "probe"]
@@ -250,6 +262,7 @@ def lb_cost(model):
     return dict(items=tot["items"], prefill_once_h=tot["prefill_h"], dense_h=tot["dense_h"] + tot["prefill_h"], stable_each_h=tot["stable_each_h"] + (0 if shared else tot["prefill_h"]),
                 stable_3_h=3 * (tot["stable_each_h"] + (0 if shared else tot["prefill_h"])), sota_h={f: tot["sota_" + f] + (0 if shared else tot["prefill_h"]) for f in FAMILIES},
                 sota_6_h=sota + (0 if shared else 6 * tot["prefill_h"]), total_h=decode + tot["prefill_h"] * (1 if shared else arms), total_without_shared_prefill_h=decode + arms * tot["prefill_h"],
+                items_seen_per_task=dict(count), steps_cv_within_task=cv, relative_standard_error=rel, sota_6_h_on_subset=sota_sub, subset_items=int(sum(sub[t] * r["items"] for t, r in out.items())),
                 prefill_shared=shared, step_model_vs_probe_items=round(pred / real, 3) if real else None, sota_scale_from_probe={f: round(s, 3) for f, (_, s) in steps.items()}, per_task=out)
 
 
@@ -276,6 +289,20 @@ def batching():
     return {f"{m}_{L // 1024}K_{a}": round(8 * v / w[m, 8, L, a], 2) for (m, b, L, a), v in w.items() if b == 1 and (m, 8, L, a) in w and a in ("dense_std", "locked")}
 
 
+def options(cost):
+    """Hours of the full grid and of the recommended cut, per model and panel."""
+    full = {p: {m: v["total_h"] for m, v in cost[p].items()} for p in ("longbench_v1_3750", "math_500", "lcb_v6_increment_175", "aime24_25_60")}
+    lb, math = cost["longbench_v1_3750"], cost["math_500"]
+    cut = dict(longbench_v1_3750={m: v["dense_h"] + v["stable_3_h"] + v["sota_6_h_on_subset"] for m, v in lb.items()},
+               math_500={m: v["dense_h"] + v["stable_3_h"] + v["sota_6_h"] * (1. if m == "dg" else MATH_SUBSET / 500) for m, v in math.items()},
+               lcb_v6_increment_175={m: full["lcb_v6_increment_175"][m] for m in ("llada", "dg")}, aime24_25_60=dict(dg=full["aime24_25_60"]["dg"]))
+    ours = {m: lb[m]["dense_h"] - lb[m]["prefill_once_h"] + lb[m]["stable_3_h"] + math[m]["dense_h"] + math[m]["stable_3_h"] for m in ("sdar", "llada")}
+    ours["llada"] += cost["lcb_v6_increment_175"]["llada"]["dense_h"] + cost["lcb_v6_increment_175"]["llada"]["stable_3_h"]
+    total = lambda g: dict(per_panel=g, per_model={m: sum(v.get(m, 0.) for v in g.values()) for m in c.MODELS}, total_h=sum(x for v in g.values() for x in v.values()))
+    return dict(full_grid=total(full), recommended=dict(total(cut), rule="dense and the three Stable-dLLM levels on every item; the six baselines on 50 LongBench items per task and on 100 MATH-500 items for SDAR and "
+                "LLaDA; LiveCodeBench without SDAR; AIME on DiffusionGemma only"), dense_and_stable_decode_hours_in_recommended=ours)
+
+
 def rounded(x):
     return {k: rounded(v) for k, v in x.items()} if isinstance(x, dict) else [rounded(v) for v in x] if isinstance(x, list) else round(x, 3) if isinstance(x, float) else x
 
@@ -285,7 +312,7 @@ def cmd_cost():
                   lcb_full_window_454=("lcb", "lcb_full_window_454"))
     cost = {name: {m: think_cost(m, *a) for m in c.MODELS} for name, a in panels.items()}
     cost["longbench_v1_3750"] = {m: lb_cost(m) for m in c.MODELS}
-    out = dict(gate=c.GATE, utc=c.utc(), **c.git_identity(), unit="H100 hours, one seed, one request at a time, audited runners", method=" ".join(__doc__.split("\n\n")[1].split()),
+    out = dict(gate=c.GATE, utc=c.utc(), **c.git_identity(), options=options(cost), unit="H100 hours, one seed, one request at a time, audited runners", method=" ".join(__doc__.split("\n\n")[1].split()),
                arms="dense + 3 Stable-dLLM skip levels + 6 SOTA families at the paper setting = 10", step_time_ratios={m: think_ratios(m) for m in c.MODELS}, panels=cost,
                ruler128k_topup={m: ruler_topup(m) for m in ("llada", "dg")}, batching_throughput_gain_at_8=batching(),
                batching_note="Gate 2K compiled runtime at 1755 MHz; the audited SOTA runners and the DG worker have no batch path today, so none of this is in the hours above")
@@ -295,6 +322,7 @@ def cmd_cost():
     for m in c.MODELS:
         v = cost["longbench_v1_3750"][m]
         print("lb", m, {k: rounded(v[k]) for k in ("prefill_once_h", "step_model_vs_probe_items", "sota_scale_from_probe", "total_without_shared_prefill_h")})
+    print("options", json.dumps(rounded(out["options"]), indent=1))
     print("ratios", rounded(out["step_time_ratios"]), "\nruler", rounded(out["ruler128k_topup"]), "\nbatch", out["batching_throughput_gain_at_8"])
 
 

@@ -6090,3 +6090,16 @@ Sources: `results/gate2s1_paper_sota_e2e_20261215/final_report/attempt001/` (`go
   - `em:2` and `geo@90` have different tile budgets; do not call that comparison matched.
 - **Corrected:** the "LLaDA runs 14-18% slower live" statement was a benchmark bug.
 - Sources: `results/gate2k_paper_hardening_20261223/final_report/attempt001/summary.md`, `receipt.json`, `final_complete.json`.
+
+## 2026-12-24 — Close Gate 5 Stage 0 (D-104): recommendations for PI Checkpoint 0
+
+- **Recommended, not yet decided by the PI:** AIME 24+25 on DiffusionGemma only; LiveCodeBench on the 175 problems of 2025-01 to 2025-04 without SDAR; baselines on 50 LongBench items per task and on 100 MATH-500
+  items for SDAR and LLaDA; dense and Stable-dLLM moved to the compiled runtime first.
+- **Planning assumptions that failed:**
+  - SDAR has no thinking mode. Its long outputs are repetition loops.
+  - MATH-500 answers are short on all three models (medians 464, 511 and 1,239 tokens), so no "long decoding speedup" claim is supported there.
+  - The LongBench v1 grid costs about 136 GPU-h, not the 15-22 of the roadmap.
+- **Rules adopted:**
+  - Warm up every arm, not only dense, and drop any timing with compiled kernels inside it.
+  - Keep the official LiveCodeBench grader for every arm, although it rejects loops over `sys.stdin`.
+- Sources: `results/gate5_stage0_feasibility_20261224/final_report/attempt001/summary.md`, `stage1_recommendation.md`, `receipt.json`, `final_complete.json`.

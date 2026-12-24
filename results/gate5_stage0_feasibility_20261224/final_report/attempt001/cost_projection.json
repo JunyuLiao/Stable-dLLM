@@ -1,0 +1,1433 @@
+{
+ "arms": "dense + 3 Stable-dLLM skip levels + 6 SOTA families at the paper setting = 10",
+ "batching_note": "Gate 2K compiled runtime at 1755 MHz; the audited SOTA runners and the DG worker have no batch path today, so none of this is in the hours above",
+ "batching_throughput_gain_at_8": {
+  "llada_16K_dense_std": 3.65,
+  "llada_16K_locked": 3.48,
+  "llada_32K_dense_std": 2.84,
+  "llada_32K_locked": 3.0,
+  "sdar_32K_dense_std": 1.82,
+  "sdar_32K_locked": 1.66
+ },
+ "branch": "multi-models",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "experiments/gate5_stage0_report.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "5-stage0",
+ "git_commit": "338da75182532bfce433eae254b6347fde8d29ea",
+ "method": "Cost model. One item costs ``prefill(P) + N * step``. Thinking panels: dense seconds per item are the probe's own, weighted by the official stratum counts; every other arm is dense times its step-time ratio (same number of steps assumed). LongBench v1: steps per item come from each task's earlier Gate 2F / 2J records plus this probe, step time and prefill are fits in the prompt length, summed over all 3,750 real prompt lengths. Arms timed in this probe use the measured ratio; the others use their ratio to MAGE in earlier gates, which ran on the same runners.",
+ "options": {
+  "dense_and_stable_decode_hours_in_recommended": {
+   "llada": 70.914,
+   "sdar": 17.616
+  },
+  "full_grid": {
+   "per_model": {
+    "dg": 18.838,
+    "llada": 251.759,
+    "sdar": 114.951
+   },
+   "per_panel": {
+    "aime24_25_60": {
+     "dg": 1.656,
+     "llada": 39.13,
+     "sdar": 9.892
+    },
+    "lcb_v6_increment_175": {
+     "dg": 5.803,
+     "llada": 7.971,
+     "sdar": 19.736
+    },
+    "longbench_v1_3750": {
+     "dg": 8.306,
+     "llada": 81.606,
+     "sdar": 45.624
+    },
+    "math_500": {
+     "dg": 3.073,
+     "llada": 123.052,
+     "sdar": 39.7
+    }
+   },
+   "total_h": 385.549
+  },
+  "recommended": {
+   "per_model": {
+    "dg": 14.545,
+    "llada": 107.097,
+    "sdar": 32.533
+   },
+   "per_panel": {
+    "aime24_25_60": {
+     "dg": 1.656
+    },
+    "lcb_v6_increment_175": {
+     "dg": 5.803,
+     "llada": 7.971
+    },
+    "longbench_v1_3750": {
+     "dg": 4.012,
+     "llada": 41.323,
+     "sdar": 18.487
+    },
+    "math_500": {
+     "dg": 3.073,
+     "llada": 57.803,
+     "sdar": 14.046
+    }
+   },
+   "rule": "dense and the three Stable-dLLM levels on every item; the six baselines on 50 LongBench items per task and on 100 MATH-500 items for SDAR and LLaDA; LiveCodeBench without SDAR; AIME on DiffusionGemma only",
+   "total_h": 154.175
+  }
+ },
+ "panels": {
+  "aime24_25_60": {
+   "dg": {
+    "dense_h": 0.111,
+    "dense_h_90": [
+     0.07,
+     0.16
+    ],
+    "items": 60,
+    "sota_6_h": 1.122,
+    "sota_h": {
+     "BLASST": 0.177,
+     "FlashBlock": 0.188,
+     "MAGE": 0.171,
+     "RISA": 0.176,
+     "Sparse-dLLM": 0.188,
+     "Step-dLLM": 0.221
+    },
+    "stable_3_h": 0.423,
+    "stable_each_h": 0.141,
+    "strata_without_probe_items": [],
+    "total_h": 1.656,
+    "total_h_90": [
+     1.041,
+     2.379
+    ]
+   },
+   "llada": {
+    "dense_h": 3.104,
+    "dense_h_90": [
+     1.31,
+     4.9
+    ],
+    "items": 60,
+    "sota_6_h": 25.936,
+    "sota_h": {
+     "BLASST": 4.329,
+     "FlashBlock": 4.728,
+     "MAGE": 4.175,
+     "RISA": 4.05,
+     "Sparse-dLLM": 4.31,
+     "Step-dLLM": 4.344
+    },
+    "stable_3_h": 10.09,
+    "stable_each_h": 3.363,
+    "strata_without_probe_items": [],
+    "total_h": 39.13,
+    "total_h_90": [
+     16.514,
+     61.772
+    ]
+   },
+   "sdar": {
+    "dense_h": 0.397,
+    "dense_h_90": [
+     0.25,
+     0.54
+    ],
+    "items": 60,
+    "sota_6_h": 7.99,
+    "sota_h": {
+     "BLASST": 1.445,
+     "FlashBlock": 1.475,
+     "MAGE": 1.254,
+     "RISA": 1.11,
+     "Sparse-dLLM": 1.343,
+     "Step-dLLM": 1.364
+    },
+    "stable_3_h": 1.505,
+    "stable_each_h": 0.502,
+    "strata_without_probe_items": [],
+    "total_h": 9.892,
+    "total_h_90": [
+     6.234,
+     13.466
+    ]
+   }
+  },
+  "lcb_full_window_454": {
+   "dg": {
+    "dense_h": 1.0,
+    "dense_h_90": [
+     0.65,
+     1.4
+    ],
+    "items": 454,
+    "sota_6_h": 10.071,
+    "sota_h": {
+     "BLASST": 1.59,
+     "FlashBlock": 1.687,
+     "MAGE": 1.537,
+     "RISA": 1.584,
+     "Sparse-dLLM": 1.687,
+     "Step-dLLM": 1.985
+    },
+    "stable_3_h": 3.795,
+    "stable_each_h": 1.265,
+    "strata_without_probe_items": [],
+    "total_h": 14.865,
+    "total_h_90": [
+     9.666,
+     20.819
+    ]
+   },
+   "llada": {
+    "dense_h": 1.628,
+    "dense_h_90": [
+     1.06,
+     2.35
+    ],
+    "items": 454,
+    "sota_6_h": 13.605,
+    "sota_h": {
+     "BLASST": 2.271,
+     "FlashBlock": 2.48,
+     "MAGE": 2.19,
+     "RISA": 2.124,
+     "Sparse-dLLM": 2.261,
+     "Step-dLLM": 2.279
+    },
+    "stable_3_h": 5.293,
+    "stable_each_h": 1.764,
+    "strata_without_probe_items": [],
+    "total_h": 20.526,
+    "total_h_90": [
+     13.363,
+     29.625
+    ]
+   },
+   "sdar": {
+    "dense_h": 2.055,
+    "dense_h_90": [
+     0.52,
+     3.93
+    ],
+    "items": 454,
+    "sota_6_h": 41.398,
+    "sota_h": {
+     "BLASST": 7.485,
+     "FlashBlock": 7.641,
+     "MAGE": 6.495,
+     "RISA": 5.752,
+     "Sparse-dLLM": 6.959,
+     "Step-dLLM": 7.068
+    },
+    "stable_3_h": 7.797,
+    "stable_each_h": 2.599,
+    "strata_without_probe_items": [],
+    "total_h": 51.251,
+    "total_h_90": [
+     12.967,
+     98.002
+    ]
+   }
+  },
+  "lcb_v5_window_279": {
+   "dg": {
+    "dense_h": 0.609,
+    "dense_h_90": [
+     0.4,
+     0.85
+    ],
+    "items": 279,
+    "sota_6_h": 6.139,
+    "sota_h": {
+     "BLASST": 0.97,
+     "FlashBlock": 1.029,
+     "MAGE": 0.937,
+     "RISA": 0.966,
+     "Sparse-dLLM": 1.028,
+     "Step-dLLM": 1.21
+    },
+    "stable_3_h": 2.313,
+    "stable_each_h": 0.771,
+    "strata_without_probe_items": [],
+    "total_h": 9.062,
+    "total_h_90": [
+     5.948,
+     12.64
+    ]
+   },
+   "llada": {
+    "dense_h": 0.996,
+    "dense_h_90": [
+     0.65,
+     1.43
+    ],
+    "items": 279,
+    "sota_6_h": 8.322,
+    "sota_h": {
+     "BLASST": 1.389,
+     "FlashBlock": 1.517,
+     "MAGE": 1.34,
+     "RISA": 1.299,
+     "Sparse-dLLM": 1.383,
+     "Step-dLLM": 1.394
+    },
+    "stable_3_h": 3.237,
+    "stable_each_h": 1.079,
+    "strata_without_probe_items": [],
+    "total_h": 12.555,
+    "total_h_90": [
+     8.194,
+     18.027
+    ]
+   },
+   "sdar": {
+    "dense_h": 1.264,
+    "dense_h_90": [
+     0.32,
+     2.4
+    ],
+    "items": 279,
+    "sota_6_h": 25.456,
+    "sota_h": {
+     "BLASST": 4.602,
+     "FlashBlock": 4.698,
+     "MAGE": 3.994,
+     "RISA": 3.537,
+     "Sparse-dLLM": 4.279,
+     "Step-dLLM": 4.346
+    },
+    "stable_3_h": 4.795,
+    "stable_each_h": 1.598,
+    "strata_without_probe_items": [],
+    "total_h": 31.515,
+    "total_h_90": [
+     7.98,
+     59.849
+    ]
+   }
+  },
+  "lcb_v6_increment_175": {
+   "dg": {
+    "dense_h": 0.39,
+    "dense_h_90": [
+     0.25,
+     0.55
+    ],
+    "items": 175,
+    "sota_6_h": 3.932,
+    "sota_h": {
+     "BLASST": 0.621,
+     "FlashBlock": 0.659,
+     "MAGE": 0.6,
+     "RISA": 0.618,
+     "Sparse-dLLM": 0.659,
+     "Step-dLLM": 0.775
+    },
+    "stable_3_h": 1.481,
+    "stable_each_h": 0.494,
+    "strata_without_probe_items": [],
+    "total_h": 5.803,
+    "total_h_90": [
+     3.718,
+     8.179
+    ]
+   },
+   "llada": {
+    "dense_h": 0.632,
+    "dense_h_90": [
+     0.41,
+     0.91
+    ],
+    "items": 175,
+    "sota_6_h": 5.283,
+    "sota_h": {
+     "BLASST": 0.882,
+     "FlashBlock": 0.963,
+     "MAGE": 0.85,
+     "RISA": 0.825,
+     "Sparse-dLLM": 0.878,
+     "Step-dLLM": 0.885
+    },
+    "stable_3_h": 2.055,
+    "stable_each_h": 0.685,
+    "strata_without_probe_items": [],
+    "total_h": 7.971,
+    "total_h_90": [
+     5.169,
+     11.472
+    ]
+   },
+   "sdar": {
+    "dense_h": 0.791,
+    "dense_h_90": [
+     0.2,
+     1.53
+    ],
+    "items": 175,
+    "sota_6_h": 15.942,
+    "sota_h": {
+     "BLASST": 2.882,
+     "FlashBlock": 2.942,
+     "MAGE": 2.501,
+     "RISA": 2.215,
+     "Sparse-dLLM": 2.68,
+     "Step-dLLM": 2.722
+    },
+    "stable_3_h": 3.003,
+    "stable_each_h": 1.001,
+    "strata_without_probe_items": [],
+    "total_h": 19.736,
+    "total_h_90": [
+     4.987,
+     38.153
+    ]
+   }
+  },
+  "longbench_v1_3750": {
+   "dg": {
+    "dense_h": 0.644,
+    "items": 3750,
+    "items_seen_per_task": {
+     "2wikimqa": 1,
+     "gov_report": 26,
+     "hotpotqa": 1,
+     "lcc": 26,
+     "multi_news": 6,
+     "multifieldqa_en": 1,
+     "musique": 1,
+     "narrativeqa": 1,
+     "passage_count": 1,
+     "passage_retrieval_en": 1,
+     "qasper": 1,
+     "qmsum": 26,
+     "repobench-p": 1,
+     "samsum": 1,
+     "trec": 1,
+     "triviaqa": 1
+    },
+    "per_task": {
+     "2wikimqa": {
+      "dense_h": 0.01,
+      "items": 200,
+      "prefill_h": 0.014,
+      "sota_h": {
+       "BLASST": 0.019,
+       "FlashBlock": 0.022,
+       "MAGE": 0.018,
+       "RISA": 0.018,
+       "Sparse-dLLM": 0.018,
+       "Step-dLLM": 0.022
+      },
+      "stable_each_h": 0.013,
+      "steps_per_item": 8.0
+     },
+     "gov_report": {
+      "dense_h": 0.043,
+      "items": 200,
+      "prefill_h": 0.019,
+      "sota_h": {
+       "BLASST": 0.092,
+       "FlashBlock": 0.108,
+       "MAGE": 0.084,
+       "RISA": 0.086,
+       "Sparse-dLLM": 0.084,
+       "Step-dLLM": 0.103
+      },
+      "stable_each_h": 0.058,
+      "steps_per_item": 34.231
+     },
+     "hotpotqa": {
+      "dense_h": 0.004,
+      "items": 200,
+      "prefill_h": 0.023,
+      "sota_h": {
+       "BLASST": 0.009,
+       "FlashBlock": 0.011,
+       "MAGE": 0.008,
+       "RISA": 0.008,
+       "Sparse-dLLM": 0.008,
+       "Step-dLLM": 0.01
+      },
+      "stable_each_h": 0.005,
+      "steps_per_item": 3.0
+     },
+     "lcc": {
+      "dense_h": 0.051,
+      "items": 500,
+      "prefill_h": 0.024,
+      "sota_h": {
+       "BLASST": 0.089,
+       "FlashBlock": 0.098,
+       "MAGE": 0.084,
+       "RISA": 0.086,
+       "Sparse-dLLM": 0.086,
+       "Step-dLLM": 0.106
+      },
+      "stable_each_h": 0.068,
+      "steps_per_item": 17.577
+     },
+     "multi_news": {
+      "dense_h": 0.044,
+      "items": 200,
+      "prefill_h": 0.008,
+      "sota_h": {
+       "BLASST": 0.074,
+       "FlashBlock": 0.082,
+       "MAGE": 0.071,
+       "RISA": 0.073,
+       "Sparse-dLLM": 0.073,
+       "Step-dLLM": 0.09
+      },
+      "stable_each_h": 0.059,
+      "steps_per_item": 38.833
+     },
+     "multifieldqa_en": {
+      "dense_h": 0.007,
+      "items": 150,
+      "prefill_h": 0.01,
+      "sota_h": {
+       "BLASST": 0.014,
+       "FlashBlock": 0.016,
+       "MAGE": 0.013,
+       "RISA": 0.013,
+       "Sparse-dLLM": 0.013,
+       "Step-dLLM": 0.016
+      },
+      "stable_each_h": 0.01,
+      "steps_per_item": 8.0
+     },
+     "musique": {
+      "dense_h": 0.007,
+      "items": 200,
+      "prefill_h": 0.027,
+      "sota_h": {
+       "BLASST": 0.016,
+       "FlashBlock": 0.02,
+       "MAGE": 0.014,
+       "RISA": 0.015,
+       "Sparse-dLLM": 0.014,
+       "Step-dLLM": 0.017
+      },
+      "stable_each_h": 0.009,
+      "steps_per_item": 5.0
+     },
+     "narrativeqa": {
+      "dense_h": 0.008,
+      "items": 200,
+      "prefill_h": 0.065,
+      "sota_h": {
+       "BLASST": 0.023,
+       "FlashBlock": 0.029,
+       "MAGE": 0.02,
+       "RISA": 0.02,
+       "Sparse-dLLM": 0.02,
+       "Step-dLLM": 0.023
+      },
+      "stable_each_h": 0.011,
+      "steps_per_item": 5.0
+     },
+     "passage_count": {
+      "dense_h": 0.009,
+      "items": 200,
+      "prefill_h": 0.026,
+      "sota_h": {
+       "BLASST": 0.022,
+       "FlashBlock": 0.026,
+       "MAGE": 0.02,
+       "RISA": 0.02,
+       "Sparse-dLLM": 0.02,
+       "Step-dLLM": 0.024
+      },
+      "stable_each_h": 0.013,
+      "steps_per_item": 7.0
+     },
+     "passage_retrieval_en": {
+      "dense_h": 0.004,
+      "items": 200,
+      "prefill_h": 0.021,
+      "sota_h": {
+       "BLASST": 0.009,
+       "FlashBlock": 0.01,
+       "MAGE": 0.008,
+       "RISA": 0.008,
+       "Sparse-dLLM": 0.008,
+       "Step-dLLM": 0.01
+      },
+      "stable_each_h": 0.005,
+      "steps_per_item": 3.0
+     },
+     "qasper": {
+      "dense_h": 0.011,
+      "items": 200,
+      "prefill_h": 0.011,
+      "sota_h": {
+       "BLASST": 0.019,
+       "FlashBlock": 0.022,
+       "MAGE": 0.018,
+       "RISA": 0.019,
+       "Sparse-dLLM": 0.018,
+       "Step-dLLM": 0.023
+      },
+      "stable_each_h": 0.014,
+      "steps_per_item": 9.0
+     },
+     "qmsum": {
+      "dense_h": 0.016,
+      "items": 200,
+      "prefill_h": 0.025,
+      "sota_h": {
+       "BLASST": 0.036,
+       "FlashBlock": 0.043,
+       "MAGE": 0.032,
+       "RISA": 0.033,
+       "Sparse-dLLM": 0.032,
+       "Step-dLLM": 0.039
+      },
+      "stable_each_h": 0.021,
+      "steps_per_item": 11.769
+     },
+     "repobench-p": {
+      "dense_h": 0.023,
+      "items": 500,
+      "prefill_h": 0.06,
+      "sota_h": {
+       "BLASST": 0.051,
+       "FlashBlock": 0.062,
+       "MAGE": 0.047,
+       "RISA": 0.048,
+       "Sparse-dLLM": 0.047,
+       "Step-dLLM": 0.057
+      },
+      "stable_each_h": 0.031,
+      "steps_per_item": 7.0
+     },
+     "samsum": {
+      "dense_h": 0.01,
+      "items": 200,
+      "prefill_h": 0.018,
+      "sota_h": {
+       "BLASST": 0.021,
+       "FlashBlock": 0.025,
+       "MAGE": 0.019,
+       "RISA": 0.02,
+       "Sparse-dLLM": 0.019,
+       "Step-dLLM": 0.024
+      },
+      "stable_each_h": 0.013,
+      "steps_per_item": 8.0
+     },
+     "trec": {
+      "dense_h": 0.007,
+      "items": 200,
+      "prefill_h": 0.013,
+      "sota_h": {
+       "BLASST": 0.014,
+       "FlashBlock": 0.016,
+       "MAGE": 0.013,
+       "RISA": 0.013,
+       "Sparse-dLLM": 0.013,
+       "Step-dLLM": 0.016
+      },
+      "stable_each_h": 0.01,
+      "steps_per_item": 6.0
+     },
+     "triviaqa": {
+      "dense_h": 0.004,
+      "items": 200,
+      "prefill_h": 0.021,
+      "sota_h": {
+       "BLASST": 0.008,
+       "FlashBlock": 0.01,
+       "MAGE": 0.008,
+       "RISA": 0.008,
+       "Sparse-dLLM": 0.008,
+       "Step-dLLM": 0.009
+      },
+      "stable_each_h": 0.005,
+      "steps_per_item": 3.0
+     }
+    },
+    "prefill_once_h": 0.387,
+    "prefill_shared": false,
+    "relative_standard_error": 0.037,
+    "sota_6_h": 5.469,
+    "sota_6_h_on_subset": 1.175,
+    "sota_h": {
+     "BLASST": 0.903,
+     "FlashBlock": 0.986,
+     "MAGE": 0.863,
+     "RISA": 0.875,
+     "Sparse-dLLM": 0.868,
+     "Step-dLLM": 0.975
+    },
+    "sota_scale_from_probe": {
+     "BLASST": 0.962,
+     "FlashBlock": 0.962,
+     "MAGE": 0.962,
+     "RISA": 0.962,
+     "Sparse-dLLM": 0.907,
+     "Step-dLLM": 0.962
+    },
+    "stable_3_h": 2.193,
+    "stable_each_h": 0.731,
+    "step_model_vs_probe_items": 0.946,
+    "steps_cv_within_task": 0.247,
+    "subset_items": 800,
+    "total_h": 8.306,
+    "total_without_shared_prefill_h": 8.306
+   },
+   "llada": {
+    "dense_h": 9.345,
+    "items": 3750,
+    "items_seen_per_task": {
+     "2wikimqa": 7,
+     "gov_report": 47,
+     "hotpotqa": 7,
+     "lcc": 32,
+     "multi_news": 12,
+     "multifieldqa_en": 1,
+     "musique": 7,
+     "narrativeqa": 1,
+     "passage_count": 1,
+     "passage_retrieval_en": 1,
+     "qasper": 1,
+     "qmsum": 41,
+     "repobench-p": 47,
+     "samsum": 1,
+     "trec": 1,
+     "triviaqa": 1
+    },
+    "per_task": {
+     "2wikimqa": {
+      "dense_h": 0.029,
+      "items": 200,
+      "prefill_h": 0.113,
+      "sota_h": {
+       "BLASST": 0.04,
+       "FlashBlock": 0.043,
+       "MAGE": 0.038,
+       "RISA": 0.037,
+       "Sparse-dLLM": 0.039,
+       "Step-dLLM": 0.04
+      },
+      "stable_each_h": 0.031,
+      "steps_per_item": 4.714
+     },
+     "gov_report": {
+      "dense_h": 1.941,
+      "items": 200,
+      "prefill_h": 0.155,
+      "sota_h": {
+       "BLASST": 2.688,
+       "FlashBlock": 2.925,
+       "MAGE": 2.589,
+       "RISA": 2.522,
+       "Sparse-dLLM": 2.626,
+       "Step-dLLM": 2.695
+      },
+      "stable_each_h": 2.103,
+      "steps_per_item": 318.34
+     },
+     "hotpotqa": {
+      "dense_h": 0.017,
+      "items": 200,
+      "prefill_h": 0.197,
+      "sota_h": {
+       "BLASST": 0.024,
+       "FlashBlock": 0.026,
+       "MAGE": 0.023,
+       "RISA": 0.023,
+       "Sparse-dLLM": 0.023,
+       "Step-dLLM": 0.024
+      },
+      "stable_each_h": 0.019,
+      "steps_per_item": 2.857
+     },
+     "lcc": {
+      "dense_h": 0.509,
+      "items": 500,
+      "prefill_h": 0.144,
+      "sota_h": {
+       "BLASST": 0.696,
+       "FlashBlock": 0.76,
+       "MAGE": 0.671,
+       "RISA": 0.652,
+       "Sparse-dLLM": 0.683,
+       "Step-dLLM": 0.699
+      },
+      "stable_each_h": 0.551,
+      "steps_per_item": 32.938
+     },
+     "multi_news": {
+      "dense_h": 1.779,
+      "items": 200,
+      "prefill_h": 0.044,
+      "sota_h": {
+       "BLASST": 2.432,
+       "FlashBlock": 2.654,
+       "MAGE": 2.345,
+       "RISA": 2.278,
+       "Sparse-dLLM": 2.386,
+       "Step-dLLM": 2.441
+      },
+      "stable_each_h": 1.928,
+      "steps_per_item": 287.5
+     },
+     "multifieldqa_en": {
+      "dense_h": 0.216,
+      "items": 150,
+      "prefill_h": 0.079,
+      "sota_h": {
+       "BLASST": 0.298,
+       "FlashBlock": 0.324,
+       "MAGE": 0.287,
+       "RISA": 0.279,
+       "Sparse-dLLM": 0.291,
+       "Step-dLLM": 0.299
+      },
+      "stable_each_h": 0.234,
+      "steps_per_item": 47.0
+     },
+     "musique": {
+      "dense_h": 0.034,
+      "items": 200,
+      "prefill_h": 0.239,
+      "sota_h": {
+       "BLASST": 0.048,
+       "FlashBlock": 0.052,
+       "MAGE": 0.046,
+       "RISA": 0.045,
+       "Sparse-dLLM": 0.047,
+       "Step-dLLM": 0.048
+      },
+      "stable_each_h": 0.037,
+      "steps_per_item": 5.714
+     },
+     "narrativeqa": {
+      "dense_h": 0.053,
+      "items": 200,
+      "prefill_h": 0.482,
+      "sota_h": {
+       "BLASST": 0.078,
+       "FlashBlock": 0.085,
+       "MAGE": 0.074,
+       "RISA": 0.071,
+       "Sparse-dLLM": 0.075,
+       "Step-dLLM": 0.077
+      },
+      "stable_each_h": 0.057,
+      "steps_per_item": 9.0
+     },
+     "passage_count": {
+      "dense_h": 0.03,
+      "items": 200,
+      "prefill_h": 0.224,
+      "sota_h": {
+       "BLASST": 0.042,
+       "FlashBlock": 0.046,
+       "MAGE": 0.041,
+       "RISA": 0.04,
+       "Sparse-dLLM": 0.041,
+       "Step-dLLM": 0.042
+      },
+      "stable_each_h": 0.033,
+      "steps_per_item": 5.0
+     },
+     "passage_retrieval_en": {
+      "dense_h": 0.012,
+      "items": 200,
+      "prefill_h": 0.188,
+      "sota_h": {
+       "BLASST": 0.017,
+       "FlashBlock": 0.018,
+       "MAGE": 0.016,
+       "RISA": 0.016,
+       "Sparse-dLLM": 0.016,
+       "Step-dLLM": 0.017
+      },
+      "stable_each_h": 0.013,
+      "steps_per_item": 2.0
+     },
+     "qasper": {
+      "dense_h": 0.179,
+      "items": 200,
+      "prefill_h": 0.079,
+      "sota_h": {
+       "BLASST": 0.245,
+       "FlashBlock": 0.267,
+       "MAGE": 0.236,
+       "RISA": 0.23,
+       "Sparse-dLLM": 0.24,
+       "Step-dLLM": 0.246
+      },
+      "stable_each_h": 0.194,
+      "steps_per_item": 29.0
+     },
+     "qmsum": {
+      "dense_h": 0.425,
+      "items": 200,
+      "prefill_h": 0.209,
+      "sota_h": {
+       "BLASST": 0.591,
+       "FlashBlock": 0.643,
+       "MAGE": 0.569,
+       "RISA": 0.556,
+       "Sparse-dLLM": 0.577,
+       "Step-dLLM": 0.593
+      },
+      "stable_each_h": 0.46,
+      "steps_per_item": 70.195
+     },
+     "repobench-p": {
+      "dense_h": 0.76,
+      "items": 500,
+      "prefill_h": 0.467,
+      "sota_h": {
+       "BLASST": 1.056,
+       "FlashBlock": 1.148,
+       "MAGE": 1.017,
+       "RISA": 0.992,
+       "Sparse-dLLM": 1.03,
+       "Step-dLLM": 1.058
+      },
+      "stable_each_h": 0.823,
+      "steps_per_item": 50.064
+     },
+     "samsum": {
+      "dense_h": 0.269,
+      "items": 200,
+      "prefill_h": 0.146,
+      "sota_h": {
+       "BLASST": 0.371,
+       "FlashBlock": 0.404,
+       "MAGE": 0.358,
+       "RISA": 0.349,
+       "Sparse-dLLM": 0.363,
+       "Step-dLLM": 0.372
+      },
+      "stable_each_h": 0.291,
+      "steps_per_item": 44.0
+     },
+     "trec": {
+      "dense_h": 0.025,
+      "items": 200,
+      "prefill_h": 0.107,
+      "sota_h": {
+       "BLASST": 0.034,
+       "FlashBlock": 0.037,
+       "MAGE": 0.033,
+       "RISA": 0.032,
+       "Sparse-dLLM": 0.033,
+       "Step-dLLM": 0.034
+      },
+      "stable_each_h": 0.027,
+      "steps_per_item": 4.0
+     },
+     "triviaqa": {
+      "dense_h": 0.012,
+      "items": 200,
+      "prefill_h": 0.182,
+      "sota_h": {
+       "BLASST": 0.017,
+       "FlashBlock": 0.018,
+       "MAGE": 0.016,
+       "RISA": 0.016,
+       "Sparse-dLLM": 0.016,
+       "Step-dLLM": 0.017
+      },
+      "stable_each_h": 0.013,
+      "steps_per_item": 2.0
+     }
+    },
+    "prefill_once_h": 3.055,
+    "prefill_shared": true,
+    "relative_standard_error": 0.042,
+    "sota_6_h": 51.816,
+    "sota_6_h_on_subset": 11.533,
+    "sota_h": {
+     "BLASST": 8.677,
+     "FlashBlock": 9.452,
+     "MAGE": 8.36,
+     "RISA": 8.137,
+     "Sparse-dLLM": 8.488,
+     "Step-dLLM": 8.703
+    },
+    "sota_scale_from_probe": {
+     "BLASST": 0.855,
+     "FlashBlock": 0.855,
+     "MAGE": 0.855,
+     "RISA": 0.855,
+     "Sparse-dLLM": 0.844,
+     "Step-dLLM": 0.855
+    },
+    "stable_3_h": 20.446,
+    "stable_each_h": 6.815,
+    "step_model_vs_probe_items": 1.006,
+    "steps_cv_within_task": 0.384,
+    "subset_items": 800,
+    "total_h": 81.606,
+    "total_without_shared_prefill_h": 109.101
+   },
+   "sdar": {
+    "dense_h": 3.264,
+    "items": 3750,
+    "items_seen_per_task": {
+     "2wikimqa": 7,
+     "gov_report": 47,
+     "hotpotqa": 7,
+     "lcc": 32,
+     "multi_news": 12,
+     "multifieldqa_en": 1,
+     "musique": 7,
+     "narrativeqa": 1,
+     "passage_count": 1,
+     "passage_retrieval_en": 1,
+     "qasper": 1,
+     "qmsum": 41,
+     "repobench-p": 47,
+     "samsum": 1,
+     "trec": 1,
+     "triviaqa": 1
+    },
+    "per_task": {
+     "2wikimqa": {
+      "dense_h": 0.034,
+      "items": 200,
+      "prefill_h": 0.044,
+      "sota_h": {
+       "BLASST": 0.1,
+       "FlashBlock": 0.102,
+       "MAGE": 0.087,
+       "RISA": 0.076,
+       "Sparse-dLLM": 0.088,
+       "Step-dLLM": 0.094
+      },
+      "stable_each_h": 0.043,
+      "steps_per_item": 8.714
+     },
+     "gov_report": {
+      "dense_h": 0.365,
+      "items": 200,
+      "prefill_h": 0.064,
+      "sota_h": {
+       "BLASST": 1.117,
+       "FlashBlock": 1.134,
+       "MAGE": 0.971,
+       "RISA": 0.852,
+       "Sparse-dLLM": 0.983,
+       "Step-dLLM": 1.049
+      },
+      "stable_each_h": 0.461,
+      "steps_per_item": 97.17
+     },
+     "hotpotqa": {
+      "dense_h": 0.02,
+      "items": 200,
+      "prefill_h": 0.086,
+      "sota_h": {
+       "BLASST": 0.064,
+       "FlashBlock": 0.065,
+       "MAGE": 0.056,
+       "RISA": 0.049,
+       "Sparse-dLLM": 0.056,
+       "Step-dLLM": 0.06
+      },
+      "stable_each_h": 0.026,
+      "steps_per_item": 5.571
+     },
+     "lcc": {
+      "dense_h": 0.276,
+      "items": 500,
+      "prefill_h": 0.036,
+      "sota_h": {
+       "BLASST": 0.787,
+       "FlashBlock": 0.802,
+       "MAGE": 0.683,
+       "RISA": 0.604,
+       "Sparse-dLLM": 0.699,
+       "Step-dLLM": 0.742
+      },
+      "stable_each_h": 0.349,
+      "steps_per_item": 27.531
+     },
+     "multi_news": {
+      "dense_h": 0.405,
+      "items": 200,
+      "prefill_h": 0.011,
+      "sota_h": {
+       "BLASST": 1.148,
+       "FlashBlock": 1.171,
+       "MAGE": 0.997,
+       "RISA": 0.881,
+       "Sparse-dLLM": 1.021,
+       "Step-dLLM": 1.083
+      },
+      "stable_each_h": 0.512,
+      "steps_per_item": 100.417
+     },
+     "multifieldqa_en": {
+      "dense_h": 0.049,
+      "items": 150,
+      "prefill_h": 0.031,
+      "sota_h": {
+       "BLASST": 0.146,
+       "FlashBlock": 0.149,
+       "MAGE": 0.127,
+       "RISA": 0.112,
+       "Sparse-dLLM": 0.129,
+       "Step-dLLM": 0.138
+      },
+      "stable_each_h": 0.062,
+      "steps_per_item": 17.0
+     },
+     "musique": {
+      "dense_h": 0.062,
+      "items": 200,
+      "prefill_h": 0.106,
+      "sota_h": {
+       "BLASST": 0.201,
+       "FlashBlock": 0.204,
+       "MAGE": 0.175,
+       "RISA": 0.153,
+       "Sparse-dLLM": 0.176,
+       "Step-dLLM": 0.188
+      },
+      "stable_each_h": 0.078,
+      "steps_per_item": 17.429
+     },
+     "narrativeqa": {
+      "dense_h": 0.081,
+      "items": 200,
+      "prefill_h": 0.162,
+      "sota_h": {
+       "BLASST": 0.29,
+       "FlashBlock": 0.293,
+       "MAGE": 0.253,
+       "RISA": 0.219,
+       "Sparse-dLLM": 0.251,
+       "Step-dLLM": 0.27
+      },
+      "stable_each_h": 0.103,
+      "steps_per_item": 25.0
+     },
+     "passage_count": {
+      "dense_h": 0.021,
+      "items": 200,
+      "prefill_h": 0.099,
+      "sota_h": {
+       "BLASST": 0.069,
+       "FlashBlock": 0.07,
+       "MAGE": 0.06,
+       "RISA": 0.053,
+       "Sparse-dLLM": 0.061,
+       "Step-dLLM": 0.065
+      },
+      "stable_each_h": 0.027,
+      "steps_per_item": 6.0
+     },
+     "passage_retrieval_en": {
+      "dense_h": 0.007,
+      "items": 200,
+      "prefill_h": 0.082,
+      "sota_h": {
+       "BLASST": 0.023,
+       "FlashBlock": 0.023,
+       "MAGE": 0.02,
+       "RISA": 0.018,
+       "Sparse-dLLM": 0.02,
+       "Step-dLLM": 0.022
+      },
+      "stable_each_h": 0.009,
+      "steps_per_item": 2.0
+     },
+     "qasper": {
+      "dense_h": 0.028,
+      "items": 200,
+      "prefill_h": 0.028,
+      "sota_h": {
+       "BLASST": 0.08,
+       "FlashBlock": 0.082,
+       "MAGE": 0.07,
+       "RISA": 0.061,
+       "Sparse-dLLM": 0.071,
+       "Step-dLLM": 0.075
+      },
+      "stable_each_h": 0.035,
+      "steps_per_item": 7.0
+     },
+     "qmsum": {
+      "dense_h": 0.247,
+      "items": 200,
+      "prefill_h": 0.089,
+      "sota_h": {
+       "BLASST": 0.786,
+       "FlashBlock": 0.797,
+       "MAGE": 0.684,
+       "RISA": 0.598,
+       "Sparse-dLLM": 0.689,
+       "Step-dLLM": 0.736
+      },
+      "stable_each_h": 0.313,
+      "steps_per_item": 68.195
+     },
+     "repobench-p": {
+      "dense_h": 0.282,
+      "items": 500,
+      "prefill_h": 0.17,
+      "sota_h": {
+       "BLASST": 0.867,
+       "FlashBlock": 0.881,
+       "MAGE": 0.754,
+       "RISA": 0.662,
+       "Sparse-dLLM": 0.763,
+       "Step-dLLM": 0.814
+      },
+      "stable_each_h": 0.356,
+      "steps_per_item": 30.17
+     },
+     "samsum": {
+      "dense_h": 0.182,
+      "items": 200,
+      "prefill_h": 0.056,
+      "sota_h": {
+       "BLASST": 0.551,
+       "FlashBlock": 0.56,
+       "MAGE": 0.479,
+       "RISA": 0.421,
+       "Sparse-dLLM": 0.486,
+       "Step-dLLM": 0.518
+      },
+      "stable_each_h": 0.231,
+      "steps_per_item": 48.0
+     },
+     "trec": {
+      "dense_h": 0.012,
+      "items": 200,
+      "prefill_h": 0.04,
+      "sota_h": {
+       "BLASST": 0.034,
+       "FlashBlock": 0.035,
+       "MAGE": 0.03,
+       "RISA": 0.026,
+       "Sparse-dLLM": 0.03,
+       "Step-dLLM": 0.032
+      },
+      "stable_each_h": 0.015,
+      "steps_per_item": 3.0
+     },
+     "triviaqa": {
+      "dense_h": 0.011,
+      "items": 200,
+      "prefill_h": 0.077,
+      "sota_h": {
+       "BLASST": 0.035,
+       "FlashBlock": 0.035,
+       "MAGE": 0.03,
+       "RISA": 0.026,
+       "Sparse-dLLM": 0.03,
+       "Step-dLLM": 0.032
+      },
+      "stable_each_h": 0.014,
+      "steps_per_item": 3.0
+     }
+    },
+    "prefill_once_h": 1.181,
+    "prefill_shared": true,
+    "relative_standard_error": 0.064,
+    "sota_6_h": 34.459,
+    "sota_6_h_on_subset": 7.323,
+    "sota_h": {
+     "BLASST": 6.298,
+     "FlashBlock": 6.402,
+     "MAGE": 5.475,
+     "RISA": 4.811,
+     "Sparse-dLLM": 5.555,
+     "Step-dLLM": 5.918
+    },
+    "sota_scale_from_probe": {
+     "BLASST": 0.818,
+     "FlashBlock": 0.818,
+     "MAGE": 0.818,
+     "RISA": 0.818,
+     "Sparse-dLLM": 0.784,
+     "Step-dLLM": 0.818
+    },
+    "stable_3_h": 7.901,
+    "stable_each_h": 2.634,
+    "step_model_vs_probe_items": 1.092,
+    "steps_cv_within_task": 0.529,
+    "subset_items": 800,
+    "total_h": 45.624,
+    "total_without_shared_prefill_h": 56.255
+   }
+  },
+  "math_500": {
+   "dg": {
+    "dense_h": 0.207,
+    "dense_h_90": [
+     0.16,
+     0.26
+    ],
+    "items": 500,
+    "sota_6_h": 2.082,
+    "sota_h": {
+     "BLASST": 0.329,
+     "FlashBlock": 0.349,
+     "MAGE": 0.318,
+     "RISA": 0.328,
+     "Sparse-dLLM": 0.349,
+     "Step-dLLM": 0.41
+    },
+    "stable_3_h": 0.785,
+    "stable_each_h": 0.262,
+    "strata_without_probe_items": [],
+    "total_h": 3.073,
+    "total_h_90": [
+     2.379,
+     3.866
+    ]
+   },
+   "llada": {
+    "dense_h": 9.761,
+    "dense_h_90": [
+     7.48,
+     12.11
+    ],
+    "items": 500,
+    "sota_6_h": 81.561,
+    "sota_h": {
+     "BLASST": 13.613,
+     "FlashBlock": 14.868,
+     "MAGE": 13.129,
+     "RISA": 12.735,
+     "Sparse-dLLM": 13.553,
+     "Step-dLLM": 13.662
+    },
+    "stable_3_h": 31.73,
+    "stable_each_h": 10.577,
+    "strata_without_probe_items": [],
+    "total_h": 123.052,
+    "total_h_90": [
+     94.296,
+     152.664
+    ]
+   },
+   "sdar": {
+    "dense_h": 1.592,
+    "dense_h_90": [
+     1.03,
+     2.5
+    ],
+    "items": 500,
+    "sota_6_h": 32.068,
+    "sota_h": {
+     "BLASST": 5.798,
+     "FlashBlock": 5.919,
+     "MAGE": 5.031,
+     "RISA": 4.455,
+     "Sparse-dLLM": 5.39,
+     "Step-dLLM": 5.475
+    },
+    "stable_3_h": 6.04,
+    "stable_each_h": 2.013,
+    "strata_without_probe_items": [],
+    "total_h": 39.7,
+    "total_h_90": [
+     25.685,
+     62.342
+    ]
+   }
+  }
+ },
+ "ruler128k_topup": {
+  "dg": {
+   "arms": 10,
+   "families_with_records": 6,
+   "items": 65,
+   "prefill_share": 0.873,
+   "total_h": 1.59
+  },
+  "llada": {
+   "arms": 9,
+   "families_with_records": 5,
+   "items": 65,
+   "prefill_share": 0.711,
+   "total_h": 0.909
+  }
+ },
+ "step_time_ratios": {
+  "dg": {
+   "mage_probe_over_earlier": 1.065,
+   "runner_factor": 1.268,
+   "sota": {
+    "BLASST": 1.591,
+    "FlashBlock": 1.688,
+    "MAGE": 1.538,
+    "RISA": 1.585,
+    "Sparse-dLLM": 1.687,
+    "Step-dLLM": 1.986
+   },
+   "stable": 1.265,
+   "stable_earlier_pooled": 1.335,
+   "stable_probe_median": 1.265,
+   "timed": {
+    "mage": true,
+    "stable": true
+   }
+  },
+  "llada": {
+   "mage_probe_over_earlier": 1.06,
+   "runner_factor": 1.0,
+   "sota": {
+    "BLASST": 1.395,
+    "FlashBlock": 1.523,
+    "MAGE": 1.345,
+    "RISA": 1.305,
+    "Sparse-dLLM": 1.389,
+    "Step-dLLM": 1.4
+   },
+   "stable": 1.084,
+   "stable_earlier_pooled": 1.084,
+   "stable_probe_median": 1.173,
+   "timed": {
+    "mage": true,
+    "stable": true
+   }
+  },
+  "sdar": {
+   "mage_probe_over_earlier": 1.257,
+   "runner_factor": 1.0,
+   "sota": {
+    "BLASST": 3.642,
+    "FlashBlock": 3.718,
+    "MAGE": 3.16,
+    "RISA": 2.799,
+    "Sparse-dLLM": 3.386,
+    "Step-dLLM": 3.439
+   },
+   "stable": 1.265,
+   "stable_earlier_pooled": 1.265,
+   "stable_probe_median": 1.489,
+   "timed": {
+    "mage": true,
+    "stable": true
+   }
+  }
+ },
+ "unit": "H100 hours, one seed, one request at a time, audited runners",
+ "utc": "2026-12-24T22:52:54.517229+00:00"
+}

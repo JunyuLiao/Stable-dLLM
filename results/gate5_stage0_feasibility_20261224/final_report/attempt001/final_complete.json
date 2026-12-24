@@ -1,0 +1,23 @@
+{
+ "branch": "multi-models",
+ "complete": true,
+ "decision": "D-104",
+ "deliverables": [
+  "summary.md",
+  "cost_projection.json",
+  "stage1_recommendation.md",
+  "dataset_audit.json",
+  "scorer_smoke.json",
+  "dense_probe_table.json",
+  "gpu_release_verification.json",
+  "privacy_scan.json",
+  "receipt.json"
+ ],
+ "gate": "5-stage0",
+ "git_commit": "338da75182532bfce433eae254b6347fde8d29ea",
+ "gpu_release_verified": true,
+ "privacy_findings": 0,
+ "private_cache_purged": true,
+ "private_dir_mode": "0o700",
+ "utc": "2026-12-24T22:52:57.224284+00:00"
+}

@@ -1,3 +1,26 @@
+## 2026-12-24 — Gate 5 Stage 0 complete (D-104): datasets and scorers work; answers are too short for a long-decoding speedup; the full Stage 1 grid costs about 386 GPU-h
+
+Commits on `multi-models`, local and not pushed: `1d989edf6`, `338da7518`, and the commit that adds this entry.
+
+Run facts:
+- H100 lease 21:16Z to 22:49Z, **1.54 GPU-h**. Release verified (Default, 0 MiB, 0%, 0 apps, 0 ECC). Privacy scan 0 findings; frozen files unchanged; AIME26, RULER-4K and the GW-45K parents not opened.
+- Dense only, nothing tuned. 25 MATH-500, 15 LiveCodeBench, 10 AIME (5 on LLaDA) and 16 LongBench v1 items per model: floor checks, not results.
+
+Conclusion:
+- **Dense accuracy (MATH / AIME / LiveCodeBench):** SDAR 64 / 0 / 7%, LLaDA 80 / 40 / 33%, DiffusionGemma 92 / 90 / 67%.
+- **SDAR has no thinking mode.** Median answers on MATH-500 are 464 (SDAR), 511 (LLaDA) and 1,239 (DiffusionGemma) tokens, so these panels measure accuracy, not speed.
+- **LiveCodeBench counts:** 454 problems from 2024-08 to 2025-04, as 279 (up to 2025-01-04) plus 175. The handoff called the 175 the whole window.
+- **Stage 1 cost:** 385.5 GPU-h for 10 arms on every item with today's runners; 154.2 with baselines on subsets. LLaDA is two thirds.
+
+Done: `results/gate5_stage0_feasibility_20261224/final_report/attempt001/` (`summary.md`, `stage1_recommendation.md`, `cost_projection.json`, `receipt.json`, `final_complete.json`).
+
+Running: nothing from this gate. GPU released.
+
+Next (PI Checkpoint 0): accept or reject baselines on subsets; AIME on DiffusionGemma only; LiveCodeBench 175 without SDAR; the LongBench prompt format for five tasks. Recommended first step in Stage 1: dense and
+Stable-dLLM on the compiled runtime.
+
+---
+
 ## 2026-12-24 — Gate 2K complete (D-099): fusion rule and head cap kept; threshold theorem, "beta = 1/2 optimal" and drift predictor dropped
 
 Commits on `multi-models`, all local and not pushed: `6678ff0df` through the commit that adds this entry.

@@ -1,0 +1,45 @@
+{
+ "branch": "multi-models",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "README.md",
+  "experiments/gate5_stage0_report.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "fa4_binding": {
+  "FA4_LOCAL_FIX": "1",
+  "FIX_51994": "1"
+ },
+ "gate": "5-stage0",
+ "gate_cumulative": {
+  "capture": 31,
+  "cute": 14,
+  "triton": 52
+ },
+ "git_commit": "338da75182532bfce433eae254b6347fde8d29ea",
+ "lease_hours": 1.5356,
+ "mode": "PIECEWISE",
+ "model": "dg",
+ "panels": [
+  "lbv1",
+  "lbv1_raw",
+  "math",
+  "lcb",
+  "aime"
+ ],
+ "phase": "timing",
+ "read_only": {
+  "new_changes": [],
+  "paths_checked": 390,
+  "pending_before_this_gate": [],
+  "unchanged": true
+ },
+ "requests": {
+  "timing": 16
+ },
+ "seconds": 250.0,
+ "status": "complete",
+ "utc": "2026-12-24T22:48:57.573401+00:00"
+}

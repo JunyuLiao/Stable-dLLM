@@ -4184,3 +4184,16 @@ All items were seen in earlier gates. Differences in accuracy points with 95% qu
 - Live over composed decode time at 1755 MHz: 0.977-1.062 over 30 cells; 27 inside 0.98-1.05.
 
 [Summary](../results/gate2k_paper_hardening_20261223/final_report/attempt001/summary.md) · [Receipt](../results/gate2k_paper_hardening_20261223/final_report/attempt001/receipt.json)
+
+## 2026-12-24 — Gate 5 Stage 0 (D-104): dense feasibility probe (floor checks, small samples)
+
+| Model | MATH-500 (25) | AIME 24+25 (10; LLaDA 5) | LiveCodeBench 175 (15) | Median tokens, MATH / AIME / code |
+|---|---|---|---|---|
+| SDAR | 64% [44, 80] | 0% [0, 28] | 7% [1, 30] | 464 / 800 / 148 |
+| LLaDA | 80% [61, 91] | 40% [12, 77] | 33% [15, 58] | 511 / 8,192 (cap) / 326 |
+| DiffusionGemma | 92% [75, 98] | 90% [60, 98] | 67% [42, 85] | 1,239 / 5,885 / 3,791 |
+
+- Projected Stage 1 cost, 10 arms, one seed, today's runners: LongBench v1 135.5 GPU-h, MATH-500 165.8, AIME 50.7, LiveCodeBench 175 33.5.
+- GPU 1.54 h. Clocks not locked; no speed claim.
+
+[Summary](../results/gate5_stage0_feasibility_20261224/final_report/attempt001/summary.md) · [Receipt](../results/gate5_stage0_feasibility_20261224/final_report/attempt001/receipt.json)
