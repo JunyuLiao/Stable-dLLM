@@ -1,0 +1,123 @@
+{
+ "aime_rule": "include AIME 24+25 if fewer than half of the thinking model's MATH-500 answers reach 4K tokens and AIME answers are clearly longer (roadmap rule)",
+ "asks": [
+  "Do the official datasets, prompts and scorers work?",
+  "Is dense accuracy above the floor?",
+  "How long are the answers compared with L*?",
+  "What will Stage 1 cost?"
+ ],
+ "branch": "multi-models",
+ "budget_hours": {
+  "hard": 3.0,
+  "soft": 2.5,
+  "target": [
+   1.5,
+   2.0
+  ],
+  "watchdog": 2.8
+ },
+ "caps": {
+  "aime": {
+   "dg": 24576,
+   "llada": 8192,
+   "sdar": 16384
+  },
+  "lcb": {
+   "dg": 16384,
+   "llada": 8192,
+   "sdar": 16384
+  },
+  "math": {
+   "dg": 16384,
+   "llada": 8192,
+   "sdar": 16384
+  }
+ },
+ "cost_model": "item cost = prefill(P) + N * step(L); step(L) linear in L, fitted per model and arm on this probe and on earlier runs with the same runner",
+ "decision": "D-104",
+ "dense_arms": {
+  "dg": "dense_full_fix51994",
+  "llada": "native_dense",
+  "sdar": "native_dense"
+ },
+ "dg_flags": {
+  "FA4_LOCAL_FIX": 1,
+  "FIX_51994": 1
+ },
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "README.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "5-stage0",
+ "git_commit": "ab15b765b10cc2a1f8dbbdf58fa1137bca2e80d1",
+ "mode": "dense-only, zero-tuning probe",
+ "native_sampler": true,
+ "order": [
+  "DiffusionGemma dense",
+  "DiffusionGemma timing",
+  "SDAR",
+  "LLaDA",
+  "release",
+  "scoring and report on the CPU"
+ ],
+ "panels": {
+  "aime": "first 5 of each year in file order; LLaDA: the first 5 of the interleaved list (3 of 2024, 2 of 2025)",
+  "lbv1": "16 items, the median-length item per task, chat template",
+  "lbv1_raw": "5 of them again without chat template, as official pred.py sends them (plumbing and cost only)",
+  "lcb": "15 items, 5 per difficulty, release_v6 problems from 2024-08-01",
+  "math": "25 items, 5 per level"
+ },
+ "probe_manifest_sha256": "14c3c3625f21db4f126964c5e4f3e8f4ba765f8491d24829e38d95632e5ccb65",
+ "read_only": {
+  "new_changes": [],
+  "paths_checked": 390,
+  "pending_before_this_gate": [],
+  "unchanged": true
+ },
+ "sealed": [
+  "AIME26",
+  "RULER-4K (its own generation seed)",
+  "GraphWalks-45K parents"
+ ],
+ "seed": 42,
+ "small_n": "n = 25 / 15 / 10 / 16 per model: accuracy is a floor check, not a result",
+ "status": "frozen",
+ "thinking": {
+  "aime": true,
+  "lbv1": false,
+  "lcb": true,
+  "math": true
+ },
+ "timing": {
+  "arms": {
+   "sota": {
+    "dg": "sota:mage@paper_k1024",
+    "llada": "sota:mage@paper_k1024_d2",
+    "sdar": "sota:mage@paper_k1024_d2"
+   },
+   "sota_longbench": "sota:sparse_d@paper_r30",
+   "stable": {
+    "dg": "a2:carry:r4",
+    "llada": "a4b:c2:r4",
+    "sdar": "a4b:c2:r4"
+   }
+  },
+  "cap": {
+   "dg": 8192,
+   "llada": 2048,
+   "sdar": 2048
+  },
+  "items": "first level-4 and level-5 math item, first medium and hard code item, gov_report item",
+  "note": "paper_k1024_d2 is MAGE k = 1024 with two dense layers, the paper setting registered for SDAR / LLaDA since Gate 2S-1",
+  "use": "step-time ratio to dense for the cost projection; outputs are never scored and nothing is tuned"
+ },
+ "utc": "2026-12-24T21:12:46.776415+00:00",
+ "windows": {
+  "dg": 131072,
+  "llada": 131072,
+  "sdar": 32768
+ }
+}

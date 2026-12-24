@@ -1,0 +1,100 @@
+{
+ "all_passed": true,
+ "branch": "multi-models",
+ "checks": {
+  "final_answer_extraction": {
+   "cases": 9,
+   "note": "the official LiveCodeBench rule takes the last fenced block",
+   "passed": 9,
+   "wrong": []
+  },
+  "livecodebench": {
+   "cases": 9,
+   "detail": {
+    "functional_right": {
+     "error_code": null,
+     "passed": true,
+     "status": "graded",
+     "tests": 2
+    },
+    "functional_wrong": {
+     "error_code": -2,
+     "passed": false,
+     "status": "graded",
+     "tests": 2
+    },
+    "infinite_loop_times_out": {
+     "error_code": -3,
+     "passed": false,
+     "status": "graded",
+     "tests": 3
+    },
+    "memory_over_4gb": {
+     "error_code": -4,
+     "passed": false,
+     "status": "graded",
+     "tests": 3
+    },
+    "no_network_no_host_files": {
+     "error_code": null,
+     "passed": true,
+     "status": "graded",
+     "tests": 3
+    },
+    "one_hidden_test_wrong": {
+     "error_code": -2,
+     "passed": false,
+     "status": "graded",
+     "tests": 3
+    },
+    "stdin_right": {
+     "error_code": null,
+     "passed": true,
+     "status": "graded",
+     "tests": 3
+    },
+    "stdin_wrong": {
+     "error_code": -2,
+     "passed": false,
+     "status": "graded",
+     "tests": 3
+    },
+    "syntax_error": {
+     "error_code": -4,
+     "passed": false,
+     "status": "graded",
+     "tests": 3
+    }
+   },
+   "memory_limit_gb": 4,
+   "passed": 9,
+   "per_test_timeout_s": 6,
+   "sandbox": "bwrap: no network, own pid / user namespace, read-only runtime, host files not mounted",
+   "wrong": []
+  },
+  "longbench_v1": {
+   "cases": 26,
+   "passed": 26,
+   "tasks_covered": 16,
+   "wrong": []
+  },
+  "math_verify": {
+   "cases": 10,
+   "passed": 10,
+   "wrong": []
+  }
+ },
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "README.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "5-stage0",
+ "git_commit": "ab15b765b10cc2a1f8dbbdf58fa1137bca2e80d1",
+ "livecodebench_commit": "28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24",
+ "longbench_commit": "2e00731f8d0bff23dc4325161044d0ed8af94c1e",
+ "math_verify_version": "0.9.0",
+ "utc": "2026-12-24T21:12:15.955001+00:00"
+}

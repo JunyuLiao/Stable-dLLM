@@ -1,0 +1,764 @@
+{
+ "aime": {
+  "aime26": "not opened; separate by contest year, so no text comparison was made",
+  "aime_2024": 30,
+  "aime_2025": 30,
+  "answers_agree_with_second_source": {
+   "aime_2024": 30,
+   "aime_2025": 30,
+   "aime_2025_same_multiset": true
+  },
+  "distinct_problem_texts": 60,
+  "total": 60
+ },
+ "branch": "multi-models",
+ "decision": "D-104",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "README.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "5-stage0",
+ "git_commit": "ab15b765b10cc2a1f8dbbdf58fa1137bca2e80d1",
+ "livecodebench": {
+  "dates_2024_08_01_to_2025_01_31": {
+   "easy": 79,
+   "first_contest": "2024-08-03",
+   "hard": 142,
+   "last_contest": "2025-01-26",
+   "medium": 102,
+   "platforms": {
+    "atcoder": 205,
+    "leetcode": 118
+   },
+   "problems": 323
+  },
+  "dates_2024_08_01_to_2025_02_28": {
+   "easy": 92,
+   "first_contest": "2024-08-03",
+   "hard": 166,
+   "last_contest": "2025-02-23",
+   "medium": 116,
+   "platforms": {
+    "atcoder": 236,
+    "leetcode": 138
+   },
+   "problems": 374
+  },
+  "note": "release files are cumulative increments; the increment of a release is not a date window",
+  "release_v5_increment": {
+   "easy": 41,
+   "file": "test5.jsonl",
+   "first_contest": "2024-09-22",
+   "hard": 74,
+   "last_contest": "2025-01-04",
+   "medium": 52,
+   "platforms": {
+    "atcoder": 105,
+    "leetcode": 62
+   },
+   "problems": 167
+  },
+  "release_v5_since_2024_08": {
+   "easy": 67,
+   "first_contest": "2024-08-03",
+   "hard": 123,
+   "last_contest": "2025-01-04",
+   "medium": 89,
+   "platforms": {
+    "atcoder": 175,
+    "leetcode": 104
+   },
+   "problems": 279
+  },
+  "release_v5_total": {
+   "easy": 279,
+   "first_contest": "2023-05-07",
+   "hard": 270,
+   "last_contest": "2025-01-04",
+   "medium": 331,
+   "platforms": {
+    "atcoder": 490,
+    "codeforces": 9,
+    "leetcode": 381
+   },
+   "problems": 880
+  },
+  "release_v6_increment": {
+   "easy": 43,
+   "file": "test6.jsonl",
+   "first_contest": "2025-01-04",
+   "hard": 80,
+   "last_contest": "2025-04-06",
+   "medium": 52,
+   "platforms": {
+    "atcoder": 112,
+    "leetcode": 63
+   },
+   "problems": 175
+  },
+  "release_v6_since_2024_08": {
+   "easy": 110,
+   "first_contest": "2024-08-03",
+   "hard": 203,
+   "last_contest": "2025-04-06",
+   "medium": 141,
+   "platforms": {
+    "atcoder": 287,
+    "leetcode": 167
+   },
+   "problems": 454
+  },
+  "release_v6_total": {
+   "easy": 322,
+   "first_contest": "2023-05-07",
+   "hard": 350,
+   "last_contest": "2025-04-06",
+   "medium": 383,
+   "platforms": {
+    "atcoder": 602,
+    "codeforces": 9,
+    "leetcode": 444
+   },
+   "problems": 1055
+  }
+ },
+ "longbench_v1": {
+  "matches_expected": true,
+  "official_no_chat_template_tasks": [
+   "trec",
+   "triviaqa",
+   "samsum",
+   "lcc",
+   "repobench-p"
+  ],
+  "output_caps": {
+   "2wikimqa": 32,
+   "gov_report": 512,
+   "hotpotqa": 32,
+   "lcc": 64,
+   "multi_news": 512,
+   "multifieldqa_en": 64,
+   "musique": 32,
+   "narrativeqa": 128,
+   "passage_count": 32,
+   "passage_retrieval_en": 32,
+   "qasper": 128,
+   "qmsum": 512,
+   "repobench-p": 64,
+   "samsum": 128,
+   "trec": 64,
+   "triviaqa": 32
+  },
+  "prompt_tokens": {
+   "dg": {
+    "all": {
+     "max": 68709,
+     "mean": 10982.3,
+     "middle_truncated": 0,
+     "middle_truncated_pct": 0.0,
+     "min": 187,
+     "n": 3750,
+     "over_32k_pct": 2.96,
+     "p25": 4688,
+     "p50": 9491,
+     "p75": 15175,
+     "p90": 18664
+    },
+    "per_task": {
+     "2wikimqa": {
+      "max": 17011,
+      "mean": 7437.7,
+      "min": 1012,
+      "over_32k_pct": 0.0,
+      "p25": 5143,
+      "p50": 6618,
+      "p75": 8692,
+      "p90": 13237
+     },
+     "gov_report": {
+      "max": 52499,
+      "mean": 10602.7,
+      "min": 2099,
+      "over_32k_pct": 1.5,
+      "p25": 6447,
+      "p50": 8917,
+      "p75": 13051,
+      "p90": 18081
+     },
+     "hotpotqa": {
+      "max": 18216,
+      "mean": 13341.1,
+      "min": 1875,
+      "over_32k_pct": 0.0,
+      "p25": 11381,
+      "p50": 14968,
+      "p75": 16419,
+      "p90": 16976
+     },
+     "lcc": {
+      "max": 35807,
+      "mean": 3843.9,
+      "min": 1209,
+      "over_32k_pct": 0.2,
+      "p25": 2159,
+      "p50": 2759,
+      "p75": 4186,
+      "p90": 6693
+     },
+     "multi_news": {
+      "max": 14705,
+      "mean": 2798.8,
+      "min": 187,
+      "over_32k_pct": 0.0,
+      "p25": 1534,
+      "p50": 2205,
+      "p75": 3329,
+      "p90": 4846
+     },
+     "multifieldqa_en": {
+      "max": 16477,
+      "mean": 7104.7,
+      "min": 1327,
+      "over_32k_pct": 0.0,
+      "p25": 3915,
+      "p50": 7432,
+      "p75": 9314,
+      "p90": 11729
+     },
+     "musique": {
+      "max": 17939,
+      "mean": 16199.0,
+      "min": 6688,
+      "over_32k_pct": 0.0,
+      "p25": 16171,
+      "p50": 16614,
+      "p75": 16999,
+      "p90": 17302
+     },
+     "narrativeqa": {
+      "max": 68709,
+      "mean": 30745.9,
+      "min": 8506,
+      "over_32k_pct": 45.5,
+      "p25": 13531,
+      "p50": 31874,
+      "p75": 37210,
+      "p90": 63069
+     },
+     "passage_count": {
+      "max": 28851,
+      "mean": 15127.0,
+      "min": 4975,
+      "over_32k_pct": 0.0,
+      "p25": 11389,
+      "p50": 15648,
+      "p75": 18235,
+      "p90": 21241
+     },
+     "passage_retrieval_en": {
+      "max": 15369,
+      "mean": 12674.6,
+      "min": 10197,
+      "over_32k_pct": 0.0,
+      "p25": 11836,
+      "p50": 12600,
+      "p75": 13655,
+      "p90": 14193
+     },
+     "qasper": {
+      "max": 21572,
+      "mean": 5180.4,
+      "min": 2090,
+      "over_32k_pct": 0.0,
+      "p25": 3458,
+      "p50": 4869,
+      "p75": 5902,
+      "p90": 7521
+     },
+     "qmsum": {
+      "max": 31443,
+      "mean": 14309.4,
+      "min": 2692,
+      "over_32k_pct": 0.0,
+      "p25": 10255,
+      "p50": 13434,
+      "p75": 17218,
+      "p90": 25911
+     },
+     "repobench-p": {
+      "max": 46627,
+      "mean": 13303.2,
+      "min": 3314,
+      "over_32k_pct": 3.2,
+      "p25": 6840,
+      "p50": 11118,
+      "p75": 17406,
+      "p90": 23382
+     },
+     "samsum": {
+      "max": 19630,
+      "mean": 10026.6,
+      "min": 1534,
+      "over_32k_pct": 0.0,
+      "p25": 5521,
+      "p50": 10313,
+      "p75": 14274,
+      "p90": 16796
+     },
+     "trec": {
+      "max": 11885,
+      "mean": 7093.2,
+      "min": 1976,
+      "over_32k_pct": 0.0,
+      "p25": 4439,
+      "p50": 7174,
+      "p75": 9642,
+      "p90": 11013
+     },
+     "triviaqa": {
+      "max": 24420,
+      "mean": 12185.1,
+      "min": 1566,
+      "over_32k_pct": 0.0,
+      "p25": 7442,
+      "p50": 12284,
+      "p75": 17184,
+      "p90": 20109
+     }
+    }
+   },
+   "llada": {
+    "all": {
+     "max": 72570,
+     "mean": 11041.6,
+     "middle_truncated": 0,
+     "middle_truncated_pct": 0.0,
+     "min": 183,
+     "n": 3750,
+     "over_32k_pct": 2.91,
+     "p25": 4602,
+     "p50": 9477,
+     "p75": 15273,
+     "p90": 18750
+    },
+    "per_task": {
+     "2wikimqa": {
+      "max": 17159,
+      "mean": 7638.2,
+      "min": 1040,
+      "over_32k_pct": 0.0,
+      "p25": 5271,
+      "p50": 6808,
+      "p75": 8825,
+      "p90": 13517
+     },
+     "gov_report": {
+      "max": 52524,
+      "mean": 10590.4,
+      "min": 2094,
+      "over_32k_pct": 1.5,
+      "p25": 6427,
+      "p50": 8901,
+      "p75": 12956,
+      "p90": 18166
+     },
+     "hotpotqa": {
+      "max": 18739,
+      "mean": 13582.2,
+      "min": 1945,
+      "over_32k_pct": 0.0,
+      "p25": 11603,
+      "p50": 15261,
+      "p75": 16761,
+      "p90": 17189
+     },
+     "lcc": {
+      "max": 34575,
+      "mean": 3668.8,
+      "min": 1221,
+      "over_32k_pct": 0.2,
+      "p25": 2051,
+      "p50": 2645,
+      "p75": 3892,
+      "p90": 6466
+     },
+     "multi_news": {
+      "max": 14218,
+      "mean": 2704.6,
+      "min": 183,
+      "over_32k_pct": 0.0,
+      "p25": 1459,
+      "p50": 2106,
+      "p75": 3185,
+      "p90": 4743
+     },
+     "multifieldqa_en": {
+      "max": 15708,
+      "mean": 7108.0,
+      "min": 1287,
+      "over_32k_pct": 0.0,
+      "p25": 3887,
+      "p50": 7467,
+      "p75": 9371,
+      "p90": 11345
+     },
+     "musique": {
+      "max": 18360,
+      "mean": 16487.0,
+      "min": 6914,
+      "over_32k_pct": 0.0,
+      "p25": 16575,
+      "p50": 16944,
+      "p75": 17194,
+      "p90": 17483
+     },
+     "narrativeqa": {
+      "max": 72570,
+      "mean": 32015.6,
+      "min": 8824,
+      "over_32k_pct": 45.5,
+      "p25": 13930,
+      "p50": 32274,
+      "p75": 38279,
+      "p90": 63460
+     },
+     "passage_count": {
+      "max": 29520,
+      "mean": 15427.9,
+      "min": 5096,
+      "over_32k_pct": 0.0,
+      "p25": 11653,
+      "p50": 15952,
+      "p75": 18486,
+      "p90": 21606
+     },
+     "passage_retrieval_en": {
+      "max": 15628,
+      "mean": 12936.7,
+      "min": 10388,
+      "over_32k_pct": 0.0,
+      "p25": 12094,
+      "p50": 12855,
+      "p75": 13920,
+      "p90": 14514
+     },
+     "qasper": {
+      "max": 21887,
+      "mean": 5220.9,
+      "min": 2098,
+      "over_32k_pct": 0.0,
+      "p25": 3498,
+      "p50": 4891,
+      "p75": 5954,
+      "p90": 7392
+     },
+     "qmsum": {
+      "max": 31719,
+      "mean": 14323.6,
+      "min": 2733,
+      "over_32k_pct": 0.0,
+      "p25": 10348,
+      "p50": 13085,
+      "p75": 17624,
+      "p90": 25817
+     },
+     "repobench-p": {
+      "max": 47658,
+      "mean": 12761.6,
+      "min": 3076,
+      "over_32k_pct": 2.8,
+      "p25": 6596,
+      "p50": 10652,
+      "p75": 17037,
+      "p90": 22850
+     },
+     "samsum": {
+      "max": 19551,
+      "mean": 9987.4,
+      "min": 1523,
+      "over_32k_pct": 0.0,
+      "p25": 5515,
+      "p50": 10245,
+      "p75": 14189,
+      "p90": 16711
+     },
+     "trec": {
+      "max": 12084,
+      "mean": 7202.1,
+      "min": 2005,
+      "over_32k_pct": 0.0,
+      "p25": 4518,
+      "p50": 7287,
+      "p75": 9787,
+      "p90": 11178
+     },
+     "triviaqa": {
+      "max": 24908,
+      "mean": 12506.5,
+      "min": 1573,
+      "over_32k_pct": 0.0,
+      "p25": 7635,
+      "p50": 12567,
+      "p75": 17581,
+      "p90": 20785
+     }
+    }
+   },
+   "sdar": {
+    "all": {
+     "max": 65408,
+     "mean": 10517.9,
+     "middle_truncated": 95,
+     "middle_truncated_pct": 2.53,
+     "min": 173,
+     "n": 3750,
+     "over_32k_pct": 2.51,
+     "p25": 4346,
+     "p50": 9055,
+     "p75": 14604,
+     "p90": 17903
+    },
+    "per_task": {
+     "2wikimqa": {
+      "max": 17058,
+      "mean": 7554.0,
+      "min": 1026,
+      "over_32k_pct": 0.0,
+      "p25": 5193,
+      "p50": 6705,
+      "p75": 8726,
+      "p90": 13357
+     },
+     "gov_report": {
+      "max": 52563,
+      "mean": 10631.4,
+      "min": 2088,
+      "over_32k_pct": 1.5,
+      "p25": 6471,
+      "p50": 8944,
+      "p75": 13068,
+      "p90": 18254
+     },
+     "hotpotqa": {
+      "max": 17663,
+      "mean": 13454.5,
+      "min": 1906,
+      "over_32k_pct": 0.0,
+      "p25": 11468,
+      "p50": 15068,
+      "p75": 16664,
+      "p90": 17029
+     },
+     "lcc": {
+      "max": 32642,
+      "mean": 3233.9,
+      "min": 1012,
+      "over_32k_pct": 0.0,
+      "p25": 1786,
+      "p50": 2316,
+      "p75": 3450,
+      "p90": 5833
+     },
+     "multi_news": {
+      "max": 14319,
+      "mean": 2694.7,
+      "min": 173,
+      "over_32k_pct": 0.0,
+      "p25": 1447,
+      "p50": 2100,
+      "p75": 3162,
+      "p90": 4727
+     },
+     "multifieldqa_en": {
+      "max": 16506,
+      "mean": 7177.5,
+      "min": 1358,
+      "over_32k_pct": 0.0,
+      "p25": 3901,
+      "p50": 7427,
+      "p75": 9468,
+      "p90": 11597
+     },
+     "musique": {
+      "max": 17906,
+      "mean": 16350.7,
+      "min": 6809,
+      "over_32k_pct": 0.0,
+      "p25": 16473,
+      "p50": 16812,
+      "p75": 17061,
+      "p90": 17312
+     },
+     "narrativeqa": {
+      "max": 65408,
+      "mean": 29937.0,
+      "min": 8378,
+      "over_32k_pct": 42.5,
+      "p25": 13512,
+      "p50": 31398,
+      "p75": 37071,
+      "p90": 60427
+     },
+     "passage_count": {
+      "max": 29636,
+      "mean": 15419.7,
+      "min": 5063,
+      "over_32k_pct": 0.0,
+      "p25": 11683,
+      "p50": 15920,
+      "p75": 18490,
+      "p90": 21512
+     },
+     "passage_retrieval_en": {
+      "max": 15649,
+      "mean": 12923.1,
+      "min": 10391,
+      "over_32k_pct": 0.0,
+      "p25": 12065,
+      "p50": 12826,
+      "p75": 13912,
+      "p90": 14504
+     },
+     "qasper": {
+      "max": 22053,
+      "mean": 5200.4,
+      "min": 2083,
+      "over_32k_pct": 0.0,
+      "p25": 3493,
+      "p50": 4846,
+      "p75": 5910,
+      "p90": 7640
+     },
+     "qmsum": {
+      "max": 30445,
+      "mean": 13954.7,
+      "min": 2640,
+      "over_32k_pct": 0.0,
+      "p25": 10017,
+      "p50": 13044,
+      "p75": 16883,
+      "p90": 25605
+     },
+     "repobench-p": {
+      "max": 39276,
+      "mean": 10939.6,
+      "min": 2620,
+      "over_32k_pct": 1.2,
+      "p25": 5591,
+      "p50": 9234,
+      "p75": 14604,
+      "p90": 19646
+     },
+     "samsum": {
+      "max": 18055,
+      "mean": 9204.9,
+      "min": 1418,
+      "over_32k_pct": 0.0,
+      "p25": 5098,
+      "p50": 9470,
+      "p75": 13160,
+      "p90": 15341
+     },
+     "trec": {
+      "max": 11490,
+      "mean": 6851.9,
+      "min": 1901,
+      "over_32k_pct": 0.0,
+      "p25": 4303,
+      "p50": 6926,
+      "p75": 9320,
+      "p90": 10661
+     },
+     "triviaqa": {
+      "max": 24342,
+      "mean": 12216.0,
+      "min": 1554,
+      "over_32k_pct": 0.0,
+      "p25": 7459,
+      "p50": 12261,
+      "p75": 17174,
+      "p90": 20317
+     }
+    }
+   }
+  },
+  "tasks": {
+   "2wikimqa": 200,
+   "gov_report": 200,
+   "hotpotqa": 200,
+   "lcc": 500,
+   "multi_news": 200,
+   "multifieldqa_en": 150,
+   "musique": 200,
+   "narrativeqa": 200,
+   "passage_count": 200,
+   "passage_retrieval_en": 200,
+   "qasper": 200,
+   "qmsum": 200,
+   "repobench-p": 500,
+   "samsum": 200,
+   "trec": 200,
+   "triviaqa": 200
+  },
+  "total": 3750,
+  "windows": {
+   "dg": 131072,
+   "llada": 131072,
+   "sdar": 32768
+  },
+  "zip_sha256": "cb45b11a4133c6bc1d6a44b0f8e701335ff1e543195db1103472e575857f7f64"
+ },
+ "math500": {
+  "items": 500,
+  "levels": {
+   "1": 43,
+   "2": 90,
+   "3": 105,
+   "4": 128,
+   "5": 134
+  },
+  "official": true,
+  "unique_ids": 500
+ },
+ "sources": {
+  "aime24": {
+   "dataset": "HuggingFaceH4/aime_2024",
+   "file": "train parquet",
+   "revision": "2fe88a2f1091d5048c0f36abc874fb997b3dd99a"
+  },
+  "aime24_check": {
+   "dataset": "math-ai/aime24",
+   "file": "test parquet",
+   "revision": "83a7f387baaa524a8bda0022eac0541582297103"
+  },
+  "aime25": {
+   "dataset": "MathArena/aime_2025",
+   "file": "train parquet",
+   "revision": "c94da77eb22bbd6439e62a323bec18493a421302"
+  },
+  "aime25_check": {
+   "dataset": "math-ai/aime25",
+   "file": "test.jsonl",
+   "revision": "563bb8404243c5f09de6ec262f2db674fe5bce9b"
+  },
+  "livecodebench": {
+   "dataset": "livecodebench/code_generation_lite",
+   "file": "release_v6",
+   "revision": "c52cd175916e995019dcd848d1054b419d2e70b5"
+  },
+  "longbench_v1": {
+   "dataset": "THUDM/LongBench",
+   "file": "data.zip",
+   "revision": "5e628be450b7e67fb7ae6e201bd6d8f7056f7672"
+  },
+  "math500": {
+   "dataset": "HuggingFaceH4/MATH-500",
+   "file": "test.jsonl",
+   "revision": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be"
+  }
+ },
+ "utc": "2026-12-24T21:03:08.443687+00:00"
+}
