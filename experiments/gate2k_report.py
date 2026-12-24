@@ -110,10 +110,10 @@ def sigmoid(x):
 def c1():
     from experiments import gate2k_roofline as rf
     rows = []
-    for part in ("main", "few", "dg"):
+    for part in ("main", "few", "dg", "best"):
         p = c.S1 / f"roofline_{part}.csv"
         if p.exists():
-            rows += [{k: (v if k == "part" else float(v)) for k, v in r.items()} for r in csv.DictReader(p.open())]
+            rows += [{k: (v if k == "part" or k.startswith("kernel_") else float(v)) for k, v in r.items()} for r in csv.DictReader(p.open())]
     main = [r for r in rows if r["part"] == "main"]
     if len(main) < 30:
         return dict(verdict="NOT RUN", cells=len(main))
@@ -144,10 +144,12 @@ def c1():
         r0 = rf.fit_ridge([(r["Gb"], r["speedup"]) for r in main if r["G"] != G])
         held_out[f"G={G:.0f}"] = dict(ridge=r0, median=float(np.median([abs(rf.formula(r["Gb"] / r0) / r["speedup"] - 1) for r in main if r["G"] == G])))
     k, f = CRITERIA["C1"], fit(main, "err_fitted")
+    best = [{x: r[x] for x in ("kv_heads", "G", "b", "Gb", "D", "L", "speedup", "commit_ms", "step0_ms", "fused_ms", "kernel_commit", "kernel_step0",
+                               "kernel_fused", "worst_cosine_to_native")} for r in rows if r["part"] == "best"]
     checks = dict(median_error=f["median"] <= k["median_err"], share_within=f["within20"] >= k["share"],
                   knee=seen is not None and 1 / k["knee_factor"] <= seen / want <= k["knee_factor"], clock=min(r["min_mhz"] for r in rows) >= c.LOCK_MHZ)
     return dict(verdict="KEEP" if all(checks.values()) else "KILL", checks=checks, ridge_fitted=ridge, ridge_datasheet=sheet, knee_measured=seen,
-                knee_formula=want, main=f, main_datasheet=fit(main, "err_datasheet"), held_out=held_out,
+                knee_formula=want, main=f, main_datasheet=fit(main, "err_datasheet"), held_out=held_out, best_kernels=best,
                 few={"fitted": fit([r for r in rows if r["part"] == "few"], "err_fitted")} if any(r["part"] == "few" for r in rows) else None,
                 dg={"fitted": fit([r for r in rows if r["part"] == "dg"], "err_fitted")} if any(r["part"] == "dg" for r in rows) else None)
 
@@ -323,23 +325,23 @@ def c3():
         table(c.S2 / "c3c_dg_factorial.csv", t)
         top = max(eff, key=lambda k: abs(eff[k]["mean"]))
         out["factorial"] = dict(cells=t, effects=eff, largest=top, resolved=eff[top]["lo"] > 0 or eff[top]["hi"] < 0)
-    # ---- value norms
+    # ---- value norms: ``v_bos`` = norm of the BOS value, ``pre`` / ``mand`` = norm of the average prefix / mandatory value, ``dense`` = head output
     regimes, nrows = {}, []
     for model in ("sdar", "llada", "dg"):
         recs = load_obs(model)
         if not recs:
             continue
         cat = lambda k: np.concatenate([r[k].reshape(-1) for x in recs for r in x["norm"]])
-        d = {k: cat(k) for k in ("R0", "p_bos", "p_mand", "v_bos", "o_mand", "o_pre", "o_dense", "err", "om")}
+        d = {k: cat(k) for k in ("R0", "p_bos", "p_mand", "v_bos", "mand", "pre", "dense", "err", "om")}
         edges = np.quantile(d["R0"], [1 / 3, 2 / 3])
         g = np.searchsorted(edges, d["R0"])
         for i, nm in enumerate(("low R0", "middle R0", "high R0")):
             s = g == i
             nrows.append(dict(model=model, tertile=nm, rows=int(s.sum()), R0_mean=float(d["R0"][s].mean()),
-                              **{f"{k}_median": float(np.median(d[k][s])) for k in ("p_bos", "v_bos", "o_mand", "o_pre", "o_dense", "err", "om")},
-                              rel_err_median=float(np.median(d["err"][s] / np.maximum(d["o_dense"][s], 1e-6)))))
+                              **{f"{k}_median": float(np.median(d[k][s])) for k in ("p_bos", "v_bos", "mand", "pre", "dense", "err", "om")},
+                              rel_err_median=float(np.median(d["err"][s] / np.maximum(d["dense"][s], 1e-6)))))
         ok = (d["om"] > 1e-4) & (d["R0"] > 1e-3) & (d["err"] > 0)
-        small = d["v_bos"] < .5 * d["o_pre"]
+        small = d["v_bos"] < .5 * d["pre"]
         reg = {}
         for nm, s in (("small_bos_value", ok & small), ("other", ok & ~small)):
             le, lr, l0 = np.log(d["err"][s]), np.log(d["om"][s]), np.log(d["R0"][s])
@@ -351,8 +353,8 @@ def c3():
             s = bins == i
             if s.sum() > 50:
                 nrows.append(dict(model=model, tertile=f"omitted {nm}", rows=int(s.sum()), R0_mean=float(d["R0"][s].mean()),
-                                  **{f"{k}_median": float(np.median(d[k][s])) for k in ("p_bos", "v_bos", "o_mand", "o_pre", "o_dense", "err", "om")},
-                                  rel_err_median=float(np.median(d["err"][s] / np.maximum(d["o_dense"][s], 1e-6)))))
+                                  **{f"{k}_median": float(np.median(d[k][s])) for k in ("p_bos", "v_bos", "mand", "pre", "dense", "err", "om")},
+                                  rel_err_median=float(np.median(d["err"][s] / np.maximum(d["dense"][s], 1e-6)))))
     if nrows:
         table(c.S2 / "c3d_value_norms.csv", nrows)
     out["norms"], out["regimes"] = nrows, regimes

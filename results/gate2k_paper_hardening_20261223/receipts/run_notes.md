@@ -23,3 +23,9 @@
 - 2026-12-24, DiffusionGemma GW-45K closed loop: a second sampler seed was added for all three arms **after** the first
   seed had been read (beta = 0 52.2, beta = 1/2 43.0, BF16 keys 40.6; 15 items). It cannot rescue the claim "beta = 1/2 is
   optimal": the frozen rule is judged on seed 0 as planned, and the two-seed average is reported beside it.
+- 2026-12-24, roofline: in the "few heads" (8 KV heads) and DiffusionGemma (2 and 16 KV heads, D = 512) parts every
+  operation chose one native split, because FlashAttention-4's own split count does not help on this path. With few heads
+  that leaves most of the GPU idle, and production avoids it with a separate split kernel. Those cells therefore overstate
+  the gain from fusion and must not be quoted. A supplementary part (`best`) repeats them, and the 12 main-grid cells with
+  G b <= 128, letting each operation choose between the native and the split kernels (outputs checked against native).
+  The C1 verdict uses the 30 main cells of the frozen run only.
