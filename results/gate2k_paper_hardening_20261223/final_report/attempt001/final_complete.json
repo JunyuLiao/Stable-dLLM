@@ -1,0 +1,33 @@
+{
+ "branch": "multi-models",
+ "complete": true,
+ "decision": "D-099",
+ "deliverables": [
+  "summary.md",
+  "verdicts.json",
+  "gpu_release_verification.json",
+  "privacy_scan.json",
+  "receipt.json"
+ ],
+ "gate": "2K",
+ "git_commit": "451e32436eaa51ab12357b1c6ded111b9c88f1e0",
+ "gpu_release_verified": true,
+ "privacy_findings": 0,
+ "private_cache_purged": true,
+ "private_dir_mode": "0o700",
+ "tables": [
+  "stage1/roofline_bg_sweep.csv",
+  "stage1/live_32k_multiblock.csv",
+  "stage1/adakv_fm_ablation.csv",
+  "stage1/c2_multibudget_replay.csv",
+  "stage1/c2_logit_asymmetry_stats.csv",
+  "stage2/c3ab_allocator_keys_beta.csv",
+  "stage2/c3c_dg_factorial.csv",
+  "stage2/c3d_value_norms.csv",
+  "stage2/c4_cap_monotonicity_replay.csv",
+  "stage3/c5a_sdar_code_recovery.csv",
+  "stage3/c5b_masked_rows_r1.csv",
+  "stage3/c5c_drift_tightness.csv"
+ ],
+ "utc": "2026-12-24T06:48:21.339825+00:00"
+}

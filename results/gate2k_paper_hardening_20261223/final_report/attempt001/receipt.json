@@ -1,0 +1,55 @@
+{
+ "branch": "multi-models",
+ "decision": "D-099",
+ "deviations": "receipts/run_notes.md",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "AGENTS.md",
+  "Global_Supervisor/DECISION_LOG.md",
+  "Global_Supervisor/README.md",
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "2K",
+ "git_commit": "451e32436eaa51ab12357b1c6ded111b9c88f1e0",
+ "gpu_release_verified": true,
+ "hard_limit_met": true,
+ "lease_hours": 6.643,
+ "lease_started_utc": "2026-12-24T00:04:25.249970+00:00",
+ "peer_interruption": "receipts/peer_interruption_20261223.json",
+ "private_cache_purged": true,
+ "private_dir_mode": "0o700",
+ "protocol": "protocol/gate2k_protocol.json",
+ "pushed": false,
+ "read_only_clean": {
+  "documents_edited_by_others": true,
+  "new_changes": [],
+  "paths_checked": 375,
+  "pending_before_this_gate": [
+   " M Global_Supervisor/README.md",
+   "M Global_Supervisor/DECISION_LOG.md"
+  ],
+  "unchanged": true
+ },
+ "sealed_reserves_opened": [],
+ "status": "complete",
+ "unit_tests": "35 passed",
+ "utc": "2026-12-24T06:48:21.250412+00:00",
+ "verdicts": {
+  "C1": "KEEP",
+  "C2": "KILL",
+  "C3": "KILL",
+  "C4": "KEEP",
+  "C5a": "REPORTED",
+  "C5b": "REPORTED",
+  "C5c": "KILL",
+  "C6a": "KILL",
+  "C6b": "REPORTED",
+  "MAGE": "REPORTED"
+ }
+}
