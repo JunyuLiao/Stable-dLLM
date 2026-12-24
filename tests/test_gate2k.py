@@ -326,3 +326,20 @@ def test_replay_verdict_reads_wrong_accepts_as_any_accepted_flip(tmp_path, monke
     import csv
     r = {x["arm"]: x for x in csv.DictReader((tmp_path / "c2_multibudget_replay.csv").open())}["geo_fp8@95"]
     assert float(r["wrong_accept"]) == pytest.approx(.1) and float(r["false_reject"]) == pytest.approx(.25)
+
+
+def test_frozen_input_check_stops_on_new_code_changes_only(monkeypatch):
+    """Edits pending before this gate pass; a new edit to frozen code stops; a new supervisor document edit is recorded."""
+    from experiments import gate3_common as g3
+    assert g3.assert_read_only is c.assert_read_only
+    base = c.read(c.BASELINE)
+    state = lambda *extra: (lambda: dict(paths_checked=1, changed=sorted(base["changed"] + [f"M {x}" for x in extra]),
+                                         numstat=sorted(base["numstat"] + [f"1\t0\t{x}" for x in extra])))
+    monkeypatch.setattr(c, "read_only_state", state())
+    assert not c.assert_read_only()["documents_edited_by_others"]
+    monkeypatch.setattr(c, "read_only_state", state("Global_Supervisor/DECISION_LOG_2.md"))
+    assert c.assert_read_only()["documents_edited_by_others"]
+    for path in ("experiments/gate1_13_kernels.py", "results/gate2j_x/summary.md"):
+        monkeypatch.setattr(c, "read_only_state", state(path))
+        with pytest.raises(AssertionError):
+            c.assert_read_only()

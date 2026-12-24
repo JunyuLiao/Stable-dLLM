@@ -88,6 +88,18 @@ def read_only_clean():
                 new_changes=sorted(set(now["changed"]) - set(base["changed"])))
 
 
+def assert_read_only():
+    """Stop when frozen code or an earlier result changed since the baseline. ``Global_Supervisor/`` and ``paper/`` are
+    documents that no runner reads and other people edit; a new edit there is recorded in the receipts, not fatal."""
+    rec, base = read_only_clean(), read(BASELINE)
+    now = read_only_state()
+    fresh = [x for k in ("changed", "numstat") for x in set(now[k]) ^ set(base[k])
+             if not any(d in x for d in ("Global_Supervisor/", "paper/"))]
+    if fresh:
+        raise AssertionError(f"frozen inputs changed since the Gate 2K baseline: {sorted(fresh)}")
+    return dict(rec, unchanged=True, documents_edited_by_others=not rec["unchanged"])
+
+
 # ------------------------------------------------------------------------------------------------ lease clock
 def lease_hours(lease=None):
     started = datetime.fromisoformat(read(Path(lease or LEASE) / "lease.json")["started_utc"])
@@ -146,7 +158,9 @@ def bind():
         for k in ("dev_guard", "unseen_or_dev_guard", "post_lock_guard", "unseen_guard"):
             if hasattr(mod, k):
                 setattr(mod, k, sealed_guard)
-    g2m.assert_read_only = read_only_clean
+    # Gate 3's own check compares with HEAD, so it also rejects edits the supervisor had pending before this gate began.
+    from experiments import gate3_common as g3
+    g2m.assert_read_only = g3.assert_read_only = assert_read_only
     return g2j
 
 
