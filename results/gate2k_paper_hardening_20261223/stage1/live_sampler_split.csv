@@ -1,0 +1,5 @@
+cell,arm,runs,W_over_composed,W_over_composed_max,without_sampler,without_sampler_min,without_sampler_max,sampler_share,logit_rows_per_call,min_mhz
+llada_8x32768,locked,6,1.09764,1.1893,0.991169,0.984888,0.99583,0.0969967,0.17579,1755
+llada_8x32768,fix@95,6,1.06563,1.07934,0.990266,0.97781,0.996891,0.070722,0.114717,1755
+llada_8x32768,dense_std,6,1.0763,1.10283,0.998836,0.997133,1.00037,0.0719713,0.147352,1755
+llada_8x32768,dense_fused,6,1.07761,1.10337,0.987466,0.979521,0.992349,0.0836523,0.164168,1755

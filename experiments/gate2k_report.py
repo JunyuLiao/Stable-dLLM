@@ -310,13 +310,14 @@ def c3():
     if fac:
         val = {(r["arm"], r["item_key"]): r["score"] for r in fac}
         arms = sorted({a for a, _ in val})
+        cells8 = [a for a in arms if a.startswith("fac:")]           # ``em:2`` runs at its own, slightly smaller budget
         keys = sorted(k for k in {k for _, k in val} if all((a, k) in val for a in arms))
         t = [dict(arm=a, items=len(keys), **flat("accuracy", boot_mean([val[a, k] for k in keys])),
                   N_over_C=sum(r["N"] for r in fac if r["arm"] == a) / sum(r["C"] for r in fac if r["arm"] == a),
                   skip_total=float(np.mean([r["skip_total"] or 0 for r in fac if r["arm"] == a]))) for a in arms]
         eff = {}
         for pos, (hi, name) in enumerate((("x", "cross-head minus uniform"), ("fp8", "FP8 minus BF16"), ("bos", "BOS rule minus none"))):
-            d = [np.mean([val[a, k] * (1 if a.split(":")[pos + 1] == hi else -1) for a in arms]) * 2 for k in keys]
+            d = [np.mean([val[a, k] * (1 if a.split(":")[pos + 1] == hi else -1) for a in cells8]) * 2 for k in keys]
             eff[name] = boot_mean(d)
             t.append(dict(arm=f"main effect: {name}", items=len(keys), **flat("accuracy", eff[name])))
         table(c.S2 / "c3c_dg_factorial.csv", t)
@@ -462,6 +463,24 @@ def c5b():
 
 
 # ================================================================================================ C6
+def sampler_split():
+    """Diagnostic rerun: live time without the host-side sampler work, against the same composed step costs."""
+    rows = []
+    for p in sorted(c.S1.glob("live_*_*.json")):
+        d = c.read(p)
+        for cell, v in d["results"].items() if d.get("stage") == "C6a_split" else ():
+            for arm in dict.fromkeys(r["arm"] for r in v["runs"]):
+                rr = [r for r in v["runs"] if r["arm"] == arm]
+                W, C, H = (sum(r[k] for r in rr) for k in ("W_ms", "composed_ms", "sampler_ms"))
+                each = [(r["W_ms"] - r["sampler_ms"]) / r["composed_ms"] for r in rr]
+                rows.append(dict(cell=cell, arm=arm, runs=len(rr), W_over_composed=W / C, W_over_composed_max=max(r["W_ms"] / r["composed_ms"] for r in rr),
+                                 without_sampler=(W - H) / C, without_sampler_min=min(each), without_sampler_max=max(each), sampler_share=H / W,
+                                 logit_rows_per_call=sum(r["logit_rows_fetched"] for r in rr) / sum(sum(r["block_calls"]) for r in rr), min_mhz=min(r["min_mhz"] for r in rr)))
+    if rows:
+        table(c.S1 / "live_sampler_split.csv", rows)
+    return rows
+
+
 def c6a():
     rows, bad = [], []
     for p in sorted(c.S1.glob("live_*_*.json")):
@@ -493,7 +512,7 @@ def c6a():
     table(c.S1 / "live_32k_multiblock.csv", rows)
     k = CRITERIA["C6"]
     return dict(verdict="KEEP" if not bad and all(k["low"] <= r["W_over_composed"] <= k["high"] for r in rows) else "KILL", outside=[
-        dict(cell=r["cell"], arm=r["arm"], ratio=r["W_over_composed"]) for r in rows if not k["low"] <= r["W_over_composed"] <= k["high"]], no_run_at_lock=bad, rows=rows)
+        dict(cell=r["cell"], arm=r["arm"], ratio=r["W_over_composed"]) for r in rows if not k["low"] <= r["W_over_composed"] <= k["high"]], no_run_at_lock=bad, rows=rows, sampler_split=sampler_split())
 
 
 def c6b():

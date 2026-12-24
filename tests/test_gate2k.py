@@ -48,7 +48,7 @@ def test_sealed_material_is_refused(name):
 def test_bind_points_every_helper_at_this_study_and_frozen_paths_are_untouched():
     for mod in (c.g2j, c.g2i, c.g2m):
         assert mod.STUDY == c.STUDY and mod.LEASE == c.LEASE
-    assert c.read_only_clean()["unchanged"]
+    c.assert_read_only()                                             # raises on any change to frozen code or an earlier result
 
 
 # ------------------------------------------------------------------------------------------------ statistics
@@ -258,6 +258,7 @@ def test_dg_arms_and_factor_budget():
         assert arm.alloc == ("uniform" if a == "uni" else "geo") and arm.keys == key and arm.bos == arm.fold == (bos == "bos")
         budgets.add(rule(720, 5))
     assert len(budgets) == 1 and len(set(kd.FACTOR)) == 8
+    assert kd.dg_arm("fac:uni:bf16:nobos:em2budget")[1](720, 5) == 62 and kd.dg_arm("fac:uni:bf16:nobos")[1](720, 5) == 67
     assert kd.dg_arm("b64:raw")[0].beta == 0 and kd.dg_arm("b64:geo")[0].beta == .5 and kd.dg_arm("b64:geo")[1](720, 5) == 64
     assert kd.dg_arm("geo@95:stale")[0].refresh_r == 0 and kd.dg_arm("geo@95")[0].refresh_r == 4
 

@@ -11,3 +11,12 @@
   every affected run 1748.8 MHz or higher, at most 0.4% below the lock), but such runs do not satisfy the frozen
   "minimum clock = 1755" rule. The table reports the runs that do (dense_std 12 of 12, fix@95 12, dense_fused 5, locked 3,
   allkept_fa4 0) and, next to them, all runs. The single-pass step costs of this cell were all measured at 1755 MHz.
+- 2026-12-24, live decode, LLaDA 8 x 32K: the locked arm's live / composed ratio was 1.062, above the frozen 1.05 bar. A
+  diagnostic rerun (`live_llada_32k_split.json`, not read by the verdict) timed the host-side sampler separately. Without
+  it the ratio is 0.978 to 1.000 in all 24 decodes. The excess is LLaDA's official anti-loop resampling, which copies
+  full-vocabulary logit rows to the CPU when a block repeats itself; it runs in every arm and is not attention work.
+- 2026-12-24, DiffusionGemma factorial: the first launch stopped at the parity check. The cell "uniform, BF16 keys, no BOS
+  rule" was compared with `em:2`, but the two have different budgets: `em:2` keeps twice the 95%-skip budget, which is 5
+  tiles per head fewer than the 90% budget used by `geo@90` (16 vs 20 tiles at 15K tokens, 88 vs 93 at 62K). The recorded
+  65% vs 45% comparison was therefore not fully budget-matched. Relaunch: parity is checked at `em:2`'s own budget, the
+  eight cells keep the common 90% budget as frozen, and `em:2` runs as a ninth, reference arm.

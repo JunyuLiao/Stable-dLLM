@@ -16,6 +16,7 @@ import argparse
 from dataclasses import replace
 import gc
 import json
+import math
 import os
 from pathlib import Path
 import sys
@@ -49,9 +50,12 @@ def dg_arm(name):
     if parts[0] == "b64":
         arm, rule = ka.make_arm({"geo": "geo_fp8", "geo_bf16": "geo_bf16", "raw": "raw_fp8"}[parts[1]]), lambda t, m: min(64, t - m)
     elif parts[0] == "fac":
-        _, alloc, keys, bos = parts
+        _, alloc, keys, bos, *own = parts
         arm = replace(ka.make_arm("geo_fp8"), alloc="uniform" if alloc == "uni" else "geo", keys=keys, bos=bos == "bos", fold=bos == "bos")
         rule = lambda t, m: prefix_budget(t, m, .90)
+        if own:                                                      # ``em:2`` keeps twice the 95% budget: m fewer tiles than B90
+            assert own == ["em2budget"], name
+            rule = lambda t, m: min(t - m, math.ceil(2 * prefix_budget(t, m, .95) - 1e-9))
     else:
         skip = int(parts[0].split("@")[1]) / 100
         arm, rule = ka.make_arm("geo_fp8"), lambda t, m, s=skip: prefix_budget(t, m, s)
@@ -303,8 +307,8 @@ def stage_factor(worker, args, log):
     from transformers import AutoTokenizer
     from experiments import gate2s2_cohorts as co
     tok, rows = AutoTokenizer.from_pretrained(g.STATE["ns"].MODEL, local_files_only=True), lbv2_short()
-    run_free(worker, args, rows[:args.limit or 20], co.tokens_of, lambda r, ids: lbv2_score(tok, ids, r["gold"]), tuple(args.arms or FACTOR),
-             c.STUDY / "stage2/dg_lbv2_factorial", log, parity={"fac:uni:bf16:nobos": "em:2", "fac:x:fp8:bos": "geo:2:disc=fast@90"})
+    run_free(worker, args, rows[:args.limit or 20], co.tokens_of, lambda r, ids: lbv2_score(tok, ids, r["gold"]), tuple(args.arms or FACTOR + ("em:2",)),
+             c.STUDY / "stage2/dg_lbv2_factorial", log, parity={"fac:uni:bf16:nobos:em2budget": "em:2", "fac:x:fp8:bos": "geo:2:disc=fast@90"})
 
 
 def stage_obs(worker, args, log):
