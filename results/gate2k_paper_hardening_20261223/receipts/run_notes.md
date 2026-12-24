@@ -20,3 +20,6 @@
   tiles per head fewer than the 90% budget used by `geo@90` (16 vs 20 tiles at 15K tokens, 88 vs 93 at 62K). The recorded
   65% vs 45% comparison was therefore not fully budget-matched. Relaunch: parity is checked at `em:2`'s own budget, the
   eight cells keep the common 90% budget as frozen, and `em:2` runs as a ninth, reference arm.
+- 2026-12-24, DiffusionGemma GW-45K closed loop: a second sampler seed was added for all three arms **after** the first
+  seed had been read (beta = 0 52.2, beta = 1/2 43.0, BF16 keys 40.6; 15 items). It cannot rescue the claim "beta = 1/2 is
+  optimal": the frozen rule is judged on seed 0 as planned, and the two-seed average is reported beside it.
