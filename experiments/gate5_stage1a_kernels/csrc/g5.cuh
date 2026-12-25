@@ -1,0 +1,253 @@
+// SPDX-License-Identifier: Apache-2.0
+// Gate 5 Stage 1A: small shared layer for native Hopper (sm_90a) kernels. It uses the public CuTe/CUTLASS headers for the
+// WGMMA instruction wrappers and plain PTX for barriers and TMA loads.
+//
+// Conventions used by every kernel here
+//   * all shared-memory operands use the 128-byte swizzled layout; one "line" is 128 bytes (64 BF16 or 128 FP8 values)
+//     and every matrix block starts on a 1024-byte boundary;
+//   * WGMMA accumulators for a 64 x N product: thread t = t0 + 4 t1 + 32 w and register v = v0 + 2 v1 + 4 v2 hold
+//     element (m, n) = (t1 + 8 v1 + 16 w, v0 + 2 t0 + 8 v2)   (CuTe ``CLayout_64xN``);
+//   * a producer warp issues TMA loads into a ring of stages guarded by one "full" and one "empty" barrier per stage.
+#pragma once
+#include <cuda.h>
+#include <cuda_bf16.h>
+#include <cuda_fp8.h>
+#include <cuda_runtime.h>
+#include <dlfcn.h>
+
+#include <cstdint>
+#include <cstdio>
+#include <type_traits>
+#include <utility>
+
+#include <cute/arch/mma_sm90_gmma.hpp>
+
+namespace g5 {
+using u8 = uint8_t;
+using u16 = uint16_t;
+using u32 = uint32_t;
+using u64 = uint64_t;
+using i32 = int32_t;
+using i64 = int64_t;
+using BF = __nv_bfloat16;
+namespace gm = cute::SM90::GMMA;
+
+#define G5D __device__ __forceinline__
+
+// ------------------------------------------------------------------------------------------------ barriers and fences
+G5D u32 sp(void const* p) { return static_cast<u32>(__cvta_generic_to_shared(p)); }
+G5D void mbar_init(u64* b, u32 n) { asm volatile("mbarrier.init.shared::cta.b64 [%0], %1;" ::"r"(sp(b)), "r"(n) : "memory"); }
+G5D void mbar_expect(u64* b, u32 bytes) {
+    asm volatile("mbarrier.arrive.expect_tx.shared::cta.b64 _, [%0], %1;" ::"r"(sp(b)), "r"(bytes) : "memory");
+}
+G5D void mbar_arrive(u64* b) { asm volatile("mbarrier.arrive.shared::cta.b64 _, [%0];" ::"r"(sp(b)) : "memory"); }
+G5D void mbar_wait(u64* b, u32 parity) {
+    asm volatile(
+        "{\n.reg .pred P1;\nLAB_WAIT:\n"
+        "mbarrier.try_wait.parity.shared::cta.b64 P1, [%0], %1;\n"
+        "@P1 bra DONE;\nbra LAB_WAIT;\nDONE:\n}" ::"r"(sp(b)), "r"(parity) : "memory");
+}
+// Barrier over ``threads`` threads that all execute this same instruction.
+G5D void bar(int id, int threads) { asm volatile("bar.sync %0, %1;" ::"r"(id), "r"(threads) : "memory"); }
+// Generic-proxy writes to shared memory become visible to WGMMA / TMA (async proxy).
+G5D void proxy_fence() { asm volatile("fence.proxy.async.shared::cta;" ::: "memory"); }
+G5D void wg_fence() { asm volatile("wgmma.fence.sync.aligned;" ::: "memory"); }
+G5D void wg_commit() { asm volatile("wgmma.commit_group.sync.aligned;" ::: "memory"); }
+template <int N> G5D void wg_wait() { asm volatile("wgmma.wait_group.sync.aligned %0;" ::"n"(N) : "memory"); }
+
+// Keeps the compiler from moving register definitions into the span of an asynchronous WGMMA.
+template <class T, int N> G5D void pin(T (&x)[N]) {
+#pragma unroll
+    for (int i = 0; i < N; ++i) {
+        if constexpr (sizeof(T) == 4 && std::is_same_v<T, float>) asm volatile("" : "+f"(x[i])::"memory");
+        else asm volatile("" : "+r"(x[i])::"memory");
+    }
+}
+
+// Register hand-over between warpgroups of one block (all four warps of a warpgroup execute it).
+template <int N> G5D void regs_dec() { asm volatile("setmaxnreg.dec.sync.aligned.u32 %0;" ::"n"(N)); }
+template <int N> G5D void regs_inc() { asm volatile("setmaxnreg.inc.sync.aligned.u32 %0;" ::"n"(N)); }
+
+// ------------------------------------------------------------------------------------------------ TMA loads
+G5D void tma2(CUtensorMap const* m, void* dst, u64* mb, int c0, int c1) {
+    asm volatile("cp.async.bulk.tensor.2d.shared::cluster.global.mbarrier::complete_tx::bytes [%0], [%1, {%3, %4}], [%2];"
+                 ::"r"(sp(dst)), "l"(reinterpret_cast<u64>(m)), "r"(sp(mb)), "r"(c0), "r"(c1) : "memory");
+}
+G5D void tma3(CUtensorMap const* m, void* dst, u64* mb, int c0, int c1, int c2) {
+    asm volatile("cp.async.bulk.tensor.3d.shared::cluster.global.mbarrier::complete_tx::bytes [%0], [%1, {%3, %4, %5}], [%2];"
+                 ::"r"(sp(dst)), "l"(reinterpret_cast<u64>(m)), "r"(sp(mb)), "r"(c0), "r"(c1), "r"(c2) : "memory");
+}
+
+// Plain asynchronous copy (16-byte aligned addresses, size a multiple of 16) that counts towards the same barrier.
+G5D void bulk(void* dst, void const* src, u32 bytes, u64* mb) {
+    asm volatile("cp.async.bulk.shared::cluster.global.mbarrier::complete_tx::bytes [%0], [%1], %2, [%3];"
+                 ::"r"(sp(dst)), "l"(reinterpret_cast<u64>(src)), "r"(bytes), "r"(sp(mb)) : "memory");
+}
+
+// ------------------------------------------------------------------------------------------------ WGMMA
+// Descriptor of a swizzled-128B operand. K-major operands ignore ``lbo``. ``sbo`` is the distance of 8-line groups.
+G5D u64 desc(u32 addr, u32 lbo = 16, u32 sbo = 1024) {
+    return static_cast<u64>(addr >> 4) | (static_cast<u64>(lbo >> 4) << 16) | (static_cast<u64>(sbo >> 4) << 32) | (1ull << 62);
+}
+template <int N, bool FP8> struct SSOp;
+#define G5_SS(N)                                                                                                  \
+    template <> struct SSOp<N, false> { using T = gm::MMA_64x##N##x16_F32BF16BF16_SS<gm::Major::K, gm::Major::K>; }; \
+    template <> struct SSOp<N, true> { using T = gm::MMA_64x##N##x32_F32E4M3E4M3_SS_TN<>; };
+template <int N> struct RSOp;
+#define G5_RS(N) \
+    template <> struct RSOp<N> { using T = gm::MMA_64x##N##x16_F32BF16BF16_RS<gm::Major::K, gm::Major::MN>; };
+G5_SS(32) G5_SS(64) G5_SS(128)
+G5_RS(64) G5_RS(128)
+#undef G5_SS
+#undef G5_RS
+template <class Op, size_t... I> G5D void ss_(u64 a, u64 b, float (&d)[sizeof...(I)], bool acc, std::index_sequence<I...>) {
+    Op::fma(a, b, d[I]..., acc ? gm::ScaleOut::One : gm::ScaleOut::Zero);
+}
+// acc (+)= A[64 lines] x B[N lines]^T over one K chunk (16 BF16 or 32 FP8 = 32 bytes of every line)
+template <int N, bool FP8 = false> G5D void mma_ss(u64 a, u64 b, float (&d)[N / 2], bool acc) {
+    ss_<typename SSOp<N, FP8>::T>(a, b, d, acc, std::make_index_sequence<N / 2>{});
+}
+template <class Op, size_t... I> G5D void rs_(u32 const* a, u64 b, float (&d)[sizeof...(I)], std::index_sequence<I...>) {
+    Op::fma(a[0], a[1], a[2], a[3], b, d[I]..., gm::ScaleOut::One);
+}
+// acc += A[64 x 16, BF16 registers] x B[16 lines of N values]
+template <int N> G5D void mma_rs(u32 const* a, u64 b, float (&d)[N / 2]) {
+    rs_<typename RSOp<N>::T>(a, b, d, std::make_index_sequence<N / 2>{});
+}
+
+// ------------------------------------------------------------------------------------------------ arithmetic
+G5D float ex2(float x) { float y; asm("ex2.approx.ftz.f32 %0, %1;" : "=f"(y) : "f"(x)); return y; }
+G5D float lg2(float x) { float y; asm("lg2.approx.ftz.f32 %0, %1;" : "=f"(y) : "f"(x)); return y; }
+G5D float bf(float x) { return __bfloat162float(__float2bfloat16_rn(x)); }           // round to BF16, keep as FP32
+G5D u32 pack2(float a, float b) {
+    u32 y;
+    asm("cvt.rn.bf16x2.f32 %0, %1, %2;" : "=r"(y) : "f"(b), "f"(a));                   // ``a`` in the low half
+    return y;
+}
+G5D float lo(u32 x) { u32 y = x << 16; return *reinterpret_cast<float*>(&y); }
+G5D float hi(u32 x) { u32 y = x & 0xffff0000u; return *reinterpret_cast<float*>(&y); }
+G5D u32 fresh(u32 const* p) { return *static_cast<u32 const volatile*>(p); }         // not served from a stale L1 line
+template <int STEPS> G5D float shfl_sum(float x, int first = 1) {
+    for (int i = 0; i < STEPS; ++i) x += __shfl_xor_sync(0xffffffff, x, first << i);
+    return x;
+}
+template <int STEPS> G5D float shfl_max(float x, int first = 1) {
+    for (int i = 0; i < STEPS; ++i) x = fmaxf(x, __shfl_xor_sync(0xffffffff, x, first << i));
+    return x;
+}
+constexpr float LOG2E = 1.4426950408889634f, LN2 = 0.6931471805599453f;
+
+// The math functions below repeat, operation by operation, what Triton 3.6 emits for the frozen selection kernels, so the
+// native selection chain is bit-identical to them.
+G5D float ex2n(float x) { float y; asm("ex2.approx.f32 %0, %1;" : "=f"(y) : "f"(x)); return y; }      // keeps subnormals
+G5D float expn(float x) { return ex2n(x * LOG2E); }                                                       // tl.exp
+G5D float div_full(float a, float b) { float y; asm("div.full.f32 %0, %1, %2;" : "=f"(y) : "f"(a), "f"(b)); return y; }
+G5D float fmz(float a, float b, float c) { float y; asm("fma.rn.ftz.f32 %0, %1, %2, %3;" : "=f"(y) : "f"(a), "f"(b), "f"(c)); return y; }
+G5D float log_core(float x, int off, float& f) {                                                           // returns the exponent part
+    const bool tiny = x < 1.1754943508222875e-38f;
+    if (tiny) x = x * 8388608.f;
+    const int i = __float_as_int(x), e = (i + off) & int(0xff800000);
+    f = __int_as_float(i - e) + -1.f;
+    return fmz(float(e), 1.1920928955078125e-7f, tiny ? -23.f : 0.f);
+}
+G5D float log_ref(float x) {                                                                               // tl.log
+    float f;
+    const float e = log_core(x, -1059760811, f);
+    float r = fmz(__int_as_float(0xBE055027), f, __int_as_float(0x3E1039F6));
+    r = fmz(r, f, __int_as_float(0xBDF8CDCC));
+    r = fmz(r, f, __int_as_float(0x3E0F2955));
+    r = fmz(r, f, __int_as_float(0xBE2AD8B9));
+    r = fmz(r, f, __int_as_float(0x3E4CED0B));
+    r = fmz(r, f, __int_as_float(0xBE7FFF22));
+    r = fmz(r, f, __int_as_float(0x3EAAAA78));
+    r = fmz(r, f, -0.5f);
+    r = fmz(e, __int_as_float(0x3F317218), fmz(f * r, f, f));
+    return x == 0.f ? -INFINITY : r;                                                                        // finite, x >= 0
+}
+G5D float log2_ref(float x) {                                                                              // tl.math.log2
+    float f;
+    const float e = log_core(x, -1060439283, f);
+    float r = fmz(__int_as_float(0x3DC6B27F), f, __int_as_float(0xBE2C7F30));
+    r = fmz(r, f, __int_as_float(0x3E2FCF2A));
+    r = fmz(r, f, __int_as_float(0xBE374E43));
+    r = fmz(r, f, __int_as_float(0x3E520BF4));
+    r = fmz(r, f, __int_as_float(0xBE763C8B));
+    r = fmz(r, f, __int_as_float(0x3E93BF99));
+    r = fmz(r, f, __int_as_float(0xBEB8AA49));
+    r = fmz(r, f, __int_as_float(0x3EF6384A));
+    r = fmz(r, f, __int_as_float(0xBF38AA3B));
+    r = e + fmz(f, __int_as_float(0x3FB8AA3B), f * (f * r));
+    return x == 0.f ? -INFINITY : r;
+}
+
+// ------------------------------------------------------------------------------------------------ descriptors of a pass
+// One 32-token block of one request in one forward pass. The table lives in device memory: a captured graph serves any
+// request, position, length and budget.
+struct RowBlock {
+    int slot, start, len;           // cache slot, position of the first row, visible tokens
+    int flags;                      // RB_* bits
+    int m0;                         // tiles [0, m0) are optional, [m0, ceil(len / 64)) always kept
+    int pick, cap;                  // tiles to keep per request (all heads together) and at most per head
+    int c0, nc;                     // attention blocks [c0, c0 + nc) that work for this row block
+    int pad[3];
+};
+enum { RB_STORE8 = 1,               // copy this block's keys to the FP8 cache
+       RB_SELECT = 2, RB_BOS = 4,   // select tiles from this pass's queries; fold token 0 for heads that skip tile 0
+       RB_DENSE = 8, RB_MASK = 16,  // work table over every tile / over the tiles with token-mask bits
+       RB_COMMIT = 32,              // clean block: its hidden rows end with the last layer's keys and values
+       RB_PART = 64,                // always write partial results (the merge step then also reports the row totals)
+       RB_LIST = 128,               // deal the tile lists of the last selection again (the block shares changed)
+       RB_ANCHOR = 256 };           // another method selects from this pass's queries (evaluation only)
+struct Seg {
+    int qg;                         // query group (row block * nkv + KV head), -1 ends the block's table
+    int kv;                         // KV head in the cache (slot * nkv + KV head)
+    int begin, end;                 // entries of the list, or tiles when ``list`` is -1
+    int part;                       // partial-result slot, -1 = complete (write the output)
+    int len;                        // visible tokens
+    int list;                       // list id or -1
+    int fold;                       // 4-bit mask of heads that fold token 0 (token-masked mode: first visible token)
+};
+struct Span { int first, pieces; }; // partial results of a query group: consecutive slots; pieces = 0: written directly
+
+// ------------------------------------------------------------------------------------------------ host helpers
+using EncodeFn = CUresult (*)(CUtensorMap*, CUtensorMapDataType, cuuint32_t, void*, const cuuint64_t*, const cuuint64_t*,
+                              const cuuint32_t*, const cuuint32_t*, CUtensorMapInterleave, CUtensorMapSwizzle,
+                              CUtensorMapL2promotion, CUtensorMapFloatOOBfill);
+inline EncodeFn encode_fn() {
+    static EncodeFn fn = [] {
+        void* lib = dlopen("libcuda.so.1", RTLD_LAZY | RTLD_GLOBAL);
+        return lib ? reinterpret_cast<EncodeFn>(dlsym(lib, "cuTensorMapEncodeTiled")) : nullptr;
+    }();
+    return fn;
+}
+// Tensor map with a 128-byte wide, 128B-swizzled box. ``dim`` in elements, ``stride`` in bytes for dims 1..rank-1.
+inline int make_map(CUtensorMap* m, void const* base, CUtensorMapDataType type, int rank, cuuint64_t const* dim,
+                    cuuint64_t const* stride, cuuint32_t const* box) {
+    cuuint32_t one[5] = {1, 1, 1, 1, 1};
+    EncodeFn fn = encode_fn();
+    if (!fn) return -1;
+    CUresult r = fn(m, type, rank, const_cast<void*>(base), dim, stride, box, one, CU_TENSOR_MAP_INTERLEAVE_NONE,
+                    CU_TENSOR_MAP_SWIZZLE_128B, CU_TENSOR_MAP_L2_PROMOTION_L2_256B, CU_TENSOR_MAP_FLOAT_OOB_FILL_NONE);
+    if (r != CUDA_SUCCESS) fprintf(stderr, "g5: cuTensorMapEncodeTiled failed (%d)\n", static_cast<int>(r));
+    return static_cast<int>(r);
+}
+inline int map2d(CUtensorMap* m, void const* base, CUtensorMapDataType type, int esize, i64 cols, i64 rows, i64 ld,
+                 int box_rows) {
+    cuuint64_t dim[2] = {cuuint64_t(cols), cuuint64_t(rows)}, stride[1] = {cuuint64_t(ld * esize)};
+    cuuint32_t box[2] = {cuuint32_t(128 / esize), cuuint32_t(box_rows)};
+    return make_map(m, base, type, 2, dim, stride, box);
+}
+inline int map3d(CUtensorMap* m, void const* base, CUtensorMapDataType type, int esize, i64 cols, i64 rows, i64 planes,
+                 i64 ld, i64 lp, int box_rows) {
+    cuuint64_t dim[3] = {cuuint64_t(cols), cuuint64_t(rows), cuuint64_t(planes)};
+    cuuint64_t stride[2] = {cuuint64_t(ld * esize), cuuint64_t(lp * esize)};
+    cuuint32_t box[3] = {cuuint32_t(128 / esize), cuuint32_t(box_rows), 1};
+    return make_map(m, base, type, 3, dim, stride, box);
+}
+template <class F, class... A> int launch(F fn, dim3 grid, int threads, size_t smem, cudaStream_t s, A const&... args) {
+    cudaError_t e = cudaFuncSetAttribute(fn, cudaFuncAttributeMaxDynamicSharedMemorySize, smem);
+    if (e != cudaSuccess) return static_cast<int>(e);
+    fn<<<grid, threads, smem, s>>>(args...);
+    return static_cast<int>(cudaGetLastError());
+}
+}  // namespace g5

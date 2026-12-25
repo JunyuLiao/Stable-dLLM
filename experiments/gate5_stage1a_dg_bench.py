@@ -1,0 +1,194 @@
+"""Gate 5 Stage 1A (D-106): DiffusionGemma-26B-A4B runs of the sparse GLOBAL path, one vLLM build per process.
+
+    parity   exposed GraphWalks 45K prompts, first canvases: output digests of every path that has to agree. FULL build: native
+             dense, all-kept, ``a2:carry:r4``, ``fix@95``; PIECEWISE build: the same plus the frozen Gate 2I / 2S-2 paths
+    steps    device time of the native, all-kept, held and refresh graphs on the inputs that a request of each length left in
+             place (FULL build only), so a per-step crossover does not depend on how many steps a request takes
+    live     whole requests: decode time per denoising call, S / N, for each arm and prompt length
+
+Prompts come from one exposed item, cut or repeated to the wanted length; outputs are compared by digest and never scored.
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import sys
+import time
+
+from experiments import gate5_stage1a_bench as b
+from experiments import gate5_stage1a_common as c
+
+LENGTHS = c.CELLS["dg"]
+CONTEXT, RESERVE = 131072, 1024
+STABLE, FIX, ALLKEPT = "a2:carry:r4", "fix@95", "allkept_fa4"
+
+
+def fit(tokens, n):
+    """``n`` prompt tokens from one exposed prompt: its beginning and its end stay, the middle is cut or repeated."""
+    n = min(n, CONTEXT - RESERVE)
+    head, body, tail = tokens[:256], tokens[256:-1024], tokens[-1024:]
+    m = n - len(head) - len(tail)
+    return head + (body * (m // len(body) + 1))[:m] + tail
+
+
+def setup(mode, ranks):
+    """The Gate 5 Stage 0 engine setup with the new sparse path installed before the engine is built."""
+    from experiments import gate2i_common as g2i
+    from experiments import gate2i_dg_runner as d2i
+    from experiments import gate2j_policy
+    gate2j_policy.install()
+    g2i.rebind_gate2e(c.sealed_guard)
+    from experiments import gate2d_dg as d2
+    from experiments import gate2e_dg as e2dg
+    from experiments import gate5_stage1a_dg as dg
+    _, r = e2dg.bind()
+    d2.STATE["observer"] = False
+    binding = r.setup()
+    assert binding["FIX_51994"] == "1" and binding["FA4_LOCAL_FIX"] == "1"
+    import torch
+    worker, sparse = dg.build(mode, ranks=ranks)
+    if mode == "PIECEWISE":                                              # the frozen sparse path stays available as reference
+        from experiments.diffusiongemma_fresh_20261113 import sampler
+        worker.g2i_mask = d2i.install_hooks(worker, torch)
+        sampler.install(worker.rt.after_sampler)
+    return worker, sparse, r, d2i, {k: binding[k] for k in ("FIX_51994", "FA4_LOCAL_FIX")}
+
+
+def exposed(n):
+    from experiments import gate3_dg_e2e as e3
+    _, prepared, rows = e3.gw45k_items()
+    ids = [e3.GW45K_WARM] + [i for i in e3.GW45K_IDS if i != e3.GW45K_WARM]
+    c.sealed_guard(*ids[:n])
+    return [e3.load_tokens(prepared, rows[i]) for i in ids[:n]]
+
+
+def frozen_request(worker, r, d2i, tokens, arm, seed, max_tokens):
+    """A request through the unchanged Gate 2I runner."""
+    rec, _, _ = d2i.request(worker, r, tokens, kind=d2i.set_arm(worker, r, arm), seed=seed, max_tokens=max_tokens, clean=False)
+    return dict(rec, S_over_N_ms=1e3 * rec["S_seconds"] / rec["N"])
+
+
+def cmd_parity(args, worker, sparse, r, d2i, gate):
+    from experiments import gate5_stage1a_dg as dg
+    out = []
+    for i, tokens in enumerate(exposed(args.items)):
+        for n in args.lengths if i == 0 else (45056,):
+            prompt = fit(tokens, n)
+            for arm in (None, ALLKEPT, STABLE, FIX):
+                c.checkpoint()
+                rec, _ = dg.request(worker, sparse, prompt, arm=arm, seed=42 + i, max_tokens=args.max_tokens, audit=arm is not None)
+                out.append(dict(item=i, length=len(prompt), path="new", **slim(rec)))
+            if args.mode == "PIECEWISE":
+                for arm in ("dense_piecewise", ALLKEPT, STABLE, FIX):
+                    c.checkpoint()
+                    rec = frozen_request(worker, r, d2i, prompt, arm, 42 + i, args.max_tokens)
+                    out.append(dict(item=i, length=len(prompt), path="frozen", **slim(dict(rec, arm="dense" if arm.startswith("dense") else arm))))
+            for x in out[-8 if args.mode == "PIECEWISE" else -4:]:
+                print(x["length"], x["path"], x["arm"], x["output_sha256"][:12], x["N"], x["C"], round(x["S_over_N_ms"], 2), x.get("global_skip"), flush=True)
+    return out
+
+
+def slim(rec):
+    keep = ("arm", "T", "N", "C", "S_over_N_ms", "S_seconds", "W_seconds", "output_sha256", "captures_inside", "compiles_inside", "global_skip", "steps", "skip")
+    return {k: rec[k] for k in keep if k in rec}
+
+
+def cmd_live(args, worker, sparse, r, d2i, gate):
+    from experiments import gate5_stage1a_dg as dg
+    tokens, out = exposed(1)[0], []
+    for n in args.lengths:
+        prompt = fit(tokens, n)
+        arms = [("new", None), ("new", ALLKEPT), ("new", STABLE)] + ([("frozen", STABLE)] if args.mode == "PIECEWISE" else [])
+        for rep in range(args.repeats + 1):
+            for path, arm in arms if rep % 2 else arms[::-1]:
+                c.checkpoint()
+                if path == "new":
+                    rec, _ = dg.request(worker, sparse, prompt, arm=arm, seed=42, max_tokens=args.max_tokens)
+                else:
+                    rec = dict(frozen_request(worker, r, d2i, prompt, arm, 42, args.max_tokens), arm=arm)
+                if rep:
+                    out.append(dict(length=len(prompt), path=path, repeat=rep, **slim(rec)))
+        by = {}
+        for x in out:
+            if x["length"] == len(prompt):
+                by.setdefault((x["path"], x["arm"]), []).append(x)
+        print(n, {f"{k[0]}:{k[1]}": (round(min(x["S_over_N_ms"] for x in v), 2), v[0]["N"], v[0]["C"], max(x["captures_inside"] for x in v)) for k, v in by.items()}, flush=True)
+    return out
+
+
+def cmd_steps(args, worker, sparse, r, d2i, gate):
+    """Replays of the captured graphs. The request before each length loads the engine's input buffers and the KV cache."""
+    from experiments import gate5_stage1a_dg as dg
+    from experiments.gate2j_timing import PowerTimer
+    tokens, out = exposed(1)[0], {}
+    mgr = sparse.manager
+    (desc,) = {d for d, _ in mgr.sparse_graphs}
+    graphs = dict(native=(mgr.graphs[desc], None), held=(mgr.sparse_graphs[desc, "held"], None), refresh=(mgr.sparse_graphs[desc, "refresh"], None))
+    with PowerTimer(f"dg_steps_{args.tag}") as pt:
+        for n in args.lengths:
+            c.checkpoint()
+            prompt = fit(tokens, n)
+            dg.request(worker, sparse, prompt, arm=STABLE, seed=42, max_tokens=256)
+            start = len(prompt)
+            length, m0 = start + dg.CANVAS, start // 64
+            refresh = dg.step_row(length, start, filled=max(0, 64 * m0 - dg.CANVAS))         # one canvas of new FP8 keys
+            held = dg.step_row(length, start, base=m0, filled=64 * m0)
+            kept = dg.step_row(length, start, base=0)
+
+            def load(row, again=False):
+                def fn():
+                    if again:                                            # the lists of a refresh at this length
+                        sparse.write_row(refresh)
+                        graphs["refresh"][0].replay()
+                    elif row is kept:
+                        for x in sparse.count:
+                            x.zero_()
+                    sparse.write_row(row)
+                return fn
+            jobs = dict(dense=("native", None), allkept=("held", load(kept)), held=("held", load(held, True)), refresh=("refresh", load(refresh)))
+            pt.scope = f"dg|{n}"
+            pt.time_jobs(graphs, jobs, args.rounds, 1, gate, seed=n)
+            out[str(n)] = dict(prompt_tokens=start, stats=pt.stats())
+            print(n, {k: (round(v["ms"], 3), v["min_mhz"]) for k, v in out[str(n)]["stats"].items()}, flush=True)
+    return out
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("cmds", nargs="+", choices=("parity", "steps", "live"))
+    ap.add_argument("--mode", choices=("FULL", "PIECEWISE"), required=True)
+    ap.add_argument("--lengths", type=int, nargs="+", default=list(LENGTHS))
+    ap.add_argument("--items", type=int, default=3)
+    ap.add_argument("--max-tokens", type=int, default=768)
+    ap.add_argument("--repeats", type=int, default=2)
+    ap.add_argument("--rounds", type=int, default=7)
+    ap.add_argument("--ranks", type=int, default=256)
+    ap.add_argument("--tag", default="r0")
+    args = ap.parse_args(argv)
+    os.umask(0o077)
+    c.frozen_protocol()
+    c.bind()
+    c.checkpoint()
+    import torch
+    from experiments.gate3_stage1 import locked_clocks
+    from scripts.llada_value_compile_gate import Gate
+    t0, results = time.time(), {}
+    with torch.inference_mode(), Gate() as gate:
+        worker, sparse, r, d2i, binding = setup(args.mode, args.ranks)
+        print(f"built {args.mode} in {time.time() - t0:.0f}s lease={c.lease_hours():.3f}h", flush=True)
+        from experiments import gate5_stage1a_dg as dg
+        for arm in (None, STABLE):                                       # discarded warm-up
+            dg.request(worker, sparse, fit(exposed(1)[0], 16384), arm=arm, seed=1, max_tokens=512)
+        with locked_clocks(c.LOCK_MHZ) as clk:
+            for cmd in args.cmds:
+                results[cmd] = dict(parity=cmd_parity, steps=cmd_steps, live=cmd_live)[cmd](args, worker, sparse, r, d2i, gate)
+                c.write_public(c.STUDY / "bench" / f"dg_{args.mode.lower()}_{args.tag}.json", c.scrub_paths(dict(
+                    gate=c.GATE, model="dg", mode=args.mode, flags=binding, results=results, clock=clk, ranks=args.ranks, max_tokens=args.max_tokens,
+                    utc=c.utc(), lease_hours=round(c.lease_hours(), 4), **c.git_identity())), exist_ok=True)
+    print("done dg", args.mode, args.cmds, f"lease {c.lease_hours():.3f} h", flush=True)
+    sys.stdout.flush()
+    os._exit(0)
+
+
+if __name__ == "__main__":
+    main()

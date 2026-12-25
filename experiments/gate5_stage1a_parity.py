@@ -1,0 +1,800 @@
+"""Gate 5 Stage 1A (D-106): parity of every native kernel against its frozen or PyTorch reference (synthetic states).
+
+Each ``check_*`` function returns ``dict(ok=bool, ...numbers)``. Two kinds of bar are used:
+
+* bit-exact: tile selection against the frozen Triton chain, the KV / FP8 store, and row results across batch sizes;
+* rounding only: outputs of matrix products and attention. FP32 sums in another order round differently in BF16, so the
+  native result must be as close to an FP64 / FP32 reference as the existing kernel is, with cosine >= 0.99999.
+"""
+from __future__ import annotations
+
+import math
+
+from experiments import gate5_stage1a_common as c
+
+COS = 0.99999
+
+
+def compare(a, b):
+    import torch
+    a, b = a.double().flatten(), b.double().flatten()
+    return dict(cos=float(torch.nn.functional.cosine_similarity(a, b, dim=0)), max_abs=float((a - b).abs().max()),
+                rel=float((a - b).norm() / b.norm()))
+
+
+def randn(*shape, seed=0, scale=1., dtype=None):
+    import torch
+    g = torch.Generator(device="cuda").manual_seed(seed)
+    return (torch.randn(shape, device="cuda", generator=g) * scale).to(dtype or torch.bfloat16)
+
+
+# ------------------------------------------------------------------------------------------------ linear layers
+def check_gemm(m=32, k=2048, n=1024):
+    """Modes 0 (store), 1 (residual), 2 (SwiGLU): error against FP64 compared with PyTorch's BF16 matrix product, and
+    identical row results for any number of rows."""
+    import torch
+    from experiments.gate5_stage1a_kernels import call
+    out, ok = {}, True
+    x, w, r = randn(m, k, seed=1), randn(2 * n, k, seed=2, scale=.02), randn(m, n, seed=3)
+    y = torch.empty(m, n, device="cuda", dtype=torch.bfloat16)
+
+    def run(mode, x, m, res=None):
+        y = torch.zeros(m, n, device="cuda", dtype=torch.bfloat16)
+        call("g5_gemm", mode, x, w, y, res, m, n, k, k, n, n, 132)
+        return y
+    ref = x.double() @ w[:n].double().T
+    torch_y = x @ w[:n].T
+    y = run(0, x, m)
+    a, b = compare(y, ref), compare(torch_y, ref)
+    out["store"] = dict(native=a, torch=b)
+    ok &= a["cos"] >= COS and a["rel"] <= 1.05 * b["rel"] + 1e-6
+    a, b = compare(run(1, x, m, r), r.double() + ref), compare(r + torch_y, r.double() + ref)
+    out["residual"] = dict(native=a, torch=b)
+    ok &= a["cos"] >= COS and a["rel"] <= 1.05 * b["rel"] + 1e-6
+    u = x.double() @ w[n:].double().T
+    want = torch.nn.functional.silu(ref) * u
+    g, v = (x @ w.T).chunk(2, -1)
+    a, b = compare(run(2, x, m), want), compare(torch.nn.functional.silu(g) * v, want)
+    out["swiglu"] = dict(native=a, torch=b)
+    ok &= a["cos"] >= COS and a["rel"] <= 1.05 * b["rel"] + 1e-6
+    if m > 32:                                                              # the same rows alone, 32 at a time
+        same = all(torch.equal(run(mode, x[i:i + 32], 32, r[i:i + 32]), run(mode, x, m, r)[i:i + 32])
+                   for mode in (0, 1, 2) for i in range(0, m, 32))
+        out["rows_independent_of_batch"] = same
+        ok &= same
+    return dict(ok=bool(ok), **out)
+
+
+def check_head(m=32, k=2048, vocab=157184):
+    """Mode 3 plus the head reduction: best three tokens and top probability against the full BF16 logits."""
+    import torch
+    from experiments.gate5_stage1a_kernels import call
+    h, w = randn(m, k, seed=5), randn(vocab, k, seed=6, scale=.05)
+    logits = torch.empty(m, vocab, device="cuda", dtype=torch.bfloat16)
+    call("g5_gemm", 0, h, w, logits, None, m, vocab, k, k, vocab, 0, 132)
+    s = torch.zeros(vocab // 128, m, 8, device="cuda")
+    top, conf = torch.zeros(m, 3, dtype=torch.int32, device="cuda"), torch.zeros(m, device="cuda")
+    call("g5_gemm", 3, h, w, s, None, m, vocab, k, k, 0, 0, 132)
+    call("g5_head", s, vocab // 128, m, top, conf)
+    # ties: the lowest token id first, as torch.argmax returns
+    order = torch.sort(logits.float(), dim=-1, descending=True, stable=True).indices[:, :3]
+    p = torch.softmax(logits.float(), -1).max(-1).values
+    ref = compare(h @ w.T, h.double() @ w.double().T)
+    a = compare(logits, h.double() @ w.double().T)
+    err = float(((conf - p).abs() / p).max())
+    ok = torch.equal(order.int(), top) and torch.equal(logits.argmax(-1).int(), top[:, 0]) and err < 2e-6 and a["rel"] <= 1.05 * ref["rel"] + 1e-6
+    return dict(ok=bool(ok), top3_mismatches=int((order.int() != top).sum()), conf_max_rel_err=err, logits=a, logits_torch=ref)
+
+
+# ------------------------------------------------------------------------------------------------ norms, rotary, store
+def check_epilogue(model="sdar", nb=2):
+    """RMS norm and the q / k / v epilogue against the model code's BF16 operations; K, V and FP8 rows in the cache."""
+    import torch
+    from experiments import gate5_stage1a_backbone as bb
+    from experiments.gate5_stage1a_kernels import call
+    s = c.SHAPE[model]
+    NH, NKV, H, P = s["NH"], s["NKV"], s["H"], s["PAIRS"]
+    R, cap, slots, D = nb * 32, 512, nb, 128
+
+    def rms(x, w):
+        xf = x.float()
+        return w * (xf * torch.rsqrt(xf.pow(2).mean(-1, keepdim=True) + 1e-6)).to(x.dtype)
+    x, w = randn(R, H, seed=11, scale=3), randn(H, seed=12).abs()
+    h = torch.zeros_like(x)
+    call("g5_rms", x, w, h, R, H, H, H)
+    a = compare(h, rms(x, w))
+    out, ok = dict(rms=a, rms_mismatches=int((h != rms(x, w)).sum())), a["cos"] >= COS
+    qkv, wq, wk = randn(R, (NH + 2 * NKV) * D, seed=13, scale=2), randn(D, seed=14).abs(), randn(D, seed=15).abs()
+    cs = bb.rotary_table(cap, P, s["THETA"]).cuda()
+    starts = [64 * i + 96 for i in range(nb)]
+    rb = torch.tensor([bb.row_block(i, p, flags=bb.STORE8) for i, p in enumerate(starts)], dtype=torch.int32, device="cuda")
+    q = torch.zeros(nb * NKV, 128, D, dtype=torch.bfloat16, device="cuda")
+    K, V = torch.zeros(slots * NKV, cap, D, dtype=torch.bfloat16, device="cuda"), torch.zeros(slots * NKV, cap, D, dtype=torch.bfloat16, device="cuda")
+    k8, chan = torch.zeros(slots * NKV, cap, D, dtype=torch.float8_e4m3fn, device="cuda"), randn(slots * NKV, D, seed=16, dtype=torch.float32).abs() / 50 + .001
+    call("g5_qkv", qkv, wq, wk, cs, q, K, V, k8, chan, rb, nb, cap, cap, NH, NKV, P, 0)
+    t = qkv.view(nb, 32, NH + 2 * NKV, D)
+    miss = 0
+    for b, p in enumerate(starts):
+        co, si = cs[p:p + 32, 0][:, None], cs[p:p + 32, 1][:, None]
+
+        def rope(z):
+            r, rest = z[..., :2 * P], z[..., 2 * P:]
+            c2, s2 = torch.cat((co, co), -1), torch.cat((si, si), -1)
+            rot = torch.cat((-r[..., P:], r[..., :P]), -1)
+            return torch.cat((r * c2 + rot * s2, rest), -1)
+        qr = rope(rms(t[b, :, :NH], wq)).view(32, NKV, 4, D).permute(1, 2, 0, 3).reshape(NKV, 128, D)
+        kr = rope(rms(t[b, :, NH:NH + NKV], wk)).transpose(0, 1)
+        vr = t[b, :, NH + NKV:].transpose(0, 1)
+        kk, sl = K[b * NKV:(b + 1) * NKV, p:p + 32], slice(b * NKV, (b + 1) * NKV)
+        ok &= compare(q[b * NKV:(b + 1) * NKV], qr)["cos"] >= COS and compare(kk, kr)["cos"] >= COS
+        miss += int((q[sl] != qr).sum() + (kk != kr).sum() + (V[sl, p:p + 32] != vr).sum())
+        f8 = (kk.float() / chan[sl][:, None]).clamp(-448, 448).to(torch.float8_e4m3fn)
+        ok &= torch.equal(f8.float(), k8[sl, p:p + 32].float()) and torch.equal(V[sl, p:p + 32], vr)
+    untouched = sum(int(K[i * NKV:(i + 1) * NKV].count_nonzero(dim=(0, 2)).bool().sum()) for i in range(slots)) == 32 * nb
+    return dict(ok=bool(ok and untouched and miss <= 1e-4 * q.numel()), epilogue_mismatched_values=miss, only_own_rows_written=untouched, **out)
+
+
+# ------------------------------------------------------------------------------------------------ attention
+class Case:
+    """Random keys, values and queries of one geometry in both layouts."""
+
+    def __init__(self, model="sdar", batch=1, length=4096, qscale=3., cap=None):
+        import torch
+        s = c.SHAPE[model]
+        self.model, self.B, self.L, self.NH, self.NKV, self.D = model, batch, length, s["NH"], s["NKV"], 128
+        self.U, self.KV, self.cap, self.scale = batch * self.NH, batch * self.NKV, cap or length, 128 ** -.5
+        self.K, self.V = randn(self.KV, self.cap, 128, seed=21), randn(self.KV, self.cap, 128, seed=22)
+        self.q = randn(self.KV, 4, 32, 128, seed=23, scale=qscale)          # native layout [query group, head, row, D]
+        self.u = self.q.view(self.U, 32, 128).contiguous()                  # frozen layout [unit, row, D] (same memory order)
+        self.out = torch.zeros(batch, 32, self.NH, 128, dtype=torch.bfloat16, device="cuda")
+
+    def reference(self, keep=None, lengths=None, token_mask=None):
+        """FP32 attention ``[U, 32, D]``; ``keep [U, T]`` tiles or ``token_mask [U, L]``; token 0 always counts."""
+        import torch
+        o = torch.empty(self.U, 32, 128, device="cuda")
+        for i in range(self.U):
+            n = lengths[i // self.NH] if lengths else self.L
+            k, v = self.K[i // 4, :n].float(), self.V[i // 4, :n].float()
+            s = self.u[i].float() @ k.T * self.scale
+            if keep is not None:
+                m = keep[i].bool().repeat_interleave(64)[:n].clone()
+                m[0] = True
+                s[:, ~m] = -math.inf
+            if token_mask is not None:
+                s[:, ~token_mask[i, :n]] = -math.inf
+            o[i] = torch.softmax(s, -1) @ v
+        return o
+
+    def units(self, y=None):
+        return (self.out if y is None else y).permute(0, 2, 1, 3).reshape(self.U, 32, 128)
+
+
+def attend(case, segs, span, *, mode=0, lists=None, bits=None, total=None):
+    import torch
+    from experiments import gate5_stage1a_backbone as bb
+    from experiments.gate5_stage1a_kernels import call
+    n = bb.SMS + case.KV
+    part, lse = torch.zeros(n, 128, 128, device="cuda"), torch.zeros(n, 128, device="cuda")
+    call("g5_attn", mode, case.q, case.KV, case.K, case.V, case.KV, case.cap, segs, bb.STRIDE, bb.SMS, lists, bits,
+         lists.shape[1] if lists is not None else 0, case.out, part, lse, case.NKV, bb.SCALE2)
+    call("g5_merge", span, part, lse, case.out, total, case.KV, case.NKV)
+    return case.out
+
+
+def check_dense(model="sdar", batch=1, length=4096):
+    """All-tiles attention with different visible lengths per request, against FP32 and against FA4."""
+    import torch
+    from experiments import gate1_8_kernels as k8
+    from experiments import gate5_stage1a_backbone as bb
+    x = Case(model, batch, length)
+    lengths = [length - 32 * (i % 3) for i in range(batch)]
+    segs, span = (torch.from_numpy(t).cuda() for t in bb.dense_segments([[(i, i, n) for i, n in enumerate(lengths)]], x.NKV, x.KV))
+    attend(x, segs, span)
+    ref = x.reference(lengths=lengths)
+    a = compare(x.units(), ref)
+    fa4 = k8.SplitDenseFused(x.U, x.KV, length, 4, x.scale, "cuda")(x.u, x.K, x.V)
+    b = compare(fa4.transpose(0, 1)[:x.NH], ref[:x.NH])                     # request 0 sees the full length
+    return dict(ok=a["cos"] >= COS and a["rel"] <= 1.1 * b["rel"] + 1e-5, native=a, fa4=b)
+
+
+def pack_lists(case, keep, lengths=None, fold=True):
+    """Work table for given tile maps ``keep [U, T]``: the host version of ``table.cuh``."""
+    import numpy as np
+    import torch
+    from experiments import gate5_stage1a_backbone as bb
+    keep = keep.bool().cpu().numpy()
+    N, T = case.NKV, keep.shape[1]
+    lists, segs, span = np.zeros((case.KV, T), np.uint32), np.zeros((bb.SMS, bb.STRIDE, 8), np.int32), np.zeros((case.KV, 2), np.int32)
+    segs[:, 0, 0] = -1
+    for r, (c0, blocks) in enumerate(bb.share_blocks(case.B)):
+        n = lengths[r] if lengths else case.L
+        cum = [0]
+        for g in range(r * N, (r + 1) * N):
+            m = sum(keep[g * 4 + i, :bb.tiles_of(n)].astype(np.uint32) << i for i in range(4))
+            idx = np.nonzero(m)[0]
+            lists[g, :len(idx)] = (idx.astype(np.uint32) << 4) | m[idx]
+            cum.append(cum[-1] + len(idx))
+        total = cum[-1]
+        nc, slot, used = min(blocks, total), c0 + r * N, [0] * blocks
+        bounds = [total * j // nc for j in range(nc + 1)]
+        for h in range(N):
+            g = r * N + h
+            pieces = [(j, max(bounds[j], cum[h]), min(bounds[j + 1], cum[h + 1])) for j in range(nc)
+                      if max(bounds[j], cum[h]) < min(bounds[j + 1], cum[h + 1])]
+            split = len(pieces) > 1
+            span[g] = (slot, len(pieces) if split else 0)
+            for i, (j, a, b) in enumerate(pieces):
+                first = 15 if lists[g, 0] >> 4 else int(15 & ~lists[g, 0])
+                segs[c0 + j, used[j]] = (g, g, a - cum[h], b - cum[h], slot + i if split else -1, n, g, first if fold and i == 0 else 0)
+                used[j] += 1
+                segs[c0 + j, used[j], 0] = -1
+            slot += len(pieces) if split else 0
+    return tuple(torch.from_numpy(t.astype(np.int32)).cuda() for t in (segs, span, lists))
+
+
+def random_maps(case, skip, seed=0, shared=False):
+    """Exactly ``round((1 - skip) T)`` tiles per head at random places (last tile always kept)."""
+    import torch
+    T = -(-case.L // 64)
+    n = max(1, round((1 - skip) * T))
+    g = torch.Generator().manual_seed(seed)
+    keep = torch.zeros(case.U, T, dtype=torch.bool)
+    for i in range(case.U):
+        keep[i, torch.randperm(T - 1, generator=g)[:n - 1]] = True
+    if shared:
+        keep = keep.view(-1, 4, T)[:, :1].expand(-1, 4, -1).reshape(case.U, T).clone()
+    keep[:, -1] = True
+    return keep
+
+
+def check_sparse(model="sdar", batch=1, length=4096, skip=.9):
+    """Folded sparse attention: against FP32 and against the frozen FA4 consumer (``FoldedSparse``)."""
+    from experiments import gate1_8_kernels as k8
+    x = Case(model, batch, length)
+    keep = random_maps(x, skip)
+    keep[::3, 0] = True                                                     # some heads keep tile 0, the others fold token 0
+    segs, span, lists = pack_lists(x, keep)
+    attend(x, segs, span, mode=1, lists=lists)
+    ref = x.reference(keep=keep.cuda())
+    a = compare(x.units(), ref)
+    f = k8.FoldedSparse(x.U, keep.shape[1], 2, x.scale, "cuda", bos=True)
+    f.pack(keep.cuda().contiguous())
+    b = compare(f(x.u, x.K, x.V).transpose(0, 1), ref)
+    return dict(ok=a["cos"] >= COS and a["rel"] <= 1.1 * b["rel"] + 1e-5, native=a, frozen=b)
+
+
+def check_token_mask(model="sdar", batch=1, length=4096, seed=5, first=0):
+    """Token-masked attention (evaluation of other methods' read sets) against FP32 over exactly the read tokens. The masks
+    differ between the two halves of a block; the table kernel builds the tile lists from them."""
+    import torch
+    from experiments import gate5_stage1a_backbone as bb
+    from experiments.gate5_stage1a_kernels import call
+    x = Case(model, batch, length)
+    T = -(-length // 64)
+    g = torch.Generator().manual_seed(seed)
+    mask = torch.rand(x.U, 2, length, generator=g) < torch.tensor([.1, .002])[:, None]       # [unit, half, key]
+    mask[:, :, -32:] = True
+    pad = torch.zeros(x.U, 2, T * 64, dtype=torch.bool)
+    pad[..., :length] = mask
+    words = (pad.view(x.KV, 8, T, 64).long() << torch.arange(64)).sum(-1)                     # [KV, (head, half), T]
+    bits = words.transpose(1, 2).contiguous().cuda()
+    rb = torch.tensor([bb.row_block(i, length - 32, flags=bb.MASK, c0=a, nc=n) for i, (a, n) in enumerate(bb.share_blocks(batch))],
+                      dtype=torch.int32, device="cuda")
+    segs, lists = torch.zeros(bb.SMS, bb.STRIDE, 8, dtype=torch.int32, device="cuda"), torch.zeros(x.KV, T, dtype=torch.int32, device="cuda")
+    span = torch.zeros(x.KV, 2, dtype=torch.int32, device="cuda")
+    call("g5_table", rb, bits, lists, None, segs, span, batch, x.NKV, T, bb.STRIDE, 0)
+    ws, wp, wl = pack_lists(x, pad.view(x.U, 2, T, 64).any(-1).any(1), fold=False)
+    tables = torch.equal(wp, span) and torch.equal(wl, lists) and torch.equal(live_entries(ws), live_entries(segs))
+    if first:
+        segs[..., 7] = first                                                                  # visible keys start here
+        mask[..., :first] = False
+    total = torch.zeros(x.KV, 128, device="cuda")
+    attend(x, segs, span, mode=2, lists=lists, bits=bits, total=total)
+    got = x.units()
+    a = [compare(got[:, 16 * h:16 * h + 16], x.reference(token_mask=mask[:, h].cuda())[:, 16 * h:16 * h + 16]) for h in (0, 1)]
+    return dict(ok=tables and all(y["cos"] >= COS for y in a), tables_equal=bool(tables), first_half=a[0], second_half=a[1])
+
+
+def live_entries(segs):
+    """The used entries of a work table (everything after a block's end mark is stale)."""
+    import torch
+    end = torch.cumsum((segs[..., 0] < 0).int(), 1) > 0
+    return segs.masked_fill(end[..., None], -1)
+
+
+# ------------------------------------------------------------------------------------------------ selection
+class Selection:
+    """Buffers and launches of the native tile selection for one layer of ``x`` (every request at length ``x.L``)."""
+
+    def __init__(self, x, skip=.95, k_min=0, bos=True):
+        import torch
+        from experiments import gate1_10_kernels as k10
+        from experiments import gate5_stage1a_backbone as bb
+        start = x.L - 32
+        self.x, self.T, self.m0 = x, bb.tiles_of(x.L), bb.optional_tiles(start)
+        self.budget = bb.tile_budget(x.L, self.m0, skip, k_min)
+        self.cap = bb.head_cap(self.budget, self.m0)
+        self.f8 = k10.FP8Keys(x.KV, x.L, 128, "cuda").extend(x.K, 64 * self.m0)
+        f32, i32 = dict(device="cuda", dtype=torch.float32), dict(device="cuda", dtype=torch.int32)
+        self.rb = torch.tensor([bb.row_block(i, start, flags=bb.SELECT | (bb.BOS if bos else 0), budget=self.budget, heads=x.NH, c0=a, nc=n)
+                                for i, (a, n) in enumerate(bb.share_blocks(x.B))], **i32)
+        self.splits, self.stride = max(self.T // 256 + 1, 128 // x.KV), max(self.cap, 8)
+        self.lm, self.rmax = torch.full((x.U, self.T, 32), 7., **f32), torch.zeros(x.KV, self.splits + 1, 128, **f32)
+        self.score, self.tile = torch.zeros(x.U, self.stride, **f32), torch.zeros(x.U, self.stride, **i32)
+        self.lists, self.count = torch.zeros(x.KV, self.T, **i32), torch.zeros(x.KV, 2, **i32)
+        self.segs, self.span = torch.zeros(bb.SMS, bb.STRIDE, 8, **i32), torch.zeros(x.KV, 2, **i32)
+
+    def __call__(self):
+        from experiments import gate5_stage1a_backbone as bb
+        from experiments.gate5_stage1a_kernels import call
+        x = self.x
+        call("g5_disc", x.q, x.KV, x.K, x.KV, x.cap, self.f8.buf, self.f8.buf.shape[1], self.f8.chan, self.rb, self.lm, self.rmax, x.NKV, self.splits, 4,
+             self.T, bb.SCALE2)
+        call("g5_rank", self.lm, self.rmax, x.q, x.K, x.cap, self.rb, self.score, self.tile, x.U, x.NKV, self.splits, self.T, self.stride, bb.SCALE)
+        call("g5_pack", self.score, self.tile, self.rb, self.lists, self.count, self.segs, self.span, x.B, x.NKV, self.stride, self.T, bb.STRIDE)
+
+    def keep(self):
+        """The packed lists as a map ``[heads, tiles]``."""
+        import torch
+        out, n = torch.zeros(self.x.U, self.T, dtype=torch.bool, device="cuda"), self.count[:, 0].tolist()
+        for g in range(self.x.KV):
+            e = self.lists[g, :n[g]]
+            for i in range(4):
+                out[g * 4 + i, (e[(e >> i) & 1 == 1] >> 4).long()] = True
+        return out
+
+
+def check_selection(model="sdar", batch=1, length=4096, skip=.95, qscale=3., seed=0, k_min=0, bos=True):
+    """The three native launches against the frozen chain ``fast_lse -> select_principled_fast -> FoldLists``: identical log
+    masses, scores and kept tiles, and identical work tables."""
+    import torch
+    from experiments import gate1_10_kernels as k10
+    from experiments import gate3_kernels as k3
+    x = Case(model, batch, length, qscale=qscale)
+    if seed:
+        hot_keys(x, seed)
+    s = Selection(x, skip, k_min, bos)
+    T, m0, cap = s.T, s.m0, s.cap
+    lm = k3.fast_lse(x.u, x.K, s.f8.buf, s.f8.chan, x.scale, m0, length)
+    work = k10.FloorWorkspace(x.U, T, 32, cap, T, "cuda")
+    must = range(m0, T)
+    keep = k3.select_principled_fast(lm, must, cap, x.NH * s.budget, workspace=work, q=x.u, k=x.K, tiles=T, mandatory_tiles=must,
+                                     batch=batch, bos=bos, scale=x.scale, units_per_kv=4, form="r1_geo_row", floor=0).clone()
+    s()
+    mine, n = s.keep(), s.count[:, 0].tolist()
+    ws, wp, wl = pack_lists(x, keep, fold=bos)
+    tables = torch.equal(wp, s.span) and all(torch.equal(wl[g, :n[g]], s.lists[g, :n[g]]) for g in range(x.KV))
+    tables = tables and torch.equal(live_entries(ws), live_entries(s.segs))
+    rep = dict(log_mass_mismatches=int((lm != s.lm).sum()), log_mass_max_diff=float((lm - s.lm).abs().nan_to_num().max()),
+               score_mismatches=int((work.rmat[:, :cap] != s.score[:, :cap]).sum()), rank_mismatches=int((work.ids[:, :cap] != s.tile[:, :cap]).sum()),
+               keep_mismatches=int((keep.bool() != mine).sum()), kept=int(mine.sum()), budget=s.budget, tables_equal=bool(tables))
+    return dict(ok=rep["log_mass_mismatches"] == 0 and rep["keep_mismatches"] == 0 and rep["tables_equal"], **rep)
+
+
+def check_deal(model="sdar", batch=4, length=16384, skip=.9, seed=6):
+    """Tile lists of a selection dealt again to other shares of attention blocks (``RB_LIST``): every entry exactly once, the
+    same output up to rounding, and the row totals of the merge step."""
+    import torch
+    from experiments import gate5_stage1a_backbone as bb
+    from experiments.gate5_stage1a_kernels import call
+    x = Case(model, batch, length)
+    s = Selection(hot_keys(x, seed), skip)
+    s()
+    first = attend(x, s.segs, s.span, mode=1, lists=s.lists).clone()
+    shares = [3 + i for i in range(batch - 1)]
+    rows, c0 = [], 0
+    for i, nc in enumerate(shares + [bb.SMS - sum(shares)]):
+        rows.append(bb.row_block(i, length - 32, flags=bb.LIST | bb.BOS | bb.PART, budget=s.budget, heads=x.NH, c0=c0, nc=nc))
+        c0 += nc
+    rb = torch.tensor(rows, dtype=torch.int32, device="cuda")
+    segs, span, total = torch.zeros_like(s.segs), torch.zeros_like(s.span), torch.zeros(x.KV, 128, device="cuda")
+    call("g5_table", rb, None, s.lists, s.count, segs, span, batch, x.NKV, s.T, bb.STRIDE, 0)
+    seen = torch.zeros(x.KV, s.T, dtype=torch.int32)
+    fold = torch.zeros(x.KV, dtype=torch.int32)
+    for block in live_entries(segs).tolist():
+        for qg, kv, a, b, part, n, _, f in block:
+            if qg >= 0:
+                seen[qg, a:b] += 1
+                fold[qg] |= f
+                assert (kv, n) == (qg, length) and part >= 0 and int(span[qg, 0]) <= part < int(span[qg, 0] + span[qg, 1])
+    once = all((seen[g, :n] == 1).all() and not seen[g, n:].any() for g, n in enumerate(s.count[:, 0].tolist()))
+    again = attend(x, segs, span, mode=1, lists=s.lists, total=total).clone()
+    keep = s.keep()
+    a, b, ref = compare(first, again), compare(x.units(again), x.reference(keep=keep)), torch.zeros(x.U, 32, device="cuda")
+    for i in range(x.U):                                                    # log2 of the softmax sum over the read keys
+        m = keep[i].repeat_interleave(64)[:length].clone()
+        m[0] = True
+        ref[i] = torch.logsumexp(x.u[i].float() @ x.K[i // 4, m].float().T * x.scale, -1) / math.log(2.)
+    d = float((total.view(x.U, 32) - ref).abs().max())
+    folds = torch.equal(fold.bool(), ~keep[:, 0].view(-1, 4).all(1).cpu())
+    return dict(ok=once and folds and a["cos"] >= COS and b["cos"] >= COS and d < 1e-3, every_entry_once=once, folds=folds, redealt=a, against_fp32=b, total_max_diff=d)
+
+
+
+# ------------------------------------------------------------------------------------------------ mixture of experts
+def check_moe(nb=2, seed=0):
+    """Router decisions identical to the reference; expert sums as close to FP32 as vLLM's Triton kernels; next norm."""
+    import torch
+    import torch.nn.functional as F
+    from experiments import gate5_stage1a_backbone as bb
+    from experiments.gate5_stage1a_kernels import call
+    from vllm.model_executor.layers.fused_moe.fused_moe import fused_experts
+    H, E, R = 2048, 256, nb * 32
+    bf, i32 = torch.bfloat16, torch.int32
+    w1, w2 = randn(E, 1024, H, seed=31, scale=.02), randn(E, H, 512, seed=32, scale=.05)
+    sw13, sw2 = randn(1024, H, seed=33, scale=.02), randn(H, 512, seed=34, scale=.05)
+    gate, bias = randn(E, H, seed=35, scale=.03, dtype=torch.float32), randn(E, seed=36, scale=.02, dtype=torch.float32)
+    common = randn(nb, 1, H, seed=37 + seed)
+    h = (randn(R, H, seed=38 + seed).view(nb, 32, H) * .7 + common * .7).view(R, H).to(bf)
+    x, nxt = randn(R, H, seed=39), randn(H, seed=40).abs()
+    scores = torch.sigmoid(F.linear(h.float(), gate))
+    sr = scores + bias
+    bidx = sr.view(nb, 32, E).amax(1).topk(48, -1).indices
+    allowed = torch.zeros((nb, E), dtype=torch.bool, device="cuda").scatter_(1, bidx, True)
+    allowed = allowed[:, None].expand(nb, 32, E).reshape(R, E)
+    tid = sr.masked_fill(~allowed, -math.inf).topk(8, -1).indices
+    w = scores.gather(1, tid)
+    w = w / (w.sum(-1, keepdim=True) + 1e-20) * 2.5
+    n = min(48 * nb, 256 * ((nb + 3) // 4)) + (nb + 3) // 4
+    new = lambda *s, dtype=torch.float32: torch.zeros(s, dtype=dtype, device="cuda")
+    part, t2, tw = new(nb, 4, 32, E), new(R, 8, dtype=i32), new(R, 8)
+    pos, used, items, state = new(nb, 257, 32, dtype=torch.uint8), new(nb, 8, dtype=i32), new(n, 8, dtype=i32), new(4, dtype=i32)
+    act, out, y, hn = new(n * 128, 512, dtype=bf), new(R, 9, H, dtype=bf), new(R, H, dtype=bf), new(R, H, dtype=bf)
+    call("g5_route", h, bb.split_gate(gate), part, nb)
+    logits = part.sum(1).view(R, E)
+    call("g5_assign", part, bias, t2, tw, pos, used, items, state, None, nb)
+    call("g5_experts", 0, h, R, w1, sw13, items, state, act, pos, tw, 132)
+    call("g5_experts", 1, act, n * 128, w2, sw2, items, state, out, pos, tw, 132)
+    y.copy_(x)
+    call("g5_reduce", out, nxt, y, hn, R)
+    # FP32 reference of the whole sublayer, and vLLM's kernels
+    ref = torch.zeros(R, H, device="cuda")
+    for i in range(R):
+        for k in range(8):
+            e = int(tid[i, k])
+            g, u = (w1[e].float() @ h[i].float()).chunk(2)
+            ref[i] += w[i, k] * (w2[e].float() @ (F.silu(g) * u))
+    g, u = (h.float() @ sw13.float().T).chunk(2, -1)
+    ref = x.float() + ref + (F.silu(g) * u) @ sw2.float().T
+    g, u = (h @ sw13.T).chunk(2, -1)
+    tri = x + (fused_experts(h, w1, w2, w.float(), tid.to(i32)) + (F.silu(g) * u) @ sw2.T)
+    a, b = compare(y, ref), compare(tri, ref)
+    yf = y.float()
+    norm = nxt * (yf * torch.rsqrt(yf.pow(2).mean(-1, keepdim=True) + 1e-6)).to(bf)
+    active = len(set(tid.flatten().tolist()))
+    rep = dict(router_logit_max_err=float((logits - F.linear(h.float(), gate)).abs().max()), expert_id_mismatches=int((tid.int() != t2).sum()),
+               weight_max_err=float((w - tw).abs().max()), active_experts=active, items=int(state[0]), native=a, vllm=b, next_norm=compare(hn, norm))
+    return dict(ok=rep["expert_id_mismatches"] == 0 and a["cos"] >= COS and a["rel"] <= 1.1 * b["rel"] + 1e-5
+                and rep["next_norm"]["cos"] >= COS and rep["items"] <= n, **rep)
+
+
+# ------------------------------------------------------------------------------------------------ other methods
+def hot_keys(x, seed, tiles=8):
+    """Make a few tiles of ``x`` matter much more than the rest, as real maps do."""
+    import torch
+    for t in torch.randint(0, x.L // 64, (tiles,), generator=torch.Generator().manual_seed(seed)).tolist():
+        x.K[:, t * 64:t * 64 + 8] = x.q.float().mean((1, 2))[:, None].to(torch.bfloat16) * 2
+    return x
+
+
+def sota_state(x, name, lengths, prompt):
+    """A published method on the keys and queries of ``x``: ``(native arm, stack stand-in, [(frozen callback, its context)])``;
+    request ``i`` sees ``lengths[i]`` tokens and is at the first call of a block."""
+    from types import SimpleNamespace
+    import torch
+    from experiments import gate1_15_sota as frozen
+    from experiments import gate5_stage1a_backbone as bb
+    from experiments import gate5_stage1a_sota as sota
+    from experiments.gate2s1_common import Arm, make_method
+    from experiments.gate5_stage1a_kernels import call
+    T = bb.tiles_of(x.L)
+    st = SimpleNamespace(call=call, NH=x.NH, NKV=x.NKV, slots=x.B, cap=x.cap, tcap=T, L=3, q=[x.q] * 3, K=[x.K] * 3, V=[x.V] * 3,
+                         bits=[torch.zeros(x.KV, T, 8, dtype=torch.long, device="cuda") for _ in range(3)],
+                         rb=torch.zeros(x.B, bb.ROW_WORDS, dtype=torch.int32, device="cuda"))
+    arm, refs = sota.build(name, x.model), []
+    arm.bind(SimpleNamespace(slots=x.B, stack=st))
+    for i, n in enumerate(lengths):
+        r = SimpleNamespace(call=1, start=n - 32, req=SimpleNamespace(prompt=range(prompt)))
+        flags, _, extra = arm.row(i, r)
+        row = bb.row_block(i, n - 32, flags=flags)
+        row[9:9 + len(extra)] = extra
+        st.rb[i] = torch.tensor(row, dtype=torch.int32)
+        a, k = slice(i * x.NH, (i + 1) * x.NH), slice(i * x.NKV, (i + 1) * x.NKV)
+        ref = make_method(Arm(name, x.model))
+        m = getattr(ref, "inner", ref)
+        m.new_request(prompt_len=prompt)
+        m.new_canvas(n - 32, n)
+        refs.append((m, frozen.Ctx(layer=2, call=1, start=n - 32, q=x.u[a], k=x.K[k, :n], v=x.V[k, :n], scale=x.scale, budget_tiles=1, changed=32,
+                                   gen_start=prompt // 32 * 32, prompt_len=prompt)))
+    return arm, st, refs
+
+
+def sota_reads(name, m, ctx):
+    """Read set the frozen callback chooses at the first call of a block: ``[heads, 1 or 2 halves, keys]``."""
+    from experiments import gate1_15_sota as frozen
+    if name.startswith("sota:mage"):
+        return m.select(ctx).repeat_interleave(4, 0)[:, None]
+    if name.startswith("sota:sparse_d"):
+        return m.select(ctx)
+    if name.startswith("sota:step_dllm"):
+        return m.anchor(ctx)
+    skip = frozen.blasst_skip(frozen.blasst_block_max(ctx), frozen.log_lambda(m.c, ctx.L), m.unit_rows, m.order)
+    return frozen.rows_from_blocks(~skip, 64, ctx.L)
+
+
+def sota_select(name, arm, st):
+    """The native selection of layer 2: launches only."""
+    from experiments import gate5_stage1a_backbone as bb
+    if name.startswith("sota:blasst"):
+        arm.scan(2, 0, arm.scan_out, flag=bb.MASK)
+        st.call("g5_skip", arm.scan_out, st.rb, st.bits[2], arm.groups, st.NKV, st.tcap)
+    else:
+        arm.select(2)
+
+
+def check_sota(name, model="sdar", batch=2, length=4096, prompt=3000, seed=1):
+    """Read set of a published method: native scan and batched decision against its frozen callback. The scores are the same
+    products in another summation order, so single near-ties may flip; at most 1 in 1,000 selected tokens may differ."""
+    import torch
+    x = hot_keys(Case(model, batch, length), seed)
+    lengths = [length - 32 * i for i in range(batch)]
+    arm, st, refs = sota_state(x, name, lengths, prompt)
+    want = torch.zeros(x.U, 2, length, dtype=torch.bool, device="cuda")
+    for i, (m, ctx) in enumerate(refs):
+        want[i * x.NH:(i + 1) * x.NH, :, :lengths[i]] = sota_reads(name, m, ctx).expand(-1, 2, -1)
+    sota_select(name, arm, st)
+    words = st.bits[2].view(x.KV, st.tcap, 4, 2).permute(0, 2, 3, 1).reshape(x.U, 2, st.tcap)
+    got = ((words[..., None] >> torch.arange(64, device="cuda")) & 1).bool().reshape(x.U, 2, st.tcap * 64)[..., :length].clone()
+    for i, n in enumerate(lengths):
+        got[i * x.NH:(i + 1) * x.NH, :, n:] = False                          # not visible, whatever the mask says
+    diff, read = int((got != want).sum()), int(want.sum())
+    return dict(ok=diff <= 1e-3 * read, tokens_read=read, tokens_different=diff, keep_fraction=read / (2 * x.NH * sum(lengths)))
+
+
+def check_steps(name, model="sdar", batch=2, start=1536, blocks=11, calls=4, seed=1):
+    """A method that keeps state between steps (RISA's token counters, FlashBlock's prefix results) over several blocks: attention
+    output of every step against the frozen callback with the same keys, queries and numbers of changed tokens. One clean row
+    runs along."""
+    from types import SimpleNamespace as Obj
+    import numpy as np
+    import torch
+    from experiments import gate1_15_sota as frozen
+    from experiments import gate5_stage1a_backbone as bb
+    from experiments import gate5_stage1a_sota as sota
+    from experiments.gate2s1_common import Arm, make_method
+    cap, prompt = -(-(start + 32 * blocks) // 128) * 128 + 128, start - 20
+    st = bb.Stack(Obj(model=model, layers=[Obj(moe=False, w2=torch.empty(1, 128))] * 2), batch, cap, commits=1, sparse=False, masks=True, layers=2)
+    x = hot_keys(Case(model, batch, cap), seed)
+    st.K[0].copy_(x.K)
+    st.V[0].copy_(x.V)
+    live = [Obj(req=Obj(prompt=range(prompt - 96 * i)), start=0, block=0, call=1, changed=32) for i in range(batch)]
+    e = Obj(slots=batch, stack=st, live=live, ran=list(range(batch)), table=np.zeros((st.nb, bb.ROW_WORDS), np.int32), used=1)
+    arm, refs = sota.build(name, model), []
+    arm.bind(e)
+    for r in live:
+        m = make_method(Arm(name, model))
+        m = getattr(m, "inner", m)
+        m.new_request(prompt_len=len(r.req.prompt))
+        refs.append(m)
+    shares, worst, clean, read, changed = bb.share_blocks(batch + 1), [], [], 0, (32, 5, 1, 1, 0, 3)
+    for b in range(blocks):
+        for i, r in enumerate(live):
+            r.start, r.block = start - 96 * i + 32 * b, b + 1
+            arm.begin_block(i, r)
+            refs[i].new_canvas(r.start, r.start + 32)
+        for call in range(1, calls + 1):
+            st.q[0].copy_(randn(st.groups, 128, 128, seed=1000 * b + call, scale=3.))
+            rows = []
+            for i, r in enumerate(live):
+                r.call, r.changed = call, changed[call - 1]
+                rows.append(arm.row(i, r))
+                row = bb.row_block(i, r.start, flags=rows[-1][0], c0=shares[i][0], nc=shares[i][1])
+                row[9:9 + len(rows[-1][2])] = rows[-1][2]
+                e.table[i] = row
+            e.table[batch] = bb.row_block(0, start - 32, flags=bb.COMMIT, c0=shares[batch][0], nc=shares[batch][1])
+            st.rb.copy_(torch.from_numpy(e.table))
+            variant = arm.variant(rows, True)
+            arm.begin()
+            arm.attention(*variant)(0, st.nb)
+            got = st.o.view(st.nb, 32, st.NH, 128).transpose(1, 2)
+            for i, r in enumerate(live):
+                a, k, n = slice(i * st.NKV, (i + 1) * st.NKV), slice(i * st.NKV, (i + 1) * st.NKV), r.start + 32
+                ctx = frozen.Ctx(layer=0, call=call, start=r.start, q=st.q[0][a].reshape(st.NH, 32, 128), k=st.K[0][k, :n], v=st.V[0][k, :n],
+                                 scale=x.scale, budget_tiles=1, changed=r.changed, gen_start=len(r.req.prompt) // 32 * 32, prompt_len=len(r.req.prompt))
+                want, _, kind, keep, _ = refs[i].call(ctx)
+                worst.append((compare(got[i], want)["cos"], b, call, i, kind))
+                read += int(keep.sum()) if keep is not None else 0
+            a, n = slice(batch * st.NKV, (batch + 1) * st.NKV), start
+            q = st.q[0][a].reshape(st.NH, 32, 128).float()
+            p = torch.softmax(q @ st.K[0][:st.NKV, :n].float().repeat_interleave(4, 0).transpose(1, 2) * x.scale, -1)
+            clean.append(compare(got[batch], p @ st.V[0][:st.NKV, :n].float().repeat_interleave(4, 0))["cos"])
+    low = min(worst)
+    return dict(ok=low[0] >= COS and min(clean) >= COS, steps=len(worst), lowest_cos=low, clean_row_cos=min(clean), kinds=sorted({w[4] for w in worst}), tokens_read=read)
+
+
+def check_sampler(model="llada", slots=64, seeds=512):
+    """Sampler kernel against the plain Python rule on a toy model (which equals the publishers' code, see the tests), and
+    its random draws against ``torch.randint`` on this device."""
+    import sys
+    import numpy as np
+    import torch
+    sys.path.insert(0, str(c.REPO / "tests"))
+    import test_gate5_stage1a as t
+    from experiments import gate5_stage1a_engine as en
+    from experiments.gate5_stage1a_kernels import call
+    out = {}
+    miss = 0
+    for seed in (0, 42, 123456789, (7 << 32) + 5):
+        torch.cuda.manual_seed_all(seed)
+        for k in range(40):
+            n = 1 + (k * 7) % 32
+            miss += int(torch.randint(n, (1,), device="cuda")) != t.philox(seed, k) % n
+    out["draw_mismatches"] = miss
+    ids = dict(t.TOY) if model == "llada" else dict(mask=36)
+    s = dict(en.SAMPLER[model], **ids)
+    state = torch.zeros(slots, en.SLOT_WORDS, dtype=torch.int32, device="cuda")
+    hist, hash_ = torch.zeros(slots, en.HIST, 32, dtype=torch.int32, device="cuda"), torch.zeros(slots, en.HIST, dtype=torch.int64, device="cuda")
+    i32 = lambda *n: torch.zeros(n, dtype=torch.int32)
+    cmd, clean, table, rec = (i32(*n).pin_memory() for n in ((slots, en.SLOT_WORDS), (1, 32), (slots, 12), (slots, en.REC_WORDS)))
+    token_ids, rb = torch.zeros(slots * 32, dtype=torch.long, device="cuda"), i32(slots, 12).cuda()
+    top, conf = i32(slots * 32, 3).cuda(), torch.zeros(slots * 32, device="cuda")
+    todo, live, steps, bad, draws = list(range(seeds)), [None] * slots, 0, 0, {}
+    x = cmd.numpy()
+    while todo or any(live):
+        for i in range(slots):
+            x[i, 9] = 0
+            if live[i] is None and todo:
+                seed = todo.pop()
+                tail = [3 + j for j in range(seed % 4 * 5)]
+                draws[seed] = 0
+
+                def draw(n, seed=seed):
+                    draws[seed] += 1
+                    return t.philox(seed, draws[seed] - 1) % n
+                live[i] = (seed, t.Rule(model, tail, draw, ids))
+                x[i] = 0
+                x[i, 0], x[i, 6], x[i, 8], x[i, 9] = s["rule"], seed, 32 - len(tail), 1
+                x[i, en.CUR] = tail + [s["mask"]] * (32 - len(tail))
+                x[i, en.ORIG], x[i, en.PROMPT] = [0] * len(tail) + [1] * (32 - len(tail)), [1] * len(tail) + [0] * (32 - len(tail))
+        call("g5_begin", cmd, clean, table, state, token_ids, rb, slots, 0)
+        now = token_ids.view(slots, 32).cpu().numpy()
+        a, b = np.zeros((slots, 32, 3), np.int32), np.zeros((slots, 32), np.float32)
+        for i, y in enumerate(live):
+            if y:
+                bad += list(now[i]) != y[1].cur
+                a[i], b[i] = t.best(t.toy_logits(y[0], y[1].cur, y[1].step))
+        top.copy_(torch.from_numpy(a).view(-1, 3))
+        conf.copy_(torch.from_numpy(b).view(-1))
+        call("g5_sample", top, conf, state, hist, hash_, rec, slots, s["mask"], s["delete"], s["split"])
+        torch.cuda.synchronize()
+        for i, y in enumerate(live):
+            if y:
+                y[1].update(a[i], b[i])
+                steps += 1
+                got = rec[i].tolist()
+                bad += got[:32] != y[1].cur or bool(got[32]) != y[1].done or got[33] != y[1].step or int(state[i, 4]) != draws[y[0]]
+                if y[1].done:
+                    live[i] = None
+    return dict(ok=bad == 0 and miss == 0, steps=steps, step_mismatches=bad, blocks=seeds, draws=sum(draws.values()), **out)
+
+
+# ------------------------------------------------------------------------------------------------ DiffusionGemma
+def dg_state(length, seed=0):
+    """Random paged cache of one GLOBAL layer (layout of vLLM's KV cache), page table and canvas queries."""
+    import torch
+    n = -(-length // 32)
+    store = randn(n + 8, 32, 2, 1024, seed=51 + seed)                       # [page, token, KV head, K | V]
+    table = torch.randperm(n + 8, generator=torch.Generator().manual_seed(seed))[:n + 2].int().cuda()
+    q = randn(256, 16, 512, seed=52 + seed, scale=.13)
+    return store.transpose(1, 2), table, q
+
+
+def check_dg(length=8229, skip=.95, seed=0):
+    """Refresh, held and carried steps of DiffusionGemma against the frozen Triton chain and consumer: identical log
+    masses, tiles, page lists and output bits."""
+    import torch
+    from experiments import gate1_10_kernels as k10
+    from experiments import gate1_13_policy as p13
+    from experiments import gate2h_policy as gp
+    from experiments import gate2i_policy as pol
+    from experiments import gate5_stage1a_dg as dg
+    from experiments.gate2d_spectrum import prefix_budget
+    from experiments.gate3_dg_consumer import ResidentPagedFA4
+    cache, table, q = dg_state(length + 256, seed)
+    out, ok = {}, True
+    sg = dg.SparseGlobal(ranks=1024 if skip < .9 else 256)
+    arm, frozen, f8 = p13.parse_arm113("geo:2:disc=fast"), ResidentPagedFA4(), None
+    prev = None
+    for canvas, end in ((1, length), (2, length + 256)):                    # two canvases: refresh, held, then carry, refresh
+        start = end - 256
+        T, m0 = dg.tiles_of(end), start // 64
+        for call in (1, 2):
+            fresh_map = (canvas, call) in ((1, 1), (2, 2))
+            sched = sg.schedule or dg.Schedule("a2:carry:r4", skip=skip)
+            sg.schedule = sched
+            kind, row = sched.step(canvas, call, end, start)
+            ok &= kind == ("refresh" if fresh_map else "held")
+            sg.write_row(row)
+            sg.cache, sg.table = [cache] * 5, table
+            if kind == "refresh" and canvas == 1:
+                sg.scales(0)
+            if fresh_map:
+                if f8 is None:
+                    f8 = k10.FP8Keys(2, 64 * m0 + 4096, 512, "cuda")
+                f8.extend(cache, 64 * m0, table)
+                b = min(int(prefix_budget(T, T - m0, skip)), m0)
+                quota, cap, floor = p13.plan(arm, b, m0)
+                lm = torch.empty(32, T + 1, 128, device="cuda")
+                keep = torch.empty((32, T), dtype=torch.bool, device="cuda")
+                work = k10.FloorWorkspace(32, T + 1, 128, cap, T, "cuda")
+                pol.dg_anchor(q.transpose(0, 1), cache, table, f8, m0, end, (arm, quota, cap, floor), lm, keep, work)
+                frozen.refresh(5, keep, cache, table, end, 256, dg.SPLITS)
+                prev = (keep, m0)
+            elif canvas == 2:
+                keep = gp._adapt_keep(prev[0], prev[1], m0, T, keep_new_committed=True)
+                frozen.refresh(5, keep, cache, table, end, 256, dg.SPLITS)
+            a, z = torch.zeros(256, 16, 512, dtype=torch.bfloat16, device="cuda"), torch.zeros(256, 16, 512, dtype=torch.bfloat16, device="cuda")
+            frozen.held(5, q, cache, table, a, 256)
+            sg.attention(kind, 0, q, cache, table, z)
+            F, M = frozen.layers[5], sg.fa4.layer(5, 32)
+            n = (F.lengths + 63) // 64 * 2
+            live = torch.arange(F.pages.shape[1], device="cuda")[None] < n[:, None]
+            r = dict(kind=kind, output_mismatches=int((a != z).sum()), length_mismatches=int((F.lengths != M.lengths).sum()),
+                     page_mismatches=int(((F.pages != M.pages) & live).sum()), bos_mismatches=int((F.bosk != M.bosk).sum()),
+                     kept=int(keep.sum()))
+            if fresh_map:
+                mine = sg.keep[0][:, :T].bool()
+                r.update(keep_mismatches=int((mine != keep).sum()), budget=quota,
+                         log_mass_mismatches=int((sg.lm[:, 1:T] != lm[:, 1:T]).sum()),
+                         fp8_mismatches=int((sg.k8[0][:, :64 * m0].view(torch.uint8) != f8.buf[:, :64 * m0].view(torch.uint8)).sum()),
+                         total_mismatches=int((sg.row[:, 0] != work.total.view(32, 128)).sum()))
+            out[f"canvas{canvas}_call{call}"] = r
+            ok &= not any(v for k, v in r.items() if k.endswith("mismatches"))
+    return dict(ok=bool(ok), **out)
+
+
+SUITE = [("gemm_32", check_gemm, dict(m=32)), ("gemm_64", check_gemm, dict(m=64)), ("gemm_128", check_gemm, dict(m=128)),
+         ("gemm_256", check_gemm, dict(m=256)), ("gemm_512_sdar", check_gemm, dict(m=512, k=4096, n=4096)),
+         ("head_llada", check_head, dict(m=32)), ("head_sdar_256", check_head, dict(m=256, k=4096, vocab=151936)),
+         ("epilogue_sdar", check_epilogue, dict(model="sdar")), ("epilogue_llada", check_epilogue, dict(model="llada", nb=4)),
+         ("dense_sdar_1x4k", check_dense, dict()), ("dense_llada_4x8k", check_dense, dict(model="llada", batch=4, length=8192)),
+         ("dense_sdar_8x4k", check_dense, dict(batch=8)), ("dense_llada_1x100", check_dense, dict(model="llada", length=96)),
+         ("sparse_sdar_1x4k", check_sparse, dict()), ("sparse_llada_4x8k", check_sparse, dict(model="llada", batch=4, length=8192, skip=.7)),
+         ("sparse_sdar_8x32k", check_sparse, dict(batch=8, length=32768, skip=.95)),
+         ("token_mask_sdar", check_token_mask, dict()), ("token_mask_llada_4x", check_token_mask, dict(model="llada", batch=4)),
+         ("token_mask_first_key", check_token_mask, dict(first=1000)),
+         ("select_sdar_1x4k", check_selection, dict()), ("select_sdar_1x32k", check_selection, dict(length=32768)),
+         ("select_sdar_8x32k", check_selection, dict(batch=8, length=32768, seed=3)),
+         ("select_llada_1x32k_s70", check_selection, dict(model="llada", length=32768, skip=.7, seed=1)),
+         ("select_llada_8x32k", check_selection, dict(model="llada", batch=8, length=32768, seed=2)),
+         ("select_llada_4x128k", check_selection, dict(model="llada", batch=4, length=131072, seed=4)),
+         ("select_short", check_selection, dict(length=608, skip=.5)), ("select_odd_length", check_selection, dict(length=9056, skip=.9, seed=5)),
+         ("deal_sdar", check_deal, dict()), ("deal_llada", check_deal, dict(model="llada", batch=8, length=8192, skip=.95, seed=7)),
+         ("moe_1", check_moe, dict(nb=1)), ("moe_2", check_moe, dict(nb=2)), ("moe_8", check_moe, dict(nb=8)), ("moe_16", check_moe, dict(nb=16)),
+         ("sampler_llada", check_sampler, dict()), ("sampler_sdar", check_sampler, dict(model="sdar", seeds=128))]
+SUITE += [(f"{n.split(':')[1]}_{m}", check_sota, dict(name=n, model=m, batch=b, length=length, prompt=length - 1000))
+          for n in ("sota:mage@paper_k1024_d2", "sota:sparse_d@paper_r30", "sota:sparse_d@paper_short", "sota:step_dllm@paper_d4", "sota:blasst@paper_cal70")
+          for m, b, length in (("sdar", 2, 4096), ("llada", 4, 16384))]
+SUITE += [(f"{n.split(':')[1]}_{m}", check_steps, dict(name=n, model=m)) for n in ("sota:flashblock@tau2", "sota:risa@paper_def") for m in ("sdar", "llada")]
+DG_SUITE = [("dg_8k", check_dg, dict()), ("dg_45k", check_dg, dict(length=45093, seed=1)), ("dg_45k_s50", check_dg, dict(length=45093, skip=.5, seed=2)),
+            ("dg_128k", check_dg, dict(length=130816, seed=3)), ("dg_short", check_dg, dict(length=700, skip=.5, seed=4))]
+
+
+def run(names=None, suite=None, log=print):
+    """Run the cases (all, or those whose name contains one of ``names``); ``{name: result}``. Needs the GPU."""
+    import time
+    import traceback
+    import torch
+    out = {}
+    for name, fn, kw in suite or SUITE:
+        if names and not any(n in name for n in names):
+            continue
+        t = time.time()
+        try:
+            r = fn(**kw)
+        except Exception as e:  # noqa: BLE001  (a broken case must not hide the others)
+            r = dict(ok=False, error=f"{type(e).__name__}: {e}", trace=traceback.format_exc()[-1500:])
+        torch.cuda.empty_cache()
+        out[name] = r
+        log(f"{'ok  ' if r['ok'] else 'FAIL'} {name} {time.time() - t:.1f}s {({k: v for k, v in r.items() if k != 'ok'})}")
+    return out

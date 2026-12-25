@@ -1,0 +1,143 @@
+{
+ "branch": "multi-models",
+ "budget_hours": {
+  "hard": 18.0,
+  "soft_convergence_check": 16.0,
+  "target": [
+   10.0,
+   15.0
+  ],
+  "watchdog": 17.6
+ },
+ "decision": "D-106",
+ "dg_flags": {
+  "FA4_LOCAL_FIX": 1,
+  "FIX_51994": 1
+ },
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "README.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "fairness": [
+  "every change of the shared backbone serves dense decoding and Stable-dLLM through the same code path",
+  "dense keeps the fastest attention kernel we have",
+  "other methods get the fastest implementation available to us (official kernels where they exist, native scans otherwise)"
+ ],
+ "gate": "5-stage1a",
+ "geometries": {
+  "consumer": {
+   "batch": [
+    1,
+    4,
+    8
+   ],
+   "length": [
+    32768,
+    65536,
+    131072
+   ],
+   "skip": [
+    0.7,
+    0.9,
+    0.95
+   ]
+  },
+  "dg": [
+   16384,
+   32768,
+   45056,
+   65536,
+   90112,
+   131072
+  ],
+  "llada": [
+   [
+    1,
+    32768
+   ],
+   [
+    4,
+    32768
+   ],
+   [
+    8,
+    32768
+   ],
+   [
+    8,
+    65536
+   ],
+   [
+    4,
+    131072
+   ]
+  ],
+  "sdar": [
+   [
+    1,
+    32768
+   ],
+   [
+    4,
+    32768
+   ],
+   [
+    8,
+    32768
+   ],
+   [
+    4,
+    65536
+   ]
+  ]
+ },
+ "git_commit": "0c29c9cdad59d307aa0afd61c81b40a9af5c7009",
+ "gpu": "reservation after two idle checks 60 s apart; other users' jobs are never touched; clocks are reset at release",
+ "keep_rule": "a change stays only if it passes its parity checks and lowers locked-clock time; everything else is removed from the code and recorded in exploration_log.md",
+ "method": {
+  "dg": "a2:carry:r4 as locked by Gate 2J",
+  "k_min": "keep = max(1 - s, k_min / L); a table entry of the pass, no extra launch; k_min = 0 must be bit-identical to the frozen selection",
+  "sdar_llada": "a4b:c2:r4 and fix@95 as locked by Gate 2J"
+ },
+ "method_tuning": "none",
+ "models": {
+  "dg": "DiffusionGemma-26B-A4B-it",
+  "llada": "LLaDA2.2-mini",
+  "sdar": "SDAR-8B-Chat-b32"
+ },
+ "parity": {
+  "dg": "identical outputs of FULL, PIECEWISE and the frozen sparse path at identical step counts",
+  "full_model": "one full step on real states: predicted tokens and confidences against the existing engines, next to the noise of the existing engine when only the batch shape changes",
+  "products": "matrix products and attention: cosine >= 0.99999 against FP32 / FP64 and an error no more than 10% above the existing kernel's error on the same input",
+  "sampler": "0 token, step-count and random-draw differences against the publishers' rules",
+  "selection": "0 mismatches of log masses, kept tiles and work tables against the frozen Triton chain",
+  "store": "K, V and FP8 rows in the cache equal to the model code's operations"
+ },
+ "read_only": {
+  "new_changes": [],
+  "paths_checked": 400,
+  "pending_before_this_gate": [],
+  "unchanged": true
+ },
+ "scope": "synthetic states and prompts that earlier gates already examined; no official test-set evaluation",
+ "sealed": [
+  "AIME26",
+  "RULER-4K (its own generation seed)",
+  "GraphWalks-45K parents"
+ ],
+ "stage2_parity": "compiled runner against the audited runner on Stage 0 probe items (MATH-500: 5, LongBench-v1: 4 tasks, LiveCodeBench: 3); differences are reported next to the audited runner's own sensitivity to BF16 rounding; outputs are not scored",
+ "status": "frozen",
+ "stop_rule": "stop when all six objectives are final (or at a shown hardware limit) and two rounds in a row give < 1% full-model gain on all three models",
+ "study_goal": "How fast can the kernels and the shared decode backbone be made on one H100, for dense decoding and Stable-dLLM alike, without changing what they compute?",
+ "timing": {
+  "after": "the native stack",
+  "before": "the best variant per pass of Gate 2J, measured again in this lease",
+  "captures": "graph captures and kernel compilations are counted and must be 0 inside timed sections",
+  "clock_mhz": 1755,
+  "rule": "bursts of at most 50 ms after 150 ms idle gaps; a burst that leaves the clock lock is repeated; medians over rounds in random order"
+ },
+ "utc": "2026-12-25T10:19:36.768411+00:00"
+}
