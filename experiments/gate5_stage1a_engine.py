@@ -16,7 +16,8 @@ import time
 import numpy as np
 
 from experiments.gate5_stage1a_backbone import (
-    BOS, COMMIT, DENSE, LIST, MASK, ROW_WORDS, SELECT, SMS, STORE8, Stack, head_cap, optional_tiles, row_block, tile_budget, tiles_of)
+    BOS, COMMIT, DENSE, LIST, MASK, ROW_WORDS, SELECT, SMS, STORE8, Stack, head_cap, optional_tiles, row_block, share_blocks, tile_budget,
+    tiles_of)
 from experiments.gate5_stage1a_common import BLOCK
 
 HIST, SLOT_WORDS, REC_WORDS = 1024, 112, 64
@@ -172,11 +173,13 @@ class Engine:
         for i in range(self.slots):
             self.rows_idle(i)
         for j in range(self.slots, self.nb):               # the launches below must not touch any cached prompt
-            self.table[j] = [0, self.idle, BLOCK, COMMIT, 0, 0, 0, j, 1, 0, 0, 0]
+            self.table[j] = [0, self.idle, BLOCK, COMMIT, 0, 0, 0, 0, 0, 0, 0, 0]
         for variant in arm.graphs():
             for c in self.commits:
                 key = self.graph_key(variant, c)
+                self.table[:self.slots + c, 7:9] = share_blocks(self.slots + c)     # every attention block has an owner
                 if key not in self.cache and (variant[2] or not c):         # a pass with clean rows is always mixed
+                    self.stack.clear_tables()
                     self.launch(*variant, c)
                     torch.cuda.synchronize()
                     g = torch.cuda.CUDAGraph()

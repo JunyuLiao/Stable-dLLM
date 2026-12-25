@@ -202,7 +202,7 @@ class Stack:
         self.ids = torch.zeros(R, dtype=torch.long, device="cuda")
         self.rb = new(nb, ROW_WORDS, dtype=i32)
         table = lambda: (new(SMS, stride, SEG_WORDS, dtype=i32), new(self.groups, 2, dtype=i32))
-        self.table_all, self.table_last = table(), table()
+        self.table_all, self.table_last, self.table_of = table(), table(), []
         # states
         ffn = max(y.w2.shape[-1] for y in weights.layers[:self.L] if not y.moe)
         self.x, self.h = new(R, self.H), new(R, self.H)
@@ -237,8 +237,14 @@ class Stack:
             self.lists = [new(self.groups, self.tcap, dtype=i32) for _ in range(self.L)]
             self.count = [new(self.groups, 2, dtype=i32) for _ in range(self.L)]
             self.table_of = [table() for _ in range(self.L)]
+        self.clear_tables()
 
     # -------------------------------------------------------------------------------------------- tables
+    def clear_tables(self):
+        """End marks in all work tables: no attention work until a table is written."""
+        for segs, _ in (self.table_all, self.table_last, *self.table_of):
+            segs[:, 0, 0] = -1
+
     def set_rows(self, steps=(), commits=(), *, budget=None, bos=True):
         """Tables of a pass whose live blocks start at ``steps[i]`` (cache slot ``i``) and whose clean blocks start at
         ``commits[i]``: dense if ``budget`` is None, else sparse with ``budget`` (one or one per request) optional tiles

@@ -484,16 +484,20 @@ def test_flashblock_variant_uses_the_planned_rows():
 
 
 def test_graph_capture_leaves_the_caches_alone(monkeypatch):
-    """Launches made while graphs are captured only touch the scratch rows, whatever the previous pass left in the tables."""
+    """Launches made while graphs are captured only touch the scratch rows, whatever the previous pass left in the tables, and
+    never run an attention block without a valid work table."""
     import contextlib
     monkeypatch.setattr(torch.cuda, "synchronize", lambda: None)
     monkeypatch.setattr(torch.cuda, "CUDAGraph", lambda: object())
     monkeypatch.setattr(torch.cuda, "graph", lambda g, pool=None: contextlib.nullcontext())
     e = ToyEngine("sdar", 4, 256)
-    e.pool, seen = None, []
+    e.pool, seen, cleared = None, [], []
+    e.stack.clear_tables = lambda: cleared.append(len(seen))
 
     def launch(mode, select, mixed, c):
         t = e.table[:e.slots + c]
+        assert len(seen) % 2 or cleared[-1] == len(seen)                      # tables are cleared before the launch that runs
+        assert sorted(b for x in t for b in range(x[7], x[7] + x[8])) == list(range(bb.SMS))
         assert (t[:, 1] == e.idle).all() and not e.cmd[:, 9].any()
         assert (t[e.slots:, 3] == bb.COMMIT).all() and (t[:e.slots, 3] == bb.DENSE).all()
         seen.append((mode, select, mixed, c))
