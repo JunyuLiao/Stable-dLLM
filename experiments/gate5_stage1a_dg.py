@@ -25,7 +25,7 @@ from experiments.gate5_stage1a_backbone import head_cap, tile_budget, tiles_of
 GLOBAL = (5, 11, 17, 23, 29)
 UNITS, HEADS, KV, CANVAS, DIM = 32, 16, 2, 256, 512
 MAX_TOKENS, TCAP = 131072, 2048
-SPLITS = 4                          # what FA4's own rule gives for this geometry at every length above 256 tokens
+SPLITS = 2                          # FA4's own rule for this geometry at every length above 256 tokens; another value rounds differently
 TOP_BLOCKS = 66                     # blocks per KV head that look for the largest keys
 SCALE2 = float(np.float32(1.4426950408889634))
 ALLKEPT = "allkept_fa4"
@@ -92,6 +92,7 @@ class SparseGlobal:
         self.cache, self.table = [None] * n, None                 # bound at the first call of each layer
         self.capturing, self.planned = None, None                 # step kind during capture / for the current step
         self.schedule, self.rt, self.fresh = None, None, False
+        self.causal, self.last = None, None                       # vLLM's per-request flag (1 commit pass, 0 denoising step); last pass
         self.log, self.audit = [], False
         self.staging = torch.zeros((64, 1, 12), dtype=i32).pin_memory()
         self.turn = 0
@@ -203,6 +204,7 @@ class SparseGlobal:
         def forward(impl, layer, query, key, value, cache, md, output, *a, **kw):
             kind = me.capturing or (me.planned if me.eager else None)
             if kind in ("held", "refresh") and md is not None and impl.head_size == DIM:
+                me.causal = md.causal
                 l = GLOBAL.index(int(re.search(r"layers\.(\d+)\.", layer.layer_name).group(1)))
                 assert impl.num_heads == HEADS and impl.num_kv_heads == KV and impl.scale == 1. and impl.logits_soft_cap in (None, 0.)
                 if not me.eager:
@@ -267,6 +269,7 @@ class SparseGlobal:
 
         def before(phase, length, start, n):
             inner(phase, length, start, n)
+            self.last = phase, length, start, n
             self.plan(phase, length, start, n, rt.canvas, rt.call)
         rt.before = before
         return self

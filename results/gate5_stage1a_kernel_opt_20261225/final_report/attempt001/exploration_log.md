@@ -73,3 +73,17 @@ masses, scores, ranks and kept tiles.
   1-5% slower on LLaDA**. A timeline showed why. Products with few output channels occupy only 64 of the 132 SMs. The other SMs load the next
   product's weights until their buffers are full and then wait, so memory throughput falls to about 1.8 TB/s. As separate launches,
   the next product already starts on the free SMs, which gives most of the hoped-for overlap at no cost. Removed.
+
+## Round 3 — DiffusionGemma parity, mixture of experts
+
+**DiffusionGemma inside vLLM's `FULL` graphs is now bit-exact.** The first runs showed a difference between the all-kept arm and dense
+decoding. The cause was ours: the sparse path asked FlashAttention-4 for 4 key splits, but FA4's own rule gives 2 at every length above
+256 tokens, and another number of splits rounds differently. With 2 splits, on one prompt cut to 16,384 and 45,056 tokens (256 new
+tokens):
+
+| output compared with | `FULL` | `PIECEWISE` |
+|---|---|---|
+| all-kept vs dense | identical | identical |
+| `a2:carry:r4` and `fix@95` vs the frozen eager path | identical | identical |
+
+The five kernel cases still give 0 mismatches (log masses, kept tiles, pages, lengths, FP8 keys, outputs).

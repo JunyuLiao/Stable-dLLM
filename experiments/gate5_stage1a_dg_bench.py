@@ -119,7 +119,8 @@ def cmd_live(args, worker, sparse, r, d2i, gate):
 
 
 def cmd_steps(args, worker, sparse, r, d2i, gate):
-    """Replays of the captured graphs. The request before each length loads the engine's input buffers and the KV cache."""
+    """Replays of the captured graphs. The request before each length loads the KV cache and the engine's input buffers, which
+    then hold the last canvas of that request."""
     from experiments import gate5_stage1a_dg as dg
     from experiments.gate2j_timing import PowerTimer
     tokens, out = exposed(1)[0], {}
@@ -131,8 +132,9 @@ def cmd_steps(args, worker, sparse, r, d2i, gate):
             c.checkpoint()
             prompt = fit(tokens, n)
             dg.request(worker, sparse, prompt, arm=STABLE, seed=42, max_tokens=256)
-            start = len(prompt)
-            length, m0 = start + dg.CANVAS, start // 64
+            _, length, start, rows = sparse.last
+            assert rows == dg.CANVAS == length - start
+            m0 = start // 64
             refresh = dg.step_row(length, start, filled=max(0, 64 * m0 - dg.CANVAS))         # one canvas of new FP8 keys
             held = dg.step_row(length, start, base=m0, filled=64 * m0)
             kept = dg.step_row(length, start, base=0)
@@ -148,6 +150,7 @@ def cmd_steps(args, worker, sparse, r, d2i, gate):
                     sparse.write_row(row)
                 return fn
             jobs = dict(dense=("native", None), allkept=("held", load(kept)), held=("held", load(held, True)), refresh=("refresh", load(refresh)))
+            sparse.causal.zero_()                                            # the request ended with a commit pass; time denoising steps
             pt.scope = f"dg|{n}"
             pt.time_jobs(graphs, jobs, args.rounds, 1, gate, seed=n)
             out[str(n)] = dict(prompt_tokens=start, stats=pt.stats(), same_state=same_state(mgr, graphs, jobs))
