@@ -148,9 +148,8 @@ def cmd_kernels(args):
 
 
 def save(what, rows, clk, args):
-    c.write_public(c.STUDY / "bench" / f"official_{what}_{args.tag}.json", c.scrub_paths(dict(
-        gate=c.GATE, stage=f"official_{what}", rows=rows, clock=clk, overlap=args.overlap, sources=dict(MAGE=head("MAGE"), SparseD=head("SparseD")),
-        utc=c.utc(), lease_hours=round(c.lease_hours(), 4), **c.git_identity())), exist_ok=True)
+    c.write_timed(c.STUDY / "bench" / f"official_{what}_{args.tag}.json", clk, stage=f"official_{what}", rows=rows, overlap=args.overlap,
+                  sources=dict(MAGE=head("MAGE"), SparseD=head("SparseD")))
 
 
 def head(name):
@@ -275,6 +274,7 @@ def main(argv=None):
     args.geoms = [tuple(map(int, g.split("x"))) for g in args.geoms] if args.geoms else None
     os.umask(0o077)
     dict(kernels=cmd_kernels, select=cmd_select)[args.cmd](args)
+    c.finish_timed()
     print("done", args.cmd, f"lease {c.lease_hours():.3f} h", flush=True)
     sys.stdout.flush()
     os._exit(0)

@@ -134,10 +134,8 @@ def show(name, steps, ms, layers, parts):
           "us/layer", flush=True)
 
 
-def save(args, results, clk, status="partial"):
-    path = c.STUDY / "bench" / f"{args.cmd}_{args.model}_{args.tag}.json"
-    c.write_public(path, c.scrub_paths(dict(gate=c.GATE, stage=args.cmd, model=args.model, status=status, results=results, clock=clk, gap_ms=150,
-                                            utc=c.utc(), lease_hours=round(c.lease_hours(), 4), **c.git_identity())), exist_ok=True)
+def save(args, results, clk):
+    c.write_timed(c.STUDY / "bench" / f"{args.cmd}_{args.model}_{args.tag}.json", clk, stage=args.cmd, model=args.model, results=results, gap_ms=150)
 
 
 # ------------------------------------------------------------------------------------------------ after
@@ -526,6 +524,7 @@ def main(argv=None):
     os.umask(0o077)
     c.sealed_guard(args.tag, *(argv or sys.argv[1:]))
     dict(before=cmd_before, after=cmd_after, parity=cmd_parity, live=cmd_live)[args.cmd](args)
+    c.finish_timed()
     print("done", args.cmd, args.model, args.tag, f"lease {c.lease_hours():.3f} h", flush=True)
     sys.stdout.flush()
     os._exit(0)

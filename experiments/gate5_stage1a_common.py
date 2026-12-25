@@ -86,6 +86,21 @@ def checkpoint(stop_hours=SOFT_CUTOFF_HOURS):
     return k.checkpoint(stop_hours, LEASE)
 
 
+_TIMED = {}
+
+
+def write_timed(path, clock, **body):
+    """Results measured under the clock lock; written again by ``finish_timed`` with the record of the clock reset."""
+    _TIMED[path] = clock, body
+    write_public(path, scrub_paths(dict(gate=GATE, status="partial", **body, clock=clock, utc=utc(), lease_hours=round(lease_hours(), 4), **git_identity())),
+                 exist_ok=True)
+
+
+def finish_timed():
+    for path in _TIMED:
+        write_public(path, scrub_paths(dict(read(path), status="complete", clock=_TIMED[path][0])), exist_ok=True)
+
+
 def frozen_protocol():
     p = read(PROTOCOL)
     assert p.get("status") == "frozen", "GPU work needs the frozen protocol"

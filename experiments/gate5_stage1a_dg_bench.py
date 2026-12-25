@@ -182,9 +182,9 @@ def main(argv=None):
         with locked_clocks(c.LOCK_MHZ) as clk:
             for cmd in args.cmds:
                 results[cmd] = dict(parity=cmd_parity, steps=cmd_steps, live=cmd_live)[cmd](args, worker, sparse, r, d2i, gate)
-                c.write_public(c.STUDY / "bench" / f"dg_{args.mode.lower()}_{args.tag}.json", c.scrub_paths(dict(
-                    gate=c.GATE, model="dg", mode=args.mode, flags=binding, results=results, clock=clk, ranks=args.ranks, max_tokens=args.max_tokens,
-                    utc=c.utc(), lease_hours=round(c.lease_hours(), 4), **c.git_identity())), exist_ok=True)
+                c.write_timed(c.STUDY / "bench" / f"dg_{args.mode.lower()}_{args.tag}.json", clk, model="dg", mode=args.mode, flags=binding,
+                              results=results, ranks=args.ranks, max_tokens=args.max_tokens)
+    c.finish_timed()
     print("done dg", args.mode, args.cmds, f"lease {c.lease_hours():.3f} h", flush=True)
     sys.stdout.flush()
     os._exit(0)

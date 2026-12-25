@@ -69,7 +69,7 @@ class Masked(Dense):
         """Store ``words [group, tile, 8]`` (or broadcastable) plus the live block for the rows that select in this pass."""
         import torch
         st, start = self.st, self.row_word(1, self.st.NKV).long()
-        live = torch.where(start % TILE == 0, 0xffffffff, 0xffffffff << 32)
+        live = torch.where(start % TILE == 0, (1 << 32) - 1, -(1 << 32))               # the block's half of its tile, as signed words
         words = words.expand(-1, -1, 8).contiguous()
         words[torch.arange(self.groups, device="cuda"), start // TILE] |= live[:, None]
         on = (self.row_word(3, st.NKV) & ANCHOR) != 0

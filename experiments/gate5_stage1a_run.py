@@ -25,6 +25,7 @@ LONG, SHORT = ("lbv1", "lbv1_raw"), ("math", "lcb", "aime")
 CAPS = dict(sdar=4096, llada=8192)                          # Stage 2 limits of the thinking panels
 SETTINGS = dict(long=("mage@paper_k1024_d2", "sparse_d@paper_r30", "step_dllm@paper_d4", "flashblock@tau2", "risa@paper_def", "blasst@paper_cal70"),
                 short=("mage@paper_k512_d2", "sparse_d@paper_short", "step_dllm@paper_short", "flashblock@tau2", "risa@paper_def", "blasst@paper_cal50"))
+NOTE = "Stage 0 probe items; outputs are not scored"
 PARITY_CAP = 256                                            # new tokens per item in the comparison with the audited runner
 
 
@@ -173,9 +174,8 @@ def cmd_engine(a):
                     keep(model, "engine" if kind == "parity" else "engine_full", name, r, q.tokens, N=sum(q.calls), C=len(q.calls), eos=q.finished)
                 print(f"{kind} {panel} {name} items={len(rows)} steps={N} {rec['ms_per_step']:.2f} ms/step passes={got['passes']} "
                       f"full-pass {rec['full_pass_mean_ms'] or 0:.2f} ms prefill {got['prefill_seconds']:.1f}s lease={c.lease_hours():.3f}h", flush=True)
-                write(a, dict(records=out, clock=clk))
-        gates = gate.snapshot()
-    write(a, dict(records=out, clock=clk, gate_cumulative=gates), "complete")
+                c.write_timed(c.STUDY / "runs" / f"engine_{model}_{a.tag}.json", clk, stage="run_engine", model=model, records=out, note=NOTE)
+    c.finish_timed()
 
 
 # ------------------------------------------------------------------------------------------------ comparison
@@ -218,7 +218,7 @@ def cmd_compare(a):
 
 def write(a, body, status="partial"):
     path = c.STUDY / "runs" / f"{a.cmd}_{a.model}_{a.tag}.json"
-    c.write_public(path, c.scrub_paths(dict(gate=c.GATE, stage=f"run_{a.cmd}", model=a.model, status=status, note="Stage 0 probe items; outputs are not scored",
+    c.write_public(path, c.scrub_paths(dict(gate=c.GATE, stage=f"run_{a.cmd}", model=a.model, status=status, note=NOTE,
                                             utc=c.utc(), lease_hours=round(c.lease_hours(), 4), **body, **c.git_identity())), exist_ok=True)
 
 
