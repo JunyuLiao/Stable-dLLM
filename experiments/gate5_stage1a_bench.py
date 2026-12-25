@@ -176,7 +176,7 @@ class Native:
         live, clean = [length - 32] * B, [length - 32] * B
         self.setup = dict(
             dense=lambda: (st.ids[:32 * B].copy_(ids.view(-1)), st.set_rows(live)),
-            sparse=lambda: (st.ids[:32 * B].copy_(ids.view(-1)), st.set_rows(live, budget=self.budget), st.ready[1:].zero_()),     # a scan timed alone leaves its counters
+            sparse=lambda: (st.ids[:32 * B].copy_(ids.view(-1)), st.set_rows(live, budget=self.budget)),
             commit=lambda **kw: (st.ids[:32 * B].copy_(ids.view(-1)), st.set_rows((), clean, **kw)),
             fused=lambda **kw: (st.ids[:32 * B].copy_(nxt.view(-1)), st.ids[32 * B:64 * B].copy_(ids.view(-1)), st.set_rows([length] * B, clean, **kw)))
         self.passes = dict(dense=("dense", lambda: st.run(B)), commit=("commit", lambda: st.run(0, B)), fused=("fused", lambda: st.run(B, B)),
@@ -237,7 +237,7 @@ class Native:
 
         def spy(name, *a):
             inner(name, *a)
-            if name == "g5_assign":
+            if name == "g5_route":
                 got.append(st.tid.clone())
         st.call = spy
         try:
@@ -256,23 +256,22 @@ class Native:
             attn_held=("sparse", each(lambda l: st.attend(l, B, st.table_of[l], 1, early=True))),
             attn_allkept=("sparse", each(lambda l: self.allkept(l, B))), attn_fused=("fused", self.with_pairs(each(lambda l: st.attend(l, 2 * B, st.table_last if l == L - 1 else st.table_all, 0, early=True)))),
             select=("sparse", each(lambda l: self.swapped(l, self.scratch, lambda: st.select(l, B)))),
-            disc=("sparse", each(lambda l: self.swapped(l, self.scratch, lambda: st.select(l, B, 1)))),
-            norm=("dense", each(lambda l: (st.norm(y[l].n1, R), st.norm(y[l].n2, R)))), qkv_store=("dense", each(lambda l: st.project(l, B))),
-            qkv_store_fp8=("commit", each(lambda l: st.project(l, B, only=2))), o_proj=("dense", each(lambda l: st.gemm(1, st.o, y[l].o, st.x, R, st.H, res=st.x))),
+            disc=("sparse", each(lambda l: self.swapped(l, self.scratch, lambda: st.select(l, B, scan_only=True)))),
+            qkv_store=("dense", each(lambda l: st.project(l, B))), qkv_store_fp8=("commit", each(lambda l: st.project(l, B, only=2))),
+            o_proj=("dense", each(lambda l: st.output(l, B))),
             mlp=("dense", each(lambda l: st.mlp(l, B))), head=("dense", lambda: st.head(R)))
         if model == "sdar":
-            out["mlp_up"] = ("dense", each(lambda l: st.gemm(2, st.h, y[l].w13, st.act, R, y[l].w2.shape[-1])))
+            out["mlp_up"] = ("dense", each(lambda l: st.gemm(2, st.x, y[l].w13, st.act, R, y[l].w2.shape[-1], sum=st.sq)))
         else:
-            for part, name in (("router", ("g5_route", "g5_assign")), ("experts_up", ("g5_experts",)), ("experts_down", ("g5_experts",)), ("reduce", ("g5_reduce",))):
-                nth = {"experts_up": 0, "experts_down": 1}.get(part)
-                out[part] = ("dense", self.only(out["mlp"][1], name, nth))
+            for part, name in (("router", "g5_route"), ("experts", "g5_experts")):
+                out[part] = ("dense", self.only(out["mlp"][1], name))
         return out
 
-    def only(self, whole, names, down=None):
-        """The launches of ``whole`` whose kernel is in ``names`` (``down``: first argument, up or down half of an expert)."""
+    def only(self, whole, kernel):
+        """The launches of ``whole`` that run ``kernel``."""
         def run():
             st, inner = self.st, self.st.call
-            st.call = lambda name, *a: inner(name, *a) if name in names and (down is None or a[0] == down) else None
+            st.call = lambda name, *a: inner(name, *a) if name == kernel else None
             try:
                 whole()
             finally:

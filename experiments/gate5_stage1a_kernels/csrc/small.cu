@@ -1,37 +1,28 @@
 // SPDX-License-Identifier: Apache-2.0
-// Small per-layer kernels. Each one replaces a chain of generic tensor operations with one launch and keeps the model's
-// own BF16 rounding after every operation, so results differ from the reference only by the order of FP32 sums.
+// Small kernels at the two ends of a pass: token embedding and the reduction of the LM head's logits.
 #include "g5.cuh"
 
 namespace g5 {
-// ------------------------------------------------------------------------------------------------ RMS norm of rows
-struct RmsArgs { BF const *x, *w; BF* y; i64 ldx, ldy; int h; };
-template <int CH> __global__ void __launch_bounds__(128) rms_kernel(RmsArgs a) {   // CH * 1024 = row width
-    in_order();
-    __shared__ float part[4];
+// ------------------------------------------------------------------------------------------------ embedding
+// Rows of the embedding table, and the sums of squares of every 64 channels for the norm inside the first product.
+template <int CH> __global__ void __launch_bounds__(128) embed_kernel(i64 const* ids, BF const* table, BF* x, float* sq) {
+    in_order();                                                                    // CH * 1024 = row width; one block per row
     const int t = threadIdx.x, r = blockIdx.x;
-    uint4 const* x = reinterpret_cast<uint4 const*>(a.x + i64(r) * a.ldx);
-    uint4 v[CH];
-    float s = 0.f;
+    uint4 const* e = reinterpret_cast<uint4 const*>(table + ids[r] * (CH * 1024));
+    uint4 *y = reinterpret_cast<uint4*>(x + i64(r) * (CH * 1024)), v[CH];
 #pragma unroll
-    for (int i = 0; i < CH; ++i) v[i] = x[t + 128 * i];
+    for (int i = 0; i < CH; ++i) v[i] = e[t + 128 * i];
 #pragma unroll
-    for (int i = 0; i < CH; ++i) s += sq8(v[i]);
-    s = shfl_sum<5>(s);
-    if ((t & 31) == 0) part[t >> 5] = s;
-    __syncthreads();
-    s = (part[0] + part[1]) + (part[2] + part[3]);
-    const float f = rsqrtf(s / float(a.h) + 1e-6f);
-    uint4 const* w = reinterpret_cast<uint4 const*>(a.w);
-    uint4* y = reinterpret_cast<uint4*>(a.y + i64(r) * a.ldy);
-#pragma unroll
-    for (int i = 0; i < CH; ++i) y[t + 128 * i] = norm8(v[i], w[t + 128 * i], f);
+    for (int i = 0; i < CH; ++i) {
+        y[t + 128 * i] = v[i];
+        const float f = shfl_sum<3>(sq8(v[i]));
+        if (!(t & 7)) sq[i64(r) * (CH * 16) + 16 * i + (t >> 3)] = f;
+    }
 }
 
 // ------------------------------------------------------------------------------------------------ head reduction
-// gemm mode 3 leaves, per 128-token slice of the vocabulary and row, the three largest logits and the slice's sum of
-// exponentials. This merges the slices of a row: top-3 (ties: lowest token) and the probability of the best token.
-struct Slice { float v[3]; float z; int id[3]; int spare; };                       // z = sum exp(logit - v[0])
+// gemm mode 3 leaves, per slice of the vocabulary and row, the three largest logits and the slice's sum of exponentials.
+// This merges the slices of a row: top-3 (ties: lowest token) and the probability of the best token.
 G5D void top_push(float (&v)[3], int (&id)[3], float x, int i) {
     if (x > v[0] || (x == v[0] && i < id[0])) { v[2] = v[1]; id[2] = id[1]; v[1] = v[0]; id[1] = id[0]; v[0] = x; id[0] = i; }
     else if (x > v[1] || (x == v[1] && i < id[1])) { v[2] = v[1]; id[2] = id[1]; v[1] = x; id[1] = i; }
@@ -96,14 +87,16 @@ __global__ void __launch_bounds__(256) head_kernel(Slice const* in, int slices, 
 }  // namespace g5
 
 using namespace g5;
-extern "C" int g5_rms(void const* x, void const* w, void* y, int rows, int h, i64 ldx, i64 ldy, void* stream) {
-    RmsArgs a{static_cast<BF const*>(x), static_cast<BF const*>(w), static_cast<BF*>(y), ldx, ldy, h};
-    auto s = static_cast<cudaStream_t>(stream);
+// ``ids``: ``rows`` 64-bit token ids; ``h``: row width; ``sq``: [rows][h / 64].
+extern "C" int g5_embed(void const* ids, void const* table, void* x, void* sq, int rows, int h, void* stream) {
     if (h != 4096 && h != 2048) return -1;
-    return launch(h == 4096 ? rms_kernel<4> : rms_kernel<2>, dim3(rows), 128, 0, s, a);
+    return launch(h == 4096 ? embed_kernel<4> : embed_kernel<2>, dim3(rows), 128, 0, static_cast<cudaStream_t>(stream), static_cast<i64 const*>(ids),
+                  static_cast<BF const*>(table), static_cast<BF*>(x), static_cast<float*>(sq));
 }
-extern "C" int g5_head(void const* slices, int nslices, int rows, void* ids, void* conf, void* stream) {
-    return launch(head_kernel, dim3(rows), 256, 0, static_cast<cudaStream_t>(stream), static_cast<Slice const*>(slices), nslices, rows, static_cast<int*>(ids), static_cast<float*>(conf));
+// After a product of mode 3 with the same ``rows``. ``slices``: [n][rows].
+extern "C" int g5_head(void const* slices, int n, int rows, void* ids, void* conf, void* stream) {
+    return launch(head_kernel, dim3(rows), 256, 0, static_cast<cudaStream_t>(stream), static_cast<Slice const*>(slices), n, rows,
+                  static_cast<int*>(ids), static_cast<float*>(conf));
 }
 // Whether kernels launched from now on may overlap with the one before them (default: yes). Used by the timing ablation.
 extern "C" int g5_overlap(int on, void* stream) {

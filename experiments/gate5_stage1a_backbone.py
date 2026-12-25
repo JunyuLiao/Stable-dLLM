@@ -106,6 +106,27 @@ def dense_segments(lanes, nkv, groups, blocks=SMS, stride=STRIDE):
     return segs, span
 
 
+def item_rows(nb):
+    """Rows per entry of the expert list in a pass of ``nb`` row blocks."""
+    return 32 if nb == 1 else 64 if nb <= 4 else 128
+
+
+def most_items(nb):
+    """Bound on the entries of the expert list: one per active expert (48 per row block) and per ``item_rows`` further rows of
+    the eight experts of each token, and the shared expert."""
+    return min(48 * nb, 256) + 8 * BLOCK * nb // item_rows(nb) + -(-BLOCK * nb // item_rows(nb))
+
+
+def rank_slots(cap):
+    """Priorities stored per head for ``cap`` ranks (``g5_select`` reads four at a time)."""
+    return -(-max(8, cap) // 4) * 4
+
+
+def select_words(nb, nkv):
+    """Length of the ``work`` table of ``g5_select``: error flag, progress counters, row maxima and priority histograms."""
+    return -(-(1 + nb * (nkv + 1)) // 4) * 4 + nb * (nkv * 128 + 2048)
+
+
 def rotary_table(positions, pairs, theta):
     """BF16 ``[positions, 2, pairs]`` cos and sin of the rotary embedding (FP32 angles, as both model codes compute)."""
     import torch
@@ -135,42 +156,53 @@ def split_gate(w):
     return torch.stack((a, b, c)).contiguous()
 
 
-def sdar_weights(model):
-    """Native layout of the loaded Hugging Face model. The model's own parameters become views of the joined tensors, so
-    its eager prefill keeps working and no weight is stored twice."""
+def sdar_weights(model, copy=False):
+    """Native layout of the loaded Hugging Face model, with the weights of each RMS norm multiplied into the product after it.
+    To store no weight twice, the model's own parameters become views of these tensors and its norm weights become ones: it still
+    computes the same function. ``copy``: leave the model as it is (comparisons with the original code; 10 GB more)."""
     import torch
     out = []
     for m in model.model.layers:
         a, f, y = m.self_attn, m.mlp, Layer()
         y.moe = False
-        y.qkv = torch.cat((a.q_proj.weight.data, a.k_proj.weight.data, a.v_proj.weight.data)).contiguous()
-        y.w13 = torch.cat((f.gate_proj.weight.data, f.up_proj.weight.data)).contiguous()
-        n = a.q_proj.weight.shape[0]
-        nk = a.k_proj.weight.shape[0]
-        a.q_proj.weight.data, a.k_proj.weight.data, a.v_proj.weight.data = y.qkv[:n], y.qkv[n:n + nk], y.qkv[n + nk:]
-        n = f.gate_proj.weight.shape[0]
-        f.gate_proj.weight.data, f.up_proj.weight.data = y.w13[:n], y.w13[n:]
+        y.qkv = torch.cat((a.q_proj.weight.data, a.k_proj.weight.data, a.v_proj.weight.data)).mul_(m.input_layernorm.weight.data)
+        y.w13 = torch.cat((f.gate_proj.weight.data, f.up_proj.weight.data)).mul_(m.post_attention_layernorm.weight.data)
+        if not copy:
+            n, nk = a.q_proj.weight.shape[0], a.k_proj.weight.shape[0]
+            a.q_proj.weight.data, a.k_proj.weight.data, a.v_proj.weight.data = y.qkv[:n], y.qkv[n:n + nk], y.qkv[n + nk:]
+            n = f.gate_proj.weight.shape[0]
+            f.gate_proj.weight.data, f.up_proj.weight.data = y.w13[:n], y.w13[n:]
+            m.input_layernorm.weight.data, m.post_attention_layernorm.weight.data = (torch.ones_like(y.w13[0]) for _ in range(2))
         y.o, y.w2 = a.o_proj.weight.data, f.down_proj.weight.data
-        y.n1, y.n2 = m.input_layernorm.weight.data, m.post_attention_layernorm.weight.data
         y.nq, y.nk = a.q_norm.weight.data, a.k_norm.weight.data
         out.append(y)
-    return Weights("sdar", model.model.embed_tokens.weight.data, out, model.model.norm.weight.data, model.lm_head.weight.data)
+    norm, head, embed = model.model.norm.weight.data, model.lm_head.weight.data, model.model.embed_tokens.weight.data
+    assert head.data_ptr() != embed.data_ptr()
+    if copy:
+        head = head * norm
+    else:
+        head.mul_(norm)
+        model.model.norm.weight.data = torch.ones_like(norm)
+    return Weights("sdar", embed, out, None, head)
 
 
 def llada_weights(eng):
-    """Native layout of ``gate1_10_batched_e2e.Engine`` (its tensors are used in place)."""
+    """Native layout of ``gate1_10_batched_e2e.Engine``. Its tensors are used in place, except where a norm's weights are multiplied
+    into the product after it: up to the q / k / v product of the first MoE layer. From there on the MoE kernels leave normalized rows."""
     out = []
     for l, p in enumerate(eng.L):
         y = Layer()
         y.moe = l > 0
         y.n1, y.n2 = p["input_layernorm.weight"], p["post_attention_layernorm.weight"]
         y.qkv, y.o = p["attention.query_key_value.weight"], p["attention.dense.weight"]
+        if l < 2:
+            y.qkv = y.qkv * y.n1
         y.nq, y.nk = p["attention.query_layernorm.weight"], p["attention.key_layernorm.weight"]
         if y.moe:
             y.w1, y.w2, y.sw13, y.sw2 = eng.w1[l], eng.w2[l], p["sw13"], p["sw2"]
             y.gate3, y.bias = split_gate(p["gate"]), p["bias"]
         else:
-            y.w13, y.w2 = p["w13"], p["w2"]
+            y.w13, y.w2 = p["w13"] * y.n2, p["w2"]
         out.append(y)
     return Weights("llada", eng.embed, out, eng.norm, eng.lm)
 
@@ -208,7 +240,7 @@ class Stack:
         self.table_all, self.table_last, self.table_of = table(), table(), []
         # states
         ffn = max(y.w2.shape[-1] for y in weights.layers[:self.L] if not y.moe)
-        self.x, self.h = new(R, self.H), new(R, self.H)
+        self.x, self.sq = new(R, self.H), new(R, self.H // 64, dtype=f32)     # rows; their sums of squares over 64 channels
         self.o, self.act = new(R, self.NH * D), new(R, ffn)
         q = new(self.groups, 128, D)
         self.q = [new(self.groups, 128, D) for _ in range(self.L)] if record else [q] * self.L
@@ -220,22 +252,23 @@ class Stack:
         self.fused = False                                    # the current pass has live and clean rows
         self.logits = None                                    # set to a ``[rows, VOCAB]`` buffer to get full logits instead
         self.fixed = None                                     # recorded expert routes per layer (timing only)
+        self.state = None                                     # counters of the MoE launches
         if any(y.moe for y in weights.layers[:self.L]):
-            n = (nb + 3) // 4
-            self.max_items = min(48 * nb, 256 * n) + n
-            self.route = new(nb, 4, BLOCK, 256, dtype=f32)
+            n, m = (max(f(i) for i in range(1, nb + 1)) for f in (most_items, lambda i: most_items(i) * item_rows(i)))
+            self.h = new(R, self.H)                            # normalized rows
+            self.route, self.use = new(nb, 4, BLOCK, 256, dtype=f32), new(nb, 256, dtype=i32)
             self.tid, self.tw = new(R, 8, dtype=i32), new(R, 8, dtype=f32)
-            self.pos, self.used = new(nb, 257, BLOCK, dtype=torch.uint8), new(nb, 8, dtype=i32)
-            self.items, self.state = new(self.max_items, 8, dtype=i32), new(4, dtype=i32)
-            self.moe_act, self.moe_out = new(self.max_items * 4 * BLOCK, 512), new(R, 9, self.H)
+            self.items, self.item_rows, self.done = new(n, 4, dtype=i32), new(m, dtype=torch.int16), new(n, dtype=i32)
+            self.arrived, self.state = new(nb, dtype=i32), new(5, dtype=i32)
+            self.moe_act, self.moe_out = new(m, 512), new(R, 9, self.H)
         self.k8 = self.chan = self.bits = self.ready = None
         self.tcap = tiles_of(cap)
         if sparse:
             self.k8 = [torch.zeros((slots * self.NKV, cap, D), dtype=torch.float8_e4m3fn, device="cuda") for _ in range(self.L)]
             self.chan = [torch.ones((slots * self.NKV, D), device="cuda") for _ in range(self.L)]
-            self.stride = min(self.tcap, max(8, math.ceil(2 * keep * self.tcap) + 2))  # ranks scored per head
+            self.stride = rank_slots(min(self.tcap, math.ceil(2 * keep * self.tcap) + 2))  # ranks scored per head
             self.lm = new(self.groups * G, self.tcap, BLOCK, dtype=f32)
-            self.ready = new(1 + self.groups + nb, dtype=i32)  # error flag and progress inside a selection launch
+            self.ready = new(select_words(nb, self.NKV), dtype=i32)
             self.score, self.tile = new(self.groups * G, self.stride, dtype=f32), new(self.groups * G, self.stride, dtype=i32)
         if masks:
             self.bits = [new(self.groups, self.tcap, 8, dtype=torch.int64) for _ in range(self.L)]
@@ -300,19 +333,25 @@ class Stack:
             self.k8[l][a, i:j] = (keys[:, i:j].float() / self.chan[l][a, None]).clamp_(-448., 448.).to(torch.float8_e4m3fn)
 
     # -------------------------------------------------------------------------------------------- components
-    def gemm(self, mode, x, w, y, m, n, res=None):
-        self.call("g5_gemm", mode, x, w, y, res, m, n, w.shape[-1], x.shape[-1], y.shape[-1] if mode != 3 else 0,
+    def gemm(self, mode, x, w, y, m, n, sum=None, res=None, sq=None):
+        self.call("g5_gemm", mode, x, sum, w, y, res, sq, m, n, w.shape[-1], x.shape[-1], y.shape[-1] if mode != 3 else 0,
                   res.shape[-1] if res is not None else 0, SMS, 0)
 
-    def norm(self, w, rows):
-        self.call("g5_rms", self.x, w, self.h, rows, self.H, self.H, self.H)
+    def normed(self, l):
+        """Input of the sublayer that starts layer ``l`` (or of the LM head, ``l`` = L), and its sums of squares: a MoE layer leaves
+        normalized rows; otherwise the product normalizes the rows itself and holds the norm's weights."""
+        return (self.h, None) if l and self.w.layers[l - 1].moe else (self.x, self.sq)
 
     def project(self, l, nb, only=0):
-        """Queries, keys and values of all rows in one launch: K, V (and the FP8 keys of clean rows) go straight to the
+        """Norm, queries, keys and values of all rows in one launch: K, V (and the FP8 keys of clean rows) go straight to the
         cache. ``only`` = 2: keys and values."""
         y = self.w.layers[l]
-        self.call("g5_qkv", self.h, y.qkv, y.nq, y.nk, self.cs, self.q[l], self.K[l], self.V[l], self.k8[l] if self.k8 else None,
+        self.call("g5_qkv", *self.normed(l), y.qkv, y.nq, y.nk, self.cs, self.q[l], self.K[l], self.V[l], self.k8[l] if self.k8 else None,
                   self.chan[l] if self.chan else None, self.rb, nb, self.H, self.cap, self.cap, self.NH, self.NKV, self.PAIRS, only, SMS, 0)
+
+    def output(self, l, nb):
+        """``x += attention output``, and the sums of squares of the result."""
+        self.gemm(1, self.o, self.w.layers[l].o, self.x, nb * BLOCK, self.H, res=self.x, sq=self.sq)
 
     def attend(self, l, nb, table, mode=0, *, early=False, part=None, lse=None, total=None):
         """``mode`` 0: every tile, 1: tile lists with token 0 folded in, 2: token masks. In a pass with live and clean rows the
@@ -323,16 +362,16 @@ class Stack:
                   self.seg_stride, SMS, self.lists[l] if mode else None, self.bits[l] if mode == 2 else None, self.tcap, self.o,
                   self.part if part is None else part, self.lse if lse is None else lse, total, self.NKV, SCALE2, int(early))
 
-    def select(self, l, nb, steps=7):
-        """Tile selection from this pass's queries in one launch; ``steps``: 1 FP8 log-mass scan + 2 ranking + 4 budget commit
-        and list packing."""
-        self.call("g5_select", steps, self.q[l], self.K[l], self.slots * self.NKV, self.cap, self.k8[l], self.cap, self.chan[l], self.rb, nb,
+    def select(self, l, nb, scan_only=False):
+        """Tile selection from this pass's queries in one launch: FP8 log-mass scan, ranking, budget commit and list packing.
+        ``scan_only``: the scan alone, for timing; no later launch uses its result."""
+        self.call("g5_select", scan_only, self.q[l], self.K[l], self.slots * self.NKV, self.cap, self.k8[l], self.cap, self.chan[l], self.rb, nb,
                   self.lm, self.ready, self.score, self.tile, self.lists[l], self.count[l], *self.table_of[l], SMS, self.NKV, self.tcap, self.stride,
                   self.seg_stride, SCALE, SCALE2)
 
     def check(self):
-        """Raise if the blocks of an attention or selection launch waited for each other in vain since the stack was built."""
-        lost = [n for n, x in (("attention", self.work), ("selection", self.ready)) if x is not None and int(x[0])]
+        """Raise if the blocks of a launch waited for each other in vain since the stack was built."""
+        lost = [n for n, x, i in (("attention", self.work, 0), ("selection", self.ready, 0), ("expert", self.state, 4)) if x is not None and int(x[i])]
         if lost:
             raise RuntimeError(f"incomplete {' and '.join(lost)} launch: the results of this run are not valid")
 
@@ -342,29 +381,28 @@ class Stack:
         self.call("g5_table", self.rb, bits, lists, count, *table, nb, self.NKV, self.tcap, self.seg_stride, int(last), self.bank)
 
     def mlp(self, l, nb):
-        """``x += MLP(h)``; a MoE layer also leaves the next sublayer's normalized input in ``h`` (returns True)."""
-        y, R, x, h = self.w.layers[l], nb * BLOCK, self.x, self.h
+        """The feed-forward sublayer with its norm: ``x += MLP(norm(x))``. A MoE layer also leaves the next sublayer's normalized
+        input in ``h``; a dense one the sums of squares of ``x``."""
+        y, R, x = self.w.layers[l], nb * BLOCK, self.x
         if not y.moe:
             n = y.w2.shape[-1]
             act = self.act.view(-1)[:R * n].view(R, n)
-            self.gemm(2, h, y.w13, act, R, n)
-            self.gemm(1, act, y.w2, x, R, self.H, res=x)
-            return False
-        nxt = self.w.layers[l + 1].n1 if l + 1 < self.L else self.w.norm
-        self.call("g5_route", h, y.gate3, self.route, nb)
-        self.call("g5_assign", self.route, y.bias, self.tid, self.tw, self.pos, self.used, self.items, self.state,
-                  self.fixed[l] if self.fixed else None, nb)
-        self.call("g5_experts", 0, h, R, y.w1, y.sw13, self.items, self.state, self.moe_act, self.pos, self.tw, SMS)
-        self.call("g5_experts", 1, self.moe_act, self.moe_act.shape[0], y.w2, y.sw2, self.items, self.state, self.moe_out, self.pos,
-                  self.tw, SMS)
-        self.call("g5_reduce", self.moe_out, nxt, x, h, R)
-        return True
+            self.gemm(2, x, y.w13, act, R, n, sum=self.sq)
+            self.gemm(1, act, y.w2, x, R, self.H, res=x, sq=self.sq)
+            return
+        h, nxt = self.h, self.w.layers[l + 1].n1 if l + 1 < self.L else self.w.norm
+        cap = item_rows(nb)
+        self.call("g5_route", x, y.n2, self.sq, h, y.gate3, self.route, y.bias, self.tid, self.tw, self.use, self.arrived, self.items,
+                  self.item_rows, self.state, self.fixed[l] if self.fixed else None, cap, nb)
+        self.call("g5_experts", h, x, nxt, y.w1, y.sw13, y.w2, y.sw2, self.items, self.item_rows, self.state, self.done, self.moe_act,
+                  self.moe_out, self.tid, self.tw, R, cap, self.moe_act.shape[0] // cap, SMS)
 
     def head(self, rows):
+        x, sum = self.normed(self.L)
         if self.logits is not None:
-            self.gemm(0, self.h, self.w.head, self.logits, rows, self.VOCAB)
+            self.gemm(0, x, self.w.head, self.logits, rows, self.VOCAB, sum=sum)
             return
-        self.call("g5_gemm", 3, self.h, self.w.head, self.slices, None, rows, self.VOCAB, self.H, self.H, 0, 0, SMS, 0)
+        self.gemm(3, x, self.w.head, self.slices, rows, self.VOCAB, sum=sum)
         self.call("g5_head", self.slices, self.VOCAB // 128, rows, self.top, self.conf)
 
     # -------------------------------------------------------------------------------------------- passes
@@ -377,17 +415,14 @@ class Stack:
         ``early``: no row reads keys of more than one block that this pass writes (false only for a prefill)."""
         import torch
         nb, self.fused = steps + commits, steps > 0 and commits > 0
-        torch.index_select(self.w.embed, 0, self.ids[:nb * BLOCK], out=self.x[:nb * BLOCK])
+        self.call("g5_embed", self.ids, self.w.embed, self.x, self.sq, nb * BLOCK, self.H)
         if mixed and not mode:
             self.build_table(self.table_all, nb, False)
             self.build_table(self.table_last, nb, True)
-        normed = False
         for l in range(self.L):
-            y, last = self.w.layers[l], l == self.L - 1
+            last = l == self.L - 1
             if mixed and mode and not select and attention is None:
                 self.build_table(self.table_of[l], nb, last, l)
-            if not normed:
-                self.norm(y.n1, nb * BLOCK)
             if last and not steps:                            # nothing reads the clean rows any more
                 self.project(l, nb, only=2)
                 return
@@ -402,11 +437,8 @@ class Stack:
                 self.attend(l, nb, self.table_of[l] if mode else self.table_last if last else self.table_all, mode, early=early and not select)
             if last:
                 nb = steps
-            self.gemm(1, self.o, y.o, self.x, nb * BLOCK, self.H, res=self.x)
-            self.norm(y.n2, nb * BLOCK)
-            normed = self.mlp(l, nb)
-        if not normed:
-            self.norm(self.w.norm, nb * BLOCK)
+            self.output(l, nb)
+            self.mlp(l, nb)
         self.head(nb * BLOCK)
 
     def prefill(self, slot, tokens):

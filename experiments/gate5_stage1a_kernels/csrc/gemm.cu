@@ -10,8 +10,11 @@
 // Every output element is one fixed sum over K in steps of 16, whatever the cut is, so a row's result does not depend on
 // the batch it runs in.
 //
+// RMS norm of X without a launch of its own: the norm's weights are multiplied into W beforehand, and the epilogue multiplies
+// a row by rsqrt(mean(x^2) + eps), taken from the sums of squares that the kernel that wrote X has left (``sum``).
+//
 // Epilogues (no extra launch):  0 store Y;  1 Y = R + Y (residual);  2 SwiGLU: Y = silu(X G^T) * (X U^T) with W = [G; U];
-//     3 LM head: per 128-token slice and row only the three largest logits and the sum of exponentials are written;
+//     3 LM head: per slice of the vocabulary and row only the three largest logits and the sum of exponentials are written;
 //     4, 5 queries, keys and values: RMS norm, rotary embedding (all / the first 64 dimensions), then the queries of the pass
 //     and the K, V and FP8 rows of the cache.
 #include "g5.cuh"
@@ -21,6 +24,8 @@ struct alignas(64) GemmArgs {
     CUtensorMap w, x;
     BF* y;
     BF const* res;
+    float const* sum;               // [m][k64] sums of squares of 64 channels of X, or null: X is used as it is
+    float* sq;                      // mode 1: sums of squares of 64 output channels [m][n / 64], or null
     i64 ldy, ldr;
     int m, n, k64;                  // rows, output channels, K / 64
     int stack, units;               // row tiles, work units (row tiles x channel tiles) of the clusters
@@ -35,11 +40,48 @@ struct alignas(64) GemmArgs {
     int nh, nkv, head;              // ``head``: first head of W (0, or nh when only keys and values are computed)
 };
 
-struct Slice { float v[3]; float z; int id[3]; int spare; };                       // z = sum exp(logit - v[0])
-G5D void top_push(Slice& t, float x, int i) {                                      // ties: the lower token comes first
-    if (x > t.v[0]) { t.v[2] = t.v[1]; t.id[2] = t.id[1]; t.v[1] = t.v[0]; t.id[1] = t.id[0]; t.v[0] = x; t.id[0] = i; }
-    else if (x > t.v[1]) { t.v[2] = t.v[1]; t.id[2] = t.id[1]; t.v[1] = x; t.id[1] = i; }
-    else if (x > t.v[2]) { t.v[2] = x; t.id[2] = i; }
+// Norm factors of ROWS rows from row ``r`` on (1 without a norm), by a warpgroup. All loads are in flight together.
+template <int ROWS> G5D void norm_factors(GemmArgs const& a, int r, float* fac) {
+    const int tt = threadIdx.x & 127, row = tt >> 4, c = 4 * (tt & 15);
+    float4 p[ROWS / 8];
+#pragma unroll
+    for (int j = 0; j < ROWS / 8; ++j)
+        p[j] = a.sum && c < a.k64 ? *reinterpret_cast<float4 const*>(a.sum + i64(min(r + row + 8 * j, a.m - 1)) * a.k64 + c) : make_float4(0.f, 0.f, 0.f, 0.f);
+#pragma unroll
+    for (int j = 0; j < ROWS / 8; ++j) {
+        const float f = rsqrtf(shfl_sum<4>((p[j].x + p[j].y) + (p[j].z + p[j].w)) / float(64 * a.k64) + 1e-6f);
+        if (!(tt & 15)) fac[row + 8 * j] = a.sum ? f : 1.f;
+    }
+}
+
+// ------------------------------------------------------------------------------------------------ LM head epilogue
+// A BF16 logit and its place in the slice as one integer that sorts by larger logit, then lower place.
+constexpr u32 NO_LOGIT = 0x007f0000u;                                              // -infinity at the last place
+G5D u32 logit_key(u32 bits, int place) {
+    if (bits == 0x8000u) bits = 0;                                                 // -0 = 0
+    return (bits & 0x8000u ? ~bits << 16 : (bits | 0x8000u) << 16) | u32(0xffff - place);
+}
+G5D float key_logit(u32 key) { return __uint_as_float(key & 0x80000000u ? key & 0x7fff0000u : ~key & 0xffff0000u); }
+G5D void push(u32 (&k)[3], u32 x) {                                                // the three largest keys
+    const u32 a = max(k[0], x), y = min(k[0], x), b = max(k[1], y), z = min(k[1], y);
+    k[0] = a; k[1] = b; k[2] = max(k[2], z);
+}
+// Joins the keys and sums (relative to ``k[0]``) of 2, 4 ... ``lanes`` neighbouring lanes.
+G5D void join(u32 (&k)[3], float& z, int lanes) {
+    const float mine = key_logit(k[0]);
+    for (int d = 1; d < lanes; d <<= 1) {
+        const u32 x = shx(k[0], d), y = shx(k[1], d), w = shx(k[2], d);
+        push(k, x); push(k, y); push(k, w);
+    }
+    z = mine > -INFINITY ? z * expf(mine - key_logit(k[0])) : 0.f;
+    for (int d = 1; d < lanes; d <<= 1) z += __shfl_xor_sync(0xffffffff, z, d);
+}
+G5D Slice slice_of(u32 const (&k)[3], float z, int c) {                            // ``c``: first token of the slice
+    Slice y;
+    y.z = z; y.spare = 0;
+#pragma unroll
+    for (int i = 0; i < 3; ++i) { y.v[i] = key_logit(k[i]); y.id[i] = k[i] <= (NO_LOGIT | 0xffff) ? INT32_MAX : c + int(0xffff - (k[i] & 0xffff)); }
+    return y;
 }
 
 // ------------------------------------------------------------------------------------------------ q / k / v epilogue
@@ -47,7 +89,6 @@ G5D u32 rot2(u32 y, u32 z, u32 c, u32 s, bool first) {                          
     const float a = first ? -lo(z) : lo(z), b = first ? -hi(z) : hi(z);
     return pack2(bf(lo(y) * lo(c)) + bf(a * lo(s)), bf(hi(y) * hi(c)) + bf(b * hi(s)));
 }
-G5D u32 shx(u32 x, int m) { return __shfl_xor_sync(0xffffffff, x, m); }
 
 // ``rows`` rows (from row ``r`` of the pass) of head ``h``; ``z`` holds their 128 channels. A warp takes two rows at a time.
 template <int PAIRS> G5D void qkv_rows(GemmArgs const& a, int h, int r, int rows, u16 const* z, int t) {
@@ -105,11 +146,15 @@ template <int PAIRS> G5D void qkv_rows(GemmArgs const& a, int h, int r, int rows
 }
 
 // ------------------------------------------------------------------------------------------------ the product
+G5D u32 swiglu(float g0, float g1, float u0, float u1) {                           // BF16 after every operation, as the model code
+    g0 = bf(g0); g1 = bf(g1);
+    return pack2(bf(fdividef(g0, 1.f + expf(-g0))) * bf(u0), bf(fdividef(g1, 1.f + expf(-g1))) * bf(u1));
+}
 template <int RW_, int NWG_, int CH_, int CL_> struct Cut {
     static constexpr int RW = RW_, NWG = NWG_, CH = CH_, CL = CL_;
     static constexpr int W = 64 * 128, X = RW * 128, STAGE = CH * W + NWG * X, OUT = NWG * X;
-    static constexpr int FIT = (SMEM_MAX - OUT - 512) / STAGE, ST = FIT < 16 ? FIT : 16;
-    static constexpr int BAR = ST * STAGE + OUT, BYTES = BAR + 2 * ST * 8;
+    static constexpr int FIT = (SMEM_MAX - OUT - 2048) / STAGE, ST = FIT < 16 ? FIT : 16;
+    static constexpr int BAR = ST * STAGE + OUT, FAC = BAR + 2 * ST * 8, BYTES = FAC + NWG * RW * 4;       // FAC: norm factor of every row
     static constexpr int PART = CH * 64 / CL;                                      // weight lines a block loads per stage ...
     static constexpr int LINES = PART < 64 ? PART : 64, NW = PART / LINES;         // ... in NW loads of LINES lines
     static_assert(LINES >= 32);
@@ -172,6 +217,9 @@ __global__ void __launch_bounds__((G::NWG + 1) * 128, 1) gemm_kernel(const __gri
     if (NWG == 2) regs_inc<240>();
     const int tt = t & 127, lane = tt & 31, w = tt >> 5, t0 = lane & 3, t1 = lane >> 2;
     u16* z = reinterpret_cast<u16*>(buf + ST * G::STAGE + wg * G::X);              // [RW * 64] output staging
+    float* fac = reinterpret_cast<float*>(buf + G::FAC) + wg * RW;                 // [RW] norm factors
+    int known = -1;                                                                // their first row
+    if (a.sum) dep_wait();
     auto release = [&](int x) {
         if (lane) return;
         mbar_arrive(empty + x);
@@ -180,6 +228,11 @@ __global__ void __launch_bounds__((G::NWG + 1) * 128, 1) gemm_kernel(const __gri
     };
     for (int u = first; u < a.units; u += clusters) {
         const int c = chan0(u), r = row0(u) + wg * RW;
+        if (known < 0 || (a.sum && known != r)) {
+            norm_factors<RW>(a, r, fac);
+            bar(1 + wg, 128);
+            known = r;
+        }
         float A[RW / 2], B[CH == 2 ? RW / 2 : 1];
         auto step = [&](bool fresh) {                                               // one 64-wide slice of K
             mbar_wait(full + s, ph);
@@ -212,12 +265,12 @@ __global__ void __launch_bounds__((G::NWG + 1) * 128, 1) gemm_kernel(const __gri
         u32 P[MODE == 2 ? 1 : CH][RW / 4];                                         // rounded right away: 2 rows per word
 #pragma unroll
         for (int i = 0; i < RW / 4; ++i) {
+            const float2 f = reinterpret_cast<float2*>(fac)[4 * (i >> 1) + t0];
             if constexpr (MODE == 2) {
-                const float g0 = bf(A[2 * i]), g1 = bf(A[2 * i + 1]);
-                P[0][i] = pack2(bf(g0 / (1.f + expf(-g0))) * bf(B[2 * i]), bf(g1 / (1.f + expf(-g1))) * bf(B[2 * i + 1]));
+                P[0][i] = swiglu(A[2 * i] * f.x, A[2 * i + 1] * f.y, B[2 * i] * f.x, B[2 * i + 1] * f.y);
             } else {
-                P[0][i] = pack2(A[2 * i], A[2 * i + 1]);
-                if constexpr (CH == 2) P[1][i] = pack2(B[2 * i], B[2 * i + 1]);
+                P[0][i] = pack2(A[2 * i] * f.x, A[2 * i + 1] * f.y);
+                if constexpr (CH == 2) P[1][i] = pack2(B[2 * i] * f.x, B[2 * i + 1] * f.y);
             }
         }
         if constexpr (MODE >= 4) {                                                 // half of the rows at a time, all 128 channels
@@ -238,12 +291,8 @@ __global__ void __launch_bounds__((G::NWG + 1) * 128, 1) gemm_kernel(const __gri
             }
             continue;
         }
-        Slice top;
-        if (MODE == 3) {
-            top.v[0] = top.v[1] = top.v[2] = -INFINITY;
-            top.id[0] = top.id[1] = top.id[2] = INT32_MAX;
-            top.z = 0.f; top.spare = 0;
-        }
+        u32 best[3] = {NO_LOGIT, NO_LOGIT, NO_LOGIT};                              // mode 3
+        float z0 = 0.f;
 #pragma unroll
         for (int set = 0; set < (MODE == 2 ? 1 : CH); ++set) {
 #pragma unroll
@@ -253,18 +302,25 @@ __global__ void __launch_bounds__((G::NWG + 1) * 128, 1) gemm_kernel(const __gri
                 z[row * 64 + 64 + ch] = u16(P[set][i] >> 16);
             }
             bar(1 + wg, 128);
-            if (MODE == 3) {                                                       // thread = row
-                if (tt < RW) {
-                    const float old = top.v[0];
-                    float m = old, e = 0.f;
-                    for (int i = 0; i < 64; ++i) {
-                        const float x = lo(z[tt * 64 + i]);
-                        top_push(top, x, c + set * 64 + i);
-                        m = fmaxf(m, x);
-                    }
-                    for (int i = 0; i < 64; ++i) e += expf(lo(z[tt * 64 + i]) - m);
-                    top.z = set ? top.z * expf(old - m) + e : e;
-                    if (set && r + tt < a.m && c < a.n) reinterpret_cast<Slice*>(a.y)[i64(c >> 7) * a.m + r + tt] = top;
+            if (MODE == 3) {                                                       // ``PER`` neighbouring threads share a row
+                constexpr int PER = 128 / RW, COLS = 64 / PER;
+                const int row = tt / PER, col = tt % PER * COLS;
+                const float old = key_logit(best[0]);
+                float v[COLS];
+#pragma unroll
+                for (int i = 0; i < COLS; ++i) {
+                    const u32 x = z[row * 64 + col + i];
+                    push(best, logit_key(x, set * 64 + col + i));
+                    v[i] = lo(x);
+                }
+                const float m = key_logit(best[0]);
+                float e = 0.f;
+#pragma unroll
+                for (int i = 0; i < COLS; ++i) e += ex2((v[i] - m) * LOG2E);
+                z0 = set ? z0 * expf(old - m) + e : e;
+                if (set) {
+                    join(best, z0, PER);
+                    if (tt % PER == 0 && r + row < a.m && c < a.n) reinterpret_cast<Slice*>(a.y)[i64(c >> 7) * a.m + r + row] = slice_of(best, z0, c);
                 }
                 bar(1 + wg, 128);
                 continue;
@@ -279,6 +335,10 @@ __global__ void __launch_bounds__((G::NWG + 1) * 128, 1) gemm_kernel(const __gri
                     o.y = pack2(lo(o.y) + lo(x.y), hi(o.y) + hi(x.y));
                     o.z = pack2(lo(o.z) + lo(x.z), hi(o.z) + hi(x.z));
                     o.w = pack2(lo(o.w) + lo(x.w), hi(o.w) + hi(x.w));
+                    if (a.sq) {                                                    // for the norm of the next sublayer
+                        const float f = shfl_sum<3>(sq8(o));
+                        if (!(i & 7)) a.sq[i64(row) * (a.n >> 6) + (col >> 6)] = f;
+                    }
                 }
                 *reinterpret_cast<uint4*>(a.y + i64(row) * a.ldy + col) = o;
             }
@@ -334,26 +394,30 @@ int product(GemmArgs& a, int cut, int mode, void const* w, void const* x, int k,
 }
 }  // namespace g5
 
-// ``n`` = output channels (SwiGLU: FFN width, with W holding the gate rows then the up rows). ``cut`` 0 = by row count.
+// ``n`` = output channels (SwiGLU: FFN width, with W holding the gate rows then the up rows). ``sum``: ``x`` is not normalized yet
+// and W contains the norm's weights. ``cut`` 0 = by row count.
 using g5::i64;
-extern "C" int g5_gemm(int mode, void const* x, void const* w, void* y, void const* res, int m, int n, int k, i64 ldx, i64 ldy,
-                       i64 ldr, int blocks, int cut, void* stream) {
+extern "C" int g5_gemm(int mode, void const* x, void const* sum, void const* w, void* y, void const* res, void* sq, int m, int n, int k, i64 ldx,
+                       i64 ldy, i64 ldr, int blocks, int cut, void* stream) {
     using namespace g5;
     if (k % 64 || n % 128 || mode < 0 || mode > 3 || (mode == 1 && !res)) return -1;
     GemmArgs a{};
     a.y = static_cast<BF*>(y);
     a.res = static_cast<BF const*>(res);
+    a.sum = static_cast<float const*>(sum);
+    a.sq = static_cast<float*>(sq);
     a.ldy = ldy; a.ldr = ldr; a.m = m; a.n = n; a.k64 = k / 64;
     a.off_b = mode == 2 ? n : 64;
     return product(a, cut, mode, w, x, k, mode == 2 ? 2 * n : n, ldx, blocks, stream);
 }
 // Queries, keys and values of ``rows`` row blocks. ``w``: [nh + 2 nkv heads][128][k]; ``only`` = 2: keys and values.
-extern "C" int g5_qkv(void const* x, void const* w, void const* wq, void const* wk, void const* cs, void* q, void* k, void* v, void* k8,
+extern "C" int g5_qkv(void const* x, void const* sum, void const* w, void const* wq, void const* wk, void const* cs, void* q, void* k, void* v, void* k8,
                       void const* chan, void const* rb, int rows, int width, i64 cap, i64 cap8, int nh, int nkv, int pairs, int only,
                       int blocks, int cut, void* stream) {
     using namespace g5;
     if (width % 64 || (pairs != 64 && pairs != 32)) return -1;
     GemmArgs a{};
+    a.sum = static_cast<float const*>(sum);
     a.head = only == 2 ? nh : 0;
     a.m = rows * 32; a.n = (nh + 2 * nkv - a.head) * 128; a.k64 = width / 64; a.off_b = 64;
     a.wq = static_cast<BF const*>(wq); a.wk = static_cast<BF const*>(wk); a.cs = static_cast<BF const*>(cs);

@@ -3,7 +3,7 @@
 //
 //   1. scan   log-sum-exp of every KV64 tile and row, from the FP8 copy of the keys (the last tiles exactly from the BF16
 //             keys). Bound by reading the FP8 keys from HBM.
-//   2. rank   per head: normalise, move token 0 into the always-kept mass, sort the tiles, priorities.
+//   2. rank   per head: normalise, move token 0 into the always-kept mass, sort the tiles, priorities and their histogram.
 //   3. pack   per request: take the best ``pick`` priorities over all heads (at most ``cap`` per head), then write the
 //             union lists of each KV head and the work table of the attention kernel.
 //
@@ -25,20 +25,36 @@ struct SelectArgs {
     RowBlock const* rb;
     float* lm;                      // [head][tcap][32] log-sum-exp
     int* error;                     // set when a wait was given up
-    int *scanned, *ranked;          // [qgroup] tiles scanned (low 16 bits) and heads ranked (high); [row block] heads ranked;
-                                    // all 0 between launches
+    // Passed on between the steps, all 0 between launches:
+    int *scanned, *ranked;          // [qgroup] tiles scanned (low 16 bits) and heads ranked (high); [row block] heads ranked
+    u32* peak;                      // [head][32] largest log mass of each row, as an ordered integer
+    int* hist;                      // [row block][BINS] number of priorities per bin
     float* score;                   // [head][stride] priorities, non-increasing up to rounding, one per rank
     int* tile;                      // [head][stride]
     u32* lists;                     // [qgroup][tcap]  (tile << 4) | head mask, ascending tiles
     int* count;                     // [qgroup][2]: entries of the list, kept (head, optional tile) pairs
     Table table;
     i64 ldkv;
-    int steps, rows, tcap, stride;                                                 // ``steps``: bits 1 scan, 2 rank, 4 pack
+    int rows, tcap, stride;
     float scale, scale2;            // softmax scale; times log2(e)
+    bool scan_only;                 // to time the scan alone: nothing is passed on
+    G5D void peaks(int qg, int r0, float const (&v)[2]) const;
+    G5D void done(int qg, int tiles) const { if (!scan_only) atomicAdd(scanned + qg, tiles); }
 };
 constexpr int EXACT = 4, TEAMS = 3;                                                // blocks that do the always-kept tiles; pairs of warpgroups
 constexpr int S_ST = 24, S_Q8 = S_ST * 8192, S_ROOM = 225 << 10, S_ROW = S_ROOM, S_BAR = S_ROW + 512, S_PLAN = S_BAR + 2 * S_ST * 8,
               S_BYTES = SMEM_MAX;
+
+constexpr int BINS = 2048, BIN_SHIFT = 17, BIN_BASE = (0x40000000 >> BIN_SHIFT) - BINS;         // 64 bins per power of two, 2^-31 to 2
+G5D int bin_of(int bits) { return min(max((bits >> BIN_SHIFT) - BIN_BASE, 0), BINS - 1); }      // of a priority (a float >= 0)
+G5D u32 rising(float x) { const int i = __float_as_int(x); return u32(i ^ ((i >> 31) & 0x7fffffff)) ^ 0x80000000u; }    // ordered integer
+G5D float unrising(u32 y) { const int i = int(y ^ 0x80000000u); return __int_as_float(i ^ ((i >> 31) & 0x7fffffff)); }
+
+G5D void SelectArgs::peaks(int qg, int r0, float const (&v)[2]) const {            // rows r0 and r0 + 8 of a KV head's 128
+    if (scan_only) return;
+    atomicMax(peak + i64(qg) * 128 + r0, rising(v[0]));
+    atomicMax(peak + i64(qg) * 128 + r0 + 8, rising(v[1]));
+}
 
 // The selecting requests of a pass, in order, and the optional tiles of one of their KV heads before each of them.
 struct Plan { int n, row[32], before[33]; };
@@ -128,6 +144,7 @@ template <int PAIRS> G5D void scan(SelectArgs const& a, char* buf, Plan const& p
         bar(1, C);
         const float rsc[2] = {row_s[r0], row_s[r0 + 8]};
         float* out = a.lm + ((i64(qg) * 4 + (r0 >> 5)) * a.tcap + p.first - seq) * 32 + (r0 & 31);
+        float top[2] = {-INFINITY, -INFINITY};
         for (int i = seq + (pair + PAIRS - seq % PAIRS) % PAIRS; i < seq + p.n; i += PAIRS) {
             const int s = i % S_ST;
             mbar_wait(full + s, (i / S_ST) & 1);
@@ -143,10 +160,13 @@ template <int PAIRS> G5D void scan(SelectArgs const& a, char* buf, Plan const& p
             if (lane == 0) mbar_arrive(empty + s);
             tile_lse<false>(S, rsc, v);
             if (t0 == 0) { out[i64(i) * 32] = v[0]; out[i64(i) * 32 + 8] = v[1]; }
+            top[0] = fmaxf(top[0], v[0]);
+            top[1] = fmaxf(top[1], v[1]);
         }
+        if (t0 == 0) a.peaks(qg, r0, top);
         __threadfence();
         bar(1, C);
-        if (t == 0) atomicAdd(a.scanned + qg, p.n);
+        if (t == 0) a.done(qg, p.n);
         seq += p.n;
         pos += p.n;
     }
@@ -199,43 +219,90 @@ template <int PAIRS> G5D void scan_exact(SelectArgs const& a, char* buf, Plan co
                     if (8 * (c >> 2) + 2 * t0 + (c & 1) >= nk) S[c] = -INFINITY;
             tile_lse<true>(S, rsc, v);
             float* out = a.lm + ((i64(qg) * 4 + (r0 >> 5)) * a.tcap + rb.m0 + i) * 32 + (r0 & 31);
-            if (t0 == 0) { out[0] = v[0]; out[8] = v[1]; }
+            if (t0 == 0) { out[0] = v[0]; out[8] = v[1]; a.peaks(qg, r0, v); }
         }
         __threadfence();
         bar(5 + pair, 256);                                                        // ids of their own: the pairs finish at different times
         if (lane == 0) mbar_arrive(empty + pair);
-        if ((t & 255) == 0) atomicAdd(a.scanned + qg, tiles);
+        if ((t & 255) == 0) a.done(qg, tiles);
     }
 }
 
 // ------------------------------------------------------------------------------------------------ 2. rank
-// A team of 256 threads per head; a block has a second team when there are more heads than blocks.
-G5D void rank_heads(SelectArgs const& a, char* buf, Plan const& plan, int t) {
-    const int nkv = a.table.nkv, nh = 4 * nkv, heads = plan.n * nh, grid = gridDim.x, teams = heads > grid ? 2 : 1, me = t >> 8;
-    if (me >= teams) return;
-    const Team team{2 + me, 256};
-    const int room = S_ROOM / teams;
-    buf += me * room;
-    t &= 255;
+// ``p[i]``: a value of item ``i`` in this lane's row. Returns the maximum over the 32 rows of item ``lane / (32 / N)``. Every step
+// halves the items of a lane, so 32 items cost 31 shuffles instead of 160.
+template <int N, int BIT = 16> G5D float top_of_rows(float (&p)[N]) {
+    float q[N > 1 ? N / 2 : 1];
+    if constexpr (N > 1) {
+        const bool up = threadIdx.x & BIT;
+#pragma unroll
+        for (int i = 0; i < N / 2; ++i)
+            q[i] = fmaxf(up ? p[i + N / 2] : p[i], __shfl_xor_sync(0xffffffff, up ? p[i] : p[i + N / 2], BIT));
+        return top_of_rows<N / 2, BIT / 2>(q);
+    } else if constexpr (BIT > 0) {
+        q[0] = fmaxf(p[0], __shfl_xor_sync(0xffffffff, p[0], BIT));
+        return top_of_rows<1, BIT / 2>(q);
+    } else {
+        return p[0];
+    }
+}
+// Merges groups of four neighbouring lists, each sorted from the largest to the smallest key; equal keys of an earlier list
+// come first. ``size``: length of a list (a power of two; the last one may be shorter), ``n``: length of all lists together.
+G5D void merge4(int const* key, u16 const* who, int* key_out, u16* who_out, int size, int n, int t, int threads) {
+    const int log = __ffs(size) - 1;
+    for (int e = t; e < n; e += threads) {
+        const int x = key[e], l = e >> log, l0 = l & ~3;
+        int at[3], len[3], bound[3], k[3] = {0, 0, 0};
+#pragma unroll
+        for (int f = 0; f < 3; ++f) {                                              // the other three lists
+            const int o = l0 + f + (l0 + f >= l);
+            at[f] = o << log;
+            len[f] = min(max(n - at[f], 0), size);
+            bound[f] = x - (o < l);
+        }
+        for (int step = size >> 1; step; step >>= 1)                               // how many of their keys come first
+#pragma unroll
+            for (int f = 0; f < 3; ++f)
+                if (k[f] + step <= len[f] && key[at[f] + k[f] + step - 1] > bound[f]) k[f] += step;
+#pragma unroll
+        for (int f = 0; f < 3; ++f)
+            if (k[f] < len[f] && key[at[f] + k[f]] > bound[f]) ++k[f];
+        const int out = (l0 << log) + (e & (size - 1)) + k[0] + k[1] + k[2];
+        key_out[out] = x;
+        who_out[out] = who[e];
+    }
+}
+
+// Ranks the optional tiles of every head. A block has one team of 16 warps, or two of eight if there are more heads than blocks
+// (not for very long contexts, whose tables need the whole shared memory).
+// Lane = row of the head throughout.
+enum { TOTAL = 0, MAND = 1, PB = 2, DOT = 3, KEPT = 4, R_ROWS = 8 };
+constexpr int TWO_TEAMS = 1024;                                                    // most tiles for two teams in a block
+template <int NW> G5D void rank_heads(SelectArgs const& a, char* buf, Plan const& plan, int t) {
+    constexpr int THREADS = 32 * NW, TEAMS_ = 16 / NW, R = 32 / NW, STEP = 1024 / R;       // ``R``: residues (tile mod 32) per warp
+    const int nkv = a.table.nkv, nh = 4 * nkv, heads = plan.n * nh, grid = gridDim.x, me = t / THREADS;
+    // shared memory of a team: values per row, sums per residue, two sets of sorted keys and their tiles, sums per group of ranks,
+    // and a copy of the log masses if they fit
+    constexpr int MOST = TEAMS_ == 1 ? 2048 : TWO_TEAMS, ROOM = S_ROOM / TEAMS_, PART = R_ROWS * 128, KEY = PART + 32 * 128, ORDER = KEY + 2 * MOST * 4,
+                  SUMS = ORDER + 2 * MOST * 2, COPY = SUMS + MOST / 8 * 128;
+    const Team team{2 + me, THREADS};
+    buf += me * ROOM;
+    t %= THREADS;
     const int lane = t & 31, wp = t >> 5;
-    for (int j = blockIdx.x + me * grid; j < heads; j += teams * grid) {
+    using Rows = float (*)[32];
+    Rows row = reinterpret_cast<Rows>(buf);
+    auto keys = [&](int i) { return reinterpret_cast<int*>(buf + KEY + i * MOST * 4); };
+    auto order = [&](int i) { return reinterpret_cast<u16*>(buf + ORDER + i * MOST * 2); };
+    for (int j = blockIdx.x + me * grid; j < heads; j += TEAMS_ * grid) {
         const int b = plan.row[j / nh], h = j % nh, qg = b * nkv + (h >> 2), g = h & 3, u = b * nh + h;
         const RowBlock rb = a.rb[b];
-        const int tiles = (rb.len + 63) >> 6, m0 = rb.m0, cap = min(rb.cap, m0), groups = (cap + 7) >> 3;
+        const int tiles = (rb.len + 63) >> 6, m0 = rb.m0, cap = min(rb.cap, m0), groups = (cap + 7) >> 3, lists = (m0 + 31) >> 5, slots = lists * 32;
         const bool bos = rb.flags & RB_BOS;
-        int n = 2;                                                                 // even, so that the arrays below stay aligned
-        while (n < m0) n <<= 1;
-        // shared memory of the team; the log masses get a copy there if they fit
-        float *rows = reinterpret_cast<float*>(buf), *part = rows + 128 + 2 * n, *sums = part + 8 * m0;
-        i64* key = reinterpret_cast<i64*>(rows + 128);
-        float4 *copy = reinterpret_cast<float4*>(sums + 32 * groups);
-        float4 const* far = reinterpret_cast<float4 const*>(a.lm + i64(u) * a.tcap * 32);
-        const bool near = (reinterpret_cast<char*>(copy) - buf) + tiles * 128 <= room;
-        auto four = [&](int k) { return near ? copy[k * 8 + wp] : far[k * 8 + wp]; };                 // tile k, the 4 rows of this warp
-        auto one = [&](int k) { return near ? reinterpret_cast<float const*>(copy)[k * 32 + lane] : reinterpret_cast<float const*>(far)[k * 32 + lane]; };
-        // token 0's exact score, while the scan may still run
-        float dot[4] = {};
-        if (bos) {
+        const bool near = COPY + (tiles + STEP - 1) / STEP * STEP * 128 <= ROOM;
+        float const* const far = a.lm + i64(u) * a.tcap * 32;                      // [tile][row]
+        auto mass = [&](int k) { return near ? reinterpret_cast<Rows>(buf + COPY)[k][lane] : far[k * 32 + lane]; };
+        // token 0's exact score, while the scan may still run; here a warp takes four rows
+        if (bos && wp < 8) {
             BF const *k0 = a.kp + (i64(rb.slot) * nkv + (h >> 2)) * a.ldkv, *q = a.qp + (i64(qg) * 128 + g * 32 + wp * 4) * 128;
 #pragma unroll
             for (int r = 0; r < 4; ++r) {
@@ -246,111 +313,86 @@ G5D void rank_heads(SelectArgs const& a, char* buf, Plan const& plan, int t) {
 #pragma unroll
                     for (int bit = 16; bit; bit >>= 1) d[c] += __shfl_xor_sync(0xffffffff, d[c], bit);
                 }
-                dot[r] = (d[0] + d[2]) + (d[1] + d[3]);
+                if (lane == 0) row[DOT][wp * 4 + r] = (d[0] + d[2]) + (d[1] + d[3]);
             }
         }
         if (t == 0) wait_for(a.scanned + qg, 0xffff, tiles, a.error);
         team.sync();
         __threadfence();
-        // warp = 4 rows, lane = tile mod 32
-        float shift[4] = {-INFINITY, -INFINITY, -INFINITY, -INFINITY}, all[4] = {}, kept[4] = {}, total[4], mand[4], pb[4] = {};
-        for (int k0 = lane; k0 < tiles; k0 += 256) {
-            float4 x[8];
+        u32* peak = a.peak + i64(u) * 32 + lane;
+        float shift = unrising(*peak);
+        if (shift == -INFINITY) shift = 0.f;
+        if (wp < 2) row[KEPT + wp][lane] = m0 + wp < tiles ? expn(far[(m0 + wp) * 32 + lane] - shift) : 0.f;           // always-kept tiles
+        // sum of the exponentials: a warp adds up the tiles of ``R`` residues in ascending order
+        float s[R] = {};
+        for (int k0 = wp * R; k0 < tiles; k0 += STEP) {
+            float v[32];
 #pragma unroll
-            for (int i = 0; i < 8; ++i) {
-                const int k = k0 + 32 * i;
-                x[i] = k < tiles ? far[k * 8 + wp] : make_float4(-INFINITY, -INFINITY, -INFINITY, -INFINITY);
+            for (int i = 0; i < 32; ++i) {
+                const int k = k0 + i / R * 32 + i % R;
+                v[i] = k < tiles ? far[k * 32 + lane] : -INFINITY;
             }
+            if (near)
 #pragma unroll
-            for (int i = 0; i < 8; ++i) {
-                shift[0] = fmaxf(shift[0], x[i].x); shift[1] = fmaxf(shift[1], x[i].y);
-                shift[2] = fmaxf(shift[2], x[i].z); shift[3] = fmaxf(shift[3], x[i].w);
-                const int k = k0 + 32 * i;
-                if (near && k < tiles) copy[k * 8 + wp] = x[i];
-            }
+                for (int i = 0; i < 32; ++i) reinterpret_cast<Rows>(buf + COPY)[k0 + i / R * 32 + i % R][lane] = v[i];
+#pragma unroll
+            for (int i = 0; i < 32; ++i) s[i % R] += expn(v[i] - shift);
         }
 #pragma unroll
-        for (int r = 0; r < 4; ++r) {
-            shift[r] = shfl_max<5>(shift[r]);
-            if (shift[r] == -INFINITY) shift[r] = 0.f;
-        }
+        for (int i = 0; i < R; ++i) reinterpret_cast<Rows>(buf + PART)[wp * R + i][lane] = s[i];
         team.sync();
-        for (int k0 = lane; k0 < tiles; k0 += 128) {
-            float4 x[4];
+        if (wp == 0) {
+            float y[4];
 #pragma unroll
-            for (int i = 0; i < 4; ++i)
-                if (k0 + 32 * i < tiles) x[i] = four(k0 + 32 * i);
-#pragma unroll
-            for (int i = 0; i < 4; ++i) {
-                const int k = k0 + 32 * i;
-                if (k >= tiles) break;
-                const float v[4] = {x[i].x, x[i].y, x[i].z, x[i].w};
-#pragma unroll
-                for (int r = 0; r < 4; ++r) {
-                    const float w = expn(v[r] - shift[r]);
-                    all[r] += w;
-                    if (k >= m0) kept[r] += w;
-                }
+            for (int i = 0; i < 4; ++i) {                                           // the frozen order of ``tree``: 4, 2, 1, 16, 8
+                auto e = [&](int c) { return reinterpret_cast<Rows>(buf + PART)[8 * i + c][lane]; };
+                y[i] = ((e(0) + e(4)) + (e(2) + e(6))) + ((e(1) + e(5)) + (e(3) + e(7)));
             }
-        }
-#pragma unroll
-        for (int r = 0; r < 4; ++r) {
-            const float s = tree(all[r]), m = tree(kept[r]);
-            total[r] = shift[r] + log_ref(s);
-            mand[r] = s > 0.f ? div_full(m, s) : 1.f;
+            const float sum = (y[0] + y[2]) + (y[1] + y[3]), m = row[KEPT][lane] + row[KEPT + 1][lane];
+            const float total = shift + log_ref(sum);
+            float mand = sum > 0.f ? div_full(m, sum) : 1.f, pb = 0.f;
             if (bos) {                                                             // token 0's exact probability
-                if (total[r] > -INFINITY) pb[r] = expn(fmaf(a.scale, dot[r], -total[r]));
-                mand[r] += pb[r];
+                if (total > -INFINITY) pb = expn(fmaf(a.scale, row[DOT][lane], -total));
+                mand += pb;
             }
-            if (lane == 0) { rows[wp * 4 + r] = total[r]; rows[32 + wp * 4 + r] = mand[r]; rows[64 + wp * 4 + r] = pb[r]; }
-        }
-        for (int k0 = lane; k0 < m0; k0 += 128) {
-            float4 x[4];
-#pragma unroll
-            for (int i = 0; i < 4; ++i)
-                if (k0 + 32 * i < m0) x[i] = four(k0 + 32 * i);
-#pragma unroll
-            for (int i = 0; i < 4; ++i) {
-                const int k = k0 + 32 * i;
-                if (k >= m0) break;
-                const float v[4] = {x[i].x, x[i].y, x[i].z, x[i].w};
-                float top = 0.f;
-#pragma unroll
-                for (int r = 0; r < 4; ++r) {
-                    const bool live = total[r] > -INFINITY;
-                    float p = expn(v[r] - (live ? total[r] : 0.f));
-                    if (k == 0 && bos) p = live ? fmaxf(p - pb[r], 0.f) : 0.f;
-                    top = fmaxf(top, p);
-                }
-                part[wp * m0 + k] = top;
-            }
+            row[TOTAL][lane] = total; row[MAND][lane] = mand; row[PB][lane] = pb;
+            *peak = 0;
         }
         team.sync();
-        for (int k = t; k < n; k += 256) {
-            i64 y = -1;
-            if (k < m0) {
-                float top = part[k];
-#pragma unroll
-                for (int w = 1; w < 8; ++w) top = fmaxf(top, part[w * m0 + k]);
-                y = (i64(__float_as_int(top)) << 32) | (tiles - 1 - k);
-            }
-            key[k] = y;
-        }
-        sort_desc(key, n, t, team);
-        // priorities of the first ``cap`` ranks: warp = group of 8 ranks (mod 8), lane = row
-        const float tot = rows[lane], md = rows[32 + lane], pbos = rows[64 + lane];
+        const float tot = row[TOTAL][lane], pbos = row[PB][lane];
         const bool live = tot > -INFINITY;
-        const float space = 1.f - md, den = ex2(0.5f * log2_ref(fmaxf(space, 1e-6f)));
-        auto ladder = [&](int c, float(&p)[8], float(&x)[8]) {                      // running sums within a group of 8 ranks
+        // rank key of a tile: its largest probability over the rows. Every warp sorts lists of 32 neighbouring tiles ...
+        for (int l = wp; l < lists; l += NW) {
+            float p[32];
+#pragma unroll
+            for (int i = 0; i < 32; ++i) p[i] = l * 32 + i < m0 ? mass(l * 32 + i) : -INFINITY;
+#pragma unroll
+            for (int i = 0; i < 32; ++i) p[i] = expn(p[i] - (live ? tot : 0.f));
+            if (l == 0 && bos) p[0] = live ? fmaxf(p[0] - pbos, 0.f) : 0.f;
+            const int x = __float_as_int(top_of_rows(p));
+            int rank = 0;
+#pragma unroll 4
+            for (int d = 1; d < 33; ++d) {                                         // equal keys: the lower tile first (d = 32: itself)
+                const int o = (lane + d) & 31, y = __shfl_sync(0xffffffff, x, o);
+                rank += y > x || (y == x && o < lane);
+            }
+            keys(0)[l * 32 + rank] = x;
+            order(0)[l * 32 + rank] = u16(l * 32 + lane);
+        }
+        team.sync();
+        int now = 0;                                                               // ... and the team merges them
+        for (int size = 32; size < slots; size *= 4, now ^= 1) {
+            merge4(keys(now), order(now), keys(now ^ 1), order(now ^ 1), size, slots, t, THREADS);
+            team.sync();
+        }
+        // priorities of the first ``cap`` ranks: a warp takes groups of 8 ranks
+        const float space = 1.f - row[MAND][lane], den = ex2(0.5f * log2_ref(fmaxf(space, 1e-6f)));
+        auto ladder = [&](int c, float(&p)[8], float(&x)[8]) {                      // running sums within a group
 #pragma unroll
             for (int i = 0; i < 8; ++i) {
-                const int r = c * 8 + i;
-                p[i] = 0.f;
-                if (r < cap) {
-                    const int k = tiles - 1 - int(key[r] & 0xffffffff);
-                    if (live) p[i] = expn(one(k) - tot);
-                    if (k == 0 && bos) p[i] = fmaxf(p[i] - pbos, 0.f);
-                }
+                const int k = c * 8 + i < cap ? order(now)[c * 8 + i] : -1;
+                p[i] = k >= 0 && live ? expn(mass(k) - tot) : 0.f;
+                if (k == 0 && bos) p[i] = fmaxf(p[i] - pbos, 0.f);
             }
             float y[8], w[8];
 #pragma unroll
@@ -360,35 +402,38 @@ G5D void rank_heads(SelectArgs const& a, char* buf, Plan const& plan, int t) {
 #pragma unroll
             for (int i = 0; i < 8; ++i) x[i] = i > 3 ? w[i] + w[i - 4] : w[i];
         };
-        for (int c = wp; c < groups; c += 8) {
+        for (int c = wp; c < groups; c += NW) {
             float p[8], x[8];
             ladder(c, p, x);
-            sums[c * 32 + lane] = x[7];
+            reinterpret_cast<Rows>(buf + SUMS)[c][lane] = x[7];
         }
         team.sync();
         if (wp == 0) {                                                             // sums of all earlier groups, in order
-            float run = sums[lane];
-            for (int c = 1; c < groups; ++c) {
-                const float x = sums[c * 32 + lane];
-                sums[c * 32 + lane] = run;
-                run += x;
+            float run = 0.f;
+            for (int c0 = 0; c0 < groups; c0 += 8) {
+                float y[8];
+#pragma unroll
+                for (int i = 0; i < 8; ++i) y[i] = c0 + i < groups ? reinterpret_cast<Rows>(buf + SUMS)[c0 + i][lane] : 0.f;
+#pragma unroll
+                for (int i = 0; i < 8; ++i) {
+                    if (c0 + i < groups) reinterpret_cast<Rows>(buf + SUMS)[c0 + i][lane] = run;
+                    run += y[i];
+                }
             }
         }
         team.sync();
-        for (int c = wp; c < groups; c += 8) {
+        for (int c = wp; c < groups; c += NW) {
             float p[8], x[8];
             ladder(c, p, x);
-            const float before = sums[c * 32 + lane];
+            const float before = reinterpret_cast<Rows>(buf + SUMS)[c][lane];
 #pragma unroll
-            for (int i = 0; i < 8; ++i) {
-                const int r = c * 8 + i;
-                const float cum = c ? x[i] + before : x[i];
-                float s = live ? div_full(space + (p[i] - cum), den) : -INFINITY;
-                s = fmaxf(shfl_max<5>(s), 0.f);
-                if (lane == i && r < cap) {
-                    a.score[i64(u) * a.stride + r] = s;
-                    a.tile[i64(u) * a.stride + r] = tiles - 1 - int(key[r] & 0xffffffff);
-                }
+            for (int i = 0; i < 8; ++i) p[i] = live ? div_full(space + (p[i] - (x[i] + before)), den) : -INFINITY;
+            const float y = fmaxf(top_of_rows(p), 0.f);
+            const int r = c * 8 + (lane >> 2);
+            if (!(lane & 3) && r < cap) {
+                a.score[i64(u) * a.stride + r] = y;
+                a.tile[i64(u) * a.stride + r] = order(now)[r];
+                atomicAdd(a.hist + i64(b) * BINS + bin_of(__float_as_int(y)), 1);
             }
         }
         __threadfence();
@@ -401,73 +446,148 @@ G5D void rank_heads(SelectArgs const& a, char* buf, Plan const& plan, int t) {
 }
 
 // ------------------------------------------------------------------------------------------------ 3. commit and pack
-constexpr int P_X = 65536, P_CNT = P_X + 156 * 1024, P_ENTRIES = (P_CNT - P_X) / 4;
-static_assert(P_CNT + 2 * 512 * 4 + 1024 <= S_ROOM);
+constexpr int P_ACT = 32768, ACT = 512, P_SMALL = P_ACT + ACT * 8, P_X = 65536, P_ENTRIES = 39936;
+static_assert(P_X + P_ENTRIES * 4 <= S_ROOM);
+G5D int part_of(uint4 x, int i) { return int(i == 0 ? x.x : i == 1 ? x.y : i == 2 ? x.z : x.w); }
+G5D int prefix_sum(int x) {                                                        // over the lanes of a warp, inclusive
+#pragma unroll
+    for (int d = 1; d < 32; d <<= 1) {
+        const int y = __shfl_up_sync(0xffffffff, x, d);
+        if ((threadIdx.x & 31) >= d) x += y;
+    }
+    return x;
+}
 G5D void pack_lists(SelectArgs const& a, char* buf, Plan const& plan, int t) {
     const Team team{4, 512};
     const int lane = t & 31, wp = t >> 5, nkv = a.table.nkv, nh = 4 * nkv;
-    u32 *map = reinterpret_cast<u32*>(buf), *bal = reinterpret_cast<u32*>(buf + P_CNT);
-    int *x = reinterpret_cast<int*>(buf + P_X), *cnt = reinterpret_cast<int*>(bal) + 512, *ws = cnt + 512;
-    int *len = ws + 64, *folds = len + 16, *held = folds + 16;                     // per KV head
+    u32* map = reinterpret_cast<u32*>(buf);                                        // [KV head][optional tile] four flags, then a 4-bit mask
+    uint2* act = reinterpret_cast<uint2*>(buf + P_ACT);
+    int *ws = reinterpret_cast<int*>(buf + P_SMALL), *cut = ws + 16, *cnt = ws + 64, *len = cnt + 512, *folds = len + 16, *dealt = folds + 16;
+    u32* bal = reinterpret_cast<u32*>(dealt + DEAL_WORDS);
     for (int i = gridDim.x - 1 - blockIdx.x; i < plan.n; i += gridDim.x) {         // blocks with the fewest heads to rank
         const int b = plan.row[i];
         const RowBlock rb = a.rb[b];
-        const int tiles = (rb.len + 63) >> 6, m0 = rb.m0, cap = min(rb.cap, m0), n = nh * cap;
+        const int tiles = (rb.len + 63) >> 6, m0 = rb.m0, cap = min(rb.cap, m0), n = nh * cap, nv = ((cap + 3) >> 2) * nh;
         for (int k = t; k < (nkv * m0 + 3) >> 2; k += 512) reinterpret_cast<uint4*>(map)[k] = make_uint4(0, 0, 0, 0);
-        if (t < nkv) held[t] = 0;
         if (t == 0) {
+            cut[3] = 0;
             wait_for(a.ranked + b, -1, nh, a.error);
             a.ranked[b] = 0;
         }
         team.sync();
         __threadfence();
-        // entries in rank-major order: ties go to the lower rank, then to the lower head
-        for (int e0 = t; e0 < n; e0 += 4096) {
-            int y[8];
+        // Priorities come in the order (rank, head), which also decides ties. Four neighbouring ranks of a head are one load.
+        uint4* hist = reinterpret_cast<uint4*>(a.hist + i64(b) * BINS) + t;
+        const uint4 h = *hist;
+        uint4 s[4], k4[4];
+        auto load = [&](int v0) {
 #pragma unroll
-            for (int k = 0; k < 8; ++k) {
-                const int e = e0 + 512 * k;
-                y[k] = e < n ? __float_as_int(a.score[i64(b * nh + e % nh) * a.stride + e / nh]) : -1;
+            for (int j = 0; j < 4; ++j) {
+                const int v = v0 + 512 * j;
+                const i64 at = (i64(b) * nh + v % nh) * a.stride + v / nh * 4;
+                if (v < nv) { s[j] = *reinterpret_cast<uint4 const*>(a.score + at); k4[j] = *reinterpret_cast<uint4 const*>(a.tile + at); }
             }
+        };
+        load(t);
+        *hist = make_uint4(0, 0, 0, 0);
+        // The bin in which the budget ends: ``more`` entries lie in this thread's four bins and above
+        const int own = h.x + h.y + h.z + h.w;
+        int more = own, all = 0;
 #pragma unroll
-            for (int k = 0; k < 8; ++k)
-                if (e0 + 512 * k < n) x[e0 + 512 * k] = y[k];
+        for (int d = 1; d < 32; d <<= 1) {
+            const int y = __shfl_down_sync(0xffffffff, more, d);
+            if (lane + d < 32) more += y;
+        }
+        if (lane == 0) ws[wp] = more;
+        team.sync();
+#pragma unroll
+        for (int w = 0; w < 16; ++w) {
+            const int y = ws[w];
+            all += y;
+            if (w > wp) more += y;
+        }
+        const int need = min(rb.pick, all);
+        if (need <= 0) {
+            if (t == 0) { cut[0] = BINS; cut[1] = cut[2] = 0; }
+        } else if (more >= need && more - own < need) {
+            const int c3 = more - own + h.w, c2 = c3 + h.z, c1 = c2 + h.y, j = c3 >= need ? 3 : c2 >= need ? 2 : c1 >= need ? 1 : 0;
+            cut[0] = 4 * t + j;
+            cut[1] = j == 3 ? more - own : j == 2 ? c3 : j == 1 ? c2 : c1;         // entries above that bin
+            cut[2] = part_of(h, j);                                                // entries in it
         }
         team.sync();
-        pick_best(x, n, rb.pick, ws, t, team, [&](int e) {
-            const int h = e % nh;
-            reinterpret_cast<u8*>(map)[((h >> 2) * m0 + a.tile[i64(b * nh + h) * a.stride + e / nh]) * 4 + (h & 3)] = 1;
-        });
+        const int bin = cut[0], inside = cut[2], rest = need - cut[1];
+        const bool whole = rest >= inside;
+        auto mark = [&](int head, int tile) { reinterpret_cast<u8*>(map)[((head >> 2) * m0 + tile) * 4 + (head & 3)] = 1; };
+        if (inside > ACT && !whole) {                                              // very many almost equal priorities: a search over all of them
+            int* x = reinterpret_cast<int*>(buf + P_X);
+            for (int e = t; e < n; e += 512) x[e] = __float_as_int(a.score[i64(b * nh + e % nh) * a.stride + e / nh]);
+            team.sync();
+            pick_best(x, n, rb.pick, ws, t, team, [&](int e) { mark(e % nh, a.tile[i64(b * nh + e % nh) * a.stride + e / nh]); });
+        } else {
+            for (int v0 = t; v0 < nv; v0 += 2048) {
+                if (v0 != t) load(v0);
+#pragma unroll
+                for (int j = 0; j < 4; ++j) {
+                    const int v = v0 + 512 * j, head = v % nh, r0 = v / nh * 4;
+                    if (v >= nv) continue;
+#pragma unroll
+                    for (int c = 0; c < 4; ++c) {
+                        const int x = part_of(s[j], c), y = bin_of(x);
+                        if (r0 + c >= cap || y < bin) continue;
+                        if (y > bin || whole) mark(head, part_of(k4[j], c));
+                        else act[atomicAdd(cut + 3, 1) & (ACT - 1)] = make_uint2(x, u32((r0 + c) * nh + head) << 16 | part_of(k4[j], c));
+                    }
+                }
+            }
+            team.sync();
+            if (!whole && t < inside) {                                            // the best ``rest`` of that bin
+                const uint2 z = act[t];
+                int rank = 0;
+                for (int e = 0; e < inside; ++e) {
+                    const uint2 y = act[e];
+                    rank += y.x > z.x || (y.x == z.x && y.y < z.y);
+                }
+                if (rank < rest) mark((z.y >> 16) % nh, z.y & 0xffff);
+            }
+        }
         team.sync();
-        // union lists: warps take groups of 32 consecutive tiles
-        auto mask4 = [](u32 y) { return (y | (y >> 7) | (y >> 14) | (y >> 21)) & 15u; };
+        // Union lists: a warp takes groups of 32 neighbouring tiles
         const int per = (m0 + 31) >> 5, groups = nkv * per;
         for (int c = wp; c < groups; c += 16) {
-            const int kv = c / per, k = (c % per) * 32 + lane;
-            const u32 y = k < m0 ? mask4(map[kv * m0 + k]) : 0, votes = __ballot_sync(0xffffffff, y != 0);
+            const int at = c / per * m0 + (c % per) * 32 + lane;
+            const bool in = (c % per) * 32 + lane < m0;
+            u32 y = in ? map[at] : 0;
+            y = (y | (y >> 7) | (y >> 14) | (y >> 21)) & 15u;
+            if (in) map[at] = y;
+            const u32 votes = __ballot_sync(0xffffffff, y != 0);
             int pairs = __popc(y);
 #pragma unroll
             for (int d = 16; d; d >>= 1) pairs += __shfl_xor_sync(0xffffffff, pairs, d);
-            if (lane == 0) { bal[c] = votes; cnt[c] = __popc(votes); atomicAdd(held + kv, pairs); }
+            if (lane == 0) { bal[c] = votes; cnt[c] = pairs << 16 | __popc(votes); }
         }
         team.sync();
-        if (t < nkv) {
-            int run = 0;
-            for (int c = t * per; c < (t + 1) * per; ++c) { const int y = cnt[c]; cnt[c] = run; run += y; }
-            const int qg = b * nkv + t;
-            for (int k = m0; k < tiles; ++k) a.lists[i64(qg) * a.tcap + run + k - m0] = (u32(k) << 4) | 15u;
-            len[t] = run + tiles - m0;
-            a.count[2 * qg] = run + tiles - m0;
-            a.count[2 * qg + 1] = held[t];
-            folds[t] = m0 > 0 && (rb.flags & RB_BOS) ? int(15u & ~mask4(map[t * m0])) : 0;
+        if (wp < nkv) {                                                            // a warp per KV head: where its groups start in the list
+            const int c = wp * per + lane, y0 = lane < per ? cnt[c] : 0, y1 = lane + 32 < per ? cnt[c + 32] : 0;
+            const int x0 = prefix_sum(y0), t0 = __shfl_sync(0xffffffff, x0, 31), x1 = t0 + prefix_sum(y1), t1 = __shfl_sync(0xffffffff, x1, 31);
+            if (lane < per) cnt[c] = (x0 - y0) & 0xffff;
+            if (lane + 32 < per) cnt[c + 32] = (x1 - y1) & 0xffff;
+            const int run = t1 & 0xffff, qg = b * nkv + wp;
+            if (lane < tiles - m0) a.lists[i64(qg) * a.tcap + run + lane] = (u32(m0 + lane) << 4) | 15u;
+            if (lane == 0) {
+                len[wp] = run + tiles - m0;
+                a.count[2 * qg] = run + tiles - m0;
+                a.count[2 * qg + 1] = t1 >> 16;
+                folds[wp] = m0 > 0 && (rb.flags & RB_BOS) ? int(15u & ~map[wp * m0]) : 0;
+            }
         }
         team.sync();
         for (int c = wp; c < groups; c += 16) {
             const int kv = c / per, k = (c % per) * 32 + lane;
-            const u32 y = k < m0 ? mask4(map[kv * m0 + k]) : 0;
+            const u32 y = k < m0 ? map[kv * m0 + k] : 0;
             if (y) a.lists[i64(b * nkv + kv) * a.tcap + cnt[c] + __popc(bal[c] & ((1u << lane) - 1))] = (u32(k) << 4) | y;
         }
-        deal(a.table, rb, b, t, team, len, folds, true, held + 16);
+        deal(a.table, rb, b, t, team, len, folds, true, dealt);
         team.sync();
     }
 }
@@ -487,7 +607,7 @@ template <int PAIRS> __global__ void __launch_bounds__(256 * PAIRS + 32, 1) sele
     const int line = plan.before[plan.n] * a.table.nkv, groups = plan.n * a.table.nkv;
     const int pos = int(i64(line) * x / scans), end = int(i64(line) * (x + 1) / scans);
     if (t >= C) {
-        if (t > C || !(a.steps & 1)) return;
+        if (t > C) return;
         if (x < scans) {
             load_scan(a, buf, plan, pos, end);
         } else {
@@ -497,29 +617,28 @@ template <int PAIRS> __global__ void __launch_bounds__(256 * PAIRS + 32, 1) sele
         return;
     }
     in_order();
-    if (a.steps & 1) {
-        if (x < scans) scan<PAIRS>(a, buf, plan, t, pos, end);
-        else scan_exact<PAIRS>(a, buf, plan, t, x - scans, groups);
-    }
+    if (x < scans) scan<PAIRS>(a, buf, plan, t, pos, end);
+    else scan_exact<PAIRS>(a, buf, plan, t, x - scans, groups);
+    if (a.scan_only) return;
     bar(1, C);
     if constexpr (PAIRS > 2) {                                                     // two pairs go on with the registers of the third
         if (t >= 512) { regs_dec<24>(); return; }
         regs_inc<96>();
     }
-    if (a.steps & 2) {
-        rank_heads(a, buf, plan, t);
-        bar(1, 512);
-    }
-    if (a.steps & 4) pack_lists(a, buf, plan, t);
+    if (plan.n * 4 * a.table.nkv > int(gridDim.x) && a.tcap <= TWO_TEAMS) rank_heads<8>(a, buf, plan, t);
+    else rank_heads<16>(a, buf, plan, t);
+    bar(1, 512);
+    pack_lists(a, buf, plan, t);
 }
 }  // namespace g5
 
 using namespace g5;
-// ``rows`` row blocks; ``work`` holds 1 + rows * (nkv + 1) words. ``blocks`` must fit on the GPU together.
-extern "C" int g5_select(int steps, void const* q, void const* k, int kvs, i64 cap, void const* k8, i64 cap8, void const* chan, void const* rb,
+// ``rows`` row blocks; ``work`` holds the error flag and the tables that are 0 between launches: ``w + rows * (128 nkv + 2048)``
+// words with ``w = 1 + rows * (nkv + 1)`` rounded up to a multiple of 4. ``blocks`` must fit on the GPU together.
+extern "C" int g5_select(int scan_only, void const* q, void const* k, int kvs, i64 cap, void const* k8, i64 cap8, void const* chan, void const* rb,
                          int rows, void* lm, void* work, void* score, void* tile, void* lists, void* count, void* segs, void* span, int blocks,
                          int nkv, int tcap, int stride, int seg_stride, float scale, float scale2, void* stream) {
-    if (rows > 32 || 4 * nkv * stride > P_ENTRIES || nkv > 16) return -1;
+    if (rows > 32 || 4 * nkv * stride > P_ENTRIES || nkv > 16 || nkv * tcap > 8192 || tcap > 2048 || stride % 4) return -1;
     if (blocks > sm_count() || blocks <= EXACT) return -3;
     SelectArgs a{};
     if (map3d(&a.k8, k8, CU_TENSOR_MAP_DATA_TYPE_UINT8, 1, 128, cap8, kvs, 128, cap8 * 128, 64)) return -2;
@@ -528,10 +647,11 @@ extern "C" int g5_select(int steps, void const* q, void const* k, int kvs, i64 c
     a.qp = static_cast<BF const*>(q); a.kp = static_cast<BF const*>(k);
     a.chan = static_cast<float const*>(chan); a.rb = static_cast<RowBlock const*>(rb); a.lm = static_cast<float*>(lm);
     a.error = static_cast<int*>(work); a.scanned = a.error + 1; a.ranked = a.scanned + rows * nkv;
+    a.peak = reinterpret_cast<u32*>(a.error + ((rows * (nkv + 1) + 4) & ~3)); a.hist = reinterpret_cast<int*>(a.peak + rows * nkv * 128);
     a.score = static_cast<float*>(score); a.tile = static_cast<int*>(tile);
     a.lists = static_cast<u32*>(lists); a.count = static_cast<int*>(count);
     a.table = {static_cast<Seg*>(segs), static_cast<Span*>(span), nkv, seg_stride};
-    a.ldkv = cap * 128; a.steps = steps; a.rows = rows; a.tcap = tcap; a.stride = stride;
+    a.ldkv = cap * 128; a.scan_only = scan_only; a.rows = rows; a.tcap = tcap; a.stride = stride;
     a.scale = scale; a.scale2 = scale2;
     return launch(select_kernel<TEAMS>, dim3(blocks), 256 * TEAMS + 32, S_BYTES, static_cast<cudaStream_t>(stream), a);
 }

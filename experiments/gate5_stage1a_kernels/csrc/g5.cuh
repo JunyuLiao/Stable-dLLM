@@ -124,7 +124,7 @@ template <int N, bool FP8> struct SSOp;
 template <int N> struct RSOp;
 #define G5_RS(N) \
     template <> struct RSOp<N> { using T = gm::MMA_64x##N##x16_F32BF16BF16_RS<gm::Major::K, gm::Major::MN>; };
-G5_SS(32) G5_SS(64) G5_SS(128)
+G5_SS(32) G5_SS(64) G5_SS(128) G5_SS(192)
 G5_RS(64) G5_RS(128)
 #undef G5_SS
 #undef G5_RS
@@ -166,6 +166,7 @@ G5D u32 norm2(u32 x, u32 w, float f) { return pack2(bf(lo(x) * f) * lo(w), bf(hi
 G5D uint4 norm8(uint4 x, uint4 w, float f) {
     return make_uint4(norm2(x.x, w.x, f), norm2(x.y, w.y, f), norm2(x.z, w.z, f), norm2(x.w, w.w, f));
 }
+G5D u32 shx(u32 x, int m) { return __shfl_xor_sync(0xffffffff, x, m); }
 G5D u32 fresh(u32 const* p) { return *static_cast<u32 const volatile*>(p); }         // not served from a stale L1 line
 template <int STEPS> G5D float shfl_sum(float x, int first = 1) {
     for (int i = 0; i < STEPS; ++i) x += __shfl_xor_sync(0xffffffff, x, first << i);
@@ -253,6 +254,9 @@ struct Seg {
 };
 // Partial results of a query group: ``pieces`` consecutive slots (0: written directly), ``fresh`` of them from this launch.
 struct Span { int first, pieces, fresh; };
+
+// LM head: the best three tokens of a slice of the vocabulary and row, and z = sum exp(logit - v[0]).
+struct Slice { float v[3]; float z; int id[3]; int spare; };
 
 // ------------------------------------------------------------------------------------------------ host helpers
 using EncodeFn = CUresult (*)(CUtensorMap*, CUtensorMapDataType, cuuint32_t, void*, const cuuint64_t*, const cuuint64_t*,

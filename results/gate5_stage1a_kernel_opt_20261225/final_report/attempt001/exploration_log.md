@@ -87,3 +87,54 @@ tokens):
 | `a2:carry:r4` and `fix@95` vs the frozen eager path | identical | identical |
 
 The five kernel cases still give 0 mismatches (log masses, kept tiles, pages, lengths, FP8 keys, outputs).
+
+**Mixture of experts: two launches per layer instead of a chain of small ones.** Whole LLaDA passes now take about half the time of
+the fastest earlier code (1755 MHz, 32K tokens, ms per pass; "before" = `bench/before_llada_final.json`, "now" = 3 exploratory rounds):
+
+| batch | dense before / now | held before / now | refresh before / now |
+|---|---|---|---|
+| 1 | 8.43 / 4.04 | 7.80 / 3.72 | 8.94 / 4.65 |
+| 4 | 11.75 / 7.56 | 10.11 / 6.09 | 11.78 / 7.49 |
+| 8 | 15.35 / 11.47 | 12.39 / 8.60 | 14.79 / 10.56 |
+
+* **Kept: `g5_route`** scores all 256 experts, applies the 48-expert limit per block, picks the top 8 and builds the work items.
+* **Kept: `g5_experts`** runs shared and routed experts in one persistent launch. SMs take work items from a shared counter, and the
+  last SM that touches a row adds the results and normalises the row for the next layer. 0 expert-id mismatches at 1 to 16 blocks,
+  and the same error against FP64 as vLLM's kernels.
+* Found by the CPU emulator before the first GPU run: a block could read a result count before the other SM's data was visible.
+* Lost about 20 minutes of GPU time to misleading component timings: the expert launch ran into its 1 s time-outs when it was timed
+  without the router launch, because the router used to reset its counters. The expert launch now resets them itself.
+
+**Tile selection, second version.** µs per layer at batch 1 / 4 / 8, still bit-identical to the frozen chain (14 cases, debug and
+release build, 0 mismatches):
+
+| | before (frozen Triton chain) | now | of which key scan |
+|---|---|---|---|
+| SDAR | 60.8 / 118.6 / 192.1 | 48.3 / 89.5 / 157.7 | 25.8 / 65.0 / 117.3 |
+| LLaDA | 48.0 / 77.2 / 115.8 | 38.0 / 58.3 / 85.0 | 16.4 / 39.4 / 64.8 |
+
+* **Kept:** ranks by merging sorted lists, a histogram for the budget cut, and packing by several threads per head.
+* **The key scan is limited by exponentials and instruction issue, not by memory.** At SDAR 8x32K it takes 121 µs; without any loads it
+  still takes 113.5 µs, and without exponentials 98 µs. The frozen numerics (one exponential per query row and key) leave little room.
+
+**Matrix products with the norm folded in.** The norm in front of a product no longer needs its own launch: every row carries its sums
+of squares, and the norm's weights are multiplied into the product's weights once at load time. The result is slightly closer to FP64
+than the original BF16 path (relative error 0.0023 against 0.0029).
+
+* **Kept:** SDAR 1x32K dense 8.25 -> 7.98 ms, held 6.84 -> 6.62 ms; 8x32K held 11.66 -> 11.45 ms.
+* **Kept:** a leaner LM head, 723 -> 545 µs per pass at batch 8.
+* The first version gained nothing: it read the norm factors in 8 round trips to memory, one after another. All reads are now issued
+  together.
+* **Reverted: a wide product tile of 256 x 192 values with 512 threads.** It was slower everywhere (FFN up 99.7 against 92.6 µs at 256
+  rows, LM head 578 against 520 µs). Even without any loads its loop reached only two thirds of the tensor-core peak, for a reason we
+  did not find.
+
+**Three GPU faults, three lost leases (attempts 002, 003, 004).** Each was an out-of-range access of ours that also stopped the MPS server, so
+the reservation had to be given back: a misaligned copy, a counter left over by a timing-only launch, and a work buffer that was one word
+too short in a scratch script. Since then counters are masked before they are used as an index, and buffers come only from the study's
+own classes.
+
+**Attention is still slower than FlashAttention-4 in some passes.** The final `before` measurements show it for held passes at batch 4
+and 8 (SDAR 53.6 against 46.1 µs and 93.5 against 83.3 µs per layer), for fused SDAR passes (516 against 420 µs at batch 8) and for dense
+passes at batch 8. A timeline of the launch shows two losses: SMs with equal work finish up to 47 µs apart, and the merge step reads its partial
+results one after another (about 17 µs). Round 4 rewrites both.
