@@ -759,7 +759,7 @@ def check_dg(length=8229, skip=.95, seed=0):
 
 
 SUITE = [("gemm_32", check_gemm, dict(m=32)), ("gemm_64", check_gemm, dict(m=64)), ("gemm_128", check_gemm, dict(m=128)),
-         ("gemm_256", check_gemm, dict(m=256)), ("gemm_512_sdar", check_gemm, dict(m=512, k=4096, n=4096)),
+         ("gemm_256", check_gemm, dict(m=256)), ("gemm_288", check_gemm, dict(m=288)), ("gemm_512_sdar", check_gemm, dict(m=512, k=4096, n=4096)),
          ("head_llada", check_head, dict(m=32)), ("head_sdar_256", check_head, dict(m=256, k=4096, vocab=151936)),
          ("epilogue_sdar", check_epilogue, dict(model="sdar")), ("epilogue_llada", check_epilogue, dict(model="llada", nb=4)),
          ("dense_sdar_1x4k", check_dense, dict()), ("dense_llada_4x8k", check_dense, dict(model="llada", batch=4, length=8192)),

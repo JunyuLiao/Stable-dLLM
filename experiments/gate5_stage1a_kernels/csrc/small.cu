@@ -20,6 +20,7 @@ G5D uint4 norm8(uint4 x, uint4 w, float f) {
 // ------------------------------------------------------------------------------------------------ RMS norm of rows
 struct RmsArgs { BF const *x, *w; BF* y; i64 ldx, ldy; int h; };
 template <int CH> __global__ void __launch_bounds__(128) rms_kernel(RmsArgs a) {   // CH * 1024 = row width
+    in_order();
     __shared__ float part[4];
     const int t = threadIdx.x, r = blockIdx.x;
     uint4 const* x = reinterpret_cast<uint4 const*>(a.x + i64(r) * a.ldx);
@@ -57,6 +58,7 @@ G5D u32 rot2(u32 y, u32 z, u32 c, u32 s, bool first) {                          
 G5D u32 shx(u32 x, int m) { return __shfl_xor_sync(0xffffffff, x, m); }
 
 template <int PAIRS> __global__ void __launch_bounds__(128) qkv_kernel(QkvArgs a) {
+    in_order();
     const int t = threadIdx.x, lane = t & 31, c = lane & 15, col = blockIdx.x, b = blockIdx.y;
     const RowBlock rb = a.rb[b];
     const int h = a.only == 2 ? col + a.nh : col, total = a.only == 1 ? a.nh : a.only == 2 ? 2 * a.nkv : a.nh + 2 * a.nkv;
@@ -116,6 +118,7 @@ G5D void top_push(float (&v)[3], int (&id)[3], float x, int i) {
     else if (x > v[2] || (x == v[2] && i < id[2])) { v[2] = x; id[2] = i; }
 }
 __global__ void __launch_bounds__(128) head_kernel(Slice const* in, int slices, int rows, int* ids, float* conf) {
+    in_order();
     __shared__ Slice one[128];
     const int r = blockIdx.x, t = threadIdx.x;
     float v[3] = {-INFINITY, -INFINITY, -INFINITY}, z = 0.f, m = -INFINITY;
@@ -153,10 +156,8 @@ using namespace g5;
 extern "C" int g5_rms(void const* x, void const* w, void* y, int rows, int h, i64 ldx, i64 ldy, void* stream) {
     RmsArgs a{static_cast<BF const*>(x), static_cast<BF const*>(w), static_cast<BF*>(y), ldx, ldy, h};
     auto s = static_cast<cudaStream_t>(stream);
-    if (h == 4096) rms_kernel<4><<<rows, 128, 0, s>>>(a);
-    else if (h == 2048) rms_kernel<2><<<rows, 128, 0, s>>>(a);
-    else return -1;
-    return static_cast<int>(cudaGetLastError());
+    if (h != 4096 && h != 2048) return -1;
+    return launch(h == 4096 ? rms_kernel<4> : rms_kernel<2>, dim3(rows), 128, 0, s, a);
 }
 extern "C" int g5_qkv(void const* qkv, void const* wq, void const* wk, void const* cs, void* q, void* k, void* v, void* k8,
                       void const* chan, void const* rb, int blocks, i64 cap, i64 cap8, int nh, int nkv, int pairs, int only,
@@ -166,13 +167,14 @@ extern "C" int g5_qkv(void const* qkv, void const* wq, void const* wk, void cons
               static_cast<float const*>(chan), static_cast<RowBlock const*>(rb), cap * 128, cap8 * 128, nh, nkv, pairs, only};
     const dim3 grid(only == 1 ? nh : only == 2 ? 2 * nkv : nh + 2 * nkv, blocks);
     auto s = static_cast<cudaStream_t>(stream);
-    if (pairs == 64) qkv_kernel<64><<<grid, 128, 0, s>>>(a);
-    else if (pairs == 32) qkv_kernel<32><<<grid, 128, 0, s>>>(a);
-    else return -1;
-    return static_cast<int>(cudaGetLastError());
+    if (pairs != 64 && pairs != 32) return -1;
+    return launch(pairs == 64 ? qkv_kernel<64> : qkv_kernel<32>, grid, 128, 0, s, a);
 }
 extern "C" int g5_head(void const* slices, int nslices, int rows, void* ids, void* conf, void* stream) {
-    head_kernel<<<rows, 128, 0, static_cast<cudaStream_t>(stream)>>>(static_cast<Slice const*>(slices), nslices, rows,
-                                                                    static_cast<int*>(ids), static_cast<float*>(conf));
-    return static_cast<int>(cudaGetLastError());
+    return launch(head_kernel, dim3(rows), 128, 0, static_cast<cudaStream_t>(stream), static_cast<Slice const*>(slices), nslices, rows, static_cast<int*>(ids), static_cast<float*>(conf));
+}
+// Whether kernels launched from now on may overlap with the one before them (default: yes). Used by the timing ablation.
+extern "C" int g5_overlap(int on, void* stream) {
+    overlap() = on;
+    return 0;
 }

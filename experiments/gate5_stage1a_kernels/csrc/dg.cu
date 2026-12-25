@@ -33,6 +33,7 @@ struct DgDiscArgs {
 constexpr int G_ST = 3, G_STAGE = 32768, G_Q = G_ST * G_STAGE, G_ROW = G_Q + 131072, G_BAR = G_ROW + 2048, G_BYTES = G_BAR + 2 * G_ST * 8;
 
 __global__ void __launch_bounds__(544, 1) dg_disc_kernel(const __grid_constant__ DgDiscArgs a) {
+    in_order();
     extern __shared__ __align__(1024) char buf[];
     u64 *full = reinterpret_cast<u64*>(buf + G_BAR), *empty = full + G_ST;
     float *rs = reinterpret_cast<float*>(buf + G_ROW), *top_s = rs + 256;
@@ -176,6 +177,7 @@ struct DgRankArgs {
     int splits, tcap, stride;
 };
 __global__ void __launch_bounds__(256) dg_norm_kernel(const __grid_constant__ DgRankArgs a) {
+    in_order();
     extern __shared__ __align__(1024) char buf[];
     float* part = reinterpret_cast<float*>(buf);                                   // [8 warps][tiles]
     const int unit = blockIdx.x, r32 = blockIdx.y * 32, t = threadIdx.x, lane = t & 31, wp = t >> 5;
@@ -255,6 +257,7 @@ __global__ void __launch_bounds__(256) dg_norm_kernel(const __grid_constant__ Dg
 
 constexpr int W_SUM = 2048 * 8;                                                      // then 512 bytes per group of 4 ranks
 __global__ void __launch_bounds__(256) dg_tail_kernel(const __grid_constant__ DgRankArgs a) {
+    in_order();
     extern __shared__ __align__(1024) char buf[];
     i64* key = reinterpret_cast<i64*>(buf);
     float* sums = reinterpret_cast<float*>(buf + W_SUM);                           // [groups of 4 ranks][128 rows]
@@ -344,6 +347,7 @@ __global__ void __launch_bounds__(256) dg_tail_kernel(const __grid_constant__ Dg
 // ------------------------------------------------------------------------------------------------ keep map
 struct DgCommitArgs { float const* score; int const* tile; RowBlock const* st; u8* keep; int stride, tcap; };
 template <int K> __global__ void __launch_bounds__(512) dg_commit_kernel(DgCommitArgs a) {
+    in_order();
     extern __shared__ __align__(1024) u8 map[];                                    // [32][2048], then 64 words
     int* ws = reinterpret_cast<int*>(map + UNITS * 2048);
     const RowBlock st = *a.st;
@@ -381,6 +385,7 @@ struct DgListArgs {
     int tcap, width;
 };
 __global__ void __launch_bounds__(256) dg_lists_kernel(DgListArgs a) {
+    in_order();
     __shared__ int cnt[64];
     __shared__ u32 bits[64];
     const RowBlock st = *a.st;
@@ -419,6 +424,7 @@ struct DgPackArgs {
     int width;
 };
 __global__ void __launch_bounds__(256) dg_qpack_kernel(DgPackArgs a) {
+    in_order();
     const RowBlock st = *a.st;
     const int u = blockIdx.x, t = threadIdx.x, h = u >> 1, n = st.len - st.start, kv = u >> 4;
     const int base = st.pad[0], tiles = (st.len + 63) >> 6, cnt = a.count[2 * u];
@@ -443,6 +449,7 @@ __global__ void __launch_bounds__(256) dg_qpack_kernel(DgPackArgs a) {
 struct DgStoreArgs { BF const* cache; int const* table; float const* chan; RowBlock const* st; u8* k8; float* top; i64 kp, kh, kt, cap8; };
 G5D BF const* key_row(DgStoreArgs const& a, int kv, int x) { return a.cache + a.table[x >> 5] * a.kp + kv * a.kh + (x & 31) * a.kt; }
 __global__ void __launch_bounds__(256) dg_store8_kernel(DgStoreArgs a) {
+    in_order();
     const RowBlock st = *a.st;
     const int kv = blockIdx.x, t = threadIdx.x, lane = t & 31, from = st.pad[1], n = 64 * st.m0 - from;
     if (n <= 0) return;
@@ -464,6 +471,7 @@ __global__ void __launch_bounds__(256) dg_store8_kernel(DgStoreArgs a) {
     }
 }
 __global__ void __launch_bounds__(256) dg_amax_kernel(DgStoreArgs a) {             // largest |key| per channel over the optional tiles
+    in_order();
     const RowBlock st = *a.st;
     const int kv = blockIdx.x, t = threadIdx.x, lane = t & 31, n = 64 * st.m0;
     const int r0 = int(i64(n) * blockIdx.y / gridDim.y), r1 = int(i64(n) * (blockIdx.y + 1) / gridDim.y);
@@ -512,24 +520,18 @@ extern "C" int g5_dg_pack(void const* score, void const* tile, void const* st, v
     const int k = (UNITS * stride + 511) / 512;
     if (k > 64) return -1;
     const int rc = launch(k <= 16 ? dg_commit_kernel<16> : dg_commit_kernel<64>, dim3(1), 512, UNITS * 2048 + 256, s, a);
-    if (rc) return rc;
-    dg_lists_kernel<<<UNITS, 256, 0, s>>>(b);
-    return static_cast<int>(cudaGetLastError());
+    return rc ? rc : launch(dg_lists_kernel, dim3(UNITS), 256, 0, s, b);
 }
 extern "C" int g5_dg_qpack(void const* q, i64 qs0, i64 qs1, void const* table, void const* st, void const* count, void* out,
                            void* pages, void* lengths, void* bosk, int width, void* stream) {
     DgPackArgs a{static_cast<BF const*>(q), static_cast<int const*>(table), static_cast<RowBlock const*>(st), static_cast<int const*>(count),
                  static_cast<BF*>(out), static_cast<int*>(pages), static_cast<int*>(lengths), static_cast<int*>(bosk), qs0, qs1, width};
-    dg_qpack_kernel<<<UNITS, 256, 0, static_cast<cudaStream_t>(stream)>>>(a);
-    return static_cast<int>(cudaGetLastError());
+    return launch(dg_qpack_kernel, dim3(UNITS), 256, 0, static_cast<cudaStream_t>(stream), a);
 }
 // ``top`` set: channel maxima of the optional keys (the caller zeroes it); otherwise FP8 copy of the keys ``[pad[1], 64 m0)``
 extern "C" int g5_dg_store8(void const* cache, i64 kp, i64 kh, i64 kt, void const* table, void const* chan, void const* st, void* k8,
                             i64 cap8, void* top, int blocks, void* stream) {
     DgStoreArgs a{static_cast<BF const*>(cache), static_cast<int const*>(table), static_cast<float const*>(chan), static_cast<RowBlock const*>(st),
                   static_cast<u8*>(k8), static_cast<float*>(top), kp, kh, kt, cap8};
-    auto s = static_cast<cudaStream_t>(stream);
-    if (top) dg_amax_kernel<<<dim3(HK, blocks), 256, 0, s>>>(a);
-    else dg_store8_kernel<<<dim3(HK, blocks), 256, 0, s>>>(a);
-    return static_cast<int>(cudaGetLastError());
+    return launch(top ? dg_amax_kernel : dg_store8_kernel, dim3(HK, blocks), 256, 0, static_cast<cudaStream_t>(stream), a);
 }

@@ -42,6 +42,7 @@ G5D u32 vote(bool x) { return __ballot_sync(0xffffffff, x); }
 // Start of a pass. The host leaves its commands in pinned memory: the row-block table, new request records and the tokens of
 // clean blocks. Block b < steps serves request b, the others copy the tokens of commit row b - steps.
 __global__ void __launch_bounds__(32) begin_kernel(Slot const* cmd, int const* clean, RowBlock const* table, Slot* slots, i64* ids, RowBlock* rb, int steps) {
+    in_order();
     const int b = blockIdx.x, t = threadIdx.x;
     if (t < int(sizeof(RowBlock) / 4)) reinterpret_cast<int*>(rb + b)[t] = reinterpret_cast<int const*>(table + b)[t];
     if (b >= steps) {
@@ -61,6 +62,7 @@ __global__ void __launch_bounds__(32) begin_kernel(Slot const* cmd, int const* c
 // End of a pass: one sampler step per request. Thread = position in the block. ``top [row][3]``, ``conf [row]``. The host
 // reads ``rec [request][64]`` (pinned): 32 tokens, then done and the number of steps.
 __global__ void __launch_bounds__(32) sample_kernel(int const* top, float const* conf, Slot* slots, int* hist, u64* hash, int* rec, TokenIds id) {
+    in_order();
     __shared__ int tok[64], org[64];
     const int b = blockIdx.x, i = threadIdx.x;
     Slot& s = slots[b];
@@ -181,6 +183,7 @@ struct TableArgs {
     int list_cap, last;
 };
 __global__ void __launch_bounds__(128) table_kernel(const __grid_constant__ TableArgs a) {
+    in_order();
     __shared__ int n[16], fold[16], work[DEAL_WORDS];
     __shared__ u32 votes[4];
     const int b = blockIdx.x, t = threadIdx.x, lane = t & 31, wp = t >> 5, nkv = a.table.nkv;
@@ -245,6 +248,7 @@ struct ScanArgs {
 };
 constexpr int X_ST = 8, X_Q = X_ST * 16384, X_BAR = X_Q + 32768, X_SUM = X_BAR + 256, X_BYTES = X_SUM + 8 * 64 * 4;
 template <int MODE> __global__ void __launch_bounds__(384, 1) scan_kernel(const __grid_constant__ ScanArgs a) {
+    in_order();
     extern __shared__ __align__(1024) char buf[];
     u64 *full = reinterpret_cast<u64*>(buf + X_BAR), *empty = full + X_ST, *qfull = empty + X_ST;
     float* sums = reinterpret_cast<float*>(buf + X_SUM);
@@ -363,6 +367,7 @@ template <int MODE> __global__ void __launch_bounds__(384, 1) scan_kernel(const 
 // BLASST's rule: going through the tiles in order, skip a tile for a head if in all its rows the tile's largest score is below
 // the running maximum plus log(lambda).
 __global__ void __launch_bounds__(32) skip_kernel(float const* mx, RowBlock const* rbs, u64* bits, int nkv, int tcap) {
+    in_order();
     const int u = blockIdx.x, lane = threadIdx.x, qg = u >> 2, h = u & 3;
     const RowBlock rb = rbs[qg / nkv];
     if (!(rb.flags & RB_MASK)) return;
@@ -379,21 +384,18 @@ __global__ void __launch_bounds__(32) skip_kernel(float const* mx, RowBlock cons
 
 using namespace g5;
 extern "C" int g5_begin(void const* cmd, void const* clean, void const* table, void* slots, void* ids, void* rb, int steps, int commits, void* stream) {
-    begin_kernel<<<steps + commits, 32, 0, static_cast<cudaStream_t>(stream)>>>(static_cast<Slot const*>(cmd), static_cast<int const*>(clean),
-        static_cast<RowBlock const*>(table), static_cast<Slot*>(slots), static_cast<i64*>(ids), static_cast<RowBlock*>(rb), steps);
-    return static_cast<int>(cudaGetLastError());
+    return launch(begin_kernel, dim3(steps + commits), 32, 0, static_cast<cudaStream_t>(stream), static_cast<Slot const*>(cmd), static_cast<int const*>(clean),
+                  static_cast<RowBlock const*>(table), static_cast<Slot*>(slots), static_cast<i64*>(ids), static_cast<RowBlock*>(rb), steps);
 }
 extern "C" int g5_sample(void const* top, void const* conf, void* slots, void* hist, void* hash, void* rec, int n, int mask, int del, int split, void* stream) {
-    sample_kernel<<<n, 32, 0, static_cast<cudaStream_t>(stream)>>>(static_cast<int const*>(top), static_cast<float const*>(conf), static_cast<Slot*>(slots),
-                                                                  static_cast<int*>(hist), static_cast<u64*>(hash), static_cast<int*>(rec), TokenIds{mask, del, split});
-    return static_cast<int>(cudaGetLastError());
+    return launch(sample_kernel, dim3(n), 32, 0, static_cast<cudaStream_t>(stream), static_cast<int const*>(top), static_cast<float const*>(conf), static_cast<Slot*>(slots),
+                  static_cast<int*>(hist), static_cast<u64*>(hash), static_cast<int*>(rec), TokenIds{mask, del, split});
 }
 extern "C" int g5_table(void const* rb, void const* bits, void* lists, void const* count, void* segs, void* span, int blocks, int nkv, int list_cap,
                         int seg_stride, int last, void* stream) {
     TableArgs a{static_cast<RowBlock const*>(rb), static_cast<u64 const*>(bits), static_cast<u32*>(lists), static_cast<int const*>(count),
                 {static_cast<Seg*>(segs), static_cast<Span*>(span), nkv, seg_stride}, list_cap, last};
-    table_kernel<<<blocks, 128, 0, static_cast<cudaStream_t>(stream)>>>(a);
-    return static_cast<int>(cudaGetLastError());
+    return launch(table_kernel, dim3(blocks), 128, 0, static_cast<cudaStream_t>(stream), a);
 }
 extern "C" int g5_scan(int mode, void const* q, int qgroups, void const* k, int kvs, i64 cap, void const* rb, void const* lse, void* out, int nkv,
                        int splits, int tcap, int flag, int prefix, float scale2, void* stream) {
@@ -406,7 +408,6 @@ extern "C" int g5_scan(int mode, void const* q, int qgroups, void const* k, int 
     return launch(fn, dim3(qgroups * splits), 384, X_BYTES, static_cast<cudaStream_t>(stream), a);
 }
 extern "C" int g5_skip(void const* mx, void const* rb, void* bits, int qgroups, int nkv, int tcap, void* stream) {
-    skip_kernel<<<qgroups * 4, 32, 0, static_cast<cudaStream_t>(stream)>>>(static_cast<float const*>(mx), static_cast<RowBlock const*>(rb),
-                                                                          static_cast<u64*>(bits), nkv, tcap);
-    return static_cast<int>(cudaGetLastError());
+    return launch(skip_kernel, dim3(qgroups * 4), 32, 0, static_cast<cudaStream_t>(stream), static_cast<float const*>(mx), static_cast<RowBlock const*>(rb), static_cast<u64*>(bits),
+                  nkv, tcap);
 }

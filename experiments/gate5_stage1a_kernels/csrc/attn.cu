@@ -34,6 +34,7 @@ constexpr int A_ST = 5, A_KV = 32768, A_Q = A_ST * A_KV, A_META = A_Q + 2 * 3276
               A_BAR = A_SEG + 2 * int(sizeof(Seg)), A_BYTES = A_BAR + (2 * A_ST + 4) * 8;
 
 template <int MODE> __global__ void __launch_bounds__(384, 1) attn_kernel(const __grid_constant__ AttnArgs a) {
+    in_order();
     extern __shared__ __align__(1024) char buf[];
     u64 *full = reinterpret_cast<u64*>(buf + A_BAR), *empty = full + A_ST, *qfull = empty + A_ST, *qempty = qfull + 2;
     Stage* meta = reinterpret_cast<Stage*>(buf + A_META);
@@ -295,6 +296,7 @@ struct MergeArgs {
     int nkv;
 };
 __global__ void __launch_bounds__(128) merge_kernel(MergeArgs a) {
+    in_order();
     const int qg = blockIdx.y, t = threadIdx.x, row = blockIdx.x * 8 + (t >> 4), c = t & 15;
     const Span sp = a.span[qg];
     if (!sp.pieces) return;
@@ -341,6 +343,5 @@ extern "C" int g5_merge(void const* span, void const* part, void const* lse, voi
                         void* stream) {
     MergeArgs a{static_cast<Span const*>(span), static_cast<float const*>(part), static_cast<float const*>(lse),
                 static_cast<BF*>(out), static_cast<float*>(total), nkv};
-    merge_kernel<<<dim3(16, qgroups), 128, 0, static_cast<cudaStream_t>(stream)>>>(a);
-    return static_cast<int>(cudaGetLastError());
+    return launch(merge_kernel, dim3(16, qgroups), 128, 0, static_cast<cudaStream_t>(stream), a);
 }

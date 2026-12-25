@@ -22,6 +22,7 @@ struct RouteArgs {
 };
 constexpr int T_ST = 8, T_STAGE = 3 * 8192 + 4096;
 __global__ void __launch_bounds__(256, 1) route_kernel(const __grid_constant__ RouteArgs a) {
+    in_order();
     extern __shared__ __align__(1024) char buf[];
     u64* full = reinterpret_cast<u64*>(buf + T_ST * T_STAGE);
     const int t = threadIdx.x, rb = blockIdx.z, tile = blockIdx.x, q = blockIdx.y;
@@ -82,6 +83,7 @@ struct AssignMem {
     u32 mask[8];
 };
 __global__ void __launch_bounds__(256) assign_kernel(AssignArgs a) {
+    in_order();
     extern __shared__ __align__(1024) char buf[];
     AssignMem& mem = *reinterpret_cast<AssignMem*>(buf);
     auto &sr = mem.sr, &score = mem.score;
@@ -190,6 +192,7 @@ constexpr int E_ST = 6, E_STAGE = 16384 + NT * 4096, E_OUT = E_ST * E_STAGE, E_B
 
 // DOWN = false: 64 gate + 64 up channels per unit, K = 2048.  DOWN = true: 128 output channels per unit, K = 512.
 template <bool DOWN> __global__ void __launch_bounds__(384, 1) expert_kernel(const __grid_constant__ ExpertArgs a) {
+    in_order();
     constexpr int KS = DOWN ? 8 : 32, UNITS = DOWN ? 16 : 8;
     extern __shared__ __align__(1024) char buf[];
     u64 *full = reinterpret_cast<u64*>(buf + E_BAR), *empty = full + E_ST;
@@ -333,6 +336,7 @@ template <bool DOWN> __global__ void __launch_bounds__(384, 1) expert_kernel(con
 // ------------------------------------------------------------------------------------------------ sum, residual, norm
 struct ReduceArgs { BF const *out, *w; BF *x, *h; };
 __global__ void __launch_bounds__(128) reduce_kernel(ReduceArgs a) {
+    in_order();
     __shared__ float part[4];
     const int t = threadIdx.x, r = blockIdx.x;
     uint4 v[2];
@@ -405,6 +409,5 @@ extern "C" int g5_experts(int down, void const* x, int xrows, void const* w, voi
 }
 extern "C" int g5_reduce(void const* out, void const* w, void* x, void* h, int rows, void* stream) {
     ReduceArgs a{static_cast<BF const*>(out), static_cast<BF const*>(w), static_cast<BF*>(x), static_cast<BF*>(h)};
-    reduce_kernel<<<rows, 128, 0, static_cast<cudaStream_t>(stream)>>>(a);
-    return static_cast<int>(cudaGetLastError());
+    return launch(reduce_kernel, dim3(rows), 128, 0, static_cast<cudaStream_t>(stream), a);
 }

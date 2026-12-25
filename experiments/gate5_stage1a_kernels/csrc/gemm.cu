@@ -18,7 +18,8 @@ struct alignas(64) GemmArgs {
     BF* y;
     BF const* res;
     i64 ldy, ldr;
-    int m, k64, units, tiles;       // rows, K / 64, work units, channel tiles per row tile
+    int m, k64, units, stack;       // rows, K / 64, work units, row tiles (neighbouring blocks take the row tiles of one
+                                    // weight tile at the same time, so only one of them reads it from HBM)
     int off_b;                      // channel offset of the second 64-channel set
 };
 
@@ -49,15 +50,23 @@ __global__ void __launch_bounds__((NWG + 1) * 128, 1) gemm_kernel(const __grid_c
     if (wg == NWG) {                                                             // producer: one thread issues the loads
         if (NWG == 2) regs_dec<24>();
         if (t != NWG * 128) return;
+        auto weights = [&](int st, int c, int ks) {
+            mbar_expect(full + st, M::STAGE);
+            tma2(&a.w, buf + st * M::STAGE, full + st, ks * 64, c);
+            tma2(&a.w, buf + st * M::STAGE + M::W, full + st, ks * 64, c + a.off_b);
+        };
+        // the weights of the first stages can be on their way while the kernel before this one still computes ``x``
+        const int early = a.k64 < ST ? a.k64 : ST;
+        for (int ks = 0; ks < early; ++ks) weights(ks, (blockIdx.x / a.stack) * (MODE == 2 ? 64 : 128), ks);
+        in_order();
         for (int u = blockIdx.x; u < a.units; u += gridDim.x) {
-            const int c = (u % a.tiles) * (MODE == 2 ? 64 : 128), r = (u / a.tiles) * (RW * NWG);
+            const int c = (u / a.stack) * (MODE == 2 ? 64 : 128), r = (u % a.stack) * (RW * NWG);
             for (int ks = 0; ks < a.k64; ++ks) {
-                mbar_wait(empty + s, ph ^ 1);
-                mbar_expect(full + s, M::STAGE);
-                char* b = buf + s * M::STAGE;
-                tma2(&a.w, b, full + s, ks * 64, c);
-                tma2(&a.w, b + M::W, full + s, ks * 64, c + a.off_b);
-                for (int g = 0; g < NWG; ++g) tma2(&a.x, b + 2 * M::W + g * M::X, full + s, ks * 64, r + g * RW);
+                if (u != blockIdx.x || ks >= early) {
+                    mbar_wait(empty + s, ph ^ 1);
+                    weights(s, c, ks);
+                }
+                for (int g = 0; g < NWG; ++g) tma2(&a.x, buf + s * M::STAGE + 2 * M::W + g * M::X, full + s, ks * 64, r + g * RW);
                 if (++s == ST) { s = 0; ph ^= 1; }
             }
         }
@@ -67,7 +76,7 @@ __global__ void __launch_bounds__((NWG + 1) * 128, 1) gemm_kernel(const __grid_c
     const int tt = t & 127, lane = tt & 31, w = tt >> 5, t0 = lane & 3, t1 = lane >> 2;
     u16* z = reinterpret_cast<u16*>(buf + M::OUT + wg * M::X);                     // [RW][64] output staging
     for (int u = blockIdx.x; u < a.units; u += gridDim.x) {
-        const int c = (u % a.tiles) * (MODE == 2 ? 64 : 128), r = (u / a.tiles) * (RW * NWG) + wg * RW;
+        const int c = (u / a.stack) * (MODE == 2 ? 64 : 128), r = (u % a.stack) * (RW * NWG) + wg * RW;
         float A[RW / 2], B[RW / 2];
         auto step = [&](bool first) {                                               // one 64-wide slice of K
             mbar_wait(full + s, ph);
@@ -133,7 +142,7 @@ __global__ void __launch_bounds__((NWG + 1) * 128, 1) gemm_kernel(const __grid_c
                     }
                     for (int i = 0; i < 64; ++i) e += expf(lo(z[tt * 64 + i]) - m);
                     top.z = set ? top.z * expf(old - m) + e : e;
-                    if (set && r + tt < a.m) reinterpret_cast<Slice*>(a.y)[i64(u % a.tiles) * a.m + r + tt] = top;
+                    if (set && r + tt < a.m) reinterpret_cast<Slice*>(a.y)[i64(u / a.stack) * a.m + r + tt] = top;
                 }
                 bar(1 + wg, 128);
                 continue;
@@ -159,8 +168,8 @@ __global__ void __launch_bounds__((NWG + 1) * 128, 1) gemm_kernel(const __grid_c
 template <int RW, int NWG, int ST> int run(GemmArgs& a, int mode, void const* w, void const* x, int m, int n, int k,
                                            int nw, i64 ldx, int blocks, cudaStream_t s) {
     const int cols = mode == 2 ? 64 : 128, rows = RW * NWG;
-    a.tiles = n / cols;
-    a.units = ((m + rows - 1) / rows) * a.tiles;
+    a.stack = (m + rows - 1) / rows;
+    a.units = a.stack * (n / cols);
     if (map2d(&a.w, w, CU_TENSOR_MAP_DATA_TYPE_BFLOAT16, 2, k, nw, k, 64)) return -2;
     if (map2d(&a.x, x, CU_TENSOR_MAP_DATA_TYPE_BFLOAT16, 2, k, m, ldx, RW)) return -2;
     dim3 grid(a.units < blocks ? a.units : blocks);

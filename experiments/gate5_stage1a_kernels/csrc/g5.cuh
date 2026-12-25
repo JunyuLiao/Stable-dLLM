@@ -64,6 +64,13 @@ template <class T, int N> G5D void pin(T (&x)[N]) {
     }
 }
 
+// Overlapping launches ("programmatic dependent launch"): a kernel may be placed on the GPU while the kernel before it is
+// still running. Every block first waits until all earlier kernels are done and their results are visible, and only then lets
+// the next kernel come in, so whatever was written two or more launches ago is complete when a block starts.
+G5D void dep_wait() { asm volatile("griddepcontrol.wait;" ::: "memory"); }
+G5D void dep_next() { asm volatile("griddepcontrol.launch_dependents;" ::: "memory"); }
+G5D void in_order() { dep_wait(); dep_next(); }
+
 // Register hand-over between warpgroups of one block (all four warps of a warpgroup execute it).
 template <int N> G5D void regs_dec() { asm volatile("setmaxnreg.dec.sync.aligned.u32 %0;" ::"n"(N)); }
 template <int N> G5D void regs_inc() { asm volatile("setmaxnreg.inc.sync.aligned.u32 %0;" ::"n"(N)); }
@@ -244,10 +251,16 @@ inline int map3d(CUtensorMap* m, void const* base, CUtensorMapDataType type, int
     cuuint32_t box[3] = {cuuint32_t(128 / esize), cuuint32_t(box_rows), 1};
     return make_map(m, base, type, 3, dim, stride, box);
 }
-template <class F, class... A> int launch(F fn, dim3 grid, int threads, size_t smem, cudaStream_t s, A const&... args) {
-    cudaError_t e = cudaFuncSetAttribute(fn, cudaFuncAttributeMaxDynamicSharedMemorySize, smem);
-    if (e != cudaSuccess) return static_cast<int>(e);
-    fn<<<grid, threads, smem, s>>>(args...);
-    return static_cast<int>(cudaGetLastError());
+inline int& overlap() { static int on = 1; return on; }                                // set by ``g5_overlap``
+template <class... E, class... A> int launch(void (*fn)(E...), dim3 grid, int threads, size_t smem, cudaStream_t s, A&&... args) {
+    if (smem) {
+        const cudaError_t e = cudaFuncSetAttribute(fn, cudaFuncAttributeMaxDynamicSharedMemorySize, smem);
+        if (e != cudaSuccess) return static_cast<int>(e);
+    }
+    cudaLaunchAttribute at;
+    at.id = cudaLaunchAttributeProgrammaticStreamSerialization;
+    at.val.programmaticStreamSerializationAllowed = 1;
+    const cudaLaunchConfig_t config{grid, dim3(threads), smem, s, &at, overlap() ? 1u : 0u};
+    return static_cast<int>(cudaLaunchKernelEx(&config, fn, std::forward<A>(args)...));
 }
 }  // namespace g5

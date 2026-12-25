@@ -28,6 +28,7 @@ constexpr int D_ST = 10, D_TILES = 256, D_Q8 = D_ST * 8192, D_TAB = D_Q8 + 16384
               D_BAR = D_ROW + 1536, D_BYTES = D_BAR + 2 * D_ST * 8;
 
 __global__ void __launch_bounds__(640, 1) disc_kernel(const __grid_constant__ DiscArgs a) {
+    in_order();
     extern __shared__ __align__(1024) char buf[];
     u64 *full = reinterpret_cast<u64*>(buf + D_BAR), *empty = full + D_ST;
     float *tab = reinterpret_cast<float*>(buf + D_TAB), *row_s = reinterpret_cast<float*>(buf + D_ROW);
@@ -194,6 +195,7 @@ struct RankArgs {
 constexpr int R_SORT = 8 * 2048 * 4, R_ROWS = R_SORT + 2048 * 8, R_SUM = R_ROWS + 3 * 128, R_BYTES = R_SUM + 256 * 128;
 
 __global__ void __launch_bounds__(256) rank_kernel(const __grid_constant__ RankArgs a) {
+    in_order();
     extern __shared__ __align__(1024) char buf[];
     const int nh = 4 * a.nkv, u = blockIdx.x, h = u % nh, t = threadIdx.x, lane = t & 31, wp = t >> 5;
     const RowBlock rb = a.rb[u / nh];
@@ -340,6 +342,7 @@ struct PackArgs {
 constexpr int P_MAP = 0, P_BAL = 65536, P_CNT = P_BAL + 512 * 4, P_KV = P_CNT + 512 * 4, P_BYTES = P_KV + 1024;
 
 template <int K> __global__ void __launch_bounds__(512) pack_kernel(const __grid_constant__ PackArgs a) {      // K * 512 >= heads * cap
+    in_order();
     extern __shared__ __align__(1024) char buf[];
     const int b = blockIdx.x, t = threadIdx.x, lane = t & 31, wp = t >> 5, nkv = a.table.nkv, nh = 4 * nkv;
     const RowBlock rb = a.rb[b];
