@@ -133,6 +133,19 @@ def make_arm(name, model):
     return Stable(spec, int(skip) / 100)
 
 
+def pass_model(trace):
+    """Pass time as a linear function of what the pass did: ``[constant, per live row, per clean row, per million cached
+    tokens read]`` in ms, with the averages of the run. Used to price the official panels, whose prompt lengths differ."""
+    import numpy as np
+    x = np.array([(1., n, m, t / 1e6) for n, m, _, t in trace])
+    y = np.array([1e3 * s for _, _, s, _ in trace])
+    keep = y < 3 * np.median(y)                                          # passes that also copied a prompt's FP8 keys
+    k, *_ = np.linalg.lstsq(x[keep], y[keep], rcond=None)
+    err = float(np.abs(x[keep] @ k - y[keep]).mean() / y[keep].mean()) if keep.any() else None
+    return dict(ms=[round(float(v), 5) for v in k], mean_abs_error=err, mean=[round(float(v), 4) for v in x.mean(0)[1:]], slow_passes=int((~keep).sum()),
+                slow_pass_seconds=round(float(y[~keep].sum() / 1e3), 3))
+
+
 def cmd_engine(a):
     import torch
     torch.set_grad_enabled(False)
@@ -163,12 +176,13 @@ def cmd_engine(a):
                 got = e.run(reqs)
                 assert kind == "parity" or arm.name.startswith("sota:risa") or before == gate.snapshot(), "a kernel was compiled or a graph captured while timed"
                 N = sum(sum(q.calls) for q in reqs)
-                full = sorted(dt for n, _, dt in e.trace if n == a.slots)
+                full = sorted(dt for n, _, dt, _ in e.trace if n == a.slots)
                 rec = dict(kind=kind, panel=panel, arm=name, items=len(rows), slots=a.slots, steps=N, blocks=sum(len(q.calls) for q in reqs),
                            new_tokens=sum(len(q.tokens) for q in reqs), finished=sum(q.finished for q in reqs), seconds=got["seconds"],
                            prefill_seconds=got["prefill_seconds"], passes=got["passes"], full_passes=len(full),
                            full_pass_ms=1e3 * full[len(full) // 2] if full else None, full_pass_mean_ms=1e3 * sum(full) / len(full) if full else None,
-                           ms_per_step=1e3 * (got["seconds"] - got["prefill_seconds"]) / max(1, N))
+                           ms_per_step=1e3 * (got["seconds"] - got["prefill_seconds"]) / max(1, N), pass_model=pass_model(e.trace),
+                           prompts=[[n, round(t, 5)] for n, t in e.fills])
                 out.append(rec)
                 for r, q in zip(rows, reqs):
                     keep(model, "engine" if kind == "parity" else "engine_full", name, r, q.tokens, N=sum(q.calls), C=len(q.calls), eos=q.finished)

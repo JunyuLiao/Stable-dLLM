@@ -304,7 +304,7 @@ class ToyEngine(en.Engine):
         self.cmd, self.clean, self.table, self.rec = [t.numpy() for t in self.pinned]
         self.live, self.holding, self.fp8 = [None] * slots, [None] * slots, [False] * slots
         self.arm, self.arms, self.cache, self.ran, self.filler = None, {}, {}, [], None
-        self.trace, self.filled = [], 0.
+        self.trace, self.fills = [], []
         self.tokens, self.rules = np.full((slots, self.cap + 128), -1), [None] * slots
         self.owner, self.lists, self.copied = [None] * bb.SMS, [None] * slots, 0
 

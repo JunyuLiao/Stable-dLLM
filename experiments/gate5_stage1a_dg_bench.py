@@ -5,6 +5,8 @@
     steps    device time of the native, all-kept, held and refresh graphs on the inputs that a request of each length left in
              place (FULL build only), so a per-step crossover does not depend on how many steps a request takes
     live     whole requests: decode time per denoising call, S / N, for each arm and prompt length
+    parts    the kernels of the five GLOBAL layers on the synthetic paged cache of ``gate2i_e2e.GeomDG``, before and after this
+             gate (no engine is built)
 
 Prompts come from one exposed item, cut or repeated to the wanted length; outputs are compared by digest and never scored.
 """
@@ -153,10 +155,79 @@ def cmd_steps(args, worker, sparse, r, d2i, gate):
     return out
 
 
+def cmd_parts(args):
+    """Same cache, queries and kept tiles on both sides. ``bos``: the PyTorch operations for token 0, which run in every
+    timing of a selection kernel and are taken off again."""
+    import torch
+    from experiments import gate1_11_kernels as k11
+    from experiments import gate1_13_kernels as k13
+    from experiments import gate2i_e2e as e
+    from experiments import gate2i_policy as gp
+    from experiments import gate5_stage1a_dg as dg
+    out = {}
+    with b.session("dg_parts") as (gate, clk, pt):
+        e.setup(c.STUDY / "before")
+        for n in args.lengths:
+            c.checkpoint()
+            length = min(n + dg.CANVAS, CONTEXT)
+            g = e.GeomDG(length, gate)
+            st, res, L, U = g.st, g.res, range(len(dg.GLOBAL)), dg.UNITS
+            each = lambda fn: (lambda: [fn(l) for l in L] and None)
+            maps = [m.clone() for m in g.keep]
+            sg = dg.SparseGlobal(ranks=args.ranks)
+            sg.cache, sg.table = [st.cache] * len(L), st.table
+            row = dg.step_row(length, length - dg.CANVAS)
+            sg.write_row(row[:9] + [row[9], max(0, 64 * row[4] - dg.CANVAS), 0])            # one canvas of new FP8 keys
+            for l in L:
+                sg.scales(l)
+                sg.select(l, st.query, st.cache, st.table)
+            chain = sg.call
+
+            def only(*names):
+                def fn(l):
+                    sg.call = lambda name, *a: chain(name, *a) if name in names else None
+                    try:
+                        sg.select(l, st.query, st.cache, st.table)
+                    finally:
+                        sg.call = chain
+                return each(fn)
+            ops = dict(before_dense=g.ops["attn_dense"], before_allkept=g.ops["attn_allkept"], before_held=g.ops["attn_held"], before_refresh=g.ops["attn_ref"],
+                       before_fp8_store=g.ops["commit_fp8"], before_discovery=each(lambda l: k13.dg_fp8_fast_lse_discovery(
+                           st.q3, st.cache, st.table, st.f8.buf, st.f8.chan, g.m0, length, out=g.lm[l], qh=st.q3.stride(0), qr=st.q3.stride(1))),
+                       before_anchor=each(lambda l: gp.dg_anchor(st.q3, st.cache, st.table, st.f8, g.m0, length, g.plan, g.lm[l], g.keep[l], g.work)),
+                       before_pages=each(lambda l: res.refresh(l, maps[l], st.cache, st.table, length, st.n, st.splits)),
+                       select=each(lambda l: sg.select(l, st.query, st.cache, st.table)), bos=only(), store8=only("g5_dg_store8"), disc=only("g5_dg_disc"),
+                       rank=only("g5_dg_rank"), pack=only("g5_dg_pack"), held=each(lambda l: sg.attention("held", l, st.query, st.cache, st.table, st.output)))
+            graphs = e.capture(ops)
+            for l in L:                                                                     # both consumers read the same tiles
+                res.refresh(l, maps[l], st.cache, st.table, length, st.n, st.splits)
+                mine = sg.fa4.layer(dg.GLOBAL[l], 32)
+                mine.pages[:, :res.layers[l].pages.shape[1]] = res.layers[l].pages
+                sg.count[l][:, 0] = maps[l][:, :g.m0].sum(1)
+            pt.scope = f"dg_parts|{n}"
+            keep = [(m.clone(), x.clone()) for m, x in ((sg.fa4.layer(dg.GLOBAL[l], 32).pages, sg.count[l]) for l in L)]
+
+            def reload():
+                for l, (pages, count) in zip(L, keep):
+                    sg.fa4.layer(dg.GLOBAL[l], 32).pages.copy_(pages)
+                    sg.count[l].copy_(count)
+            pt.time_jobs(graphs, {k: (k, reload if k == "held" else None) for k in graphs}, args.rounds, 10, gate, seed=n)
+            stats = pt.stats()
+            for k in ("store8", "disc", "rank", "pack"):
+                stats[k] = dict(stats[k], with_bos_ms=stats[k]["ms"], ms=stats[k]["ms"] - stats["bos"]["ms"])
+            union = torch.stack([m.view(dg.KV, -1, m.shape[1]).any(1).sum() for m in maps]).float().mean()
+            out[str(n)] = dict(visible_tokens=length, stats=stats, tiles_read=float(union), tiles_kept=float(torch.stack([m.sum() for m in maps]).float().mean()))
+            print(n, {k: round(1e3 * v["ms"] / 5, 1) for k, v in stats.items()}, "us/layer", flush=True)
+            del g, st, res, sg, graphs, ops, maps, keep, chain
+            b.free()
+            c.write_timed(c.STUDY / "bench" / f"dg_parts_{args.tag}.json", clk, model="dg", results=out, ranks=args.ranks)
+    c.finish_timed()
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmds", nargs="+", choices=("parity", "steps", "live"))
-    ap.add_argument("--mode", choices=("FULL", "PIECEWISE"), required=True)
+    ap.add_argument("cmds", nargs="+", choices=("parity", "steps", "live", "parts"))
+    ap.add_argument("--mode", choices=("FULL", "PIECEWISE"), default="FULL")
     ap.add_argument("--lengths", type=int, nargs="+", default=list(LENGTHS))
     ap.add_argument("--items", type=int, default=3)
     ap.add_argument("--max-tokens", type=int, default=768)
@@ -166,6 +237,11 @@ def main(argv=None):
     ap.add_argument("--tag", default="r0")
     args = ap.parse_args(argv)
     os.umask(0o077)
+    if args.cmds == ["parts"]:
+        cmd_parts(args)
+        print("done dg parts", f"lease {c.lease_hours():.3f} h", flush=True)
+        sys.stdout.flush()
+        os._exit(0)
     c.frozen_protocol()
     c.bind()
     c.checkpoint()

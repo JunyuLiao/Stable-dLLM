@@ -167,6 +167,7 @@ class Native:
         maps = g18e.synthetic_maps(s.U, T, m0, st.L, self.budget, torch.Generator().manual_seed(29))
         for l in range(st.L):
             self.put(l, pack_lists(case, maps[l].cpu()))
+        self.tiles = dict(kept_per_layer=sum(int(x.sum()) for x in maps) / st.L, read_per_layer=sum(int(x.view(s.KV, 4, T).any(1).sum()) for x in maps) / st.L)
         full = pack_lists(case, torch.ones(s.U, T, dtype=torch.bool))
         i32 = dict(dtype=torch.int32, device="cuda")
         pad = lambda x: torch.nn.functional.pad(x, (0, st.tcap - x.shape[1]))
@@ -176,8 +177,8 @@ class Native:
         self.setup = dict(
             dense=lambda: (st.ids[:32 * B].copy_(ids.view(-1)), st.set_rows(live)),
             sparse=lambda: (st.ids[:32 * B].copy_(ids.view(-1)), st.set_rows(live, budget=self.budget)),
-            commit=lambda: (st.ids[:32 * B].copy_(ids.view(-1)), st.set_rows((), clean)),
-            fused=lambda: (st.ids[:32 * B].copy_(nxt.view(-1)), st.ids[32 * B:64 * B].copy_(ids.view(-1)), st.set_rows([length] * B, clean)))
+            commit=lambda **kw: (st.ids[:32 * B].copy_(ids.view(-1)), st.set_rows((), clean, **kw)),
+            fused=lambda **kw: (st.ids[:32 * B].copy_(nxt.view(-1)), st.ids[32 * B:64 * B].copy_(ids.view(-1)), st.set_rows([length] * B, clean, **kw)))
         self.passes = dict(dense=("dense", lambda: st.run(B)), commit=("commit", lambda: st.run(0, B)), fused=("fused", lambda: st.run(B, B)),
                            held=("sparse", lambda: st.run(B, mode=1)), refresh=("sparse", lambda: st.run(B, mode=1, attention=self.refresh)),
                            allkept=("sparse", lambda: st.run(B, mode=1, attention=self.allkept)))
@@ -288,6 +289,8 @@ class Native:
                 fn()
             graphs[name] = (g, None)
             jobs[name] = (name, self.setup[tables])
+            if name in ("commit", "fused"):                                     # the same graph as dense decoding uses it: no FP8 keys
+                jobs[f"{name}_plain"] = (name, lambda load=self.setup[tables]: load(fp8=False))
         self.st.fixed = None
         return graphs, jobs
 
@@ -306,7 +309,7 @@ def cmd_after(args):
             st = pt.stats()
             ms = {k: v["ms"] for k, v in st.items()}
             experts = [r.unique().numel() for r in n.routes["dense"][1:]] if n.routes else None
-            out[n.name] = dict(steps={k: ms[k] for k in n.passes if k in ms}, stats=st, layers=n.L, budget=n.budget, experts_per_layer=experts,
+            out[n.name] = dict(steps={k: ms[k] for k in (*n.passes, "commit_plain", "fused_plain") if k in ms}, stats=st, layers=n.L, budget=n.budget, tiles=n.tiles, experts_per_layer=experts,
                                launches=launches(n), seconds=round(time.time() - t0, 1))
             show(n.name, out[n.name]["steps"], ms, n.L, n.parts)
             del n, graphs, jobs

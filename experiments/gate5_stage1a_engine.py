@@ -159,7 +159,8 @@ class Engine:
         self.cmd, self.clean, self.table, self.rec = [t.numpy() for t in self.pinned]
         self.live, self.holding, self.fp8 = [None] * slots, [None] * slots, [False] * slots
         self.arm, self.arms, self.cache, self.ran, self.used = None, {}, {}, [], 0
-        self.trace, self.filled = [], 0.                   # (live rows, clean rows, seconds) of every pass; prefill seconds
+        self.trace, self.fills = [], []                    # ``(live rows, clean rows, seconds, cached tokens the live rows read)`` of every
+                                                           # pass; ``(prompt tokens, seconds)`` of every prompt written
         self.pool = torch.cuda.graph_pool_handle()
 
     # -------------------------------------------------------------------------------------------- graphs
@@ -214,7 +215,7 @@ class Engine:
                 t = time.perf_counter()
                 self.filler.prefill(i, req.prompt[:n * BLOCK])
                 torch.cuda.synchronize()
-                self.filled += time.perf_counter() - t
+                self.fills.append((n * BLOCK, time.perf_counter() - t))
                 have = True
         self.holding[i] = req.key
         self.live[i] = Live(req, have)
@@ -332,8 +333,9 @@ class Engine:
     def step(self):
         t = time.perf_counter()
         self.execute(*self.plan())
+        tokens = sum(self.live[i].start for i in self.ran)
         out = self.advance()
-        self.trace.append((len(self.ran), self.used, time.perf_counter() - t))
+        self.trace.append((len(self.ran), self.used, time.perf_counter() - t, tokens))
         return out
 
     def run(self, requests, arm=None):
@@ -342,7 +344,7 @@ class Engine:
         if arm is not None:
             self.use(arm)
         t, todo = time.perf_counter(), list(requests)
-        self.trace, self.filled = [], 0.
+        self.trace, self.fills = [], []
         for i, key in enumerate(self.holding):
             hit = next((q for q in todo if q.key == key), None)
             if hit is not None and self.live[i] is None:
@@ -353,4 +355,4 @@ class Engine:
                 if self.live[i] is None and todo:
                     self.admit(i, todo.pop(0))
             self.step()
-        return dict(seconds=time.perf_counter() - t, prefill_seconds=self.filled, passes=len(self.trace))
+        return dict(seconds=time.perf_counter() - t, prefill_seconds=sum(t for _, t in self.fills), passes=len(self.trace))

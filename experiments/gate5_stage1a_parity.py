@@ -5,10 +5,15 @@ Each ``check_*`` function returns ``dict(ok=bool, ...numbers)``. Two kinds of ba
 * bit-exact: tile selection against the frozen Triton chain, the KV / FP8 store, and row results across batch sizes;
 * rounding only: outputs of matrix products and attention. FP32 sums in another order round differently in BF16, so the
   native result must be as close to an FP64 / FP32 reference as the existing kernel is, with cosine >= 0.99999.
+
+    python -m experiments.gate5_stage1a_parity --suite SUITE|DG_SUITE [--names ...] --tag r0
 """
 from __future__ import annotations
 
+import argparse
 import math
+import os
+import sys
 
 from experiments import gate5_stage1a_common as c
 
@@ -798,3 +803,29 @@ def run(names=None, suite=None, log=print):
         out[name] = r
         log(f"{'ok  ' if r['ok'] else 'FAIL'} {name} {time.time() - t:.1f}s {({k: v for k, v in r.items() if k != 'ok'})}")
     return out
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--suite", choices=("SUITE", "DG_SUITE"), default="SUITE")
+    ap.add_argument("--names", nargs="*", default=None)
+    ap.add_argument("--tag", default="r0")
+    args = ap.parse_args(argv)
+    os.umask(0o077)
+    c.frozen_protocol()
+    c.bind()
+    c.checkpoint()
+    c.lease_env()
+    import torch
+    with torch.inference_mode():
+        out = run(args.names, globals()[args.suite])
+    c.write_public(c.STUDY / "bench" / f"parity_{args.suite.lower()}_{args.tag}.json", c.scrub_paths(dict(
+        gate=c.GATE, stage="kernel_parity", suite=args.suite, status="complete", cases=len(out), failed=[k for k, r in out.items() if not r["ok"]],
+        results=out, utc=c.utc(), lease_hours=round(c.lease_hours(), 4), **c.git_identity())), exist_ok=True)
+    print("done parity", args.suite, len(out), "cases,", sum(not r["ok"] for r in out.values()), "failed", flush=True)
+    sys.stdout.flush()
+    os._exit(0)
+
+
+if __name__ == "__main__":
+    main()

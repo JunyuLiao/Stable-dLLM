@@ -245,10 +245,10 @@ class Stack:
         for segs, _ in (self.table_all, self.table_last, *self.table_of):
             segs[:, 0, 0] = -1
 
-    def set_rows(self, steps=(), commits=(), *, budget=None, bos=True):
+    def set_rows(self, steps=(), commits=(), *, budget=None, bos=True, fp8=True):
         """Tables of a pass whose live blocks start at ``steps[i]`` (cache slot ``i``) and whose clean blocks start at
         ``commits[i]``: dense if ``budget`` is None, else sparse with ``budget`` (one or one per request) optional tiles
-        per head."""
+        per head. ``fp8``: clean rows also store the FP8 keys that later tile selections scan."""
         import torch
         n, S = len(steps) + len(commits), len(steps)
         rows = []
@@ -259,7 +259,7 @@ class Stack:
             else:
                 assert head_cap(b, optional_tiles(s)) <= self.stride, "the stack was built with a smaller ``keep``"
                 rows.append(row_block(i, s, flags=SELECT | (BOS if bos else 0), budget=b, heads=self.NH, c0=c0, nc=nc))
-        rows += [row_block(i, s, flags=COMMIT | STORE8) for i, s in enumerate(commits)]
+        rows += [row_block(i, s, flags=COMMIT | (STORE8 if fp8 else 0)) for i, s in enumerate(commits)]
         self.rb[:n].copy_(torch.from_numpy(np.asarray(rows, np.int32)))
         if budget is None:
             view = [(i, r[0], r[2]) for i, r in enumerate(rows)]
