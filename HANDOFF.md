@@ -1,3 +1,28 @@
+## 2026-12-25 — Gate 5 Stage 1A paused before its GPU phase (D-106): all kernels and harnesses are written and pass on CPU; nothing has run on a GPU, so there are no speed results yet
+
+Commits on `multi-models`, local and not pushed: `31b0609b0`, `df40dcb9a`, `8244dba18`, `f0957bb1e`, and the commit that adds this entry.
+
+Run facts:
+- **0 GPU-h used**; the H100 was never reserved. The queue script was stopped when the session ran out of usage, so that it could not reserve the GPU with nobody using it.
+- Protocol frozen 2026-12-25T10:19:36Z: `results/gate5_stage1a_kernel_opt_20261225/protocol/gate5_stage1a_protocol.json`. Changes need an amendment file.
+
+Done (CPU only):
+- Native SM90 kernels, shared backbone, batched engine with GPU samplers, the six published methods, DiffusionGemma sparse path for `FULL` graphs, benchmark / official-kernel / probe runners and the release script: `experiments/gate5_stage1a_*`.
+- 28 CPU tests pass (`tests/test_gate5_stage1a.py`); the GPU parity tests in that file have not run.
+- A CPU emulator ran every kernel and whole passes, and found three bugs, now fixed. It cannot show timing, missing waits, or bit-identity with the frozen Triton selection.
+
+Not done: GPU parity, all timing, the keep/revert rounds, the audited-versus-new engine comparison, the report generator, and every file of `final_report/attempt001/`.
+
+To check on the GPU: `gate2j_live.Live` and `gate2j_e2e` seem to pass `U * quota` where the commit applies the total per request, so batch 8 may have kept more tiles than its budget. This comes from reading the code and is not verified.
+
+Next:
+1. `bash results/gate5_stage1a_kernel_opt_20261225/private/take.sh attempt001` waits for two idle checks 60 s apart, then reserves the GPU and starts the 17.6 h watchdog. The lease clock starts there.
+2. Kernel parity (`experiments.gate5_stage1a_parity`: `SUITE`, then `DG_SUITE`), first with the debug build in `private/tools/debug_lib.py`, which reports a stuck barrier instead of hanging.
+3. `before` / `after` profiles at 1755 MHz, optimization rounds, probe comparison, official-kernel and selection-cost tables, DiffusionGemma crossover.
+4. Report files, privacy scan, verified release (`experiments.gate5_stage1a_release`).
+
+---
+
 ## 2026-12-24 — Gate 5 Stage 0 complete (D-104): datasets and scorers work; answers are too short for a long-decoding speedup; the full Stage 1 grid costs about 386 GPU-h
 
 Commits on `multi-models`, local and not pushed: `1d989edf6`, `338da7518`, and the commit that adds this entry.
