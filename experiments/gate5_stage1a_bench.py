@@ -248,8 +248,8 @@ class Native:
             norm=("dense", each(lambda l: (st.norm(y[l].n1, R), st.norm(y[l].n2, R)))), qkv_store=("dense", each(lambda l: st.project(l, B))),
             qkv_store_fp8=("commit", each(lambda l: st.project(l, B, only=2))), o_proj=("dense", each(lambda l: st.gemm(1, st.o, y[l].o, st.x, R, st.H, res=st.x))),
             mlp=("dense", each(lambda l: st.mlp(l, B))), head=("dense", lambda: st.head(R)))
-        for part, name in (("disc", "g5_disc"), ("rank", "g5_rank"), ("pack", "g5_pack"), ("merge_dense", "g5_merge"), ("gemm_qkv", "g5_gemm"), ("epilogue", "g5_qkv")):
-            whole = {"g5_merge": "attn_dense", "g5_gemm": "qkv_store", "g5_qkv": "qkv_store"}.get(name, "select")
+        for part, name in (("disc", "g5_disc"), ("rank", "g5_rank"), ("pack", "g5_pack"), ("merge_dense", "g5_merge")):
+            whole = "attn_dense" if name == "g5_merge" else "select"
             out[part] = (out[whole][0], self.only(out[whole][1], (name,)))
         if model == "sdar":
             out["mlp_up"] = ("dense", each(lambda l: st.gemm(2, st.h, y[l].w13, st.act, R, y[l].w2.shape[-1])))

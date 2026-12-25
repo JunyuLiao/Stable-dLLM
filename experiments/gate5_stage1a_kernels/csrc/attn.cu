@@ -343,5 +343,6 @@ extern "C" int g5_merge(void const* span, void const* part, void const* lse, voi
                         void* stream) {
     MergeArgs a{static_cast<Span const*>(span), static_cast<float const*>(part), static_cast<float const*>(lse),
                 static_cast<BF*>(out), static_cast<float*>(total), nkv};
-    return launch(merge_kernel, dim3(16, qgroups), 128, 0, static_cast<cudaStream_t>(stream), a);
+    // started early, these small blocks would pile up on the first SMs that the attention kernel leaves
+    return launch_in(Place{1, false}, merge_kernel, dim3(16, qgroups), 128, 0, static_cast<cudaStream_t>(stream), a);
 }

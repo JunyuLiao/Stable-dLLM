@@ -189,7 +189,6 @@ class Stack:
         self.PAIRS, self.VOCAB = s["PAIRS"], s["VOCAB"]
         self.steps = slots if steps is None else steps
         self.nb = nb = self.steps + (slots if commits is None else commits)
-        self.QKV = (self.NH + 2 * self.NKV) * D
         R, S, self.groups = nb * BLOCK, self.steps * BLOCK, nb * self.NKV
         bf, f32, i32 = torch.bfloat16, torch.float32, torch.int32
 
@@ -206,7 +205,7 @@ class Stack:
         # states
         ffn = max(y.w2.shape[-1] for y in weights.layers[:self.L] if not y.moe)
         self.x, self.h = new(R, self.H), new(R, self.H)
-        self.qkv, self.o, self.act = new(R, self.QKV), new(R, self.NH * D), new(R, ffn)
+        self.o, self.act = new(R, self.NH * D), new(R, ffn)
         q = new(self.groups, 128, D)
         self.q = [new(self.groups, 128, D) for _ in range(self.L)] if record else [q] * self.L
         self.part, self.lse = new(SMS + self.groups, 128, D, dtype=f32), new(SMS + self.groups, 128, dtype=f32)
@@ -287,19 +286,17 @@ class Stack:
     # -------------------------------------------------------------------------------------------- components
     def gemm(self, mode, x, w, y, m, n, res=None):
         self.call("g5_gemm", mode, x, w, y, res, m, n, w.shape[-1], x.shape[-1], y.shape[-1] if mode != 3 else 0,
-                  res.shape[-1] if res is not None else 0, SMS)
+                  res.shape[-1] if res is not None else 0, SMS, 0)
 
     def norm(self, w, rows):
         self.call("g5_rms", self.x, w, self.h, rows, self.H, self.H, self.H)
 
     def project(self, l, nb, only=0):
-        """Queries, keys and values of all rows: K, V (and the FP8 keys of clean rows) go straight to the cache."""
-        y, R = self.w.layers[l], nb * BLOCK
-        w, n = (y.qkv, self.QKV) if only == 0 else (y.qkv[self.NH * D:], 2 * self.NKV * D)
-        out = self.qkv.view(-1)[:R * n].view(R, n)
-        self.gemm(0, self.h, w, out, R, n)
-        self.call("g5_qkv", out, y.nq, y.nk, self.cs, self.q[l], self.K[l], self.V[l], self.k8[l] if self.k8 else None,
-                  self.chan[l] if self.chan else None, self.rb, nb, self.cap, self.cap, self.NH, self.NKV, self.PAIRS, only)
+        """Queries, keys and values of all rows in one launch: K, V (and the FP8 keys of clean rows) go straight to the
+        cache. ``only`` = 2: keys and values."""
+        y = self.w.layers[l]
+        self.call("g5_qkv", self.h, y.qkv, y.nq, y.nk, self.cs, self.q[l], self.K[l], self.V[l], self.k8[l] if self.k8 else None,
+                  self.chan[l] if self.chan else None, self.rb, nb, self.H, self.cap, self.cap, self.NH, self.NKV, self.PAIRS, only, SMS, 0)
 
     def attend(self, l, nb, table, mode=0, *, part=None, lse=None, total=None):
         """``mode`` 0: every tile, 1: tile lists with token 0 folded in, 2: token masks."""
@@ -346,7 +343,7 @@ class Stack:
         if self.logits is not None:
             self.gemm(0, self.h, self.w.head, self.logits, rows, self.VOCAB)
             return
-        self.call("g5_gemm", 3, self.h, self.w.head, self.slices, None, rows, self.VOCAB, self.H, self.H, 0, 0, SMS)
+        self.call("g5_gemm", 3, self.h, self.w.head, self.slices, None, rows, self.VOCAB, self.H, self.H, 0, 0, SMS, 0)
         self.call("g5_head", self.slices, self.VOCAB // 128, rows, self.top, self.conf)
 
     # -------------------------------------------------------------------------------------------- passes

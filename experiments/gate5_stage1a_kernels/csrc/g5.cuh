@@ -47,6 +47,16 @@ G5D void mbar_wait(u64* b, u32 parity) {
         "mbarrier.try_wait.parity.shared::cta.b64 P1, [%0], %1;\n"
         "@P1 bra DONE;\nbra LAB_WAIT;\nDONE:\n}" ::"r"(sp(b)), "r"(parity) : "memory");
 }
+// Clusters: groups of blocks that run at the same time and can reach each other's shared memory.
+G5D void init_fence() { asm volatile("fence.mbarrier_init.release.cluster;" ::: "memory"); }
+G5D void cluster_sync() {                                                          // all threads of all blocks of the cluster
+    asm volatile("barrier.cluster.arrive.release.aligned;" ::: "memory");
+    asm volatile("barrier.cluster.wait.acquire.aligned;" ::: "memory");
+}
+G5D void mbar_arrive_at(u64* b, int rank) {                                        // the same barrier in block ``rank`` of the cluster
+    asm volatile("{\n.reg .b32 far;\nmapa.shared::cluster.u32 far, %0, %1;\nmbarrier.arrive.shared::cluster.b64 _, [far];\n}"
+                 ::"r"(sp(b)), "r"(rank) : "memory");
+}
 // Barrier over ``threads`` threads that all execute this same instruction.
 G5D void bar(int id, int threads) { asm volatile("bar.sync %0, %1;" ::"r"(id), "r"(threads) : "memory"); }
 // Generic-proxy writes to shared memory become visible to WGMMA / TMA (async proxy).
@@ -83,6 +93,12 @@ G5D void tma2(CUtensorMap const* m, void* dst, u64* mb, int c0, int c1) {
 G5D void tma3(CUtensorMap const* m, void* dst, u64* mb, int c0, int c1, int c2) {
     asm volatile("cp.async.bulk.tensor.3d.shared::cluster.global.mbarrier::complete_tx::bytes [%0], [%1, {%3, %4, %5}], [%2];"
                  ::"r"(sp(dst)), "l"(reinterpret_cast<u64>(m)), "r"(sp(mb)), "r"(c0), "r"(c1), "r"(c2) : "memory");
+}
+
+// The same load delivered to the blocks ``mask`` of the cluster, at the same offset; each block's own barrier counts the bytes.
+G5D void tma2_cast(CUtensorMap const* m, void* dst, u64* mb, int c0, int c1, u16 mask) {
+    asm volatile("cp.async.bulk.tensor.2d.shared::cluster.global.mbarrier::complete_tx::bytes.multicast::cluster [%0], [%1, {%4, %5}], [%2], %3;"
+                 ::"r"(sp(dst)), "l"(reinterpret_cast<u64>(m)), "r"(sp(mb)), "h"(mask), "r"(c0), "r"(c1) : "memory");
 }
 
 // Plain asynchronous copy (16-byte aligned addresses, size a multiple of 16) that counts towards the same barrier.
@@ -133,6 +149,18 @@ G5D u32 pack2(float a, float b) {
 }
 G5D float lo(u32 x) { u32 y = x << 16; return *reinterpret_cast<float*>(&y); }
 G5D float hi(u32 x) { u32 y = x & 0xffff0000u; return *reinterpret_cast<float*>(&y); }
+G5D float sq8(uint4 v) {                                                            // sum of 8 squares
+    float s = lo(v.x) * lo(v.x);
+    s = fmaf(hi(v.x), hi(v.x), s);
+    s = fmaf(lo(v.y), lo(v.y), s); s = fmaf(hi(v.y), hi(v.y), s);
+    s = fmaf(lo(v.z), lo(v.z), s); s = fmaf(hi(v.z), hi(v.z), s);
+    s = fmaf(lo(v.w), lo(v.w), s); s = fmaf(hi(v.w), hi(v.w), s);
+    return s;
+}
+G5D u32 norm2(u32 x, u32 w, float f) { return pack2(bf(lo(x) * f) * lo(w), bf(hi(x) * f) * hi(w)); }
+G5D uint4 norm8(uint4 x, uint4 w, float f) {
+    return make_uint4(norm2(x.x, w.x, f), norm2(x.y, w.y, f), norm2(x.z, w.z, f), norm2(x.w, w.w, f));
+}
 G5D u32 fresh(u32 const* p) { return *static_cast<u32 const volatile*>(p); }         // not served from a stale L1 line
 template <int STEPS> G5D float shfl_sum(float x, int first = 1) {
     for (int i = 0; i < STEPS; ++i) x += __shfl_xor_sync(0xffffffff, x, first << i);
@@ -251,16 +279,41 @@ inline int map3d(CUtensorMap* m, void const* base, CUtensorMapDataType type, int
     cuuint32_t box[3] = {cuuint32_t(128 / esize), cuuint32_t(box_rows), 1};
     return make_map(m, base, type, 3, dim, stride, box);
 }
+constexpr int SMEM_MAX = 232448;                                                   // most shared memory of a block
 inline int& overlap() { static int on = 1; return on; }                                // set by ``g5_overlap``
-template <class... E, class... A> int launch(void (*fn)(E...), dim3 grid, int threads, size_t smem, cudaStream_t s, A&&... args) {
+struct Place { int cluster; bool overlap; };                                       // blocks per cluster; may start before the previous kernel ends
+template <class... E, class... A> int launch_in(Place p, void (*fn)(E...), dim3 grid, int threads, size_t smem, cudaStream_t s, A&&... args) {
     if (smem) {
         const cudaError_t e = cudaFuncSetAttribute(fn, cudaFuncAttributeMaxDynamicSharedMemorySize, smem);
         if (e != cudaSuccess) return static_cast<int>(e);
     }
-    cudaLaunchAttribute at;
-    at.id = cudaLaunchAttributeProgrammaticStreamSerialization;
-    at.val.programmaticStreamSerializationAllowed = 1;
-    const cudaLaunchConfig_t config{grid, dim3(threads), smem, s, &at, overlap() ? 1u : 0u};
+    cudaLaunchAttribute at[2];
+    unsigned n = 0;
+    if (p.overlap && overlap()) {
+        at[n].id = cudaLaunchAttributeProgrammaticStreamSerialization;
+        at[n++].val.programmaticStreamSerializationAllowed = 1;
+    }
+    if (p.cluster > 1) {
+        at[n].id = cudaLaunchAttributeClusterDimension;
+        at[n].val.clusterDim.x = p.cluster;
+        at[n].val.clusterDim.y = at[n].val.clusterDim.z = 1;
+        ++n;
+    }
+    const cudaLaunchConfig_t config{grid, dim3(threads), smem, s, at, n};
     return static_cast<int>(cudaLaunchKernelEx(&config, fn, std::forward<A>(args)...));
+}
+template <class F, class... A> int launch(F fn, dim3 grid, int threads, size_t smem, cudaStream_t s, A&&... args) {
+    return launch_in(Place{1, true}, fn, grid, threads, smem, s, std::forward<A>(args)...);
+}
+// Clusters of ``cluster`` blocks that this GPU can run at the same time.
+template <class F> int max_clusters(F fn, int cluster, int threads, size_t smem) {
+    cudaFuncSetAttribute(fn, cudaFuncAttributeMaxDynamicSharedMemorySize, smem);
+    cudaLaunchAttribute at;
+    at.id = cudaLaunchAttributeClusterDimension;
+    at.val.clusterDim.x = cluster;
+    at.val.clusterDim.y = at.val.clusterDim.z = 1;
+    const cudaLaunchConfig_t config{dim3(cluster), dim3(threads), smem, nullptr, &at, 1u};
+    int n = 0;
+    return cudaOccupancyMaxActiveClusters(&n, fn, &config) == cudaSuccess && n > 0 ? n : 1;
 }
 }  // namespace g5

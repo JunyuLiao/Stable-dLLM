@@ -34,7 +34,7 @@ def randn(*shape, seed=0, scale=1., dtype=None):
 
 
 # ------------------------------------------------------------------------------------------------ linear layers
-def check_gemm(m=32, k=2048, n=1024):
+def check_gemm(m=32, k=2048, n=1024, cut=0):
     """Modes 0 (store), 1 (residual), 2 (SwiGLU): error against FP64 compared with PyTorch's BF16 matrix product, and
     identical row results for any number of rows."""
     import torch
@@ -43,9 +43,9 @@ def check_gemm(m=32, k=2048, n=1024):
     x, w, r = randn(m, k, seed=1), randn(2 * n, k, seed=2, scale=.02), randn(m, n, seed=3)
     y = torch.empty(m, n, device="cuda", dtype=torch.bfloat16)
 
-    def run(mode, x, m, res=None):
+    def run(mode, x, m, res=None, cut=cut):
         y = torch.zeros(m, n, device="cuda", dtype=torch.bfloat16)
-        call("g5_gemm", mode, x, w, y, res, m, n, k, k, n, n, 132)
+        call("g5_gemm", mode, x, w, y, res, m, n, k, k, n, n, 132, cut)
         return y
     ref = x.double() @ w[:n].double().T
     torch_y = x @ w[:n].T
@@ -56,30 +56,31 @@ def check_gemm(m=32, k=2048, n=1024):
     a, b = compare(run(1, x, m, r), r.double() + ref), compare(r + torch_y, r.double() + ref)
     out["residual"] = dict(native=a, torch=b)
     ok &= a["cos"] >= COS and a["rel"] <= 1.05 * b["rel"] + 1e-6
-    u = x.double() @ w[n:].double().T
-    want = torch.nn.functional.silu(ref) * u
-    g, v = (x @ w.T).chunk(2, -1)
-    a, b = compare(run(2, x, m), want), compare(torch.nn.functional.silu(g) * v, want)
-    out["swiglu"] = dict(native=a, torch=b)
-    ok &= a["cos"] >= COS and a["rel"] <= 1.05 * b["rel"] + 1e-6
-    if m > 32:                                                              # the same rows alone, 32 at a time
-        same = all(torch.equal(run(mode, x[i:i + 32], 32, r[i:i + 32]), run(mode, x, m, r)[i:i + 32])
-                   for mode in (0, 1, 2) for i in range(0, m, 32))
+    modes = (0, 1) if cut in (1, 3, 5) else (0, 1, 2)                       # blocks of 64 channels have no SwiGLU
+    if 2 in modes:
+        want = torch.nn.functional.silu(ref) * (x.double() @ w[n:].double().T)
+        g, v = (x @ w.T).chunk(2, -1)
+        a, b = compare(run(2, x, m), want), compare(torch.nn.functional.silu(g) * v, want)
+        out["swiglu"] = dict(native=a, torch=b)
+        ok &= a["cos"] >= COS and a["rel"] <= 1.05 * b["rel"] + 1e-6
+    if m > 32 or cut:                                                       # the same rows alone, 32 at a time
+        same = all(torch.equal(run(mode, x[i:i + 32], 32, r[i:i + 32], 0), run(mode, x, m, r)[i:i + 32])
+                   for mode in modes for i in range(0, m, 32))
         out["rows_independent_of_batch"] = same
         ok &= same
     return dict(ok=bool(ok), **out)
 
 
-def check_head(m=32, k=2048, vocab=157184):
+def check_head(m=32, k=2048, vocab=157184, cut=0):
     """Mode 3 plus the head reduction: best three tokens and top probability against the full BF16 logits."""
     import torch
     from experiments.gate5_stage1a_kernels import call
     h, w = randn(m, k, seed=5), randn(vocab, k, seed=6, scale=.05)
     logits = torch.empty(m, vocab, device="cuda", dtype=torch.bfloat16)
-    call("g5_gemm", 0, h, w, logits, None, m, vocab, k, k, vocab, 0, 132)
+    call("g5_gemm", 0, h, w, logits, None, m, vocab, k, k, vocab, 0, 132, 0)
     s = torch.zeros(vocab // 128, m, 8, device="cuda")
     top, conf = torch.zeros(m, 3, dtype=torch.int32, device="cuda"), torch.zeros(m, device="cuda")
-    call("g5_gemm", 3, h, w, s, None, m, vocab, k, k, 0, 0, 132)
+    call("g5_gemm", 3, h, w, s, None, m, vocab, k, k, 0, 0, 132, cut)
     call("g5_head", s, vocab // 128, m, top, conf)
     # ties: the lowest token id first, as torch.argmax returns
     order = torch.sort(logits.float(), dim=-1, descending=True, stable=True).indices[:, :3]
@@ -91,15 +92,30 @@ def check_head(m=32, k=2048, vocab=157184):
     return dict(ok=bool(ok), top3_mismatches=int((order.int() != top).sum()), conf_max_rel_err=err, logits=a, logits_torch=ref)
 
 
+def check_cuts():
+    """Every way ``g5_gemm`` and ``g5_qkv`` can divide a product, at row counts that do and do not fill its blocks."""
+    bad, n = [], 0
+    for cut in range(1, 10):
+        cases = [(check_gemm, dict(m=m, k=512, n=1024)) for m in (32, 64, 96, 256, 288, 512)]
+        if cut not in (1, 3, 5):                                            # blocks of 128 channels
+            cases += [(check_head, dict(m=m, k=512, vocab=128 * 37)) for m in (32, 96, 256)]
+            cases += [(check_epilogue, dict(model=model, nb=nb)) for model in ("sdar", "llada") for nb in (1, 3, 8, 11, 16)]
+        for fn, kw in cases:
+            n += 1
+            if not fn(**kw, cut=cut)["ok"]:
+                bad.append(f"{fn.__name__} {kw} cut={cut}")
+    return dict(ok=not bad, cases=n, failed=bad)
+
+
 # ------------------------------------------------------------------------------------------------ norms, rotary, store
-def check_epilogue(model="sdar", nb=2):
+def check_epilogue(model="sdar", nb=2, cut=0):
     """RMS norm and the q / k / v epilogue against the model code's BF16 operations; K, V and FP8 rows in the cache."""
     import torch
     from experiments import gate5_stage1a_backbone as bb
     from experiments.gate5_stage1a_kernels import call
     s = c.SHAPE[model]
     NH, NKV, H, P = s["NH"], s["NKV"], s["H"], s["PAIRS"]
-    R, cap, slots, D = nb * 32, 512, nb, 128
+    R, cap, slots, D = nb * 32, 64 * nb + 128, nb, 128
 
     def rms(x, w):
         xf = x.float()
@@ -116,7 +132,8 @@ def check_epilogue(model="sdar", nb=2):
     q = torch.zeros(nb * NKV, 128, D, dtype=torch.bfloat16, device="cuda")
     K, V = torch.zeros(slots * NKV, cap, D, dtype=torch.bfloat16, device="cuda"), torch.zeros(slots * NKV, cap, D, dtype=torch.bfloat16, device="cuda")
     k8, chan = torch.zeros(slots * NKV, cap, D, dtype=torch.float8_e4m3fn, device="cuda"), randn(slots * NKV, D, seed=16, dtype=torch.float32).abs() / 50 + .001
-    call("g5_qkv", qkv, wq, wk, cs, q, K, V, k8, chan, rb, nb, cap, cap, NH, NKV, P, 0)
+    one = torch.eye(qkv.shape[1], dtype=torch.bfloat16, device="cuda")          # the product itself is then exact
+    call("g5_qkv", qkv, one, wq, wk, cs, q, K, V, k8, chan, rb, nb, qkv.shape[1], cap, cap, NH, NKV, P, 0, 132, cut)
     t = qkv.view(nb, 32, NH + 2 * NKV, D)
     miss = 0
     for b, p in enumerate(starts):
@@ -760,6 +777,7 @@ def check_dg(length=8229, skip=.95, seed=0):
 
 SUITE = [("gemm_32", check_gemm, dict(m=32)), ("gemm_64", check_gemm, dict(m=64)), ("gemm_128", check_gemm, dict(m=128)),
          ("gemm_256", check_gemm, dict(m=256)), ("gemm_288", check_gemm, dict(m=288)), ("gemm_512_sdar", check_gemm, dict(m=512, k=4096, n=4096)),
+         ("product_cuts", check_cuts, dict()),
          ("head_llada", check_head, dict(m=32)), ("head_sdar_256", check_head, dict(m=256, k=4096, vocab=151936)),
          ("epilogue_sdar", check_epilogue, dict(model="sdar")), ("epilogue_llada", check_epilogue, dict(model="llada", nb=4)),
          ("dense_sdar_1x4k", check_dense, dict()), ("dense_llada_4x8k", check_dense, dict(model="llada", batch=4, length=8192)),
@@ -785,11 +803,23 @@ DG_SUITE = [("dg_8k", check_dg, dict()), ("dg_45k", check_dg, dict(length=45093,
             ("dg_128k", check_dg, dict(length=130816, seed=3)), ("dg_short", check_dg, dict(length=700, skip=.5, seed=4))]
 
 
+def install_frozen_settings():
+    """The recorded settings with which every earlier run used the frozen Triton selection chain."""
+    from experiments import gate1_13_kernels as k13
+    from experiments import gate1_14_common as g14
+    from experiments import gate2a1_common as a1
+    from experiments import gate3_kernels as k3
+    k13.install_adoption(g14.FAST_LSE_ADOPTION)
+    k3.install_fast_lse_adoption(a1.G3_FAST_LSE_ADOPTION)
+    k3.install_selector_adoption(a1.G3_SELECTOR_ADOPTION)
+
+
 def run(names=None, suite=None, log=print):
     """Run the cases (all, or those whose name contains one of ``names``); ``{name: result}``. Needs the GPU."""
     import time
     import traceback
     import torch
+    install_frozen_settings()
     out = {}
     for name, fn, kw in suite or SUITE:
         if names and not any(n in name for n in names):
