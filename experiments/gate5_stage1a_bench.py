@@ -176,7 +176,7 @@ class Native:
         live, clean = [length - 32] * B, [length - 32] * B
         self.setup = dict(
             dense=lambda: (st.ids[:32 * B].copy_(ids.view(-1)), st.set_rows(live)),
-            sparse=lambda: (st.ids[:32 * B].copy_(ids.view(-1)), st.set_rows(live, budget=self.budget)),
+            sparse=lambda: (st.ids[:32 * B].copy_(ids.view(-1)), st.set_rows(live, budget=self.budget), st.ready[1:].zero_()),     # a scan timed alone leaves its counters
             commit=lambda **kw: (st.ids[:32 * B].copy_(ids.view(-1)), st.set_rows((), clean, **kw)),
             fused=lambda **kw: (st.ids[:32 * B].copy_(nxt.view(-1)), st.ids[32 * B:64 * B].copy_(ids.view(-1)), st.set_rows([length] * B, clean, **kw)))
         self.passes = dict(dense=("dense", lambda: st.run(B)), commit=("commit", lambda: st.run(0, B)), fused=("fused", lambda: st.run(B, B)),
@@ -220,7 +220,17 @@ class Native:
         self.st.attend(l, nb, self.st.table_of[l], 1)
 
     def allkept(self, l, nb):
-        self.swapped(l, self.full, lambda: self.st.attend(l, nb, self.st.table_of[l], 1))
+        self.swapped(l, self.full, lambda: self.st.attend(l, nb, self.st.table_of[l], 1, early=True))
+
+    def with_pairs(self, run):
+        """``run`` with the attention kernel of a pass that has live and clean rows."""
+        def go():
+            self.st.fused = True
+            try:
+                run()
+            finally:
+                self.st.fused = False
+        return go
 
     def record(self, run):
         st, inner, got = self.st, self.st.call, []
@@ -242,15 +252,14 @@ class Native:
         y, R = st.w.layers, 32 * B
         each = lambda fn: (lambda: [fn(l) for l in range(L)] and None)
         out = dict(
-            attn_dense=("dense", each(lambda l: st.attend(l, B, st.table_last, 0))), attn_held=("sparse", each(lambda l: st.attend(l, B, st.table_of[l], 1))),
-            attn_allkept=("sparse", each(lambda l: self.allkept(l, B))), attn_fused=("fused", each(lambda l: st.attend(l, 2 * B, st.table_all, 0))),
+            attn_dense=("dense", each(lambda l: st.attend(l, B, st.table_last, 0, early=True))),
+            attn_held=("sparse", each(lambda l: st.attend(l, B, st.table_of[l], 1, early=True))),
+            attn_allkept=("sparse", each(lambda l: self.allkept(l, B))), attn_fused=("fused", self.with_pairs(each(lambda l: st.attend(l, 2 * B, st.table_last if l == L - 1 else st.table_all, 0, early=True)))),
             select=("sparse", each(lambda l: self.swapped(l, self.scratch, lambda: st.select(l, B)))),
+            disc=("sparse", each(lambda l: self.swapped(l, self.scratch, lambda: st.select(l, B, 1)))),
             norm=("dense", each(lambda l: (st.norm(y[l].n1, R), st.norm(y[l].n2, R)))), qkv_store=("dense", each(lambda l: st.project(l, B))),
             qkv_store_fp8=("commit", each(lambda l: st.project(l, B, only=2))), o_proj=("dense", each(lambda l: st.gemm(1, st.o, y[l].o, st.x, R, st.H, res=st.x))),
             mlp=("dense", each(lambda l: st.mlp(l, B))), head=("dense", lambda: st.head(R)))
-        for part, name in (("disc", "g5_disc"), ("rank", "g5_rank"), ("pack", "g5_pack"), ("merge_dense", "g5_merge")):
-            whole = "attn_dense" if name == "g5_merge" else "select"
-            out[part] = (out[whole][0], self.only(out[whole][1], (name,)))
         if model == "sdar":
             out["mlp_up"] = ("dense", each(lambda l: st.gemm(2, st.h, y[l].w13, st.act, R, y[l].w2.shape[-1])))
         else:
@@ -306,6 +315,7 @@ def cmd_after(args):
             graphs, jobs = n.graphs(args.only)
             pt.scope = f"{n.name}|after"
             pt.time_jobs(graphs, jobs, args.rounds, 4, gate, seed=length + batch)
+            n.st.check()
             st = pt.stats()
             ms = {k: v["ms"] for k, v in st.items()}
             experts = [r.unique().numel() for r in n.routes["dense"][1:]] if n.routes else None

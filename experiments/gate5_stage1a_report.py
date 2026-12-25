@@ -3,9 +3,9 @@
     tables   the five CSV files, ``parity_verification.json`` and ``stage2_cost_projection.json``; prints the tables of the summary
     close    after the GPU release: tests, frozen paths, privacy scan, ``receipt.json``, ``final_complete.json``
 
-Two hardware limits are used for "share of the limit": the 3.35 TB/s data-sheet bandwidth of the HBM, and one matrix
-instruction per clock and SM (2048 BF16 or 4096 FP8 multiply-adds) on 132 SMs at 1755 MHz. The limit of a component is the
-larger of its two times; launches, latency and synchronization are not in it.
+Three hardware limits are used for "share of the limit", all at 1755 MHz and 132 SMs: the 3.35 TB/s data-sheet bandwidth of
+the HBM, the tensor cores (2048 BF16 or 4096 FP8 multiply-adds per clock and SM), and for the FP8 scan the 16 exponentials
+per clock and SM. The limit of a component is the largest of these times; launches, latency and synchronization are not in it.
 """
 from __future__ import annotations
 
@@ -48,10 +48,9 @@ def r(x, n=3):
 
 
 # ------------------------------------------------------------------------------------------------ components
-def limit(nbytes, macs=0., kind="bf16"):
+def limit(nbytes, macs=0., kind="bf16", exps=0.):
     """``(us, what limits)`` for one launch group."""
-    a, b = 1e6 * nbytes / HBM, 1e6 * macs / MACS[kind]
-    return (a, "HBM") if a >= b else (b, f"{kind.upper()} tensor cores")
+    return max((1e6 * nbytes / HBM, "HBM"), (1e6 * macs / MACS[kind], f"{kind.upper()} tensor cores"), (1e6 * exps / (16 * CLOCK), "exponentials"))
 
 
 def limits(model, B, L, rec):
@@ -65,7 +64,7 @@ def limits(model, B, L, rec):
     else:                                                                  # experts read by the batch; 8 + 1 shared per row
         one = 3 * 512 * H
         ffn, active = (float(np.mean(rec["experts_per_layer"])) + 1) * one, 9 * one
-    out = dict(discovery=limit(KV * m0 * 64 * 128 + KV * 64 * 256, U * 32 * L * 128, "fp8"),
+    out = dict(discovery=limit(KV * m0 * 64 * 128 + KV * 64 * 256, U * 32 * L * 128, "fp8", U * 32 * L),
                allocator_pack=limit(U * T * 32 * 4), dense_attention=limit(KV * L * 512, U * 32 * L * 256),
                network=limit(2 * (qkv + o + ffn) + 2 * s["VOCAB"] * H / s["L"], rows * (qkv + o + active + s["VOCAB"] * H / s["L"])),
                ffn=limit(2 * ffn, rows * active), projections=limit(2 * (qkv + o), rows * (qkv + o)), lm_head=limit(2 * s["VOCAB"] * H, rows * s["VOCAB"] * H))
@@ -101,7 +100,7 @@ def component_rows():
                                  after_pct_of_limit=r(100 * us / after, 1) if us and after else "", note=note))
             add("FP8 store", x["fp8_pass"], max(0., sy["commit"] - sy["commit_plain"]), note="before: a launch of its own; after: extra time of a commit pass that also stores FP8 keys")
             add("fast_lse discovery", x["disc"], y["disc"], "discovery")
-            add("allocator + pack", x["rank_commit"] + x["pack"], y["rank"] + y["pack"], "allocator_pack", "limit counts only the table reads")
+            add("allocator + pack", x["rank_commit"] + x["pack"], y["select"] - y["disc"], "allocator_pack", "after: selection launch minus its scan; limit counts only the table reads")
             add("selection, whole chain", x["disc"] + x["rank_commit"] + x["pack"], y["select"])
             add("sparse attention consumer", x["attn_held"], y["attn_held"], "sparse_consumer", "95% skip, independent maps per query head")
             add("dense attention", sx["attn_dense"], y["attn_dense"], "dense_attention")
@@ -116,12 +115,13 @@ def component_rows():
     for n, rec in (parts or {}).get("results", {}).items():
         us = {k: 1e3 * v["ms"] / 5 for k, v in rec["stats"].items()}
         L, T = rec["visible_tokens"], -(-rec["visible_tokens"] // 64)
-        disc, dense, pack = limit(2 * 64 * (T - 4) * 512, 16 * 256 * L * 512, "fp8"), limit(2 * L * 2048, 16 * 256 * L * 1024), limit(32 * T * 128 * 4)
+        disc, dense, pack = limit(2 * 64 * (T - 4) * 512, 16 * 256 * L * 512, "fp8", 16 * 256 * L), limit(2 * L * 2048, 16 * 256 * L * 1024), limit(32 * T * 128 * 4)
         held = limit(rec["tiles_read"] * 64 * 2048, rec["tiles_kept"] * 64 * 128 * 1024)
         for part, before, after, (bound, kind), note in (
-                ("FP8 store", us["before_fp8_store"], us["store8"], (None, ""), "one canvas of new keys"),
-                ("fast_lse discovery", us["before_discovery"], us["disc"], disc, ""),
-                ("allocator + pack", us["before_anchor"] - us["before_discovery"] + us["before_pages"], us["bos"] + us["rank"] + us["pack"], pack, "with the token-0 logits; limit counts only the table reads"),
+                ("FP8 store", us["before_fp8_store"], max(0., us["select_store"] - us["select"]), (None, ""), "one canvas of new keys; after: extra time of a selection launch that also copies them"),
+                ("fast_lse discovery", us["before_discovery"], us["disc"] - us["bos"], disc, "the FP8 scan and the exact canvas tiles"),
+                ("allocator + pack", us["before_anchor"] - us["before_discovery"] + us["before_pages"], us["select"] - us["disc"] + us["bos"], pack, "with the token-0 logits; limit counts only the table reads"),
+                ("selection, whole chain", us["before_anchor"] + us["before_pages"], us["select"], (None, ""), ""),
                 ("sparse attention consumer", us["before_held"], us["held"], held, "pinned FlashAttention-4 kernel on both sides; after includes the query layout step"),
                 ("dense attention", us["before_dense"], us["before_dense"], dense, "native FlashAttention-4, unchanged")):
             rows.append(dict(model="dg", geometry=f"dg_1x{n}", component=part, unit="us/layer", before=r(before, 2), after=r(after, 2), speedup=r(before / after, 3) if after else "",

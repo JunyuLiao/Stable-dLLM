@@ -77,15 +77,15 @@ def cmd_kernels(args):
                     gen = torch.Generator().manual_seed(batch + length)
                     ops, fraction, hold = {}, {}, []
                     part, lse = torch.zeros(bb.SMS + x.KV, 128, 128, device="cuda"), torch.zeros(bb.SMS + x.KV, 128, device="cuda")
+                    work = torch.zeros(1 + x.KV, dtype=torch.int32, device="cuda")
 
                     def ours(table, mode, lists=None):
                         segs, span = table
                         hold.append((segs, span, lists))
 
                         def op():
-                            call("g5_attn", mode, x.q, x.KV, x.K, x.V, x.KV, x.cap, segs, segs.shape[1], bb.SMS, lists, None, lists.shape[1] if mode else 0,
-                                 x.out, part, lse, NKV, bb.SCALE2)
-                            call("g5_merge", span, part, lse, x.out, None, x.KV, NKV)
+                            call("g5_attn", mode, x.q, x.KV, x.K, x.V, x.KV, x.cap, segs, span, work, segs.shape[1], bb.SMS, lists, None,
+                                 lists.shape[1] if mode else 0, x.out, part, lse, None, NKV, bb.SCALE2, 1)
                             return x.out
                         return op
                     dense = tuple(torch.from_numpy(t).cuda() for t in bb.dense_segments([[(i, i, length) for i in range(batch)]], NKV, x.KV))

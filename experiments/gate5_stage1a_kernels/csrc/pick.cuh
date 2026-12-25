@@ -9,10 +9,9 @@ namespace g5 {
 template <bool EXACT> G5D void tile_lse(float const (&S)[32], float const (&rsc)[2], float (&v)[2]) {
 #pragma unroll
     for (int v1 = 0; v1 < 2; ++v1) {
-        float mx = S[2 * v1];
-#pragma unroll
-        for (int j = 1; j < 16; ++j) mx = fmaxf(mx, S[4 * (j >> 1) + 2 * v1 + (j & 1)]);
-        mx = shfl_max<2>(mx);
+        auto top2 = [&](int i) { return fmaxf(S[4 * i + 2 * v1], S[4 * i + 2 * v1 + 1]); };
+        auto top4 = [&](int i) { return fmaxf(top2(i), top2(i + 1)); };
+        const float mx = shfl_max<2>(fmaxf(fmaxf(top4(0), top4(2)), fmaxf(top4(4), top4(6))));
         const float shift = !EXACT || mx > -INFINITY ? mx * rsc[v1] : 0.f;
         float y = ex2(fmaf(rsc[v1], S[2 * v1], -shift));
 #pragma unroll
@@ -21,6 +20,13 @@ template <bool EXACT> G5D void tile_lse(float const (&S)[32], float const (&rsc)
         y += __shfl_xor_sync(0xffffffff, y, 1);
         v[v1] = (EXACT ? shift + log2_ref(y) : fmaf(rsc[v1], mx, lg2(y))) * LN2;
     }
+}
+
+// Waits until a counter in device memory, written by other blocks of the same launch, reaches ``want``.
+G5D void wait_for(int const* p, int mask, int want, int* error) {                  // a wrong table must not hang the device
+    const long long t0 = clock64();
+    while ((int(fresh(reinterpret_cast<u32 const*>(p))) & mask) != want)
+        if (clock64() - t0 > 2000000000ll) { *error = 1; return; }
 }
 
 G5D float tree(float x) {                                                          // order of the frozen normalisation
@@ -32,83 +38,81 @@ G5D float tree(float x) {                                                       
     return x;
 }
 
-// Descending bitonic sort of ``n`` (a power of two) keys by one block of ``threads`` threads. The first step of every merge
-// compares mirrored positions, so all compare-exchanges point the same way.
-G5D void sort_desc(i64* key, int n, int t, int threads) {
+// Descending bitonic sort of ``n`` (a power of two) keys by the threads of a team. The first step of every merge compares
+// mirrored positions, so all compare-exchanges point the same way.
+G5D void sort_desc(i64* key, int n, int t, Team team) {
     for (int size = 2; size <= n; size <<= 1)
         for (int d = size >> 1; d; d >>= 1) {
-            __syncthreads();
+            team.sync();
             const bool mirror = d == size >> 1;
-            for (int i = t; i < n >> 1; i += threads) {
+            for (int i = t; i < n >> 1; i += team.n) {
                 const int off = i & (d - 1), base = (i - off) << 1, x = base + off, y = mirror ? base + size - 1 - off : x + d;
                 const i64 p = key[x], q = key[y];
                 if (q > p) { key[x] = q; key[y] = p; }
             }
         }
-    __syncthreads();
+    team.sync();
 }
 
-// Which of a thread's entries are among the ``want`` best of the whole block (512 threads, entry ``e = i * 512 + t``)?
-// ``x`` = float bits of the priorities, -1 = no entry. Ties are resolved in entry order. ``ws`` = 64 shared words.
-template <int K> G5D u64 pick_best(int const (&x)[K], int want, int* ws) {
-    const int t = threadIdx.x, lane = t & 31, wp = t >> 5;
-    int *vote = ws, *per = ws + 16;
-    if (t < 4) vote[t] = 0;
-    int top = -1, valid = 0;
+// Calls ``take(e)`` for the ``want`` best of ``n`` < 65536 priorities ``x`` in shared memory (bits of non-negative floats; a
+// negative value is no entry). Equal priorities go to the lower entry. Thread ``t`` of the team looks after the entries
+// ``t, t + team.n, ...``; ``ws`` = 64 words of shared memory.
+template <class F> G5D void pick_best(int const* x, int n, int want, int* ws, int t, Team team, F const& take) {
+    const int lane = t & 31, wp = t >> 5;
+    int *cell = ws, *per = ws + 12;
+    if (t < 4) cell[t] = 0;
+    team.sync();
+    // the need-th largest value lies in [lo, hi]; eight probes per round, two 16-bit counters per word
+    i64 lo = 0, hi = 0x7f7fffff;
+    int need = want, above = 0;                                                    // ``above``: entries > hi
+    bool split = false;                                                            // exactly ``need`` entries are >= lo
+    for (int round = 0; !split && (round == 0 || lo < hi); ++round) {
+        int p[8], y[9], *c = cell + 4 * (round % 3);
+        u32 k[4] = {0, 0, 0, 0};
 #pragma unroll
-    for (int i = 0; i < K; ++i) { top = max(top, x[i]); valid += x[i] >= 0; }
+        for (int j = 0; j < 8; ++j) p[j] = int(lo + (((hi - lo + 1) * j) >> 3));
+        for (int e = t; e < n; e += team.n) {
+            const int v = x[e];
 #pragma unroll
-    for (int d = 16; d; d >>= 1) top = max(top, __shfl_xor_sync(0xffffffff, top, d));
-    if (lane == 0) per[wp] = top;
-    __syncthreads();
-    for (int w = 0; w < 16; ++w) top = max(top, per[w]);
-    int round = 0;
-    auto total = [&](int c) {                                                      // sum over the block's threads
-#pragma unroll
-        for (int d = 16; d; d >>= 1) c += __shfl_xor_sync(0xffffffff, c, d);
-        int* cell = vote + round % 3;
-        if (lane == 0) atomicAdd(cell, c);
-        if (t == 0) vote[(round + 1) % 3] = 0;                                     // last read two rounds ago
-        ++round;
-        __syncthreads();
-        return *cell;
-    };
-    auto count = [&](int v) {
-        int c = 0;
-#pragma unroll
-        for (int i = 0; i < K; ++i) c += x[i] >= v;
-        return total(c);
-    };
-    const int need = min(want, total(valid));
-    if (need <= 0) return 0;
-    // binary search for the need-th largest value ``v``; any value that separates exactly ``need`` entries ends it early
-    int v = 0, up = top, extra = 0;
-    bool split = false;
-    while (v < up && !split) {
-        const int mid = v + ((up - v + 1) >> 1), c = count(mid);
-        if (c >= need) { v = mid; split = c == need; }
-        else up = mid - 1;
-    }
-    if (!split) extra = need - count(v + 1);
-    u64 chosen = 0;
-#pragma unroll
-    for (int i = 0; i < K; ++i) chosen |= u64(split ? x[i] >= v : x[i] > v) << i;
-    for (int i = 0; !split && extra > 0 && i < K; ++i) {                           // ties at ``v``
-        const bool eq = x[i] == v;
-        const int all = __syncthreads_count(eq);
-        if (all <= extra) {
-            chosen |= u64(eq) << i;
-        } else {
-            const u32 votes = __ballot_sync(0xffffffff, eq);
-            if (lane == 0) per[wp] = __popc(votes);
-            __syncthreads();
-            int rank = __popc(votes & ((1u << lane) - 1));
-            for (int w = 0; w < wp; ++w) rank += per[w];
-            chosen |= u64(eq && rank < extra) << i;
-            __syncthreads();
+            for (int j = 0; j < 8; ++j) k[j >> 1] += u32(v >= p[j]) << (16 * (j & 1));
         }
-        extra -= all;
+#pragma unroll
+        for (int d = 16; d; d >>= 1)
+#pragma unroll
+            for (int i = 0; i < 4; ++i) k[i] += __shfl_xor_sync(0xffffffff, k[i], d);
+        if (lane == 0)
+#pragma unroll
+            for (int i = 0; i < 4; ++i) atomicAdd(c + i, int(k[i]));
+        if (t < 4) cell[4 * ((round + 1) % 3) + t] = 0;                            // last read two rounds ago
+        team.sync();
+#pragma unroll
+        for (int i = 0; i < 4; ++i) { y[2 * i] = c[i] & 0xffff; y[2 * i + 1] = u32(c[i]) >> 16; }
+        y[8] = above;
+        if (round == 0) need = min(want, y[0]);
+        if (need <= 0) return;
+        const i64 end = hi + 1;
+#pragma unroll
+        for (int j = 0; j < 8; ++j)                                                // the last probe with enough entries counts
+            if (y[j] >= need) { lo = p[j]; hi = (j < 7 ? i64(p[j + 1]) : end) - 1; above = y[j + 1]; split = y[j] == need; }
     }
-    return chosen;
+    const int v = int(lo);
+    for (int e = t; e < n; e += team.n)
+        if (split ? x[e] >= v : x[e] > v) take(e);
+    int extra = split ? 0 : need - above;                                          // entries equal to ``v`` that still fit
+    for (int first = 0; extra > 0 && first < n; first += team.n) {
+        const int e = first + t;
+        const bool eq = e < n && x[e] == v;
+        const u32 votes = __ballot_sync(0xffffffff, eq);
+        if (lane == 0) per[wp] = __popc(votes);
+        team.sync();
+        int rank = __popc(votes & ((1u << lane) - 1)), all = 0;
+        for (int w = 0; w < team.n >> 5; ++w) {
+            if (w < wp) rank += per[w];
+            all += per[w];
+        }
+        if (eq && rank < extra) take(e);
+        extra -= all;
+        team.sync();
+    }
 }
 }  // namespace g5

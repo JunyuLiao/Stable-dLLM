@@ -6,7 +6,7 @@ changes between steps (length, canvas position, tile budget, page lists) lives i
 256-token canvas are captured next to vLLM's own graph and serve every length:
 
 * ``held``     lays out the queries, reads the kept pages with the pinned FlashAttention-4 kernel, folds token 0;
-* ``refresh``  the same after selecting the tiles again (native kernels, bit-identical to the frozen chain).
+* ``refresh``  the same after selecting the tiles again (one launch, bit-identical to the frozen chain).
 
 Carrying a map to the next canvas is a ``held`` step: the tiles committed since the last refresh belong to the always-kept
 tail that every sparse step appends (``base`` in the table row), so it adds no launch. ``allkept`` is ``held`` with ``base = 0``.
@@ -26,7 +26,7 @@ GLOBAL = (5, 11, 17, 23, 29)
 UNITS, HEADS, KV, CANVAS, DIM = 32, 16, 2, 256, 512
 MAX_TOKENS, TCAP = 131072, 2048
 SPLITS = 4                          # what FA4's own rule gives for this geometry at every length above 256 tokens
-DISC_SPLITS, STORE_BLOCKS = 8, 66
+TOP_BLOCKS = 66                     # blocks per KV head that look for the largest keys
 SCALE2 = float(np.float32(1.4426950408889634))
 ALLKEPT = "allkept_fa4"
 
@@ -82,8 +82,8 @@ class SparseGlobal:
         new = lambda *s, dtype=torch.float32: torch.zeros(s, dtype=dtype, device="cuda")
         i32, n = torch.int32, len(GLOBAL)
         self.st = new(1, 12, dtype=i32)
-        self.lm, self.rmax = new(UNITS, TCAP, 128), new(UNITS, DISC_SPLITS, 128)
-        self.row, self.pmax = new(UNITS, 3, 128), new(UNITS, 4, TCAP)
+        self.lm, self.row, self.pmax = new(UNITS, TCAP, 128), new(UNITS, 3, 128), new(UNITS, 4, TCAP)
+        self.work = new(68, dtype=i32)                            # error flag and progress inside a selection launch
         self.score, self.tile = new(UNITS, ranks), new(UNITS, ranks, dtype=i32)
         self.k8 = [torch.zeros((KV, cap8, DIM), dtype=torch.float8_e4m3fn, device="cuda") for _ in range(n)]
         self.chan, self.top = [torch.ones((KV, DIM), device="cuda") for _ in range(n)], new(KV, DIM)
@@ -104,11 +104,12 @@ class SparseGlobal:
         self.cache[l] = cache
         if self.table is None or self.table.data_ptr() != table.data_ptr():
             self.table = table
+        st = self.fa4.layer(GLOBAL[l], 32)
         if kind == "refresh":
             self.select(l, q, cache, table)
-        st = self.fa4.layer(GLOBAL[l], 32)
-        self.call("g5_dg_qpack", q, q.stride(0), q.stride(1), table, self.st, self.count[l], st.q_packed, st.pages, st.lengths, st.bosk,
-                  st.pages.shape[1])
+        else:
+            self.call("g5_dg_qpack", q, q.stride(0), q.stride(1), table, self.st, self.count[l], st.q_packed, st.pages, st.lengths, st.bosk,
+                      st.pages.shape[1])
         from vllm.vllm_flash_attn.cute.interface import _flash_attn_fwd
         b = self.fa4.bind(cache)
         assert b["single"] and b["subps"] == 32
@@ -123,19 +124,22 @@ class SparseGlobal:
                                           q.stride(0), b["kp"], b["kh"], o.stride(0), o.stride(1), 1., HEADS // KV, DIM, True, num_warps=4)
         return output
 
-    def select(self, l, q, cache, table):
+    def select(self, l, q, cache, table, steps=3):
+        """New tile lists, and the queries and pages of the consumer. ``steps``: 1 FP8 copy of new keys and log-mass scan + 2 the rest."""
         import torch
-        c = (cache, cache.stride(0), cache.stride(1), cache.stride(2), table)
-        self.call("g5_dg_store8", *c, self.chan[l], self.st, self.k8[l], self.cap8, None, STORE_BLOCKS)
+        from experiments.gate5_stage1a_backbone import SMS
         # logits of token 0: the same PyTorch operations as the frozen ``dg_anchor``
         k0 = cache.index_select(0, table[:1].long())[0, :, 0, :DIM].float()
         bos = torch.einsum("hrd,hd->hr", q.transpose(0, 1).float(), k0.repeat_interleave(HEADS // KV, 0)).contiguous()
-        self.call("g5_dg_disc", q, q.stride(0), q.stride(1), *c, self.k8[l], self.cap8, self.chan[l], self.st, self.lm, self.rmax,
-                  DISC_SPLITS, TCAP, SCALE2)
-        self.call("g5_dg_rank", self.lm, self.rmax, bos, self.st, self.row, self.pmax, self.score, self.tile, DISC_SPLITS, TCAP, self.ranks)
         st = self.fa4.layer(GLOBAL[l], 32)
-        self.call("g5_dg_pack", self.score, self.tile, self.st, table, self.keep[l], st.pages, self.count[l], self.ranks, TCAP,
-                  st.pages.shape[1])
+        self.call("g5_dg_select", steps, q, q.stride(0), q.stride(1), cache, cache.stride(0), cache.stride(1), cache.stride(2), table, self.k8[l],
+                  self.cap8, self.chan[l], bos, self.st, self.lm, self.work, self.row, self.pmax, self.score, self.tile, self.keep[l], st.q_packed,
+                  st.pages, self.count[l], st.lengths, st.bosk, SMS, TCAP, self.ranks, st.pages.shape[1], SCALE2)
+
+    def check(self):
+        """Raise if a selection launch waited for its own blocks in vain since this object was built."""
+        if int(self.work[0]):
+            raise RuntimeError("incomplete selection launch: the results of this run are not valid")
 
     # -------------------------------------------------------------------------------------------- one step
     def begin(self, schedule, audit):
@@ -170,8 +174,7 @@ class SparseGlobal:
         """Channel scales of the FP8 keys of layer ``l``, once per request before its first refresh (``amax / 448``)."""
         cache = self.cache[l]
         self.top.zero_()
-        self.call("g5_dg_store8", cache, cache.stride(0), cache.stride(1), cache.stride(2), self.table, self.chan[l], self.st, self.k8[l],
-                  self.cap8, self.top, STORE_BLOCKS)
+        self.call("g5_dg_top", cache, cache.stride(0), cache.stride(1), cache.stride(2), self.table, self.st, self.top, TOP_BLOCKS)
         self.chan[l].copy_((self.top / 448.).clamp_min(1e-8))
         self.fresh = self.fresh and l + 1 < len(GLOBAL)
 
@@ -202,11 +205,15 @@ class SparseGlobal:
             if kind in ("held", "refresh") and md is not None and impl.head_size == DIM:
                 l = GLOBAL.index(int(re.search(r"layers\.(\d+)\.", layer.layer_name).group(1)))
                 assert impl.num_heads == HEADS and impl.num_kv_heads == KV and impl.scale == 1. and impl.logits_soft_cap in (None, 0.)
-                if me.eager:
-                    me.cache[l], me.table = cache, md.block_table[0]
-                    if kind == "refresh" and me.fresh:
-                        me.scales(l)
-                return me.attention(kind, l, query, cache, md.block_table[0], output)
+                if not me.eager:
+                    return me.attention(kind, l, query, cache, md.block_table[0], output)
+                me.cache[l], me.table = cache, md.block_table[0]
+                if kind == "refresh" and me.fresh:
+                    me.scales(l)
+                me.attention(kind, l, query, cache, md.block_table[0], output)
+                if l == len(GLOBAL) - 1:
+                    me.after_forward()
+                return output
             return native_forward(impl, layer, query, key, value, cache, md, output, *a, **kw)
 
         def capture(mgr, create_forward_fn, *a, **kw):
@@ -307,6 +314,7 @@ def request(worker, sparse, tokens, *, arm, seed, max_tokens, skip=None, k_min=0
     finally:
         worker.native.STATE["active"] = False
         sparse.planned = sparse.schedule = None
+    sparse.check()
     after = stat()
     ids = list(out.token_ids)
     counts = rt.finish()["counts"]

@@ -59,8 +59,13 @@ G5D void mbar_arrive_at(u64* b, int rank) {                                     
 }
 // Barrier over ``threads`` threads that all execute this same instruction.
 G5D void bar(int id, int threads) { asm volatile("bar.sync %0, %1;" ::"r"(id), "r"(threads) : "memory"); }
+struct Team {                                                                      // threads that work together: barrier and size
+    int id, n;
+    G5D void sync() const { bar(id, n); }
+};
 // Generic-proxy writes to shared memory become visible to WGMMA / TMA (async proxy).
 G5D void proxy_fence() { asm volatile("fence.proxy.async.shared::cta;" ::: "memory"); }
+G5D void proxy_fence_all() { asm volatile("fence.proxy.async;" ::: "memory"); }                          // global memory too
 G5D void wg_fence() { asm volatile("wgmma.fence.sync.aligned;" ::: "memory"); }
 G5D void wg_commit() { asm volatile("wgmma.commit_group.sync.aligned;" ::: "memory"); }
 template <int N> G5D void wg_wait() { asm volatile("wgmma.wait_group.sync.aligned %0;" ::"n"(N) : "memory"); }
@@ -232,17 +237,22 @@ enum { RB_STORE8 = 1,               // copy this block's keys to the FP8 cache
        RB_COMMIT = 32,              // clean block: its hidden rows end with the last layer's keys and values
        RB_PART = 64,                // always write partial results (the merge step then also reports the row totals)
        RB_LIST = 128,               // deal the tile lists of the last selection again (the block shares changed)
-       RB_ANCHOR = 256 };           // another method selects from this pass's queries (evaluation only)
+       RB_ANCHOR = 256,             // another method selects from this pass's queries (evaluation only)
+       RB_PAIR = 512 };             // a dense live block and the clean block before it share their loads: the live row names
+                                    // the clean row in pad[2] and deals the tiles of both; the clean row owns no attention blocks
 struct Seg {
     int qg;                         // query group (row block * nkv + KV head), -1 ends the block's table
     int kv;                         // KV head in the cache (slot * nkv + KV head)
     int begin, end;                 // entries of the list, or tiles when ``list`` is -1
     int part;                       // partial-result slot, -1 = complete (write the output)
     int len;                        // visible tokens
-    int list;                       // list id or -1
-    int fold;                       // 4-bit mask of heads that fold token 0 (token-masked mode: first visible token)
+    int list;                       // list id or -1 (pair: partial-result slot of the clean rows or -1)
+    int fold;                       // 4-bit mask of heads that fold token 0 (token-masked mode: first visible token;
+                                    // pair: visible tokens of the clean rows)
+    int pair;                       // query group of the clean rows that share this segment's loads, or -1
 };
-struct Span { int first, pieces; }; // partial results of a query group: consecutive slots; pieces = 0: written directly
+// Partial results of a query group: ``pieces`` consecutive slots (0: written directly), ``fresh`` of them from this launch.
+struct Span { int first, pieces, fresh; };
 
 // ------------------------------------------------------------------------------------------------ host helpers
 using EncodeFn = CUresult (*)(CUtensorMap*, CUtensorMapDataType, cuuint32_t, void*, const cuuint64_t*, const cuuint64_t*,
@@ -280,6 +290,14 @@ inline int map3d(CUtensorMap* m, void const* base, CUtensorMapDataType type, int
     return make_map(m, base, type, 3, dim, stride, box);
 }
 constexpr int SMEM_MAX = 232448;                                                   // most shared memory of a block
+inline int sm_count() {
+    static const int n = [] {
+        int device = 0;
+        cudaDeviceProp p;
+        return cudaGetDevice(&device) || cudaGetDeviceProperties(&p, device) ? 0 : p.multiProcessorCount;
+    }();
+    return n;
+}
 inline int& overlap() { static int on = 1; return on; }                                // set by ``g5_overlap``
 struct Place { int cluster; bool overlap; };                                       // blocks per cluster; may start before the previous kernel ends
 template <class... E, class... A> int launch_in(Place p, void (*fn)(E...), dim3 grid, int threads, size_t smem, cudaStream_t s, A&&... args) {

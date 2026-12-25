@@ -150,14 +150,36 @@ def cmd_steps(args, worker, sparse, r, d2i, gate):
             jobs = dict(dense=("native", None), allkept=("held", load(kept)), held=("held", load(held, True)), refresh=("refresh", load(refresh)))
             pt.scope = f"dg|{n}"
             pt.time_jobs(graphs, jobs, args.rounds, 1, gate, seed=n)
-            out[str(n)] = dict(prompt_tokens=start, stats=pt.stats())
-            print(n, {k: (round(v["ms"], 3), v["min_mhz"]) for k, v in out[str(n)]["stats"].items()}, flush=True)
+            out[str(n)] = dict(prompt_tokens=start, stats=pt.stats(), same_state=same_state(mgr, graphs, jobs))
+            print(n, {k: (round(v["ms"], 3), v["min_mhz"]) for k, v in out[str(n)]["stats"].items()}, out[str(n)]["same_state"], flush=True)
+    return out
+
+
+def same_state(mgr, graphs, jobs):
+    """Hidden states of the canvas after each graph on the same inputs and cache. The all-kept graph must reproduce the native
+    one, and a held step the refresh step whose tile lists it reads."""
+    import torch
+    from experiments import gate5_stage1a_dg as dg
+
+    def hidden(name):
+        graph, load = jobs[name]
+        if load:
+            load()
+        graphs[graph][0].replay()
+        torch.cuda.synchronize()
+        return mgr.hidden_states[:dg.CANVAS].clone()
+    out = {}
+    for name, a, b in (("allkept_vs_dense", "allkept", "dense"), ("dense_vs_dense", "dense", "dense"), ("held_vs_refresh", "held", "refresh")):
+        x, y = hidden(a), hidden(b)
+        d = (x.float() - y.float()).abs()
+        out[name] = dict(same_bits=bool((x == y).all()), max_abs=float(d.max()), values_differ=float((x != y).float().mean()),
+                         cos=float(torch.nn.functional.cosine_similarity(x.double().flatten(), y.double().flatten(), 0)))
     return out
 
 
 def cmd_parts(args):
-    """Same cache, queries and kept tiles on both sides. ``bos``: the PyTorch operations for token 0, which run in every
-    timing of a selection kernel and are taken off again."""
+    """Same cache, queries and kept tiles on both sides. ``bos``: the PyTorch operations for token 0, which are part of
+    ``select`` and ``disc`` (the FP8 scan alone); ``select_store`` also copies one canvas of new keys to FP8."""
     import torch
     from experiments import gate1_11_kernels as k11
     from experiments import gate1_13_kernels as k13
@@ -177,27 +199,28 @@ def cmd_parts(args):
             sg = dg.SparseGlobal(ranks=args.ranks)
             sg.cache, sg.table = [st.cache] * len(L), st.table
             row = dg.step_row(length, length - dg.CANVAS)
-            sg.write_row(row[:9] + [row[9], max(0, 64 * row[4] - dg.CANVAS), 0])            # one canvas of new FP8 keys
-            for l in L:
+            sg.write_row(row)
+            for l in L:                                                                     # scales and FP8 copy of all keys
                 sg.scales(l)
                 sg.select(l, st.query, st.cache, st.table)
+            copied = lambda new: sg.write_row(row[:10] + [64 * row[4] - new, 0])            # ``new``: keys committed since the last selection
+            copied(0)
             chain = sg.call
 
-            def only(*names):
-                def fn(l):
-                    sg.call = lambda name, *a: chain(name, *a) if name in names else None
-                    try:
-                        sg.select(l, st.query, st.cache, st.table)
-                    finally:
-                        sg.call = chain
-                return each(fn)
+            def torch_only(l):
+                sg.call = lambda *a: None
+                try:
+                    sg.select(l, st.query, st.cache, st.table)
+                finally:
+                    sg.call = chain
             ops = dict(before_dense=g.ops["attn_dense"], before_allkept=g.ops["attn_allkept"], before_held=g.ops["attn_held"], before_refresh=g.ops["attn_ref"],
                        before_fp8_store=g.ops["commit_fp8"], before_discovery=each(lambda l: k13.dg_fp8_fast_lse_discovery(
                            st.q3, st.cache, st.table, st.f8.buf, st.f8.chan, g.m0, length, out=g.lm[l], qh=st.q3.stride(0), qr=st.q3.stride(1))),
                        before_anchor=each(lambda l: gp.dg_anchor(st.q3, st.cache, st.table, st.f8, g.m0, length, g.plan, g.lm[l], g.keep[l], g.work)),
                        before_pages=each(lambda l: res.refresh(l, maps[l], st.cache, st.table, length, st.n, st.splits)),
-                       select=each(lambda l: sg.select(l, st.query, st.cache, st.table)), bos=only(), store8=only("g5_dg_store8"), disc=only("g5_dg_disc"),
-                       rank=only("g5_dg_rank"), pack=only("g5_dg_pack"), held=each(lambda l: sg.attention("held", l, st.query, st.cache, st.table, st.output)))
+                       select=each(lambda l: sg.select(l, st.query, st.cache, st.table)), select_store=each(lambda l: sg.select(l, st.query, st.cache, st.table)),
+                       disc=each(lambda l: sg.select(l, st.query, st.cache, st.table, 1)), bos=each(torch_only),
+                       held=each(lambda l: sg.attention("held", l, st.query, st.cache, st.table, st.output)))
             graphs = e.capture(ops)
             for l in L:                                                                     # both consumers read the same tiles
                 res.refresh(l, maps[l], st.cache, st.table, length, st.n, st.splits)
@@ -211,10 +234,10 @@ def cmd_parts(args):
                 for l, (pages, count) in zip(L, keep):
                     sg.fa4.layer(dg.GLOBAL[l], 32).pages.copy_(pages)
                     sg.count[l].copy_(count)
-            pt.time_jobs(graphs, {k: (k, reload if k == "held" else None) for k in graphs}, args.rounds, 10, gate, seed=n)
+            before = {"held": reload, "select": lambda: copied(0), "disc": lambda: copied(0), "select_store": lambda: copied(dg.CANVAS)}
+            pt.time_jobs(graphs, {k: (k, before.get(k)) for k in graphs}, args.rounds, 10, gate, seed=n)
+            sg.check()
             stats = pt.stats()
-            for k in ("store8", "disc", "rank", "pack"):
-                stats[k] = dict(stats[k], with_bos_ms=stats[k]["ms"], ms=stats[k]["ms"] - stats["bos"]["ms"])
             union = torch.stack([m.view(dg.KV, -1, m.shape[1]).any(1).sum() for m in maps]).float().mean()
             out[str(n)] = dict(visible_tokens=length, stats=stats, tiles_read=float(union), tiles_kept=float(torch.stack([m.sum() for m in maps]).float().mean()))
             print(n, {k: round(1e3 * v["ms"] / 5, 1) for k, v in stats.items()}, "us/layer", flush=True)

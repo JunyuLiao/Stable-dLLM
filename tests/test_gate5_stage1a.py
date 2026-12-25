@@ -75,9 +75,12 @@ def covered(segs, span, nkv, slots):
             if s[0] < 0:
                 break
             seen.setdefault(int(s[0]), []).append((int(s[2]), int(s[3]), int(s[4])))
+            if s[8] >= 0:                                                      # a pair: the clean rows of the same request
+                seen.setdefault(int(s[8]), []).append((int(s[2]), int(s[3]), int(s[6])))
     for g, pieces in seen.items():
         pieces.sort()
-        first, n = map(int, span[g])
+        first, n, fresh = map(int, span[g])
+        assert fresh == n
         want = list(range(first, first + n)) if n else [-1]
         assert [p[2] for p in pieces] == want, (g, pieces, first, n)
         parts += [p[2] for p in pieces if p[2] >= 0]
@@ -96,6 +99,15 @@ def test_dense_tables_cover_every_tile_once(nkv):
                 for h in range(nkv):
                     p = seen[row * nkv + h]
                     assert p[0][0] == 0 and p[-1][1] == bb.tiles_of(visible) and all(a[1] == b[0] for a, b in zip(p, p[1:]))
+            pairs = [(i, i, length + 32, n + i, length) for i in range(n)]
+            segs, span = bb.dense_segments([pairs], nkv, 2 * n * nkv)
+            seen = covered(segs, span, nkv, 2 * bb.SMS + 2 * n * nkv)
+            for i in range(n):
+                for h in range(nkv):
+                    p = seen[i * nkv + h]
+                    assert [x[:2] for x in p] == [x[:2] for x in seen[(n + i) * nkv + h]]
+                    assert p[0][0] == 0 and p[-1][1] == bb.tiles_of(length + 32) and all(a[1] == b[0] for a, b in zip(p, p[1:]))
+            assert {tuple(s[5:8:2]) for b in segs for s in b[:max(0, int(np.argmax(b[:, 0] < 0)))]} == {(length + 32, length)}
 
 
 def test_block_shares():
@@ -106,12 +118,15 @@ def test_block_shares():
         assert s[0][0] == 0 and all(a + n == b for (a, n), (b, _) in zip(s, s[1:])) and sum(n for _, n in s) == bb.SMS
         assert min(n for _, n in s) >= 1
     assert en.share([5.] * 8) == en.share([7.] * 8)
+    for w in ([1, 0, 3, 0], [0, 5.], [1e-3] * 7 + [0]):                                         # rows without work get no block
+        s = en.share(w)
+        assert sum(n for _, n in s) == bb.SMS and all((n > 0) == (x > 0) for (_, n), x in zip(s, w))
 
 
 def test_c_declarations_are_readable():
     from experiments import gate5_stage1a_kernels as kernels
     sig = kernels.signatures()
-    assert {"g5_gemm", "g5_attn", "g5_disc", "g5_rank", "g5_pack", "g5_sample", "g5_dg_pack"} <= set(sig)
+    assert {"g5_gemm", "g5_attn", "g5_select", "g5_sample", "g5_dg_select"} <= set(sig)
     assert all(a[-1] is kernels.c_void_p for a in sig.values())                                 # the stream comes last
 
 
@@ -214,12 +229,18 @@ TOY = dict(mask=36, split=37, delete=38)
 
 
 def toy_logits(seed, block, step, vocab=40, device="cpu"):
-    """Deterministic toy model that often loops, edits and splits."""
+    """Deterministic toy model that often edits and splits; every fourth seed swaps a few tokens back and forth, which
+    makes the rule draw random numbers to leave the loop."""
     g = torch.Generator().manual_seed(hash((seed, tuple(block), step // (1 + seed % 7))) % (2 ** 31))
     x = torch.randn(32, vocab, generator=g) * (1 + seed % 5)
     x[:, TOY["mask"]] = -20.
     if seed % 3:
         x[:, [TOY["split"], TOY["delete"]]] -= 3.
+    if seed % 4 == 3:
+        for i, t in enumerate(block):
+            if t < TOY["mask"]:
+                x[i, t] += 20.
+                x[i, t ^ 1] += 40. * (i % 32 in [(seed + 7 * j) % 32 for j in range(1 + seed % 5)])
     return x.to(device)
 
 
@@ -249,14 +270,20 @@ def best(logits):
 
 
 def test_llada_rule_equals_the_publisher():
+    draws = []
+
+    def draw(n):
+        draws.append(n)
+        return int(torch.randint(n, (1,)))
     for seed in range(160):
         tail = [int(t) for t in torch.randint(0, 30, (seed % 4 * 5,), generator=torch.Generator().manual_seed(seed))]
         want, steps = publisher_block(seed, tail)
         torch.manual_seed(seed)
-        rule = Rule("llada", tail, lambda n: int(torch.randint(n, (1,))), TOY)
+        rule = Rule("llada", tail, draw, TOY)
         while not rule.done:
             rule.update(*best(toy_logits(seed, rule.cur, rule.step)))
         assert (rule.cur, rule.step) == (want, steps), seed
+    assert len(draws) > 50 and max(draws) > 2, "the test must reach the random choice between several tokens"
 
 
 def test_sdar_rule_equals_the_native_rule():
@@ -299,7 +326,7 @@ class ToyEngine(en.Engine):
         self.model, self.slots, self.cap, self.s = model, slots, -(-cap // 128) * 128, dict(en.SAMPLER[model], stop=(7,))
         self.commits = [x for x in self.COMMITS if x <= slots]
         self.nb, self.idle = slots + max(self.commits), self.cap + 96
-        self.stack = types.SimpleNamespace(NH=32, NKV=8, stride=10 ** 6, st=None)
+        self.stack = types.SimpleNamespace(NH=32, NKV=8, stride=10 ** 6, st=None, check=lambda: None)
         self.pinned = [torch.zeros(s, dtype=torch.int32) for s in ((slots, 112), (max(self.commits), 32), (self.nb, 12), (slots, 64))]
         self.cmd, self.clean, self.table, self.rec = [t.numpy() for t in self.pinned]
         self.live, self.holding, self.fp8 = [None] * slots, [None] * slots, [False] * slots
@@ -340,6 +367,13 @@ class ToyEngine(en.Engine):
                 self.tokens[slot, start:start + 32] = self.clean[j]
                 assert bool(flags & bb.STORE8) == self.arm.fp8 and length == start + 32
                 real.append((slot, start))
+            assert (t[S + j, 8] == 0) == bool(flags & bb.PAIR)                # shared loads: the live row deals the tiles
+        mates = [int(t[i, 11]) for i in range(S) if t[i, 3] & bb.PAIR]
+        assert sorted(mates) == [S + j for j in range(c) if t[S + j, 3] & bb.PAIR]
+        for i in range(S):
+            if t[i, 3] & bb.PAIR:
+                assert t[i, 3] & bb.DENSE and mixed and tuple(t[t[i, 11], :3]) == (i, t[i, 1] - 32, t[i, 1])
+        self.pairs = getattr(self, "pairs", []) + [int(t[i, 1]) for i in range(S) if t[i, 3] & bb.PAIR]
         for i in range(S):
             slot, start, length, flags = map(int, t[i, :4])
             assert slot == i
@@ -415,6 +449,7 @@ def test_engine_equals_one_request_at_a_time(model, arm):
         e.run(todo, make())
         for q in todo:
             assert (q.tokens, q.finished, q.calls) == e.alone(q), (slots, q.key)
+        assert e.pairs and (arm != "fix@95" or not any(bb.optional_tiles(s) for s in e.pairs))    # fix@95 selects at the first step
         before = [list(q.tokens) for q in todo[:slots]]
         e2 = ToyEngine(model, slots, 1024)
         for _ in range(2):                                                    # a second arm run reuses the prompts in the cache
@@ -445,7 +480,7 @@ def test_flashblock_tables():
             places = {}
             for full in (True, False):
                 s2, p2 = a.tables([(i, start, full) for i in range(n)], [])
-                assert (p2 == a.tables([(i, start, True) for i in range(n)], [])[1]).all()        # places do not move
+                assert (p2[:, :2] == a.tables([(i, start, True) for i in range(n)], [])[1][:, :2]).all()        # places do not move
                 for block in s2:
                     for x in block:
                         if x[0] < 0:
@@ -459,7 +494,8 @@ def test_flashblock_tables():
                     prefix = sorted(set(pieces) - set(own))
                     assert (not prefix and start == 0) or (prefix[0][0] == 0 and prefix[-1][1] == bb.tiles_of(start) and
                                                            all(a[1] == b[0] for a, b in zip(prefix, prefix[1:])) and all(p[3] == start for p in prefix))
-                    first, k = p2[g]
+                    first, k, fresh = p2[g]                                      # the last table reuses the prefix
+                    assert fresh == 1
                     assert sorted(p[2] for p in pieces) == list(range(first, first + k)) and k == len(pieces)
             slots = [x[4] for b in segs for x in b[:max(0, int(np.argmax(b[:, 0] < 0)))] if x[4] >= 0]
             assert len(slots) == len(set(slots)) and max(slots) < a.own + bb.SMS + n * N
@@ -470,7 +506,7 @@ def test_flashblock_variant_uses_the_planned_rows():
     from experiments import gate5_stage1a_sota as sota
     a, n, N = sota.FlashBlock(), 4, 8
     a.st, a.S, a.own = types.SimpleNamespace(NKV=N, seg_stride=16, groups=2 * n * N, nb=2 * n), n, bb.SMS + 2 * n * N
-    a.host = [[torch.zeros(bb.SMS, 16, 8, dtype=torch.int32), torch.zeros(2 * n * N, 2, dtype=torch.int32)] for _ in range(2)]
+    a.host = [[torch.zeros(bb.SMS, 16, bb.SEG_WORDS, dtype=torch.int32), torch.zeros(2 * n * N, bb.SPAN_WORDS, dtype=torch.int32)] for _ in range(2)]
     table = np.zeros((2 * n, 12), np.int32)
     table[:n, 0], table[:n, 1] = range(n), [320, 64, 0, 4096]
     table[n:, 0], table[n:, 1], table[n:, 2], table[n:, 3] = [1, 3, 0, 0], [32, 4064, 9000, 9000], [64, 4096, 32, 32], bb.COMMIT
