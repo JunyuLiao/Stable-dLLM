@@ -86,14 +86,18 @@ class Masked(Dense):
         return layer
 
 
+WORDS = {}                                             # device constants: made in the eager warm-up launch, used inside graphs
+
+
 def block_words(keep):
     """Token masks from ``keep [..., tiles, n]``: ``n`` equal token blocks per tile -> 64-bit words ``[..., tiles]``."""
     import torch
     n = keep.shape[-1]
-    ones = (1 << (TILE // n)) - 1
-    word = [ones << (TILE // n * i) for i in range(n)]
-    word = torch.tensor([w - (1 << 64) if w >> 63 else w for w in word], dtype=torch.long, device=keep.device)
-    return (keep.long() * word).sum(-1)
+    if (n, keep.device) not in WORDS:
+        ones = (1 << (TILE // n)) - 1
+        word = [ones << (TILE // n * i) for i in range(n)]
+        WORDS[n, keep.device] = torch.tensor([w - (1 << 64) if w >> 63 else w for w in word], dtype=torch.long, device=keep.device)
+    return (keep.long() * WORDS[n, keep.device]).sum(-1)
 
 
 def top_mask(score, k):
