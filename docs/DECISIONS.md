@@ -6103,3 +6103,24 @@ Sources: `results/gate2s1_paper_sota_e2e_20261215/final_report/attempt001/` (`go
   - Warm up every arm, not only dense, and drop any timing with compiled kernels inside it.
   - Keep the official LiveCodeBench grader for every arm, although it rejects loops over `sys.stdin`.
 - Sources: `results/gate5_stage0_feasibility_20261224/final_report/attempt001/summary.md`, `stage1_recommendation.md`, `receipt.json`, `final_complete.json`.
+
+## 2026-12-26 — Close Gate 5 Stage 1A (D-106): use the new kernels and the shared backbone from Stage 1B on
+
+- **Decision:** the stack in `experiments/gate5_stage1a_*` replaces the earlier runners for dense, Stable-dLLM and, on SDAR and LLaDA, the six published methods. The method and its settings are unchanged. Stage 2 is projected at 28.4 GPU hours instead of 385.5.
+- **Fairness:** dense and sparse arms share every kernel except attention. DiffusionGemma results on native layers and on vLLM's layers are never mixed, because last bits differ. The tie rule of its router launch was corrected before closing, and its measurements were repeated.
+- **Negative results to keep:**
+  - The refresh step's key scan stays at 28–64% of the memory limit on SDAR and LLaDA, 9–59% on DiffusionGemma. Its frozen numerics need one exponential per query row and key.
+  - A fused pass is worth 1.44–1.77 separate passes, not 2.0: attention reads the cache once, the backbone still processes twice the rows.
+  - The sparse attention kernel alone is about as fast as before; held passes gain through the backbone. Fused attention alone is up to 7% slower at batch 4 and 8.
+  - Composed speedups at batch 4 and 8 are too high for live batches (SDAR 8x32K 1.59x composed, 1.22x live): requests refresh in different passes, one selecting request slows the whole batch, and the batch is not always full.
+  - With four fully independent tile maps per KV head, MAGE's kernel wins half of the cells. Our kernel must read the union of the maps.
+  - Reading ahead into the L2 cache, one launch for a whole layer, wider product tiles and clusters of four blocks all lost.
+- **Rules adopted:**
+  - PyTorch tunes the block sizes of compiled kernels by timing, and they change last bits. For bit-exact comparisons between builds, fix them (`gate5_stage1a_dg.fix_softmax_blocks`).
+  - Test choices among equal scores with real ties, also for the last place, and repeat the launch. Random inputs have no ties.
+  - Repeat whole requests: outputs that depended on the placement of cache pages passed every kernel case.
+  - LLaDA logits of two BF16 implementations can't be held to a cosine of 0.999. Use the FP32 distance and a second batch shape as controls.
+  - Time decodes of several requests with rests; at 700 W the clock falls and flatters the sparse arm.
+  - No timing of a changed kernel before its GPU parity cases pass. A kernel that hangs costs the whole reservation.
+- **Corrected:** `gate2j_live.py:198`, also used by Gate 2K, gave batch 4 and 8 twice the tile budget: about 90.6% skip instead of 95% in those live runs. Composed times and single-request runs are right.
+- Sources: `results/gate5_stage1a_kernel_opt_20261225/final_report/attempt001/summary.md`, `exploration_log.md`, `receipt.json`, `final_complete.json`.

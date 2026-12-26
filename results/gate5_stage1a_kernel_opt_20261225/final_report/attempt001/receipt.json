@@ -1,0 +1,48 @@
+{
+ "branch": "multi-models",
+ "cpu_tests": "30 passed, 94 deselected",
+ "decision": "D-106",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "README.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "5-stage1a",
+ "git_commit": "e41850ccf13e7494f288e47edd09005d12d38045",
+ "gpu_release_verified": true,
+ "gpu_tests": "94 passed, 30 deselected",
+ "hard_limit_met": true,
+ "lease_hours": 16.4718,
+ "method_tuning": "none",
+ "outputs_scored": false,
+ "parity_bars_missed": [
+  "llada_1x32768: logit cosine >= 0.999, dense and fused",
+  "llada_4x32768: logit cosine >= 0.999, dense and fused",
+  "llada_1x160: logit cosine >= 0.999, dense and fused",
+  "llada_1x192: logit cosine >= 0.999, dense and fused",
+  "llada_1x224: logit cosine >= 0.999, dense and fused",
+  "llada_1x288: logit cosine >= 0.999, dense and fused",
+  "llada_1x544: logit cosine >= 0.999, dense and fused"
+ ],
+ "parity_gates_passed": true,
+ "private_cache_purged": true,
+ "private_dir_mode": "0o700",
+ "protocol": "results/gate5_stage1a_kernel_opt_20261225/protocol/gate5_stage1a_protocol.json",
+ "pushed": false,
+ "read_only_clean": {
+  "documents_edited_by_others": false,
+  "new_changes": [],
+  "paths_checked": 400,
+  "pending_before_this_gate": [],
+  "unchanged": true
+ },
+ "sealed_reserves_opened": [],
+ "stage2_hours": {
+  "new": 28.3873,
+  "old": 385.549
+ },
+ "status": "complete",
+ "utc": "2026-12-26T11:54:19.446180+00:00"
+}

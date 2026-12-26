@@ -4197,3 +4197,29 @@ All items were seen in earlier gates. Differences in accuracy points with 95% qu
 - GPU 1.54 h. Clocks not locked; no speed claim.
 
 [Summary](../results/gate5_stage0_feasibility_20261224/final_report/attempt001/summary.md) · [Receipt](../results/gate5_stage0_feasibility_20261224/final_report/attempt001/receipt.json)
+
+## Gate 5 Stage 1A (D-106, 2026-12-26): faster kernels and one shared backbone
+
+Speed and parity only: exposed prompts and synthetic states, no output scored, method settings unchanged. H100 at a locked 1755 MHz; "before" is the fastest earlier code.
+
+|  | dense, ms/step | Stable-dLLM, ms/step | dense, ms/canvas | Stable-dLLM, ms/canvas | speedup at equal steps (range over workloads) | attention share of a dense step |
+|---|---|---|---|---|---|---|
+| SDAR 1x32K | 10.99 → 7.24 | 10.24 → 6.79 | 102 → 67 | 95 → 63 | 1.07x → **1.07x** (1.04–1.08) | 22% → 26% |
+| SDAR 4x32K | 16.67 → 12.85 | 12.97 → 9.33 | 155 → 120 | 120 → 86 | 1.29x → **1.38x** (1.34–1.41) | 43% → 53% |
+| SDAR 8x32K | 23.94 → 20.81 | 17.33 → 13.12 | 223 → 193 | 160 → 121 | 1.38x → **1.59x** (1.53–1.64) | 54% → 64% |
+| SDAR 4x64K | 22.88 → 19.23 | 15.62 → 11.72 | 213 → 179 | 144 → 108 | 1.47x → **1.65x** (1.57–1.70) | 58% → 68% |
+| LLaDA 1x32K | 8.51 → 3.43 | 8.28 → 3.40 | 87 → 35 | 74 → 30 | 1.03x → **1.01x** (1.00–1.03) | 12% → 20% |
+| LLaDA 4x32K | 11.90 → 6.80 | 10.91 → 6.01 | 122 → 69 | 98 → 54 | 1.09x → **1.13x** (1.11–1.16) | 19% → 29% |
+| LLaDA 8x32K | 15.57 → 10.31 | 13.59 → 8.46 | 159 → 105 | 121 → 75 | 1.15x → **1.22x** (1.20–1.25) | 26% → 37% |
+| LLaDA 8x64K | 19.03 → 13.90 | 15.11 → 9.91 | 194 → 142 | 134 → 87 | 1.26x → **1.41x** (1.36–1.46) | 39% → 53% |
+| LLaDA 4x128K | 17.20 → 12.22 | 13.50 → 8.38 | 176 → 125 | 120 → 74 | 1.28x → **1.46x** (1.40–1.54) | 43% → 60% |
+
+- These speedups assume a full batch whose requests refresh together. Live decodes, where they drift apart: SDAR 1x32K 1.07x, SDAR 4x32K 1.24x, SDAR 8x32K 1.22x, LLaDA 1x32K 1.04x, LLaDA 4x32K 1.08x, LLaDA 8x32K 1.18x.
+- Pass times before / after: SDAR dense 1.16–1.52x, LLaDA dense 1.38–2.51x.
+- DiffusionGemma in `FULL` graphs, native layers: Stable-dLLM over dense per step 1.17x at 16K, 1.45x at 45K, 1.85x at 90K, 2.15x at 128K; L* = 3,046 cached tokens (3,723 with vLLM's layers).
+- Held attention against the official MAGE and SparseD kernels: faster in 54 of 54 cells with tile maps like those of real decodes, in 27 of 54 with fully independent random maps.
+- Stage 2 projection: 28.4 GPU hours instead of 385.5.
+- LLaDA's whole-pass logit cosine misses 0.999 against the earlier path in 7 of 7 contexts.
+- **Correction:** the live runs of Gates 2J and 2K at batch 4 and 8 skipped about 90.6% of the tiles, not 95%.
+
+[Summary](../results/gate5_stage1a_kernel_opt_20261225/final_report/attempt001/summary.md) · [Receipt](../results/gate5_stage1a_kernel_opt_20261225/final_report/attempt001/receipt.json)

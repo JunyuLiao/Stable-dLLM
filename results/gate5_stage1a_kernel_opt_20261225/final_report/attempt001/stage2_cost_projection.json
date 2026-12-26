@@ -1,0 +1,265 @@
+{
+ "branch": "multi-models",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "README.md",
+  "experiments/gate5_stage1a_common.py",
+  "experiments/gate5_stage1a_dg.py",
+  "experiments/gate5_stage1a_dg_bench.py",
+  "experiments/gate5_stage1a_kernels/csrc/gemma.cu",
+  "experiments/gate5_stage1a_parity.py",
+  "experiments/gate5_stage1a_report.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/gate5_stage1a_kernel_opt_20261225/final_report/attempt001/exploration_log.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md",
+  "tests/test_gate5_stage1a.py"
+ ],
+ "gate": "5-stage1a",
+ "git_commit": "6cd742ccbf3e5b2ff2eb72e4ed9c311ac1dd0065",
+ "method": [
+  "steps per item: Stage 0 dense probe runs weighted by the official strata, LongBench steps per task from the Stage 0 cost model; other arms scaled by their measured steps on the same probe items",
+  "time per step: measured on the same probe items on the compiled engine with 8 slots at the locked 1755 MHz, tile and token selection of every arm included",
+  "LongBench: the probe prompts are about as long as the official ones when weighted by steps, and most slots were empty while they were timed, so the price is on the high side",
+  "LongBench prompts are written once and shared by all ten arms (SDAR, LLaDA); extra_h_if_prompts_are_not_shared is the price of not doing so",
+  "the three Stable-dLLM skip levels are priced at the measured level"
+ ],
+ "new": {
+  "models": {
+   "dg": {
+    "dense_step_over_stage0": 0.8758,
+    "measured_at_prompt_tokens": 2048,
+    "note": "one request at a time (vLLM build of Gate 2S-2); published methods keep their Stage 0 times",
+    "panels": {
+     "aime24_25_60": {
+      "dense_h": 0.0972,
+      "old_total_h": 1.656,
+      "sota_6_h": 1.122,
+      "sota_h": {
+       "BLASST": 0.177,
+       "FlashBlock": 0.188,
+       "MAGE": 0.171,
+       "RISA": 0.176,
+       "Sparse-dLLM": 0.188,
+       "Step-dLLM": 0.221
+      },
+      "stable_each_h": 0.0981,
+      "total_h": 1.5136
+     },
+     "lcb_v6_increment_175": {
+      "dense_h": 0.3416,
+      "old_total_h": 5.803,
+      "sota_6_h": 3.932,
+      "sota_h": {
+       "BLASST": 0.621,
+       "FlashBlock": 0.659,
+       "MAGE": 0.6,
+       "RISA": 0.618,
+       "Sparse-dLLM": 0.659,
+       "Step-dLLM": 0.775
+      },
+      "stable_each_h": 0.3447,
+      "total_h": 5.3078
+     },
+     "longbench_v1_3750": {
+      "dense_h": 0.6121,
+      "old_total_h": 8.306,
+      "sota_6_h": 5.469,
+      "sota_h": {
+       "BLASST": 0.903,
+       "FlashBlock": 0.986,
+       "MAGE": 0.863,
+       "RISA": 0.875,
+       "Sparse-dLLM": 0.868,
+       "Step-dLLM": 0.975
+      },
+      "stable_each_h": 0.6142,
+      "total_h": 7.9236
+     },
+     "math_500": {
+      "dense_h": 0.1813,
+      "old_total_h": 3.073,
+      "sota_6_h": 2.082,
+      "sota_h": {
+       "BLASST": 0.329,
+       "FlashBlock": 0.349,
+       "MAGE": 0.318,
+       "RISA": 0.328,
+       "Sparse-dLLM": 0.349,
+       "Step-dLLM": 0.41
+      },
+      "stable_each_h": 0.183,
+      "total_h": 2.8122
+     }
+    },
+    "stable_over_dense_step": 1.0093,
+    "total_h": 17.5573
+   },
+   "llada": {
+    "extra_h_if_prompts_are_not_shared": 1.5174,
+    "file": "results/gate5_stage1a_kernel_opt_20261225/runs/engine_llada_final.json",
+    "panels": {
+     "aime24_25_60": {
+      "dense_h": 0.0789,
+      "old_total_h": 39.13,
+      "shared_prefill_h": 0.0,
+      "sota_6_h": 0.8465,
+      "sota_h": {
+       "BLASST": 0.0995,
+       "FlashBlock": 0.059,
+       "MAGE": 0.0985,
+       "RISA": 0.386,
+       "Sparse-dLLM": 0.08,
+       "Step-dLLM": 0.1235
+      },
+      "stable_each_h": 0.0835,
+      "total_h": 1.176
+     },
+     "lcb_v6_increment_175": {
+      "dense_h": 0.0148,
+      "old_total_h": 7.971,
+      "shared_prefill_h": 0.0,
+      "sota_6_h": 0.2905,
+      "sota_h": {
+       "BLASST": 0.0132,
+       "FlashBlock": 0.021,
+       "MAGE": 0.0368,
+       "RISA": 0.1667,
+       "Sparse-dLLM": 0.013,
+       "Step-dLLM": 0.0399
+      },
+      "stable_each_h": 0.0192,
+      "total_h": 0.3628
+     },
+     "longbench_v1_3750": {
+      "dense_h": 0.167,
+      "old_total_h": 81.606,
+      "shared_prefill_h": 0.1686,
+      "sota_6_h": 1.5491,
+      "sota_h": {
+       "BLASST": 0.1999,
+       "FlashBlock": 0.2663,
+       "MAGE": 0.1885,
+       "RISA": 0.4763,
+       "Sparse-dLLM": 0.2125,
+       "Step-dLLM": 0.2056
+      },
+      "stable_each_h": 0.1387,
+      "total_h": 2.3009
+     },
+     "math_500": {
+      "dense_h": 0.1926,
+      "old_total_h": 123.052,
+      "shared_prefill_h": 0.0,
+      "sota_6_h": 1.9785,
+      "sota_h": {
+       "BLASST": 0.1207,
+       "FlashBlock": 0.1543,
+       "MAGE": 0.1716,
+       "RISA": 1.1844,
+       "Sparse-dLLM": 0.151,
+       "Step-dLLM": 0.1965
+      },
+      "stable_each_h": 0.0887,
+      "total_h": 2.4371
+     }
+    },
+    "slots": 8,
+    "total_h": 6.2768
+   },
+   "sdar": {
+    "extra_h_if_prompts_are_not_shared": 3.1367,
+    "file": "results/gate5_stage1a_kernel_opt_20261225/runs/engine_sdar_final.json",
+    "panels": {
+     "aime24_25_60": {
+      "dense_h": 0.015,
+      "old_total_h": 9.892,
+      "shared_prefill_h": 0.0,
+      "sota_6_h": 0.4342,
+      "sota_h": {
+       "BLASST": 0.0204,
+       "FlashBlock": 0.0301,
+       "MAGE": 0.0212,
+       "RISA": 0.2804,
+       "Sparse-dLLM": 0.0441,
+       "Step-dLLM": 0.038
+      },
+      "stable_each_h": 0.0174,
+      "total_h": 0.5013
+     },
+     "lcb_v6_increment_175": {
+      "dense_h": 0.0445,
+      "old_total_h": 19.736,
+      "shared_prefill_h": 0.0,
+      "sota_6_h": 0.8139,
+      "sota_h": {
+       "BLASST": 0.0417,
+       "FlashBlock": 0.0425,
+       "MAGE": 0.066,
+       "RISA": 0.5321,
+       "Sparse-dLLM": 0.0801,
+       "Step-dLLM": 0.0515
+      },
+      "stable_each_h": 0.043,
+      "total_h": 0.9874
+     },
+     "longbench_v1_3750": {
+      "dense_h": 0.1172,
+      "old_total_h": 45.624,
+      "shared_prefill_h": 0.3485,
+      "sota_6_h": 0.7777,
+      "sota_h": {
+       "BLASST": 0.131,
+       "FlashBlock": 0.0518,
+       "MAGE": 0.0875,
+       "RISA": 0.3455,
+       "Sparse-dLLM": 0.0786,
+       "Step-dLLM": 0.0832
+      },
+      "stable_each_h": 0.0545,
+      "total_h": 1.407
+     },
+     "math_500": {
+      "dense_h": 0.0555,
+      "old_total_h": 39.7,
+      "shared_prefill_h": 0.0,
+      "sota_6_h": 1.4158,
+      "sota_h": {
+       "BLASST": 0.052,
+       "FlashBlock": 0.1239,
+       "MAGE": 0.09,
+       "RISA": 0.9201,
+       "Sparse-dLLM": 0.1224,
+       "Step-dLLM": 0.1074
+      },
+      "stable_each_h": 0.0621,
+      "total_h": 1.6575
+     }
+    },
+    "slots": 8,
+    "total_h": 4.5532
+   }
+  },
+  "per_model": {
+   "dg": 17.5573,
+   "llada": 6.2768,
+   "sdar": 4.5532
+  },
+  "total_h": 28.3873
+ },
+ "old": {
+  "per_model": {
+   "dg": 18.838,
+   "llada": 251.759,
+   "sdar": 114.951
+  },
+  "runner": "one request at a time, audited runners",
+  "total_h": 385.549
+ },
+ "targets": {
+  "required_below": 60.0,
+  "stretch_below": 40.0
+ },
+ "unit": "H100 hours, one seed, every official item, 10 arms (dense, Stable-dLLM at 3 skip levels, 6 published methods)",
+ "utc": "2026-12-26T11:50:34.546512+00:00"
+}

@@ -1,0 +1,36 @@
+{
+ "branch": "multi-models",
+ "complete": true,
+ "decision": "D-106",
+ "deliverables": [
+  "summary.md",
+  "exploration_log.md",
+  "component_before_after_1755mhz.csv",
+  "e2e_before_after_1755mhz.csv",
+  "dg_full_graph_crossover_1755mhz.csv",
+  "official_kernel_comparison_1755mhz.csv",
+  "sota_selection_overhead_1755mhz.csv",
+  "parity_verification.json",
+  "stage2_cost_projection.json",
+  "gpu_release_verification.json",
+  "privacy_scan.json",
+  "receipt.json"
+ ],
+ "gate": "5-stage1a",
+ "git_commit": "e41850ccf13e7494f288e47edd09005d12d38045",
+ "gpu_release_verified": true,
+ "parity_bars_missed": [
+  "llada_1x32768: logit cosine >= 0.999, dense and fused",
+  "llada_4x32768: logit cosine >= 0.999, dense and fused",
+  "llada_1x160: logit cosine >= 0.999, dense and fused",
+  "llada_1x192: logit cosine >= 0.999, dense and fused",
+  "llada_1x224: logit cosine >= 0.999, dense and fused",
+  "llada_1x288: logit cosine >= 0.999, dense and fused",
+  "llada_1x544: logit cosine >= 0.999, dense and fused"
+ ],
+ "parity_gates_passed": true,
+ "privacy_findings": 0,
+ "private_cache_purged": true,
+ "private_dir_mode": "0o700",
+ "utc": "2026-12-26T11:54:19.497258+00:00"
+}

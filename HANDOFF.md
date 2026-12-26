@@ -1,25 +1,29 @@
-## 2026-12-25 — Gate 5 Stage 1A paused before its GPU phase (D-106): all kernels and harnesses are written and pass on CPU; nothing has run on a GPU, so there are no speed results yet
+## 2026-12-26 — Gate 5 Stage 1A complete (D-106): every pass of all three models is faster, Stable-dLLM gains more over dense, and Stage 2 falls from 386 to 28.4 GPU-h
 
-Commits on `multi-models`, local and not pushed: `31b0609b0`, `df40dcb9a`, `8244dba18`, `f0957bb1e`, and the commit that adds this entry.
+Commits on `multi-models`, local and not pushed: `31b0609b0` through the commit that adds this entry.
 
 Run facts:
-- **0 GPU-h used**; the H100 was never reserved. The queue script was stopped when the session ran out of usage, so that it could not reserve the GPU with nobody using it.
-- Protocol frozen 2026-12-25T10:19:36Z: `results/gate5_stage1a_kernel_opt_20261225/protocol/gate5_stage1a_protocol.json`. Changes need an amendment file.
+- H100: **16.47 GPU-h** in eleven leases, below the cap of 18; the first nine ended early after faults of our own unfinished kernels, the tenth after a fault of a diagnosis script. Release verified (Default, 0 MiB, 0%, 0 apps, 0 ECC, clocks reset). Privacy scan 0 findings; frozen code unchanged; AIME26, RULER-4K and the GW-45K parents not opened.
+- Nothing was scored or tuned. Tests: 30 passed, 94 deselected on CPU; 94 passed, 30 deselected on the GPU.
 
-Done (CPU only):
-- Native SM90 kernels, shared backbone, batched engine with GPU samplers, the six published methods, DiffusionGemma sparse path for `FULL` graphs, benchmark / official-kernel / probe runners and the release script: `experiments/gate5_stage1a_*`.
-- 28 CPU tests pass (`tests/test_gate5_stage1a.py`); the GPU parity tests in that file have not run.
-- A CPU emulator ran every kernel and whole passes, and found three bugs, now fixed. It cannot show timing, missing waits, or bit-identity with the frozen Triton selection.
+Conclusion:
+- **Dense passes:** SDAR 1.2–1.5x, LLaDA 1.4–2.5x, DiffusionGemma 1.1–1.3x faster than the fastest earlier code; the same kernels serve Stable-dLLM.
+- **Stable-dLLM over dense at equal steps, 8x32K:** SDAR 1.38x → 1.59x, LLaDA 1.15x → 1.22x. At batch 1 it stays near 1 (1.07x and 1.01x).
+- **Live, SDAR 8x32K gains only 1.22x**, because the requests of a batch refresh in different passes and end at different times. LLaDA reaches 1.18x live.
+- **DiffusionGemma** runs in vLLM's `FULL` graphs with the same outputs as in `PIECEWISE`, also for vLLM's own dense path; L* = 3,046 cached tokens, 1.45x at 45K, 2.15x at 128K per step.
+- **Official kernels:** ours is faster than MAGE and SparseD in 54 of 54 cells with real tile overlap, but only in 27 of 54 with fully independent maps.
+- **Not reached:** the memory limit in the refresh scan (at most 64%), 2.0 separate passes for the fused pass (1.44–1.77), and LLaDA's logit cosine of 0.999 against the old path.
+- **Correction:** the live runs of Gates 2J and 2K at batch 4 and 8 skipped about 90.6%, not 95%.
 
-Not done: GPU parity, all timing, the keep/revert rounds, the audited-versus-new engine comparison, the report generator, and every file of `final_report/attempt001/`.
+Done: `results/gate5_stage1a_kernel_opt_20261225/final_report/attempt001/` (`summary.md`, `exploration_log.md`, five CSV tables, `parity_verification.json`, `stage2_cost_projection.json`, `receipt.json`, `final_complete.json`).
 
-To check on the GPU: `gate2j_live.Live` and `gate2j_e2e` seem to pass `U * quota` where the commit applies the total per request, so batch 8 may have kept more tiles than its budget. This comes from reading the code and is not verified.
+Running: nothing from this gate. GPU released.
 
-Next:
-1. `bash results/gate5_stage1a_kernel_opt_20261225/private/take.sh attempt001` waits for two idle checks 60 s apart, then reserves the GPU and starts the 17.6 h watchdog. The lease clock starts there.
-2. Kernel parity (`experiments.gate5_stage1a_parity`: `SUITE`, then `DG_SUITE`), first with the debug build in `private/tools/debug_lib.py`, which reports a stuck barrier instead of hanging.
-3. `before` / `after` profiles at 1755 MHz, optimization rounds, probe comparison, official-kernel and selection-cost tables, DiffusionGemma crossover.
-4. Report files, privacy scan, verified release (`experiments.gate5_stage1a_release`).
+Next (for the PI):
+1. Freeze this stack, then Stage 1B. If a timing run crashes, stop its clock recorder by hand: it comes from the frozen `gate2i_clockcheck.py` and keeps running. The first use rebuilds the native library (nvcc 13.1), because `private_cache/` was deleted.
+2. Decide whether the requests of a batch should refresh together. It could bring live batches closer to the composed speedups, but it changes when tiles are selected.
+3. Decide whether DiffusionGemma's published methods need a compiled runner: they are 12.6 of the 28.4 projected hours.
+4. Correct the 95% label of the batch 4 and 8 live runs wherever the paper uses Gate 2J or 2K live numbers.
 
 ---
 
