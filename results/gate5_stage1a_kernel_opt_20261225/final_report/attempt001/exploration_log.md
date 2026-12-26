@@ -387,3 +387,23 @@ block (`start // 64`, asserted by every audited runner). The engine used `(start
 * **LLaDA prompts of more than 1,024 tokens stopped the engine:** its prefill used 64 blocks per pass, the expert launches allow 32. The limit is now checked when the buffers are made.
 * **Stage 2 hours are now steps x measured time per step.** The first version fitted the time of a pass and left out unusually slow passes, which were the selections of RISA and Sparse-dLLM.
 * **New parity cases with very short prompts** for all six published methods: the same tokens as the frozen versions (0 differences), cosine above 0.999998 for FlashBlock and RISA over several blocks.
+
+## Round 11 — is LLaDA's engine right?
+
+**Yes. Its tokens differ from the audited runner's because the model amplifies rounding, not because a rule differs.** The question came up because on short MATH prompts the audited runner left the engine's
+tokens earlier than the engine left its own (other batch shape): 3 of 5 items at the first block in which a tile is dropped.
+
+* **Rules:** budgets, caps and kept tiles equal the frozen ones for every block start up to 4,096 tokens and every skip rate. New parity cases cover contexts of two and three tiles.
+* **Whole passes:** a dense LLaDA pass on the old and the native path can differ by a logit cosine of 0.9985, once 0.88 (160 tokens, one token responsible). The old path has no rounding control here: it gives the same bits at every
+  batch size. The yardstick is therefore the same pass in FP32. In that 160-token case both paths are equally far from it (cosine 0.965 old, 0.966 native), and so is the FP32 pass itself after 0.2% noise on
+  its input (0.966).
+* **At 95% skip,** median distance to FP32 over 18 states: native 0.0082, old 0.0107, FP32 with input noise 0.0094.
+* **Cause:** LLaDA takes 8 of 256 experts per token, often by near-ties; a flipped expert changes the token's whole vector. A logit cosine of 0.99999 between two BF16 implementations is not reachable for this model.
+
+**Other findings of the final runs**
+
+* **The selection kernel refused SDAR 4x64K and LLaDA 4x128K.** Its size check counted the capacity, which includes the tile of the block being written; the tables hold only optional tiles. The check now allows
+  the one tile more. Two parity cases fill the tables to the last entry. No kernel code changed.
+* **The sparse whole pass had only been compared with my own dense pass.** It is now compared with the frozen selection and consumer. On SDAR it differs from them about as much as they differ from themselves at another batch size.
+* **Earlier gates: the live runs of Gate 2J, and of 2K which reused the code, kept twice the budget at batch 4 and 8** (`gate2j_live.py:198` passes the total of all requests where the selector expects the total of one). Measured with the
+  same selector: 9.4% of the optional tiles instead of 4.7%. Those live runs were therefore at about 90.6% skip, not 95%. Their composed times and all single-request runs are not affected.

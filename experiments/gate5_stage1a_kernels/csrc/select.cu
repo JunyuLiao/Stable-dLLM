@@ -722,11 +722,12 @@ template <int PAIRS> __global__ void __launch_bounds__(256 * PAIRS + 32, 1) sele
 
 using namespace g5;
 // ``rows`` row blocks; ``work`` holds the error flag and the tables that are 0 between launches: ``w + rows * (128 nkv + 2048)``
-// words with ``w = 1 + rows * (nkv + 1)`` rounded up to a multiple of 4. ``blocks`` must fit on the GPU together.
+// words with ``w = 1 + rows * (nkv + 1)`` rounded up to a multiple of 4. ``blocks`` must fit on the GPU together. The tables in shared
+// memory hold optional tiles, at most ``tcap - 1``: the tile of the current block is not one of them.
 extern "C" int g5_select(int scan_only, void const* q, void const* k, int kvs, i64 cap, void const* k8, i64 cap8, void const* chan, void const* rb,
                          int rows, void* lm, void* work, void* score, void* tile, void* lists, void* count, void* segs, void* span, int blocks,
                          int nkv, int tcap, int stride, int seg_stride, float scale, float scale2, void* stream) {
-    if (rows > 32 || 4 * nkv * stride > P_ENTRIES || nkv > 16 || nkv * tcap > 8192 || tcap > 2048 || stride % 4) return -1;
+    if (rows > 32 || 4 * nkv * stride > P_ENTRIES || nkv > 16 || nkv * (tcap - 1) > 8192 || tcap > 2049 || stride % 4) return -1;
     if (blocks > sm_count() || blocks <= EXACT) return -3;
     SelectArgs a{};
     if (map3d(&a.k8, k8, CU_TENSOR_MAP_DATA_TYPE_UINT8, 1, 128, cap8, kvs, 128, cap8 * 128, 64)) return -2;

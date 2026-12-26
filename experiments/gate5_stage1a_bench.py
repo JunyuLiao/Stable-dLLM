@@ -3,6 +3,7 @@
     before   every pass of Gate 2J in its fastest variant for the geometry, and the Gate 3 selection kernels
     after    the same passes, and every kernel in them, on the native stack
     parity   one pass of each kind on both sides from the same cache and tokens, next to the rounding noise of the old path
+    fp32     LLaDA only: how far the pass of either path is from the same pass in FP32, dense and at 95%, over many prompts
     live     whole decodes of exposed 32K prompts by the batched engine, against the GPU time of the same passes
 
 ``before`` and ``after`` use the synthetic cache, tokens and 95% tile maps of ``gate2j_e2e.Geom`` (same generators, so the same
@@ -395,9 +396,11 @@ def launches(n):
 def cmd_parity(args):
     """The same real state on both sides: exposed 32K prompts cut to ``length``, prefilled by the old path."""
     import torch
+    from experiments import gate1_10_kernels as k10
     from experiments import gate1_8_kernels as k8
     from experiments import gate2h_kernels as kh
     from experiments import gate2j_steps as sj
+    from experiments import gate3_kernels as k3
     from experiments import gate5_stage1a_backbone as bb
     from experiments.gate5_stage1a_parity import compare
     out = {}
@@ -418,11 +421,23 @@ def cmd_parity(args):
                 if kind == "fused":
                     op = kh.FusedCommitStep0Attn(b * s["NH"], b * s["NKV"], n, 2, scale, "cuda")
                     at = lambda l, q, k, v: op(q, k[:, :n], v[:, :n])
+                elif kind == "sparse":                                              # selection and sparse attention of the frozen path
+                    T, m0 = bb.tiles_of(n), (n - 32) // 64
+                    must, budget = range(m0, T), bb.tile_budget(n, m0, SKIP)
+                    head = bb.head_cap(budget, m0)
+                    f8 = [k10.FP8Keys(b * s["NKV"], cap, D, "cuda").extend(k, 64 * m0) for k in K]
+                    op, work = k8.FoldedSparse(b * s["NH"], T, 1, scale, "cuda", bos=True), k10.FloorWorkspace(b * s["NH"], T, 32, head, T, "cuda")
+
+                    def at(l, q, k, v):
+                        k, v = k[:, :n], v[:, :n]
+                        op.pack(k3.select_principled_fast(k3.fast_lse(q, k, f8[l].buf, f8[l].chan, scale, m0, n), must, head, s["NH"] * budget, workspace=work,
+                                                          q=q, k=k, form="r1_geo_row", tiles=T, mandatory_tiles=must, batch=b, bos=True, scale=scale, units_per_kv=4, floor=0))
+                        return op(q, k, v)
                 else:
                     op = k8.SplitDenseFused(b * s["NH"], b * s["NKV"], n, 2, scale, "cuda")
                     at = lambda l, q, k, v: op(q, k[:, :n], v[:, :n])
                 assert rows == (64 if kind == "fused" else 32)
-                return sj.make_step(args.model, eng, b, n, K, V, at, kind=kind, native=False, ids=tokens)[0]()
+                return sj.make_step(args.model, eng, b, n, K, V, at, kind="dense" if kind == "sparse" else kind, native=False, ids=tokens)[0]()
             for p in range(0, P, 32):
                 old_pass(batch, p + 32, ids[:, p:p + 32], kind="commit")
             K0, V0 = [k.clone() for k in K], [v.clone() for v in V]
@@ -477,6 +492,14 @@ def cmd_parity(args):
             full = native([P] * batch, (), block, mode=1, select=True, budget=b)
             rec["refresh_95"] = dict(logit_diff(full, ref), held_equal=bool(torch.equal(full, native([P] * batch, (), block, mode=1, budget=b))),
                                      tiles_kept=int(st.count[0].sum()), budget=b)
+            restore()
+            old = old_pass(batch, P + 32, block, kind="sparse").reshape(batch * 32, -1).clone()
+            restore()
+            twice = [torch.cat((x, x)) for x in K], [torch.cat((x, x)) for x in V]
+            noise = old_pass(2 * batch, P + 32, torch.cat((block, block)), kind="sparse", K=twice[0], V=twice[1]).reshape(2 * batch * 32, -1)[:batch * 32].clone()
+            del twice
+            rec["refresh_95_against_old_path"] = dict(native=logit_diff(full, old), old_path_other_batch_shape=logit_diff(noise, old))
+            restore()
             def every():
                 return (native([P] * batch, (), block), native([P] * batch, (), block, mode=1, select=True, budget=b), native([P] * batch, (), block, mode=1, budget=b),
                         native([P + 32] * batch, [P] * batch, torch.cat((nxt, block))))
@@ -493,6 +516,107 @@ def cmd_parity(args):
             free()
         save(args, out, clk)
     return out
+
+
+def cmd_fp32(args):
+    """LLaDA picks 8 of 256 experts per token by near-ties, so two correct BF16 passes can differ visibly. The yardstick is the
+    same pass in FP32 (experts in BF16) from the same cache, and that pass again with 0.2% noise on its input. ``--geoms``:
+    PROMPTSxLENGTH, the block starts at ``LENGTH - 64``."""
+    from statistics import median
+    import torch
+    import torch.nn.functional as F
+    from experiments import gate1_10_kernels as k10
+    from experiments import gate1_8_kernels as k8
+    from experiments import gate2j_steps as sj
+    from experiments import gate3_kernels as k3
+    from experiments import gate5_stage1a_backbone as bb
+    from experiments.gate1_10_batched_e2e import rms, rope
+    assert args.model == "llada", "SDAR has the other batch shape of the old path as its yardstick"
+    NH, NKV, L, H, VOCAB = (c.SHAPE["llada"][k] for k in ("NH", "NKV", "L", "H", "VOCAB"))
+    scale, states = D ** -.5, []
+
+    def distance(a, b):
+        row = F.cosine_similarity(a.double(), b.double(), dim=-1)
+        return dict(all=1 - float(F.cosine_similarity(a.double().flatten(), b.double().flatten(), dim=0)), median_row=1 - float(row.median()), worst_row=1 - float(row.min()),
+                    argmax_differs=int((a.argmax(-1) != b.argmax(-1)).sum()))
+    with session("fp32_llada") as (gate, clk, pt):
+        eng = engine("llada")
+        w = weights("llada", eng, copy=True)
+        prompts = c.read(PROMPTS / "live32k.llada.json")
+        for i, length in ((i, length) for n, length in args.geoms for i in range(n)):
+            ids, P = torch.tensor([prompts[i][-length:]], device="cuda"), length - 64
+            n, m0, T = P + 32, P // 64, bb.tiles_of(P + 32)
+            K, V = ([torch.zeros((NKV, length + 64, D), dtype=torch.bfloat16, device="cuda") for _ in range(L)] for _ in range(2))
+            dense = lambda end: (lambda op: lambda l, q, k, v: op(q, k[:, :end], v[:, :end]))(k8.SplitDenseFused(NH, NKV, end, 2, scale, "cuda"))
+            old = lambda at, a, b, kind: sj.make_step("llada", eng, 1, b, K, V, at, kind=kind, native=False, ids=ids[:, a:b])[0]()
+            for a in range(0, P, 32):
+                old(dense(a + 32), a, a + 32, "commit")
+            K0, V0 = [k.clone() for k in K], [v.clone() for v in V]
+            budget = bb.tile_budget(n, m0, SKIP)
+            cap = bb.head_cap(budget, m0)
+            f8, work = [k10.FP8Keys(NKV, length + 64, D, "cuda").extend(k, 64 * m0) for k in K], k10.FloorWorkspace(NH, T, 32, cap, T, "cuda")
+
+            def pick(l, q, k):
+                return k3.select_principled_fast(k3.fast_lse(q, k, f8[l].buf, f8[l].chan, scale, m0, n), range(m0, T), cap, NH * budget, workspace=work, q=q, k=k,
+                                                 form="r1_geo_row", tiles=T, mandatory_tiles=range(m0, T), batch=1, bos=True, scale=scale, units_per_kv=4, floor=0)
+
+            def sparse():
+                op = k8.FoldedSparse(NH, T, 1, scale, "cuda", bos=True)
+
+                def at(l, q, k, v):
+                    op.pack(pick(l, q, k[:, :n]))
+                    return op(q, k[:, :n], v[:, :n])
+                return at
+
+            def exact(sparse, noise=0.):
+                up, gen = lambda t: t.float(), torch.Generator("cuda").manual_seed(i)
+                cos, sin = map(up, eng.cos_sin(P, 32))
+                x = up(eng.embed[ids[0, P:n]])
+                x = x * (1 + noise * torch.randn(x.shape, device="cuda", generator=gen))
+                for l in range(L):
+                    y = {k: up(t) for k, t in eng.L[l].items() if k != "bias"}
+                    z = (rms(x, y["input_layernorm.weight"]) @ y["attention.query_key_value.weight"].T).view(1, 32, NH + 2 * NKV, D)
+                    q = rope(rms(z[:, :, :NH], y["attention.query_layernorm.weight"]), cos, sin)[0].transpose(0, 1)
+                    k = torch.cat((up(K0[l][:, :P]), rope(rms(z[:, :, NH:NH + NKV], y["attention.key_layernorm.weight"]), cos, sin)[0].transpose(0, 1)), 1)
+                    v = torch.cat((up(V0[l][:, :P]), z[0, :, NH + NKV:].transpose(0, 1)), 1)
+                    score = q @ k.repeat_interleave(4, 0).transpose(1, 2) * scale
+                    if sparse:
+                        see = pick(l, q.bfloat16().contiguous(), k.bfloat16().contiguous()).bool().repeat_interleave(64, 1)[:, :n].clone()
+                        see[:, 0] = True
+                        score = score.masked_fill(~see[:, None], -math.inf)
+                    x = x + (torch.softmax(score, -1) @ v.repeat_interleave(4, 0)).transpose(0, 1).reshape(32, H) @ y["attention.dense.weight"].T
+                    h = rms(x, y["post_attention_layernorm.weight"])
+                    a, b = ("w13", "w2") if l == 0 else ("sw13", "sw2")
+                    g, u = (h @ y[a].T).chunk(2, -1)
+                    add = (F.silu(g) * u) @ y[b].T
+                    if l:
+                        tid, weight = sj.router(eng, l, h)
+                        add = add + eng.fused_experts(h.bfloat16(), eng.w1[l], eng.w2[l], weight, tid)
+                    x = x + add
+                return rms(x, up(eng.norm)) @ up(eng.lm).T
+
+            def native(mode):
+                st = bb.Stack(w, 1, length + 64, [k.clone() for k in K0], [v.clone() for v in V0], steps=1, commits=0)
+                st.logits = torch.zeros((32, VOCAB), dtype=torch.bfloat16, device="cuda")
+                for l in range(L):
+                    st.key_copy(l, 0, 64 * m0, P)
+                st.ids[:32].copy_(ids[0, P:n])
+                st.set_rows([P], (), budget=budget)
+                st.run(1, mode=mode, select=bool(mode))
+                st.check()
+                return st.logits[:32]
+            rec = dict(prompt=i, length=length, optional_tiles=m0)
+            for mode, name in enumerate(("dense", "skip95")):
+                ref = exact(mode)
+                rec[name] = {k: distance(x, ref) for k, x in dict(native=native(mode), old_path=old(sparse() if mode else dense(n), P, n, "dense"), fp32_with_input_noise=exact(mode, 2e-3)).items()}
+            states.append(rec)
+            print(i, length, {k: {a: f"{b['all']:.5f}" for a, b in rec[k].items()} for k in ("dense", "skip95")}, flush=True)
+            del K, V, K0, V0, f8, work
+            free()
+        mid = {k: {a: {f: median(r[k][a][f] for r in states) for f in ("all", "median_row", "worst_row", "argmax_differs")} for a in states[0][k]} for k in ("dense", "skip95")}
+        print("median distance to FP32 (1 - cosine)", {k: {a: f"{x['all']:.5f}" for a, x in v.items()} for k, v in mid.items()}, flush=True)
+        save(args, dict(states=states, median=mid), clk)
+    return mid
 
 
 def logit_diff(a, b):
@@ -603,7 +727,7 @@ def live_summary(runs):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=("before", "after", "parity", "live"))
+    ap.add_argument("cmd", choices=("before", "after", "parity", "fp32", "live"))
     ap.add_argument("--model", choices=("sdar", "llada"), required=True)
     ap.add_argument("--geoms", nargs="+", default=None, help="BATCHxLENGTH")
     ap.add_argument("--rounds", type=int, default=7)
@@ -616,7 +740,7 @@ def main(argv=None):
     args.geoms = [tuple(map(int, g.split("x"))) for g in args.geoms] if args.geoms else list(c.CELLS[args.model])
     os.umask(0o077)
     c.sealed_guard(args.tag, *(argv or sys.argv[1:]))
-    dict(before=cmd_before, after=cmd_after, parity=cmd_parity, live=cmd_live)[args.cmd](args)
+    dict(before=cmd_before, after=cmd_after, parity=cmd_parity, fp32=cmd_fp32, live=cmd_live)[args.cmd](args)
     c.finish_timed()
     print("done", args.cmd, args.model, args.tag, f"lease {c.lease_hours():.3f} h", flush=True)
     sys.stdout.flush()

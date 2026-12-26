@@ -1090,6 +1090,9 @@ SUITE = [("gemm_32", check_gemm, dict(m=32)), ("gemm_64", check_gemm, dict(m=64)
          ("select_llada_1x32k_s70", check_selection, dict(model="llada", length=32768, skip=.7, seed=1)),
          ("select_llada_8x32k", check_selection, dict(model="llada", batch=8, length=32768, seed=2)),
          ("select_llada_4x128k", check_selection, dict(model="llada", batch=4, length=131072, seed=4)),
+         ("select_sdar_4x64k_full", check_selection, dict(batch=4, length=65536 + 32, seed=9)),       # tables filled to the last entry
+         ("select_llada_4x128k_full", check_selection, dict(model="llada", batch=4, length=131072 + 32, seed=10)),
+         ("select_two_tiles", check_selection, dict(model="llada", length=160, seed=11)), ("select_three_tiles", check_selection, dict(length=224, seed=12)),
          ("select_some_sdar", check_selection_mixed, dict()), ("select_some_llada", check_selection_mixed, dict(model="llada", lengths=(32768, 8192, 20000, 32768, 4096, 96, 9056, 16384), chosen=(0, 1, 2, 4, 5, 6), skip=.8, seed=7)),
          ("select_all_equal", check_selection, dict(length=32768, qscale=0.)), ("select_all_zero", check_selection, dict(length=8192, skip=.5, qscale=30., last=8.)),
          ("select_short", check_selection, dict(length=608, skip=.5)), ("select_odd_length", check_selection, dict(length=9056, skip=.9, seed=5)),
@@ -1102,7 +1105,7 @@ SUITE += [(f"{n.split(':')[1]}_{m}", check_sota, dict(name=n, model=m, batch=b, 
           for m, b, length in (("sdar", 2, 4096), ("llada", 4, 16384))]
 SUITE += [(f"{n.split(':')[1]}_{m}", check_steps, dict(name=n, model=m)) for n in ("sota:flashblock@tau2", "sota:risa@paper_def") for m in ("sdar", "llada")]
 SUITE += [(f"{n.split(':')[1]}_first_blocks", check_steps, dict(name=n, batch=1, start=64, tail=15)) for n in ("sota:flashblock@tau2", "sota:risa@paper_def")]
-SUITE += [(f"{n.split(':')[1]}_first_blocks", check_sota, dict(name=n, batch=1, length=length, prompt=79, alike=.995 if "blasst" in n else 0.))
+SUITE += [(f"{n.split(':')[1]}_first_blocks", check_sota, dict(name=n, batch=1, length=length, prompt=79, alike=.9995 if "blasst" in n else 0.))
           for n, length in (("sota:mage@paper_k512_d2", 1024), ("sota:sparse_d@paper_short", 160), ("sota:step_dllm@paper_short", 160), ("sota:blasst@paper_cal50", 160))]
 DG_SUITE = [("dg_8k", check_dg, dict()), ("dg_45k", check_dg, dict(length=45093, seed=1)), ("dg_45k_s50", check_dg, dict(length=45093, skip=.5, seed=2)),
             ("dg_128k", check_dg, dict(length=130816, seed=3)), ("dg_short", check_dg, dict(length=700, skip=.5, seed=4)),
