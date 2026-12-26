@@ -37,6 +37,7 @@ struct SelectArgs {
     i64 ldkv;
     int rows, tcap, stride;
     float scale, scale2;            // softmax scale; times log2(e)
+    bool once;                      // a single request: the keys push nothing else out of the L2 cache
     bool scan_only;                 // to time the scan alone: nothing is passed on
     G5D void peaks(int qg, int r0, float const (&v)[2]) const;
     G5D void done(int qg, int tiles) const { if (!scan_only) atomicAdd(scanned + qg, tiles); }
@@ -143,7 +144,7 @@ G5D void load_scan(SelectArgs const& a, char* buf, Plan const& plan, int pos, in
             const int s = i % S_ST;
             mbar_wait(empty + s, ((i / S_ST) & 1) ^ 1);
             mbar_expect(full + s, 8192);
-            tma3(&a.k8, buf + s * 8192, full + s, 0, (p.first + k) * 64, kv);
+            tma3(&a.k8, buf + s * 8192, full + s, 0, (p.first + k) * 64, kv, a.once);
         }
         pos += p.n;
     }
@@ -737,7 +738,7 @@ extern "C" int g5_select(int scan_only, void const* q, void const* k, int kvs, i
     a.score = static_cast<float*>(score); a.tile = static_cast<int*>(tile);
     a.lists = static_cast<u32*>(lists); a.count = static_cast<int*>(count);
     a.table = {static_cast<Seg*>(segs), static_cast<Span*>(span), nkv, seg_stride};
-    a.ldkv = cap * 128; a.scan_only = scan_only; a.rows = rows; a.tcap = tcap; a.stride = stride;
+    a.ldkv = cap * 128; a.scan_only = scan_only; a.rows = rows; a.once = rows == 1; a.tcap = tcap; a.stride = stride;
     a.scale = scale; a.scale2 = scale2;
     return launch(select_kernel<TEAMS>, dim3(blocks), 256 * TEAMS + 32, S_BYTES, static_cast<cudaStream_t>(stream), a);
 }

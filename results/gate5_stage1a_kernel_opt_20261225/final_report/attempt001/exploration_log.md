@@ -344,3 +344,24 @@ One launch (`g5_dg_heads`) now does all of it in 5.5 µs and lets the attention 
 * It rounds once instead of after every operation: relative error of queries and keys 0.0017 against 0.0023.
 * **No gain: own products in place of cuBLAS for 256 rows** (q/k/v 24.9 against 23.8 µs, output 19.0 against 15.0 µs). Both cuBLAS kernels stay.
 * What is left of a held step at 45K (11.35 ms on the GPU): 8.6 ms are the two launches with the experts, whose weights alone need about 6.7 ms at 3 TB/s.
+
+## Round 9 — official kernels again, and the L2 cache at batch 1
+
+**Official kernels, measured early to see what is left to do** (27 geometries per model, 2 rounds, exploratory). With tile maps whose overlap between the four heads of a KV head is that of real decodes, our
+kernel beat MAGE's Triton kernels and SparseD's FlexAttention in 53 of 54 cases. The exception was LLaDA 8x32K at 95% skip: 45.1 against 43.3 µs.
+* That harness put a single launch into each captured graph, so our launches could not overlap as they do in a pass. With eight calls in a row the same case is 39.2 against 40.8 µs. The final
+  table lists both ways for every kernel.
+* With four *independent* random maps per KV head MAGE stays ahead at high skip and many requests. Our kernel must read the union of the four maps: at 8x32K and 90% skip 365 MB, i.e. at least 122 µs
+  at 3 TB/s, against MAGE's 124 µs in total. This is a limit of the memory, not of the kernel.
+* Harness bug found this way: PyTorch compiles at most 8 versions of a function and then silently runs it eagerly. The limit is now 256.
+
+**Kept: `evict_first` for passes of a single request.** Weights, keys and values of such a pass are read once, and with this hint they do not push the code of the kernels out of the L2 cache.
+
+| 1 x 32K, ms | dense | held | refresh | fused | commit |
+|---|---|---|---|---|---|
+| LLaDA before / after | 3.446 / 3.354 | 3.125 / 3.049 | 3.990 / 3.902 | 4.267 / 4.273 | 3.056 / 2.944 |
+| SDAR before / after | 7.276 / 7.189 | 6.162 / 6.081 | 8.296 / 8.152 | 7.848 / 7.852 | 6.734 / 6.611 |
+
+* With 4 requests the hint does nothing, with 8 it costs 1 to 2% (blocks share weights then), so only launches for one request use it.
+* **Looked at, not changed: the fixed cost of the held attention.** At 8x32K and 95% skip, 22 of 39 µs are memory reads; the rest is spread over the first loads, unequal shares of the blocks and the merge
+  of partial results (7 µs). No single phase offers more than 1% of a pass.

@@ -108,19 +108,37 @@ template <int N> G5D void regs_dec() { asm volatile("setmaxnreg.dec.sync.aligned
 template <int N> G5D void regs_inc() { asm volatile("setmaxnreg.inc.sync.aligned.u32 %0;" ::"n"(N)); }
 
 // ------------------------------------------------------------------------------------------------ TMA loads
-G5D void tma2(CUtensorMap const* m, void* dst, u64* mb, int c0, int c1) {
-    asm volatile("cp.async.bulk.tensor.2d.shared::cluster.global.mbarrier::complete_tx::bytes [%0], [%1, {%3, %4}], [%2];"
-                 ::"r"(sp(dst)), "l"(reinterpret_cast<u64>(m)), "r"(sp(mb)), "r"(c0), "r"(c1) : "memory");
+// ``once``: nobody needs the data again soon, so it leaves the L2 cache before everything else, e.g. before the code of the kernels. This helps in
+// passes of a single request, which stream every weight once; with more requests other blocks still want the same data.
+G5D u64 once_policy() { u64 p; asm("createpolicy.fractional.L2::evict_first.b64 %0, 1.0;" : "=l"(p)); return p; }
+G5D void tma2(CUtensorMap const* m, void* dst, u64* mb, int c0, int c1, bool once = false) {
+    if (once) {
+        asm volatile("cp.async.bulk.tensor.2d.shared::cluster.global.mbarrier::complete_tx::bytes.L2::cache_hint [%0], [%1, {%3, %4}], [%2], %5;"
+                     ::"r"(sp(dst)), "l"(reinterpret_cast<u64>(m)), "r"(sp(mb)), "r"(c0), "r"(c1), "l"(once_policy()) : "memory");
+    } else {
+        asm volatile("cp.async.bulk.tensor.2d.shared::cluster.global.mbarrier::complete_tx::bytes [%0], [%1, {%3, %4}], [%2];"
+                     ::"r"(sp(dst)), "l"(reinterpret_cast<u64>(m)), "r"(sp(mb)), "r"(c0), "r"(c1) : "memory");
+    }
 }
-G5D void tma3(CUtensorMap const* m, void* dst, u64* mb, int c0, int c1, int c2) {
-    asm volatile("cp.async.bulk.tensor.3d.shared::cluster.global.mbarrier::complete_tx::bytes [%0], [%1, {%3, %4, %5}], [%2];"
-                 ::"r"(sp(dst)), "l"(reinterpret_cast<u64>(m)), "r"(sp(mb)), "r"(c0), "r"(c1), "r"(c2) : "memory");
+G5D void tma3(CUtensorMap const* m, void* dst, u64* mb, int c0, int c1, int c2, bool once = false) {
+    if (once) {
+        asm volatile("cp.async.bulk.tensor.3d.shared::cluster.global.mbarrier::complete_tx::bytes.L2::cache_hint [%0], [%1, {%3, %4, %5}], [%2], %6;"
+                     ::"r"(sp(dst)), "l"(reinterpret_cast<u64>(m)), "r"(sp(mb)), "r"(c0), "r"(c1), "r"(c2), "l"(once_policy()) : "memory");
+    } else {
+        asm volatile("cp.async.bulk.tensor.3d.shared::cluster.global.mbarrier::complete_tx::bytes [%0], [%1, {%3, %4, %5}], [%2];"
+                     ::"r"(sp(dst)), "l"(reinterpret_cast<u64>(m)), "r"(sp(mb)), "r"(c0), "r"(c1), "r"(c2) : "memory");
+    }
 }
 
 // The same load delivered to the blocks ``mask`` of the cluster, at the same offset; each block's own barrier counts the bytes.
-G5D void tma2_cast(CUtensorMap const* m, void* dst, u64* mb, int c0, int c1, u16 mask) {
-    asm volatile("cp.async.bulk.tensor.2d.shared::cluster.global.mbarrier::complete_tx::bytes.multicast::cluster [%0], [%1, {%4, %5}], [%2], %3;"
-                 ::"r"(sp(dst)), "l"(reinterpret_cast<u64>(m)), "r"(sp(mb)), "h"(mask), "r"(c0), "r"(c1) : "memory");
+G5D void tma2_cast(CUtensorMap const* m, void* dst, u64* mb, int c0, int c1, u16 mask, bool once = false) {
+    if (once) {
+        asm volatile("cp.async.bulk.tensor.2d.shared::cluster.global.mbarrier::complete_tx::bytes.multicast::cluster.L2::cache_hint [%0], [%1, {%4, %5}], [%2], %3, %6;"
+                     ::"r"(sp(dst)), "l"(reinterpret_cast<u64>(m)), "r"(sp(mb)), "h"(mask), "r"(c0), "r"(c1), "l"(once_policy()) : "memory");
+    } else {
+        asm volatile("cp.async.bulk.tensor.2d.shared::cluster.global.mbarrier::complete_tx::bytes.multicast::cluster [%0], [%1, {%4, %5}], [%2], %3;"
+                     ::"r"(sp(dst)), "l"(reinterpret_cast<u64>(m)), "r"(sp(mb)), "h"(mask), "r"(c0), "r"(c1) : "memory");
+    }
 }
 
 // Plain asynchronous copy (16-byte aligned addresses, size a multiple of 16) that counts towards the same barrier.

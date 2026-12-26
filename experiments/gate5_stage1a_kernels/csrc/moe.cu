@@ -25,6 +25,7 @@ struct RouteArgs {
     BF* h;                          // normalized rows [rows][2048]
     float *score, *best;            // [rows][256] sigmoid of the router's logits; [rows / 4][256] largest score + bias of ``share_of`` rows
     int rows;
+    bool once;                      // no weights are needed twice
 };
 constexpr int rows_of(int nb) { return nb == 1 ? 32 : nb <= 8 ? 64 : 128; }       // rows of a router block in a pass of ``nb`` row blocks
 constexpr int share_of(int nb) { return rows_of(nb) / 8; }                         // rows it finishes; entry r / 4 of ``best`` is for rows r, r + 1 ...
@@ -45,7 +46,7 @@ template <class G> __global__ void __launch_bounds__(256, 1) route_kernel(const 
         for (int s = 0; s < ST; ++s) {
             mbar_expect(full + s, 3 * 8192);
 #pragma unroll
-            for (int i = 0; i < 3; ++i) tma3(&a.w, buf + s * G::STAGE + i * 8192, full + s, (q * ST + s) * 64, tile * 64, i);
+            for (int i = 0; i < 3; ++i) tma3(&a.w, buf + s * G::STAGE + i * 8192, full + s, (q * ST + s) * 64, tile * 64, i, a.once);
         }
     }
     __syncthreads();
@@ -272,7 +273,7 @@ extern "C" int g5_route(void const* x, void const* wn, void const* sq, void* h, 
     RouteArgs a{};
     if (map3d(&a.w, gate3, CU_TENSOR_MAP_DATA_TYPE_BFLOAT16, 2, MH, EXPERTS, 3, MH, MH * EXPERTS, 64)) return -2;
     a.x = static_cast<BF const*>(x); a.wn = static_cast<BF const*>(wn); a.sq = static_cast<float const*>(sq); a.h = static_cast<BF*>(h);
-    a.bias = static_cast<float const*>(bias); a.score = static_cast<float*>(score); a.best = static_cast<float*>(best); a.rows = 32 * nb;
+    a.bias = static_cast<float const*>(bias); a.score = static_cast<float*>(score); a.best = static_cast<float*>(best); a.rows = 32 * nb; a.once = nb == 1;
     auto fire = [&](auto g) {
         using G = decltype(g);
         return launch_in(Place{G::KQ, true}, route_kernel<G>, dim3(G::KQ, 4, (a.rows + G::RW - 1) / G::RW), 256, G::BYTES, static_cast<cudaStream_t>(stream), a);
@@ -297,7 +298,7 @@ extern "C" int g5_experts(void* h, void* x, void const* wn, void const* up, void
     a.score = static_cast<float const*>(score); a.best = static_cast<float const*>(best); a.bias = static_cast<float const*>(bias);
     a.fixed = static_cast<int const*>(fixed); a.use = static_cast<u8*>(use); a.state = static_cast<int*>(state); a.done = static_cast<int*>(done);
     a.act = a.wact = static_cast<BF*>(act); a.out = static_cast<BF*>(out); a.tid = static_cast<int*>(tid); a.weight = static_cast<float*>(weight);
-    a.x = static_cast<BF*>(x); a.h = static_cast<BF*>(h); a.wn[0] = static_cast<BF const*>(wn); a.m = rows; a.share = share_of(nb);
+    a.x = static_cast<BF*>(x); a.h = static_cast<BF*>(h); a.wn[0] = static_cast<BF const*>(wn); a.m = rows; a.share = share_of(nb); a.once = nb == 1;
     auto fire = [&](auto g) {
         using G = decltype(g);
         return launch(expert_kernel<G>, dim3(blocks), 256, G::BYTES, static_cast<cudaStream_t>(stream), a);

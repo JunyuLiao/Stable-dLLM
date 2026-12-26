@@ -270,17 +270,17 @@ def official_rows():
     kernels, select = load("bench", "official_kernels", "official_kernels"), load("bench", "official_select", "official_select")
     rows, by = [], {}
     for x in (kernels or {}).get("rows", []):
-        by.setdefault((x["model_geometry"], x["batch"], x["length"], x["skip"]), {})[x["kernel"]] = x
-    for (m, B, L, skip), k in by.items():
+        by.setdefault((x["model_geometry"], x["batch"], x["length"], x["calls_per_graph"], x["skip"]), {})[x["kernel"]] = x
+    for (m, B, L, calls, skip), k in by.items():
         if not skip:
             continue
-        dense = by[m, B, L, ""]
+        dense, sdpa = by[m, B, L, calls, ""], by[m, B, L, 1, ""]["sdpa_flash_dense"]
         for kind in ("independent", "real", "shared"):
             o = k[f"ours_{kind}"]
-            rows.append(dict(model_geometry=m, batch=B, length=L, skip=skip, our_map=kind, tiles_read_per_kv_head=o["kv_tiles_read"], ours_us=o["us"], before_us=k["before"]["us"] if kind == "independent" else "",
+            rows.append(dict(model_geometry=m, batch=B, length=L, skip=skip, calls_per_graph=calls, our_map=kind, tiles_read_per_kv_head=o["kv_tiles_read"], ours_us=o["us"], before_us=k["before"]["us"] if kind == "independent" else "",
                              mage_triton_us=k["mage_triton"]["us"], sparsed_flex_us=k["sparsed_flex"]["us"], speedup_vs_mage=r(k["mage_triton"]["us"] / o["us"], 3),
                              speedup_vs_sparsed=r(k["sparsed_flex"]["us"] / o["us"], 2), beats_both=o["us"] < min(k["mage_triton"]["us"], k["sparsed_flex"]["us"]),
-                             ours_dense_us=dense["ours_dense"]["us"], fa4_dense_us=dense["fa4_dense"]["us"], sdpa_dense_us=dense["sdpa_flash_dense"]["us"],
+                             ours_dense_us=dense["ours_dense"]["us"], fa4_dense_us=dense["fa4_dense"]["us"], sdpa_dense_us=sdpa["us"],
                              min_mhz=min(v["min_mhz"] for v in k.values())))
     return rows, (select or {}).get("rows", [])
 

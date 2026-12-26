@@ -40,6 +40,7 @@ struct AttnArgs {
     i64 ldkv;                       // elements between KV heads
     int stride, list_cap, nkv, qgroups;
     bool early;                     // the work table is older than the kernel before this one: load old tiles at once
+    bool once;                      // a single request with one row block: no other block reads the same tiles
     float scale2;                   // softmax scale * log2(e)
 };
 // A query group has SHARES shares: a warp's 16 rows, 16 channels each. In a partial result a share takes SHARE bytes: 8 values of every thread
@@ -447,7 +448,7 @@ template <int MODE> __global__ void __launch_bounds__(384, 1) attn_kernel(const 
                         const int key = h && two ? k1 : k0;
 #pragma unroll
                         for (int c = 0; c < 2; ++c)
-                            if (!h || two) tma3(&a.k, buf + s * A_KV + c * 16384 + h * 8192, kfull + s, c * 64, key, w.kv);
+                            if (!h || two) tma3(&a.k, buf + s * A_KV + c * 16384 + h * 8192, kfull + s, c * 64, key, w.kv, MODE != 2 && a.once);
                         if (masked) bulk(m.bits[h], a.bits + (i64(w.list) * a.list_cap + (key >> 6)) * 8, 64, kfull + s);
                     }
                     // Without a second tile the values of the first one fill its place: weight 0 times what is left there may be NaN.
@@ -456,7 +457,7 @@ template <int MODE> __global__ void __launch_bounds__(384, 1) attn_kernel(const 
 #pragma unroll
                     for (int h = 0; h < 2; ++h)
 #pragma unroll
-                        for (int c = 0; c < 2; ++c) tma3(&a.v, buf + s * A_KV + A_TILE + h * 16384 + c * 8192, vfull + s, c * 64, h && two ? k1 : k0, w.kv);
+                        for (int c = 0; c < 2; ++c) tma3(&a.v, buf + s * A_KV + A_TILE + h * 16384 + c * 8192, vfull + s, c * 64, h && two ? k1 : k0, w.kv, MODE != 2 && a.once);
                 }
                 if (++s == A_ST) { s = 0; ph ^= 1; }
             }
@@ -585,7 +586,7 @@ extern "C" int g5_attn(int mode, void const* q, int qgroups, void const* k, void
     a.error = static_cast<u32*>(work); a.work = a.error + 1;
     a.lists = static_cast<u32 const*>(lists); a.bits = static_cast<u64 const*>(bits);
     a.out = static_cast<BF*>(out); a.part = static_cast<char*>(part); a.total = static_cast<float*>(total);
-    a.ldkv = cap * 128; a.stride = stride; a.list_cap = list_cap; a.nkv = nkv; a.qgroups = qgroups; a.early = early; a.scale2 = scale2;
+    a.ldkv = cap * 128; a.stride = stride; a.list_cap = list_cap; a.nkv = nkv; a.qgroups = qgroups; a.early = early; a.scale2 = scale2; a.once = qgroups <= nkv;
     const auto fn = mode == 0 ? attn_kernel<0> : mode == 1 ? attn_kernel<1> : attn_kernel<2>;
     return launch_in(Place{2, true}, fn, dim3(blocks), 384, A_BYTES, static_cast<cudaStream_t>(stream), a);
 }

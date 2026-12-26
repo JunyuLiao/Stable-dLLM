@@ -27,6 +27,17 @@ SKIPS, BATCHES, LENGTHS = (.7, .9, .95), (1, 4, 8), (32768, 65536, 131072)
 METHODS = ("sota:mage@paper_k1024_d2", "sota:sparse_d@paper_r30", "sota:step_dllm@paper_d4", "sota:blasst@paper_cal70")
 
 
+CHAIN, ALONE = 8, " (alone)"       # calls per captured graph: consecutive ones, as in a pass over the layers, and one alone
+
+
+def chain(f, calls):
+    def op():
+        for _ in range(calls):
+            out = f()
+        return out
+    return op
+
+
 def union_maps(x, skip, overlap, seed):
     """Tile maps with exactly ``k`` optional tiles per head; a share ``overlap`` of them is common to the four heads of a KV
     head and the rest is independent. The last tile is always kept."""
@@ -65,6 +76,7 @@ def cmd_kernels(args):
     with b.session("official") as (gate, clk, pt):
         sdu = old.load("sparsed_utils", OFFICIAL / "SparseD/models/LLaDA/SparseD_utils.py")
         mage = old.load("mage_attention_kernels", MAGE_DIR / "attention_kernels.py")
+        torch._dynamo.config.recompile_limit = 256               # one compiled version per geometry (the default allows 8, then runs eagerly)
         flex = torch.compile(flex_attention, dynamic=False)
         for model in args.models:
             old.NH, old.NKV = c.SHAPE[model]["NH"], c.SHAPE[model]["NKV"]
@@ -124,24 +136,28 @@ def cmd_kernels(args):
                         mask[..., -1] = True
                         blk = sdu.create_block_mask_cached(sdu.customize_mask(mask, block_size=128), batch, NH, 32, length, device="cuda", _compile=True)
                         ops[f"sparsed_flex@{skip}"] = lambda blk=blk: flex(q4, k4, v4, block_mask=blk, enable_gqa=True)
-                    graphs = e.capture(ops)
-                    name = f"{model}_{batch}x{length}"
-                    pt.scope = f"{name}|official"
-                    pt.time_jobs(graphs, {k: (k, None) for k in graphs}, args.rounds, 16, gate, seed=batch + length)
-                    st = pt.stats()
+                    name, st = f"{model}_{batch}x{length}", {}
+                    for calls in (1, CHAIN):
+                        graphs = e.capture({k: chain(f, calls) for k, f in ops.items() if calls == 1 or not k.startswith("sdpa")})
+                        pt.scope = f"{name}|official{calls}"
+                        pt.time_jobs(graphs, {k: (k, None) for k in graphs}, args.rounds, 16 // calls, gate, seed=batch + length)
+                        st.update({k if calls == CHAIN else f"{k}{ALONE}": dict(v, ms=v["ms"] / calls, iqr_ms=v["iqr_ms"] / calls) for k, v in pt.stats().items()})
+                        del graphs
                     best = {}
                     for k, v in st.items():                                # settings of one kernel: its fastest split count
-                        key = k.split("|")[0]
+                        key = k.removesuffix(ALONE).split("|")[0] + (ALONE if k.endswith(ALONE) else "")
                         if key not in best or v["ms"] < st[best[key]]["ms"]:
                             best[key] = k
                     us = {k: 1e3 * st[v]["ms"] for k, v in best.items()}
-                    for k, v in us.items():
-                        s, skip = st[best[k]], k.split("@")[1] if "@" in k else ""
-                        rows.append(dict(model_geometry=model, batch=batch, length=length, skip=skip, kernel=k.split("@")[0], us=round(v, 2), setting=best[k].partition("|")[2],
+                    for alone, v in us.items():
+                        k = alone.removesuffix(ALONE)
+                        s, skip = st[best[alone]], k.split("@")[1] if "@" in k else ""
+                        rows.append(dict(model_geometry=model, batch=batch, length=length, skip=skip, kernel=k.split("@")[0], calls_per_graph=1 if alone != k else CHAIN, us=round(v, 2),
+                                         setting=best[alone].removesuffix(ALONE).partition("|")[2],
                                          kv_tiles_read=round(fraction.get(k.removeprefix("ours_"), float("nan")), 4) if k.startswith("ours_") and skip else "",
                                          mean_mhz=s["mean_mhz"], min_mhz=s["min_mhz"], bursts=s["bursts"], iqr_us=round(1e3 * s["iqr_ms"], 2)))
                     print(name, " ".join(f"{k} {v:.1f}" for k, v in us.items()), "| check", {k: round(v["cos"], 7) for k, v in checks.items()}, f"{time.time() - t0:.0f}s", flush=True)
-                    del ops, graphs, x, hold, part, q4, k4, v4, kc, vc, qm, kb, vb, dense
+                    del ops, x, hold, part, q4, k4, v4, kc, vc, qm, kb, vb, dense
                     b.free()
                     save("kernels", rows, clk, args)
     return rows

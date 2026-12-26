@@ -31,6 +31,7 @@ struct ExpertArgs {
     BF *x, *h;                      // residual rows (in place); normalized rows for the next sublayer
     BF const* wn[4];                // norm weights: of the next sublayer; Gemma: of the MLP's and the experts' outputs, of their sum, of the next layer
     int m;                          // rows
+    bool once;                      // no weights are needed twice
     // LLaDA
     float const *score, *best, *bias;       // see ``RouteArgs``
     int const* fixed;               // recorded experts [rows][8] or null (timing with a fixed assignment)
@@ -145,8 +146,8 @@ template <class G> __global__ void __launch_bounds__(256, 1) expert_kernel(const
     // The first units belong to the expert for every row, so the blocks that get them know their weights already.
     const int early = M::AHEAD && me < wide * WUP ? min(ST, H / 64) : 0;
     auto load_up = [&](CUtensorMap const* w, int width, int s, int ks, int c, int e) {
-        tma3(w, buf + s * G::STAGE, full + s, ks * 64, c * 64, e);
-        tma3(w, buf + s * G::STAGE + 8192, full + s, ks * 64, width + c * 64, e);
+        tma3(w, buf + s * G::STAGE, full + s, ks * 64, c * 64, e, a.once);
+        tma3(w, buf + s * G::STAGE + 8192, full + s, ks * 64, width + c * 64, e, a.once);
     };
     if (t == 128)
 #pragma unroll 1
@@ -213,8 +214,8 @@ template <class G> __global__ void __launch_bounds__(256, 1) expert_kernel(const
                     if (t == 128) {
                         if (ks == 0) news[s] = unit;
                         mbar_expect(full + s, G::W + tiles * 4096);
-                        tma3(w, b, full + s, ks * 64, c * 128, shared ? 0 : e);
-                        tma3(w, b + 8192, full + s, ks * 64, c * 128 + 64, shared ? 0 : e);
+                        tma3(w, b, full + s, ks * 64, c * 128, shared ? 0 : e, a.once);
+                        tma3(w, b + 8192, full + s, ks * 64, c * 128 + 64, shared ? 0 : e, a.once);
                     }
                     if (j == 1 && lane < tiles) tma2(shared ? &a.wacts : &a.acts, b + G::W + lane * 4096, full + s, ks * 64, i * CAP + 32 * lane);
                     if (ks == steps - 1 && r < CAP) {                           // where the rows of the result go

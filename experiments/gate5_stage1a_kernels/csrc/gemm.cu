@@ -30,6 +30,7 @@ struct alignas(64) GemmArgs {
     i64 ldy, ldr;
     int m, n, k64;                  // rows, output channels, K / 64
     int stack, units;               // row tiles, work units (row tiles x channel tiles) of the clusters
+    bool once;                      // a single request: the weights are not needed again in this launch
     // modes 4 and 5
     BF const *wq, *wk, *cs;         // norm weights [128]; [position][2][pairs] cos, sin
     BF *q, *k, *v;                  // [row block * nkv][4][32][128]; caches [slot * nkv][cap][128]
@@ -236,8 +237,8 @@ __global__ void __launch_bounds__((G::NWG + 1) * 128, 1) gemm_kernel(const __gri
                     const int j = (mate * G::NW + i) * G::LINES;                 // line of the tile
                     const int row = MODE == 2 ? c + j % OUTS + (j / OUTS) * a.n : c + j;
                     char* d = buf + st * G::STAGE + j * 128;
-                    if (SH == 1) tma2(&a.w, d, full + st, from(ks) * 64, row);
-                    else tma2_cast(&a.w, d, full + st, ks * 64, row, u16((1 << CL) - 1));
+                    if (SH == 1) tma2(&a.w, d, full + st, from(ks) * 64, row, a.once);
+                    else tma2_cast(&a.w, d, full + st, ks * 64, row, u16((1 << CL) - 1), a.once);
                 }
             };
             auto inputs = [&](int st, int r, int ks) {
@@ -499,7 +500,7 @@ extern "C" int g5_gemm(int mode, void const* x, void const* sum, void const* w, 
     a.res = static_cast<BF const*>(res);
     a.sum = static_cast<float const*>(sum);
     a.sq = static_cast<float*>(sq);
-    a.ldy = ldy; a.ldr = ldr; a.m = m; a.n = n; a.k64 = k / 64;
+    a.ldy = ldy; a.ldr = ldr; a.m = m; a.n = n; a.k64 = k / 64; a.once = m <= 32;
     return product(a, cut, mode, w, x, k, mode == 2 ? 2 * n : n, ldx, blocks, stream);
 }
 // Queries, keys and values of ``rows`` row blocks. ``w``: [nh + 2 nkv heads][128][k]; ``only`` = 2: keys and values.
@@ -511,7 +512,7 @@ extern "C" int g5_qkv(void const* x, void const* sum, void const* w, void const*
     GemmArgs a{};
     a.sum = static_cast<float const*>(sum);
     a.head = only == 2 ? nh : 0;
-    a.m = rows * 32; a.n = (nh + 2 * nkv - a.head) * 128; a.k64 = width / 64;
+    a.m = rows * 32; a.n = (nh + 2 * nkv - a.head) * 128; a.k64 = width / 64; a.once = rows == 1;
     a.wq = static_cast<BF const*>(wq); a.wk = static_cast<BF const*>(wk); a.cs = static_cast<BF const*>(cs);
     a.q = static_cast<BF*>(q); a.k = static_cast<BF*>(k); a.v = static_cast<BF*>(v); a.k8 = static_cast<u8*>(k8);
     a.chan = static_cast<float const*>(chan); a.rb = static_cast<RowBlock const*>(rb);
