@@ -78,6 +78,7 @@ for _name, _value in dict(
         WATCHDOG_HOURS=WATCHDOG_HOURS, HARD_CAP_HOURS=HARD_CAP_HOURS, sealed_guard=sealed_guard,
         read_only_paths=read_only_paths, lease_hours=lease_hours).items():
     setattr(k, _name, _value)
+k.checkpoint.__defaults__ = SOFT_CUTOFF_HOURS, None                     # earlier harnesses that this gate runs keep its limit, not that of Gate 2K
 lease_env, bind, rel = k.lease_env, k.bind, k.rel
 read_only_clean, read_only_state, assert_read_only = k.read_only_clean, k.read_only_state, k.assert_read_only
 

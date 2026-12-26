@@ -130,19 +130,17 @@ def component_rows():
 
 
 def host_row(m, name, live):
-    """Host time per pass: wall clock of a live decode minus the device time of the same passes."""
+    """Host time per pass: wall clock of a continuous dense decode minus the device time of the same passes. It grows with the batch, not
+    with the length, so the earlier value is the best dense run of Gate 2J with as many requests (16K prompts)."""
     out = dict(model=m, geometry=name, component="sampler / host sync", unit="us/pass", before="", after="", speedup="", limit_us="", limited_by="", before_pct_of_limit="", after_pct_of_limit="", note="")
-    runs = [x for x in (live or {}).get("results", {}).get(name, {}).get("runs", []) if x["arm"] == "native_dense"]
+    runs = [x for x in (live or {}).get("results", {}).get(name, {}).get("runs", []) if x["arm"] == "native_dense" and not x["paced"]]
     if runs:
         out["after"] = r(1e3 * sum(x["wall_ms"] - x["gpu_ms"] for x in runs) / sum(x["passes"] for x in runs), 1)
-    old = [x for x in csv_rows("results/gate2j_fusion_opt_confirm_20261222/final_report/attempt001/stage3_e2e_and_live_w_1755mhz.csv")
-           if x["section"] == "live_wall_clock" and x["geometry"] == name and x["arm"] in ("dense_std", "dense_std_opt", "dense_fused") and x["live_W_ms"]]
-    if old:
-        x = old[-1]
-        out["before"] = r(1e3 * (float(x["live_W_ms"]) - float(x["composed_ms"])) / float(x["lockstep_calls"]), 1)
-        out["note"] = f"before: Gate 2J live run ({x['arm']}), wall clock minus the sum of its passes"
-        if out["after"]:
-            out["speedup"] = r(out["before"] / out["after"], 2)
+    old = [1e3 * (float(x["live_W_ms"]) - float(x["composed_ms"])) / float(x["lockstep_calls"])
+           for x in csv_rows("results/gate2j_fusion_opt_confirm_20261222/final_report/attempt001/stage3_e2e_and_live_w_1755mhz.csv")
+           if x["section"] == "live_wall_clock" and x["geometry"] == f"{m}_{geometry(name)[1]}x16384" and x["arm"].startswith("dense") and x["live_W_ms"]]
+    if old and runs:
+        out.update(before=r(min(old), 1), speedup=r(min(old) / out["after"], 2), note="before: fastest dense live run of Gate 2J at the same batch size, 16K prompts")
     return out
 
 
@@ -221,7 +219,7 @@ def cycle_ms(ms, calls=8, canvases=8):
 
 
 def crossover(points):
-    """First length at which ``gain`` (dense minus sparse) turns positive, by linear interpolation."""
+    """First length at which ``gain`` (dense minus sparse) turns positive, by linear interpolation. Lengths: cached tokens for steps, prompt tokens for requests."""
     points = sorted(points)
     if points[0][1] > 0:
         return f"<= {points[0][0]}"
@@ -239,16 +237,18 @@ def dg_rows():
         return rows, {}
     pick = lambda f, n, path, layers, arm: [x for x in (f or {}).get("results", {}).get("live", []) if (x["length"], x["path"], x["layers"], x["arm"]) == (n, path, layers, arm)]
     med = lambda v: float(np.median([x["S_over_N_ms"] for x in v])) if v else None
-    steps = full["results"].get("steps", {})
+    steps, prompts = full["results"].get("steps", {}), sorted({x["length"] for x in full["results"].get("live", []) or [dict(length=0)]})
     for layers in ("native", "vllm"):
         gains = dict(step=[], live=[], live_before=[])
-        for key, rec in steps.items():
-            n, ms = rec["prompt_tokens"], {k.split(":")[1]: v["ms"] for k, v in rec["stats"].items() if k.startswith(layers + ":")}
+        for key, rec in sorted(steps.items(), key=lambda x: int(x[0])):
+            # the longest prompt is cut to leave room for the output; the timed step is one of the request's second canvas, so it sees 256 tokens more
+            n, cached = max(x for x in prompts if x <= int(key)), rec["prompt_tokens"]
+            ms = {k.split(":")[1]: v["ms"] for k, v in rec["stats"].items() if k.startswith(layers + ":")}
             stable, used = cycle_ms(ms), rec.get("counters", {}).get(f"{layers}:dense", {})  # hardware counters of the dense step
             attn = (parts or {}).get("results", {}).get(key, {}).get("stats", {}).get("before_dense", {}).get("ms")
             d, k, s = (med(pick(full, n, "new", layers, a)) for a in ("dense", "allkept_fa4", "a2:carry:r4"))
             pd, ps = med(pick(piece, n, "new", "vllm", "dense")), med(pick(piece, n, "frozen", "vllm", "a2:carry:r4"))
-            rows.append(dict(prompt_tokens=n, layers=layers, full_dense_ms=r(ms["dense"], 3), full_allkept_ms=r(ms["allkept"], 3),
+            rows.append(dict(prompt_tokens=n, cached_tokens=cached, layers=layers, full_dense_ms=r(ms["dense"], 3), full_allkept_ms=r(ms["allkept"], 3),
                              allkept_over_dense_pct=r(100 * (ms["allkept"] / ms["dense"] - 1), 2), full_held_ms=r(ms["held"], 3), full_refresh_ms=r(ms["refresh"], 3),
                              full_stable_mean_ms=r(stable, 3), step_speedup_vs_full_dense=r(ms["dense"] / stable, 3), live_dense_S_over_N_ms=r(d), live_allkept_S_over_N_ms=r(k),
                              live_stable_S_over_N_ms=r(s), live_speedup_vs_full_dense=r(d / s, 3) if d and s else "", piecewise_dense_S_over_N_ms=r(pd),
@@ -257,7 +257,7 @@ def dg_rows():
                              dense_memory_in_use_pct=used.get("memory_pct", ""), dense_gb_per_step=used.get("gb_per_replay", ""),
                              live_min_mhz=min([x["min_mhz"] for x in full["results"].get("live", []) if x["length"] == n and x["layers"] == layers] or [0]),
                              timed_captures=max([x["captures_inside"] for x in full["results"].get("live", []) if x["length"] == n] or [0])))
-            gains["step"].append((n, ms["dense"] - stable))
+            gains["step"].append((cached, ms["dense"] - stable))
             if d and s:
                 gains["live"].append((n, d - s))
             if d and ps:
@@ -313,10 +313,11 @@ def parity():
         for x in (f or {}).get("results", {}).get("live", []):
             repeats.setdefault((mode, x["path"], x["layers"], x["arm"], x["length"]), []).append(x["output_sha256"])
         for x in (f or {}).get("results", {}).get("parity", []):
-            digests.setdefault((x["item"], x["length"], x["layers"], x["arm"] if x["arm"] != "allkept_fa4" else "dense"), {})[f"{mode}:{x['path']}:{x['arm']}"] = (x["output_sha256"], x["N"])
+            step = x.get("sampler", "native")
+            digests.setdefault((x["item"], x["length"], x["layers"], step, x["arm"] if x["arm"] != "allkept_fa4" else "dense"), {})[f"{mode}:{x['path']}:{x['arm']}"] = (x["output_sha256"], x["N"])
     if digests:
-        out["dg_outputs"] = [dict(item=i, prompt_tokens=n, layers=w, group=a, paths=len(v), identical=len({x[0] for x in v.values()}) == 1, steps=sorted({x[1] for x in v.values()}))
-                             for (i, n, w, a), v in digests.items()]
+        out["dg_outputs"] = [dict(item=i, prompt_tokens=n, layers=w, sampling_step=k, group=a, paths=len(v), identical=len({x[0] for x in v.values()}) == 1, steps=sorted({x[1] for x in v.values()}))
+                             for (i, n, w, k, a), v in digests.items()]
         gates["dg_outputs_identical"] = all(x["identical"] for x in out["dg_outputs"])
     if repeats:                                                            # the same request again, on other pages of the KV cache
         changed = [":".join(map(str, k)) for k, v in repeats.items() if len(set(v)) > 1]
@@ -395,7 +396,10 @@ def dg_projection(old):
     live = [x for x in full["results"].get("live", []) if x["path"] == "new" and x["layers"] == "native"]
     med = lambda n, a: float(np.median([x["S_over_N_ms"] for x in live if x["length"] == n and x["arm"] == a]))
     short = min(x["length"] for x in live)
-    ratio, faster, grid = med(short, "a2:carry:r4") / med(short, "dense"), med(short, "dense") / dg_probe_ms(), {}
+    # Time per step of a whole request includes its commit passes, so it falls with the number of steps per canvas; the ratio of the two methods
+    # comes from the replayed steps instead.
+    ms = {k.split(":")[1]: v["ms"] for k, v in full["results"]["steps"][str(short)]["stats"].items() if k.startswith("native:")}
+    ratio, faster, grid = cycle_ms(ms) / ms["dense"], med(short, "dense") / dg_probe_ms(), {}
     for panel in ("longbench_v1_3750", *(x[0] for x in OFFICIAL.values())):
         o = old[panel]["dg"]
         pre = o.get("prefill_once_h", 0.)

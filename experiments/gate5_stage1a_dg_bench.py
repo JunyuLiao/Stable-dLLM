@@ -54,9 +54,23 @@ def setup(mode, ranks):
     worker, sparse = dg.build(mode, ranks=ranks)
     if mode == "PIECEWISE":                                              # the frozen sparse path stays available as reference
         from experiments.diffusiongemma_fresh_20261113 import sampler
+        from vllm.model_executor.models import diffusion_gemma as model
         worker.g2i_mask = d2i.install_hooks(worker, torch)
+        native = model._compiled_sample_step
         sampler.install(worker.rt.after_sampler)
+        worker.samplers = dict(native=native, observed=model._compiled_sample_step)
+        use_sampler(worker, "native")
     return worker, sparse, r, d2i, {k: binding[k] for k in ("FIX_51994", "FA4_LOCAL_FIX")}
+
+
+def use_sampler(worker, kind):
+    """The frozen sparse path needs a sampling step that also returns what it accepted. That makes ``torch.compile`` build another kernel, whose
+    last bits differ in a few rows of the self-conditioning, so outputs may only be compared under the same sampling step."""
+    from vllm.model_executor.models import diffusion_gemma as model
+    if samplers := getattr(worker, "samplers", None):
+        model._compiled_sample_step = samplers[kind]
+    else:
+        assert kind == "native"
 
 
 def exposed(n):
@@ -80,17 +94,19 @@ def cmd_parity(args, worker, sparse, r, d2i, gate, layers):
         for n in args.lengths if i == 0 else (45056,):
             prompt, first = fit(tokens, n), len(out)
             for name, sparse.backbone in layers.items():
-                for arm in (None, ALLKEPT, STABLE, FIX):
-                    c.checkpoint()
-                    rec, _ = dg.request(worker, sparse, prompt, arm=arm, seed=42 + i, max_tokens=args.max_tokens, audit=arm is not None)
-                    out.append(dict(item=i, length=len(prompt), path="new", layers=name, **slim(rec)))
+                for kind in ("native", "observed") if args.mode == "PIECEWISE" else ("native",):
+                    use_sampler(worker, kind)
+                    for arm in (None, ALLKEPT, STABLE, FIX):
+                        c.checkpoint()
+                        rec, _ = dg.request(worker, sparse, prompt, arm=arm, seed=42 + i, max_tokens=args.max_tokens, audit=arm is not None)
+                        out.append(dict(item=i, length=len(prompt), path="new", layers=name, sampler=kind, **slim(rec)))
             if args.mode == "PIECEWISE":
                 for arm in ("dense_piecewise", ALLKEPT, STABLE, FIX):
                     c.checkpoint()
                     rec = frozen_request(worker, r, d2i, prompt, arm, 42 + i, args.max_tokens)
-                    out.append(dict(item=i, length=len(prompt), path="frozen", layers="vllm", **slim(dict(rec, arm="dense" if arm.startswith("dense") else arm))))
+                    out.append(dict(item=i, length=len(prompt), path="frozen", layers="vllm", sampler="observed", **slim(dict(rec, arm="dense" if arm.startswith("dense") else arm))))
             for x in out[first:]:
-                print(x["length"], x["path"], x["layers"], x["arm"], x["output_sha256"][:12], x["N"], x["C"], round(x["S_over_N_ms"], 2), x.get("global_skip"), flush=True)
+                print(x["length"], x["path"], x["layers"], x["sampler"], x["arm"], x["output_sha256"][:12], x["N"], x["C"], round(x["S_over_N_ms"], 2), x.get("global_skip"), flush=True)
     return out
 
 
@@ -116,6 +132,7 @@ def live_length(args, worker, sparse, r, d2i, layers, prompt, n, out, pt, dg):
         for path, name, arm in arms if rep % 2 else arms[::-1]:
             c.checkpoint()
             sparse.backbone = layers[name]
+            use_sampler(worker, "native" if path == "new" else "observed")
             t0 = time.monotonic()
             if path == "new":
                 rec, _ = dg.request(worker, sparse, prompt, arm=arm, seed=42, max_tokens=args.max_tokens)
@@ -297,8 +314,10 @@ def main(argv=None):
         worker, sparse, r, d2i, binding = setup(args.mode, args.ranks)
         print(f"built {args.mode} in {time.time() - t0:.0f}s lease={c.lease_hours():.3f}h", flush=True)
         from experiments import gate5_stage1a_dg as dg
-        for arm in (None, STABLE):                                       # discarded warm-up
-            dg.request(worker, sparse, fit(exposed(1)[0], 16384), arm=arm, seed=1, max_tokens=512)
+        for kind in getattr(worker, "samplers", ("native",)):            # discarded warm-up
+            use_sampler(worker, kind)
+            for arm in (None, STABLE):
+                dg.request(worker, sparse, fit(exposed(1)[0], 16384), arm=arm, seed=1, max_tokens=512)
         layers = {"vllm": None}
         if args.mode == "FULL":
             layers["native"] = sparse.capture_backbone()

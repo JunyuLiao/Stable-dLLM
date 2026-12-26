@@ -411,7 +411,7 @@ tokens earlier than the engine left its own (other batch shape): 3 of 5 items at
   commits: 412 µs (round 4's code), 427 µs (kernels below 64 KB), 435 µs (today), all timed with few other graphs in memory. So 15 µs come from the restructured loop, the rest varies with what else the process holds.
   Left as it is: 15 µs per layer are 2% of a fused pass, which runs once per block, i.e. about 0.3% of a decode. The whole fused pass is still 1.09 to 2.2 times as fast as before.
 
-## Round 12 — two faults that only whole runs could show
+## Round 12 — three faults that only whole runs could show
 
 **DiffusionGemma's native layers did not repeat: the same dense request, run twice, gave two different outputs.** The final run showed it in all 11 inputs (native dense against native all-kept) and in all 27 repeated
 requests, while vLLM's own layers repeated exactly. All native DiffusionGemma results from before this fix were discarded and measured again.
@@ -430,3 +430,12 @@ too large (4x32K: 1.28x continuous, 1.25x at the lock).
   (after a rest the host needs longer to wake up, which is not part of a real decode). The continuous numbers are listed next to it.
 * **DiffusionGemma's requests run inside vLLM and cannot be paced.** They record clock and power instead, and the step replays, which do hold the clock, carry the comparison.
 * **Also fixed:** the live run kept the caches of the previous geometry alive and ran out of memory at 8x32K. The live cell 4x64K of SDAR was dropped: the exposed prompts are 32K long.
+
+**`FULL` and `PIECEWISE` gave different outputs for 18 of 66 groups, also for vLLM's own dense path.** In each build the new path matched that build's reference, so the split was between the builds.
+
+* **Trace.** Inputs, hidden states and logits of every forward pass were recorded in both builds for three dense requests. All forward passes are bit-identical up to the split. The first difference is in the *input* of the
+  next step: one or two of 256 rows of the self-conditioning embedding, which the sampler computes.
+* **Cause.** Only the `PIECEWISE` harness installs the frozen runner's sampler observer. It asks for three more outputs of the compiled sampling step, and `torch.compile` then builds a kernel that rounds differently in rare rows.
+  The model builds and the attention kernels are not involved.
+* **Fix.** The new path runs with vLLM's native sampling step in both builds. The observed step stays for the frozen path, which cannot run without it, and the new path is compared with it under the same step.
+* **Rule for later gates:** never compare DiffusionGemma outputs across two harnesses unless both use the same sampling step.
