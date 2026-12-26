@@ -764,7 +764,17 @@ def check_dg_local(start=5000, rows=256, causal=False, seed=0):
         x = (q[:rows, h].float() @ k[lo:, h // 2].float().T).masked_fill(~seen, -torch.inf)
         ref[:, h] = x.softmax(-1) @ v[lo:, h // 2].float()
     a = compare(out[:rows], ref)
-    rep = dict(native=a, finite=bool(out.isfinite().all()), counters=int(work.abs().sum()))
+    # The same tokens on other pages, all upwards, all downwards, all single: vLLM places every request somewhere else, and its outputs must repeat.
+    up, moved = np.arange(need), []
+    for pages_ in (up, up[::-1].copy(), rng.permutation(pages)[:need]):
+        there = torch.tensor(pages_, device="cuda")
+        other, again = torch.full_like(cache, 1e4), torch.zeros_like(out)
+        other[there[at // PAGE], at % PAGE] = torch.cat([k, v], -1)
+        long[:need] = there
+        call("g5_dg_local", q, other, pages, long, long.numel(), length, span, flag, again, part, work)
+        moved.append(int((again[:rows] != out[:rows]).sum()))
+    long[:need] = table
+    rep = dict(native=a, finite=bool(out.isfinite().all()), counters=int(work.abs().sum()), values_changed_by_other_pages=moved)
     try:
         from vllm.vllm_flash_attn import flash_attn_varlen_func
     except ImportError:
@@ -776,7 +786,7 @@ def check_dg_local(start=5000, rows=256, causal=False, seed=0):
                                dynamic_causal=flag, num_splits=0)
         rep.update(vllm=compare(tri[:rows], ref), native_vs_vllm=compare(out[:rows], tri[:rows]))
     b = rep.get("vllm", dict(rel=.004))
-    return dict(ok=a["cos"] >= COS and a["rel"] <= 1.1 * b["rel"] and rep["finite"] and not rep["counters"], **rep)
+    return dict(ok=a["cos"] >= COS and a["rel"] <= 1.1 * b["rel"] and rep["finite"] and not rep["counters"] and not any(moved), **rep)
 
 
 # ------------------------------------------------------------------------------------------------ other methods

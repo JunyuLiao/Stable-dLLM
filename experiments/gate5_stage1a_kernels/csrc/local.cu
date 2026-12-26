@@ -7,8 +7,9 @@
 // other. Neighbours (clusters of two) are the two heads of a KV head and read the same tiles.
 //
 // A page holds only 16 tokens, i.e. 2 KB of the 128-byte wide pieces that a tensor copy can load. But pages that follow each other in the
-// sequence mostly follow each other in memory, too, upwards or downwards. The order of the keys does not matter to a softmax, so the four pages
-// of a tile are then loaded as one piece, and only the mask has to know in which order they lie.
+// sequence mostly follow each other in memory, too, upwards or downwards. The four pages of a tile are then loaded as one piece. Where the
+// pages lie changes from request to request, so the result must not depend on it, not even in its last bit: the mask knows the order of the
+// pages, the sum of the weights is the same from either end, and the values are added page by page in the order of the sequence.
 #include "g5.cuh"
 
 namespace g5 {
@@ -121,8 +122,13 @@ __global__ void __launch_bounds__(384, 1) local_kernel(const __grid_constant__ L
             const u32 v = sp(buf) + L_V + i % L_VST * L_TILE;
             mbar_wait(vfull + i % L_VST, (i / L_VST) & 1);
             wg_fence();
+            if (plan.kind[i] == 2) {                                               // a product adds the 16 tokens of one page: the first page comes last in memory
 #pragma unroll
-            for (int c = 0; c < 4; ++c) mma_rs<256>(P + 4 * c, desc(v + c * 2048, 8192), O);
+                for (int c = 3; c >= 0; --c) mma_rs<256>(P + 4 * c, desc(v + c * 2048, 8192), O);
+            } else {
+#pragma unroll
+                for (int c = 0; c < 4; ++c) mma_rs<256>(P + 4 * c, desc(v + c * 2048, 8192), O);
+            }
             wg_commit();
         };
         auto weigh = [&](float (&S)[32], float (&r)[2], int i) {                   // softmax weights in place; ``r``: factors for the sums so far
@@ -136,14 +142,14 @@ __global__ void __launch_bounds__(384, 1) local_kernel(const __grid_constant__ L
                 top = fmaxf(shfl_max<2>(top), m[v]);
                 r[v] = ex2((m[v] - top) * LOG2E);
                 m[v] = top;
-                float sum = 0.f;
+                float sum[4] = {};                                                 // per page
 #pragma unroll
                 for (int j = 0; j < 16; ++j) {
                     float& y = S[4 * (j >> 1) + 2 * v + (j & 1)];
                     y = ex2((y - top) * LOG2E);
-                    sum += y;
+                    sum[j >> 2] += y;
                 }
-                z[v] = z[v] * r[v] + sum;
+                z[v] = z[v] * r[v] + ((sum[0] + sum[1]) + (sum[2] + sum[3]));      // (the same bits from either end)
             }
         };
         if (n > 0) {
