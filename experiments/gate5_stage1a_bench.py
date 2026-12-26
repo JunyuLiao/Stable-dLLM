@@ -27,7 +27,7 @@ BLOCK, D = c.BLOCK, c.D
 KERNELS = c.REPO / "results/gate2j_fusion_opt_confirm_20261222/stage1_kernels/attempt001"
 PROMPTS = c.REPO / "results/gate2k_paper_hardening_20261223/private/cohorts"
 SKIP = .95
-BURST, GAP = 40., .15                              # paced decodes: ms of passes, seconds of rest
+BURST, GAP = 15., .1                               # paced decodes: ms of passes, seconds of rest
 
 
 @contextmanager
@@ -633,8 +633,7 @@ def logit_diff(a, b):
 def cmd_live(args):
     """Whole decodes of exposed prompts: wall time against the GPU time of the same passes, and dense against Stable-dLLM.
     A continuous decode of several requests draws 700 W, and the clock falls below the lock, most of all for dense. So every
-    decode is timed in two ways: ``paced`` rests for GAP seconds after every BURST ms of passes and leaves the rests out of its time;
-    the other one runs as it would in practice."""
+    decode also runs ``paced``, with GAP seconds of rest after every BURST ms of passes, which keeps the clock (see ``live_summary``)."""
     import torch
     from experiments import gate5_stage1a_engine as en
 
@@ -721,20 +720,27 @@ def observe(e, reqs, arm):
 
 
 def live_summary(runs):
-    """Of the paced decodes; ``continuous``: the same numbers of the others."""
-    if any(r["paced"] for r in runs) and not all(r["paced"] for r in runs):
-        a, b = (live_summary([dict(r, paced=True) for r in runs if r["paced"] == x]) for x in (True, False))
-        return {k: dict(v, continuous=b[k]) for k, v in a.items()}
+    """Per arm: decodes at the locked clock = device time of the paced decode + host time of the continuous one (waking up after a rest
+    takes the host longer). ``continuous``: the continuous decodes as they were."""
     from statistics import mean
-    by = {}
-    for r in runs:
-        by.setdefault(r["arm"], []).append(r)
-    dense = by["native_dense"]
+    by, plain = {}, {}
+    for p in runs:
+        if p["paced"]:
+            host = [r["wall_ms"] - r["gpu_ms"] for r in runs if not r["paced"] and (r["arm"], r["group"], r["steps"]) == (p["arm"], p["group"], p["steps"])]
+            wall = p["gpu_ms"] + mean(host)
+            by.setdefault(p["arm"], []).append(dict(p, wall_ms=wall, live_over_gpu=wall / p["gpu_ms"]))
+        else:
+            plain.setdefault(p["arm"], []).append(p)
     ms = lambda v: sum(r["wall_ms"] for r in v) / sum(r["steps"] for r in v)
-    return {a: dict(ms_per_request_step=round(ms(v), 4), live_over_gpu=round(mean(r["live_over_gpu"] for r in v), 4), steps_per_block=round(
-        sum(r["steps"] for r in v) / sum(r["blocks"] for r in v), 2), wall_ms=round(mean(r["wall_ms"] for r in v), 1), speedup_wall=round(
-            sum(r["wall_ms"] for r in dense) / sum(r["wall_ms"] for r in v), 3), speedup_per_step=round(ms(dense) / ms(v), 3), min_mhz=min(r["min_mhz"] for r in v))
-            for a, v in by.items()}
+
+    def summary(by):
+        dense = by["native_dense"]
+        return {a: dict(ms_per_request_step=round(ms(v), 4), live_over_gpu=round(mean(r["live_over_gpu"] for r in v), 4), steps_per_block=round(
+            sum(r["steps"] for r in v) / sum(r["blocks"] for r in v), 2), wall_ms=round(mean(r["wall_ms"] for r in v), 1), speedup_wall=round(
+                sum(r["wall_ms"] for r in dense) / sum(r["wall_ms"] for r in v), 3), speedup_per_step=round(ms(dense) / ms(v), 3), min_mhz=min(r["min_mhz"] for r in v))
+                for a, v in by.items()}
+    a, b = summary(by), summary(plain)
+    return {k: dict(v, continuous=b[k]) for k, v in a.items()}
 
 
 def main(argv=None):

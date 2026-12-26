@@ -203,7 +203,7 @@ def e2e_rows():
                                          equal_step_speedup_vs_best_dense=r(best_same / same[side, arm], 4), own_step_speedup_vs_best_dense=r(best_own / own[side, arm], 4),
                                          speedup_vs_same_arm_before=r(own["before", arm] / own[side, arm], 4)))
             for arm, s in (live or {}).get("results", {}).get(name, {}).get("summary", {}).items():
-                rows.append(dict(section="live", model=m, geometry=name, workload="exposed 32K prompts", side="after", arm=arm, items="", C="", N="", decode_ms=s["wall_ms"],
+                rows.append(dict(section="live", model=m, geometry=name, workload="exposed 32K prompts", side="after", arm=arm.replace("fix@95@95", "fix@95"), items="", C="", N="", decode_ms=s["wall_ms"],
                                  ms_per_step=s["ms_per_request_step"], ms_per_canvas=r(s["ms_per_request_step"] * s["steps_per_block"], 3),
                                  equal_step_speedup_vs_best_dense=s["speedup_per_step"], own_step_speedup_vs_best_dense=s["speedup_wall"], speedup_vs_same_arm_before="",
                                  live_over_gpu=s["live_over_gpu"], min_mhz=s["min_mhz"], continuous_ms_per_step=s["continuous"]["ms_per_request_step"],
