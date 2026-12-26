@@ -410,3 +410,23 @@ tokens earlier than the engine left its own (other batch shape): 3 of 5 items at
 * **Fused attention alone is not faster than the FlashAttention-4 path at batch 4 and 8** (0.93 to 0.98 times its speed; 1.05 to 1.36 times in the other cells). Round 4 had measured 410 µs for SDAR 8x32K, the final run 452 µs. Rerun of old
   commits: 412 µs (round 4's code), 427 µs (kernels below 64 KB), 435 µs (today), all timed with few other graphs in memory. So 15 µs come from the restructured loop, the rest varies with what else the process holds.
   Left as it is: 15 µs per layer are 2% of a fused pass, which runs once per block, i.e. about 0.3% of a decode. The whole fused pass is still 1.09 to 2.2 times as fast as before.
+
+## Round 12 — two faults that only whole runs could show
+
+**DiffusionGemma's native layers did not repeat: the same dense request, run twice, gave two different outputs.** The final run showed it in all 11 inputs (native dense against native all-kept) and in all 27 repeated
+requests, while vLLM's own layers repeated exactly. All native DiffusionGemma results from before this fix were discarded and measured again.
+
+* **Cause.** The LOCAL attention loads the four 16-token pages of a tile as one piece when they follow each other in memory, upwards or downwards. For a downward tile it then added the values in reverse page order. That
+  is the same sum on paper but not in its last bit. vLLM places every request on other pages, so the output depended on the place, and this model amplifies any rounding.
+* **Proof.** The same tokens on other pages changed 20 to 113 output values of up to 1,048,576 with the old kernel, and none with the new one. The error against exact attention is the same (0.00170).
+* **Fix.** Values are added page by page in the order of the sequence, and the weights are summed so that both directions give the same bits. No extra loads and no extra launches.
+* **Why no test saw it.** The kernel cases compared one placement with a reference, and the step replays ran twice on the same pages. The five LOCAL cases now also move the tokens to three other placements and ask for
+  identical bits.
+
+**Decodes of several requests did not hold the clock.** With 4 or 8 SDAR requests a continuous decode draws 700 W, and the clock fell as low as 1170 MHz, most of all for dense. The speedup of the sparse method then looks
+too large (4x32K: 1.28x continuous, 1.25x at the lock).
+
+* **Changed.** Every decode is run twice: with a rest of 0.1 s after every 15 ms of passes, which keeps the clock, and continuously. The reported time is the device time of the first plus the host time of the second
+  (after a rest the host needs longer to wake up, which is not part of a real decode). The continuous numbers are listed next to it.
+* **DiffusionGemma's requests run inside vLLM and cannot be paced.** They record clock and power instead, and the step replays, which do hold the clock, carry the comparison.
+* **Also fixed:** the live run kept the caches of the previous geometry alive and ran out of memory at 8x32K. The live cell 4x64K of SDAR was dropped: the exposed prompts are 32K long.

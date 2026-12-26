@@ -255,6 +255,7 @@ def dg_rows():
                              piecewise_frozen_stable_S_over_N_ms=r(ps), stable_full_vs_piecewise_speedup=r(ps / s, 3) if ps and s else "",
                              before_speedup_vs_full_dense=r(d / ps, 3) if d and ps else "", global_attention_share_pct=r(100 * attn / ms["dense"], 1) if attn else "",
                              dense_memory_in_use_pct=used.get("memory_pct", ""), dense_gb_per_step=used.get("gb_per_replay", ""),
+                             live_min_mhz=min([x["min_mhz"] for x in full["results"].get("live", []) if x["length"] == n and x["layers"] == layers] or [0]),
                              timed_captures=max([x["captures_inside"] for x in full["results"].get("live", []) if x["length"] == n] or [0])))
             gains["step"].append((n, ms["dense"] - stable))
             if d and s:
@@ -306,15 +307,21 @@ def parity():
                 bars[f"{k}: logit cosine >= 0.999, dense and fused"] = x["ok"]
     if f := load("bench", "fp32_llada", "parity"):
         out["llada_distance_to_fp32"] = dict(file=f["_file"], unit="1 - cosine of the logits of a 32-token block; median over the states", states=len(f["results"]["states"]), median=f["results"]["median"])
-    digests = {}
+    digests, repeats = {}, {}
     for mode in ("full", "piecewise"):
         f = load("bench", f"dg_{mode}", "dg")
+        for x in (f or {}).get("results", {}).get("live", []):
+            repeats.setdefault((mode, x["path"], x["layers"], x["arm"], x["length"]), []).append(x["output_sha256"])
         for x in (f or {}).get("results", {}).get("parity", []):
             digests.setdefault((x["item"], x["length"], x["layers"], x["arm"] if x["arm"] != "allkept_fa4" else "dense"), {})[f"{mode}:{x['path']}:{x['arm']}"] = (x["output_sha256"], x["N"])
     if digests:
         out["dg_outputs"] = [dict(item=i, prompt_tokens=n, layers=w, group=a, paths=len(v), identical=len({x[0] for x in v.values()}) == 1, steps=sorted({x[1] for x in v.values()}))
                              for (i, n, w, a), v in digests.items()]
         gates["dg_outputs_identical"] = all(x["identical"] for x in out["dg_outputs"])
+    if repeats:                                                            # the same request again, on other pages of the KV cache
+        changed = [":".join(map(str, k)) for k, v in repeats.items() if len(set(v)) > 1]
+        out["dg_repeated_requests"] = dict(requests=len(repeats), runs_of_each=min(map(len, repeats.values())), changed=changed)
+        gates["dg_requests_repeat"] = not changed
     out["compiled_runner_vs_audited"] = {}
     for m in ("sdar", "llada"):
         f = load("runs", f"compare_{m}", "compare")
