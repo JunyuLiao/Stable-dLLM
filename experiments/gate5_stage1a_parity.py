@@ -18,6 +18,7 @@ import sys
 from experiments import gate5_stage1a_common as c
 
 COS = 0.99999
+TWICE = 4e-3                        # largest relative difference of two results that were each rounded to BF16 twice (partial and final)
 
 
 def compare(a, b):
@@ -47,6 +48,12 @@ def rms_norm(x, w):
     return w.double() * y if x.dtype == torch.float64 else w * y.to(x.dtype)
 
 
+# How ``g5_gemm`` can divide a product (``with_cut`` in gemm.cu): modes that the cut supports
+CUTS = {**{c: (0, 1) for c in (1, 3, 5, 10, 11, 12, 13, 14)}, **{c: (0, 1, 2) for c in (2, 4, 6, 7, 8, 9)}}
+HEADS = (2, 4, 6, 7, 8, 9, 11, 12, 14)                                      # blocks of 128 channels: also for q, k, v (9: LM head only)
+SPLIT = {10: 32, 11: 64, 12: 32, 13: 64, 14: 128}                           # several blocks sum parts of K: most rows (of 3072 channels)
+
+
 def check_gemm(m=32, k=2048, n=1024, cut=0):
     """Modes 0 (store), 1 (residual), 2 (SwiGLU): error against FP64 compared with PyTorch's BF16 operations, without and with
     the RMS norm of the input inside the product, and identical row results for any number of rows."""
@@ -54,7 +61,7 @@ def check_gemm(m=32, k=2048, n=1024, cut=0):
     from experiments.gate5_stage1a_kernels import call
     out, ok = {}, True
     x, w, r, nw = randn(m, k, seed=1), randn(2 * n, k, seed=2, scale=.02), randn(m, n, seed=3), randn(k, seed=4).abs()
-    modes = (0, 1) if cut in (1, 3, 5) else (0, 1, 2)                       # blocks of 64 channels have no SwiGLU
+    modes = CUTS[cut] if cut else (0, 1, 2)
     sums = []
 
     def run(mode, x, m, res=None, cut=cut, w=w, sum=None):
@@ -71,12 +78,13 @@ def check_gemm(m=32, k=2048, n=1024, cut=0):
         ok &= a["cos"] >= COS and a["rel"] <= 1.05 * b["rel"] + 1e-6
     z = 3 * x                                                               # input of a norm
     h64, h16 = rms_norm(z.double(), nw), rms_norm(z, nw)
-    ref, torch_y = x.double() @ w[:n].double().T, x @ w[:n].T
-    judge("store", run(0, x, m), torch_y, ref)
-    judge("store_normed", run(0, z, m, w=w * nw, sum=squares(z)), h16 @ w[:n].T, h64 @ w[:n].double().T)
-    judge("residual", run(1, x, m, r), r + torch_y, r.double() + ref)
-    out["squares"] = max(sums)
-    ok &= max(sums) < 1e-5
+    if 0 in modes:
+        ref, torch_y = x.double() @ w[:n].double().T, x @ w[:n].T
+        judge("store", run(0, x, m), torch_y, ref)
+        judge("store_normed", run(0, z, m, w=w * nw, sum=squares(z)), h16 @ w[:n].T, h64 @ w[:n].double().T)
+        judge("residual", run(1, x, m, r), r + torch_y, r.double() + ref)
+        out["squares"] = max(sums)
+        ok &= max(sums) < 1e-5
     if 2 in modes:
         def glu(x):
             g, v = (x @ w.to(x.dtype).T).chunk(2, -1)
@@ -84,7 +92,8 @@ def check_gemm(m=32, k=2048, n=1024, cut=0):
         judge("swiglu", run(2, x, m), glu(x), glu(x.double()))
         judge("swiglu_normed", run(2, z, m, w=w * nw, sum=squares(z)), glu(h16), glu(h64))
     if m > 32 or cut:                                                       # the same rows alone, 32 at a time
-        same = all(torch.equal(run(mode, x[i:i + 32], 32, r[i:i + 32], 0), run(mode, x, m, r)[i:i + 32])
+        # (in the same way: outputs that are sums of partial sums over K have other last bits than those of a single sum)
+        same = all(torch.equal(run(mode, x[i:i + 32], 32, r[i:i + 32], cut if cut in SPLIT else 1 + (mode == 2)), run(mode, x, m, r)[i:i + 32])
                    for mode in modes for i in range(0, m, 32))
         out["rows_independent_of_batch"] = same
         ok &= same
@@ -115,11 +124,14 @@ def check_head(m=32, k=2048, vocab=157184, cut=0):
 def check_cuts():
     """Every way ``g5_gemm`` and ``g5_qkv`` can divide a product, at row counts that do and do not fill its blocks."""
     bad, n = [], 0
-    for cut in range(1, 10):
-        cases = [(check_gemm, dict(m=m, k=512, n=1024)) for m in (32, 64, 96, 256, 288, 512)]
-        if cut not in (1, 3, 5):                                            # blocks of 128 channels
+    for cut in CUTS:
+        most = SPLIT.get(cut, 512)
+        cases = [(check_gemm, dict(m=m, k=512, n=1024)) for m in (32, 64, 96, 256, 288, 512) if m <= most]
+        if cut in HEADS and cut not in SPLIT:
             cases += [(check_head, dict(m=m, k=512, vocab=128 * 37)) for m in (32, 96, 256)]
-            cases += [(check_epilogue, dict(model=model, nb=nb)) for model in ("sdar", "llada") for nb in (1, 3, 8, 11, 16)]
+            cases += [(check_epilogue, dict(model=model, nb=nb)) for model in ("sdar", "llada") for nb in (1, 3, 8, 11, 16) if cut != 9]
+        elif cut in HEADS:
+            cases += [(check_epilogue, dict(model=model, nb=nb)) for model, nb in (("llada", most // 32), ("sdar", most // 64)) if nb]
         for fn, kw in cases:
             n += 1
             if not fn(**kw, cut=cut)["ok"]:
@@ -182,14 +194,17 @@ def check_epilogue(model="sdar", nb=2, cut=0):
 
 # ------------------------------------------------------------------------------------------------ attention
 class Case:
-    """Random keys, values and queries of one geometry in both layouts."""
+    """Random keys, values and queries of one geometry in both layouts. ``steep``: the keys of tile ``t`` are scaled by
+    ``2 ** (t % 8)``, so that the largest scores of a row grow by hundreds from tile to tile and fall again."""
 
-    def __init__(self, model="sdar", batch=1, length=4096, qscale=3., cap=None):
+    def __init__(self, model="sdar", batch=1, length=4096, qscale=3., cap=None, steep=False):
         import torch
         s = c.SHAPE[model]
         self.model, self.B, self.L, self.NH, self.NKV, self.D = model, batch, length, s["NH"], s["NKV"], 128
         self.U, self.KV, self.cap, self.scale = batch * self.NH, batch * self.NKV, cap or length, 128 ** -.5
         self.K, self.V = randn(self.KV, self.cap, 128, seed=21), randn(self.KV, self.cap, 128, seed=22)
+        if steep:
+            self.K *= 2. ** (torch.arange(self.cap, device="cuda") // 64 % 8)[:, None]
         self.q = randn(self.KV, 4, 32, 128, seed=23, scale=qscale)          # native layout [query group, head, row, D]
         self.u = self.q.view(self.U, 32, 128).contiguous()                  # frozen layout [unit, row, D] (same memory order)
         self.out = torch.zeros(batch, 32, self.NH, 128, dtype=torch.bfloat16, device="cuda")
@@ -219,21 +234,25 @@ def attend(case, segs, span, *, mode=0, lists=None, bits=None, total=None):
     import torch
     from experiments import gate5_stage1a_backbone as bb
     from experiments.gate5_stage1a_kernels import call
-    n = 2 * (bb.SMS + case.KV)
-    part, lse = torch.zeros(n, 128, 128, device="cuda"), torch.zeros(n, 128, device="cuda")
+    part = torch.zeros(bb.SMS + case.KV, bb.PART_ROWS, 128, device="cuda")
     work = torch.zeros(1 + case.KV, dtype=torch.int32, device="cuda")
-    call("g5_attn", mode, case.q, case.KV, case.K, case.V, case.KV, case.cap, segs, span, work, segs.shape[1], bb.SMS, lists, bits,
-         lists.shape[1] if lists is not None else 0, case.out, part, lse, total, case.NKV, bb.SCALE2, 0)
-    assert not work.any(), "a partial result was missing, or the counters were not cleared"
+    first = None
+    for early in (1, 0):                                                    # the order of the loads must not change a bit
+        case.out.fill_(float("nan"))
+        call("g5_attn", mode, case.q, case.KV, case.K, case.V, case.KV, case.cap, segs, span, work, segs.shape[1], bb.SMS, lists, bits,
+             lists.shape[1] if lists is not None else 0, case.out, part, len(part), total, case.NKV, bb.SCALE2, early)
+        assert not work.any(), "a partial result was missing, or the counters were not cleared"
+        first = case.out.clone() if first is None else first
+    assert torch.equal(first.view(torch.int16), case.out.view(torch.int16)), "early loads changed the result"     # (rows without work stay NaN)
     return case.out
 
 
-def check_dense(model="sdar", batch=1, length=4096):
+def check_dense(model="sdar", batch=1, length=4096, steep=False):
     """All-tiles attention with different visible lengths per request, against FP32 and against FA4."""
     import torch
     from experiments import gate1_8_kernels as k8
     from experiments import gate5_stage1a_backbone as bb
-    x = Case(model, batch, length)
+    x = Case(model, batch, length, steep=steep)
     lengths = [length - 32 * (i % 3) for i in range(batch)]
     segs, span = (torch.from_numpy(t).cuda() for t in bb.dense_segments([[(i, i, n) for i, n in enumerate(lengths)]], x.NKV, x.KV))
     attend(x, segs, span)
@@ -244,20 +263,20 @@ def check_dense(model="sdar", batch=1, length=4096):
     return dict(ok=a["cos"] >= COS and a["rel"] <= 1.1 * b["rel"] + 1e-5, native=a, fa4=b)
 
 
-def check_pairs(model="sdar", batch=2, length=4096):
-    """Paired row blocks (a fused pass): one load of the keys serves the live rows, which see ``length`` tokens, and the clean
-    rows, which see 32 tokens fewer. Both must equal the plain kernel's results for the same rows."""
+def check_fused(model="sdar", batch=2, length=4096):
+    """A fused pass: the live rows see ``length`` tokens of a request, the clean rows 32 fewer. Both sets must equal the results
+    of a pass of their own."""
     import torch
     from experiments import gate5_stage1a_backbone as bb
     x = Case(model, 2 * batch, length)                                           # rows [0, batch) live, [batch, 2 batch) clean
-    lanes = [(i, i, length, batch + i, length - 32) for i in range(batch)]
-    segs, span = (torch.from_numpy(t).cuda() for t in bb.dense_segments([lanes], x.NKV, x.KV))
-    got = attend(x, segs, span, mode=4).clone()
-    plain = [[(i, i, length) for i in range(batch)], [(batch + i, i, length - 32) for i in range(batch)]]
-    segs, span = (torch.from_numpy(t).cuda() for t in bb.dense_segments(plain, x.NKV, x.KV))
-    want = attend(x, segs, span)
-    err = compare(got, want)
-    return dict(ok=err["cos"] >= COS and err["rel"] <= 2e-3, pairs_vs_plain=err, same_bits=bool((got == want).all()))
+    lanes = [[(i, i, length) for i in range(batch)], [(batch + i, i, length - 32) for i in range(batch)]]
+
+    def run(rows):
+        segs, span = (torch.from_numpy(t).cuda() for t in bb.dense_segments(rows, x.NKV, x.KV))
+        return attend(x, segs, span).clone()
+    both, alone = run(lanes), [run([rows]) for rows in lanes]
+    err = compare(both, torch.cat([alone[0][:batch], alone[1][batch:]]))
+    return dict(ok=err["cos"] >= COS and err["rel"] <= TWICE, against_own_passes=err)
 
 
 def pack_lists(case, keep, lengths=None, fold=True):
@@ -271,27 +290,22 @@ def pack_lists(case, keep, lengths=None, fold=True):
     segs[:, 0, 0] = -1
     for r, (c0, blocks) in enumerate(bb.share_blocks(case.B)):
         n = lengths[r] if lengths else case.L
-        cum = [0]
+        counts = []
         for g in range(r * N, (r + 1) * N):
             m = sum(keep[g * 4 + i, :bb.tiles_of(n)].astype(np.uint32) << i for i in range(4))
             idx = np.nonzero(m)[0]
             lists[g, :len(idx)] = (idx.astype(np.uint32) << 4) | m[idx]
-            cum.append(cum[-1] + len(idx))
-        total = cum[-1]
-        nc, slot, used = min(blocks, total), c0 + r * N, [0] * blocks
-        bounds = [total * j // nc for j in range(nc + 1)]
-        for h in range(N):
-            g = r * N + h
-            pieces = [(j, max(bounds[j], cum[h]), min(bounds[j + 1], cum[h + 1])) for j in range(nc)
-                      if max(bounds[j], cum[h]) < min(bounds[j + 1], cum[h + 1])]
-            split = len(pieces) > 1
-            span[g] = (slot, len(pieces) if split else 0, len(pieces) if split else 0)
+            counts.append(len(idx))
+        slot, used = c0 + r * N, [0] * blocks
+        for g, pieces in enumerate(bb.deal(counts, blocks), r * N):
+            split = len(pieces) if len(pieces) > 1 else 0
+            span[g] = (slot, split, split)
             for i, (j, a, b) in enumerate(pieces):
                 first = 15 if lists[g, 0] >> 4 else int(15 & ~lists[g, 0])
-                segs[c0 + j, used[j]] = (g, g, a - cum[h], b - cum[h], slot + i if split else -1, n, g, first if fold and i == 0 else 0, -1)
+                segs[c0 + j, used[j]] = (g, g, a, b, slot + i if split else -1, n, g, first if fold and i == 0 else 0)
                 used[j] += 1
                 segs[c0 + j, used[j], 0] = -1
-            slot += len(pieces) if split else 0
+            slot += split
     return tuple(torch.from_numpy(t.astype(np.int32)).cuda() for t in (segs, span, lists))
 
 
@@ -310,10 +324,10 @@ def random_maps(case, skip, seed=0, shared=False):
     return keep
 
 
-def check_sparse(model="sdar", batch=1, length=4096, skip=.9):
+def check_sparse(model="sdar", batch=1, length=4096, skip=.9, steep=False):
     """Folded sparse attention: against FP32 and against the frozen FA4 consumer (``FoldedSparse``)."""
     from experiments import gate1_8_kernels as k8
-    x = Case(model, batch, length)
+    x = Case(model, batch, length, steep=steep)
     keep = random_maps(x, skip)
     keep[::3, 0] = True                                                     # some heads keep tile 0, the others fold token 0
     segs, span, lists = pack_lists(x, keep)
@@ -345,7 +359,7 @@ def check_token_mask(model="sdar", batch=1, length=4096, seed=5, first=0):
                       dtype=torch.int32, device="cuda")
     segs, lists = torch.zeros(bb.SMS, bb.STRIDE, bb.SEG_WORDS, dtype=torch.int32, device="cuda"), torch.zeros(x.KV, T, dtype=torch.int32, device="cuda")
     span = torch.zeros(x.KV, bb.SPAN_WORDS, dtype=torch.int32, device="cuda")
-    call("g5_table", rb, bits, lists, None, segs, span, batch, x.NKV, T, bb.STRIDE, 0, 0)
+    call("g5_table", rb, [bits], [lists], None, [segs], [span], 1, batch, x.NKV, T, bb.STRIDE, 1)
     ws, wp, wl = pack_lists(x, pad.view(x.U, 2, T, 64).any(-1).any(1), fold=False)
     tables = torch.equal(wp, span) and torch.equal(wl, lists) and torch.equal(live_entries(ws), live_entries(segs))
     if first:
@@ -405,15 +419,27 @@ class Selection:
         return out
 
 
-def check_selection(model="sdar", batch=1, length=4096, skip=.95, qscale=3., seed=0, k_min=0, bos=True):
+def last_bin(score, pick, batch):
+    """Most priorities of a request in the histogram bin in which its budget ends: above 512 the launch searches all of them."""
+    import torch
+    bins = ((score.contiguous().view(torch.int32) >> 17) - (0x40000000 >> 17) + 2048).clamp(0, 2047).view(batch, -1).long()
+    counts = torch.zeros((batch, 2048), dtype=torch.long, device=score.device).scatter_add_(1, bins, torch.ones_like(bins))
+    above = counts.flip(1).cumsum(1).flip(1)
+    return max(int(c[int((n >= min(pick, int(n[0]))).nonzero().max())]) for n, c in zip(above, counts))
+
+
+def check_selection(model="sdar", batch=1, length=4096, skip=.95, qscale=3., seed=0, k_min=0, bos=True, last=1.):
     """The native launch against the frozen chain ``fast_lse -> select_principled_fast -> FoldLists``: identical log
-    masses, scores and kept tiles, and identical work tables."""
+    masses, scores and kept tiles, and identical work tables. ``last``: factor on the always-kept keys (large: no other tile gets
+    any attention, so all priorities are 0 and the order of the ties decides)."""
     import torch
     from experiments import gate1_10_kernels as k10
     from experiments import gate3_kernels as k3
+    from experiments import gate5_stage1a_backbone as bb
     x = Case(model, batch, length, qscale=qscale)
     if seed:
         hot_keys(x, seed)
+    x.K[:, 64 * bb.optional_tiles(length - 32):] *= last
     s = Selection(x, skip, k_min, bos)
     T, m0, cap = s.T, s.m0, s.cap
     lm = k3.fast_lse(x.u, x.K, s.f8.buf, s.f8.chan, x.scale, m0, length)
@@ -428,7 +454,8 @@ def check_selection(model="sdar", batch=1, length=4096, skip=.95, qscale=3., see
     tables = tables and torch.equal(live_entries(ws), live_entries(s.segs))
     rep = dict(log_mass_mismatches=int((lm != s.lm).sum()), log_mass_max_diff=float((lm - s.lm).abs().nan_to_num().max()),
                score_mismatches=int((work.rmat[:, :cap] != s.score[:, :cap]).sum()), rank_mismatches=int((work.ids[:, :cap] != s.tile[:, :cap]).sum()),
-               keep_mismatches=int((keep.bool() != mine).sum()), kept=int(mine.sum()), budget=s.budget, tables_equal=bool(tables), counters_left=int(s.ready.abs().sum()))
+               keep_mismatches=int((keep.bool() != mine).sum()), kept=int(mine.sum()), budget=s.budget, tables_equal=bool(tables), counters_left=int(s.ready.abs().sum()),
+               most_in_last_bin=last_bin(s.score[:, :cap], x.NH * s.budget, batch))
     return dict(ok=rep["log_mass_mismatches"] == 0 and rep["keep_mismatches"] == 0 and rep["tables_equal"] and rep["counters_left"] == 0, **rep)
 
 
@@ -470,8 +497,8 @@ def check_selection_mixed(model="sdar", lengths=(4096, 1024, 2080, 4096, 608), c
 
 
 def check_mixed(model="sdar", batch=4, length=8192, skip=.9, seed=8):
-    """A pass whose requests are at different stages, with the work table built on the device: dense rows with and without a
-    clean partner and rows with tile lists. Shared loads must not change any row by more than rounding."""
+    """A pass whose requests are at different stages, with the work table built on the device: dense rows with and without a clean
+    block before them and rows with tile lists. How the blocks are shared must not change any row by more than rounding."""
     import torch
     from experiments import gate5_stage1a_backbone as bb
     from experiments.gate5_stage1a_engine import share
@@ -480,39 +507,37 @@ def check_mixed(model="sdar", batch=4, length=8192, skip=.9, seed=8):
     s = Selection(hot_keys(x, seed), skip)
     s()
     clean = [i for i in range(batch) if i % 4 != 1]                                 # requests that commit a block in this pass
-    pairs = [i for i in clean if i % 4 != 3]
     nb, out, once = batch + len(clean), {}, True
     for shared in (True, False):
-        mate = {i: clean.index(i) for i in pairs} if shared else {}
+        twins = {i: batch + clean.index(i) for i in clean if i % 4 != 3} if shared else {}
         t = bb.tiles_of(length)
-        parts = share([t / 8 if i % 4 == 1 else t for i in range(batch)] + [0 if i in mate else t for i in clean])
+        parts = share([t / 8 if i % 4 == 1 else t for i in range(batch)] + [t] * len(clean), twins)
+        once &= all(parts[a][1] == parts[b][1] for a, b in twins.items())
         rows = []
         for i in range(batch):
-            f = bb.LIST | bb.BOS if i % 4 == 1 else bb.DENSE | (bb.PAIR if i in mate else 0)
+            f = bb.LIST | bb.BOS if i % 4 == 1 else bb.DENSE
             rows.append(bb.row_block(i, length - 32, flags=f, budget=s.budget, heads=x.NH, c0=parts[i][0], nc=parts[i][1]))
-            rows[-1][11] = batch + mate[i] if i in mate else 0
         for j, i in enumerate(clean):
-            rows.append(bb.row_block(i, length - 64, flags=bb.COMMIT | (bb.PAIR if i in mate else 0), c0=parts[batch + j][0], nc=parts[batch + j][1]))
+            rows.append(bb.row_block(i, length - 64, flags=bb.COMMIT, c0=parts[batch + j][0], nc=parts[batch + j][1]))
         rb = torch.tensor(rows, dtype=torch.int32, device="cuda")
-        for last in (0, 1):
-            segs, span = torch.zeros_like(s.segs), torch.zeros_like(s.span)
-            call("g5_table", rb, None, s.lists, s.count, segs, span, nb, x.NKV, s.T, bb.STRIDE, last, bb.SMS + x.KV)
+        tables = [[torch.zeros_like(y) for _ in range(2)] for y in (s.segs, s.span)]     # of two layers, the second is the last one
+        call("g5_table", rb, None, [s.lists] * 2, [s.count] * 2, *tables, 2, nb, x.NKV, s.T, bb.STRIDE, 1)
+        for last, (segs, span) in enumerate(zip(*tables)):
             seen = torch.zeros(x.KV, s.T, dtype=torch.int32)
             for block in live_entries(segs).tolist():
                 for w in block:
-                    for g in (w[0], w[8]):
-                        if g >= 0:
-                            seen[g, w[2]:w[3]] += 1
+                    if w[0] >= 0:
+                        seen[w[0], w[2]:w[3]] += 1
             for b, row in enumerate(rows):
                 for h in range(x.NKV):
                     g = b * x.NKV + h
                     n = 0 if last and b >= batch else int(s.count[g, 0]) if row[3] & bb.LIST else t
                     once &= bool((seen[g, :n] == 1).all()) and not seen[g, n:].any()
             x.out.zero_()
-            y = attend(x, segs, span, mode=5 if shared and not last else 1, lists=s.lists)
+            y = attend(x, segs, span, mode=1, lists=s.lists)
             out[shared, last] = y[:batch if last else nb].clone()
     err = [compare(out[True, last], out[False, last]) for last in (0, 1)]
-    return dict(ok=once and all(e["cos"] >= COS and e["rel"] <= 2e-3 for e in err), every_tile_once=once, all_layers=err[0], last_layer=err[1])
+    return dict(ok=once and all(e["cos"] >= COS and e["rel"] <= TWICE for e in err), every_tile_once=once, all_layers=err[0], last_layer=err[1])
 
 
 def check_deal(model="sdar", batch=4, length=16384, skip=.9, seed=6):
@@ -532,11 +557,11 @@ def check_deal(model="sdar", batch=4, length=16384, skip=.9, seed=6):
         c0 += nc
     rb = torch.tensor(rows, dtype=torch.int32, device="cuda")
     segs, span, total = torch.zeros_like(s.segs), torch.zeros_like(s.span), torch.zeros(x.KV, 128, device="cuda")
-    call("g5_table", rb, None, s.lists, s.count, segs, span, batch, x.NKV, s.T, bb.STRIDE, 0, 0)
+    call("g5_table", rb, None, [s.lists], [s.count], [segs], [span], 1, batch, x.NKV, s.T, bb.STRIDE, 1)
     seen = torch.zeros(x.KV, s.T, dtype=torch.int32)
     fold = torch.zeros(x.KV, dtype=torch.int32)
     for block in live_entries(segs).tolist():
-        for qg, kv, a, b, part, n, _, f, _ in block:
+        for qg, kv, a, b, part, n, _, f in block:
             if qg >= 0:
                 seen[qg, a:b] += 1
                 fold[qg] |= f
@@ -575,14 +600,12 @@ def check_moe(nb=2, seed=0):
         return w * (x.float() * torch.rsqrt(x.float().pow(2).mean(-1, keepdim=True) + 1e-6)).to(bf)
     new = lambda *s, dtype=torch.float32: torch.zeros(s, dtype=dtype, device="cuda")
     cap, n = bb.item_rows(nb), bb.most_items(nb)
-    h, y, part, t2, tw = new(R, H, dtype=bf), x.clone(), new(nb, 4, 32, E), new(R, 8, dtype=i32), new(R, 8)
-    use, arrived, state = new(nb, E, dtype=i32), new(nb, dtype=i32), new(5, dtype=i32)
-    items, rows, done = new(n, 4, dtype=i32), new(n * cap, dtype=torch.int16), new(n, dtype=i32)
+    h, y, score, best, t2, tw = new(R, H, dtype=bf), x.clone(), new(R, E), new(R // 4, E), new(R, 8, dtype=i32), new(R, 8)
+    use, state, done = new(E, 16 * ((nb + 1) // 2), dtype=torch.uint8), new(5, dtype=i32), new(n, dtype=i32)
     act, out = new(n * cap, 512, dtype=bf), new(R, 9, H, dtype=bf)
-    call("g5_route", x, here, x.float().view(R, -1, 64).pow(2).sum(-1), h, bb.split_gate(gate), part, bias, t2, tw, use, arrived, items, rows,
-         state, None, cap, nb)
-    normed, listed = h.clone(), int(state[0])
-    call("g5_experts", h, y, nxt, w1, sw13, w2, sw2, items, rows, state, done, act, out, t2, tw, R, cap, n, 132)
+    call("g5_route", x, here, x.float().view(R, -1, 64).pow(2).sum(-1), h, bb.split_gate(gate), bias, score, best, nb)
+    normed = h.clone()
+    call("g5_experts", h, y, nxt, w1, sw13, w2, sw2, score, best, bias, None, use, state, done, act, out, t2, tw, nb, cap, n, 132)
     # Reference decisions on the same normalized rows
     exact = F.linear(normed.float(), gate)
     scores = torch.sigmoid(exact)
@@ -605,12 +628,12 @@ def check_moe(nb=2, seed=0):
     g, u = (normed @ sw13.T).chunk(2, -1)
     tri = x + (fused_experts(normed, w1, w2, w.float(), tid.to(i32)) + (F.silu(g) * u) @ sw2.T)
     a, b = compare(y, ref), compare(tri, ref)
-    rep = dict(norm=compare(normed, rms(x, here)), router_logit_max_err=float((part.sum(1).view(R, E) - exact).abs().max()),
+    rep = dict(norm=compare(normed, rms(x, here)), router_score_max_err=float((score - scores).abs().max()),
                expert_id_mismatches=int((tid.int() != t2).sum()), weight_max_err=float((w - tw).abs().max()),
-               active_experts=len(set(tid.flatten().tolist())), items=listed, native=a, vllm=b, next_norm=compare(h, rms(y, nxt)),
-               counters=[int(arrived.abs().sum()), int(done.abs().sum()), int(state[1:].abs().sum())])
+               active_experts=len(set(tid.flatten().tolist())), native=a, vllm=b, next_norm=compare(h, rms(y, nxt)),
+               counters=[int(done.abs().sum()), int(state.abs().sum())])
     return dict(ok=rep["expert_id_mismatches"] == 0 and a["cos"] >= COS and a["rel"] <= 1.1 * b["rel"] + 1e-5 and rep["norm"]["cos"] >= COS
-                and rep["next_norm"]["cos"] >= COS and rep["active_experts"] < listed <= n and not any(rep["counters"]), **rep)
+                and rep["next_norm"]["cos"] >= COS and not any(rep["counters"]), **rep)
 
 
 # ------------------------------------------------------------------------------------------------ other methods
@@ -910,10 +933,13 @@ SUITE = [("gemm_32", check_gemm, dict(m=32)), ("gemm_64", check_gemm, dict(m=64)
          ("epilogue_sdar", check_epilogue, dict(model="sdar")), ("epilogue_llada", check_epilogue, dict(model="llada", nb=4)),
          ("dense_sdar_1x4k", check_dense, dict()), ("dense_llada_4x8k", check_dense, dict(model="llada", batch=4, length=8192)),
          ("dense_sdar_8x4k", check_dense, dict(batch=8)), ("dense_llada_1x100", check_dense, dict(model="llada", length=96)),
-         ("pairs_sdar_1x4k", check_pairs, dict(batch=1)), ("pairs_sdar_8x4k", check_pairs, dict(batch=8, length=4128)),
-         ("pairs_llada_4x32k", check_pairs, dict(model="llada", batch=4, length=32768 + 64)), ("pairs_short", check_pairs, dict(length=96)),
+         ("dense_llada_1x32k", check_dense, dict(model="llada", length=32768)),                    # more warpgroups than rows to merge
+         ("fused_sdar_1x4k", check_fused, dict(batch=1)), ("fused_sdar_8x4k", check_fused, dict(batch=8, length=4128)),
+         ("fused_llada_4x32k", check_fused, dict(model="llada", batch=4, length=32768 + 64)), ("fused_short", check_fused, dict(length=96)),
+         ("fused_llada_1x32k", check_fused, dict(model="llada", batch=1, length=32768)), ("sparse_llada_1x32k", check_sparse, dict(model="llada", length=32768, skip=.7)),
          ("sparse_sdar_1x4k", check_sparse, dict()), ("sparse_llada_4x8k", check_sparse, dict(model="llada", batch=4, length=8192, skip=.7)),
          ("sparse_sdar_8x32k", check_sparse, dict(batch=8, length=32768, skip=.95)),
+         ("dense_sdar_steep", check_dense, dict(steep=True, length=32768)), ("sparse_llada_steep", check_sparse, dict(model="llada", length=32768, skip=.7, steep=True)),
          ("token_mask_sdar", check_token_mask, dict()), ("token_mask_llada_4x", check_token_mask, dict(model="llada", batch=4)),
          ("token_mask_first_key", check_token_mask, dict(first=1000)),
          ("select_sdar_1x4k", check_selection, dict()), ("select_sdar_1x32k", check_selection, dict(length=32768)),
@@ -922,6 +948,7 @@ SUITE = [("gemm_32", check_gemm, dict(m=32)), ("gemm_64", check_gemm, dict(m=64)
          ("select_llada_8x32k", check_selection, dict(model="llada", batch=8, length=32768, seed=2)),
          ("select_llada_4x128k", check_selection, dict(model="llada", batch=4, length=131072, seed=4)),
          ("select_some_sdar", check_selection_mixed, dict()), ("select_some_llada", check_selection_mixed, dict(model="llada", lengths=(32768, 8192, 20000, 32768, 4096, 96, 9056, 16384), chosen=(0, 1, 2, 4, 5, 6), skip=.8, seed=7)),
+         ("select_all_equal", check_selection, dict(length=32768, qscale=0.)), ("select_all_zero", check_selection, dict(length=8192, skip=.5, qscale=30., last=8.)),
          ("select_short", check_selection, dict(length=608, skip=.5)), ("select_odd_length", check_selection, dict(length=9056, skip=.9, seed=5)),
          ("mixed_sdar", check_mixed, dict()), ("mixed_llada_8x", check_mixed, dict(model="llada", batch=8, length=16384, skip=.95)),
          ("deal_sdar", check_deal, dict()), ("deal_llada", check_deal, dict(model="llada", batch=8, length=8192, skip=.95, seed=7)),

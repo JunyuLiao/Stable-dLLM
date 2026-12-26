@@ -8,17 +8,20 @@
 //   * sparse passes         a list of (tile, 4-bit head mask) entries, with token 0 folded in exactly (no copy) for the
 //                           heads that did not keep tile 0;
 //   * token-masked passes   one 64-bit mask per tile, head and half block (16 rows), used only to evaluate other methods.
+// In a pass that commits a block and starts the next one, the clean and the live rows are two query groups over the same
+// keys. The work table gives them blocks that go through these keys side by side, so the L2 cache serves one of the two.
 //
 // Work arrives as a table of segments in device memory (``Seg``), so one captured graph serves any lengths, lists and mix
 // of requests, and the host or the selection kernel can balance the load: a block runs the segments
-// ``segs[block][0], segs[block][1], ...`` up to the first one with ``qg < 0``. A segment that covers its whole list writes
-// the output directly; otherwise it writes a partial result. When a block has no segments left it helps to merge: every
-// warpgroup owns a few rows of the pass, waits until all partial results of their query group are there and combines them.
-// (All blocks of the launch run at the same time, one per SM, so waiting for each other is safe.)
+// ``segs[block][0], segs[block][1], ...`` up to the first one with ``qg < 0``, two tiles (128 keys) per step. A segment that
+// covers its whole list writes the output directly; otherwise it writes a partial result. When a block has no segments left
+// it helps to merge: every warpgroup owns a few rows and channels of the pass, waits until all partial results of their query
+// group are there and combines them. (All blocks of the launch run at the same time, one per SM, so waiting for each other
+// is safe.)
 //
-// Paired segments (``pair >= 0``, only in the kernels with PAIRS) serve the live block and the clean block of one request
-// together: both read all of the same keys and values, so one load feeds 256 rows and a pass that commits a block while it
-// starts the next one reads the cache once.
+// With keys and values in the cache the loop reaches about 72% of the tensor cores' peak. What limits it are the instructions next
+// to the products, so the softmax does without the running maximum of the usual online form: the weights are relative to a
+// reference score that stays the same (see ``weigh``).
 #include "g5.cuh"
 
 namespace g5 {
@@ -28,413 +31,539 @@ struct AttnArgs {
     Seg const* segs;                // [block][stride]
     Span const* span;               // [qgroup]
     u32* error;                     // set when a wait was given up
-    u32* work;                      // [qgroup] finished half pieces (low 16 bits) and merged rows / 4 (high); 0 between launches
+    u32* work;                      // [qgroup] finished half pieces (low 16 bits) and merged shares (high); 0 between launches
     u32 const* lists;               // [list][list_cap]  (tile << 4) | head mask
     u64 const* bits;                // [list][tile][8] token masks of (head, 16 rows) (token-masked mode)
     BF* out;                        // [row block][32][heads][128]
-    float *part, *lse;              // [slot][128][128], [slot][128] (log2 units)
+    char* part;                     // [slot][PART] partial results in the order of ``Sums``: [half][value / 4][thread], then the rows' masses
     float* total;                   // [qgroup][128] log2 of the softmax sum of every row, or null
     i64 ldkv;                       // elements between KV heads
     int stride, list_cap, nkv, qgroups;
-    int early;                      // the work table is older than the kernel before this one: load old tiles at once
+    bool early;                     // the work table is older than the kernel before this one: load old tiles at once
     float scale2;                   // softmax scale * log2(e)
 };
-template <int N> struct Int { static constexpr int value = N; };
+constexpr int PART_MASS = 128 * 128 * 4, PART = PART_MASS + 256 * 8;           // bytes: the values, all of a partial result
+struct Stage { int entry[2], keys[2], last, spare[3]; u64 bits[2][8]; };      // two tiles: entry, visible keys; last ones of the segment
+static_assert(sizeof(Stage) % 16 == 0);                                       // bulk copies need this alignment
+
 G5D int again(int x) { asm volatile("" : "+r"(x)); return x; }                // derive values from ``x`` here instead of keeping them in registers
-struct Stage { int entry, keys[2], last; u64 bits[8]; };                      // visible keys per row set; last tile of the segment
 
-constexpr int A_ST = 5, A_KV = 32768, A_Q = A_ST * A_KV, A_META = A_Q + 2 * 32768, A_SEG = A_META + A_ST * int(sizeof(Stage)),
-              A_BAR = (A_SEG + 3 * int(sizeof(Seg)) + 7) & ~7, A_LATE = A_BAR + (2 * A_ST + 4) * 8,
-              A_BYTES = A_LATE + 8;
+// The merge: a query group has SHARES shares, 8 values of 32 threads each. Shared memory of a warpgroup: the spans of the query groups
+// that it helps with, whether a wait for them was given up, and sums that its warps exchange.
+constexpr int SHARES = 64, NEAR = 8;
+struct Fold { float m[2], z[2], y[8]; };                                       // two rows: log2 of the largest mass so far; sums relative to it
+struct Merge { Span near[NEAR]; int late, spare; Fold sums[128]; };
 
-// Loads that must not come from a stale L1 line: another SM has just written the data.
-G5D float seen(float const* p) { float x; asm volatile("ld.relaxed.gpu.global.f32 %0, [%1];" : "=f"(x) : "l"(p) : "memory"); return x; }
-G5D float4 seen(float4 const* p) {
-    float4 x;
-    asm volatile("ld.relaxed.gpu.global.v4.f32 {%0, %1, %2, %3}, [%4];" : "=f"(x.x), "=f"(x.y), "=f"(x.z), "=f"(x.w) : "l"(p) : "memory");
-    return x;
+constexpr int A_ST = 3, A_TILE = 32768, A_KV = 2 * A_TILE, A_Q = A_ST * A_KV, A_META = A_Q + 32768, A_ZERO = A_META + A_ST * int(sizeof(Stage)), A_SEG = A_ZERO + 1024,
+              A_BAR = (A_SEG + 3 * int(sizeof(Seg)) + 7) & ~7, A_BYTES = A_BAR + (4 * A_ST + 2) * 8;
+static_assert(A_BYTES <= SMEM_MAX);
+
+// ------------------------------------------------------------------------------------------------ the arithmetic
+// A warpgroup computes 64 rows (2 heads x 32); a thread holds 2 of them (t1 + 8 v1 + 16 w), with 32 output channels each.
+struct Sums { float O[64], m[2], z[2]; };                                          // sum of P V; reference score; this thread's part of the sum of P
+G5D int head_of(int t) { return (t >> 6) & 3; }                                   // constant within a warp
+
+// Weights are 2^(score - reference) * LOW, with the largest score of the first keys that a row saw as its reference.
+constexpr float LOW_LOG2 = -60.f, LOW = 0x1p-60f;
+// Two neighbouring channels ``c``, ``c + 1`` of a row; its 128 channels lie in two halves of ``lines`` lines, swizzled.
+G5D u32 pair_at(char const* p, int lines, int line, int c) {
+    return *reinterpret_cast<u32 const*>(p + ((c >> 6) * lines + line) * 128 + ((((c >> 3) ^ line) & 7) << 4) + (c & 6) * 2);
 }
-// Combines the partial results of 4 rows of query group ``qg``; 128 threads (row, 4 channels) with barrier ``id``. A work
-// table that does not match its spans must not hang the device: after about a second the rows become NaN. ``late``: a word
-// of shared memory of this warpgroup.
-G5D void merge_rows(AttnArgs const& a, int qg, int row0, int id, int t, int volatile* late) {
-    const Span sp = a.span[qg];
-    if (!sp.pieces) return;
-    if (t == 0) {
-        const long long t0 = clock64();
-        *late = 0;
-        while ((fresh(a.work + qg) & 0xffff) != 2 * sp.fresh)
-            if (clock64() - t0 > 2000000000ll) { *late = 1; *a.error = 1; break; }
+// Token 0 as a further term of the softmax, for heads that did not keep tile 0. ``q``: the warpgroup's queries, ``zero``: key and value of
+// token 0, all in shared memory. No product may be in flight.
+G5D void add_first_token(AttnArgs const& a, Seg const& w, char const* q, BF const* zero, Sums& y) {
+    const int t = threadIdx.x, t0 = t & 3, row = ((t & 31) >> 2) + ((t >> 1) & 48);
+    if (!((w.fold >> head_of(t)) & 1)) return;
+    float d[2] = {0.f, 0.f}, g[2], r[2];
+#pragma unroll 4
+    for (int c = 2 * t0; c < 128; c += 8) {
+        const u32 k = *reinterpret_cast<u32 const*>(zero + c), qa = pair_at(q, 64, row, c), qb = pair_at(q, 64, row + 8, c);
+        d[0] += lo(qa) * lo(k) + hi(qa) * hi(k);
+        d[1] += lo(qb) * lo(k) + hi(qb) * hi(k);
     }
-    bar(id, 128);
-    const int row = row0 + (t >> 5), c = t & 31;
-    auto at = [&](int s) { return i64(sp.first + s) * 128 + row; };
-    float m = -INFINITY, z = 0.f, y[4] = {};
-    for (int s = 0; s < sp.pieces; s += 16) {                                      // all loads of a round are in flight together
-        float l[16];
-        float4 p[16];
 #pragma unroll
-        for (int i = 0; i < 16; i += 4) {
-            const bool on = s + i < sp.pieces;
+    for (int v = 0; v < 2; ++v) {
+        d[v] = shfl_sum<2>(d[v]);
+        const float mx = fmaxf(y.m[v], d[v]);
+        r[v] = ex2((y.m[v] - mx) * a.scale2);
+        g[v] = ex2((d[v] - mx) * a.scale2) * LOW;
+        y.m[v] = mx;
+        y.z[v] = y.z[v] * r[v] + (t0 ? 0.f : g[v]);
+    }
 #pragma unroll
-            for (int j = i; j < i + 4; ++j) { l[j] = -INFINITY; p[j] = make_float4(0.f, 0.f, 0.f, 0.f); }
-            if (on)
+    for (int j = 0; j < 64; j += 4) {
+        const u32 x = *reinterpret_cast<u32 const*>(zero + 128 + 2 * j + 2 * t0);
+        y.O[j] = fmaf(lo(x), g[0], y.O[j] * r[0]); y.O[j + 1] = fmaf(hi(x), g[0], y.O[j + 1] * r[0]);
+        y.O[j + 2] = fmaf(lo(x), g[1], y.O[j + 2] * r[1]); y.O[j + 3] = fmaf(hi(x), g[1], y.O[j + 3] * r[1]);
+    }
+}
+// S = Q K^T and O += P V for 128 keys; addresses in shared memory. The keys of both tiles lie behind each other per 64 channels.
+G5D void score(float (&S)[64], u32 q, u32 k) {
 #pragma unroll
-                for (int j = i; j < i + 4; ++j) {
-                    const int x = min(s + j, sp.pieces - 1);
-                    l[j] = seen(a.lse + at(x));
-                    p[j] = seen(reinterpret_cast<float4 const*>(a.part + at(x) * 128 + c * 4));
-                    if (x != s + j) l[j] = -INFINITY;
+    for (int c = 0; c < 8; ++c) mma_ss<128>(desc(q + (c >> 2) * 8192 + (c & 3) * 32), desc(k + (c >> 2) * 16384 + (c & 3) * 32), S, c);
+    wg_commit();
+}
+G5D void gather(u32 const (&P)[32], u32 v, float (&O)[64]) {
+#pragma unroll
+    for (int c = 0; c < 8; ++c) mma_rs<128>(P + 4 * c, desc(v + (c >> 2) * 16384 + (c & 3) * 2048, 8192), O);
+    wg_commit();
+}
+// Scores of keys that a head may not see become -inf: all keys of a tile that it did not keep.
+template <int MODE> G5D void hide(float (&S)[64], Stage const& st, Seg const& w) {
+    const int t = threadIdx.x, t0 = t & 3, head = head_of(t);
+    auto key_of = [&](int j) { return 8 * (j >> 2) + 2 * t0 + (j & 1); };           // key (of its tile) of accumulator register j (of 32)
+#pragma unroll
+    for (int h = 0; h < 2; ++h) {
+        const int e = st.entry[h], nk = !MODE || (e >> head) & 1 ? st.keys[h] : 0;
+        if (MODE == 2 && w.list >= 0) {
+            u32 const* keep = reinterpret_cast<u32 const*>(st.bits[h]) + 4 * head + ((t >> 4) & 2);
+            const u32 k0 = keep[0], k1 = keep[1];
+#pragma unroll
+            for (int j = 0; j < 32; ++j)
+                if (!(((j < 16 ? k0 : k1) >> (key_of(j) & 31)) & 1)) S[32 * h + j] = -INFINITY;
+        }
+        if (nk < 64) {
+#pragma unroll
+            for (int j = 0; j < 32; ++j)
+                if (key_of(j) >= nk) S[32 * h + j] = -INFINITY;
+        }
+        if (const int first = w.fold - (e >> 4) * 64; MODE == 2 && first > 0) {
+#pragma unroll
+            for (int j = 0; j < 32; ++j)
+                if (key_of(j) < first) S[32 * h + j] = -INFINITY;
+        }
+    }
+}
+// Softmax weights of 128 keys for the two rows of this thread, in place. A later score may exceed the reference by 150 (log2) before
+// its weight becomes too large, and a weight that vanishes is below 2^-66 of the largest one. So the reference can stay: no maximum
+// over every tile, no rescaling of the sums, and no exchange between threads until the end. ``refer`` sets the reference (``r``:
+// factors that bring the sums so far to it). ``weigh`` returns false, and leaves the sums alone, if a weight of the warp is too large.
+G5D void refer(float scale2, float const (&S)[64], Sums& y, float (&r)[2]) {
+#pragma unroll
+    for (int v = 0; v < 2; ++v) {
+        float mx = S[2 * v];
+#pragma unroll
+        for (int j = 1; j < 32; ++j) mx = fmaxf(mx, S[4 * (j >> 1) + 2 * v + (j & 1)]);
+        mx = fmaxf(shfl_max<2>(mx), y.m[v]);
+        r[v] = ex2((y.m[v] - mx) * scale2);
+        y.m[v] = mx;
+        y.z[v] *= r[v];
+    }
+}
+G5D bool weigh(float scale2, float (&S)[64], Sums& y) {
+    const float c0 = LOW_LOG2 - y.m[0] * scale2, c1 = LOW_LOG2 - y.m[1] * scale2;
+    float s0 = 0.f, s1 = 0.f;
+#pragma unroll
+    for (int j = 0; j < 64; j += 4) {
+        S[j] = ex2(fmaf(S[j], scale2, c0)); S[j + 1] = ex2(fmaf(S[j + 1], scale2, c0));
+        S[j + 2] = ex2(fmaf(S[j + 2], scale2, c1)); S[j + 3] = ex2(fmaf(S[j + 3], scale2, c1));
+        s0 += S[j]; s0 += S[j + 1]; s1 += S[j + 2]; s1 += S[j + 3];
+    }
+    if (!__all_sync(0xffffffff, s0 + s1 < 1e30f)) return false;
+    y.z[0] += s0; y.z[1] += s1;
+    return true;
+}
+// The scores once more by ordinary arithmetic, for a warp that has to change its reference. ``q``, ``k``: as for ``score``. (Eight sums at
+// a time: the products in flight leave few registers.)
+G5D void rescore(float (&S)[64], char const* q, char const* k) {
+    const int t = threadIdx.x, t0 = t & 3, row = ((t & 31) >> 2) + ((t >> 1) & 48);
+#pragma unroll
+    for (int i = 0; i < 64; ++i) S[i] = 0.f;
+#pragma unroll
+    for (int h = 0; h < 64; h += 8)
+        for (int c = 0; c < 128; c += 2) {
+            const u32 qa = pair_at(q, 64, row, c), qb = pair_at(q, 64, row + 8, c);
+#pragma unroll
+            for (int i = h; i < h + 8; i += 4)
+#pragma unroll
+                for (int e = 0; e < 2; ++e) {
+                    const u32 kk = pair_at(k, 128, 2 * i + 2 * t0 + e, c);
+                    S[i + e] += lo(qa) * lo(kk) + hi(qa) * hi(kk);
+                    S[i + 2 + e] += lo(qb) * lo(kk) + hi(qb) * hi(kk);
                 }
         }
-        float mx = m;
+}
+// Scales the sums and packs the weights for the next product. No product may be in flight.
+G5D void settle(float const (&S)[64], u32 (&P)[32], float (&O)[64], float const (&r)[2]) {
+    if (r[0] != 1.f || r[1] != 1.f)
 #pragma unroll
-        for (int j = 0; j < 16; ++j) mx = fmaxf(mx, l[j]);
-        if (!(mx > -INFINITY)) continue;
-        const float r = m > -INFINITY ? ex2(m - mx) : 0.f;
-        z *= r; y[0] *= r; y[1] *= r; y[2] *= r; y[3] *= r;
-        m = mx;
+        for (int j = 0; j < 64; j += 4) { O[j] *= r[0]; O[j + 1] *= r[0]; O[j + 2] *= r[1]; O[j + 3] *= r[1]; }
 #pragma unroll
-        for (int j = 0; j < 16; ++j) {
-            const float w = l[j] > -INFINITY ? ex2(l[j] - mx) : 0.f;
-            z += w;
-            y[0] = fmaf(w, p[j].x, y[0]); y[1] = fmaf(w, p[j].y, y[1]); y[2] = fmaf(w, p[j].z, y[2]); y[3] = fmaf(w, p[j].w, y[3]);
-        }
+    for (int j = 0; j < 32; ++j) P[j] = pack2(S[2 * j], S[2 * j + 1]);
+}
+// The warpgroup's rows of query group ``qg``: partial result ``part``, or the output by way of ``y0`` (its half of the query buffer, which
+// no warp of it multiplies with any more). ``id``: the warpgroup's barrier.
+G5D void finish(AttnArgs const& a, int qg, int part, BF* y0, Sums& y, int id) {
+    const int t = threadIdx.x, tt = t & 127, t0 = t & 3, t1 = (t & 31) >> 2, wp = tt >> 5, half = (t >> 7) & 1;
+    float f[2];
+#pragma unroll
+    for (int v = 0; v < 2; ++v) {
+        y.z[v] = shfl_sum<2>(y.z[v]);
+        f[v] = y.z[v] > 0.f ? 1.f / y.z[v] : 0.f;
     }
-    const float f = *late ? NAN : z > 0.f ? 1.f / z : 0.f;
-    if (a.total && c == 0) a.total[i64(qg) * 128 + row] = z > 0.f ? m + lg2(z) : -INFINITY;
-    const int rb = qg / a.nkv, h = (qg % a.nkv) * 4 + (row >> 5);
-    *reinterpret_cast<uint2*>(a.out + ((i64(rb) * 32 + (row & 31)) * a.nkv * 4 + h) * 128 + c * 4) =
-        make_uint2(pack2(y[0] * f, y[1] * f), pack2(y[2] * f, y[3] * f));
-    if (t == 0 && atomicAdd(a.work + qg, 1u << 16) >> 16 == 31) a.work[qg] = 0;     // the last of 32 shares cleans up
+    if (part >= 0) {
+        char* p = a.part + i64(part) * PART + (half * 2048 + tt) * 16;
+#pragma unroll
+        for (int r = 0; r < 16; ++r)
+            reinterpret_cast<float4*>(p)[r * 128] = make_float4(y.O[4 * r] * f[0], y.O[4 * r + 1] * f[0], y.O[4 * r + 2] * f[1], y.O[4 * r + 3] * f[1]);
+        float2 m;
+        m.x = f[0] > 0.f ? fmaf(y.m[0], a.scale2, lg2(y.z[0]) - LOW_LOG2) : -INFINITY;
+        m.y = f[1] > 0.f ? fmaf(y.m[1], a.scale2, lg2(y.z[1]) - LOW_LOG2) : -INFINITY;
+        reinterpret_cast<float2*>(a.part + i64(part) * PART + PART_MASS)[t] = m;
+        __threadfence();                                                           // the partial result first, then the count
+        bar(id, 128);
+        if (tt == 0) atomicAdd(a.work + qg, 1u);
+        return;
+    }
+    bar(id, 128);
+#pragma unroll
+    for (int j = 0; j < 64; j += 2) {
+        const int v1 = (j >> 1) & 1, row = t1 + 8 * v1 + 16 * wp, col = 8 * (j >> 2) + 2 * t0;
+        *reinterpret_cast<u32*>(y0 + row * 128 + col) = pack2(y.O[j] * f[v1], y.O[j + 1] * f[v1]);
+    }
+    bar(id, 128);
+    BF* o = a.out + (i64(qg / a.nkv) * 32 * a.nkv * 4 + (qg % a.nkv) * 4) * 128;
+    for (int j = tt; j < 1024; j += 128) {                                         // 64 rows x 16 chunks of 16 bytes
+        const int row = half * 64 + (j >> 4);
+        *reinterpret_cast<uint4*>(o + (i64(row & 31) * a.nkv * 4 + (row >> 5)) * 128 + 8 * (j & 15)) = reinterpret_cast<uint4 const*>(y0)[j];
+    }
+    proxy_fence();                                                                 // the buffer is loaded again
+    bar(id, 128);
 }
 
-template <int MODE, bool PAIRS> __global__ void __launch_bounds__(384, 1) attn_kernel(const __grid_constant__ AttnArgs a) {
+// ------------------------------------------------------------------------------------------------ merging partial results
+// Share ``u`` = values [8 j, 8 j + 8) of the 32 threads of one warp, for its two rows: a lane of the merging warp per thread.
+G5D float mass(float m, float mx) { return m > -INFINITY ? ex2(m - mx) : 0.f; }
+G5D Fold nothing() { return Fold{{-INFINITY, -INFINITY}, {0.f, 0.f}, {0.f, 0.f, 0.f, 0.f, 0.f, 0.f, 0.f, 0.f}}; }
+G5D void join(Fold& f, Fold const& g) {
+#pragma unroll
+    for (int v = 0; v < 2; ++v) {
+        const float mx = fmaxf(f.m[v], g.m[v]), r = mass(f.m[v], mx), w = mass(g.m[v], mx);
+        f.m[v] = mx;
+        f.z[v] = fmaf(g.z[v], w, f.z[v] * r);
+#pragma unroll
+        for (int c = 0; c < 4; ++c) { const int i = 4 * (c >> 1) + 2 * v + (c & 1); f.y[i] = fmaf(g.y[i], w, f.y[i] * r); }
+    }
+}
+struct Part { float4 x[2]; float2 m; };                                        // a lane's part of a partial result, all of mass 1
+G5D Part fetch(AttnArgs const& a, int slot, int u) {
+    const int thread = (u >> 5 & 1) * 128 + (u >> 3 & 3) * 32 + (threadIdx.x & 31);
+    char const *b = a.part + i64(slot) * PART, *x = b + ((u >> 5 & 1) * 2048 + (u & 7) * 256 + (thread & 127)) * 16;
+    return Part{{as_float4(seen4(x)), as_float4(seen4(x + 2048))}, seen2(b + PART_MASS + thread * 8)};
+}
+G5D void add(Fold& f, Part const& y) {
+    join(f, Fold{{y.m.x, y.m.y}, {1.f, 1.f}, {y.x[0].x, y.x[0].y, y.x[0].z, y.x[0].w, y.x[1].x, y.x[1].y, y.x[1].z, y.x[1].w}});
+}
+G5D void put(AttnArgs const& a, int u, Fold const& f, bool late) {
+    const int lane = threadIdx.x & 31, qg = u / SHARES;
+#pragma unroll
+    for (int v = 0; v < 2; ++v) {
+        const int row = (u >> 5 & 1) * 64 + (u >> 3 & 3) * 16 + 8 * v + (lane >> 2);
+        const float s = late ? NAN : f.z[v] > 0.f ? 1.f / f.z[v] : 0.f;
+        if (a.total && !(u & 7) && !(lane & 3)) a.total[i64(qg) * 128 + row] = f.z[v] > 0.f ? f.m[v] + lg2(f.z[v]) : -INFINITY;
+        BF* o = a.out + ((i64(qg / a.nkv) * 32 + (row & 31)) * a.nkv * 4 + (qg % a.nkv) * 4 + (row >> 5)) * 128 + (u & 7) * 16 + 2 * (lane & 3);
+        *reinterpret_cast<u32*>(o) = pack2(f.y[2 * v] * s, f.y[2 * v + 1] * s);
+        *reinterpret_cast<u32*>(o + 8) = pack2(f.y[4 + 2 * v] * s, f.y[5 + 2 * v] * s);
+    }
+}
+// A warp takes every fourth share and goes through all their partial results, with up to K of them on the way.
+G5D void merge_shares(AttnArgs const& a, Merge const& g, int u0, int u1) {
+    constexpr int K = 8;
+    int u = u0 + ((threadIdx.x >> 5) & 3), p = 0;                                  // the next one: share, piece
+    auto span = [&](int v) { return g.near[v / SHARES - u0 / SHARES]; };
+    while (u < u1 && !span(u).pieces) u += 4;
+    Fold f = nothing();
+    while (u < u1) {
+        Part y[K];
+        int of[K];                                                                 // its share, the complement if it is the last one, u1: none
+#pragma unroll
+        for (int k = 0; k < K; ++k) {
+            of[k] = u1;
+            if (u >= u1) continue;
+            const Span sp = span(u);
+            y[k] = fetch(a, sp.first + p, u);
+            of[k] = ++p < sp.pieces ? u : ~u;
+            if (p < sp.pieces) continue;
+            p = 0;
+            do u += 4; while (u < u1 && !span(u).pieces);
+        }
+#pragma unroll
+        for (int k = 0; k < K; ++k) {
+            if (of[k] == u1) break;
+            add(f, y[k]);
+            if (of[k] < 0) { put(a, ~of[k], f, g.late); f = nothing(); }
+        }
+    }
+}
+// ``team`` warps split the partial results of a share.
+G5D void merge_split(AttnArgs const& a, Merge& g, int u0, int u1, int team, int id) {
+    constexpr int K = 8;
+    const int t = threadIdx.x & 127, wp = t >> 5, u = u0 + wp / team, i = wp % team;
+    const Span sp = u < u1 ? g.near[u / SHARES - u0 / SHARES] : Span{0, 0, 0};
+    const int end = sp.pieces * (i + 1) / team;
+    Fold f = nothing();
+    for (int p = sp.pieces * i / team; p < end; p += K) {
+        Part y[K];
+#pragma unroll
+        for (int k = 0; k < K; ++k)
+            if (p + k < end) y[k] = fetch(a, sp.first + p + k, u);
+#pragma unroll
+        for (int k = 0; k < K; ++k)
+            if (p + k < end) add(f, y[k]);
+    }
+    if (i) g.sums[t] = f;
+    bar(id, 128);
+    if (i || !sp.pieces) return;
+    for (int j = 1; j < team; ++j) join(f, g.sums[t + 32 * j]);
+    put(a, u, f, g.late);
+}
+// The 128 threads with barrier ``id`` merge shares [u0, u1); ``most``: the largest number of shares that a warpgroup of the launch has.
+G5D void merge(AttnArgs const& a, Merge& g, int u0, int u1, int most, int id) {
+    if (u0 == u1) return;                                                          // more warpgroups than shares: the counters may be reset already
+    const int t = threadIdx.x & 127, lane = t & 31, qg = u0 / SHARES + lane;
+    const bool mine = t < NEAR && qg * SHARES < u1;
+    const Span sp = mine ? a.span[qg] : Span{0, 0, 0};
+    if (t < 32) {                                                                  // a lane per query group waits for its partial results
+        int late = 0;
+        const long long t0 = clock64();
+        while (sp.pieces && (fresh(a.work + qg) & 0xffff) != 2 * sp.fresh)
+            if (clock64() - t0 > 2000000000ll) { late = 1; *a.error = 1; break; }  // a wrong table must not hang the device: the rows become NaN
+        if (mine) g.near[lane] = sp;
+        const bool any = __any_sync(0xffffffff, late);
+        if (lane == 0) g.late = any;
+    }
+    bar(id, 128);
+    if (most <= 2) merge_split(a, g, u0, u1, 4 / most, id);
+    else merge_shares(a, g, u0, u1);
+    if (sp.pieces) {                                                               // signs off; the last one leaves the counter at 0
+        const int n = min(u1, (qg + 1) * SHARES) - max(u0, qg * SHARES);
+        if (int(atomicAdd(a.work + qg, u32(n) << 16) >> 16) + n == SHARES) a.work[qg] = 0;
+    }
+}
+
+// ------------------------------------------------------------------------------------------------ the kernel
+// A consumer's place in the ring of stages and the parity of its segment, in one register: stage (2 bits), phase of the stage's barriers, parity
+struct Ring {
+    u32 x;
+    G5D int stage() const { return x & 3; }
+    G5D u32 phase() const { return x >> 2 & 1; }
+    G5D int segment() const { return x >> 3 & 1; }
+    G5D void next() { x = stage() == A_ST - 1 ? (x & ~3u) ^ 4 : x + 1; }
+    G5D void turn() { x ^= 8; }
+    G5D u32 phase_of(int before) const { return phase() ^ u32(before >= stage()); }     // of a stage that was passed less than a turn ago
+};
+// Two warpgroups multiply and one warp loads. A warpgroup overlaps the products of successive steps, and in passes over every tile
+// the two issue theirs in turn, so that one computes weights while the other's products run. There is one buffer for queries: the
+// first tiles of a segment (and token 0) go ahead of its queries, which are loaded as soon as both warpgroups are done with the
+// segment before it.
+template <int MODE> __global__ void __launch_bounds__(384, 1) attn_kernel(const __grid_constant__ AttnArgs a) {
     extern __shared__ __align__(1024) char buf[];
-    u64 *full = reinterpret_cast<u64*>(buf + A_BAR), *empty = full + A_ST, *qfull = empty + A_ST, *qempty = qfull + 2;
+    u64 *kfull = reinterpret_cast<u64*>(buf + A_BAR), *kempty = kfull + A_ST, *vfull = kempty + A_ST, *vempty = vfull + A_ST;     // keys, values of a stage
+    u64 *qfull = vempty + A_ST, *qempty = qfull + 1;
     Stage* meta = reinterpret_cast<Stage*>(buf + A_META);
     Seg* seg = reinterpret_cast<Seg*>(buf + A_SEG);
-    const int t = threadIdx.x, wg = t >> 7;
+    const int t = threadIdx.x;
     if (t == 256) {
-        for (int s = 0; s < A_ST; ++s) { mbar_init(full + s, 1); mbar_init(empty + s, 8); }
-        for (int s = 0; s < 2; ++s) { mbar_init(qfull + s, 1); mbar_init(qempty + s, 8); }
+        for (int s = 0; s < A_ST; ++s) { mbar_init(kfull + s, 1); mbar_init(kempty + s, 8); mbar_init(vfull + s, 1); mbar_init(vempty + s, 8); }
+        mbar_init(qfull, 1); mbar_init(qempty, 8);
     }
     __syncthreads();
     int s = 0;
     u32 ph = 0;
     // ---------------------------------------------------------------- producer: one warp, lane 0 issues the loads
-    if (wg == 2) {
-        regs_dec<(PAIRS ? 24 : 40)>();
+    if (t >= 256) {
+        regs_dec<40>();
         if (t >= 288) return;
         const int lane = t & 31;
-        bool early = a.early, busy = false;                                        // this launch may still overlap the one before it
+        bool early = a.early;                                                      // this launch may still overlap the one before it
         if (!early) in_order();
-        int volatile* own = reinterpret_cast<int*>(seg + 2);                       // the loader's copy of the segment record
-        Seg const volatile& w = seg[2];
+        int* own = reinterpret_cast<int*>(seg + 2);                                // the loader's copy of the segment record
+        Seg const& w = seg[2];
         constexpr int WORDS = sizeof(Seg) / 4;
-        for (int k = 0, u = 0;; ++k) {
+        for (int u = 0;; ++u) {
             __syncwarp();                                                          // every lane is done with the last record
-            if (lane < WORDS) own[lane] = reinterpret_cast<int const*>(a.segs + i64(blockIdx.x) * a.stride + k)[lane];
+            if (lane < WORDS) own[lane] = reinterpret_cast<int const*>(a.segs + i64(blockIdx.x) * a.stride + u)[lane];
             __syncwarp();
-            // Opens the segment for the consumers: its record and its queries. The first tiles go ahead of them while the
-            // kernel before this one computes the queries, and around pairs, which use both query buffers.
-            const bool two = PAIRS && w.pair >= 0;
+            // Opens the segment for the consumers: its record and its queries.
             bool closed = true;
             auto open = [&] {
                 if (early) in_order();
                 early = closed = false;
-                mbar_wait(qempty + (u & 1), ((u >> 1) & 1) ^ 1);
-                if (lane < WORDS) reinterpret_cast<int volatile*>(seg + (u & 1))[lane] = own[lane];
+                if (u) mbar_wait(qempty, (u - 1) & 1);
+                if (lane < WORDS) reinterpret_cast<int*>(seg + (u & 1))[lane] = own[lane];
                 __syncwarp();
-                if (w.qg < 0) { if (lane == 0) mbar_arrive(qfull + (u & 1)); return; }
-                for (int h = 0; h <= int(two); ++h, ++u) {
-                    if (h) mbar_wait(qempty + (u & 1), ((u >> 1) & 1) ^ 1);
-                    if (lane) continue;
-                    mbar_expect(qfull + (u & 1), 32768);
+                if (lane) return;
+                if (w.qg < 0) { mbar_arrive(qfull); return; }
+                mbar_expect(qfull, 32768);
 #pragma unroll
-                    for (int i = 0; i < 4; ++i)
-                        tma3(&a.q, buf + A_Q + (u & 1) * 32768 + i * 8192, qfull + (u & 1), (i & 1) * 64, (i >> 1) * 64, h ? w.pair : w.qg);
-                }
+                for (int i = 0; i < 4; ++i) tma3(&a.q, buf + A_Q + i * 8192, qfull, (i & 1) * 64, (i >> 1) * 64, w.qg);
             };
-            if (w.qg < 0 || !(early || two || busy)) open();
-            if (w.qg < 0) return;
-            busy = two;
+            if (w.qg < 0) { open(); return; }
+            const int ahead = u ? 2 * A_ST - 2 : 2 * A_ST;                         // tiles that find room before the queries are due
             u32 mine = 0;
-            for (int i = w.begin; i < w.end; ++i) {
-                u32 e = (u32(i) << 4) | 15u;
-                if (MODE && !two && w.list >= 0) {                                         // the warp reads 32 entries at a time
+            for (int i = w.begin; i < w.end; i += 2) {
+                const bool two = i + 1 < w.end;
+                u32 e0 = u32(i) << 4 | 15u, e1 = u32(i + 1) << 4 | 15u;
+                if (MODE && w.list >= 0) {                                         // the warp reads 32 entries at a time
                     const int j = (i - w.begin) & 31;
                     if (j == 0) mine = i + lane < w.end ? a.lists[i64(w.list) * a.list_cap + i + lane] : 0;
-                    e = __shfl_sync(0xffffffff, mine, j);
+                    e0 = __shfl_sync(0xffffffff, mine, j);
+                    e1 = __shfl_sync(0xffffffff, mine, j + 1);
                 }
-                const int key = int(e >> 4) * 64;
+                const int k0 = int(e0 >> 4) * 64, k1 = int(e1 >> 4) * 64;
                 // the kernel before this one writes at most the last 64 visible keys and values
-                if (closed && (i - w.begin == A_ST || (early && key + 128 > w.len))) open();
+                if (closed && (i - w.begin >= ahead || (early && (two ? k1 : k0) + 128 > w.len))) open();
                 if (lane == 0) {
-                    const bool masked = MODE == 2 && !two && w.list >= 0;
-                    mbar_wait(empty + s, ph ^ 1);
-                    meta[s].entry = int(e);
-                    meta[s].keys[0] = min(64, w.len - key);
-                    if (two) meta[s].keys[1] = min(64, w.fold - key);
-                    meta[s].last = i + 1 == w.end;
-                    mbar_expect(full + s, A_KV + (masked ? 64 : 0));
-                    char* d = buf + s * A_KV;
+                    const bool masked = MODE == 2 && w.list >= 0;
+                    mbar_wait(kempty + s, ph ^ 1);
+                    Stage& m = meta[s];
+                    m.entry[0] = int(e0); m.entry[1] = two ? int(e1) : 0;
+                    m.keys[0] = min(64, w.len - k0); m.keys[1] = two ? min(64, w.len - k1) : 0;
+                    m.last = i + 2 >= w.end;
+                    const bool zero = MODE == 1 && w.fold && i == w.begin;
+                    mbar_expect(kfull + s, (two ? A_TILE : A_TILE / 2) + (masked ? 128 : 0) + (zero ? 512 : 0));
+                    if (zero) {
+                        bulk(buf + A_ZERO + (u & 1) * 512, a.kp + w.kv * a.ldkv, 256, kfull + s);
+                        bulk(buf + A_ZERO + (u & 1) * 512 + 256, a.vp + w.kv * a.ldkv, 256, kfull + s);
+                    }
 #pragma unroll
-                    for (int c = 0; c < 4; ++c) tma3(c < 2 ? &a.k : &a.v, d + c * 8192, full + s, (c & 1) * 64, key, w.kv);
-                    if (masked) bulk(meta[s].bits, a.bits + (i64(w.list) * a.list_cap + (e >> 4)) * 8, 64, full + s);
+                    for (int h = 0; h < 2; ++h) {
+                        const int key = h && two ? k1 : k0;
+#pragma unroll
+                        for (int c = 0; c < 2; ++c)
+                            if (!h || two) tma3(&a.k, buf + s * A_KV + c * 16384 + h * 8192, kfull + s, c * 64, key, w.kv);
+                        if (masked) bulk(m.bits[h], a.bits + (i64(w.list) * a.list_cap + (key >> 6)) * 8, 64, kfull + s);
+                    }
+                    // Without a second tile the values of the first one fill its place: weight 0 times what is left there may be NaN.
+                    mbar_wait(vempty + s, ph ^ 1);
+                    mbar_expect(vfull + s, A_TILE);
+#pragma unroll
+                    for (int h = 0; h < 2; ++h)
+#pragma unroll
+                        for (int c = 0; c < 2; ++c) tma3(&a.v, buf + s * A_KV + A_TILE + h * 16384 + c * 8192, vfull + s, c * 64, h && two ? k1 : k0, w.kv);
                 }
                 if (++s == A_ST) { s = 0; ph ^= 1; }
             }
             if (closed) open();
         }
     }
-    // ---------------------------------------------------------------- consumers: two warpgroups of 2 heads x 32 rows
-    regs_inc<(PAIRS ? 240 : 232)>();
-    const int tt = t & 127, lane = tt & 31, wp = tt >> 5, t0 = lane & 3, t1 = lane >> 2;
-    const int head = t >> 6, mine = 3 << (head & 2);                               // the head is constant within a warp
-    auto key_of = [&](int j) { return 8 * (j >> 2) + 2 * t0 + (j & 1); };           // key of accumulator register j
-    auto segment = [&](auto sets, Seg const volatile& w, int u) {
-        constexpr int SETS = decltype(sets)::value, M = SETS == 2 ? 0 : MODE;          // a pair reads every tile
-        const int fold = M ? w.fold : 0;
-        const bool masks = M == 2 && w.list >= 0;
-        float O[SETS][64], m[SETS][2], z[SETS][2], r[2] = {1.f, 1.f};
+    // ---------------------------------------------------------------- consumers
+    regs_inc<232>();
+    const int lane = t & 31, mine = 3 << (head_of(t) & 2);
+    auto wg = [&] { return again(t) >> 7; };
+    auto release = [&](u64* b) { if (lane == 0) mbar_arrive(b); };
+    if (!MODE && wg()) bar_arrive(4, 256);                                         // the first warpgroup starts
+    Ring at{0};
+    for (;; at.turn()) {
+        mbar_wait(qfull, at.segment());
+        Seg const& w = seg[at.segment()];                                          // the segment record stays in shared memory
+        if (w.qg < 0) break;
+        const u32 kv = sp(buf), q = kv + A_Q + wg() * 16384;
+        Sums y;
+        y.m[0] = y.m[1] = -1e30f; y.z[0] = y.z[1] = 0.f;
 #pragma unroll
-        for (int h = 0; h < SETS; ++h) { m[h][0] = m[h][1] = -1e30f; z[h][0] = z[h][1] = 0.f; }
-        if (M == 1 && (fold >> head) & 1) {                                     // token 0: first term of the softmax
-            BF const *k0 = a.kp + w.kv * a.ldkv, *v0 = a.vp + w.kv * a.ldkv;
-            BF const* q = a.qp + (i64(w.qg) * 128 + head * 32 + (wp & 1) * 16 + t1) * 128;
-            float d0 = 0.f, d1 = 0.f;
-#pragma unroll
-            for (int i = 0; i < 16; ++i) {
-                const int c = 8 * i + 2 * t0;
-                const u32 kk = *reinterpret_cast<u32 const*>(k0 + c), vv = *reinterpret_cast<u32 const*>(v0 + c);
-                const u32 qa = *reinterpret_cast<u32 const*>(q + c), qb = *reinterpret_cast<u32 const*>(q + 8 * 128 + c);
-                d0 += lo(qa) * lo(kk) + hi(qa) * hi(kk);
-                d1 += lo(qb) * lo(kk) + hi(qb) * hi(kk);
-                O[0][4 * i] = O[0][4 * i + 2] = lo(vv);
-                O[0][4 * i + 1] = O[0][4 * i + 3] = hi(vv);
-            }
-            m[0][0] = shfl_sum<2>(d0);
-            m[0][1] = shfl_sum<2>(d1);
-            z[0][0] = z[0][1] = 1.f;
-        } else {
-#pragma unroll
-            for (int h = 0; h < SETS; ++h)
-#pragma unroll
-                for (int i = 0; i < 64; ++i) O[h][i] = 0.f;
-        }
-        const u32 q0 = sp(buf) + A_Q + (head >> 1) * 16384;
-        auto next = [&] { if (++s == A_ST) { s = 0; ph ^= 1; } };
-        auto release = [&](int x) { if (lane == 0) mbar_arrive(empty + x); };
-        // S = Q K^T for the tile in stage ``x``; O += P V for the tile in stage ``x``
-        auto score = [&](float(&S)[32], int x, int set) {
-            u32 y = sp(buf) + x * A_KV, q1 = q0 + ((u + set) & 1) * 32768;
-#pragma unroll
-            for (int h = 0; h < 2; ++h) {
-                if (SETS == 2) asm volatile("" : "+r"(y), "+r"(q1));                    // build the descriptors here, not ahead of time
-                const u64 dk = desc(y + h * 8192), dq = desc(q1 + h * 8192);
-#pragma unroll
-                for (int q = 0; q < 4; ++q) mma_ss<64>(dq + 2 * q, dk + 2 * q, S, h | q);
-            }
-            wg_commit();
-        };
-        auto gather = [&](u32 const* P, int x, float(&A)[64]) {
-            u32 y = sp(buf) + x * A_KV + 16384;
-            if (SETS == 2) asm volatile("" : "+r"(y));
-            const u64 dv = desc(y, 8192);
-#pragma unroll
-            for (int c = 0; c < 4; ++c) mma_rs<128>(P + 4 * c, dv + c * 128, A);
-            wg_commit();
-        };
-        // online softmax of one tile, in place: S becomes the weights relative to the new running maximum
-        auto soft = [&](float(&S)[32], int x, int set) {
-            const int e = meta[x].entry, base = (e >> 4) * 64, nk = meta[x].keys[set];
-            float(&mm)[2] = m[set], (&zz)[2] = z[set];
+        for (int i = 0; i < 64; ++i) y.O[i] = 0.f;
+        pin(y.O);
+        bool more = true, based = false;                                           // the segment has further steps; the warp's rows have a reference score
+        auto weights = [&](float (&S)[64], float (&r)[2]) {                        // makes them from the scores; ``r``: factors for the sums so far
             r[0] = r[1] = 1.f;
-            if (M && !((e >> head) & 1)) {
-#pragma unroll
-                for (int j = 0; j < 32; ++j) S[j] = 0.f;
-                return;
+            const int s = at.stage();
+            hide<MODE>(S, meta[s], w);
+            // With token masks the reference follows every step instead: no weight becomes too large, and ``rescore`` finds no registers there.
+            if (MODE == 2 || !based) { refer(a.scale2, S, y, r); based = y.m[0] > -1e29f; }
+            if (!weigh(a.scale2, S, y) && MODE != 2) {                             // (rare)
+                rescore(S, buf + A_Q + wg() * 16384, buf + s * A_KV);
+                hide<MODE>(S, meta[s], w);
+                refer(a.scale2, S, y, r);
+                weigh(a.scale2, S, y);
             }
-            if (masks) {
-                const u64 keep = meta[x].bits[2 * head + (wp & 1)];
-#pragma unroll
-                for (int j = 0; j < 32; ++j)
-                    if (!((keep >> key_of(j)) & 1)) S[j] = -INFINITY;
-            }
-            if (nk < 64) {
-#pragma unroll
-                for (int j = 0; j < 32; ++j)
-                    if (key_of(j) >= nk) S[j] = -INFINITY;
-            }
-            if (M == 2 && fold > base) {
-#pragma unroll
-                for (int j = 0; j < 32; ++j)
-                    if (base + key_of(j) < fold) S[j] = -INFINITY;
-            }
-#pragma unroll
-            for (int v1 = 0; v1 < 2; ++v1) {
-                float mx = S[2 * v1];
-#pragma unroll
-                for (int j = 1; j < 16; ++j) mx = fmaxf(mx, S[4 * (j >> 1) + 2 * v1 + (j & 1)]);
-                mx = fmaxf(shfl_max<2>(mx), mm[v1]);
-                r[v1] = ex2((mm[v1] - mx) * a.scale2);
-                mm[v1] = mx;
-                const float c = -mx * a.scale2;
-                float y = 0.f;
-#pragma unroll
-                for (int j = 0; j < 16; ++j) {
-                    float& p = S[4 * (j >> 1) + 2 * v1 + (j & 1)];
-                    p = ex2(fmaf(p, a.scale2, c));
-                    y += p;
-                }
-                zz[v1] = fmaf(zz[v1], r[v1], shfl_sum<2>(y));
-            }
+            release(kempty + s);
         };
-        auto settle = [&](float const(&S)[32], u32(&P)[16], float(&A)[64]) {        // no WGMMA is in flight here
-            if (r[0] != 1.f || r[1] != 1.f) {
-#pragma unroll
-                for (int v2 = 0; v2 < 16; ++v2) {
-                    A[4 * v2] *= r[0]; A[4 * v2 + 1] *= r[0];
-                    A[4 * v2 + 2] *= r[1]; A[4 * v2 + 3] *= r[1];
-                }
-            }
-#pragma unroll
-            for (int j = 0; j < 16; ++j) P[j] = pack2(S[2 * j], S[2 * j + 1]);
-        };
-        // stages that neither head of this warpgroup keeps are only released
-        bool more = true;
+        // steps that neither head of this warpgroup keeps are only released
         auto wanted = [&] {
-            mbar_wait(full + s, ph);
+            const int s = at.stage();
+            mbar_wait(kfull + s, at.phase());
             more = !meta[s].last;
-            if (!M || (meta[s].entry & mine)) return true;
-            release(s);
-            next();
+            if (!MODE || ((meta[s].entry[0] | meta[s].entry[1]) & mine)) return true;
+            release(kempty + s);
+            // Signs off the values, too, which only the other warpgroup reads. That may still lag behind and use what lay here before:
+            // this must not count for the round before.
+            if (lane == 0) { mbar_wait(vempty + s, at.phase() ^ 1); mbar_arrive(vempty + s); }
+            at.next();
             return false;
         };
-        // weights of row set ``set`` for stage ``x`` while the values of the step before (stage ``px``, set ``ps``) are summed
-        auto step = [&](u32(&P)[16], int x, int set, int px, int ps) {
-            float S[32];
-            pin(S); pin(P); pin(O[ps]);
-            wg_fence();
-            score(S, x, set);
-            gather(P, px, O[ps]);
-            wg_wait<1>();
-            pin(S);
-            soft(S, x, set);
-            wg_wait<0>();
-            pin(O[ps]); pin(P);
-            settle(S, P, O[set]);
-        };
-        while (more) {                                                             // one round = a chain of overlapped tiles
+        while (more) {                                                             // one round = a chain of overlapped steps
             bool found = false;
             while (more && !found) found = wanted();
             if (!found) break;
-            u32 P[16];
+            u32 P[32];
             {
-                float S[32];
+                float S[64];
                 pin(S);
                 wg_fence();
-                score(S, s, 0);
+                score(S, again(q), kv + at.stage() * A_KV);
                 wg_wait<0>();
                 pin(S);
-                soft(S, s, 0);
-                settle(S, P, O[0]);
+                float r[2];
+                weights(S, r);
+                settle(S, P, y.O, r);
             }
-            if constexpr (SETS == 2) step(P, s, 1, s, 0);
-            int prev = s;
-            next();
-            // The chain still holds stage ``prev``. When the ring comes back to it (only skipped tiles since), the loader waits
-            // for that stage, so the chain ends here and releases it.
-            while (more && (!M || s != prev)) {
+            int prev = at.stage();                                                 // the step whose values are due next
+            at.next();
+            // The chain still holds the values of stage ``prev``. When the ring comes back to it (only skipped steps since), the
+            // loader waits for them, so the chain ends here and releases them.
+            while (more && (!MODE || at.stage() != prev)) {
                 if (!wanted()) continue;
-                step(P, s, 0, prev, SETS - 1);
-                release(prev);
-                if constexpr (SETS == 2) step(P, s, 1, s, 0);
-                prev = s;
-                next();
+                float S[64];
+                pin(S); pin(P); pin(y.O);
+                mbar_wait(vfull + prev, at.phase_of(prev));
+                wg_fence();
+                if (!MODE) bar(4 + wg(), 256);
+                score(S, again(q), kv + at.stage() * A_KV);
+                gather(P, kv + prev * A_KV + A_TILE, y.O);
+                if (!MODE) bar_arrive(5 - wg(), 256);                              // the other warpgroup's turn
+                wg_wait<1>();
+                pin(S);
+                float r[2];
+                weights(S, r);
+                wg_wait<0>();
+                pin(y.O); pin(P);
+                settle(S, P, y.O, r);
+                release(vempty + prev);
+                prev = at.stage();
+                at.next();
             }
-            pin(P); pin(O[SETS - 1]);
+            pin(P); pin(y.O);
+            mbar_wait(vfull + prev, at.phase_of(prev));
             wg_fence();
-            gather(P, prev, O[SETS - 1]);
+            gather(P, kv + again(prev) * A_KV + A_TILE, y.O);
             wg_wait<0>();
-            pin(O[SETS - 1]);
-            release(prev);
+            pin(y.O);
+            release(vempty + prev);
         }
-        // -------------------------------------------------------- epilogue
-        const int wg = again(head) >> 1;
-#pragma unroll
-        for (int h = 0; h < SETS; ++h) {
-            const int qg = h ? w.pair : w.qg, part = h ? w.list : w.part, b = (u + h) & 1;
-            const float f0 = z[h][0] > 0.f ? 1.f / z[h][0] : 0.f, f1 = z[h][1] > 0.f ? 1.f / z[h][1] : 0.f;
-            if (part < 0) {
-                BF* y = reinterpret_cast<BF*>(buf + A_Q + b * 32768 + wg * 16384);   // this warpgroup's half of the Q buffer
-                bar(1 + wg, 128);                                                  // no warp multiplies with these queries any more
-#pragma unroll
-                for (int j = 0; j < 64; j += 2) {
-                    const int v1 = (j >> 1) & 1, row = t1 + 8 * v1 + 16 * wp, col = 8 * (j >> 2) + 2 * t0;
-                    const float f = v1 ? f1 : f0;
-                    *reinterpret_cast<u32*>(y + row * 128 + col) = pack2(O[h][j] * f, O[h][j + 1] * f);
-                }
-                bar(1 + wg, 128);
-                const int rb = qg / a.nkv, hv = qg % a.nkv;
-                BF* o = a.out + (i64(rb) * 32 * a.nkv * 4 + hv * 4) * 128;
-                for (int j = tt; j < 1024; j += 128) {                             // 64 rows x 16 chunks of 16 bytes
-                    const int row = wg * 64 + (j >> 4), hd = row >> 5, rr = row & 31;
-                    *reinterpret_cast<uint4*>(o + (i64(rr) * a.nkv * 4 + hd) * 128 + 8 * (j & 15)) =
-                        reinterpret_cast<uint4 const*>(y)[j];
-                }
-                proxy_fence();                                                     // the loader refills this buffer
-                bar(1 + wg, 128);
-            } else {
-                float* o = a.part + (i64(part) * 128 + wg * 64) * 128;
-#pragma unroll
-                for (int j = 0; j < 64; j += 2) {
-                    const int v1 = (j >> 1) & 1, row = t1 + 8 * v1 + 16 * wp, col = 8 * (j >> 2) + 2 * t0;
-                    const float f = v1 ? f1 : f0;
-                    *reinterpret_cast<float2*>(o + row * 128 + col) = make_float2(O[h][j] * f, O[h][j + 1] * f);
-                }
-                if (t0 == 0)
-#pragma unroll
-                    for (int v1 = 0; v1 < 2; ++v1)
-                        a.lse[i64(part) * 128 + wg * 64 + t1 + 8 * v1 + 16 * wp] =
-                            z[h][v1] > 0.f ? fmaf(m[h][v1], a.scale2, lg2(z[h][v1])) : -INFINITY;
-                __threadfence();                                                   // the partial result first, then the count
-                bar(1 + wg, 128);
-                if (tt == 0) atomicAdd(a.work + qg, 1u);
-            }
-        }
-    };
-    for (int u = 0;;) {
-        mbar_wait(qfull + (u & 1), (u >> 1) & 1);
-        // the segment record stays in shared memory; only what the main loop needs is kept in registers
-        Seg const volatile& w = seg[u & 1];
-        if (w.qg < 0) break;
-        const bool two = PAIRS && w.pair >= 0;
-        if (two) mbar_wait(qfull + (~u & 1), ((u + 1) >> 1) & 1);
-        if constexpr (PAIRS) {
-            if (two) segment(Int<2>{}, w, u);
-            else segment(Int<1>{}, w, u);
-        } else {
-            segment(Int<1>{}, w, u);
-        }
-        if (two && lane == 0) mbar_arrive(qempty + (~u & 1));
-        if (lane == 0) mbar_arrive(qempty + (u & 1));                              // last: it frees the segment record
-        u += 1 + int(two);
+        if (MODE == 1) add_first_token(a, w, buf + A_Q + wg() * 16384, reinterpret_cast<BF const*>(buf + A_ZERO + at.segment() * 512), y);
+        const bool direct = w.part >= 0;                                           // the results do not go by way of the query buffer
+        __syncwarp();
+        if (direct) release(qempty);
+        finish(a, w.qg, w.part, reinterpret_cast<BF*>(buf + A_Q + wg() * 16384), y, 1 + wg());
+        if (!direct) release(qempty);
     }
-    // ---------------------------------------------------------------- merge: this warpgroup's share of the rows
-    const i64 shares = i64(a.qgroups) * 32, me = i64(blockIdx.x) * 2 + wg, all = i64(gridDim.x) * 2;
-    for (int u = int(shares * me / all); u < int(shares * (me + 1) / all); ++u) merge_rows(a, u >> 5, (u & 31) * 4, 1 + wg, tt, reinterpret_cast<int*>(buf + A_LATE) + wg);
+    // ---------------------------------------------------------------- merge: this warpgroup's part of the rows and channels
+    bar(3, 256);                                                                   // all stages are free
+    const i64 shares = i64(a.qgroups) * SHARES, me = i64(blockIdx.x) * 2 + wg(), all = i64(gridDim.x) * 2;
+    merge(a, reinterpret_cast<Merge*>(buf)[wg()], int(shares * me / all), int(shares * (me + 1) / all), int((shares + all - 1) / all), 1 + wg());
 }
 }  // namespace g5
 
 using namespace g5;
-// ``mode``: 0 every tile, 1 tile lists with token 0 folded in, 2 token masks; + 4: the table may hold pairs.
-// ``work``: 1 + qgroups words, an error flag and the counters (all 0 before the first launch).
+// ``mode``: 0 every tile, 1 tile lists with token 0 folded in, 2 token masks. ``work``: 1 + qgroups words, an error flag and the
+// counters (all 0 before the first launch). ``part``: ``slots`` partial results of PART bytes. ``early``: the work table is older than the
+// kernel before this one. Blocks run in clusters of two, i.e. on neighbouring SMs: tables let 2 i and 2 i + 1 read the same tiles.
 extern "C" int g5_attn(int mode, void const* q, int qgroups, void const* k, void const* v, int kvs, i64 cap, void const* segs, void const* span,
-                       void* work, int stride, int blocks, void const* lists, void const* bits, int list_cap, void* out, void* part, void* lse,
+                       void* work, int stride, int blocks, void const* lists, void const* bits, int list_cap, void* out, void* part, int slots,
                        void* total, int nkv, float scale2, int early, void* stream) {
-    if (blocks > sm_count()) return -3;                                            // blocks wait for each other: all must fit at once
+    if (blocks > sm_count() || blocks % 2) return -3;                              // blocks wait for each other: all must fit at once
+    if (qgroups > 2 * blocks * (NEAR - 2)) return -1;                              // a warpgroup merges for up to NEAR query groups
     AttnArgs a{};
     const auto T = CU_TENSOR_MAP_DATA_TYPE_BFLOAT16;
     if (map3d(&a.q, q, T, 2, 128, 128, qgroups, 128, 128 * 128, 64) || map3d(&a.k, k, T, 2, 128, cap, kvs, 128, cap * 128, 64) ||
@@ -444,10 +573,8 @@ extern "C" int g5_attn(int mode, void const* q, int qgroups, void const* k, void
     a.segs = static_cast<Seg const*>(segs); a.span = static_cast<Span const*>(span);
     a.error = static_cast<u32*>(work); a.work = a.error + 1;
     a.lists = static_cast<u32 const*>(lists); a.bits = static_cast<u64 const*>(bits);
-    a.out = static_cast<BF*>(out); a.part = static_cast<float*>(part); a.lse = static_cast<float*>(lse); a.total = static_cast<float*>(total);
+    a.out = static_cast<BF*>(out); a.part = static_cast<char*>(part); a.total = static_cast<float*>(total);
     a.ldkv = cap * 128; a.stride = stride; a.list_cap = list_cap; a.nkv = nkv; a.qgroups = qgroups; a.early = early; a.scale2 = scale2;
-    auto s = static_cast<cudaStream_t>(stream);
-    const auto fn = mode == 0 ? attn_kernel<0, false> : mode == 1 ? attn_kernel<1, false> : mode == 2 ? attn_kernel<2, false>
-                  : mode == 4 ? attn_kernel<0, true> : mode == 5 ? attn_kernel<1, true> : attn_kernel<2, true>;
-    return launch(fn, dim3(blocks), 384, A_BYTES, s, a);
+    const auto fn = mode == 0 ? attn_kernel<0> : mode == 1 ? attn_kernel<1> : attn_kernel<2>;
+    return launch_in(Place{2, true}, fn, dim3(blocks), 384, A_BYTES, static_cast<cudaStream_t>(stream), a);
 }

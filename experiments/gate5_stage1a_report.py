@@ -106,7 +106,7 @@ def component_rows():
             add("dense attention", sx["attn_dense"], y["attn_dense"], "dense_attention")
             add("fused Commit + Step 0 attention", sx["attn_fused"], y["attn_fused"], "dense_attention", "one read of K and V")
             add("MoE/FFN + norms + projections", sx["dense"] - sx["attn_dense"], sy["dense"] - y["attn_dense"], "network", "dense step minus attention, LM head and embedding included")
-            for part, key, bound in (("  norms", "norm", None), ("  q/k/v product + store", "qkv_store", None), ("  output projection", "o_proj", None), ("  FFN or experts", "mlp", "ffn")):
+            for part, key, bound in (("  norm + q/k/v product + store", "qkv_store", None), ("  output projection", "o_proj", None), ("  norm + FFN or experts", "mlp", "ffn")):
                 add(part, None, y.get(key), bound)
             rows.append(dict(model=m, geometry=name, component="  LM head", unit="us/step", before="", after=r(1e3 * b["stats"]["head"]["ms"], 1), speedup="", limit_us=r(lim["lm_head"][0], 1),
                              limited_by=lim["lm_head"][1], before_pct_of_limit="", after_pct_of_limit=r(100 * lim["lm_head"][0] / (1e3 * b["stats"]["head"]["ms"]), 1), note=""))
@@ -182,6 +182,8 @@ def e2e_rows():
                               after_ms=r(share(b["steps"], b["stats"], "attn_dense", "dense"), 1), speedup=""))
             steps.append(dict(section="attention_share_pct", model=m, geometry=name, item="held step", before_ms=r(share(a["steps"], a["stats"], "attn_held", "held"), 1),
                               after_ms=r(share(b["steps"], b["stats"], "attn_held", "held"), 1), speedup=""))
+            for k, v in b.get("counters", {}).items():                          # hardware counters, percent of the data-sheet limits
+                steps += [dict(section=f"measured_{what}_in_use_pct", model=m, geometry=name, item=k, before_ms="", after_ms=v[f"{what}_pct"], speedup="") for what in ("memory", "tensor")]
             for work, panel, group in an.WORKLOADS[m]:
                 tr = an.workload_calls(m, panel, group)
                 arms = {"dense_std": "native_dense", "dense_fused": "native_dense", "fix@95": "fix@95", "a4b:c2:r4": "a4b:c2:r4"}
@@ -238,7 +240,7 @@ def dg_rows():
     med = lambda v: float(np.median([x["S_over_N_ms"] for x in v])) if v else None
     for key, rec in full["results"].get("steps", {}).items():
         n, ms = rec["prompt_tokens"], {k: v["ms"] for k, v in rec["stats"].items()}
-        stable = cycle_ms(ms)
+        stable, used = cycle_ms(ms), rec.get("counters", {}).get("dense", {})            # hardware counters of the dense step
         attn = (parts or {}).get("results", {}).get(key, {}).get("stats", {}).get("before_dense", {}).get("ms")
         d, k, s = (med(pick(full, n, "new", a)) for a in ("dense", "allkept_fa4", "a2:carry:r4"))
         pd, ps = med(pick(piece, n, "new", "dense")), med(pick(piece, n, "frozen", "a2:carry:r4"))
@@ -247,6 +249,7 @@ def dg_rows():
                          live_dense_S_over_N_ms=r(d), live_allkept_S_over_N_ms=r(k), live_stable_S_over_N_ms=r(s), live_speedup_vs_full_dense=r(d / s, 3) if d and s else "",
                          piecewise_dense_S_over_N_ms=r(pd), piecewise_frozen_stable_S_over_N_ms=r(ps), stable_full_vs_piecewise_speedup=r(ps / s, 3) if ps and s else "",
                          before_speedup_vs_full_dense=r(d / ps, 3) if d and ps else "", global_attention_share_pct=r(100 * attn / ms["dense"], 1) if attn else "",
+                         dense_memory_in_use_pct=used.get("memory_pct", ""), dense_gb_per_step=used.get("gb_per_replay", ""),
                          timed_captures=max([x["captures_inside"] for x in full["results"].get("live", []) if x["length"] == n] or [0])))
         gains["step"].append((n, ms["dense"] - stable))
         if d and s:

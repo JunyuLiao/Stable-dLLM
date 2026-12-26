@@ -58,7 +58,25 @@ G5D void mbar_arrive_at(u64* b, int rank) {                                     
                  ::"r"(sp(b)), "r"(rank) : "memory");
 }
 // Barrier over ``threads`` threads that all execute this same instruction.
+// Data for a block of the cluster: ordinary stores into its shared memory, then an arrival that makes them visible to its waiters.
+G5D void store_at(float4* p, int rank, float4 const& v) {
+    asm volatile("{\n.reg .b32 far;\nmapa.shared::cluster.u32 far, %0, %1;\nst.shared::cluster.v4.f32 [far], {%2, %3, %4, %5};\n}"
+                 ::"r"(sp(p)), "r"(rank), "f"(v.x), "f"(v.y), "f"(v.z), "f"(v.w) : "memory");
+}
+G5D void store_at(float* p, int rank, float2 const& v) {
+    asm volatile("{\n.reg .b32 far;\nmapa.shared::cluster.u32 far, %0, %1;\nst.shared::cluster.v2.f32 [far], {%2, %3};\n}"
+                 ::"r"(sp(p)), "r"(rank), "f"(v.x), "f"(v.y) : "memory");
+}
+G5D void mbar_sent(u64* b, int rank) {
+    asm volatile("{\n.reg .b32 far;\nmapa.shared::cluster.u32 far, %0, %1;\nmbarrier.arrive.release.cluster.shared::cluster.b64 _, [far];\n}"
+                 ::"r"(sp(b)), "r"(rank) : "memory");
+}
+G5D void mbar_received(u64* b, u32 parity) {
+    asm volatile("{\n.reg .pred p;\nL_wait:\nmbarrier.try_wait.parity.acquire.cluster.shared::cta.b64 p, [%0], %1;\n@!p bra.uni L_wait;\n}"
+                 ::"r"(sp(b)), "r"(parity) : "memory");
+}
 G5D void bar(int id, int threads) { asm volatile("bar.sync %0, %1;" ::"r"(id), "r"(threads) : "memory"); }
+G5D void bar_arrive(int id, int threads) { asm volatile("bar.arrive %0, %1;" ::"r"(id), "r"(threads) : "memory"); }        // without waiting
 struct Team {                                                                      // threads that work together: barrier and size
     int id, n;
     G5D void sync() const { bar(id, n); }
@@ -113,9 +131,10 @@ G5D void bulk(void* dst, void const* src, u32 bytes, u64* mb) {
 }
 
 // ------------------------------------------------------------------------------------------------ WGMMA
-// Descriptor of a swizzled-128B operand. K-major operands ignore ``lbo``. ``sbo`` is the distance of 8-line groups.
+// Descriptor of a swizzled-128B operand. K-major operands ignore ``lbo``. ``sbo`` is the distance of 8-line groups. (In a cluster the
+// address of a block's own shared memory has its rank in the upper bits, which must not end up in the other fields.)
 G5D u64 desc(u32 addr, u32 lbo = 16, u32 sbo = 1024) {
-    return static_cast<u64>(addr >> 4) | (static_cast<u64>(lbo >> 4) << 16) | (static_cast<u64>(sbo >> 4) << 32) | (1ull << 62);
+    return static_cast<u64>((addr >> 4) & 0x3fff) | (static_cast<u64>(lbo >> 4) << 16) | (static_cast<u64>(sbo >> 4) << 32) | (1ull << 62);
 }
 template <int N, bool FP8> struct SSOp;
 #define G5_SS(N)                                                                                                  \
@@ -162,12 +181,20 @@ G5D float sq8(uint4 v) {                                                        
     s = fmaf(lo(v.w), lo(v.w), s); s = fmaf(hi(v.w), hi(v.w), s);
     return s;
 }
-G5D u32 norm2(u32 x, u32 w, float f) { return pack2(bf(lo(x) * f) * lo(w), bf(hi(x) * f) * hi(w)); }
+G5D u32 norm2(u32 x, u32 w, float f) { const u32 y = pack2(lo(x) * f, hi(x) * f); return pack2(lo(y) * lo(w), hi(y) * hi(w)); }      // BF16 after both
 G5D uint4 norm8(uint4 x, uint4 w, float f) {
     return make_uint4(norm2(x.x, w.x, f), norm2(x.y, w.y, f), norm2(x.z, w.z, f), norm2(x.w, w.w, f));
 }
 G5D u32 shx(u32 x, int m) { return __shfl_xor_sync(0xffffffff, x, m); }
-G5D u32 fresh(u32 const* p) { return *static_cast<u32 const volatile*>(p); }         // not served from a stale L1 line
+// Loads of data that another block of the same launch has written: not served from a stale L1 line
+G5D u32 fresh(u32 const* p) { return *static_cast<u32 const volatile*>(p); }
+G5D float2 seen2(void const* p) { float2 x; asm volatile("ld.relaxed.gpu.global.v2.f32 {%0, %1}, [%2];" : "=f"(x.x), "=f"(x.y) : "l"(p) : "memory"); return x; }
+G5D uint4 seen4(void const* p) {
+    uint4 x;
+    asm volatile("ld.relaxed.gpu.global.v4.u32 {%0, %1, %2, %3}, [%4];" : "=r"(x.x), "=r"(x.y), "=r"(x.z), "=r"(x.w) : "l"(p) : "memory");
+    return x;
+}
+G5D float4 as_float4(uint4 x) { return make_float4(__uint_as_float(x.x), __uint_as_float(x.y), __uint_as_float(x.z), __uint_as_float(x.w)); }
 template <int STEPS> G5D float shfl_sum(float x, int first = 1) {
     for (int i = 0; i < STEPS; ++i) x += __shfl_xor_sync(0xffffffff, x, first << i);
     return x;
@@ -177,6 +204,12 @@ template <int STEPS> G5D float shfl_max(float x, int first = 1) {
     return x;
 }
 constexpr float LOG2E = 1.4426950408889634f, LN2 = 0.6931471805599453f;
+G5D float rcp(float x) { float y; asm("rcp.approx.ftz.f32 %0, %1;" : "=f"(y) : "f"(x)); return y; }
+G5D float silu(float x) { return x * rcp(1.f + ex2(-LOG2E * x)); }
+G5D u32 swiglu(u32 g, u32 u) {                                                     // two outputs; BF16 after every operation, as the model code
+    const u32 s = pack2(silu(lo(g)), silu(hi(g)));
+    return pack2(lo(s) * lo(u), hi(s) * hi(u));
+}
 
 // The math functions below repeat, operation by operation, what Triton 3.6 emits for the frozen selection kernels, so the
 // native selection chain is bit-identical to them.
@@ -229,7 +262,8 @@ struct RowBlock {
     int flags;                      // RB_* bits
     int m0;                         // tiles [0, m0) are optional, [m0, ceil(len / 64)) always kept
     int pick, cap;                  // tiles to keep per request (all heads together) and at most per head
-    int c0, nc;                     // attention blocks [c0, c0 + nc) that work for this row block
+    short c0, shift, nc, gap;       // its attention blocks c0, c0 + 1 + gap, ... (nc of them), and partial results from slot c0 + shift
+                                    // + row block * KV heads on. ``shift`` and ``gap`` are 0 except for rows that share their keys.
     int pad[3];
 };
 enum { RB_STORE8 = 1,               // copy this block's keys to the FP8 cache
@@ -238,19 +272,15 @@ enum { RB_STORE8 = 1,               // copy this block's keys to the FP8 cache
        RB_COMMIT = 32,              // clean block: its hidden rows end with the last layer's keys and values
        RB_PART = 64,                // always write partial results (the merge step then also reports the row totals)
        RB_LIST = 128,               // deal the tile lists of the last selection again (the block shares changed)
-       RB_ANCHOR = 256,             // another method selects from this pass's queries (evaluation only)
-       RB_PAIR = 512 };             // a dense live block and the clean block before it share their loads: the live row names
-                                    // the clean row in pad[2] and deals the tiles of both; the clean row owns no attention blocks
+       RB_ANCHOR = 256 };           // another method selects from this pass's queries (evaluation only)
 struct Seg {
     int qg;                         // query group (row block * nkv + KV head), -1 ends the block's table
     int kv;                         // KV head in the cache (slot * nkv + KV head)
     int begin, end;                 // entries of the list, or tiles when ``list`` is -1
     int part;                       // partial-result slot, -1 = complete (write the output)
     int len;                        // visible tokens
-    int list;                       // list id or -1 (pair: partial-result slot of the clean rows or -1)
-    int fold;                       // 4-bit mask of heads that fold token 0 (token-masked mode: first visible token;
-                                    // pair: visible tokens of the clean rows)
-    int pair;                       // query group of the clean rows that share this segment's loads, or -1
+    int list;                       // list id or -1
+    int fold;                       // 4-bit mask of heads that fold token 0 (token-masked mode: first visible token)
 };
 // Partial results of a query group: ``pieces`` consecutive slots (0: written directly), ``fresh`` of them from this launch.
 struct Span { int first, pieces, fresh; };

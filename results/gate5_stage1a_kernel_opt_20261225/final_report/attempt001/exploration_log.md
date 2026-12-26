@@ -129,12 +129,118 @@ than the original BF16 path (relative error 0.0023 against 0.0029).
   rows, LM head 578 against 520 µs). Even without any loads its loop reached only two thirds of the tensor-core peak, for a reason we
   did not find.
 
-**Three GPU faults, three lost leases (attempts 002, 003, 004).** Each was an out-of-range access of ours that also stopped the MPS server, so
-the reservation had to be given back: a misaligned copy, a counter left over by a timing-only launch, and a work buffer that was one word
-too short in a scratch script. Since then counters are masked before they are used as an index, and buffers come only from the study's
-own classes.
+**GPU faults and lost leases.** A GPU fault of any client stops the MPS server, so the reservation has to be given back. This happened in
+every lease so far (attempts 001 to 007), always through our own unfinished code. The causes are listed in round 4.
 
 **Attention is still slower than FlashAttention-4 in some passes.** The final `before` measurements show it for held passes at batch 4
 and 8 (SDAR 53.6 against 46.1 µs and 93.5 against 83.3 µs per layer), for fused SDAR passes (516 against 420 µs at batch 8) and for dense
 passes at batch 8. A timeline of the launch shows two losses: SMs with equal work finish up to 47 µs apart, and the merge step reads its partial
 results one after another (about 17 µs). Round 4 rewrites both.
+
+## Round 4 - attention rewritten, products chosen by whole passes (2026-12-25 / 26)
+
+Times are exploratory (3 rounds, 1755 MHz, 32K tokens, 95% synthetic maps) unless stated otherwise.
+
+**Attention, second version.** µs per layer at batch 1 / 4 / 8:
+
+| | round 3 | now | FlashAttention-4 path (`before`) |
+|---|---|---|---|
+| SDAR dense | 61.7 / 198.4 / 377.4 | 55.2 / 187.0 / 363.0 | 66.5 / 196.7 / 353.4 |
+| SDAR held | 20.7 / 53.6 / 93.5 | 21.3 / 48.9 / 80.9 | 21.6 / 46.1 / 83.3 |
+| SDAR fused | 82.5 / 270.5 / 516.4 | 61.2 / 213.0 / 410.0 | 72.9 / 224.6 / 419.7 |
+| LLaDA dense | 36.9 / 106.6 / 199.3 | 34.8 / 99.5 / 187.3 | 49.4 / 111.9 / 195.6 |
+| LLaDA held | 18.2 / 32.6 / 53.4 | 16.7 / 31.4 / 49.4 | 17.9 / 29.3 / 45.6 |
+| LLaDA fused | 49.5 / 144.9 / 268.0 | 38.6 / 115.2 / 220.8 | 50.9 / 123.4 / 222.3 |
+
+* **Kept: one query group per SM.** SMs that worked for two groups loaded their queries twice and were always the last to finish.
+* **Kept: neighbouring SMs read the same tiles at the same time.** In a fused pass the committed block and the next block's first step
+  read the same keys. If the two SMs that share a texture processing cluster load the same tile together, the pass is 14 to 18% faster
+  than with both on arbitrary SMs. It costs nothing in the other passes.
+* **Kept: keys and values are released separately, 128 keys per stage.** Alone this helped only at batch 1 (-1.4 µs dense, -2.7 µs
+  fused); together with the paired SMs it also helps at batch 8 (452 -> 411 µs fused).
+* **Kept: partial results in FP32, written straight from the registers, and merged by 64 shares per query group.** BF16 partial results lost
+  accuracy as soon as the softmax reference was no longer the running maximum.
+* **Kept: a fixed reference score instead of a running maximum** (+7% loop speed on cached data). A rare score far above the reference
+  makes the warp recompute that step. Token masks (Sparse-dLLM, Step-dLLM) move the reference with every step instead.
+* **Reverted: prefetching 4, 8 or 16 further tiles into the L2 cache.** Dense passes became 45 to 85% slower.
+* **Reverted: a kernel with two pairs of warpgroups for fused passes and a merge with 24 loads per thread.** Slower for LLaDA in every pass
+  (dense 45.4 against 37.6 µs at batch 1).
+* **Not built: a shared queue of tiles between SMs.** Results would depend on which SM takes which tile, so runs would not repeat bit by bit.
+* Turns between the two warpgroups of an SM gain at most 0.6% in dense passes. They stay because they cost nothing.
+* Still slower than FlashAttention-4: SDAR dense at batch 8 (+2.7%), SDAR held at batch 4 (+6%), LLaDA held at batch 4 and 8 (+7%, +8%).
+
+**Products: shapes have to be chosen by whole passes, not alone.** Splitting K over a pair of SMs, so that each output tile is finished
+sooner, is only 1 to 3% faster when a product is timed alone. In whole SDAR passes at batch 1 it saves 7 to 9%:
+
+| SDAR 1x32K, ms per pass | dense | held | refresh | fused |
+|---|---|---|---|---|
+| round 3 | 7.98 | 6.62 | 8.86 | 9.47 |
+| new attention, old shapes | 8.13 | 6.98 | 9.78 | 9.11 |
+| new attention, K split for q/k/v, output and FFN down | 7.51 | 6.33 | 9.14 | 8.22 |
+
+* **Kept:** a table of shapes by kind of product, rows and channels (five of them with a K split).
+* **Removed: tiles of 128 and more rows by 64 channels, and tiles split over four SMs in both directions.** At batch 8 they gained at most 0.6% in one pass
+  and lost up to 3.7% in others.
+* **Removed: three ways to look ahead between launches** (early expert loads, early release of the next launch, both together). None changed a
+  pass by more than 1%; without all three LLaDA 1x32K dense takes 4.29 against 4.34 ms.
+* An earlier estimate said that tall tiles would save a quarter of the FFN time by reading less from L2. It was wrong: predicted 72 to 78 µs for the
+  FFN's first product at batch 8, measured 89.5 µs. Round 5 shows what had been missed: the work after each output tile.
+* A measuring error on the way: products timed on all-zero activations look slower than on real ones. All later timings use real rows.
+
+**DiffusionGemma does not run at the memory limit outside its GLOBAL layers.** Hardware counters show 16 to 23 GB read per step, about a
+third of the memory rate. The earlier estimate in this log (a backbone close to the limit) is withdrawn. A profile of one step at 45K tokens:
+expert kernels 7.2 ms, GLOBAL attention 6.5 ms dense or 0.6 ms held, LOCAL attention 1.3 ms, 331 norm launches 1.1 ms, everything else about 4 ms.
+
+**What the checks caught.**
+
+* A race that only the GPU showed: a warpgroup that skips a tile signed off the values of a round that was still open. The parity check
+  "early loads change nothing" found it, the emulator did not. Skipping now waits for the round before.
+* Causes of the lost leases 001 to 008: too few slots for partial results; a copy with a misaligned address (twice, the second time a TMA target that was
+  aligned to 16 instead of 128 bytes); counters left over by a timing-only launch; a work buffer one word too short; a debug build whose timed-out wait
+  released all others; a probe that expected fewer bytes than it loaded; and two buffers of the same name in one Python class, so that the router
+  wrote past the smaller one. The emulator's run of a whole pass finds the last kind on the CPU, so it now comes before the first GPU run of a changed layer.
+* `0 x NaN = NaN`: a stage with one tile instead of two multiplied leftovers of the shared memory by a weight of 0. The missing half is now filled
+  with the values of the first tile.
+
+## Round 5 — where the last 15% go: work after each tile, and cold code
+
+**LLaDA's expert layer is one design now** (router, choice of experts, expert products and the sum over the choices; two launches). Blocks load the next expert's
+weights while they still wait for results they need, and fetch work units from a counter. The expert part alone takes 101 µs per layer at batch 1,
+against 98.5 µs for just reading the active experts from HBM.
+
+| LLaDA 32K, ms per pass | dense | held | fused |
+|---|---|---|---|
+| batch 1: before -> now | 3.68 -> 3.54 | 3.35 -> 3.20 | 4.82 -> 4.50 |
+| batch 4 | 7.34 -> 6.93 | 5.99 -> 5.59 | 9.61 -> 8.85 |
+| batch 8 | 10.58 -> 10.55 | 7.87 -> 7.85 | 13.80 -> 13.07 |
+
+**A wrong result that the CPU emulator could not see.** Since the attention runs in pairs of neighbouring SMs, half of its rows were wrong on the GPU. In a pair, the
+address of a block's own shared memory carries the block's number in its upper bits, and these reached another field of the product descriptor. The GPU
+parity suite found it; one mask fixes it. Timings of the attention are the same before and after (LLaDA dense 34.8 -> 34.5, 99.5 -> 99.4, 187.3 -> 187.3 µs), so the
+numbers of round 4 stand. New rule: no timing of a changed kernel before its GPU parity cases have passed.
+
+**What limits the products.** Builds that leave out one part at a time (SDAR, FFN up, batch 1 / 4 / 8, µs per layer):
+
+| | batch 1 | batch 4 | batch 8 |
+|---|---|---|---|
+| everything | 69 | 77 | 92 |
+| without the work after an output tile (rounding, SwiGLU, storing) | 67 | 68 | 80 |
+| only the loads | 71 | 83 | 95 |
+| only the multiplications | 22 | 38 | 61 |
+
+* **Kept: all memory reads of that last step are issued at the start of the block.** Rotary values, norm weights and the residual were read row by
+  row, each with its own wait of about 1 µs. SDAR batch 8: FFN up 92.3 -> 85.7, down 56.6 -> 52.3, output 25.3 -> 21.1, q/k/v 33.2 -> 31.2 µs. (SwiGLU also uses the fast
+  reciprocal and exponential, whose result is rounded to BF16 anyway.)
+* **Reverted: separate buffers for weights and inputs.** Slower at every size (FFN up, batch 8: 99.5 -> 107 to 237 µs). Inputs come from the L2 cache, but need 1.2 µs under
+  load, so they need as many buffers as the weights.
+* **Reverted (again): prefetching weights into L2 from idle threads,** 8 to 32 steps ahead: 91 -> 99 to 130 µs with loads alone.
+* **Reverted: weight tiles stored contiguously** (8 KB pieces in place of 64 rows of a wide matrix): within 1 to 2%. The access pattern is not the problem.
+* **Reverted: every pair of SMs starting at another part of K:** 0 to 35% slower.
+
+**Cold code.** Two micro-benchmarks explain why phases that run once per launch take two to three times longer inside a pass than alone. When a kernel starts,
+the hardware loads the first 64 KB of its machine code. Code beyond that is fetched when it is reached: 16 KB cost about 2 µs from L2 and 6 to 7 µs from HBM. (The
+SM's instruction cache holds about 128 KB, and weights streaming through the 50 MB L2 cache push code out of it.) The kernels at this point are 90 KB (q/k/v), 75 to 110 KB (experts),
+145 to 160 KB (attention) and 227 KB (tile selection), and their merge, ranking and packing steps lie behind the first 64 KB.
+
+* A cache hint (`evict_first`) on all streamed weights and keys keeps code in L2. It makes passes at batch 1 3 to 6% faster, does nothing at batch 4 and costs 1% at
+  batch 8. Decision after the kernels have become smaller.

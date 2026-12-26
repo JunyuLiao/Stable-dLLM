@@ -153,8 +153,8 @@ def cmd_steps(args, worker, sparse, r, d2i, gate):
             sparse.causal.zero_()                                            # the request ended with a commit pass; time denoising steps
             pt.scope = f"dg|{n}"
             pt.time_jobs(graphs, jobs, args.rounds, 1, gate, seed=n)
-            out[str(n)] = dict(prompt_tokens=start, stats=pt.stats(), same_state=same_state(mgr, graphs, jobs))
-            print(n, {k: (round(v["ms"], 3), v["min_mhz"]) for k, v in out[str(n)]["stats"].items()}, out[str(n)]["same_state"], flush=True)
+            out[str(n)] = dict(prompt_tokens=start, stats=pt.stats(), counters=b.counters(graphs, jobs), same_state=same_state(mgr, graphs, jobs))
+            print(n, {k: (round(v["ms"], 3), v["min_mhz"]) for k, v in out[str(n)]["stats"].items()}, out[str(n)]["counters"], out[str(n)]["same_state"], flush=True)
     return out
 
 

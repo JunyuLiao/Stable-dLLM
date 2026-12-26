@@ -20,7 +20,7 @@ import struct
 
 import numpy as np
 
-from experiments.gate5_stage1a_backbone import ANCHOR, DENSE, G, MASK, PART, SCALE2, SEG_WORDS, SMS, SPAN_WORDS, TILE, share_blocks, tiles_of
+from experiments.gate5_stage1a_backbone import ANCHOR, DENSE, G, MASK, PART, PART_ROWS, SCALE2, SEG_WORDS, SMS, SPAN_WORDS, TILE, share_blocks, tiles_of
 from experiments.gate5_stage1a_common import BLOCK
 from experiments.gate5_stage1a_engine import Dense
 
@@ -81,7 +81,7 @@ class Masked(Dense):
         def layer(l, nb):
             if select:
                 self.select(l)
-            st.build_table(st.table_of[l], nb, l == st.L - 1, l)
+            st.build_table(l, nb)
             st.attend(l, nb, st.table_of[l], 2)
         return layer
 
@@ -233,7 +233,7 @@ class Blasst(Masked):
         def layer(l, nb):
             self.scan(l, 0, self.scan_out, flag=MASK)
             st.call("g5_skip", self.scan_out, st.rb, st.bits[l], self.groups, st.NKV, st.tcap)
-            st.build_table(st.table_of[l], nb, l == st.L - 1, l)
+            st.build_table(l, nb)
             st.attend(l, nb, st.table_of[l], 1)                                       # whole tiles per head, nothing to fold
         return layer
 
@@ -255,8 +255,7 @@ class FlashBlock(Masked):
         if not hasattr(self, "part"):
             self.own = SMS + 2 * n * st.NKV                # partial results of the live rows; clean rows use the rest
             slots = self.own + SMS + (st.nb - n) * st.NKV
-            self.part = [torch.zeros((slots, 128, 128), device="cuda") for _ in range(st.L)]
-            self.lse = [torch.zeros((slots, 128), device="cuda") for _ in range(st.L)]
+            self.part = [torch.zeros((slots, PART_ROWS, 128), device="cuda") for _ in range(st.L)]
             self.host = [[torch.zeros(t.shape, dtype=torch.int32).pin_memory() for t in table] for table in (st.table_all, st.table_last)]
         self.upload([], [])
 
@@ -300,9 +299,9 @@ class FlashBlock(Masked):
             slot = c0 + 2 * N * i
             for h, pieces in enumerate(deal(N, t, nc)):
                 for j, a, b in pieces if full else ():
-                    put(c0 + j, i * N + h, i * N + h, a, b, slot + j - pieces[0][0], start, -1, 0, -1)
+                    put(c0 + j, i * N + h, i * N + h, a, b, slot + j - pieces[0][0], start, -1, 0)
                 n = len(pieces)
-                put(c0 + h % nc, i * N + h, i * N + h, start // TILE, tiles_of(start + BLOCK), slot + n, start + BLOCK, -1, start, -1)
+                put(c0 + h % nc, i * N + h, i * N + h, start // TILE, tiles_of(start + BLOCK), slot + n, start + BLOCK, -1, start)
                 span[i * N + h] = (slot, n + 1, n + 1 if full else 1)      # the prefix pieces may be older
                 slot += n + 1
         slot = self.own
@@ -310,7 +309,7 @@ class FlashBlock(Masked):
             for h, pieces in enumerate(deal(N, tiles_of(length), nc)):
                 split = len(pieces) > 1
                 for k, (j, a, b) in enumerate(pieces):
-                    put(c0 + j, row * N + h, kv * N + h, a, b, slot + k if split else -1, length, -1, 0, -1)
+                    put(c0 + j, row * N + h, kv * N + h, a, b, slot + k if split else -1, length, -1, 0)
                 span[row * N + h] = (slot, *[len(pieces) if split else 0] * 2)
                 slot += len(pieces) if split else 0
         for block in np.flatnonzero(used < st.seg_stride):
@@ -319,7 +318,7 @@ class FlashBlock(Masked):
 
     def attention(self, mode, select, mixed):
         st = self.st
-        return lambda l, nb: st.attend(l, nb, st.table_last if l == st.L - 1 else st.table_all, 2, part=self.part[l], lse=self.lse[l])
+        return lambda l, nb: st.attend(l, nb, st.table_last if l == st.L - 1 else st.table_all, 2, part=self.part[l])
 
 
 def deal(heads, tiles, blocks):
@@ -400,7 +399,7 @@ class Risa(Masked):
                     for g in range(st.NKV):
                         state.new_hot[g] = state.new_hot[g][:0]
                     self.set_mask(l, i, m._support(c, state, seed=True))
-            st.build_table(st.table_of[l], nb, l == st.L - 1, l)
+            st.build_table(l, nb)
             st.attend(l, nb, st.table_of[l], 2, total=self.total)
             self.observe(l)
             for i in plans:

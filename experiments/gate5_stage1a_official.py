@@ -76,7 +76,7 @@ def cmd_kernels(args):
                     q4, k4, v4 = x.u.view(batch, NH, 32, 128), x.K.view(batch, NKV, length, 128), x.V.view(batch, NKV, length, 128)
                     gen = torch.Generator().manual_seed(batch + length)
                     ops, fraction, hold = {}, {}, []
-                    part, lse = torch.zeros(bb.SMS + x.KV, 128, 128, device="cuda"), torch.zeros(bb.SMS + x.KV, 128, device="cuda")
+                    part = torch.zeros(bb.SMS + x.KV, bb.PART_ROWS, 128, device="cuda")
                     work = torch.zeros(1 + x.KV, dtype=torch.int32, device="cuda")
 
                     def ours(table, mode, lists=None):
@@ -85,7 +85,7 @@ def cmd_kernels(args):
 
                         def op():
                             call("g5_attn", mode, x.q, x.KV, x.K, x.V, x.KV, x.cap, segs, span, work, segs.shape[1], bb.SMS, lists, None,
-                                 lists.shape[1] if mode else 0, x.out, part, lse, None, NKV, bb.SCALE2, 1)
+                                 lists.shape[1] if mode else 0, x.out, part, len(part), None, NKV, bb.SCALE2, 1)
                             return x.out
                         return op
                     dense = tuple(torch.from_numpy(t).cuda() for t in bb.dense_segments([[(i, i, length) for i in range(batch)]], NKV, x.KV))
@@ -141,7 +141,7 @@ def cmd_kernels(args):
                                          kv_tiles_read=round(fraction.get(k.removeprefix("ours_"), float("nan")), 4) if k.startswith("ours_") and skip else "",
                                          mean_mhz=s["mean_mhz"], min_mhz=s["min_mhz"], bursts=s["bursts"], iqr_us=round(1e3 * s["iqr_ms"], 2)))
                     print(name, " ".join(f"{k} {v:.1f}" for k, v in us.items()), "| check", {k: round(v["cos"], 7) for k, v in checks.items()}, f"{time.time() - t0:.0f}s", flush=True)
-                    del ops, graphs, x, hold, part, lse, q4, k4, v4, kc, vc, qm, kb, vb, dense
+                    del ops, graphs, x, hold, part, q4, k4, v4, kc, vc, qm, kb, vb, dense
                     b.free()
                     save("kernels", rows, clk, args)
     return rows

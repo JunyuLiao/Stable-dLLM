@@ -1,0 +1,113 @@
+{
+ "branch": "multi-models",
+ "cases": 3,
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "README.md",
+  "experiments/gate5_stage1a_backbone.py",
+  "experiments/gate5_stage1a_bench.py",
+  "experiments/gate5_stage1a_dg_bench.py",
+  "experiments/gate5_stage1a_engine.py",
+  "experiments/gate5_stage1a_kernels/__init__.py",
+  "experiments/gate5_stage1a_kernels/csrc/attn.cu",
+  "experiments/gate5_stage1a_kernels/csrc/engine.cu",
+  "experiments/gate5_stage1a_kernels/csrc/g5.cuh",
+  "experiments/gate5_stage1a_kernels/csrc/gemm.cu",
+  "experiments/gate5_stage1a_kernels/csrc/moe.cu",
+  "experiments/gate5_stage1a_kernels/csrc/table.cuh",
+  "experiments/gate5_stage1a_official.py",
+  "experiments/gate5_stage1a_parity.py",
+  "experiments/gate5_stage1a_report.py",
+  "experiments/gate5_stage1a_sota.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/gate5_stage1a_kernel_opt_20261225/final_report/attempt001/exploration_log.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md",
+  "tests/test_gate5_stage1a.py"
+ ],
+ "failed": [],
+ "gate": "5-stage1a",
+ "git_commit": "d0c27a1e4640056bdf40a89f5d2b701258d1ab45",
+ "lease_hours": 6.6666,
+ "results": {
+  "epilogue_sdar": {
+   "epilogue_mismatched_values": 0,
+   "ok": true,
+   "only_own_rows_written": true
+  },
+  "gemm_512_sdar": {
+   "ok": true,
+   "residual": {
+    "native": {
+     "cos": 0.9999975449810296,
+     "max_abs": 0.031247845850884914,
+     "rel": 0.002215865748828956
+    },
+    "torch": {
+     "cos": 0.9999975449810296,
+     "max_abs": 0.031247845850884914,
+     "rel": 0.002215865748828956
+    }
+   },
+   "rows_independent_of_batch": true,
+   "squares": 4.0110270560734904e-08,
+   "store": {
+    "native": {
+     "cos": 0.9999986248197255,
+     "max_abs": 0.01564067299477756,
+     "rel": 0.0016584265889755812
+    },
+    "torch": {
+     "cos": 0.9999986248197255,
+     "max_abs": 0.01564067299477756,
+     "rel": 0.0016584265889755812
+    }
+   },
+   "store_normed": {
+    "native": {
+     "cos": 0.9999972633920924,
+     "max_abs": 0.02139538383051587,
+     "rel": 0.002339784644691902
+    },
+    "torch": {
+     "cos": 0.9999958821710646,
+     "max_abs": 0.022813862754646586,
+     "rel": 0.002870345825506508
+    }
+   },
+   "swiglu": {
+    "native": {
+     "cos": 0.9999938119718023,
+     "max_abs": 0.16397310981008317,
+     "rel": 0.003519953260413886
+    },
+    "torch": {
+     "cos": 0.9999938119718023,
+     "max_abs": 0.16397310981008317,
+     "rel": 0.003519953260413886
+    }
+   },
+   "swiglu_normed": {
+    "native": {
+     "cos": 0.9999910311654276,
+     "max_abs": 0.11054522358599073,
+     "rel": 0.004238514971819092
+    },
+    "torch": {
+     "cos": 0.9999880699505829,
+     "max_abs": 0.12424147250477446,
+     "rel": 0.004890029551932083
+    }
+   }
+  },
+  "product_cuts": {
+   "cases": 136,
+   "failed": [],
+   "ok": true
+  }
+ },
+ "stage": "kernel_parity",
+ "status": "complete",
+ "suite": "SUITE",
+ "utc": "2026-12-26T01:22:38.028475+00:00"
+}

@@ -75,8 +75,6 @@ def covered(segs, span, nkv, slots):
             if s[0] < 0:
                 break
             seen.setdefault(int(s[0]), []).append((int(s[2]), int(s[3]), int(s[4])))
-            if s[8] >= 0:                                                      # a pair: the clean rows of the same request
-                seen.setdefault(int(s[8]), []).append((int(s[2]), int(s[3]), int(s[6])))
     for g, pieces in seen.items():
         pieces.sort()
         first, n, fresh = map(int, span[g])
@@ -99,28 +97,31 @@ def test_dense_tables_cover_every_tile_once(nkv):
                 for h in range(nkv):
                     p = seen[row * nkv + h]
                     assert p[0][0] == 0 and p[-1][1] == bb.tiles_of(visible) and all(a[1] == b[0] for a, b in zip(p, p[1:]))
-            pairs = [(i, i, length + 32, n + i, length) for i in range(n)]
-            segs, span = bb.dense_segments([pairs], nkv, 2 * n * nkv)
-            seen = covered(segs, span, nkv, 2 * bb.SMS + 2 * n * nkv)
-            for i in range(n):
-                for h in range(nkv):
-                    p = seen[i * nkv + h]
-                    assert [x[:2] for x in p] == [x[:2] for x in seen[(n + i) * nkv + h]]
-                    assert p[0][0] == 0 and p[-1][1] == bb.tiles_of(length + 32) and all(a[1] == b[0] for a, b in zip(p, p[1:]))
-            assert {tuple(s[5:8:2]) for b in segs for s in b[:max(0, int(np.argmax(b[:, 0] < 0)))]} == {(length + 32, length)}
+
+
+def check_shares(s):
+    """The words ``c0, shift`` and ``nc, gap`` of the row blocks of a pass: every attention block works for exactly one row and has
+    a place of its own for partial results. Returns the blocks of every row."""
+    got = [(a & 0xffff, a >> 16, n & 0xffff, n >> 16) for a, n in s]
+    blocks = [[c0 + j * (1 + gap) for j in range(nc)] for c0, _, nc, gap in got]
+    assert all(blocks) and sorted(b for x in blocks for b in x) == list(range(bb.SMS))
+    assert sorted(c0 + shift + j for c0, shift, nc, _ in got for j in range(nc)) == list(range(bb.SMS))
+    return blocks
 
 
 def test_block_shares():
+    """Twins (rows that read the same keys) get equally many blocks, side by side."""
     rng = np.random.default_rng(0)
     for _ in range(300):
-        w = rng.uniform(0, 1, rng.integers(1, 17)) ** 6 * 1000
-        s = en.share(w)
-        assert s[0][0] == 0 and all(a + n == b for (a, n), (b, _) in zip(s, s[1:])) and sum(n for _, n in s) == bb.SMS
-        assert min(n for _, n in s) >= 1
+        assert all(np.ptp(b) == len(b) - 1 for b in check_shares(en.share(rng.uniform(0, 1, rng.integers(1, 17)) ** 6 * 1000)))
     assert en.share([5.] * 8) == en.share([7.] * 8)
-    for w in ([1, 0, 3, 0], [0, 5.], [1e-3] * 7 + [0]):                                         # rows without work get no block
-        s = en.share(w)
-        assert sum(n for _, n in s) == bb.SMS and all((n > 0) == (x > 0) for (_, n), x in zip(s, w))
+    for _ in range(300):
+        n, live = int(rng.integers(2, 17)), int(rng.integers(1, 9))
+        n = max(n, live + 1)
+        twins = {i: live + j for j, i in enumerate(rng.permutation(live)[:n - live].tolist())}
+        got = check_shares(en.share(rng.uniform(.01, 1, n) * 100, twins))
+        for a, b in twins.items():
+            assert got[a][0] % 2 == 0 and got[b] == [x + 1 for x in got[a]] and set(np.diff(got[a])) <= {2}
 
 
 def test_c_declarations_are_readable():
@@ -348,7 +349,7 @@ class ToyEngine(en.Engine):
 
     def execute(self, variant, c):
         (mode, select, mixed), S, t = variant, self.slots, self.table
-        assert sum(t[:S + c, 8]) == bb.SMS and (np.cumsum(t[:S + c, 8]) - t[:S + c, 8] == t[:S + c, 7]).all()
+        blocks = check_shares(t[:S + c, 7:9].tolist())
         for i in range(S):
             if self.cmd[i, 9]:
                 x = self.cmd[i]
@@ -367,17 +368,12 @@ class ToyEngine(en.Engine):
                 self.tokens[slot, start:start + 32] = self.clean[j]
                 assert bool(flags & bb.STORE8) == self.arm.fp8 and length == start + 32
                 real.append((slot, start))
-            assert (t[S + j, 8] == 0) == bool(flags & bb.PAIR)                # shared loads: the live row deals the tiles
-        mates = [int(t[i, 11]) for i in range(S) if t[i, 3] & bb.PAIR]
-        assert sorted(mates) == [S + j for j in range(c) if t[S + j, 3] & bb.PAIR]
-        for i in range(S):
-            if t[i, 3] & bb.PAIR:
-                assert t[i, 3] & bb.DENSE and mixed and tuple(t[t[i, 11], :3]) == (i, t[i, 1] - 32, t[i, 1])
-        self.pairs = getattr(self, "pairs", []) + [int(t[i, 1]) for i in range(S) if t[i, 3] & bb.PAIR]
+            if start != self.idle and t[slot, 3] & bb.DENSE and t[slot, 1] == start + 32:
+                assert [b + 1 for b in blocks[slot]] == blocks[S + j]         # both go through the same tiles side by side
+                self.twins = getattr(self, "twins", []) + [start + 32]
         for i in range(S):
             slot, start, length, flags = map(int, t[i, :4])
             assert slot == i
-            blocks = range(t[i, 7], t[i, 7] + t[i, 8])
             if i not in self.ran:
                 assert start == self.idle and flags == bb.DENSE and (mode == 0 or mixed)
             if mode == 0:
@@ -387,8 +383,8 @@ class ToyEngine(en.Engine):
                 self.lists[i] = (self.live[i].req.key, start)
             elif not flags & bb.DENSE:                                       # held: the lists belong to this very block
                 assert self.lists[i] == (self.live[i].req.key, start)
-                assert flags & bb.LIST or all(self.owner[b] == (i, start) for b in blocks)
-            for b in blocks:
+                assert flags & bb.LIST or all(self.owner[b] == (i, start) for b in blocks[i])
+            for b in blocks[i]:
                 if mode:
                     self.owner[b] = (i, start)
             if i not in self.ran:
@@ -400,7 +396,7 @@ class ToyEngine(en.Engine):
             self.rec[i, :32], self.rec[i, 32], self.rec[i, 33] = r.cur, r.done, r.step
         if mode:
             for j in range(c):
-                for b in range(t[S + j, 7], t[S + j, 7] + t[S + j, 8]):
+                for b in blocks[S + j]:
                     self.owner[b] = ("clean", j)
 
     def draw(self, i, seed, n):
@@ -449,7 +445,7 @@ def test_engine_equals_one_request_at_a_time(model, arm):
         e.run(todo, make())
         for q in todo:
             assert (q.tokens, q.finished, q.calls) == e.alone(q), (slots, q.key)
-        assert e.pairs and (arm != "fix@95" or not any(bb.optional_tiles(s) for s in e.pairs))    # fix@95 selects at the first step
+        assert e.twins and (arm != "fix@95" or not any(bb.optional_tiles(s) for s in e.twins))    # fix@95 selects at the first step
         before = [list(q.tokens) for q in todo[:slots]]
         e2 = ToyEngine(model, slots, 1024)
         for _ in range(2):                                                    # a second arm run reuses the prompts in the cache

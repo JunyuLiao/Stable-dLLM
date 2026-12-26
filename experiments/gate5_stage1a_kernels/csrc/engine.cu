@@ -171,35 +171,38 @@ __global__ void __launch_bounds__(32) sample_kernel(int const* top, float const*
     }
 }
 
-// Work table of a pass whose rows are at different stages. Rows with RB_DENSE read every tile, commit rows as well (none in
-// the last layer), RB_LIST rows the tile lists of their last selection, RB_MASK rows the tiles with a token-mask bit. All
-// other rows keep their table. A RB_PAIR row deals the tiles of its clean partner too, except in the last layer.
+// Work tables of a pass whose rows are at different stages, for several layers at once. Rows with RB_DENSE read every tile,
+// commit rows as well (none in the last layer), RB_LIST rows the tile lists of their last selection, RB_MASK rows the tiles
+// with a token-mask bit. All other rows keep their table.
+constexpr int TABLES = 40;
 struct TableArgs {
     RowBlock const* rb;
-    u64 const* bits;                // [list][tile][8]
-    u32* lists;                     // [list][list_cap]
-    int const* count;               // [list][2]
-    Table table;
-    int list_cap, last;
+    int nkv, list_cap, seg_stride;
+    int last;                       // commit rows read nothing in the tables from this one on
+    struct {
+        u64 const* bits;            // [list][tile][8]
+        u32* lists;                 // [list][list_cap]
+        int const* count;           // [list][2]
+        Seg* segs;
+        Span* span;
+    } of[TABLES];
 };
 __global__ void __launch_bounds__(128) table_kernel(const __grid_constant__ TableArgs a) {
     in_order();
     __shared__ int n[16], fold[16], work[DEAL_WORDS];
     __shared__ u32 votes[4];
-    const int b = blockIdx.x, t = threadIdx.x, lane = t & 31, wp = t >> 5, nkv = a.table.nkv;
+    const int b = blockIdx.x, t = threadIdx.x, lane = t & 31, wp = t >> 5, nkv = a.nkv;
+    auto const& y = a.of[blockIdx.y];
     const RowBlock rb = a.rb[b];
     const bool all = rb.flags & (RB_COMMIT | RB_DENSE), listed = rb.flags & RB_LIST, mask = rb.flags & RB_MASK;
     if (!all && !listed && !mask) return;
-    const bool pair = (rb.flags & RB_PAIR) && !a.last;
-    if (pair && (rb.flags & RB_COMMIT)) return;
-    const int mate = pair ? rb.pad[2] : -1, seen = pair ? a.rb[rb.pad[2]].len : 0;
-    const int tiles = a.last && (rb.flags & RB_COMMIT) ? 0 : (rb.len + 63) >> 6;
+    const int tiles = int(blockIdx.y) >= a.last && (rb.flags & RB_COMMIT) ? 0 : (rb.len + 63) >> 6;
     if (t < nkv) {
         n[t] = all ? tiles : 0;
         fold[t] = 0;
         if (!all && listed) {
-            const u32 e = a.lists[i64(b * nkv + t) * a.list_cap];
-            n[t] = a.count[2 * (b * nkv + t)];
+            const u32 e = y.lists[i64(b * nkv + t) * a.list_cap];
+            n[t] = y.count[2 * (b * nkv + t)];
             fold[t] = rb.flags & RB_BOS ? 15 & ~(e >> 4 ? 0u : e) : 0;
         }
     }
@@ -210,26 +213,26 @@ __global__ void __launch_bounds__(128) table_kernel(const __grid_constant__ Tabl
             int run = 0;
             for (int k0 = 0; k0 < tiles; k0 += 128) {
                 const int k = k0 + t;
-                u32 y = 0;
+                u32 heads = 0;
                 if (k < tiles)
 #pragma unroll
                     for (int h = 0; h < 4; ++h) {
-                        u64 const* w = a.bits + (list * a.list_cap + k) * 8 + 2 * h;
-                        y |= u32((w[0] | w[1]) != 0) << h;
+                        u64 const* w = y.bits + (list * a.list_cap + k) * 8 + 2 * h;
+                        heads |= u32((w[0] | w[1]) != 0) << h;
                     }
-                const u32 v = vote(y != 0);
+                const u32 v = vote(heads != 0);
                 if (lane == 0) votes[wp] = v;
                 __syncthreads();
                 int at = run + __popc(v & ((1u << lane) - 1));
 #pragma unroll
                 for (int w = 0; w < 4; ++w) { if (w < wp) at += __popc(votes[w]); run += __popc(votes[w]); }
-                if (y) a.lists[list * a.list_cap + at] = (u32(k) << 4) | y;
+                if (heads) y.lists[list * a.list_cap + at] = (u32(k) << 4) | heads;
                 __syncthreads();
             }
             if (t == 0) n[kv] = run;
         }
     __syncthreads();
-    deal(a.table, rb, b, t, Team{0, 128}, n, fold, !all, work, mate, seen);
+    deal(Table{y.segs, y.span, nkv, a.seg_stride}, rb, b, t, Team{0, 128}, n, fold, !all, work);
 }
 
 // ------------------------------------------------------------------------------------------------ scans of other methods
@@ -394,11 +397,16 @@ extern "C" int g5_sample(void const* top, void const* conf, void* slots, void* h
     return launch(sample_kernel, dim3(n), 32, 0, static_cast<cudaStream_t>(stream), static_cast<int const*>(top), static_cast<float const*>(conf), static_cast<Slot*>(slots),
                   static_cast<int*>(hist), static_cast<u64*>(hash), static_cast<int*>(rec), TokenIds{mask, del, split});
 }
-extern "C" int g5_table(void const* rb, void const* bits, void* lists, void const* count, void* segs, void* span, int blocks, int nkv, int list_cap,
-                        int seg_stride, int last, int bank, void* stream) {
-    TableArgs a{static_cast<RowBlock const*>(rb), static_cast<u64 const*>(bits), static_cast<u32*>(lists), static_cast<int const*>(count),
-                {static_cast<Seg*>(segs), static_cast<Span*>(span), nkv, seg_stride, bank}, list_cap, last};
-    return launch(table_kernel, dim3(blocks), 128, 0, static_cast<cudaStream_t>(stream), a);
+// ``bits``, ``lists``, ``count``, ``segs``, ``span``: host arrays with one address per table (null: this input is not used).
+extern "C" int g5_table(void const* rb, void const* bits, void const* lists, void const* count, void const* segs, void const* span, int tables,
+                        int blocks, int nkv, int list_cap, int seg_stride, int last, void* stream) {
+    if (tables > TABLES) return -1;
+    TableArgs a{static_cast<RowBlock const*>(rb), nkv, list_cap, seg_stride, last};
+    auto at = [](void const* host, int i) { return host ? static_cast<void* const*>(host)[i] : nullptr; };
+    for (int i = 0; i < tables; ++i)
+        a.of[i] = {static_cast<u64 const*>(at(bits, i)), static_cast<u32*>(at(lists, i)), static_cast<int const*>(at(count, i)),
+                   static_cast<Seg*>(at(segs, i)), static_cast<Span*>(at(span, i))};
+    return launch(table_kernel, dim3(blocks, tables), 128, 0, static_cast<cudaStream_t>(stream), a);
 }
 extern "C" int g5_scan(int mode, void const* q, int qgroups, void const* k, int kvs, i64 cap, void const* rb, void const* lse, void* out, int nkv,
                        int splits, int tcap, int flag, int prefix, float scale2, void* stream) {

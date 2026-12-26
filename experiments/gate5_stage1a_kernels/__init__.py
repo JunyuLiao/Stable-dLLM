@@ -83,11 +83,17 @@ def load(cache_dir=None):
     return _LIB
 
 
+def c_values(args):
+    """Tensors become addresses, a list of tensors a host array of addresses; ``None`` becomes a null pointer."""
+    import torch
+    one = lambda x: x.data_ptr() if isinstance(x, torch.Tensor) else (c_void_p * len(x))(*map(one, x)) if isinstance(x, list) else x
+    return [one(x) for x in args]
+
+
 def call(name, *args):
-    """Launch on the current stream. Tensors become addresses; ``None`` becomes a null pointer."""
+    """Launch on the current stream."""
     import torch
     lib = _LIB or load()
-    a = [x.data_ptr() if isinstance(x, torch.Tensor) else x for x in args]
-    rc = getattr(lib, name)(*a, torch.cuda.current_stream().cuda_stream)
+    rc = getattr(lib, name)(*c_values(args), torch.cuda.current_stream().cuda_stream)
     if rc:
         raise RuntimeError(f"{name} failed with status {rc}")

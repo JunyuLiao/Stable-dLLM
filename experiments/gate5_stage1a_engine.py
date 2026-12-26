@@ -16,29 +16,44 @@ import time
 import numpy as np
 
 from experiments.gate5_stage1a_backbone import (
-    BOS, COMMIT, DENSE, LIST, MASK, PAIR, ROW_WORDS, SELECT, SMS, STORE8, Stack, head_cap, optional_tiles, row_block, share_blocks, tile_budget,
+    BOS, COMMIT, DENSE, LIST, MASK, ROW_WORDS, SELECT, SMS, STORE8, Stack, head_cap, optional_tiles, row_block, share_blocks, tile_budget,
     tiles_of)
 from experiments.gate5_stage1a_common import BLOCK
 
 HIST, SLOT_WORDS, REC_WORDS = 1024, 112, 64
-PAIR_WORK = 1.2                                                       # attention work of a pair relative to its live block alone
+TWIN_WORK = .56                                                        # attention work of twins (see ``share``) relative to a dense row alone
 CUR, ORIG, PROMPT = slice(16, 48), slice(48, 80), slice(80, 112)      # parts of a request record (``Slot`` in engine.cu)
 SAMPLER = {"sdar": dict(rule=1, mask=151669, stop=(151645, 151643), delete=-1, split=-1),
            "llada": dict(rule=2, mask=156895, stop=(156892,), delete=156930, split=156931)}
 
 
-def share(work, blocks=SMS):
-    """Attention blocks ``[(c0, nc)]`` for rows with the given amounts of work: proportional, at least one each, none for
-    rows without work."""
-    work = np.asarray(work, float)
-    n = np.where(work > 0, np.maximum(1, np.floor(work / work.sum() * blocks)), 0).astype(int)
+def share(work, twins=(), blocks=SMS):
+    """Attention blocks of rows with the given amounts of work, as the two words of ``RowBlock``: ``c0`` and ``nc`` in the low
+    halves, ``shift`` and ``gap`` in the high ones. The shares are proportional, at least one block each. ``twins``: pairs of rows that
+    read the same keys. They get equally many blocks, every second one of a common range, so that neighbours read the same tiles."""
+    work, twins = np.asarray(work, float), dict(twins)
+    rows = sorted((i for i in range(len(work)) if i not in twins.values()), key=lambda i: i not in twins)      # twins start at even blocks
+    step = np.array([2 if i in twins else 1 for i in rows])                     # a pair of twins counts as one row that grows by two
+    w = np.array([work[i] + (work[twins[i]] if i in twins else 0) for i in rows])
+    n = step * np.maximum(1, np.floor(w / w.sum() * blocks / step)).astype(int)
     while n.sum() != blocks:
-        if n.sum() < blocks:
-            n[np.argmax(work / np.maximum(n, 1))] += 1
+        left = blocks - n.sum()
+        if left > 0:
+            i = np.argmax(np.where(step <= left, w / n, -1))
+            n[i] += step[i]
         else:
-            n[np.argmin(np.where(n > 1, work / np.maximum(n, 1), np.inf))] -= 1
-    c0 = np.concatenate(([0], np.cumsum(n)[:-1]))
-    return [(int(a), int(b)) for a, b in zip(c0, n)]
+            i = np.argmin(np.where((n > step) & (step <= 1 - left), w / n, np.inf))
+            n[i] -= step[i]
+    c0, count, at = np.zeros(len(work), int), np.zeros(len(work), int), 0
+    for i, k in zip(rows, n):
+        c0[i], count[i] = at, k
+        if i in twins:
+            c0[twins[i]], count[i] = at + 1, k // 2
+            count[twins[i]] = k // 2
+        at += k
+    pair = [i in twins or i in twins.values() for i in range(len(work))]
+    slot = np.concatenate(([0], np.cumsum(count)[:-1]))                         # partial results: disjoint ranges in the order of the rows
+    return [(int(a + ((s - a) << 16)), int(b + (int(p) << 16))) for a, b, s, p in zip(c0, count, slot, pair)]
 
 
 class Request:
@@ -266,10 +281,11 @@ class Engine:
             rows[i] = (flags, budget, extra)
             work[i] = arm.work(r, flags, budget)
         c, self.used = next(x for x in self.commits if x >= len(clean)), len(clean)
-        # a block that is committed next to its request's first, dense step on the following block shares that step's loads
-        mate = {i: j for j, (i, s, _) in enumerate(clean) if rows[i] and rows[i][0] & DENSE and self.live[i].start == s + BLOCK}
-        parts = share([w * (PAIR_WORK if i in mate else 1) for i, w in enumerate(work)] +
-                      [0 if mate.get(i) == j else tiles_of(s + BLOCK) for j, (i, s, _) in enumerate(clean)] + [1e-3] * (c - len(clean)))
+        # a block that is committed next to its request's first, dense step on the following block reads the same tiles as that step
+        twins = {i: n + j for j, (i, s, _) in enumerate(clean) if rows[i] and rows[i][0] & DENSE and self.live[i].start == s + BLOCK}
+        parts = share([w * (TWIN_WORK if i in twins else 1) for i, w in enumerate(work)] +
+                      [tiles_of(s + BLOCK) * (TWIN_WORK if twins.get(i) == n + j else 1) for j, (i, s, _) in enumerate(clean)] +
+                      [1e-3] * (c - len(clean)), twins)
         self.ran = [i for i, x in enumerate(rows) if x]
         # tile lists stay on the attention blocks they were dealt to, unless this pass needs another split
         mixed = c > 0 or any(x is None or x[0] & DENSE or (not x[0] & SELECT and self.live[i].dealt != parts[i]) for i, x in enumerate(rows))
@@ -284,15 +300,12 @@ class Engine:
                 flags |= LIST
             row = row_block(i, r.start, flags=flags, budget=budget, heads=self.stack.NH, c0=parts[i][0], nc=parts[i][1])
             row[9:9 + len(extra)] = extra
-            if i in mate:
-                row[3] |= PAIR
-                row[11] = n + mate[i]
             self.table[i], r.dealt = row, parts[i]
         for j in range(c):
             if j < len(clean):
                 i, s, x = clean[j]
                 self.clean[j] = x
-                row = row_block(i, s, flags=COMMIT | (STORE8 if arm.fp8 else 0) | (PAIR if mate.get(i) == j else 0))
+                row = row_block(i, s, flags=COMMIT | (STORE8 if arm.fp8 else 0))
             else:
                 row = [0, self.idle, BLOCK, COMMIT, 0, 0, 0, 0, 0, 0, 0, 0]
             row[7:9] = parts[n + j]

@@ -54,9 +54,10 @@ def engine(model):
     return eng
 
 
-def weights(model, eng):
+def weights(model, eng, copy=False):
+    """``copy``: the earlier code path goes on with untouched weights (comparisons)."""
     from experiments import gate5_stage1a_backbone as bb
-    return bb.sdar_weights(eng.model) if model == "sdar" else bb.llada_weights(eng)
+    return bb.sdar_weights(eng.model, copy) if model == "sdar" else bb.llada_weights(eng)
 
 
 def free():
@@ -69,6 +70,49 @@ def chosen(model, batch, length):
     """Kernel settings Gate 2J tuned for this geometry (None: tune now, with the same candidates)."""
     rec = c.read(KERNELS / f"ablate_{model}_final.json")["results"].get(f"{model}_{batch}x{length}")
     return {k: ast.literal_eval(v) if isinstance(v, str) else v for k, v in rec["chosen"].items()} if rec else None
+
+
+def counters(graphs, jobs, seconds=.3):
+    """What the GPU's own counters (NVML) say while a graph is replayed in a loop: percent of the data-sheet memory bandwidth in
+    use, percent of the time that tensor cores work, and the gigabytes moved per replay. Taken apart from the timings, because a
+    long loop may reach the power limit. ``jobs`` as in ``PowerTimer.time_jobs``."""
+    import pynvml as nv
+    import torch
+    nv.nvmlInit()
+    dev = nv.nvmlDeviceGetHandleByUUID(f"GPU-{torch.cuda.get_device_properties(0).uuid}")
+    marks, got = [nv.nvmlGpmSampleAlloc() for _ in range(2)], nv.c_nvmlGpmMetricsGet_t()
+    got.version, got.numMetrics, got.sample1, got.sample2 = nv.NVML_GPM_METRICS_GET_VERSION, 2, *marks
+    got.metrics[0].metricId, got.metrics[1].metricId = nv.NVML_GPM_METRIC_DRAM_BW_UTIL, nv.NVML_GPM_METRIC_ANY_TENSOR_UTIL
+    out, done = {}, [torch.cuda.Event() for _ in range(2)]
+    for name, (key, setup) in jobs.items():
+        graph, n = graphs[key][0], 0
+        if setup is not None:
+            setup()
+        torch.cuda.synchronize()
+        time.sleep(.1)
+        t = time.perf_counter()
+        graph.replay()
+        torch.cuda.synchronize()
+        some = max(1, int(.004 / (time.perf_counter() - t)))                   # replays per 4 ms; two such chunks are queued
+        for i in range(4):
+            [graph.replay() for _ in range(some)]
+            done[i & 1].record()
+            done[~i & 1].synchronize()
+        nv.nvmlGpmSampleGet(dev, marks[0])
+        t0, i = time.perf_counter(), 0
+        while time.perf_counter() - t0 < seconds:
+            [graph.replay() for _ in range(some)]
+            done[i & 1].record()
+            done[~i & 1].synchronize()
+            i, n = i + 1, n + some
+        nv.nvmlGpmSampleGet(dev, marks[1])
+        wall = time.perf_counter() - t0
+        torch.cuda.synchronize()
+        nv.nvmlGpmMetricsGet(got)
+        memory, tensor = got.metrics[0].value, got.metrics[1].value
+        out[name] = dict(memory_pct=round(memory, 1), tensor_pct=round(tensor, 1), gb_per_replay=round(memory / 100 * 3350 * wall / n, 3))
+    [nv.nvmlGpmSampleFree(m) for m in marks]
+    return out
 
 
 # ------------------------------------------------------------------------------------------------ before
@@ -180,8 +224,7 @@ class Native:
             commit=lambda **kw: (st.ids[:32 * B].copy_(ids.view(-1)), st.set_rows((), clean, **kw)),
             fused=lambda **kw: (st.ids[:32 * B].copy_(nxt.view(-1)), st.ids[32 * B:64 * B].copy_(ids.view(-1)), st.set_rows([length] * B, clean, **kw)))
         self.passes = dict(dense=("dense", lambda: st.run(B)), commit=("commit", lambda: st.run(0, B)), fused=("fused", lambda: st.run(B, B)),
-                           held=("sparse", lambda: st.run(B, mode=1)), refresh=("sparse", lambda: st.run(B, mode=1, attention=self.refresh)),
-                           allkept=("sparse", lambda: st.run(B, mode=1, attention=self.allkept)))
+                           held=("sparse", lambda: st.run(B, mode=1)), refresh=("sparse", self.refresh), allkept=("sparse", self.allkept))
         self.routes = {}
         if model == "llada":                                                    # experts of a dense and of a fused pass
             for kind in ("dense", "fused"):
@@ -204,40 +247,34 @@ class Native:
         for dst, src in zip(st.table_of[l], self.grow(segs, span)):
             dst.copy_(src)
 
-    def swapped(self, l, other, fn):
-        """Run ``fn`` with layer ``l``'s tile lists and tables replaced (the graph records the pointers in use)."""
+    def swapped(self, other, fn):
+        """Run ``fn`` with the tile lists and tables of every layer replaced (the graph records the pointers in use)."""
         st = self.st
-        own = st.lists[l], st.count[l], st.table_of[l]
-        st.lists[l], st.count[l], st.table_of[l] = other
+        own = st.lists, st.count, st.table_of
+        st.lists, st.count, st.table_of = ([x] * self.L for x in other)
         try:
             fn()
         finally:
-            st.lists[l], st.count[l], st.table_of[l] = own
+            st.lists, st.count, st.table_of = own
 
-    def refresh(self, l, nb):
-        """Select into scratch tables, then read the synthetic map: refresh and held steps differ only in the selection."""
-        self.swapped(l, self.scratch, lambda: self.st.select(l, nb))
-        self.st.attend(l, nb, self.st.table_of[l], 1)
+    def refresh(self):
+        """A pass that selects into scratch tables and reads the synthetic map: refresh and held steps differ only in the selection."""
+        st, inner = self.st, self.st.select
+        st.select = lambda l, nb: self.swapped(self.scratch, lambda: inner(l, nb))
+        try:
+            st.run(self.batch, mode=1, select=True)
+        finally:
+            del st.select
 
-    def allkept(self, l, nb):
-        self.swapped(l, self.full, lambda: self.st.attend(l, nb, self.st.table_of[l], 1, early=True))
-
-    def with_pairs(self, run):
-        """``run`` with the attention kernel of a pass that has live and clean rows."""
-        def go():
-            self.st.fused = True
-            try:
-                run()
-            finally:
-                self.st.fused = False
-        return go
+    def allkept(self):
+        self.swapped(self.full, lambda: self.st.run(self.batch, mode=1))
 
     def record(self, run):
         st, inner, got = self.st, self.st.call, []
 
         def spy(name, *a):
             inner(name, *a)
-            if name == "g5_route":
+            if name == "g5_experts":
                 got.append(st.tid.clone())
         st.call = spy
         try:
@@ -247,16 +284,22 @@ class Native:
         return [None] + got
 
     def components(self, model):
-        """``name -> (tables, closure, launches per layer)``; every closure runs its kernel once per layer."""
+        """``name -> (tables, closure)``; every closure runs its kernel once per layer."""
         st, B, L = self.st, self.batch, self.L
         y, R = st.w.layers, 32 * B
-        each = lambda fn: (lambda: [fn(l) for l in range(L)] and None)
+
+        def each(fn):
+            def run():
+                for l in range(L):
+                    fn(l)
+            return run
         out = dict(
             attn_dense=("dense", each(lambda l: st.attend(l, B, st.table_last, 0, early=True))),
             attn_held=("sparse", each(lambda l: st.attend(l, B, st.table_of[l], 1, early=True))),
-            attn_allkept=("sparse", each(lambda l: self.allkept(l, B))), attn_fused=("fused", self.with_pairs(each(lambda l: st.attend(l, 2 * B, st.table_last if l == L - 1 else st.table_all, 0, early=True)))),
-            select=("sparse", each(lambda l: self.swapped(l, self.scratch, lambda: st.select(l, B)))),
-            disc=("sparse", each(lambda l: self.swapped(l, self.scratch, lambda: st.select(l, B, scan_only=True)))),
+            attn_allkept=("sparse", lambda: self.swapped(self.full, each(lambda l: st.attend(l, B, st.table_of[l], 1, early=True)))),
+            attn_fused=("fused", each(lambda l: st.attend(l, 2 * B, st.table_last if l == L - 1 else st.table_all, 0, early=True))),
+            select=("sparse", lambda: self.swapped(self.scratch, each(lambda l: st.select(l, B)))),
+            disc=("sparse", lambda: self.swapped(self.scratch, each(lambda l: st.select(l, B, scan_only=True)))),
             qkv_store=("dense", each(lambda l: st.project(l, B))), qkv_store_fp8=("commit", each(lambda l: st.project(l, B, only=2))),
             o_proj=("dense", each(lambda l: st.output(l, B))),
             mlp=("dense", each(lambda l: st.mlp(l, B))), head=("dense", lambda: st.head(R)))
@@ -314,13 +357,15 @@ def cmd_after(args):
             graphs, jobs = n.graphs(args.only)
             pt.scope = f"{n.name}|after"
             pt.time_jobs(graphs, jobs, args.rounds, 4, gate, seed=length + batch)
+            used = counters(graphs, {k: v for k, v in jobs.items() if k in n.passes or k.startswith("attn")})
             n.st.check()
             st = pt.stats()
             ms = {k: v["ms"] for k, v in st.items()}
             experts = [r.unique().numel() for r in n.routes["dense"][1:]] if n.routes else None
             out[n.name] = dict(steps={k: ms[k] for k in (*n.passes, "commit_plain", "fused_plain") if k in ms}, stats=st, layers=n.L, budget=n.budget, tiles=n.tiles, experts_per_layer=experts,
-                               launches=launches(n), seconds=round(time.time() - t0, 1))
+                               counters=used, launches=launches(n), seconds=round(time.time() - t0, 1))
             show(n.name, out[n.name]["steps"], ms, n.L, n.parts)
+            print("  memory / tensor cores in use, %:", " ".join(f"{k} {v['memory_pct']:.0f}/{v['tensor_pct']:.0f}" for k, v in used.items()), flush=True)
             del n, graphs, jobs
             free()
             save(args, out, clk)
@@ -342,7 +387,7 @@ def launches(n):
             fn()
         finally:
             st.call = inner
-        out[name] = count[0] + 1                                              # and the token embedding
+        out[name] = count[0]
     return out
 
 
@@ -358,7 +403,7 @@ def cmd_parity(args):
     out = {}
     with session(f"parity_{args.model}") as (gate, clk, pt):
         eng = engine(args.model)
-        w = weights(args.model, eng)
+        w = weights(args.model, eng, copy=True)
         s = c.SHAPE[args.model]
         for batch, length in args.geoms:
             prompts = c.read(PROMPTS / f"live32k.{args.model}.json")[:batch]
@@ -432,7 +477,16 @@ def cmd_parity(args):
             full = native([P] * batch, (), block, mode=1, select=True, budget=b)
             rec["refresh_95"] = dict(logit_diff(full, ref), held_equal=bool(torch.equal(full, native([P] * batch, (), block, mode=1, budget=b))),
                                      tiles_kept=int(st.count[0].sum()), budget=b)
-            rec["ok"] = min(rec["dense"]["native"]["cos"], rec["fused"]["native"]["cos"]) >= .999 and rec["held_equals_refresh"]
+            def every():
+                return (native([P] * batch, (), block), native([P] * batch, (), block, mode=1, select=True, budget=b), native([P] * batch, (), block, mode=1, budget=b),
+                        native([P + 32] * batch, [P] * batch, torch.cat((nxt, block))))
+            overlapped = every()
+            st.call("g5_overlap", 0)
+            alone = every()                                                         # one launch after the other
+            st.call("g5_overlap", 1)
+            rec["same_bits_without_overlap"] = all(torch.equal(x, y) for x, y in zip(overlapped, alone))
+            st.check()
+            rec["ok"] = min(rec["dense"]["native"]["cos"], rec["fused"]["native"]["cos"]) >= .999 and rec["held_equals_refresh"] and rec["same_bits_without_overlap"]
             out[f"{args.model}_{batch}x{length}"] = rec
             print(batch, length, rec, flush=True)
             del st, K, V, K0, V0
@@ -499,12 +553,39 @@ def cmd_live(args):
                                              steps=steps, blocks=sum(len(q.calls) for q in reqs), new_tokens=sum(len(q.tokens) for q in reqs),
                                              kinds={str(k): v for k, v in e.kinds.items()}, min_mhz=int(clkw[:, 1].min()), max_power_w=float(clkw[:, 3].max() / 1e3)))
             name = f"{args.model}_{batch}x{length}"
-            out[name] = dict(runs=runs, summary=live_summary(runs))
-            print(name, out[name]["summary"], flush=True)
+            out[name] = dict(runs=runs, summary=live_summary(runs), observed=observe(e, reqs, arms[1]))
+            print(name, out[name]["summary"], out[name]["observed"], flush=True)
             del e
             free()
             save(args, out, clk)
     return out
+
+
+def observe(e, reqs, arm):
+    """One more decode of the same prompts, not timed, with a look at the tile lists after every selection. ``tiles_read_per_tile_kept``:
+    tiles that a KV head reads per tile that one of its four query heads keeps (1/4 = all heads agree, 1 = no overlap)."""
+    import torch
+    from experiments.gate5_stage1a_backbone import SELECT
+    st, run, read, kept = e.stack, e.execute, 0, 0
+
+    def execute(variant, n):
+        nonlocal read, kept
+        run(variant, n)
+        if variant[1]:
+            count = torch.stack(st.count)[:, :st.steps * st.NKV].long()
+            rows = [x for x in st.rb[:st.steps].tolist() for _ in range(st.NKV)]
+            for g, x in enumerate(rows):
+                if x[3] & SELECT:
+                    read += int(count[:, g, 0].sum()) - (-(-x[2] // 64) - x[4]) * st.L
+                    kept += int(count[:, g, 1].sum())
+    e.execute = execute
+    try:
+        for q in reqs:
+            q.reset()
+        e.run(reqs, arm)
+    finally:
+        del e.execute
+    return dict(tiles_read_per_tile_kept=round(read / kept, 4) if kept else None)
 
 
 def live_summary(runs):

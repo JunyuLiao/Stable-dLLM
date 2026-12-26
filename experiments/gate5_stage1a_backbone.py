@@ -26,8 +26,9 @@ import numpy as np
 from experiments.gate5_stage1a_common import BLOCK, D, SHAPE
 
 TILE, G = 64, 4                                   # tokens per KV tile, query heads per KV head
-STORE8, SELECT, BOS, DENSE, MASK, COMMIT, PART, LIST, ANCHOR, PAIR = (1 << i for i in range(10))      # RowBlock.flags (g5.cuh)
-ROW_WORDS, SEG_WORDS, SPAN_WORDS, STRIDE, SMS = 12, 9, 3, 16, 132
+STORE8, SELECT, BOS, DENSE, MASK, COMMIT, PART, LIST, ANCHOR = (1 << i for i in range(9))            # RowBlock.flags (g5.cuh)
+ROW_WORDS, SEG_WORDS, SPAN_WORDS, STRIDE, SMS = 12, 8, 3, 16, 132
+PART_ROWS = 132                                   # of a partial attention result (FP32): 128 of output, 4 with the log2 of the rows' softmax sums
 SCALE = D ** -0.5
 SCALE2 = float(np.float32(SCALE * 1.4426950408889634))
 
@@ -66,55 +67,62 @@ def share_blocks(n, blocks=SMS, first=0):
     return [(first + blocks * i // n, blocks * (i + 1) // n - blocks * i // n) for i in range(n)]
 
 
-def dense_segments(lanes, nkv, groups, blocks=SMS, stride=STRIDE):
-    """Work table of an all-tiles attention pass: ``(segs [blocks, stride, 9], span [groups, 3])``.
+def deal(counts, blocks):
+    """Shares ``[(block, begin, end), ...]`` of every query group in the work of ``blocks`` attention blocks; ``counts``: entries per
+    group. One group per block if the largest share stays close to the even one, else equal contiguous shares (see ``table.cuh``)."""
+    total, at, out = sum(counts), 0, []
+    nc = min(blocks, total)
+    if not total:
+        return [[] for _ in counts]
+    even = (-(-total // nc) + 1) & ~1                    # tiles go in pairs
+    sizes = (m for m in range(even, even + 64, 2) if 16 * m * nc <= 17 * total + 64 * nc and sum(-(-n // m) for n in counts) <= nc)
+    if size := next(sizes, 0):
+        for n in counts:
+            k, pairs = -(-n // size), (n + 1) // 2
+            out.append([(at + i, 2 * (pairs * i // k), min(n, 2 * (pairs * (i + 1) // k))) for i in range(k)])
+            at += k
+        return out
+    for n in counts:
+        first, last = ((at + 1) * nc - 1) // total, ((at + n) * nc - 1) // total
+        out.append([(j, max(0, total * j // nc - at), min(n, total * (j + 1) // nc - at)) for j in range(first, last + 1)] if n else [])
+        at += n
+    return out
 
-    ``lanes`` = lists of ``(row block index, cache slot, visible tokens)``. Every lane gets the same share of the blocks and
-    deals the tiles of its query groups to them in equal contiguous shares. A row ``(live, slot, visible, clean, visible)``
-    is a pair of row blocks of one request that is served by one load of its keys and values (wide segments)."""
+
+def dense_segments(lanes, nkv, groups, blocks=SMS, stride=STRIDE):
+    """Work table of an all-tiles attention pass: ``(segs [blocks, stride, 8], span [groups, 3])``.
+
+    ``lanes`` = lists of ``(row block index, cache slot, visible tokens)`` with equal shares of the blocks. Two lanes over the same
+    requests go through the same keys in neighbouring blocks, so the L2 cache serves one of them."""
     segs, span = np.zeros((blocks, stride, SEG_WORDS), np.int32), np.zeros((groups, SPAN_WORDS), np.int32)
-    used, slot = np.zeros(blocks, np.int64), 0
+    used, slot, n = np.zeros(blocks, np.int64), 0, len(lanes)
     for i, rows in enumerate(lanes):
-        b0, b1 = blocks * i // len(lanes), blocks * (i + 1) // len(lanes)
-        total = nkv * sum(tiles_of(r[2]) for r in rows)
-        n = min(b1 - b0, total)                   # pieces of a query group sit in consecutive blocks
-        at, j = 0, 0
-        for rb, kv_slot, length, *clean in rows:
-            t = tiles_of(length)
-            for h in range(nkv):
-                pieces = []
-                begin = 0
-                while begin < t:
-                    while total * (j + 1) // n <= at + begin:
-                        j += 1
-                    end = min(t, total * (j + 1) // n - at)
-                    pieces.append((b0 + j, begin, end))
-                    begin = end
-                m = len(pieces) if len(pieces) > 1 else 0
-                groups_of = [rb * nkv + h] + [x * nkv + h for x in clean[:1]]
-                for k, g in enumerate(groups_of):
-                    span[g] = (slot + k * m, m, m)
-                for k, (block, begin, end) in enumerate(pieces):
-                    first = slot + k if m else -1
-                    more = (first + m if m else -1, clean[1], groups_of[1]) if clean else (-1, 0, -1)
-                    segs[block, used[block]] = (groups_of[0], kv_slot * nkv + h, begin, end, first, length, *more)
-                    used[block] += 1
-                slot += m * len(groups_of)
-                at += t
+        work = [(rb * nkv + h, kv_slot * nkv + h, length) for rb, kv_slot, length in rows for h in range(nkv)]
+        for (qg, kv, length), pieces in zip(work, deal([tiles_of(x[2]) for x in work], blocks // n)):
+            m = len(pieces) if len(pieces) > 1 else 0
+            span[qg] = (slot, m, m)
+            for k, (j, begin, end) in enumerate(pieces):
+                block = i + n * j
+                segs[block, used[block]] = (qg, kv, begin, end, slot + k if m else -1, length, -1, 0)
+                used[block] += 1
+            slot += m
     for block in np.flatnonzero(used < stride):
         segs[block, used[block], 0] = -1
     return segs, span
 
 
+MOE_ROWS = 32                                      # most row blocks of a pass with MoE layers
+
+
 def item_rows(nb):
-    """Rows per entry of the expert list in a pass of ``nb`` row blocks."""
-    return 32 if nb == 1 else 64 if nb <= 4 else 128
+    """Rows per work item of an expert in a pass of ``nb`` row blocks."""
+    return 32 if nb == 1 else 64
 
 
 def most_items(nb):
-    """Bound on the entries of the expert list: one per active expert (48 per row block) and per ``item_rows`` further rows of
-    the eight experts of each token, and the shared expert."""
-    return min(48 * nb, 256) + 8 * BLOCK * nb // item_rows(nb) + -(-BLOCK * nb // item_rows(nb))
+    """Bound on the work items: one per active expert (48 per row block) and per ``item_rows`` further rows of the eight experts
+    of each token, and the shared expert."""
+    return min(48 * nb, 256) + 9 * BLOCK * nb // item_rows(nb)
 
 
 def rank_slots(cap):
@@ -244,22 +252,20 @@ class Stack:
         self.o, self.act = new(R, self.NH * D), new(R, ffn)
         q = new(self.groups, 128, D)
         self.q = [new(self.groups, 128, D) for _ in range(self.L)] if record else [q] * self.L
-        self.bank = SMS + self.groups                          # partial results: live and unpaired rows, then paired clean rows
-        self.part, self.lse = new(2 * self.bank, 128, D, dtype=f32), new(2 * self.bank, 128, dtype=f32)
+        self.part = new(SMS + self.groups, PART_ROWS, D, dtype=f32)   # partial attention results
         self.work = new(1 + self.groups, dtype=i32)           # error flag, progress of each query group inside an attention launch
         self.slices = new(self.VOCAB // 128, S, 8, dtype=f32) if S else None
         self.top, self.conf = new(S, 3, dtype=i32), new(S, dtype=f32)
-        self.fused = False                                    # the current pass has live and clean rows
+        self.live = True                                      # the current pass has live rows
         self.logits = None                                    # set to a ``[rows, VOCAB]`` buffer to get full logits instead
         self.fixed = None                                     # recorded expert routes per layer (timing only)
         self.state = None                                     # counters of the MoE launches
         if any(y.moe for y in weights.layers[:self.L]):
             n, m = (max(f(i) for i in range(1, nb + 1)) for f in (most_items, lambda i: most_items(i) * item_rows(i)))
             self.h = new(R, self.H)                            # normalized rows
-            self.route, self.use = new(nb, 4, BLOCK, 256, dtype=f32), new(nb, 256, dtype=i32)
+            self.gate, self.best, self.use = new(R, 256, dtype=f32), new(R // 4, 256, dtype=f32), new(256, 16 * ((nb + 1) // 2), dtype=torch.uint8)
             self.tid, self.tw = new(R, 8, dtype=i32), new(R, 8, dtype=f32)
-            self.items, self.item_rows, self.done = new(n, 4, dtype=i32), new(m, dtype=torch.int16), new(n, dtype=i32)
-            self.arrived, self.state = new(nb, dtype=i32), new(5, dtype=i32)
+            self.done, self.state = new(n, dtype=i32), new(5, dtype=i32)
             self.moe_act, self.moe_out = new(m, 512), new(R, 9, self.H)
         self.k8 = self.chan = self.bits = self.ready = None
         self.tcap = tiles_of(cap)
@@ -302,18 +308,9 @@ class Stack:
         self.rb[:n].copy_(torch.from_numpy(np.asarray(rows, np.int32)))
         if budget is None:
             view = [(i, r[0], r[2]) for i, r in enumerate(rows)]
-            if self.paired(S, len(commits)):
-                assert all(s == c + BLOCK for s, c in zip(steps, commits)), "a fused pass commits the block before the live one"
-                self.put_table(self.table_all, [[a + (b[0], b[2]) for a, b in zip(view[:S], view[S:])]])
-            else:
-                self.put_table(self.table_all, [x for x in (view[:S], view[S:]) if x])
+            self.put_table(self.table_all, [x for x in (view[:S], view[S:]) if x])
             self.put_table(self.table_last, [view[:S]] if S else [])
         return self
-
-    @staticmethod
-    def paired(steps, commits):
-        """Every request commits one block while it starts the next one: both row blocks share their loads."""
-        return steps == commits > 0
 
     def put_table(self, table, lanes):
         import torch
@@ -353,14 +350,13 @@ class Stack:
         """``x += attention output``, and the sums of squares of the result."""
         self.gemm(1, self.o, self.w.layers[l].o, self.x, nb * BLOCK, self.H, res=self.x, sq=self.sq)
 
-    def attend(self, l, nb, table, mode=0, *, early=False, part=None, lse=None, total=None):
-        """``mode`` 0: every tile, 1: tile lists with token 0 folded in, 2: token masks. In a pass with live and clean rows the
-        table may hold pairs. ``early``: the table is older than the launch before this one, so tiles may be loaded while that
-        launch still runs."""
-        pairs = 4 if self.fused and l < self.L - 1 else 0
-        self.call("g5_attn", mode + pairs, self.q[l], nb * self.NKV, self.K[l], self.V[l], self.slots * self.NKV, self.cap, *table, self.work,
+    def attend(self, l, nb, table, mode=0, *, early=False, part=None, total=None):
+        """``mode`` 0: every tile, 1: tile lists with token 0 folded in, 2: token masks. ``early``: the table is older than the two
+        launches before this one, so tiles may be loaded while these still run."""
+        part = self.part if part is None else part
+        self.call("g5_attn", mode, self.q[l], nb * self.NKV, self.K[l], self.V[l], self.slots * self.NKV, self.cap, *table, self.work,
                   self.seg_stride, SMS, self.lists[l] if mode else None, self.bits[l] if mode == 2 else None, self.tcap, self.o,
-                  self.part if part is None else part, self.lse if lse is None else lse, total, self.NKV, SCALE2, int(early))
+                  part, part.shape[0], total, self.NKV, SCALE2, int(early))
 
     def select(self, l, nb, scan_only=False):
         """Tile selection from this pass's queries in one launch: FP8 log-mass scan, ranking, budget commit and list packing.
@@ -375,10 +371,17 @@ class Stack:
         if lost:
             raise RuntimeError(f"incomplete {' and '.join(lost)} launch: the results of this run are not valid")
 
-    def build_table(self, table, nb, last, l=None):
-        """Work table from the row-block flags; layer ``l`` supplies tile lists and token masks."""
-        bits, lists, count = (None, None, None) if l is None else (self.bits[l] if self.bits else None, self.lists[l], self.count[l])
-        self.call("g5_table", self.rb, bits, lists, count, *table, nb, self.NKV, self.tcap, self.seg_stride, int(last), self.bank)
+    def build_tables(self, tables, nb, last, layers=None):
+        """Work tables from the row-block flags, in one launch. ``last``: clean rows read nothing in the tables from this one on.
+        ``layers``: those that supply the tile lists and token masks of the tables."""
+        bits, lists, count = (None, None, None) if layers is None else ([self.bits[l] for l in layers] if self.bits else None,
+                                                                        [self.lists[l] for l in layers], [self.count[l] for l in layers])
+        self.call("g5_table", self.rb, bits, lists, count, [t[0] for t in tables], [t[1] for t in tables], len(tables), nb, self.NKV, self.tcap,
+                  self.seg_stride, last)
+
+    def build_table(self, l, nb):
+        """The table of layer ``l`` alone, from token masks that this pass has made."""
+        self.build_tables([self.table_of[l]], nb, int(l < self.L - 1), [l])
 
     def mlp(self, l, nb):
         """The feed-forward sublayer with its norm: ``x += MLP(norm(x))``. A MoE layer also leaves the next sublayer's normalized
@@ -392,10 +395,9 @@ class Stack:
             return
         h, nxt = self.h, self.w.layers[l + 1].n1 if l + 1 < self.L else self.w.norm
         cap = item_rows(nb)
-        self.call("g5_route", x, y.n2, self.sq, h, y.gate3, self.route, y.bias, self.tid, self.tw, self.use, self.arrived, self.items,
-                  self.item_rows, self.state, self.fixed[l] if self.fixed else None, cap, nb)
-        self.call("g5_experts", h, x, nxt, y.w1, y.sw13, y.w2, y.sw2, self.items, self.item_rows, self.state, self.done, self.moe_act,
-                  self.moe_out, self.tid, self.tw, R, cap, self.moe_act.shape[0] // cap, SMS)
+        self.call("g5_route", x, y.n2, self.sq, h, y.gate3, y.bias, self.gate, self.best, nb)
+        self.call("g5_experts", h, x, nxt, y.w1, y.sw13, y.w2, y.sw2, self.gate, self.best, y.bias, self.fixed[l] if self.fixed else None, self.use,
+                  self.state, self.done, self.moe_act, self.moe_out, self.tid, self.tw, nb, cap, self.moe_act.shape[0] // cap, SMS)
 
     def head(self, rows):
         x, sum = self.normed(self.L)
@@ -410,19 +412,20 @@ class Stack:
         """Launch one pass on the current stream (inside ``torch.cuda.graph`` for decoding). Results of the live rows:
         ``top [rows, 3]`` = best three tokens, ``conf [rows]`` = probability of the best.
 
-        ``mixed``: requests are at different stages, so every layer's work table is rebuilt from the row-block flags.
+        ``mixed``: requests are at different stages, so the work tables of all layers are rebuilt from the row-block flags.
         ``attention(l, nb)``: replaces the attention of the pass (evaluation of other methods).
         ``early``: no row reads keys of more than one block that this pass writes (false only for a prefill)."""
         import torch
-        nb, self.fused = steps + commits, steps > 0 and commits > 0
+        nb, self.live = steps + commits, steps > 0
+        if mixed and attention is None:                       # (rows that select in this pass get theirs from the selection)
+            if mode:
+                self.build_tables(self.table_of, nb, self.L - 1, range(self.L))
+            else:
+                self.build_tables([self.table_all, self.table_last], nb, 1)
         self.call("g5_embed", self.ids, self.w.embed, self.x, self.sq, nb * BLOCK, self.H)
-        if mixed and not mode:
-            self.build_table(self.table_all, nb, False)
-            self.build_table(self.table_last, nb, True)
         for l in range(self.L):
             last = l == self.L - 1
-            if mixed and mode and not select and attention is None:
-                self.build_table(self.table_of[l], nb, last, l)
+            table = self.table_of[l] if mode else self.table_last if last else self.table_all
             if last and not steps:                            # nothing reads the clean rows any more
                 self.project(l, nb, only=2)
                 return
@@ -432,9 +435,7 @@ class Stack:
             else:
                 if select:
                     self.select(l, nb)
-                    if mixed and mode:
-                        self.build_table(self.table_of[l], nb, last, l)
-                self.attend(l, nb, self.table_of[l] if mode else self.table_last if last else self.table_all, mode, early=early and not select)
+                self.attend(l, nb, table, mode, early=early and not select)
             if last:
                 nb = steps
             self.output(l, nb)
