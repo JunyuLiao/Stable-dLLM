@@ -110,7 +110,8 @@ def component_rows():
             rows.append(dict(model=m, geometry=name, component="  LM head", unit="us/step", before="", after=r(1e3 * b["stats"]["head"]["ms"], 1), speedup="", limit_us=r(lim["lm_head"][0], 1),
                              limited_by=lim["lm_head"][1], before_pct_of_limit="", after_pct_of_limit=r(100 * lim["lm_head"][0] / (1e3 * b["stats"]["head"]["ms"]), 1), note=""))
             rows.append(host_row(m, name, live))
-    parts = load("bench", "dg_parts", "dg_parts")
+    parts, full = load("bench", "dg_parts", "dg_parts"), load("bench", "dg_full", "dg")
+    whole = (full or {}).get("results", {}).get("steps", {})
     for n, rec in (parts or {}).get("results", {}).items():
         us = {k: 1e3 * v["ms"] / 5 for k, v in rec["stats"].items()}
         L, T = rec["visible_tokens"], -(-rec["visible_tokens"] // 64)
@@ -126,6 +127,12 @@ def component_rows():
             rows.append(dict(model="dg", geometry=f"dg_1x{n}", component=part, unit="us/layer", before=r(before, 2), after=r(after, 2), speedup=r(before / after, 3) if after else "",
                              limit_us=r(bound, 2), limited_by=kind, before_pct_of_limit=r(100 * bound / before, 1) if bound else "",
                              after_pct_of_limit=r(100 * bound / after, 1) if bound and after else "", note=note))
+        if n in whole:                                                     # both sides are dense steps in FULL graphs, on vLLM's and on the native layers
+            before, after = (1e3 * whole[n]["stats"][f"{k}:dense"]["ms"] / 30 - us["before_dense"] / 6 for k in ("vllm", "native"))
+            rows.append(dict(model="dg", geometry=f"dg_1x{n}", component="MoE/FFN + norms + projections", unit="us/layer", before=r(before, 2), after=r(after, 2), speedup=r(before / after, 3), limit_us="", limited_by="",
+                             before_pct_of_limit="", after_pct_of_limit="", note="dense step minus GLOBAL attention over 30 layers; includes LOCAL attention, LM head and vLLM's sampling step"))
+        rows.append(dict(model="dg", geometry=f"dg_1x{n}", component="sampler / host sync", unit="us/step", before="", after="", speedup="", limit_us="", limited_by="", before_pct_of_limit="",
+                         after_pct_of_limit="", note="vLLM's sampler and scheduler, unchanged and not timed on their own"))
     return rows
 
 
@@ -307,18 +314,29 @@ def parity():
                 bars[f"{k}: logit cosine >= 0.999, dense and fused"] = x["ok"]
     if f := load("bench", "fp32_llada", "parity"):
         out["llada_distance_to_fp32"] = dict(file=f["_file"], unit="1 - cosine of the logits of a 32-token block; median over the states", states=len(f["results"]["states"]), median=f["results"]["median"])
-    digests, repeats = {}, {}
+    runs, repeats = {}, {}
     for mode in ("full", "piecewise"):
         f = load("bench", f"dg_{mode}", "dg")
         for x in (f or {}).get("results", {}).get("live", []):
             repeats.setdefault((mode, x["path"], x["layers"], x["arm"], x["length"]), []).append(x["output_sha256"])
         for x in (f or {}).get("results", {}).get("parity", []):
-            step = x.get("sampler", "native")
-            digests.setdefault((x["item"], x["length"], x["layers"], step, x["arm"] if x["arm"] != "allkept_fa4" else "dense"), {})[f"{mode}:{x['path']}:{x['arm']}"] = (x["output_sha256"], x["N"])
-    if digests:
-        out["dg_outputs"] = [dict(item=i, prompt_tokens=n, layers=w, sampling_step=k, group=a, paths=len(v), identical=len({x[0] for x in v.values()}) == 1, steps=sorted({x[1] for x in v.values()}))
-                             for (i, n, w, k, a), v in digests.items()]
-        gates["dg_outputs_identical"] = all(x["identical"] for x in out["dg_outputs"])
+            runs[mode, x["path"], x["layers"], x.get("sampler", "native"), x["arm"], x["item"], x["length"]] = x["output_sha256"], x["N"]
+    if runs:
+        def compare(first, second, bar=False):
+            """Outputs of ``first`` = (build, path, layers, sampling step, arm) and ``second`` on the same prompts."""
+            pairs = [(k[5:], v, runs[(*second, *k[5:])]) for k, v in runs.items() if k[:5] == first and (*second, *k[5:]) in runs]
+            differ = [dict(item=i, prompt_tokens=n, steps=[v[1], w[1]]) for (i, n), v, w in pairs if v[0] != w[0]]
+            name = f"{' '.join(first)} = {' '.join(second)}"
+            out.setdefault("dg_outputs", []).append(dict(compared=name, requests=len(pairs), identical=len(pairs) - len(differ), different=differ))
+            if pairs:
+                (bars if bar else gates)["dg: " + name] = not differ
+        sparse = "a2:carry:r4", "fix@95"
+        for mode, layers, step in (("full", "native", "native"), ("full", "vllm", "native"), ("piecewise", "vllm", "native"), ("piecewise", "vllm", "observed")):
+            compare((mode, "new", layers, step, "allkept_fa4"), (mode, "new", layers, step, "dense"))
+        for arm in ("dense", *sparse):
+            compare(("piecewise", "new", "vllm", "observed", arm), ("piecewise", "frozen", "vllm", "observed", arm))
+            compare(("piecewise", "new", "vllm", "native", arm), ("piecewise", "new", "vllm", "observed", arm))
+            compare(("full", "new", "vllm", "native", arm), ("piecewise", "new", "vllm", "native", arm), bar=True)   # vLLM's two builds, its own dense path included
     if repeats:                                                            # the same request again, on other pages of the KV cache
         changed = [":".join(map(str, k)) for k, v in repeats.items() if len(set(v)) > 1]
         out["dg_repeated_requests"] = dict(requests=len(repeats), runs_of_each=min(map(len, repeats.values())), changed=changed)

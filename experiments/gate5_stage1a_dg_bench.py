@@ -64,8 +64,8 @@ def setup(mode, ranks):
 
 
 def use_sampler(worker, kind):
-    """The frozen sparse path needs a sampling step that also returns what it accepted. That makes ``torch.compile`` build another kernel, whose
-    last bits differ in a few rows of the self-conditioning, so outputs may only be compared under the same sampling step."""
+    """The frozen sparse path needs a sampling step that also returns what it accepted, which ``torch.compile`` builds separately. Everything else
+    runs with vLLM's own; ``parity`` runs both and compares them."""
     from vllm.model_executor.models import diffusion_gemma as model
     if samplers := getattr(worker, "samplers", None):
         model._compiled_sample_step = samplers[kind]

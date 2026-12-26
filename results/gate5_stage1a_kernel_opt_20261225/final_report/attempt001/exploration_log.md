@@ -435,7 +435,22 @@ too large (4x32K: 1.28x continuous, 1.25x at the lock).
 
 * **Trace.** Inputs, hidden states and logits of every forward pass were recorded in both builds for three dense requests. All forward passes are bit-identical up to the split. The first difference is in the *input* of the
   next step: one or two of 256 rows of the self-conditioning embedding, which the sampler computes.
-* **Cause.** Only the `PIECEWISE` harness installs the frozen runner's sampler observer. It asks for three more outputs of the compiled sampling step, and `torch.compile` then builds a kernel that rounds differently in rare rows.
-  The model builds and the attention kernels are not involved.
-* **Fix.** The new path runs with vLLM's native sampling step in both builds. The observed step stays for the frozen path, which cannot run without it, and the new path is compared with it under the same step.
-* **Rule for later gates:** never compare DiffusionGemma outputs across two harnesses unless both use the same sampling step.
+* **A first explanation was wrong.** Only the `PIECEWISE` harness installs the frozen runner's sampler observer, which makes `torch.compile` build the sampling step again, so that looked like the cause. It is not: with vLLM's
+  own sampling step in both builds the same groups differ, and within `PIECEWISE` both sampling steps give the same 44 of 44 outputs. Round 13 has what was found instead.
+
+## Round 13 — the last runs, and what was wrong with the checks themselves
+
+* **The FP32 comparison ran its dense pass on empty work tables** (1 - cosine of about 1.0 in every state). The harness passed a tile budget for the dense pass, too, and with a budget only the tables of the sparse
+  path are filled. The parity runs, the timings and the engine set up dense passes without one. Fixed and run again: over 38 states the median distance is 0.0017 (new path) against 0.0018 (old path) for dense and
+  0.0067 against 0.0083 at 95% skip. The worst dense state is 0.018 for the new path and 0.006 for the old one.
+* **SDAR's sparse pass at 4x16K looked worse than its control** (0.983 against 0.9996), but the control covered only the first of four requests. It now covers all of them: 0.9846 for the frozen path at another batch
+  size, 0.9829 for the new path, with the same two requests (0.955 and 0.98) pulling both down.
+* **The GPU tests failed twice for reasons outside the kernels.** First they ran outside the reservation ("device busy", 93 of 93). Then 19 selection cases failed because the test file did not switch on the frozen numerics of the old
+  selection, which is the reference; the parity runner does. The tests now use the same settings.
+* **The selection costs failed at first** because FlashInfer compiled its top-k kernel with the system's old compiler. The kernel is now built beforehand with CUDA 13.1, outside the timed run.
+* **An old time limit** (7.5 h, from Gate 2K) stopped the DiffusionGemma parts. The limit of this gate is now passed on to the earlier harness code.
+* **Report corrections before publication:** DiffusionGemma's L* comes from replayed steps, because time per step of whole requests depends on the number of steps; host time uses continuous runs only; the Stage 2 projection takes
+  the ratio of the two methods from replayed steps.
+* **Official kernels, final:** 54 of 54 cells with real tile overlap, 27 of 54 with four independent random maps (all losses to MAGE). Both are in the table.
+* **Live batches gain less than composed decodes** (SDAR 8x32K: 1.22x against 1.59x per step). The composed numbers assume a full batch whose requests refresh in the same pass. Live, 58% of the passes contain a request that
+  selects tiles, and only 4.9 of 8 requests are active on average (5.0 for dense). At batch 1 both numbers agree. Nothing was changed: refreshing together would change when tiles are selected.

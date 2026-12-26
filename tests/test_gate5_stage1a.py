@@ -569,9 +569,17 @@ def cases(suite):
     return [pytest.param(fn, kw, id=name) for name, fn, kw in getattr(parity, suite)]
 
 
+@pytest.fixture(scope="module")
+def frozen_selection():
+    """The reference must be the selection chain with the settings of all published runs."""
+    needs_gpu()
+    from experiments.gate5_stage1a_parity import install_frozen_settings
+    install_frozen_settings()
+
+
 @pytest.mark.cuda
 @pytest.mark.parametrize("fn,kw", cases("SUITE"))
-def test_native_kernel_parity(fn, kw):
+def test_native_kernel_parity(frozen_selection, fn, kw):
     needs_gpu()
     with torch.inference_mode():
         r = fn(**kw)
@@ -580,7 +588,7 @@ def test_native_kernel_parity(fn, kw):
 
 @pytest.mark.cuda
 @pytest.mark.parametrize("fn,kw", cases("DG_SUITE"))
-def test_diffusiongemma_kernel_parity(fn, kw):
+def test_diffusiongemma_kernel_parity(frozen_selection, fn, kw):
     needs_gpu()
     pytest.importorskip("vllm")
     with torch.inference_mode():

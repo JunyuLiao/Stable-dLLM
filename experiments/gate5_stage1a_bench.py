@@ -470,10 +470,15 @@ def cmd_parity(args):
                     a.copy_(b)
 
             def other_shape(ref, kind="dense"):
-                """Rounding of the old path: its first request again at another batch size (alone, or twice if it was alone)."""
-                b = 1 if batch > 1 else 2
-                k, v = ([torch.cat((x, x)) if b == 2 else x[:s["NKV"]].clone() for x in y] for y in (K0, V0))
-                return logit_diff(old_pass(b, P + 32, block[:1].expand(b, -1), kind=kind, K=k, V=v).reshape(b * 32, -1)[:32], ref[:32])
+                """Rounding of the old path: every request again at another batch size (alone, or twice if it was alone)."""
+                if batch == 1:
+                    k, v = ([torch.cat((x, x)) for x in y] for y in (K0, V0))
+                    return logit_diff(old_pass(2, P + 32, block.expand(2, -1), kind=kind, K=k, V=v).reshape(64, -1)[:32], ref)
+                rows = []
+                for i in range(batch):
+                    k, v = ([x[i * s["NKV"]:(i + 1) * s["NKV"]].clone() for x in y] for y in (K0, V0))
+                    rows.append(old_pass(1, P + 32, block[i:i + 1], kind=kind, K=k, V=v).reshape(32, -1).clone())
+                return logit_diff(torch.cat(rows), ref)
             ref = old_pass(batch, P + 32, block).reshape(batch * 32, -1).clone()
             restore()
             rec["dense"] = dict(native=logit_diff(native([P] * batch, (), block), ref), old_path_other_batch_shape=other_shape(ref))
@@ -601,11 +606,11 @@ def cmd_fp32(args):
                 for l in range(L):
                     st.key_copy(l, 0, 64 * m0, P)
                 st.ids[:32].copy_(ids[0, P:n])
-                st.set_rows([P], (), budget=budget)
+                st.set_rows([P], (), budget=budget if mode else None)            # (a budget leaves the tables of dense passes empty)
                 st.run(1, mode=mode, select=bool(mode))
                 st.check()
                 return st.logits[:32]
-            rec = dict(prompt=i, length=length, optional_tiles=m0)
+            rec = dict(item=i, length=length, optional_tiles=m0)
             for mode, name in enumerate(("dense", "skip95")):
                 ref = exact(mode)
                 rec[name] = {k: distance(x, ref) for k, x in dict(native=native(mode), old_path=old(sparse() if mode else dense(n), P, n, "dense"), fp32_with_input_noise=exact(mode, 2e-3)).items()}
@@ -625,7 +630,8 @@ def logit_diff(a, b):
     a, b = a.float(), b.float()
     cos = float(torch.nn.functional.cosine_similarity(a.double().flatten(), b.double().flatten(), dim=0))
     p, q = torch.softmax(a, -1), torch.softmax(b, -1)
-    return dict(cos=cos, max_abs=float((a - b).abs().max()), argmax_agree=float((a.argmax(-1) == b.argmax(-1)).float().mean()),
+    each = [float(torch.nn.functional.cosine_similarity(x.double().flatten(), y.double().flatten(), dim=0)) for x, y in zip(a.split(32), b.split(32))]
+    return dict(cos=cos, cos_of_each_block=each, max_abs=float((a - b).abs().max()), argmax_agree=float((a.argmax(-1) == b.argmax(-1)).float().mean()),
                 top1_prob_max_abs=float((p.amax(-1) - q.amax(-1)).abs().max()))
 
 
