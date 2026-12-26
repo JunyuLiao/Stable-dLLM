@@ -232,31 +232,37 @@ def crossover(points):
 
 
 def dg_rows():
+    """One row per prompt length and set of layers (``native``: every layer's second half in two launches, ``vllm``: vLLM's modules)."""
     full, piece, parts = load("bench", "dg_full", "dg"), load("bench", "dg_piecewise", "dg"), load("bench", "dg_parts", "dg_parts")
-    rows, gains = [], dict(step=[], live=[], live_before=[])
+    rows, stars = [], {}
     if not full:
         return rows, {}
-    pick = lambda f, n, path, arm: [x for x in (f or {}).get("results", {}).get("live", []) if x["length"] == n and x["path"] == path and x["arm"] == arm]
+    pick = lambda f, n, path, layers, arm: [x for x in (f or {}).get("results", {}).get("live", []) if (x["length"], x["path"], x["layers"], x["arm"]) == (n, path, layers, arm)]
     med = lambda v: float(np.median([x["S_over_N_ms"] for x in v])) if v else None
-    for key, rec in full["results"].get("steps", {}).items():
-        n, ms = rec["prompt_tokens"], {k: v["ms"] for k, v in rec["stats"].items()}
-        stable, used = cycle_ms(ms), rec.get("counters", {}).get("dense", {})            # hardware counters of the dense step
-        attn = (parts or {}).get("results", {}).get(key, {}).get("stats", {}).get("before_dense", {}).get("ms")
-        d, k, s = (med(pick(full, n, "new", a)) for a in ("dense", "allkept_fa4", "a2:carry:r4"))
-        pd, ps = med(pick(piece, n, "new", "dense")), med(pick(piece, n, "frozen", "a2:carry:r4"))
-        rows.append(dict(prompt_tokens=n, full_dense_ms=r(ms["dense"], 3), full_allkept_ms=r(ms["allkept"], 3), allkept_over_dense_pct=r(100 * (ms["allkept"] / ms["dense"] - 1), 2),
-                         full_held_ms=r(ms["held"], 3), full_refresh_ms=r(ms["refresh"], 3), full_stable_mean_ms=r(stable, 3), step_speedup_vs_full_dense=r(ms["dense"] / stable, 3),
-                         live_dense_S_over_N_ms=r(d), live_allkept_S_over_N_ms=r(k), live_stable_S_over_N_ms=r(s), live_speedup_vs_full_dense=r(d / s, 3) if d and s else "",
-                         piecewise_dense_S_over_N_ms=r(pd), piecewise_frozen_stable_S_over_N_ms=r(ps), stable_full_vs_piecewise_speedup=r(ps / s, 3) if ps and s else "",
-                         before_speedup_vs_full_dense=r(d / ps, 3) if d and ps else "", global_attention_share_pct=r(100 * attn / ms["dense"], 1) if attn else "",
-                         dense_memory_in_use_pct=used.get("memory_pct", ""), dense_gb_per_step=used.get("gb_per_replay", ""),
-                         timed_captures=max([x["captures_inside"] for x in full["results"].get("live", []) if x["length"] == n] or [0])))
-        gains["step"].append((n, ms["dense"] - stable))
-        if d and s:
-            gains["live"].append((n, d - s))
-        if d and ps:
-            gains["live_before"].append((n, d - ps))
-    return rows, {k: crossover(v) for k, v in gains.items() if v}
+    steps = full["results"].get("steps", {})
+    for layers in ("native", "vllm"):
+        gains = dict(step=[], live=[], live_before=[])
+        for key, rec in steps.items():
+            n, ms = rec["prompt_tokens"], {k.split(":")[1]: v["ms"] for k, v in rec["stats"].items() if k.startswith(layers + ":")}
+            stable, used = cycle_ms(ms), rec.get("counters", {}).get(f"{layers}:dense", {})  # hardware counters of the dense step
+            attn = (parts or {}).get("results", {}).get(key, {}).get("stats", {}).get("before_dense", {}).get("ms")
+            d, k, s = (med(pick(full, n, "new", layers, a)) for a in ("dense", "allkept_fa4", "a2:carry:r4"))
+            pd, ps = med(pick(piece, n, "new", "vllm", "dense")), med(pick(piece, n, "frozen", "vllm", "a2:carry:r4"))
+            rows.append(dict(prompt_tokens=n, layers=layers, full_dense_ms=r(ms["dense"], 3), full_allkept_ms=r(ms["allkept"], 3),
+                             allkept_over_dense_pct=r(100 * (ms["allkept"] / ms["dense"] - 1), 2), full_held_ms=r(ms["held"], 3), full_refresh_ms=r(ms["refresh"], 3),
+                             full_stable_mean_ms=r(stable, 3), step_speedup_vs_full_dense=r(ms["dense"] / stable, 3), live_dense_S_over_N_ms=r(d), live_allkept_S_over_N_ms=r(k),
+                             live_stable_S_over_N_ms=r(s), live_speedup_vs_full_dense=r(d / s, 3) if d and s else "", piecewise_dense_S_over_N_ms=r(pd),
+                             piecewise_frozen_stable_S_over_N_ms=r(ps), stable_full_vs_piecewise_speedup=r(ps / s, 3) if ps and s else "",
+                             before_speedup_vs_full_dense=r(d / ps, 3) if d and ps else "", global_attention_share_pct=r(100 * attn / ms["dense"], 1) if attn else "",
+                             dense_memory_in_use_pct=used.get("memory_pct", ""), dense_gb_per_step=used.get("gb_per_replay", ""),
+                             timed_captures=max([x["captures_inside"] for x in full["results"].get("live", []) if x["length"] == n] or [0])))
+            gains["step"].append((n, ms["dense"] - stable))
+            if d and s:
+                gains["live"].append((n, d - s))
+            if d and ps:
+                gains["live_before"].append((n, d - ps))
+        stars[layers] = {k: crossover(v) for k, v in gains.items() if v}
+    return rows, stars
 
 
 # ------------------------------------------------------------------------------------------------ other methods' kernels
@@ -297,9 +303,10 @@ def parity():
     for mode in ("full", "piecewise"):
         f = load("bench", f"dg_{mode}", "dg")
         for x in (f or {}).get("results", {}).get("parity", []):
-            digests.setdefault((x["item"], x["length"], x["arm"] if x["arm"] != "allkept_fa4" else "dense"), {})[f"{mode}:{x['path']}:{x['arm']}"] = (x["output_sha256"], x["N"])
+            digests.setdefault((x["item"], x["length"], x["layers"], x["arm"] if x["arm"] != "allkept_fa4" else "dense"), {})[f"{mode}:{x['path']}:{x['arm']}"] = (x["output_sha256"], x["N"])
     if digests:
-        out["dg_outputs"] = [dict(item=i, prompt_tokens=n, group=a, paths=len(v), identical=len(set(v.values())) == 1, steps=sorted({x[1] for x in v.values()})) for (i, n, a), v in digests.items()]
+        out["dg_outputs"] = [dict(item=i, prompt_tokens=n, layers=w, group=a, paths=len(v), identical=len({x[0] for x in v.values()}) == 1, steps=sorted({x[1] for x in v.values()}))
+                             for (i, n, w, a), v in digests.items()]
         ok.append(all(x["identical"] for x in out["dg_outputs"]))
     out["compiled_runner_vs_audited"] = {}
     for m in ("sdar", "llada"):
@@ -369,21 +376,29 @@ def projection():
                         "LongBench prompts are written once and shared by all ten arms (SDAR, LLaDA)", "the three Stable-dLLM skip levels are priced at the measured level"], **c.git_identity())
 
 
+def dg_probe_ms():
+    """Milliseconds per call of the Stage 0 dense runs on short prompts."""
+    rows = [x for p in ("math", "lcb", "aime") for x in probe("dg", p)]
+    return 1e3 * sum(x["S_seconds"] for x in rows) / sum(x["N"] for x in rows)
+
+
 def dg_projection(old):
-    """DiffusionGemma: dense and Stable-dLLM in FULL graphs, the published methods on the unchanged PIECEWISE runner."""
+    """DiffusionGemma: dense and Stable-dLLM in FULL graphs with the native layers and the step loop, the published methods on the unchanged
+    PIECEWISE runner. The hours scale with the measured time per call at the shortest prompt length."""
     full = load("bench", "dg_full", "dg")
     if not full:
         return None
-    live = [x for x in full["results"].get("live", []) if x["path"] == "new"]
+    live = [x for x in full["results"].get("live", []) if x["path"] == "new" and x["layers"] == "native"]
     med = lambda n, a: float(np.median([x["S_over_N_ms"] for x in live if x["length"] == n and x["arm"] == a]))
     short = min(x["length"] for x in live)
-    ratio, grid = med(short, "a2:carry:r4") / med(short, "dense"), {}
+    ratio, faster, grid = med(short, "a2:carry:r4") / med(short, "dense"), med(short, "dense") / dg_probe_ms(), {}
     for panel in ("longbench_v1_3750", *(x[0] for x in OFFICIAL.values())):
         o = old[panel]["dg"]
         pre = o.get("prefill_once_h", 0.)
-        stable = (o["dense_h"] - pre) * ratio + pre
-        grid[panel] = dict(dense_h=o["dense_h"], stable_each_h=stable, sota_h=o["sota_h"], sota_6_h=o["sota_6_h"], total_h=o["dense_h"] + 3 * stable + o["sota_6_h"], old_total_h=o["total_h"])
-    return dict(stable_over_dense_step=ratio, measured_at_prompt_tokens=short, panels=grid, total_h=sum(x["total_h"] for x in grid.values()),
+        dense = (o["dense_h"] - pre) * faster + pre
+        stable = (dense - pre) * ratio + pre
+        grid[panel] = dict(dense_h=dense, stable_each_h=stable, sota_h=o["sota_h"], sota_6_h=o["sota_6_h"], total_h=dense + 3 * stable + o["sota_6_h"], old_total_h=o["total_h"])
+    return dict(stable_over_dense_step=ratio, dense_step_over_stage0=faster, measured_at_prompt_tokens=short, panels=grid, total_h=sum(x["total_h"] for x in grid.values()),
                 note="one request at a time (vLLM build of Gate 2S-2); published methods keep their Stage 0 times")
 
 
@@ -413,7 +428,7 @@ def cmd_tables():
     comp, (e2e, steps), (dg, star), (kernels, select) = component_rows(), e2e_rows(), dg_rows(), official_rows()
     write_csv("component_before_after_1755mhz.csv", comp)
     write_csv("e2e_before_after_1755mhz.csv", steps + e2e)
-    write_csv("dg_full_graph_crossover_1755mhz.csv", [dict(x, crossover_from_steps=star.get("step", ""), crossover_live=star.get("live", ""), crossover_before=star.get("live_before", "")) for x in dg])
+    write_csv("dg_full_graph_crossover_1755mhz.csv", [dict(x, **{f"crossover_{b}": star[x["layers"]].get(a, "") for a, b in (("step", "from_steps"), ("live", "live"), ("live_before", "before"))}) for x in dg])
     write_csv("official_kernel_comparison_1755mhz.csv", kernels)
     write_csv("sota_selection_overhead_1755mhz.csv", select)
     c.write_public(c.FINAL / "parity_verification.json", rounded(parity()), exist_ok=True)

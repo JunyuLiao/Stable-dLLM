@@ -5,6 +5,9 @@
     steps    device time of the native, all-kept, held and refresh graphs on the inputs that a request of each length left in
              place (FULL build only), so a per-step crossover does not depend on how many steps a request takes
     live     whole requests: decode time per denoising call, S / N, for each arm and prompt length
+    A FULL build runs the first three twice: with vLLM's own layers (``vllm``) and with the native feed-forward half of every layer
+    (``native``, the same for dense and sparse arms); outputs are only compared within one of the two.
+
     parts    the kernels of the five GLOBAL layers on the synthetic paged cache of ``gate2i_e2e.GeomDG``, before and after this
              gate (no engine is built)
 
@@ -70,23 +73,24 @@ def frozen_request(worker, r, d2i, tokens, arm, seed, max_tokens):
     return dict(rec, S_over_N_ms=1e3 * rec["S_seconds"] / rec["N"])
 
 
-def cmd_parity(args, worker, sparse, r, d2i, gate):
+def cmd_parity(args, worker, sparse, r, d2i, gate, layers):
     from experiments import gate5_stage1a_dg as dg
     out = []
     for i, tokens in enumerate(exposed(args.items)):
         for n in args.lengths if i == 0 else (45056,):
-            prompt = fit(tokens, n)
-            for arm in (None, ALLKEPT, STABLE, FIX):
-                c.checkpoint()
-                rec, _ = dg.request(worker, sparse, prompt, arm=arm, seed=42 + i, max_tokens=args.max_tokens, audit=arm is not None)
-                out.append(dict(item=i, length=len(prompt), path="new", **slim(rec)))
+            prompt, first = fit(tokens, n), len(out)
+            for name, sparse.backbone in layers.items():
+                for arm in (None, ALLKEPT, STABLE, FIX):
+                    c.checkpoint()
+                    rec, _ = dg.request(worker, sparse, prompt, arm=arm, seed=42 + i, max_tokens=args.max_tokens, audit=arm is not None)
+                    out.append(dict(item=i, length=len(prompt), path="new", layers=name, **slim(rec)))
             if args.mode == "PIECEWISE":
                 for arm in ("dense_piecewise", ALLKEPT, STABLE, FIX):
                     c.checkpoint()
                     rec = frozen_request(worker, r, d2i, prompt, arm, 42 + i, args.max_tokens)
-                    out.append(dict(item=i, length=len(prompt), path="frozen", **slim(dict(rec, arm="dense" if arm.startswith("dense") else arm))))
-            for x in out[-8 if args.mode == "PIECEWISE" else -4:]:
-                print(x["length"], x["path"], x["arm"], x["output_sha256"][:12], x["N"], x["C"], round(x["S_over_N_ms"], 2), x.get("global_skip"), flush=True)
+                    out.append(dict(item=i, length=len(prompt), path="frozen", layers="vllm", **slim(dict(rec, arm="dense" if arm.startswith("dense") else arm))))
+            for x in out[first:]:
+                print(x["length"], x["path"], x["layers"], x["arm"], x["output_sha256"][:12], x["N"], x["C"], round(x["S_over_N_ms"], 2), x.get("global_skip"), flush=True)
     return out
 
 
@@ -95,38 +99,41 @@ def slim(rec):
     return {k: rec[k] for k in keep if k in rec}
 
 
-def cmd_live(args, worker, sparse, r, d2i, gate):
+def cmd_live(args, worker, sparse, r, d2i, gate, layers):
     from experiments import gate5_stage1a_dg as dg
     tokens, out = exposed(1)[0], []
     for n in args.lengths:
         prompt = fit(tokens, n)
-        arms = [("new", None), ("new", ALLKEPT), ("new", STABLE)] + ([("frozen", STABLE)] if args.mode == "PIECEWISE" else [])
+        arms = [("new", name, arm) for name in layers for arm in (None, ALLKEPT, STABLE)] + ([("frozen", "vllm", STABLE)] if args.mode == "PIECEWISE" else [])
         for rep in range(args.repeats + 1):
-            for path, arm in arms if rep % 2 else arms[::-1]:
+            for path, name, arm in arms if rep % 2 else arms[::-1]:
                 c.checkpoint()
+                sparse.backbone = layers[name]
                 if path == "new":
                     rec, _ = dg.request(worker, sparse, prompt, arm=arm, seed=42, max_tokens=args.max_tokens)
                 else:
                     rec = dict(frozen_request(worker, r, d2i, prompt, arm, 42, args.max_tokens), arm=arm)
                 if rep:
-                    out.append(dict(length=len(prompt), path=path, repeat=rep, **slim(rec)))
+                    out.append(dict(length=len(prompt), path=path, layers=name, repeat=rep, **slim(rec)))
         by = {}
         for x in out:
             if x["length"] == len(prompt):
-                by.setdefault((x["path"], x["arm"]), []).append(x)
-        print(n, {f"{k[0]}:{k[1]}": (round(min(x["S_over_N_ms"] for x in v), 2), v[0]["N"], v[0]["C"], max(x["captures_inside"] for x in v)) for k, v in by.items()}, flush=True)
+                by.setdefault((x["path"], x["layers"], x["arm"]), []).append(x)
+        print(n, {":".join(map(str, k)): (round(min(x["S_over_N_ms"] for x in v), 2), v[0]["N"], v[0]["C"], max(x["captures_inside"] for x in v)) for k, v in by.items()}, flush=True)
     return out
 
 
-def cmd_steps(args, worker, sparse, r, d2i, gate):
+def cmd_steps(args, worker, sparse, r, d2i, gate, layers):
     """Replays of the captured graphs. The request before each length loads the KV cache and the engine's input buffers, which
     then hold the last canvas of that request."""
     from experiments import gate5_stage1a_dg as dg
     from experiments.gate2j_timing import PowerTimer
     tokens, out = exposed(1)[0], {}
     mgr = sparse.manager
-    (desc,) = {d for d, _ in mgr.sparse_graphs}
-    graphs = dict(native=(mgr.graphs[desc], None), held=(mgr.sparse_graphs[desc, "held"], None), refresh=(mgr.sparse_graphs[desc, "refresh"], None))
+    (desc,) = sparse.descs
+    own = {name: x.graphs if x else {**sparse.graphs, (desc, "dense"): mgr.graphs[desc]} for name, x in layers.items()}
+    graphs = {(name, kind): (own[name][desc, kind], None) for name in layers for kind in ("dense", "held", "refresh")}
+    sparse.backbone = None
     with PowerTimer(f"dg_steps_{args.tag}") as pt:
         for n in args.lengths:
             c.checkpoint()
@@ -139,33 +146,36 @@ def cmd_steps(args, worker, sparse, r, d2i, gate):
             held = dg.step_row(length, start, base=m0, filled=64 * m0)
             kept = dg.step_row(length, start, base=0)
 
-            def load(row, again=False):
+            def load(name, row, again=False):
                 def fn():
                     if again:                                            # the lists of a refresh at this length
                         sparse.write_row(refresh)
-                        graphs["refresh"][0].replay()
+                        graphs[name, "refresh"][0].replay()
                     elif row is kept:
                         for x in sparse.count:
                             x.zero_()
                     sparse.write_row(row)
                 return fn
-            jobs = dict(dense=("native", None), allkept=("held", load(kept)), held=("held", load(held, True)), refresh=("refresh", load(refresh)))
+            jobs = {}
+            for x in layers:
+                jobs.update({f"{x}:dense": ((x, "dense"), None), f"{x}:allkept": ((x, "held"), load(x, kept)), f"{x}:held": ((x, "held"), load(x, held, True)),
+                             f"{x}:refresh": ((x, "refresh"), load(x, refresh))})
             sparse.causal.zero_()                                            # the request ended with a commit pass; time denoising steps
             pt.scope = f"dg|{n}"
             pt.time_jobs(graphs, jobs, args.rounds, 1, gate, seed=n)
-            out[str(n)] = dict(prompt_tokens=start, stats=pt.stats(), counters=b.counters(graphs, jobs), same_state=same_state(mgr, graphs, jobs))
+            out[str(n)] = dict(prompt_tokens=start, stats=pt.stats(), counters=b.counters(graphs, jobs), same_state={x: same_state(mgr, graphs, jobs, x) for x in layers})
             print(n, {k: (round(v["ms"], 3), v["min_mhz"]) for k, v in out[str(n)]["stats"].items()}, out[str(n)]["counters"], out[str(n)]["same_state"], flush=True)
     return out
 
 
-def same_state(mgr, graphs, jobs):
+def same_state(mgr, graphs, jobs, layers):
     """Hidden states of the canvas after each graph on the same inputs and cache. The all-kept graph must reproduce the native
     one, and a held step the refresh step whose tile lists it reads."""
     import torch
     from experiments import gate5_stage1a_dg as dg
 
     def hidden(name):
-        graph, load = jobs[name]
+        graph, load = jobs[f"{layers}:{name}"]
         if load:
             load()
         graphs[graph][0].replay()
@@ -281,9 +291,15 @@ def main(argv=None):
         from experiments import gate5_stage1a_dg as dg
         for arm in (None, STABLE):                                       # discarded warm-up
             dg.request(worker, sparse, fit(exposed(1)[0], 16384), arm=arm, seed=1, max_tokens=512)
+        layers = {"vllm": None}
+        if args.mode == "FULL":
+            layers["native"] = sparse.capture_backbone()
+            for sparse.backbone in layers.values():
+                for arm in (None, STABLE):
+                    dg.request(worker, sparse, fit(exposed(1)[0], 16384), arm=arm, seed=1, max_tokens=512)
         with locked_clocks(c.LOCK_MHZ) as clk:
             for cmd in args.cmds:
-                results[cmd] = dict(parity=cmd_parity, steps=cmd_steps, live=cmd_live)[cmd](args, worker, sparse, r, d2i, gate)
+                results[cmd] = dict(parity=cmd_parity, steps=cmd_steps, live=cmd_live)[cmd](args, worker, sparse, r, d2i, gate, layers)
                 c.write_timed(c.STUDY / "bench" / f"dg_{args.mode.lower()}_{args.tag}.json", clk, model="dg", mode=args.mode, flags=binding,
                               results=results, ranks=args.ranks, max_tokens=args.max_tokens)
     c.finish_timed()

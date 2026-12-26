@@ -278,3 +278,37 @@ A component timed alone does not show this gain (its code stays warm), and some 
 * **No effect: `goto`, branch hints and opaque loop flags to move rare code behind the main path.** The compiler orders code as it likes; only less code helps.
 * Lease 009 was lost to a comparison with an older build: its kernels read the new work tables, whose partial-result field has another meaning, and wrote out of range. Libraries now carry
   a format number that the loader checks.
+
+**Second version of this round** (16-bit partial results, new ranking, one loop for both scans), ms per pass, 32K, against the table above:
+
+| | dense | held | refresh | fused |
+|---|---|---|---|---|
+| SDAR batch 1 / 4 / 8 | 7.28 / 12.61 / 20.31 | 6.16 / 7.67 / 10.24 | 8.31 / 11.45 / 16.35 | 7.82 / 15.59 / 27.50 |
+| LLaDA batch 1 / 4 / 8 | 3.45 / 6.64 / 10.13 | 3.13 / 5.29 / 7.42 | 3.99 / 6.69 / 9.40 | 4.27 / 8.47 / 12.80 |
+
+* **Kept: 16-bit partial results,** 0.4 to 1.6% on every pass.
+* **Fixed: a branch inside the exponential sums** cost 5 to 9% of the scan. Both rows are now computed side by side, with one branch at the end.
+* The new ranking wins at batch 1 and loses 3 to 6 µs per refresh layer at batch 4 and 8. Sorting the first lists takes 4 to 5 µs where 2 were expected.
+
+## Round 7 — DiffusionGemma: the second half of every layer
+
+**A denoising step is 1.8 to 2.0 ms faster (dense and sparse alike) when everything behind the attention's output product runs in two launches instead of about 24.** With vLLM's layers in FULL
+graphs the sparse path was already bit-exact and free of the PIECEWISE tax; the rest of the step was now the larger part.
+
+| GPU span of a held step, 45K prompt | ms |
+|---|---|
+| vLLM's layers | 14.68 |
+| native second half, first version | 12.92 |
+| + faster router launch | 12.73 |
+
+* `g5_dg_route`: residual sum, the norms before the dense MLP, the router and the experts, the router's product and the choice of the eight experts. `g5_dg_experts`: dense MLP and experts
+  side by side, the norms behind them, the layer's scale and the norm in front of the next attention. The kernels of LLaDA's expert layer were generalised for this (`experts.cuh`).
+* **Accuracy.** The router chooses the same experts as a reference in 32-bit floats, and the layer's output is closer to that reference than vLLM's (relative error 0.0021 against 0.0030). Last bits
+  differ from vLLM's layers, so all arms use the same set of layers, and results of the two sets are never mixed. Over 30 layers this model amplifies any rounding: both sets are equally far from a
+  run with a 32-bit second half (relative distance 0.20 to 0.27 against 0.19 to 0.25).
+* **Kept: a copy between the shared memories of neighbouring blocks** in place of single remote stores. The router launch alone: 17.4 -> 12.4 µs. Sending 128 experts x 32 rows took 4.5 µs with
+  stores whose lanes went to different places, and choosing eight of 128 took 3 µs because of the comparisons for equal values, which are now a rare second pass.
+* **Reverted: the `evict_first` hint on expert weights.** Slower (held step 12.92 -> 13.39 ms): a large expert is shared by several blocks, which then read it from HBM again.
+* **No effect: smaller code of the router launch** (51 -> 22 KB) by itself.
+* **Reverted: running the denoising steps of a canvas in a loop without vLLM's scheduler.** Same outputs, same number of steps, no graph captures, but only 0 to 2% faster: the scheduler already works
+  ahead of the GPU. An early version seemed 5% faster per step because it also ran the canvas that vLLM starts and discards after the end of a request.

@@ -638,6 +638,63 @@ def check_moe(nb=2, seed=0):
                 and rep["next_norm"]["cos"] >= COS and not any(rep["counters"]), **rep)
 
 
+def check_dg_ffn(rows=256, seed=0, scalar=.7):
+    """Feed-forward half of a DiffusionGemma layer in two launches: the experts of the model code, and sums as close to FP32 as with vLLM's kernels."""
+    import torch
+    import torch.nn.functional as F
+    from experiments.gate5_stage1a_kernels import call
+    from vllm.model_executor.layers.fused_moe.activation import MoEActivation
+    from vllm.model_executor.layers.fused_moe.fused_moe import fused_experts
+    H, E, N, W = 2816, 128, 704, 2112
+    bf, i32 = torch.bfloat16, torch.int32
+    up, down = randn(E, 2 * N, H, seed=31, scale=.02), randn(E, H, N, seed=32, scale=.05)
+    wup, wdown = randn(2 * W, H, seed=33, scale=.02), randn(H, W, seed=34, scale=.05)
+    gate, scale, per = randn(E, H, seed=35, scale=.6), randn(H, seed=36, scale=.2).abs() + 1, randn(E, seed=37, scale=.1, dtype=torch.float32) + 1
+    kind = randn(8, H, seed=38 + seed).repeat_interleave(rows // 8, 0)                       # rows of a kind share some of their experts
+    o, x0 = (randn(rows, H, seed=39 + seed) + kind).to(bf), (randn(rows, H, seed=40 + seed) + kind).to(bf)
+    n = [randn(H, seed=41 + i, scale=.3).abs() + .5 for i in range(7)]                       # after attention, y1, y2, MLP, experts, their sum, next layer
+    n = [y.to(bf) for y in n]
+    scalar = float(torch.tensor(scalar, dtype=bf))
+    root = float(torch.tensor(H ** -.5, dtype=bf))
+
+    def rms(x, w=1.):                                                                        # vLLM's norm: one rounding
+        return (x.float() * torch.rsqrt(x.float().pow(2).mean(-1, keepdim=True) + 1e-6) * (w.float() if torch.is_tensor(w) else w)).to(bf)
+    gelu = lambda x: F.gelu(x, approximate="tanh")
+    new = lambda *s, dtype=bf: torch.zeros(s, dtype=dtype, device="cuda")
+    cap, items = 64, E + 9 * rows // 64
+    x, y1, y2, h, tid, tw = x0.clone(), new(rows, H), new(rows, H), new(rows, H), new(rows, 8, dtype=i32), new(rows, 8, dtype=torch.float32)
+    use, state, done = new(E, 16 * ((rows // 32 + 1) // 2), dtype=torch.uint8), new(5, dtype=i32), new(items, dtype=i32)
+    call("g5_dg_route", o, x, y1, y2, n[0], n[1], n[2], scale, gate, per, tid, tw, use, root, rows)
+    # the model code, operation by operation
+    h1 = rms(o, n[0]) + x0
+    ref1, ref2 = rms(h1, n[1]), rms(h1, n[2])
+    logits = (rms(h1) * root * scale).float() @ gate.float().T
+    ids = torch.sort(logits, dim=-1, descending=True, stable=True).indices[:, :8]
+    w = torch.exp2((logits.gather(1, ids) - logits.amax(-1, keepdim=True)) * 1.4426950408889634)
+    w = w / w.sum(-1, keepdim=True) * per[ids]
+    first = dict(residual=compare(x, h1), mlp_input=compare(y1, ref1), expert_input=compare(y2, ref2), expert_id_mismatches=int((ids.int() != tid).sum()),
+                 weight_max_err=float((w - tw).abs().max()), active_experts=len(set(ids.flatten().tolist())))
+    call("g5_dg_experts", y1, y2, x, h, up, down, wup, wdown, n[3], n[4], n[5], n[6], scalar, use, state, done, new(items * cap, N), new(rows, W),
+         new(rows, 9, H), tid, tw, rows, cap, items, 132)
+    e = torch.zeros(rows, H, device="cuda")
+    for i in torch.unique(ids).tolist():                                                     # FP32 reference
+        r, k = (ids == i).nonzero(as_tuple=True)
+        g, u = (ref2[r].float() @ up[i].float().T).chunk(2, -1)
+        e.index_put_((r,), ((gelu(g) * u) @ down[i].float().T) * w[r, k][:, None], accumulate=True)
+    g, u = (ref1.float() @ wup.float().T).chunk(2, -1)
+    m = (gelu(g) * u) @ wdown.float().T
+    exact = lambda x, w: x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + 1e-6) * w.float()
+    ref = (exact(exact(m, n[3]) + exact(e, n[4]), n[5]) + h1.float()) * scalar
+    g, u = (ref1.float() @ wup.float().T).to(bf).chunk(2, -1)                                # vLLM's kernels
+    m = ((gelu(g.float()).to(bf) * u).float() @ wdown.float().T).to(bf)
+    e = fused_experts(ref2, up, down, w.float(), ids.to(i32), activation=MoEActivation("gelu_tanh"))
+    tri = (rms(rms(m, n[3]) + rms(e, n[4]), n[5]) + h1) * torch.tensor(scalar, dtype=bf, device="cuda")
+    a, b = compare(x, ref), compare(tri, ref)
+    rep = dict(**first, native=a, vllm=b, next_norm=compare(h, rms(x, n[6])), counters=[int(done.abs().sum()), int(state.abs().sum())])
+    return dict(ok=rep["expert_id_mismatches"] == 0 and a["cos"] >= COS and a["rel"] <= 1.1 * b["rel"] + 1e-5 and not any(rep["counters"])
+                and all(rep[k]["cos"] >= COS for k in ("residual", "mlp_input", "expert_input", "next_norm")), **rep)
+
+
 # ------------------------------------------------------------------------------------------------ other methods
 def hot_keys(x, seed, tiles=8):
     """Make a few tiles of ``x`` matter much more than the rest, as real maps do."""
@@ -961,7 +1018,8 @@ SUITE += [(f"{n.split(':')[1]}_{m}", check_sota, dict(name=n, model=m, batch=b, 
           for m, b, length in (("sdar", 2, 4096), ("llada", 4, 16384))]
 SUITE += [(f"{n.split(':')[1]}_{m}", check_steps, dict(name=n, model=m)) for n in ("sota:flashblock@tau2", "sota:risa@paper_def") for m in ("sdar", "llada")]
 DG_SUITE = [("dg_8k", check_dg, dict()), ("dg_45k", check_dg, dict(length=45093, seed=1)), ("dg_45k_s50", check_dg, dict(length=45093, skip=.5, seed=2)),
-            ("dg_128k", check_dg, dict(length=130816, seed=3)), ("dg_short", check_dg, dict(length=700, skip=.5, seed=4))]
+            ("dg_128k", check_dg, dict(length=130816, seed=3)), ("dg_short", check_dg, dict(length=700, skip=.5, seed=4)),
+            ("dg_ffn", check_dg_ffn, dict()), ("dg_ffn_32", check_dg_ffn, dict(rows=32, seed=5))]
 
 
 def install_frozen_settings():

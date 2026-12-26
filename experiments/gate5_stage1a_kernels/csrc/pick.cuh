@@ -8,20 +8,25 @@ namespace g5 {
 // log2 of the summed exponentials of 64 scores for the two rows a thread holds; same operation order as the frozen kernel
 // (``exact``: also of the frozen kernel for the exact scan of the always-kept tiles, every row of which has at least one visible key).
 G5D void tile_lse(float const (&S)[32], float const (&rsc)[2], float (&v)[2], bool exact) {
+    float mx[2], y[2];                                                             // both rows side by side: their exponentials overlap
 #pragma unroll
     for (int v1 = 0; v1 < 2; ++v1) {
         auto top2 = [&](int i) { return fmaxf(S[4 * i + 2 * v1], S[4 * i + 2 * v1 + 1]); };
         auto top4 = [&](int i) { return fmaxf(top2(i), top2(i + 1)); };
-        const float mx = shfl_max<2>(fmaxf(fmaxf(top4(0), top4(2)), fmaxf(top4(4), top4(6))));
-        const float shift = mx * rsc[v1];
-        float y = ex2(fmaf(rsc[v1], S[2 * v1], -shift));
+        mx[v1] = shfl_max<2>(fmaxf(fmaxf(top4(0), top4(2)), fmaxf(top4(4), top4(6))));
+        const float shift = mx[v1] * rsc[v1];
+        y[v1] = ex2(fmaf(rsc[v1], S[2 * v1], -shift));
 #pragma unroll
-        for (int j = 1; j < 16; ++j) y += ex2(fmaf(rsc[v1], S[4 * (j >> 1) + 2 * v1 + (j & 1)], -shift));
-        y += __shfl_xor_sync(0xffffffff, y, 2);
-        y += __shfl_xor_sync(0xffffffff, y, 1);
-        if (exact) y = shift + log2_ref(y);
-        else y = fmaf(rsc[v1], mx, lg2(y));
-        v[v1] = y * LN2;
+        for (int j = 1; j < 16; ++j) y[v1] += ex2(fmaf(rsc[v1], S[4 * (j >> 1) + 2 * v1 + (j & 1)], -shift));
+        y[v1] += __shfl_xor_sync(0xffffffff, y[v1], 2);
+        y[v1] += __shfl_xor_sync(0xffffffff, y[v1], 1);
+    }
+    if (exact) {
+#pragma unroll
+        for (int v1 = 0; v1 < 2; ++v1) v[v1] = (mx[v1] * rsc[v1] + log2_ref(y[v1])) * LN2;
+    } else {
+#pragma unroll
+        for (int v1 = 0; v1 < 2; ++v1) v[v1] = fmaf(rsc[v1], mx[v1], lg2(y[v1])) * LN2;
     }
 }
 

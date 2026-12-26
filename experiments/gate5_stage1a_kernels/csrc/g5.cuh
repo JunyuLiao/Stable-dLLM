@@ -49,10 +49,9 @@ G5D void mbar_wait(u64* b, u32 parity) {
 }
 // Clusters: groups of blocks that run at the same time and can reach each other's shared memory.
 G5D void init_fence() { asm volatile("fence.mbarrier_init.release.cluster;" ::: "memory"); }
-G5D void cluster_sync() {                                                          // all threads of all blocks of the cluster
-    asm volatile("barrier.cluster.arrive.release.aligned;" ::: "memory");
-    asm volatile("barrier.cluster.wait.acquire.aligned;" ::: "memory");
-}
+G5D void cluster_arrive() { asm volatile("barrier.cluster.arrive.release.aligned;" ::: "memory"); }             // all threads of all blocks of the cluster
+G5D void cluster_wait() { asm volatile("barrier.cluster.wait.acquire.aligned;" ::: "memory"); }
+G5D void cluster_sync() { cluster_arrive(); cluster_wait(); }
 G5D void mbar_arrive_at(u64* b, int rank) {                                        // the same barrier in block ``rank`` of the cluster
     asm volatile("{\n.reg .b32 far;\nmapa.shared::cluster.u32 far, %0, %1;\nmbarrier.arrive.shared::cluster.b64 _, [far];\n}"
                  ::"r"(sp(b)), "r"(rank) : "memory");
@@ -130,6 +129,15 @@ G5D void bulk(void* dst, void const* src, u32 bytes, u64* mb) {
                  ::"r"(sp(dst)), "l"(reinterpret_cast<u64>(src)), "r"(bytes), "r"(sp(mb)) : "memory");
 }
 
+// ``bytes`` from this block's shared memory to the address ``dst`` in *another* block of the cluster, whose own barrier ``mb`` counts them. Much
+// faster than remote stores whose lanes go to different places. After ordinary stores the source needs ``proxy_fence``, and the sender may not
+// leave before the other block has received the data.
+G5D void send(void* dst, int rank, void const* src, u32 bytes, u64* mb) {
+    asm volatile("{\n.reg .b32 to, far;\nmapa.shared::cluster.u32 to, %0, %1;\nmapa.shared::cluster.u32 far, %2, %1;\n"
+                 "cp.async.bulk.shared::cluster.shared::cta.mbarrier::complete_tx::bytes [to], [%3], %4, [far];\n}"
+                 ::"r"(sp(dst)), "r"(rank), "r"(sp(mb)), "r"(sp(src)), "r"(bytes) : "memory");
+}
+
 // ------------------------------------------------------------------------------------------------ WGMMA
 // Descriptor of a swizzled-128B operand. K-major operands ignore ``lbo``. ``sbo`` is the distance of 8-line groups. (In a cluster the
 // address of a block's own shared memory has its rank in the upper bits, which must not end up in the other fields.)
@@ -195,6 +203,10 @@ G5D float sq8(uint4 v) {                                                        
 G5D u32 norm2(u32 x, u32 w, float f) { const u32 y = pack2(lo(x) * f, hi(x) * f); return pack2(lo(y) * lo(w), hi(y) * hi(w)); }      // BF16 after both
 G5D uint4 norm8(uint4 x, uint4 w, float f) {
     return make_uint4(norm2(x.x, w.x, f), norm2(x.y, w.y, f), norm2(x.z, w.z, f), norm2(x.w, w.w, f));
+}
+G5D uint4 add_rows(uint4 o, uint4 x) {                                             // BF16 sum of 8 channels
+    return make_uint4(pack2(lo(o.x) + lo(x.x), hi(o.x) + hi(x.x)), pack2(lo(o.y) + lo(x.y), hi(o.y) + hi(x.y)),
+                      pack2(lo(o.z) + lo(x.z), hi(o.z) + hi(x.z)), pack2(lo(o.w) + lo(x.w), hi(o.w) + hi(x.w)));
 }
 G5D u32 shx(u32 x, int m) { return __shfl_xor_sync(0xffffffff, x, m); }
 // Loads of data that another block of the same launch has written: not served from a stale L1 line

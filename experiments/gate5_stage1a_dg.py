@@ -96,6 +96,8 @@ class SparseGlobal:
         self.log, self.audit = [], False
         self.staging = torch.zeros((64, 1, 12), dtype=i32).pin_memory()
         self.turn = 0
+        self.runner = None                                        # vLLM's model runner
+        self.capture_fn, self.backbone = None, None               # vLLM's closure for one more capture; ``Backbone`` or ``None``: vLLM's layers
 
     # -------------------------------------------------------------------------------------------- one layer
     def attention(self, kind, l, query, cache, table, output):
@@ -198,7 +200,9 @@ class SparseGlobal:
         """Patch the attention backend and the FULL graph manager (call before the engine is built)."""
         from vllm.v1.attention.backends.flash_attn import FlashAttentionImpl
         from vllm.v1.worker.gpu import cudagraph_utils as cu
+        from vllm.v1.worker.gpu.model_runner import GPUModelRunner
         native_forward, native_capture, native_run = FlashAttentionImpl.forward, cu.CudaGraphManager.capture, cu.CudaGraphManager.run_fullgraph
+        native_sample = GPUModelRunner.sample_tokens
         me = self
 
         def forward(impl, layer, query, key, value, cache, md, output, *a, **kw):
@@ -222,10 +226,12 @@ class SparseGlobal:
             native_capture(mgr, create_forward_fn, *a, **kw)
             full = [d for d in mgr.graphs if d.num_tokens == CANVAS and d.num_ubatches == 1]
             if type(mgr) is cu.ModelCudaGraphManager and full:
-                mgr.sparse_graphs, me.manager = me.capture_extra(cu, mgr, create_forward_fn, full), mgr
+                me.manager, me.capture_fn, me.descs = mgr, create_forward_fn, full
+                me.graphs = me.capture_extra(("held", "refresh"))
 
         def run_fullgraph(mgr, desc):
-            graph = getattr(mgr, "sparse_graphs", {}).get((desc, me.planned)) if me.planned else None
+            graphs = me.backbone.graphs if me.backbone else me.graphs
+            graph = graphs.get((desc, me.planned or "dense")) if mgr is me.manager else None
             if graph is None:
                 assert me.planned is None, "no sparse graph for this batch"
                 return native_run(mgr, desc)
@@ -234,23 +240,31 @@ class SparseGlobal:
             graph.replay()
             me.after_forward()
 
+        def sample_tokens(runner, grammar_output):
+            out = native_sample(runner, grammar_output)
+            me.runner = runner
+            return out
+
         FlashAttentionImpl.forward, cu.CudaGraphManager.capture, cu.CudaGraphManager.run_fullgraph = forward, capture, run_fullgraph
+        GPUModelRunner.sample_tokens = sample_tokens
         self.eager = False
         return self
 
-    def capture_extra(self, cu, mgr, create_forward_fn, descs, kinds=("held", "refresh")):
+    def capture_extra(self, kinds):
+        """Graphs of the 256-token canvas like vLLM's own, one per kind of step."""
         import torch
         from vllm.config import CUDAGraphMode
-        graphs = {}
+        from vllm.v1.worker.gpu import cudagraph_utils as cu
+        mgr, graphs = self.manager, {}
         # a harmless dummy geometry while capturing: 4096 visible tokens, everything after tile 60 kept
         self.write_row([0, 3840, 4096, 0, 60, UNITS * 4, 8, 0, 0, 60, 0, 0])
-        with cu.graph_capture(device=mgr.device):
-            for desc in descs:
+        with torch.inference_mode(), cu.graph_capture(device=mgr.device):
+            for desc in self.descs:
                 for kind in kinds:
                     self.capturing = kind
                     try:
-                        create_forward_fn(desc, warmup=True)(CUDAGraphMode.NONE)
-                        fn = create_forward_fn(desc, warmup=False)
+                        self.capture_fn(desc, warmup=True)(CUDAGraphMode.NONE)
+                        fn = self.capture_fn(desc, warmup=False)
                         graph = torch.cuda.CUDAGraph()
                         cu.get_offloader().sync_prev_onload()
                         cu.set_graph_pool_id(mgr.pool)
@@ -261,6 +275,10 @@ class SparseGlobal:
                         self.capturing = None
                     graphs[desc, kind] = graph
         return graphs
+
+    def capture_backbone(self):
+        """``Backbone`` graphs next to vLLM's own, after a first request (``self.backbone`` selects between them)."""
+        return Backbone(self, self.runner.model)
 
     def bind(self, rt, eager):
         """Follow the runtime's phase clock (``rt.before`` runs on the host before every forward pass)."""
@@ -273,6 +291,63 @@ class SparseGlobal:
             self.plan(phase, length, start, n, rt.canvas, rt.call)
         rt.before = before
         return self
+
+
+class Backbone:
+    """The layers of the 256-token canvas with native launches, for every arm alike.
+
+    vLLM's modules still do the projections and the attention. What follows it takes two launches instead of about 24: ``g5_dg_route``
+    (residual sums, the norms before the dense MLP, the router and the experts, the choice of the experts) and ``g5_dg_experts`` (dense MLP
+    and experts side by side, the norms behind them, and the norm in front of the next attention). The weights are vLLM's own tensors.
+    """
+
+    def __init__(self, sparse, model):
+        import torch
+        from experiments import gate5_stage1a_kernels as kernels
+        self.sparse, self.call = sparse, kernels.call
+        new = lambda *s, dtype=torch.bfloat16: torch.zeros(s, dtype=dtype, device="cuda")
+        R, H, E, N, W, f32, i32 = CANVAS, 2816, 128, 704, 2112, torch.float32, torch.int32
+        self.items = E + 9 * R // 64
+        self.h, self.x, self.y1, self.y2 = (new(R, H) for _ in range(4))
+        self.tid, self.weight, self.use = new(R, 8, dtype=i32), new(R, 8, dtype=f32), new(E, 16 * ((R // 32 + 1) // 2), dtype=torch.uint8)
+        self.state, self.done, self.act, self.wact, self.out = new(5, dtype=i32), new(self.items, dtype=i32), new(self.items * 64, N), new(R, W), new(R, 9, H)
+        inner = model.model
+        self.blocks, norms = list(inner.layers), [b.input_layernorm.weight for b in inner.layers] + [inner.norm.weight]
+        self.weights = []
+        for l, b in enumerate(self.blocks):
+            (up,), (down,) = ([p for p in b.moe.parameters() if p.dim() == 3 and tuple(p.shape) == s] for s in ((E, 2 * N, H), (E, H, N)))
+            route = (b.post_attention_layernorm.weight, b.pre_feedforward_layernorm.weight, b.pre_feedforward_layernorm_2.weight, b.router.scale.to(torch.bfloat16),
+                     b.router.proj.weight, b.moe.per_expert_scale.to(f32))
+            after = (b.post_feedforward_layernorm_1.weight, b.post_feedforward_layernorm_2.weight, b.post_feedforward_layernorm.weight, norms[l + 1])
+            mlp = b.mlp.gate_up_proj.weight, b.mlp.down_proj.weight
+            assert all(w.dtype == torch.bfloat16 and w.is_contiguous() for w in (*route[:5], *after, *mlp, up, down))
+            assert mlp[0].shape == (2 * W, H) and mlp[1].shape == (H, W) and route[4].shape == (E, H)
+            self.weights.append((route, float(b.router.root_size.to(torch.bfloat16)), (up, down, *mlp, *after, float(b.layer_scalar.to(torch.bfloat16)))))
+        self.graphs = self.capture(type(model))
+
+    def capture(self, cls):
+        """The three graphs, captured by vLLM's own closure with this forward pass in place of the model's."""
+        forward = cls.forward
+        cls.forward = lambda model, input_ids, positions, intermediate_tensors=None, inputs_embeds=None, **kw: self.forward(positions, inputs_embeds)
+        try:
+            return self.sparse.capture_extra(("dense", "held", "refresh"))
+        finally:
+            cls.forward = forward
+
+    def feed_forward(self, l, o):
+        """Everything behind the output product ``o`` of layer ``l``: residual rows ``h`` in place, normalized rows for the next layer in ``x``."""
+        route, root, layer = self.weights[l]
+        self.call("g5_dg_route", o, self.h, self.y1, self.y2, *route, self.tid, self.weight, self.use, root, CANVAS)
+        self.call("g5_dg_experts", self.y1, self.y2, self.h, self.x, *layer, self.use, self.state, self.done, self.act, self.wact, self.out, self.tid,
+                  self.weight, CANVAS, 64, self.items, 132)
+
+    def forward(self, positions, embeds):
+        self.h.copy_(embeds)
+        x = self.blocks[0].input_layernorm(self.h)
+        for l, block in enumerate(self.blocks):
+            self.feed_forward(l, block.self_attn(positions=positions, hidden_states=x))
+            x = self.x
+        return x
 
 
 # ------------------------------------------------------------------------------------------------ requests

@@ -26,7 +26,7 @@ struct alignas(64) GemmArgs {
     BF* y;
     BF const* res;
     float const* sum;               // [m][k64] sums of squares of 64 channels of X, or null: X is used as it is
-    float* sq;                      // mode 1: sums of squares of 64 output channels [m][n / 64], or null
+    float* sq;                      // modes 0, 1: sums of squares of 64 output channels [m][n / 64], or null
     i64 ldy, ldr;
     int m, n, k64;                  // rows, output channels, K / 64
     int stack, units;               // row tiles, work units (row tiles x channel tiles) of the clusters
@@ -156,10 +156,6 @@ template <class H> G5D void qkv_rows(GemmArgs const& a, H const& y, int h, int t
 }
 
 // ------------------------------------------------------------------------------------------------ the product
-G5D uint4 add_rows(uint4 o, uint4 x) {                                             // BF16 sum of 8 channels
-    return make_uint4(pack2(lo(o.x) + lo(x.x), hi(o.x) + hi(x.x)), pack2(lo(o.y) + lo(x.y), hi(o.y) + hi(x.y)),
-                      pack2(lo(o.z) + lo(x.z), hi(o.z) + hi(x.z)), pack2(lo(o.w) + lo(x.w), hi(o.w) + hi(x.w)));
-}
 template <int RW_, int NWG_, int CH_, int CL_, int KC_ = 1, int MORE_ = 0> struct Cut {      // MORE: shared memory for an epilogue
     static constexpr int RW = RW_, NWG = NWG_, CH = CH_, CL = CL_, KC = KC_;
     static constexpr int SH = CL / KC, R = RW / KC;                                // blocks that share weight tiles; rows a warpgroup finishes
@@ -412,12 +408,10 @@ __global__ void __launch_bounds__((G::NWG + 1) * 128, 1) gemm_kernel(const __gri
                     const int2 at = place(g, i);
                     if (!inside(at)) continue;
                     uint4 o = reinterpret_cast<uint4 const*>(z)[128 * i + tt];
-                    if constexpr (MODE == 1) {
-                        o = add_rows(o, old[g * MINE + i]);
-                        if (a.sq) {                                                // for the norm of the next sublayer
-                            const float f = shfl_sum<3>(sq8(o));
-                            if (!(tt & 7)) a.sq[i64(at.x) * (a.n >> 6) + (at.y >> 6)] = f;
-                        }
+                    if constexpr (MODE == 1) o = add_rows(o, old[g * MINE + i]);
+                    if (MODE <= 1 && a.sq) {                                       // for the norm that follows
+                        const float f = shfl_sum<3>(sq8(o));
+                        if (!(tt & 7)) a.sq[i64(at.x) * (a.n >> 6) + (at.y >> 6)] = f;
                     }
                     *reinterpret_cast<uint4*>(a.y + i64(at.x) * a.ldy + at.y) = o;
                 }
