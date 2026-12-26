@@ -55,7 +55,6 @@ G5D uint4 norm8_once(uint4 x, uint4 w, float f) {                               
 
 __global__ void __launch_bounds__(256, 1) gemma_route_kernel(const __grid_constant__ GemmaRouteArgs a) {
     using G = GemmaRoute;
-    constexpr int J = 4;
     extern __shared__ __align__(1024) char buf[];
     u64 *full = reinterpret_cast<u64*>(buf + G::BAR), *there = full + 1, *got = full + 2;
     Picks& m = *reinterpret_cast<Picks*>(buf + G::PICKS);

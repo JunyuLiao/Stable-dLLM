@@ -27,7 +27,6 @@ STAGE0 = c.REPO / "results/gate5_stage0_feasibility_20261224"
 OFFICIAL = dict(math=("math_500", dict(level1=43, level2=90, level3=105, level4=128, level5=134)), aime=("aime24_25_60", dict(aime24=30, aime25=30)),
                 lcb=("lcb_v6_increment_175", dict(easy=43, medium=52, hard=80)))
 FAMILY = {"mage": "MAGE", "sparse_d": "Sparse-dLLM", "step_dllm": "Step-dLLM", "flashblock": "FlashBlock", "risa": "RISA", "blasst": "BLASST"}
-MODELS = ("sdar", "llada", "dg")
 FILES = ("summary.md", "exploration_log.md", "component_before_after_1755mhz.csv", "e2e_before_after_1755mhz.csv", "dg_full_graph_crossover_1755mhz.csv",
          "official_kernel_comparison_1755mhz.csv", "sota_selection_overhead_1755mhz.csv", "parity_verification.json", "stage2_cost_projection.json",
          "gpu_release_verification.json", "privacy_scan.json", "receipt.json")
@@ -282,6 +281,7 @@ def official_rows():
                              speedup_vs_sparsed=r(k["sparsed_flex"]["us"] / o["us"], 2), beats_both=o["us"] < min(k["mage_triton"]["us"], k["sparsed_flex"]["us"]),
                              ours_dense_us=dense["ours_dense"]["us"], fa4_dense_us=dense["fa4_dense"]["us"], sdpa_dense_us=sdpa["us"],
                              min_mhz=min(v["min_mhz"] for v in k.values())))
+    rows.sort(key=lambda x: (x["model_geometry"] != "sdar", x["length"], x["batch"], x["calls_per_graph"], x["skip"], x["our_map"]))
     return rows, (select or {}).get("rows", [])
 
 

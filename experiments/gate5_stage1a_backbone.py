@@ -117,9 +117,6 @@ def dense_segments(lanes, nkv, groups, blocks=SMS, stride=STRIDE):
     return segs, span
 
 
-MOE_ROWS = 32                                      # most row blocks of a pass with MoE layers
-
-
 def item_rows(nb):
     """Rows per work item of an expert in a pass of ``nb`` row blocks."""
     return 32 if nb == 1 else 64

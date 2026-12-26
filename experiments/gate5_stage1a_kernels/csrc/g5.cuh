@@ -191,7 +191,6 @@ template <int N> G5D void mma_rs(u32 const* a, u64 b, float (&d)[N / 2]) {
 // ------------------------------------------------------------------------------------------------ arithmetic
 G5D float ex2(float x) { float y; asm("ex2.approx.ftz.f32 %0, %1;" : "=f"(y) : "f"(x)); return y; }
 G5D float lg2(float x) { float y; asm("lg2.approx.ftz.f32 %0, %1;" : "=f"(y) : "f"(x)); return y; }
-G5D float bf(float x) { return __bfloat162float(__float2bfloat16_rn(x)); }           // round to BF16, keep as FP32
 G5D u32 pack2(float a, float b) {
     u32 y;
     asm("cvt.rn.bf16x2.f32 %0, %1, %2;" : "=r"(y) : "f"(b), "f"(a));                   // ``a`` in the low half
@@ -238,7 +237,6 @@ G5D void wait_for(int const* p, int mask, int want, int* error) {               
     while ((int(fresh(reinterpret_cast<u32 const*>(p))) & mask) != want)
         if (clock64() - t0 > 2000000000ll) { *error = 1; return; }
 }
-G5D float2 seen2(void const* p) { float2 x; asm volatile("ld.relaxed.gpu.global.v2.f32 {%0, %1}, [%2];" : "=f"(x.x), "=f"(x.y) : "l"(p) : "memory"); return x; }
 G5D uint4 seen4(void const* p) {
     uint4 x;
     asm volatile("ld.relaxed.gpu.global.v4.u32 {%0, %1, %2, %3}, [%4];" : "=r"(x.x), "=r"(x.y), "=r"(x.z), "=r"(x.w) : "l"(p) : "memory");
