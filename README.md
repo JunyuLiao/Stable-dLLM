@@ -88,7 +88,7 @@ tests/                     CPU exactness tests and GPU kernel tests
 ## Installation
 
 ```bash
-git clone https://github.com/JunyuLiao/dlm.git stable-dllm && cd stable-dllm
+git clone https://github.com/JunyuLiao/Stable-dLLM.git && cd Stable-dLLM
 conda create -n stable-dllm python=3.12 -y && conda activate stable-dllm
 
 pip install -e ".[test]"             # CPU: reference path, unit tests, quickstart

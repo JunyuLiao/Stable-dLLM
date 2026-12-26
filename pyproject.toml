@@ -19,7 +19,7 @@ figures = ["matplotlib>=3.8"]
 test = ["pytest>=8"]
 
 [project.urls]
-Repository = "https://github.com/JunyuLiao/dlm"
+Repository = "https://github.com/JunyuLiao/Stable-dLLM"
 
 [tool.setuptools.dynamic]
 version = {attr = "stable_dllm.__version__"}
