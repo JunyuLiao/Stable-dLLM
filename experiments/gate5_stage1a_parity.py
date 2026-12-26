@@ -866,10 +866,10 @@ def check_sota(name, model="sdar", batch=2, length=4096, prompt=3000, seed=1, al
     return dict(ok=diff <= 1e-3 * read and (not alike or keep < .9), tokens_read=read, tokens_different=diff, keep_fraction=keep)
 
 
-def check_steps(name, model="sdar", batch=2, start=1536, blocks=11, calls=4, seed=1):
+def check_steps(name, model="sdar", batch=2, start=1536, blocks=11, calls=4, seed=1, tail=-20):
     """A method that keeps state between steps (RISA's token counters, FlashBlock's prefix results) over several blocks: attention
     output of every step against the frozen callback with the same keys, queries and numbers of changed tokens. One clean row
-    runs along."""
+    runs along. The prompt ends ``tail`` tokens after the first block's start (0 to 31 as in a real run)."""
     from types import SimpleNamespace as Obj
     import numpy as np
     import torch
@@ -877,7 +877,7 @@ def check_steps(name, model="sdar", batch=2, start=1536, blocks=11, calls=4, see
     from experiments import gate5_stage1a_backbone as bb
     from experiments import gate5_stage1a_sota as sota
     from experiments.gate2s1_common import Arm, make_method
-    cap, prompt = -(-(start + 32 * blocks) // 128) * 128 + 128, start - 20
+    cap, prompt = -(-(start + 32 * blocks) // 128) * 128 + 128, start + tail
     st = bb.Stack(Obj(model=model, layers=[Obj(moe=False, w2=torch.empty(1, 128))] * 2), batch, cap, commits=1, sparse=False, masks=True, layers=2)
     x = hot_keys(Case(model, batch, cap), seed)
     st.K[0].copy_(x.K)
@@ -1101,6 +1101,9 @@ SUITE += [(f"{n.split(':')[1]}_{m}", check_sota, dict(name=n, model=m, batch=b, 
           for n in ("sota:mage@paper_k1024_d2", "sota:sparse_d@paper_r30", "sota:sparse_d@paper_short", "sota:step_dllm@paper_d4", "sota:blasst@paper_cal70")
           for m, b, length in (("sdar", 2, 4096), ("llada", 4, 16384))]
 SUITE += [(f"{n.split(':')[1]}_{m}", check_steps, dict(name=n, model=m)) for n in ("sota:flashblock@tau2", "sota:risa@paper_def") for m in ("sdar", "llada")]
+SUITE += [(f"{n.split(':')[1]}_first_blocks", check_steps, dict(name=n, batch=1, start=64, tail=15)) for n in ("sota:flashblock@tau2", "sota:risa@paper_def")]
+SUITE += [(f"{n.split(':')[1]}_first_blocks", check_sota, dict(name=n, batch=1, length=length, prompt=79, alike=.995 if "blasst" in n else 0.))
+          for n, length in (("sota:mage@paper_k512_d2", 1024), ("sota:sparse_d@paper_short", 160), ("sota:step_dllm@paper_short", 160), ("sota:blasst@paper_cal50", 160))]
 DG_SUITE = [("dg_8k", check_dg, dict()), ("dg_45k", check_dg, dict(length=45093, seed=1)), ("dg_45k_s50", check_dg, dict(length=45093, skip=.5, seed=2)),
             ("dg_128k", check_dg, dict(length=130816, seed=3)), ("dg_short", check_dg, dict(length=700, skip=.5, seed=4)),
             ("dg_ffn", check_dg_ffn, dict()), ("dg_ffn_32", check_dg_ffn, dict(rows=32, seed=5)),

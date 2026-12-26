@@ -365,3 +365,25 @@ kernel beat MAGE's Triton kernels and SparseD's FlexAttention in 53 of 54 cases.
 * With 4 requests the hint does nothing, with 8 it costs 1 to 2% (blocks share weights then), so only launches for one request use it.
 * **Looked at, not changed: the fixed cost of the held attention.** At 8x32K and 95% skip, 22 of 39 µs are memory reads; the rest is spread over the first loads, unequal shares of the blocks and the merge
   of partial results (7 µs). No single phase offers more than 1% of a pass.
+
+## Round 10 — the final runs find an error in the engine
+
+**The batched engine kept one tile too many in every second block. All kernels were right; the table the engine gave them was not.** The method always keeps exactly one tile, the one with the current
+block (`start // 64`, asserted by every audited runner). The engine used `(start - 32) // 64`, which keeps two tiles whenever a block opens a new tile.
+
+* **How it was found.** The tokens of the engine and of the audited runner agreed less for Stable-dLLM than for dense. Different rounding was a tempting explanation, so it got a control: the same engine with one
+  request at a time, i.e. the same decisions on matrices of another shape. Share of the first 256 tokens before the first difference, 12 SDAR probe items:
+
+| | engine against audited runner | engine against itself, other batch shape |
+|---|---|---|
+| dense | 0.68 | 0.50 |
+| Stable-dLLM 95%, wrong rule | 0.25 | 0.54 |
+| Stable-dLLM 95%, corrected | 0.35 | 0.30 |
+
+* **Why the parity suite missed it:** both sides of the comparison took the number of tiles from the same helper. A test now compares the helper with the audited rule for every block start.
+* **What it affects:** outputs of the engine for Stable-dLLM. Not affected: all kernel, pass and decode timings (their contexts end in a half-filled tile, where both rules agree, or set the tile
+  count themselves), the published methods, and DiffusionGemma. The wrong run is kept as `runs/engine_*_wrong_tile_rule.json`.
+* **`fix@95` commits a block in a pass of its own again,** as the frozen version does. Its first selection would otherwise read FP8 keys that the same pass is still writing.
+* **LLaDA prompts of more than 1,024 tokens stopped the engine:** its prefill used 64 blocks per pass, the expert launches allow 32. The limit is now checked when the buffers are made.
+* **Stage 2 hours are now steps x measured time per step.** The first version fitted the time of a pass and left out unusually slow passes, which were the selections of RISA and Sparse-dLLM.
+* **New parity cases with very short prompts** for all six published methods: the same tokens as the frozen versions (0 differences), cosine above 0.999998 for FlashBlock and RISA over several blocks.
