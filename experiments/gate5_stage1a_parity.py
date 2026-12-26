@@ -1095,7 +1095,7 @@ SUITE = [("gemm_32", check_gemm, dict(m=32)), ("gemm_64", check_gemm, dict(m=64)
          ("select_short", check_selection, dict(length=608, skip=.5)), ("select_odd_length", check_selection, dict(length=9056, skip=.9, seed=5)),
          ("mixed_sdar", check_mixed, dict()), ("mixed_llada_8x", check_mixed, dict(model="llada", batch=8, length=16384, skip=.95)),
          ("deal_sdar", check_deal, dict()), ("deal_llada", check_deal, dict(model="llada", batch=8, length=8192, skip=.95, seed=7)),
-         ("moe_1", check_moe, dict(nb=1)), ("moe_2", check_moe, dict(nb=2)), ("moe_8", check_moe, dict(nb=8)), ("moe_16", check_moe, dict(nb=16)),
+         ("moe_1", check_moe, dict(nb=1)), ("moe_2", check_moe, dict(nb=2)), ("moe_8", check_moe, dict(nb=8)), ("moe_16", check_moe, dict(nb=16)), ("moe_32", check_moe, dict(nb=32)),
          ("sampler_llada", check_sampler, dict()), ("sampler_sdar", check_sampler, dict(model="sdar", seeds=128))]
 SUITE += [(f"{n.split(':')[1]}_{m}", check_sota, dict(name=n, model=m, batch=b, length=length, prompt=length - 1000, alike=.97 if "blasst" in n else 0.))
           for n in ("sota:mage@paper_k1024_d2", "sota:sparse_d@paper_r30", "sota:sparse_d@paper_short", "sota:step_dllm@paper_d4", "sota:blasst@paper_cal70")

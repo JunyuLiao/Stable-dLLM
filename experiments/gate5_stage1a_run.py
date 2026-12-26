@@ -122,6 +122,11 @@ def cmd_audited(a):
 
 
 # ------------------------------------------------------------------------------------------------ compiled engine
+def engine_source(slots):
+    """Folder of the engine's outputs; a run with another number of slots only serves as the rounding control of ``compare``."""
+    return "engine" if slots == 8 else f"engine_slots{slots}"
+
+
 def make_arm(name, model):
     from experiments import gate5_stage1a_sota as sota
     from experiments.gate5_stage1a_engine import Dense, Stable
@@ -131,19 +136,6 @@ def make_arm(name, model):
         return sota.build(name, model)
     spec, skip = name.split("@")
     return Stable(spec, int(skip) / 100)
-
-
-def pass_model(trace):
-    """Pass time as a linear function of what the pass did: ``[constant, per live row, per clean row, per million cached
-    tokens read]`` in ms, with the averages of the run. Used to price the official panels, whose prompt lengths differ."""
-    import numpy as np
-    x = np.array([(1., n, m, t / 1e6) for n, m, _, t in trace])
-    y = np.array([1e3 * s for _, _, s, _ in trace])
-    keep = y < 3 * np.median(y)                                          # passes that also copied a prompt's FP8 keys
-    k, *_ = np.linalg.lstsq(x[keep], y[keep], rcond=None)
-    err = float(np.abs(x[keep] @ k - y[keep]).mean() / y[keep].mean()) if keep.any() else None
-    return dict(ms=[round(float(v), 5) for v in k], mean_abs_error=err, mean=[round(float(v), 4) for v in x.mean(0)[1:]], slow_passes=int((~keep).sum()),
-                slow_pass_seconds=round(float(y[~keep].sum() / 1e3), 3))
 
 
 def cmd_engine(a):
@@ -181,11 +173,11 @@ def cmd_engine(a):
                            new_tokens=sum(len(q.tokens) for q in reqs), finished=sum(q.finished for q in reqs), seconds=got["seconds"],
                            prefill_seconds=got["prefill_seconds"], passes=got["passes"], full_passes=len(full),
                            full_pass_ms=1e3 * full[len(full) // 2] if full else None, full_pass_mean_ms=1e3 * sum(full) / len(full) if full else None,
-                           ms_per_step=1e3 * (got["seconds"] - got["prefill_seconds"]) / max(1, N), pass_model=pass_model(e.trace),
+                           ms_per_step=1e3 * (got["seconds"] - got["prefill_seconds"]) / max(1, N), mean_live=sum(n for n, *_ in e.trace) / max(1, len(e.trace)),
                            prompts=[[n, round(t, 5)] for n, t in e.fills])
                 out.append(rec)
                 for r, q in zip(rows, reqs):
-                    keep(model, "engine" if kind == "parity" else "engine_full", name, r, q.tokens, N=sum(q.calls), C=len(q.calls), eos=q.finished)
+                    keep(model, engine_source(a.slots) if kind == "parity" else "engine_full", name, r, q.tokens, N=sum(q.calls), C=len(q.calls), eos=q.finished)
                 print(f"{kind} {panel} {name} items={len(rows)} steps={N} {rec['ms_per_step']:.2f} ms/step passes={got['passes']} "
                       f"full-pass {rec['full_pass_mean_ms'] or 0:.2f} ms prefill {got['prefill_seconds']:.1f}s lease={c.lease_hours():.3f}h", flush=True)
                 c.write_timed(c.STUDY / "runs" / f"engine_{model}_{a.tag}.json", clk, stage="run_engine", model=model, records=out, note=NOTE)
@@ -201,6 +193,8 @@ def agreement(new, old, cap):
 
 
 def cmd_compare(a):
+    """Engine against the audited runner. Control: the engine against itself with one request at a time, i.e. the same decisions on
+    matrices of another shape, which round differently."""
     out = []
     for panel in [p for p in a.panels if p in ("math", "lbv1", "lcb")]:
         for row in subset(panel, a.model):
@@ -216,6 +210,9 @@ def cmd_compare(a):
                 rec = dict(panel=panel, idx=row["_idx"], arm=arm, **agreement(x["tokens"], y["tokens"], cap), steps_engine=x["public"]["N"])
                 if arm != "native_dense":
                     rec["steps_audited"] = y["public"]["N"]
+                other = store(a.model, engine_source(1), arm) / name
+                if other.exists():
+                    rec["control"] = agreement(x["tokens"], c.read(other)["tokens"], cap)
                 out.append(rec)
     by = {}
     for r in out:
@@ -224,7 +221,10 @@ def cmd_compare(a):
         s["identical"] += r["identical"]
         s["prefix"] += r["shared_prefix"]
         s["longest"] += r["longest"]
-    for s in by.values():
+        if "control" in r:
+            for k, v in (("items", 1), ("identical", r["control"]["identical"]), ("prefix", r["control"]["shared_prefix"]), ("longest", r["control"]["longest"])):
+                s.setdefault("control", dict(items=0, identical=0, prefix=0, longest=0))[k] += v
+    for s in [*by.values(), *(s["control"] for s in by.values() if "control" in s)]:
         s["shared_prefix_share"] = s.pop("prefix") / max(1, s.pop("longest"))
     write(a, dict(records=out, by_arm=by), "complete")
     print(json.dumps(by, indent=1))

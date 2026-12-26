@@ -321,12 +321,6 @@ def probe(model, panel):
     return c.load_jsonl(STAGE0 / "probe/attempt001/dense" / model / f"{panel}.jsonl")
 
 
-def step_ms(rec, slots, blocks_per_step, tokens):
-    """Milliseconds per request step of a full batch, from the fitted pass time (``gate5_stage1a_run.pass_model``)."""
-    k = rec["pass_model"]["ms"]
-    return (k[0] + k[1] * slots + k[2] * slots * blocks_per_step + k[3] * slots * tokens / 1e6) / slots
-
-
 def projection():
     old, out = c.read(STAGE0 / "final_report/attempt001/cost_projection.json"), {}
     lengths, taken = c.read(STAGE0 / "private/lbv1_lengths.json"), c.read(STAGE0 / "final_report/attempt001/cost_projection.json")["panels"]
@@ -349,15 +343,10 @@ def projection():
                     ratio = x["steps"] / recs[panel, "native_dense"]["steps"]
                     res[name][arm] = N * ratio * x["ms_per_step"] / 3.6e6
         task, dense = taken["longbench_v1_3750"][m]["per_task"], recs["lbv1", "native_dense"]
-        decode, prefill = {}, 0.
-        for t, by in lengths.items():
-            P = np.minimum(np.array(by[m], float), window[m])
-            prefill += float(np.polyval(per_prompt, P / 1e4).clip(0.).sum()) / 3600
-            for (p, arm), x in recs.items():
-                if p == "lbv1":
-                    N = task[t]["items"] * task[t]["steps_per_item"] * x["steps"] / dense["steps"]
-                    decode[arm] = decode.get(arm, 0.) + N * step_ms(x, slots, x["blocks"] / x["steps"], P.mean()) / 3.6e6
-        res["longbench_v1_3750"] = decode
+        N = sum(task[t]["items"] * task[t]["steps_per_item"] for t in lengths)
+        P = np.minimum(np.concatenate([np.array(by[m], float) for by in lengths.values()]), window[m])
+        prefill = float(np.polyval(per_prompt, P / 1e4).clip(0.).sum()) / 3600
+        res["longbench_v1_3750"] = {arm: N * x["steps"] / dense["steps"] * x["ms_per_step"] / 3.6e6 for (p, arm), x in recs.items() if p == "lbv1"}
         grid = {}
         for panel, by in res.items():
             sota = {FAMILY[a.split(":")[1].split("@")[0]]: h for a, h in by.items() if a.startswith("sota:")}
@@ -365,15 +354,16 @@ def projection():
             pre = prefill if panel.startswith("longbench") else 0.
             grid[panel] = dict(dense_h=by["native_dense"], stable_each_h=stable, sota_h=sota, sota_6_h=sum(sota.values()), shared_prefill_h=pre,
                                total_h=pre + by["native_dense"] + 3 * stable + sum(sota.values()), old_total_h=taken[panel][m]["total_h"])
-        out[m] = dict(file=f["_file"], slots=slots, panels=grid, total_h=sum(x["total_h"] for x in grid.values()))
+        out[m] = dict(file=f["_file"], slots=slots, panels=grid, total_h=sum(x["total_h"] for x in grid.values()), extra_h_if_prompts_are_not_shared=9 * prefill)
     out["dg"] = dg_projection(taken)
     new = sum(x["total_h"] for x in out.values() if x)
     return dict(gate=c.GATE, utc=c.utc(), unit="H100 hours, one seed, every official item, 10 arms (dense, Stable-dLLM at 3 skip levels, 6 published methods)",
                 old=dict(total_h=old["options"]["full_grid"]["total_h"], per_model=old["options"]["full_grid"]["per_model"], runner="one request at a time, audited runners"),
                 new=dict(total_h=new, per_model={m: x["total_h"] for m, x in out.items() if x}, models=out), targets=dict(required_below=60., stretch_below=40.),
                 method=["steps per item: Stage 0 dense probe runs weighted by the official strata, LongBench steps per task from the Stage 0 cost model; other arms scaled by their measured steps on the same probe items",
-                        "time per step: measured on the compiled engine with 8 requests at a time at the locked 1755 MHz; LongBench uses the fitted pass time at each task's mean prompt length",
-                        "LongBench prompts are written once and shared by all ten arms (SDAR, LLaDA)", "the three Stable-dLLM skip levels are priced at the measured level"], **c.git_identity())
+                        "time per step: measured on the same probe items on the compiled engine with 8 slots at the locked 1755 MHz, tile and token selection of every arm included",
+                        "LongBench: the probe prompts are about as long as the official ones when weighted by steps, and most slots were empty while they were timed, so the price is on the high side",
+                        "LongBench prompts are written once and shared by all ten arms (SDAR, LLaDA); extra_h_if_prompts_are_not_shared is the price of not doing so", "the three Stable-dLLM skip levels are priced at the measured level"], **c.git_identity())
 
 
 def dg_probe_ms():

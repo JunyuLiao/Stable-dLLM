@@ -58,6 +58,12 @@ def test_budget_is_the_frozen_rule_without_a_floor():
             assert bb.row_block(0, length - 32, budget=b, heads=32) == bb.row_block(0, length - 32, budget=bb.tile_budget(length, m0, skip, 0), heads=32)
 
 
+def test_only_the_tile_of_the_block_itself_is_always_kept():
+    """The audited runners keep ``range(block_start // 64, tiles)``: one tile, whether the block opens it or fills it up."""
+    for start in range(0, 131072 - 32, 32):
+        assert bb.optional_tiles(start) == start // 64 == bb.tiles_of(start + 32) - 1
+
+
 def test_k_min_keeps_at_least_that_many_tokens():
     for length in (2048, 8192, 32768, 131072):
         m0 = bb.optional_tiles(length - 32)
@@ -334,7 +340,7 @@ class ToyEngine(en.Engine):
         self.arm, self.arms, self.cache, self.ran, self.filler = None, {}, {}, [], None
         self.trace, self.fills = [], []
         self.tokens, self.rules = np.full((slots, self.cap + 128), -1), [None] * slots
-        self.owner, self.lists, self.copied = [None] * bb.SMS, [None] * slots, 0
+        self.owner, self.lists, self.copied, self.twins = [None] * bb.SMS, [None] * slots, 0, []
 
     def use(self, arm):
         self.arm = arm
@@ -370,7 +376,7 @@ class ToyEngine(en.Engine):
                 real.append((slot, start))
             if start != self.idle and t[slot, 3] & bb.DENSE and t[slot, 1] == start + 32:
                 assert [b + 1 for b in blocks[slot]] == blocks[S + j]         # both go through the same tiles side by side
-                self.twins = getattr(self, "twins", []) + [start + 32]
+                self.twins.append(start + 32)
         for i in range(S):
             slot, start, length, flags = map(int, t[i, :4])
             assert slot == i
@@ -379,7 +385,7 @@ class ToyEngine(en.Engine):
             if mode == 0:
                 assert flags & bb.DENSE
             elif flags & bb.SELECT:
-                assert select
+                assert select and slot not in [s for s, _ in real]           # its FP8 keys come from earlier passes
                 self.lists[i] = (self.live[i].req.key, start)
             elif not flags & bb.DENSE:                                       # held: the lists belong to this very block
                 assert self.lists[i] == (self.live[i].req.key, start)
@@ -445,7 +451,7 @@ def test_engine_equals_one_request_at_a_time(model, arm):
         e.run(todo, make())
         for q in todo:
             assert (q.tokens, q.finished, q.calls) == e.alone(q), (slots, q.key)
-        assert e.twins and (arm != "fix@95" or not any(bb.optional_tiles(s) for s in e.twins))    # fix@95 selects at the first step
+        assert bool(e.twins) == (arm != "fix@95")                             # fix@95 selects at the first step, so it commits in a pass before
         before = [list(q.tokens) for q in todo[:slots]]
         e2 = ToyEngine(model, slots, 1024)
         for _ in range(2):                                                    # a second arm run reuses the prompts in the cache

@@ -133,7 +133,8 @@ template <int C> G5D void queries(SelectArgs const& a, char* buf, int qg, int kv
     }
 }
 
-// Loader of a scanning block. Optional tiles were written before this pass, so it may run ahead of the previous kernel.
+// Loader of a scanning block. Optional tiles were written before this pass (a request never selects in the pass that commits its last
+// block), so it may run ahead of the previous kernel.
 G5D void load_scan(SelectArgs const& a, char* buf, Plan const& plan, int pos, int end) {
     u64 *full = reinterpret_cast<u64*>(buf + S_BAR), *empty = full + S_ST;
     for (int i = 0; pos < end;) {

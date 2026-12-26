@@ -16,7 +16,7 @@ import time
 import numpy as np
 
 from experiments.gate5_stage1a_backbone import (
-    BOS, COMMIT, DENSE, LIST, MASK, ROW_WORDS, SELECT, SMS, STORE8, Stack, head_cap, optional_tiles, row_block, share_blocks, tile_budget,
+    BOS, COMMIT, DENSE, LIST, MASK, MOE_ROWS, ROW_WORDS, SELECT, SMS, STORE8, Stack, head_cap, optional_tiles, row_block, share_blocks, tile_budget,
     tiles_of)
 from experiments.gate5_stage1a_common import BLOCK
 
@@ -104,6 +104,10 @@ class Dense:
         """``(flags, optional tiles per head, extra words)`` of the next step of request ``r`` in slot ``i``."""
         return DENSE, 0, ()
 
+    def waits(self, r):
+        """The next step of ``r`` must not share a pass with the commit of its last block (or of its prompt)."""
+        return self.fp8 and r.block == 1                   # the key scales need the whole prompt in the cache
+
     def work(self, r, flags, budget):
         """Tiles one KV head reads (for the split of the attention blocks; an estimate is enough)."""
         t = tiles_of(r.start + BLOCK)
@@ -136,6 +140,10 @@ class Stable(Dense):
     def graphs(self):
         return [(0, False, True)] + [(1, s, m) for s in (False, True) for m in (False, True)]
 
+    def waits(self, r):
+        """A selection reads the FP8 keys of all complete tiles, and its launch may start before the commit's has ended."""
+        return r.block == 1 or self.action(self.spec, r.block, 1) == "full"
+
     def budget(self, r):
         return tile_budget(r.start + BLOCK, optional_tiles(r.start), self.skip, self.k_min)
 
@@ -165,6 +173,7 @@ class Engine:
         self.commits = [c for c in self.COMMITS if c <= slots]
         self.nb = slots + max(self.commits)
         self.stack = st = Stack(weights, slots, size, steps=slots, commits=max(self.commits), masks=masks, keep=keep, layers=layers)
+        fill = min(fill, MOE_ROWS) if any(y.moe for y in weights.layers) else fill             # row blocks per prefill pass
         self.filler = Stack(weights, slots, size, st.K, st.V, steps=0, commits=fill, sparse=False, layers=layers, stride=128) if fill else None
         self.idle = size - BLOCK
         self.s = SAMPLER[self.model]
@@ -267,7 +276,7 @@ class Engine:
         order = sorted((i for i in range(n) if self.live[i]), key=lambda i: len(self.live[i].clean))
         for i in order:
             r = self.live[i]
-            waits = arm.fp8 and r.block == 1 and r.clean   # the key scales need the whole prompt in the cache
+            waits = r.clean and arm.waits(r)
             take = min(len(r.clean), room - len(clean))
             clean += [(i, *x) for x in r.clean[:take]]
             r.clean = r.clean[take:]
@@ -295,7 +304,7 @@ class Engine:
                 self.table[i, 7:9] = parts[i]
                 continue
             r, (flags, budget, extra) = self.live[i], x
-            assert not flags & SELECT or head_cap(budget, optional_tiles(r.start)) <= self.stack.stride
+            assert not flags & SELECT or head_cap(budget, optional_tiles(r.start)) <= self.stack.stride and all(j != i for j, *_ in clean)
             if mixed and not flags & (DENSE | SELECT | MASK):
                 flags |= LIST
             row = row_block(i, r.start, flags=flags, budget=budget, heads=self.stack.NH, c0=parts[i][0], nc=parts[i][1])

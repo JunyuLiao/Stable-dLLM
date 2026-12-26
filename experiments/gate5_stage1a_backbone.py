@@ -39,8 +39,9 @@ def tiles_of(length):
 
 
 def optional_tiles(start):
-    """Tiles ``[0, m0)`` may be skipped: they were committed at least one block before the current one."""
-    return max(0, (start - BLOCK) // TILE)
+    """Tiles ``[0, m0)`` may be skipped: all those that are complete when the block at ``start`` begins. Exactly one tile, the one with
+    the block itself, is always kept (the rule of all audited runners: ``range(block_start // 64, tiles)``)."""
+    return start // TILE
 
 
 def tile_budget(length, m0, skip, k_min_tokens=0):
@@ -115,6 +116,9 @@ def dense_segments(lanes, nkv, groups, blocks=SMS, stride=STRIDE):
     for block in np.flatnonzero(used < stride):
         segs[block, used[block], 0] = -1
     return segs, span
+
+
+MOE_ROWS = 32                                      # most row blocks of a pass with MoE layers
 
 
 def item_rows(nb):
@@ -264,6 +268,7 @@ class Stack:
         self.fixed = None                                     # recorded expert routes per layer (timing only)
         self.state = None                                     # counters of the MoE launches
         if any(y.moe for y in weights.layers[:self.L]):
+            assert nb <= MOE_ROWS, "too many row blocks for the MoE launches"
             n, m = (max(f(i) for i in range(1, nb + 1)) for f in (most_items, lambda i: most_items(i) * item_rows(i)))
             self.h = new(R, self.H)                            # normalized rows
             self.gate, self.best, self.use = new(R, 256, dtype=f32), new(R // 4, 256, dtype=f32), new(256, 16 * ((nb + 1) // 2), dtype=torch.uint8)
