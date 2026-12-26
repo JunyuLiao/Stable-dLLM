@@ -244,3 +244,37 @@ SM's instruction cache holds about 128 KB, and weights streaming through the 50 
 
 * A cache hint (`evict_first`) on all streamed weights and keys keeps code in L2. It makes passes at batch 1 3 to 6% faster, does nothing at batch 4 and costs 1% at
   batch 8. Decision after the kernels have become smaller.
+
+## Round 6 — kernels below 64 KB
+
+**Smaller machine code makes whole passes 1 to 7% faster, although no kernel does less work.** Steps that run once per launch became loops, and rare branches became one path.
+
+| Kernel (KB of machine code) | before | now |
+|---|---|---|
+| attention: every tile / token masks / tile lists | 141 / 109 / 156 | 45 / 48 / 55 |
+| q/k/v products with 64 rows per warpgroup | 86 to 89 | 33 to 34 |
+| expert layer, batch 1 / 2 to 16 blocks / more | 73 / 101 / 105 | 50 / 62 / 67 |
+| tile selection | 222 | 74 (its main path ends at 66) |
+
+| ms per pass, 32K, first version of this round | dense | held | refresh | fused |
+|---|---|---|---|---|
+| SDAR batch 1 | 7.44 -> 7.38 | 6.26 -> 6.25 | 8.76 -> 8.43 | 8.14 -> 7.93 |
+| SDAR batch 4 | 13.07 -> 12.70 | 8.21 -> 7.75 | 12.14 -> 11.36 | 15.85 -> 15.70 |
+| SDAR batch 8 | 20.76 -> 20.40 | 10.91 -> 10.28 | 16.89 -> 16.16 | 27.48 -> 27.58 |
+| LLaDA batch 1 | 3.55 -> 3.50 | 3.22 -> 3.15 | 4.22 -> 4.05 | 4.47 -> 4.31 |
+| LLaDA batch 4 | 6.96 -> 6.70 | 5.59 -> 5.36 | 7.15 -> 6.73 | 8.83 -> 8.55 |
+| LLaDA batch 8 | 10.60 -> 10.19 | 7.89 -> 7.47 | 9.96 -> 9.39 | 13.09 -> 12.86 |
+
+A component timed alone does not show this gain (its code stays warm), and some even look slower alone. Only whole passes count here.
+
+* **Partial results of the attention are 16-bit floats now, and pieces of one query group lie next to each other,** so a merging block fetches them with one copy per query
+  group. (The final result is rounded to BF16, which keeps fewer bits.)
+* **The tile selection was rewritten around shared memory:** log masses arrive by asynchronous copies while the previous step still computes, and the exact scan of the
+  always-kept tiles shares the loop of the FP8 scan.
+* **Bits that the compiler changes silently.** The assembler replaced `1 / 2^x` by `2^-x`, which differs in the last bit of the priorities. The kept tiles were the same, but the
+  suite counted the changed priorities. The reciprocal now comes from the division instruction of the frozen chain, and the suite demands 0 mismatches there, too.
+* **Reverted: pointers that may refer to shared or global memory.** They look elegant, but every access then goes through the generic path: sorting 32 tiles took 4.4 instead of 1 µs.
+* **No effect: one fixed split between L1 cache and shared memory for all kernels** (to avoid reconfiguring the SMs between launches).
+* **No effect: `goto`, branch hints and opaque loop flags to move rare code behind the main path.** The compiler orders code as it likes; only less code helps.
+* Lease 009 was lost to a comparison with an older build: its kernels read the new work tables, whose partial-result field has another meaning, and wrote out of range. Libraries now carry
+  a format number that the loader checks.

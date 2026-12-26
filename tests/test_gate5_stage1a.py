@@ -79,9 +79,9 @@ def covered(segs, span, nkv, slots):
         pieces.sort()
         first, n, fresh = map(int, span[g])
         assert fresh == n
-        want = list(range(first, first + n)) if n else [-1]
+        want = [bb.place(first, k, n) for k in range(max(n, 1))]
         assert [p[2] for p in pieces] == want, (g, pieces, first, n)
-        parts += [p[2] for p in pieces if p[2] >= 0]
+        parts += [p[2] & 4095 for p in pieces if p[2] >= 0]
     assert len(set(parts)) == len(parts) and max(parts, default=0) < slots
     return seen
 
@@ -492,8 +492,8 @@ def test_flashblock_tables():
                                                            all(a[1] == b[0] for a, b in zip(prefix, prefix[1:])) and all(p[3] == start for p in prefix))
                     first, k, fresh = p2[g]                                      # the last table reuses the prefix
                     assert fresh == 1
-                    assert sorted(p[2] for p in pieces) == list(range(first, first + k)) and k == len(pieces)
-            slots = [x[4] for b in segs for x in b[:max(0, int(np.argmax(b[:, 0] < 0)))] if x[4] >= 0]
+                    assert sorted(p[2] for p in pieces) == [bb.place(first, i, k) for i in range(k)] and k == len(pieces)
+            slots = [x[4] & 4095 for b in segs for x in b[:max(0, int(np.argmax(b[:, 0] < 0)))] if x[4] >= 0]
             assert len(slots) == len(set(slots)) and max(slots) < a.own + bb.SMS + n * N
 
 

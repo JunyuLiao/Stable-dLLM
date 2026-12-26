@@ -172,7 +172,7 @@ G5D void dg_scan(DgSelectArgs const& a, char* buf, int h, int first, int n, int 
         wg_wait<0>();
         pin(S);
         if (lane == 0) mbar_arrive(empty + s);
-        tile_lse<false>(S, rsc, v);
+        tile_lse(S, rsc, v, false);
         if (t0 == 0) { out[i64(i) * 128] = v[0]; out[i64(i) * 128 + 8] = v[1]; }
     }
     __threadfence();
@@ -230,7 +230,7 @@ G5D void dg_exact(DgSelectArgs const& a, char* buf, RowBlock const& st, int u, i
 #pragma unroll
                 for (int c = 0; c < 32; ++c)
                     if (8 * (c >> 2) + 2 * t0 + (c & 1) >= nk) S[c] = -INFINITY;
-            tile_lse<true>(S, sc, v);
+            tile_lse(S, sc, v, true);
             float* out = a.lm + (i64(u) * a.tcap + k) * 128 + r0;
             if (t0 == 0) { out[0] = v[0]; out[8] = v[1]; }
         }
@@ -486,7 +486,7 @@ G5D void dg_pack(DgSelectArgs const& a, char* buf, RowBlock const& st, int t) {
             if (e0 + 512 * i < n) { x[e0 + 512 * i] = s[i]; pick[e0 + 512 * i] = u16(k[i]); }
     }
     bar(1, 512);
-    pick_best(x, n, st.pick, ws, t, Team{1, 512}, [&](int e) { atomicOr(bits + (e % UNITS) * 64 + (pick[e] >> 5), 1u << (pick[e] & 31)); });
+    pick_best<8>(x, n, st.pick, ws, t, Team{1, 512}, [&](int e) { atomicOr(bits + (e % UNITS) * 64 + (pick[e] >> 5), 1u << (pick[e] & 31)); });
     bar(1, 512);
     int* before = x;                                                               // [32][64] tiles kept before each word
     if (t < UNITS) {

@@ -20,7 +20,7 @@ import struct
 
 import numpy as np
 
-from experiments.gate5_stage1a_backbone import ANCHOR, DENSE, G, MASK, PART, PART_ROWS, SCALE2, SEG_WORDS, SMS, SPAN_WORDS, TILE, share_blocks, tiles_of
+from experiments.gate5_stage1a_backbone import ANCHOR, DENSE, G, MASK, PART, PART_ROWS, SCALE2, SEG_WORDS, SMS, SPAN_WORDS, TILE, place, share_blocks, tiles_of
 from experiments.gate5_stage1a_common import BLOCK
 from experiments.gate5_stage1a_engine import Dense
 
@@ -298,20 +298,20 @@ class FlashBlock(Masked):
             (c0, nc), t = shares[i], tiles_of(start)
             slot = c0 + 2 * N * i
             for h, pieces in enumerate(deal(N, t, nc)):
-                for j, a, b in pieces if full else ():
-                    put(c0 + j, i * N + h, i * N + h, a, b, slot + j - pieces[0][0], start, -1, 0)
                 n = len(pieces)
-                put(c0 + h % nc, i * N + h, i * N + h, start // TILE, tiles_of(start + BLOCK), slot + n, start + BLOCK, -1, start)
+                for j, a, b in pieces if full else ():
+                    put(c0 + j, i * N + h, i * N + h, a, b, place(slot, j - pieces[0][0], n + 1), start, -1, 0)
+                put(c0 + h % nc, i * N + h, i * N + h, start // TILE, tiles_of(start + BLOCK), place(slot, n, n + 1), start + BLOCK, -1, start)
                 span[i * N + h] = (slot, n + 1, n + 1 if full else 1)      # the prefix pieces may be older
                 slot += n + 1
         slot = self.own
         for (row, kv, length), (c0, nc) in zip(clean, share_blocks(max(1, len(clean)))):
             for h, pieces in enumerate(deal(N, tiles_of(length), nc)):
-                split = len(pieces) > 1
+                split = len(pieces) if len(pieces) > 1 else 0
                 for k, (j, a, b) in enumerate(pieces):
-                    put(c0 + j, row * N + h, kv * N + h, a, b, slot + k if split else -1, length, -1, 0)
-                span[row * N + h] = (slot, *[len(pieces) if split else 0] * 2)
-                slot += len(pieces) if split else 0
+                    put(c0 + j, row * N + h, kv * N + h, a, b, place(slot, k, split), length, -1, 0)
+                span[row * N + h] = (slot, split, split)
+                slot += split
         for block in np.flatnonzero(used < st.seg_stride):
             segs[block, used[block], 0] = -1
         return segs, span

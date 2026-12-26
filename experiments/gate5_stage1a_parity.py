@@ -302,7 +302,7 @@ def pack_lists(case, keep, lengths=None, fold=True):
             span[g] = (slot, split, split)
             for i, (j, a, b) in enumerate(pieces):
                 first = 15 if lists[g, 0] >> 4 else int(15 & ~lists[g, 0])
-                segs[c0 + j, used[j]] = (g, g, a, b, slot + i if split else -1, n, g, first if fold and i == 0 else 0)
+                segs[c0 + j, used[j]] = (g, g, a, b, bb.place(slot, i, split), n, g, first if fold and i == 0 else 0)
                 used[j] += 1
                 segs[c0 + j, used[j], 0] = -1
             slot += split
@@ -456,7 +456,8 @@ def check_selection(model="sdar", batch=1, length=4096, skip=.95, qscale=3., see
                score_mismatches=int((work.rmat[:, :cap] != s.score[:, :cap]).sum()), rank_mismatches=int((work.ids[:, :cap] != s.tile[:, :cap]).sum()),
                keep_mismatches=int((keep.bool() != mine).sum()), kept=int(mine.sum()), budget=s.budget, tables_equal=bool(tables), counters_left=int(s.ready.abs().sum()),
                most_in_last_bin=last_bin(s.score[:, :cap], x.NH * s.budget, batch))
-    return dict(ok=rep["log_mass_mismatches"] == 0 and rep["keep_mismatches"] == 0 and rep["tables_equal"] and rep["counters_left"] == 0, **rep)
+    exact = not any(rep[f"{k}_mismatches"] for k in ("log_mass", "score", "rank", "keep"))
+    return dict(ok=exact and rep["tables_equal"] and rep["counters_left"] == 0, **rep)
 
 
 def check_selection_mixed(model="sdar", lengths=(4096, 1024, 2080, 4096, 608), chosen=(0, 2, 3, 4), skip=.9, seed=4):
@@ -565,7 +566,8 @@ def check_deal(model="sdar", batch=4, length=16384, skip=.9, seed=6):
             if qg >= 0:
                 seen[qg, a:b] += 1
                 fold[qg] |= f
-                assert (kv, n) == (qg, length) and part >= 0 and int(span[qg, 0]) <= part < int(span[qg, 0] + span[qg, 1])
+                slot, pieces, _ = span[qg].tolist()
+                assert (kv, n) == (qg, length) and part == bb.place(slot, (part & 4095) - slot, pieces) and slot <= part & 4095 < slot + pieces
     once = all((seen[g, :n] == 1).all() and not seen[g, n:].any() for g, n in enumerate(s.count[:, 0].tolist()))
     again = attend(x, segs, span, mode=1, lists=s.lists, total=total).clone()
     keep = s.keep()

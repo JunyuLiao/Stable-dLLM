@@ -6,19 +6,22 @@
 
 namespace g5 {
 // log2 of the summed exponentials of 64 scores for the two rows a thread holds; same operation order as the frozen kernel
-template <bool EXACT> G5D void tile_lse(float const (&S)[32], float const (&rsc)[2], float (&v)[2]) {
+// (``exact``: also of the frozen kernel for the exact scan of the always-kept tiles, every row of which has at least one visible key).
+G5D void tile_lse(float const (&S)[32], float const (&rsc)[2], float (&v)[2], bool exact) {
 #pragma unroll
     for (int v1 = 0; v1 < 2; ++v1) {
         auto top2 = [&](int i) { return fmaxf(S[4 * i + 2 * v1], S[4 * i + 2 * v1 + 1]); };
         auto top4 = [&](int i) { return fmaxf(top2(i), top2(i + 1)); };
         const float mx = shfl_max<2>(fmaxf(fmaxf(top4(0), top4(2)), fmaxf(top4(4), top4(6))));
-        const float shift = !EXACT || mx > -INFINITY ? mx * rsc[v1] : 0.f;
+        const float shift = mx * rsc[v1];
         float y = ex2(fmaf(rsc[v1], S[2 * v1], -shift));
 #pragma unroll
         for (int j = 1; j < 16; ++j) y += ex2(fmaf(rsc[v1], S[4 * (j >> 1) + 2 * v1 + (j & 1)], -shift));
         y += __shfl_xor_sync(0xffffffff, y, 2);
         y += __shfl_xor_sync(0xffffffff, y, 1);
-        v[v1] = (EXACT ? shift + log2_ref(y) : fmaf(rsc[v1], mx, lg2(y))) * LN2;
+        if (exact) y = shift + log2_ref(y);
+        else y = fmaf(rsc[v1], mx, lg2(y));
+        v[v1] = y * LN2;
     }
 }
 
@@ -57,45 +60,48 @@ G5D void sort_desc(i64* key, int n, int t, Team team) {
 // Calls ``take(e)`` for the ``want`` best of ``n`` < 65536 priorities ``x`` in shared memory (bits of non-negative floats; a
 // negative value is no entry). Equal priorities go to the lower entry. Thread ``t`` of the team looks after the entries
 // ``t, t + team.n, ...``; ``ws`` = 64 words of shared memory.
-template <class F> G5D void pick_best(int const* x, int n, int want, int* ws, int t, Team team, F const& take) {
+// ``P``: probes per round (at most 8); fewer make smaller code.
+template <int P, class F> G5D void pick_best(int const* x, int n, int want, int* ws, int t, Team team, F const& take) {
     const int lane = t & 31, wp = t >> 5;
     int *cell = ws, *per = ws + 12;
     if (t < 4) cell[t] = 0;
     team.sync();
-    // the need-th largest value lies in [lo, hi]; eight probes per round, two 16-bit counters per word
+    // the need-th largest value lies in [lo, hi]; every round counts with P probes, two 16-bit counters per word
     i64 lo = 0, hi = 0x7f7fffff;
     int need = want, above = 0;                                                    // ``above``: entries > hi
     bool split = false;                                                            // exactly ``need`` entries are >= lo
     for (int round = 0; !split && (round == 0 || lo < hi); ++round) {
-        int p[8], y[9], *c = cell + 4 * (round % 3);
-        u32 k[4] = {0, 0, 0, 0};
+        int p[P], y[P + 1], *c = cell + 4 * (round % 3);
+        u32 k[P / 2] = {};
 #pragma unroll
-        for (int j = 0; j < 8; ++j) p[j] = int(lo + (((hi - lo + 1) * j) >> 3));
+        for (int j = 0; j < P; ++j) p[j] = int(lo + ((hi - lo + 1) * j) / P);
+#pragma unroll 1
         for (int e = t; e < n; e += team.n) {
             const int v = x[e];
 #pragma unroll
-            for (int j = 0; j < 8; ++j) k[j >> 1] += u32(v >= p[j]) << (16 * (j & 1));
+            for (int j = 0; j < P; ++j) k[j >> 1] += u32(v >= p[j]) << (16 * (j & 1));
         }
-#pragma unroll
+#pragma unroll 1
         for (int d = 16; d; d >>= 1)
 #pragma unroll
-            for (int i = 0; i < 4; ++i) k[i] += __shfl_xor_sync(0xffffffff, k[i], d);
+            for (int i = 0; i < P / 2; ++i) k[i] += __shfl_xor_sync(0xffffffff, k[i], d);
         if (lane == 0)
 #pragma unroll
-            for (int i = 0; i < 4; ++i) atomicAdd(c + i, int(k[i]));
+            for (int i = 0; i < P / 2; ++i) atomicAdd(c + i, int(k[i]));
         if (t < 4) cell[4 * ((round + 1) % 3) + t] = 0;                            // last read two rounds ago
         team.sync();
 #pragma unroll
-        for (int i = 0; i < 4; ++i) { y[2 * i] = c[i] & 0xffff; y[2 * i + 1] = u32(c[i]) >> 16; }
-        y[8] = above;
+        for (int i = 0; i < P / 2; ++i) { y[2 * i] = c[i] & 0xffff; y[2 * i + 1] = u32(c[i]) >> 16; }
+        y[P] = above;
         if (round == 0) need = min(want, y[0]);
         if (need <= 0) return;
         const i64 end = hi + 1;
 #pragma unroll
-        for (int j = 0; j < 8; ++j)                                                // the last probe with enough entries counts
-            if (y[j] >= need) { lo = p[j]; hi = (j < 7 ? i64(p[j + 1]) : end) - 1; above = y[j + 1]; split = y[j] == need; }
+        for (int j = 0; j < P; ++j)                                                // the last probe with enough entries counts
+            if (y[j] >= need) { lo = p[j]; hi = (j < P - 1 ? i64(p[j + 1]) : end) - 1; above = y[j + 1]; split = y[j] == need; }
     }
     const int v = int(lo);
+#pragma unroll 1
     for (int e = t; e < n; e += team.n)
         if (split ? x[e] >= v : x[e] > v) take(e);
     int extra = split ? 0 : need - above;                                          // entries equal to ``v`` that still fit
@@ -106,6 +112,7 @@ template <class F> G5D void pick_best(int const* x, int n, int want, int* ws, in
         if (lane == 0) per[wp] = __popc(votes);
         team.sync();
         int rank = __popc(votes & ((1u << lane) - 1)), all = 0;
+#pragma unroll 1
         for (int w = 0; w < team.n >> 5; ++w) {
             if (w < wp) rank += per[w];
             all += per[w];

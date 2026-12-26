@@ -183,8 +183,8 @@ G5D void decide(ExpertArgs const& a, Decision& m, int x, int stride, bool publis
     // The 48 best experts of the row block, ties to the lower expert: rank inside the warp, then in the sorted lists of the others
     int key = __float_as_int(top + 0.f), rank = 0;
     key ^= (key >> 31) & 0x7fffffff;                                               // integers in the order of the floats
-#pragma unroll
-    for (int d = 1; d < 32; ++d) {
+#pragma unroll 4
+    for (int d = 0; d < 32; ++d) {
         const int o = (lane + d) & 31, y = __shfl_sync(0xffffffff, key, o);
         rank += y > key || (y == key && o < lane);
     }
@@ -192,7 +192,7 @@ G5D void decide(ExpertArgs const& a, Decision& m, int x, int stride, bool publis
     __syncthreads();
     int n[7] = {};
     auto more = [&](int d, int i) { const int w = (wp + 1 + d) & 7; return m.sorted[w][i] > key - (w < wp); };
-#pragma unroll
+#pragma unroll 1
     for (int step = 16; step; step >>= 1)
 #pragma unroll
         for (int d = 0; d < 7; ++d) n[d] += more(d, n[d] + step - 1) ? step : 0;
@@ -216,7 +216,7 @@ G5D void decide(ExpertArgs const& a, Decision& m, int x, int stride, bool publis
         if (i < ALLOWED) {
             const float v = m.cand[r][i];
             int better = 0;
-#pragma unroll
+#pragma unroll 8
             for (int j = 0; j < ALLOWED; ++j) {
                 const float y = m.cand[r][j];
                 better += y > v || (y == v && j < i);
@@ -255,7 +255,7 @@ template <class G> G5D int make_list(ExpertArgs const& a, char* buf, int stride,
 #pragma unroll
         for (int j = 0; j < LOADS; ++j)
             if (2 * j < nb) y[j] = seen4(a.use + t * stride + 16 * j);
-        auto four = [](u32 x) { return (x & 0xf) | (x >> 4 & 0xf0) | (x >> 8 & 0xf00) | (x >> 12 & 0xf000); };
+        auto four = [](u32 x) { x &= 0x0f0f0f0f; x = (x | x >> 4) & 0x00ff00ff; return (x | x >> 8) & 0xffff; };      // the low halves of 4 bytes
 #pragma unroll
         for (int j = 0; j < LOADS; ++j) {
             if (2 * j < nb) { const u32 z = four(y[j].x) | four(y[j].y) << 16; rows[t][2 * j] = z; n += __popc(z); }
@@ -356,6 +356,7 @@ template <class G> __global__ void __launch_bounds__(256, 1) expert_kernel(const
             if (!down) {
                 CUtensorMap const* w = shared ? &a.sup : &a.up;
                 const bool single = live && !box, many = box && lane == 0 && j < tiles;
+#pragma unroll 1
                 for (int ks = 0; ks < MH / 64; ++ks, next()) {
                     mbar_wait(empty + s, ph ^ 1);
                     char* b = buf + s * G::STAGE;
@@ -379,6 +380,7 @@ template <class G> __global__ void __launch_bounds__(256, 1) expert_kernel(const
                     __syncwarp();
                     proxy_fence_all();
                 }
+#pragma unroll 1
                 for (int ks = 0; ks < FFN / 64; ++ks, next()) {
                     mbar_wait(empty + s, ph ^ 1);
                     char* b = buf + s * G::STAGE;
@@ -412,67 +414,83 @@ template <class G> __global__ void __launch_bounds__(256, 1) expert_kernel(const
         const int w = t >> 5, t0 = lane & 3, t1 = lane >> 2;
         u16* z = reinterpret_cast<u16*>(buf + G::OUTS);                            // [rows][64 channels] output staging
         auto release = [&](int x) { if (lane == 0) mbar_arrive(empty + x); };
-        auto work = [&](auto rows_, auto down_, Unit const& u) {
-            constexpr int N = decltype(rows_)::value;
+        auto work = [&](auto down_, Unit const& u) {
             constexpr bool DOWN = decltype(down_)::value;
             const int c = u.spare;
-            float A[N / 2], B[N / 2];
-            pin(A); pin(B);
+            float A[16 * NT], B[16 * NT];                                          // the first or second 64 of the unit's channels
             int prev = -1;
-            for (int ks = 0; ks < (DOWN ? FFN : MH) / 64; ++ks) {
-                mbar_wait(full + s, ph);
-                const u32 b = sp(buf) + s * G::STAGE;
-                const u64 da = desc(b), db = desc(b + 8192), dx = desc(b + G::W);
-                wg_fence();
+            auto multiply = [&](auto rows_) {
+                constexpr int N = decltype(rows_)::value;
+                auto &a = reinterpret_cast<float(&)[N / 2]>(A), &b = reinterpret_cast<float(&)[N / 2]>(B);
+                pin(a); pin(b);
+#pragma unroll 1
+                for (int ks = 0; ks < (DOWN ? FFN : MH) / 64; ++ks) {
+                    mbar_wait(full + s, ph);
+                    const u32 at = sp(buf) + s * G::STAGE;
+                    const u64 da = desc(at), db = desc(at + 8192), dx = desc(at + G::W);
+                    wg_fence();
 #pragma unroll
-                for (int q = 0; q < 4; ++q) {
-                    mma_ss<N>(da + 2 * q, dx + 2 * q, A, ks | q);
-                    mma_ss<N>(db + 2 * q, dx + 2 * q, B, ks | q);
+                    for (int q = 0; q < 4; ++q) {
+                        mma_ss<N>(da + 2 * q, dx + 2 * q, a, ks | q);
+                        mma_ss<N>(db + 2 * q, dx + 2 * q, b, ks | q);
+                    }
+                    wg_commit();
+                    if (prev >= 0) {
+                        wg_wait<1>();
+                        release(prev);
+                    }
+                    prev = s;
+                    next();
                 }
-                wg_commit();
-                if (prev >= 0) {
-                    wg_wait<1>();
-                    release(prev);
-                }
-                prev = s;
-                next();
-            }
-            wg_wait<0>();
-            pin(A); pin(B);
+                wg_wait<0>();
+                pin(a); pin(b);
+            };
+            if (NT == 1 || u.rows <= 32) multiply(std::integral_constant<int, 32>{});
+            else multiply(std::integral_constant<int, 32 * NT>{});
             Share const* info = reinterpret_cast<Share const*>(buf + G::INFOS + prev * G::INFO);
             if (!DOWN) release(prev);
+#pragma unroll 1
+            for (int from = 0;; from += 32) {                                      // 32 rows at a time
 #pragma unroll
-            for (int set = 0; set < (DOWN ? 2 : 1); ++set) {
+                for (int set = 0; set < (DOWN ? 2 : 1); ++set) {
 #pragma unroll
-                for (int v2 = 0; v2 < N / 8; ++v2) {                               // rows 8 v2 + 2 t0 + {0, 1}, rounded to BF16
-                    const int r = 8 * v2 + 2 * t0;
-                    float f0 = 1.f, f1 = 1.f;
-                    if (DOWN) { f0 = info[r].w; f1 = info[r + 1].w; }
+                    for (int v2 = 0; v2 < 4; ++v2) {                               // rows 8 v2 + 2 t0 + {0, 1}, rounded to BF16
+                        const int r = 8 * v2 + 2 * t0;
+                        float f0 = 1.f, f1 = 1.f;
+                        if (DOWN) { f0 = info[from + r].w; f1 = info[from + r + 1].w; }
 #pragma unroll
-                    for (int v1 = 0; v1 < 2; ++v1) {
-                        const int q = 4 * v2 + 2 * v1, ch = 16 * w + 8 * v1 + t1;
-                        u32 y;
-                        if (DOWN) {
-                            y = set ? pack2(B[q] * f0, B[q + 1] * f1) : pack2(A[q] * f0, A[q + 1] * f1);
-                        } else {
-                            y = swiglu(pack2(A[q], A[q + 1]), pack2(B[q], B[q + 1]));
+                        for (int v1 = 0; v1 < 2; ++v1) {
+                            const int q = 4 * v2 + 2 * v1, ch = 16 * w + 8 * v1 + t1;
+                            u32 y;
+                            if (DOWN) {
+                                y = set ? pack2(B[q] * f0, B[q + 1] * f1) : pack2(A[q] * f0, A[q + 1] * f1);
+                            } else {
+                                y = swiglu(pack2(A[q], A[q + 1]), pack2(B[q], B[q + 1]));
+                            }
+                            z[r * 64 + ch] = u16(y);
+                            z[r * 64 + 64 + ch] = u16(y >> 16);
                         }
-                        z[r * 64 + ch] = u16(y);
-                        z[r * 64 + 64 + ch] = u16(y >> 16);
                     }
-                }
-                bar(1, 128);
-                for (int y = t; y < u.rows * 8; y += 128) {                          // 16 bytes at a time
-                    const int r = y >> 3, ch = 8 * (y & 7);
-                    const uint4 v = reinterpret_cast<uint4 const*>(z)[y];
-                    if constexpr (!DOWN) {
-                        *reinterpret_cast<uint4*>(a.act + (i64(u.i) * CAP + r) * FFN + c * 64 + ch) = v;
-                    } else {
-                        const int at = info[r].at;
-                        if (at >= 0) *reinterpret_cast<uint4*>(a.out + i64(at) * MH + c * 128 + set * 64 + ch) = v;
+                    bar(1, 128);
+#pragma unroll
+                    for (int y = t; y < 256; y += 128) {                             // 16 bytes at a time
+                        const int r = from + (y >> 3), ch = 8 * (y & 7);
+                        if (r >= u.rows) continue;
+                        const uint4 v = reinterpret_cast<uint4 const*>(z)[y];
+                        if constexpr (!DOWN) {
+                            *reinterpret_cast<uint4*>(a.act + (i64(u.i) * CAP + r) * FFN + c * 64 + ch) = v;
+                        } else {
+                            const int at = info[r].at;
+                            if (at >= 0) *reinterpret_cast<uint4*>(a.out + i64(at) * MH + c * 128 + set * 64 + ch) = v;
+                        }
                     }
+                    bar(1, 128);
                 }
-                bar(1, 128);
+                if (NT == 1 || from + 32 >= u.rows) break;
+                if constexpr (NT > 1) {
+#pragma unroll
+                    for (int i = 0; i < 16; ++i) { A[i] = A[i + 16]; B[i] = B[i + 16]; }
+                }
             }
             if (DOWN) release(prev);
         };
@@ -489,12 +507,8 @@ template <class G> __global__ void __launch_bounds__(256, 1) expert_kernel(const
                 publish(a.state + DOWNS, u.rows);
                 break;
             }
-            auto sized = [&](auto n) {
-                if (u.kind) work(n, std::true_type{}, u);
-                else work(n, std::false_type{}, u);
-            };
-            if (NT == 1 || u.rows <= 32) sized(std::integral_constant<int, 32>{});
-            else sized(std::integral_constant<int, 32 * NT>{});
+            if (u.kind) work(std::true_type{}, u);
+            else work(std::false_type{}, u);
             if (!u.kind) publish(a.done + u.i, 1);
         }
     }
@@ -543,7 +557,7 @@ template <class G> __global__ void __launch_bounds__(256, 1) expert_kernel(const
         f = shfl_sum<5>(f);
         if (lane == 0) part[p >> 5] = f;
         bar(1 + (t >> 7), 128);
-        f = rsqrtf(((part[0] + part[1]) + (part[2] + part[3])) / float(MH) + 1e-6f);
+        f = rsqrt(((part[0] + part[1]) + (part[2] + part[3])) / float(MH) + 1e-6f);
 #pragma unroll
         for (int i = 0; i < 2; ++i) *reinterpret_cast<uint4*>(a.h + i64(r) * MH + 8 * (p + 128 * i)) = norm8(v[i], wn[i], f);
         bar(1 + (t >> 7), 128);

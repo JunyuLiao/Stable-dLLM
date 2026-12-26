@@ -21,13 +21,14 @@ import subprocess
 SRC = Path(__file__).resolve().parent / "csrc"
 FLAGS = ("-std=c++17", "-O3", "-gencode", "arch=compute_90a,code=sm_90a", "-Xcompiler=-fPIC", "-diag-suppress", "1160,128,1886", "-Xptxas=-v")
 _LIB = None
+FORMAT = 2                                         # format of the row blocks, work tables and partial results (``g5_format``)
 
 
 def signatures():
     """``name -> ctypes argument types`` read from the ``extern "C"`` declarations of the sources."""
     kind = lambda a: c_void_p if "*" in a else c_longlong if "i64" in a else c_float if "float" in a else c_int
     return {name: tuple(kind(a) for a in args.split(",")) for p in sorted(SRC.glob("*.cu"))
-            for name, args in re.findall(r'extern "C" int (\w+)\(([^)]*)\)', p.read_text())}
+            for name, args in re.findall(r'extern "C" int (\w+)\(([^)]+)\)', p.read_text())}
 
 
 def nvcc():
@@ -76,10 +77,13 @@ def load(cache_dir=None):
     if _LIB is None:
         if cache_dir is None:
             from experiments.gate5_stage1a_common import PRIVATE_CACHE as cache_dir
-        _LIB = ctypes.CDLL(str(build(cache_dir)))
+        lib = ctypes.CDLL(str(build(cache_dir)))
+        if not hasattr(lib, "g5_format") or lib.g5_format() != FORMAT:            # e.g. a snapshot of older sources
+            raise RuntimeError("the kernels read work tables of another format")
         for name, args in signatures().items():
-            fn = getattr(_LIB, name)
+            fn = getattr(lib, name)
             fn.argtypes, fn.restype = args, c_int
+        _LIB = lib
     return _LIB
 
 

@@ -28,7 +28,7 @@ from experiments.gate5_stage1a_common import BLOCK, D, SHAPE
 TILE, G = 64, 4                                   # tokens per KV tile, query heads per KV head
 STORE8, SELECT, BOS, DENSE, MASK, COMMIT, PART, LIST, ANCHOR = (1 << i for i in range(9))            # RowBlock.flags (g5.cuh)
 ROW_WORDS, SEG_WORDS, SPAN_WORDS, STRIDE, SMS = 12, 8, 3, 16, 132
-PART_ROWS = 132                                   # of a partial attention result (FP32): 128 of output, 4 with the log2 of the rows' softmax sums
+PART_ROWS = 72                                    # memory of a partial attention result, in rows of FP32: 64 shares of 576 bytes, see attn.cu
 SCALE = D ** -0.5
 SCALE2 = float(np.float32(SCALE * 1.4426950408889634))
 
@@ -89,6 +89,12 @@ def deal(counts, blocks):
     return out
 
 
+def place(slot, k, pieces):
+    """``Seg.part`` of piece ``k`` of a query group whose partial results start at ``slot`` (-1: the group is in one piece)."""
+    assert slot + k < 4096 and pieces < 256
+    return slot + k | k << 12 | pieces << 20 if pieces else -1
+
+
 def dense_segments(lanes, nkv, groups, blocks=SMS, stride=STRIDE):
     """Work table of an all-tiles attention pass: ``(segs [blocks, stride, 8], span [groups, 3])``.
 
@@ -103,7 +109,7 @@ def dense_segments(lanes, nkv, groups, blocks=SMS, stride=STRIDE):
             span[qg] = (slot, m, m)
             for k, (j, begin, end) in enumerate(pieces):
                 block = i + n * j
-                segs[block, used[block]] = (qg, kv, begin, end, slot + k if m else -1, length, -1, 0)
+                segs[block, used[block]] = (qg, kv, begin, end, place(slot, k, m), length, -1, 0)
                 used[block] += 1
             slot += m
     for block in np.flatnonzero(used < stride):

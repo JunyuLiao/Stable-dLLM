@@ -98,6 +98,8 @@ extern "C" int g5_head(void const* slices, int n, int rows, void* ids, void* con
     return launch(head_kernel, dim3(rows), 256, 0, static_cast<cudaStream_t>(stream), static_cast<Slice const*>(slices), n, rows,
                   static_cast<int*>(ids), static_cast<float*>(conf));
 }
+// For the loader in Python: libraries and tables of different formats must not meet.
+extern "C" int g5_format() { return FORMAT; }
 // Whether kernels launched from now on may overlap with the one before them (default: yes). Used by the timing ablation.
 extern "C" int g5_overlap(int on, void* stream) {
     overlap() = on;

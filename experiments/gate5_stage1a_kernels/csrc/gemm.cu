@@ -43,13 +43,14 @@ struct alignas(64) GemmArgs {
 // Norm factors of ROWS rows from row ``r`` on (1 without a norm), by a warpgroup. All loads are in flight together.
 template <int ROWS> G5D void norm_factors(GemmArgs const& a, int r, float* fac) {
     const int tt = threadIdx.x & 127, row = tt >> 4, c = 4 * (tt & 15);
+    const float share = 1.f / float(64 * a.k64);                                   // (exact: K is a power of two where a norm is used)
     float4 p[ROWS / 8];
 #pragma unroll
     for (int j = 0; j < ROWS / 8; ++j)
         p[j] = a.sum && c < a.k64 ? *reinterpret_cast<float4 const*>(a.sum + i64(min(r + row + 8 * j, a.m - 1)) * a.k64 + c) : make_float4(0.f, 0.f, 0.f, 0.f);
 #pragma unroll
     for (int j = 0; j < ROWS / 8; ++j) {
-        const float f = rsqrtf(shfl_sum<4>((p[j].x + p[j].y) + (p[j].z + p[j].w)) / float(64 * a.k64) + 1e-6f);
+        const float f = rsqrt(shfl_sum<4>((p[j].x + p[j].y) + (p[j].z + p[j].w)) * share + 1e-6f);
         if (!(tt & 15)) fac[row + 8 * j] = a.sum ? f : 1.f;
     }
 }
@@ -85,80 +86,72 @@ G5D Slice slice_of(u32 const (&k)[3], float z, int c) {                         
 }
 
 // ------------------------------------------------------------------------------------------------ q / k / v epilogue
-// What the epilogue of ROWS rows needs from global memory. A thread takes 8 channels of ROWS / 8 rows. Everything is read at once and
-// early, while the product runs: one row after the other, each with its own wait for memory, took up to 9 us per launch.
-template <int ROWS, int PAIRS> struct HeadRows {
-    static constexpr int N = ROWS / 8, BLOCKS = (ROWS + 31) / 32;                  // rows of a thread, row blocks of all
-    uint4 w, co[N], si[N];                                                         // norm weights; cos and sin of the rows' positions
-    float4 ch[BLOCKS][2];                                                          // FP8 scales of the 8 channels
-    int kv[BLOCKS], start[BLOCKS];                                                 // place in the cache, position of the first row
-    bool fp8[BLOCKS];
+// What the epilogue needs from global memory, for the BLOCKS row blocks that a block's rows belong to. A warp of the producer copies it into shared
+// memory while the product runs: read row by row, each with its own wait for memory, it took up to 9 us per launch.
+template <int BLOCKS_, int PAIRS_> struct HeadData {
+    static constexpr int BLOCKS = BLOCKS_, PAIRS = PAIRS_;
+    char turn[BLOCKS][32][2][2 * PAIRS];                                           // cos and sin of the rows' positions, BF16
+    float chan[BLOCKS][128];                                                       // FP8 scales of the channels
+    uint4 norm[16];                                                                // norm weights
+    int4 at[BLOCKS];                                                               // slot * nkv + head, position of the first row, FP8 copy wanted
 };
-G5D int head_row(int n, int t) { return 8 * n + 2 * (t >> 5) + ((t & 31) >> 4); }    // the ``n``-th row of thread ``t``; a warp takes two at a time
-template <int ROWS, int PAIRS> G5D void read_head(GemmArgs const& a, HeadRows<ROWS, PAIRS>& y, int h, int r, int t) {      // rows from ``r`` on
-    const int c = t & 15, pc = c & (PAIRS / 8 - 1), kind = h < a.nh ? 0 : h < a.nh + a.nkv ? 1 : 2;
-#pragma unroll
-    for (int j = 0; j < y.BLOCKS; ++j) {
-        const int4 rb = *reinterpret_cast<int4 const*>(a.rb + min((r >> 5) + j, (a.m >> 5) - 1));      // slot, start, len, flags
-        y.kv[j] = rb.x * a.nkv + ((h - a.nh) & (a.nkv - 1));
-        y.start[j] = rb.y;
-        y.fp8[j] = kind == 1 && a.k8 && (rb.w & RB_STORE8);
-        if (y.fp8[j])
-#pragma unroll
-            for (int i = 0; i < 2; ++i) y.ch[j][i] = reinterpret_cast<float4 const*>(a.chan + i64(y.kv[j]) * 128 + 8 * c)[i];
-    }
-    if (kind == 2) return;
-    y.w = reinterpret_cast<uint4 const*>(kind ? a.wk : a.wq)[c];
-    if (c < PAIRS / 4)
-#pragma unroll
-        for (int n = 0; n < y.N; ++n) {
-            uint4 const* cs = reinterpret_cast<uint4 const*>(a.cs + i64(y.start[n >> 2] + ((r + head_row(n, t)) & 31)) * 2 * PAIRS);
-            y.co[n] = cs[pc]; y.si[n] = cs[PAIRS / 8 + pc];
-        }
+G5D int head_kind(GemmArgs const& a, int h) { return h < a.nh ? 0 : h < a.nh + a.nkv ? 1 : 2; }        // queries, keys, values
+template <class H> G5D void read_head(GemmArgs const& a, H* y, u64* ready, int h, int r, int j) {       // row block ``j`` of those from row ``r`` on
+    const int kind = head_kind(a, h);
+    const int4 rb = *reinterpret_cast<int4 const*>(a.rb + min((r >> 5) + j, (a.m >> 5) - 1));       // slot, start, len, flags
+    const int kv = rb.x * a.nkv + ((h - a.nh) & (a.nkv - 1));
+    const bool fp8 = kind == 1 && a.k8 && (rb.w & RB_STORE8);
+    y->at[j] = make_int4(kv, rb.y, fp8, 0);
+    if (kind == 2) { mbar_arrive(ready); return; }
+    mbar_expect(ready, sizeof(y->turn[j]) + (fp8 ? sizeof(y->chan[j]) : 0) + (j ? 0 : sizeof(y->norm)));
+    bulk(y->turn[j], a.cs + i64(rb.y) * 2 * H::PAIRS, sizeof(y->turn[j]), ready);
+    if (fp8) bulk(y->chan[j], a.chan + i64(kv) * 128, sizeof(y->chan[j]), ready);
+    if (j == 0) bulk(y->norm, kind ? a.wk : a.wq, sizeof(y->norm), ready);
 }
 G5D u32 rot2(u32 y, u32 z, u32 c, u32 s, bool first) {                              // z = partner half; BF16 after every operation
     const u32 p = pack2(lo(y) * lo(c), hi(y) * hi(c)), q = pack2(lo(z) * lo(s), hi(z) * hi(s));
     return first ? pack2(lo(p) - lo(q), hi(p) - hi(q)) : pack2(lo(p) + lo(q), hi(p) + hi(q));
 }
 
-// The rows ``head_row(n, t)``, FROM <= n < TO, of head ``h``; ``z`` holds the 128 channels of the first of them and the next ones.
-template <int FROM, int TO, int ROWS, int PAIRS> G5D void qkv_rows(GemmArgs const& a, HeadRows<ROWS, PAIRS> const& y, int h, int r, u16 const* z, int t) {
-    const int c = t & 15, kind = h < a.nh ? 0 : h < a.nh + a.nkv ? 1 : 2;
+// ``rows`` rows of head ``h`` from row ``r`` on, by a warpgroup; ``z``: their 128 channels. A thread takes 8 channels of every eighth row.
+template <class H> G5D void qkv_rows(GemmArgs const& a, H const& y, int h, int top, int r, int rows, u16 const* z, int t) {      // ``top``: first row block of ``y``
+    constexpr int PAIRS = H::PAIRS;
+    const int c = t & 15, pc = c & (PAIRS / 8 - 1), kind = head_kind(a, h);
     const bool turn = c < PAIRS / 4, first = (c & (PAIRS / 8)) == 0;
-#pragma unroll
-    for (int n = FROM; n < TO; ++n) {
-        const int i = head_row(n, t), j = n >> 2, row = (r + i) & 31;
-        if (r + i >= a.m) return;                                                  // whole row blocks only
-        uint4 x = reinterpret_cast<uint4 const*>(z)[(i - 8 * FROM) * 16 + c];
-        const i64 at = i64(y.kv[j]) * a.ldkv + (y.start[j] + row) * 128 + 8 * c;
+    const uint4 w = y.norm[c];
+#pragma unroll 1
+    for (int i = 2 * (t >> 5) + ((t & 31) >> 4); i < rows; i += 8) {
+        if (r + i >= a.m) break;                                                   // whole row blocks only
+        const int j = ((r + i) >> 5) - top, row = (r + i) & 31;
+        const int4 cache = y.at[j];
+        const i64 at = i64(cache.x) * a.ldkv + (cache.y + row) * 128 + 8 * c;
+        uint4 x = reinterpret_cast<uint4 const*>(z)[i * 16 + c];
         if (kind == 2) {
             *reinterpret_cast<uint4*>(a.v + at) = x;
             continue;
         }
-        x = norm8(x, y.w, rsqrtf(shfl_sum<4>(sq8(x)) / 128.f + 1e-6f));
+        x = norm8(x, w, rsqrt(shfl_sum<4>(sq8(x)) / 128.f + 1e-6f));
         const uint4 p = make_uint4(shx(x.x, PAIRS / 8), shx(x.y, PAIRS / 8), shx(x.z, PAIRS / 8), shx(x.w, PAIRS / 8));
         if (turn) {
-            const uint4 co = y.co[n], si = y.si[n];
+            const uint4 co = reinterpret_cast<uint4 const*>(y.turn[j][row][0])[pc], si = reinterpret_cast<uint4 const*>(y.turn[j][row][1])[pc];
             x = make_uint4(rot2(x.x, p.x, co.x, si.x, first), rot2(x.y, p.y, co.y, si.y, first),
                            rot2(x.z, p.z, co.z, si.z, first), rot2(x.w, p.w, co.w, si.w, first));
         }
         if (kind == 0) {
-            *reinterpret_cast<uint4*>(a.q + ((i64((r >> 5) + j) * a.nkv + (h >> 2)) * 128 + (h & 3) * 32 + row) * 128 + 8 * c) = x;
+            *reinterpret_cast<uint4*>(a.q + ((i64((r + i) >> 5) * a.nkv + (h >> 2)) * 128 + (h & 3) * 32 + row) * 128 + 8 * c) = x;
             continue;
         }
         *reinterpret_cast<uint4*>(a.k + at) = x;
-        if (y.fp8[j]) {
-            const float4 f0 = y.ch[j][0], f1 = y.ch[j][1];
-            const float f[8] = {lo(x.x), hi(x.x), lo(x.y), hi(x.y), lo(x.z), hi(x.z), lo(x.w), hi(x.w)}, ch[8] = {f0.x, f0.y, f0.z, f0.w, f1.x, f1.y, f1.z, f1.w};
-            u32 b[2] = {0, 0};
+        if (!cache.z) continue;
+        const u32 b[4] = {x.x, x.y, x.z, x.w};
+        float const* scale = y.chan[j] + 8 * c;
+        u32 e[2] = {0, 0};
 #pragma unroll
-            for (int k = 0; k < 8; k += 2) {
-                const float2 g = make_float2(fminf(fmaxf(f[k] / ch[k], -448.f), 448.f), fminf(fmaxf(f[k + 1] / ch[k + 1], -448.f), 448.f));
-                const __nv_fp8x2_storage_t e = __nv_cvt_float2_to_fp8x2(g, __NV_SATFINITE, __NV_E4M3);
-                b[k >> 2] |= u32(e) << (8 * (k & 2));
-            }
-            *reinterpret_cast<uint2*>(a.k8 + i64(y.kv[j]) * a.ldk8 + (y.start[j] + row) * 128 + 8 * c) = make_uint2(b[0], b[1]);
+        for (int k = 0; k < 4; ++k) {
+            const float2 g = make_float2(fminf(fmaxf(lo(b[k]) / scale[2 * k], -448.f), 448.f), fminf(fmaxf(hi(b[k]) / scale[2 * k + 1], -448.f), 448.f));
+            e[k >> 1] |= u32(__nv_cvt_float2_to_fp8x2(g, __NV_SATFINITE, __NV_E4M3)) << (16 * (k & 1));
         }
+        *reinterpret_cast<uint2*>(a.k8 + i64(cache.x) * a.ldk8 + (cache.y + row) * 128 + 8 * c) = make_uint2(e[0], e[1]);
     }
 }
 
@@ -167,17 +160,20 @@ G5D uint4 add_rows(uint4 o, uint4 x) {                                          
     return make_uint4(pack2(lo(o.x) + lo(x.x), hi(o.x) + hi(x.x)), pack2(lo(o.y) + lo(x.y), hi(o.y) + hi(x.y)),
                       pack2(lo(o.z) + lo(x.z), hi(o.z) + hi(x.z)), pack2(lo(o.w) + lo(x.w), hi(o.w) + hi(x.w)));
 }
-template <int RW_, int NWG_, int CH_, int CL_, int KC_ = 1> struct Cut {
+template <int RW_, int NWG_, int CH_, int CL_, int KC_ = 1, int MORE_ = 0> struct Cut {      // MORE: shared memory for an epilogue
     static constexpr int RW = RW_, NWG = NWG_, CH = CH_, CL = CL_, KC = KC_;
     static constexpr int SH = CL / KC, R = RW / KC;                                // blocks that share weight tiles; rows a warpgroup finishes
     static constexpr int ROWS = NWG * RW, OUT = RW * 128;                          // rows of a block; bytes: outputs that a warpgroup stages
     static constexpr int W = 64 * 128, X = RW * 128, STAGE = CH * W + NWG * X, SUMS = KC > 1 ? CH * 256 * RW : 0;       // SUMS: partial sums
-    static constexpr int FIT = (SMEM_MAX - NWG * OUT - SUMS - 2048) / STAGE, ST = FIT < 16 ? FIT : 16;
+    static constexpr int MORE = MORE_, FIT = (SMEM_MAX - NWG * OUT - SUMS - MORE - 2048) / STAGE, ST = FIT < 16 ? FIT : 16;
     static constexpr int TRADE = ST * STAGE + NWG * OUT, BAR = TRADE + SUMS;
-    static constexpr int FAC = BAR + 2 * ST * 8, GOT = FAC + NWG * RW * 4, BYTES = GOT + 8;               // FAC: norm factor of every row
+    static constexpr int FAC = BAR + 2 * ST * 8, GOT = FAC + NWG * RW * 4, OWN = (GOT + 24 + 15) & ~15, BYTES = OWN + MORE;      // FAC: norm factor of every row
     static constexpr int PART = CH * 64 / SH;                                      // weight lines a block loads per stage ...
     static constexpr int LINES = PART < 64 ? PART : 64, NW = PART / LINES;         // ... in NW loads of LINES lines
     static_assert(LINES >= 32 && ST >= 3 && (KC == 1 || (KC == CL && NWG == 1)));
+    // Modes 4 and 5: the same cut with room for the data of the head epilogue
+    template <int PAIRS> using Head = HeadData<(NWG * R + 31) / 32, PAIRS>;
+    template <int PAIRS> using WithHead = Cut<RW, NWG, CH, CL, KC, int(sizeof(Head<PAIRS>))>;
 };
 
 // KC > 1: every block of the cluster has summed its part of K for all rows. Each finishes R of them: it sends every block (itself too)
@@ -214,7 +210,9 @@ __global__ void __launch_bounds__((G::NWG + 1) * 128, 1) gemm_kernel(const __gri
     constexpr int OUTS = MODE == 2 ? 64 : 64 * CH;                                 // output channels of a block's tile
     constexpr int WORDS = OUTS * R / 256;                                          // pairs of outputs per thread
     extern __shared__ __align__(1024) char buf[];
-    u64 *full = reinterpret_cast<u64*>(buf + G::BAR), *empty = full + ST;
+    u64 *full = reinterpret_cast<u64*>(buf + G::BAR), *empty = full + ST, *got = reinterpret_cast<u64*>(buf + G::GOT), *ready = got + 1, *done = got + 2;
+    using Head = typename G::template Head<MODE == 4 ? 64 : 32>;                   // modes 4, 5: ``ready`` when loaded, ``done`` after its use
+    Head* head = reinterpret_cast<Head*>(buf + G::OWN);
     const int t = threadIdx.x, wg = t >> 7, rank = blockIdx.x % CL, mate = SH > 1 ? rank : 0;
     auto slices = [&] { return KC > 1 ? a.k64 / KC : a.k64; };                     // the block's part of K, in steps of 64 ...
     auto from = [&](int ks) { return KC > 1 ? rank * slices() + ks : ks; };        // ... and where it starts
@@ -223,7 +221,8 @@ __global__ void __launch_bounds__((G::NWG + 1) * 128, 1) gemm_kernel(const __gri
     auto row0 = [&](int u) { return ((u % a.stack) * SH + mate) * G::ROWS; };
     if (t == NWG * 128) {
         for (int s = 0; s < ST; ++s) { mbar_init(full + s, 1); mbar_init(empty + s, 4 * NWG * SH); }
-        if (KC > 1) mbar_init(reinterpret_cast<u64*>(buf + G::GOT), 4 * KC);
+        if (KC > 1) mbar_init(got, 4 * KC);
+        if (MODE >= 4) { mbar_init(ready, Head::BLOCKS); mbar_init(done, 4 * NWG); }
         if (CL > 1) init_fence();
     }
     __syncthreads();
@@ -265,6 +264,14 @@ __global__ void __launch_bounds__((G::NWG + 1) * 128, 1) gemm_kernel(const __gri
                 }
             }
         }
+        if (const int j = t - (NWG * 128 + 32); MODE >= 4 && j >= 0 && j < Head::BLOCKS) {      // the second warp, a lane per row block
+            dep_wait();
+            u32 k = 0;
+            for (int u = first; u < a.units; u += clusters, ++k) {
+                if (k) mbar_wait(done, (k - 1) & 1);
+                read_head(a, head, ready, a.head + (chan0(u) >> 7), row0(u) + (KC > 1 ? rank * R : 0), j);
+            }
+        }
         if (CL > 1) cluster_sync();                                              // nobody leaves while a peer may still send
         return;
     }
@@ -272,7 +279,7 @@ __global__ void __launch_bounds__((G::NWG + 1) * 128, 1) gemm_kernel(const __gri
     const int tt = t & 127, lane = tt & 31, w = tt >> 5, t0 = lane & 3, t1 = lane >> 2;
     u16* z = reinterpret_cast<u16*>(buf + ST * G::STAGE + wg * G::OUT);            // [RW][64] output staging
     float* fac = reinterpret_cast<float*>(buf + G::FAC) + wg * RW;                 // [RW] norm factors
-    int known = -1;                                                                // their first row
+    int known = -1, unit = 0;                                                      // their first row; units done
     dep_wait();
     auto release = [&](int x) {
         if (lane) return;
@@ -291,7 +298,6 @@ __global__ void __launch_bounds__((G::NWG + 1) * 128, 1) gemm_kernel(const __gri
         constexpr int COLS = 64, PASSES = OUTS / COLS, UNITS = COLS / 8;           // channels per pass; 8 per unit of 16 bytes
         constexpr int MINE = (R * UNITS + 127) / 128;                              // units of a thread per pass (of half the threads if R is 8)
         uint4 old[MODE == 1 ? PASSES * MINE : 1];                                   // mode 1: the residual
-        HeadRows<R, (MODE == 4 ? 64 : 32)> head;                                   // modes 4, 5
         auto place = [&](int g, int i) { return make_int2(r + 16 * i + (tt >> 3), c + g * COLS + 8 * (tt & 7)); };      // row and channel of a unit
         auto inside = [&](int2 x) { return x.x < a.m && x.y < a.n && (R > 8 || tt < R * UNITS); };
         auto read = [&] {
@@ -301,7 +307,6 @@ __global__ void __launch_bounds__((G::NWG + 1) * 128, 1) gemm_kernel(const __gri
 #pragma unroll
                     for (int i = 0; i < MINE; ++i)
                         if (inside(place(g, i))) old[g * MINE + i] = *reinterpret_cast<uint4 const*>(a.res + i64(place(g, i).x) * a.ldr + place(g, i).y);
-            if constexpr (MODE >= 4) read_head(a, head, a.head + (c >> 7), r, tt);
         };
         if (R <= 64) read();
         float A[CH * (RW / 2)];
@@ -343,30 +348,30 @@ __global__ void __launch_bounds__((G::NWG + 1) * 128, 1) gemm_kernel(const __gri
         };
         if constexpr (KC > 1) {
             float S[CH * R / 2];
-            collect<G>(A, S, reinterpret_cast<float4*>(buf + G::TRADE), reinterpret_cast<u64*>(buf + G::GOT), rank, tt);
+            collect<G>(A, S, reinterpret_cast<float4*>(buf + G::TRADE), got, rank, tt);
             finish(S);
         } else {
             finish(A);
         }
         if (R > 64) read();
         if constexpr (MODE >= 4) {                                                 // all 128 channels of as many rows as fit
-            constexpr int AT_ONCE = KC > 1 ? R : R / 2;
+            constexpr int AT_ONCE = KC > 1 ? R : R / 2, N = AT_ONCE / 4;
+            mbar_wait(ready, unit++ & 1);
+#pragma unroll 1
+            for (int from = 0; from < R; from += AT_ONCE) {
 #pragma unroll
-            for (int part = 0; part < R / AT_ONCE; ++part) {
-#pragma unroll
-                for (int i = 0; i < AT_ONCE / 4; ++i)
-#pragma unroll
-                    for (int g = 0; g < 2; ++g) {
-                        const int row = 8 * (i >> 1) + 2 * t0, ch = g * 64 + 16 * w + 8 * (i & 1) + t1;
-                        const u32 p = P[g * (R / 4) + part * (AT_ONCE / 4) + i];
-                        z[row * 128 + ch] = u16(p);
-                        z[row * 128 + 128 + ch] = u16(p >> 16);
-                    }
+                for (int i = 0; i < 2 * N; ++i) {                                  // the pairs of outputs of the first or the last 64 channels
+                    const int k = i % N, row = 8 * (k >> 1) + 2 * t0, ch = (i / N) * 64 + 16 * w + 8 * (k & 1) + t1;
+                    const u32 p = P[(i / N) * (R / 4) + k];
+                    z[row * 128 + ch] = u16(p);
+                    z[row * 128 + 128 + ch] = u16(p >> 16);
+                    if (AT_ONCE < R) P[(i / N) * (R / 4) + k] = P[(i / N) * (R / 4) + k + (AT_ONCE < R ? N : 0)];        // the next rows move up
+                }
                 bar(1 + wg, 128);
-                if (part == 0) qkv_rows<0, AT_ONCE / 8>(a, head, a.head + (c >> 7), r, z, tt);
-                else qkv_rows<R / 8 - AT_ONCE / 8, R / 8>(a, head, a.head + (c >> 7), r, z, tt);
+                qkv_rows(a, *head, a.head + (c >> 7), (r - (KC > 1 ? 0 : wg * RW)) >> 5, r + from, AT_ONCE, z, tt);
                 bar(1 + wg, 128);
             }
+            if (lane == 0) mbar_arrive(done);
             continue;
         }
         u32 best[3] = {NO_LOGIT, NO_LOGIT, NO_LOGIT};                              // mode 3
@@ -446,8 +451,8 @@ template <class G> int run(GemmArgs& a, int mode, void const* w, void const* x, 
         if (mode == 3) return fire<G, 3>(a, w, x, k, lines, ldx, blocks, s);
     }
     if constexpr (G::CH == 2 && G::RW <= 64) {
-        if (mode == 4) return fire<G, 4>(a, w, x, k, lines, ldx, blocks, s);
-        if (mode == 5) return fire<G, 5>(a, w, x, k, lines, ldx, blocks, s);
+        if (mode == 4) return fire<typename G::template WithHead<64>, 4>(a, w, x, k, lines, ldx, blocks, s);
+        if (mode == 5) return fire<typename G::template WithHead<32>, 5>(a, w, x, k, lines, ldx, blocks, s);
     }
     return -1;
 }

@@ -171,6 +171,17 @@ G5D u32 pack2(float a, float b) {
     asm("cvt.rn.bf16x2.f32 %0, %1, %2;" : "=r"(y) : "f"(b), "f"(a));                   // ``a`` in the low half
     return y;
 }
+G5D u32 half2(float a, float b) {                                                 // two 16-bit floats, ``a`` in the low half
+    u32 y;
+    asm("{ .reg .f16 l, h; cvt.rn.f16.f32 l, %1; cvt.rn.f16.f32 h, %2; mov.b32 %0, {l, h}; }" : "=r"(y) : "f"(a), "f"(b));
+    return y;
+}
+G5D float half_at(u32 x, int i) {
+    float y;
+    if (i) asm("{ .reg .f16 l, h; mov.b32 {l, h}, %1; cvt.f32.f16 %0, h; }" : "=f"(y) : "r"(x));
+    else asm("{ .reg .f16 l, h; mov.b32 {l, h}, %1; cvt.f32.f16 %0, l; }" : "=f"(y) : "r"(x));
+    return y;
+}
 G5D float lo(u32 x) { u32 y = x << 16; return *reinterpret_cast<float*>(&y); }
 G5D float hi(u32 x) { u32 y = x & 0xffff0000u; return *reinterpret_cast<float*>(&y); }
 G5D float sq8(uint4 v) {                                                            // sum of 8 squares
@@ -204,7 +215,9 @@ template <int STEPS> G5D float shfl_max(float x, int first = 1) {
     return x;
 }
 constexpr float LOG2E = 1.4426950408889634f, LN2 = 0.6931471805599453f;
+G5D float rsqrt(float x) { float y; asm("rsqrt.approx.ftz.f32 %0, %1;" : "=f"(y) : "f"(x)); return y; }       // rsqrtf without the care for tiny ``x``
 G5D float rcp(float x) { float y; asm("rcp.approx.ftz.f32 %0, %1;" : "=f"(y) : "f"(x)); return y; }
+G5D int again(int x) { asm volatile("" : "+r"(x)); return x; }                // derive values from ``x`` here instead of keeping them in registers
 G5D float silu(float x) { return x * rcp(1.f + ex2(-LOG2E * x)); }
 G5D u32 swiglu(u32 g, u32 u) {                                                     // two outputs; BF16 after every operation, as the model code
     const u32 s = pack2(silu(lo(g)), silu(hi(g)));
@@ -216,6 +229,10 @@ G5D u32 swiglu(u32 g, u32 u) {                                                  
 G5D float ex2n(float x) { float y; asm("ex2.approx.f32 %0, %1;" : "=f"(y) : "f"(x)); return y; }      // keeps subnormals
 G5D float expn(float x) { return ex2n(x * LOG2E); }                                                       // tl.exp
 G5D float div_full(float a, float b) { float y; asm("div.full.f32 %0, %1, %2;" : "=f"(y) : "f"(a), "f"(b)); return y; }
+// a / b, correctly rounded, for many ``a`` and one ``b``: the steps of the compiler's own division (which adds a check for the extremes of the
+// number range: |a| and |b| must be above 2^-100 or so, or ``a`` = 0).
+G5D float refined_rcp(float b) { const float r = rcp(b); return fmaf(r, fmaf(-b, r, 1.f), r); }
+G5D float div_by(float a, float b, float r) { const float q = a * r; return fmaf(r, fmaf(-b, q, a), q); }
 G5D float fmz(float a, float b, float c) { float y; asm("fma.rn.ftz.f32 %0, %1, %2, %3;" : "=f"(y) : "f"(a), "f"(b), "f"(c)); return y; }
 G5D float log_core(float x, int off, float& f) {                                                           // returns the exponent part
     const bool tiny = x < 1.1754943508222875e-38f;
@@ -255,6 +272,8 @@ G5D float log2_ref(float x) {                                                   
 }
 
 // ------------------------------------------------------------------------------------------------ descriptors of a pass
+constexpr int FORMAT = 2;           // number of their format: raise it (also in ``__init__.py``) when a table or the partial results change
+
 // One 32-token block of one request in one forward pass. The table lives in device memory: a captured graph serves any
 // request, position, length and budget.
 struct RowBlock {
@@ -277,7 +296,7 @@ struct Seg {
     int qg;                         // query group (row block * nkv + KV head), -1 ends the block's table
     int kv;                         // KV head in the cache (slot * nkv + KV head)
     int begin, end;                 // entries of the list, or tiles when ``list`` is -1
-    int part;                       // partial-result slot, -1 = complete (write the output)
+    int part;                       // partial result: its slot (12 bits), piece k of its query group (8), pieces of the group (8); -1: complete, write the output
     int len;                        // visible tokens
     int list;                       // list id or -1
     int fold;                       // 4-bit mask of heads that fold token 0 (token-masked mode: first visible token)
