@@ -671,7 +671,9 @@ def cmd_live(args):
                 reqs = [en.Request(f"{gi}:{i}", p[-length:], args.tokens) for i, p in enumerate(group)]
                 for rep in range(args.repeats + 1):
                     for a in arms if rep % 2 else arms[::-1]:
-                        e.gpu, e.kinds, e.paced, e.busy, e.rested = 0., {}, bool(rep % 2), BURST + 1, 0.
+                        e.gpu, e.kinds, e.paced, e.busy, e.rested = 0., {}, bool(rep % 2), 0., 0.
+                        if e.paced:
+                            time.sleep(1.)                         # the clock recovers from the decode before
                         for q in reqs:
                             q.reset()
                         before, w0 = gate.snapshot(), time.monotonic()
