@@ -155,6 +155,45 @@ def test_dg_schedule_rows_follow_the_frozen_policy():
     assert dg.Schedule("allkept_fa4").step(1, 1, 1256, 1000) == ("held", dg.step_row(1256, 1000, base=0))
 
 
+def test_dg_softmax_kernels_get_fixed_block_sizes():
+    from experiments import gate5_stage1a_dg as dg
+
+    class Config:
+        def __init__(self, kwargs, num_warps, num_stages):
+            self.kwargs, self.num_warps, self.num_stages = kwargs, num_warps, num_stages
+
+    class Tuner:
+        """What ``CachingAutotuner`` does as far as it matters here: one launcher per configuration that is left."""
+        def __init__(self, name, *configs):
+            self.inductor_meta, self.compile_results, self.launchers, self._cached_launcher, self.built = dict(kernel_name=name), list(configs), [], "old", 0
+
+        def precompile(self, warm_cache_only=False, reload_kernel=None):
+            if not warm_cache_only:
+                self._make_launchers()
+
+        def _make_launchers(self):
+            self.launchers = [types.SimpleNamespace(config=x) for x in self.compile_results]
+
+        def _ensure_kernel_loaded(self):
+            pass
+
+        def _precompile_config(self, config):
+            self.built += 1
+            return config
+    done = dg.fix_softmax_blocks(Tuner)
+    name = "triton_per_fused__log_softmax"
+    kwargs, warps = dg.SOFTMAX[name]
+    wrong, two, right = (Tuner(name + "_8", *(Config(dict(XBLOCK=x), warps, 1) for x in v)) for v in ((32,), (1, 32), (kwargs["XBLOCK"],)))
+    other, worker = Tuner("triton_poi_fused__log_softmax__to_copy_exp_14", Config(dict(XBLOCK=512), 8, 1)), Tuner(name + "_8", Config(dict(XBLOCK=32), 2, 1))
+    for x in (wrong, two, right, other):
+        x.precompile(reload_kernel=None)
+    worker.precompile(warm_cache_only=True)
+    for x in (wrong, two, right):
+        assert [(v.config.kwargs, v.config.num_warps, v.config.num_stages) for v in x.launchers] == [(kwargs, warps, 1)]
+    assert (wrong.built, two.built, right.built, other.built, worker.built) == (1, 1, 0, 0, 0) and wrong._cached_launcher is None
+    assert other.launchers[0].config.kwargs == dict(XBLOCK=512) and worker.compile_results[0].kwargs == dict(XBLOCK=32) and done == [name] * 3
+
+
 # ------------------------------------------------------------------------------------------------ samplers
 class Rule:
     """Plain Python version of ``sample_kernel`` (engine.cu). ``draw(n)`` returns a random index below ``n``."""

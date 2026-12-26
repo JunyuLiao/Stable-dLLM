@@ -318,6 +318,7 @@ def main(argv=None):
             use_sampler(worker, kind)
             for arm in (None, STABLE):
                 dg.request(worker, sparse, fit(exposed(1)[0], 16384), arm=arm, seed=1, max_tokens=512)
+        assert set(sparse.softmax) == set(dg.SOFTMAX), "a softmax kernel of the sampling step was not found"
         layers = {"vllm": None}
         if args.mode == "FULL":
             layers["native"] = sparse.capture_backbone()
@@ -328,7 +329,7 @@ def main(argv=None):
             for cmd in args.cmds:
                 results[cmd] = dict(parity=cmd_parity, steps=cmd_steps, live=cmd_live)[cmd](args, worker, sparse, r, d2i, gate, layers)
                 c.write_timed(c.STUDY / "bench" / f"dg_{args.mode.lower()}_{args.tag}.json", clk, model="dg", mode=args.mode, flags=binding,
-                              results=results, ranks=args.ranks, max_tokens=args.max_tokens)
+                              results=results, ranks=args.ranks, max_tokens=args.max_tokens, softmax_blocks={k: [v[0], v[1], sparse.softmax.count(k)] for k, v in dg.SOFTMAX.items()})
     c.finish_timed()
     print("done dg", args.mode, args.cmds, f"lease {c.lease_hours():.3f} h", flush=True)
     sys.stdout.flush()

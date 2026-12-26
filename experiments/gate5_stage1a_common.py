@@ -30,6 +30,9 @@ RECEIPTS = STUDY / "receipts"
 BASELINE = RECEIPTS / "read_only_baseline.json"
 FINAL = STUDY / "final_report/attempt001"
 TARGET_HOURS, SOFT_CUTOFF_HOURS, WATCHDOG_HOURS, HARD_CAP_HOURS = (10.0, 15.0), 16.0, 17.6, 18.0
+AMENDMENT = STUDY / "protocol/amendment_convergence_check.json"           # the outcome of the check at 16 h: go on until then, and why
+if AMENDMENT.exists():
+    SOFT_CUTOFF_HOURS = min(json.loads(AMENDMENT.read_text())["continue_until_hours"], WATCHDOG_HOURS)
 
 BLOCK, D = 32, 128
 SHAPE = {"sdar": dict(NH=32, NKV=8, L=36, H=4096, VOCAB=151936, PAIRS=64, THETA=1e6, MAXPOS=32768),

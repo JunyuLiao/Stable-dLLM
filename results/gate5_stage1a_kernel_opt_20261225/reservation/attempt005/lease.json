@@ -1,0 +1,18 @@
+{
+ "advisory_lock": "<host>/dllm_gpu_GPU-1ef41b0c-39fa-fea6-ec30-392d06c5e0ee.lock",
+ "client_environment_sha256": "9d08e3e99be115978909d1d6ffeb649e94602109200fb519188ddc47af2f55ed",
+ "enforcement": "NVIDIA EXCLUSIVE_PROCESS plus private persistent MPS owner",
+ "gpu_uuid": "GPU-1ef41b0c-39fa-fea6-ec30-392d06c5e0ee",
+ "keeper_pid": 87375,
+ "keeper_start_ticks": 449502695,
+ "mps_server_pid": 87444,
+ "mps_server_start_ticks": 449502825,
+ "original_compute_mode": "DEFAULT",
+ "owner": "LLaDA value-kernel optimization",
+ "pid": 87362,
+ "pid_start_ticks": 449502665,
+ "release_condition": "explicit release after optimization, validation and reporting complete",
+ "source_sha256": "01914a8b6d016924bb866561915d00b664f95841049a579f8e80823060a57532",
+ "started_utc": "2026-12-25T18:40:59.612473+00:00",
+ "status": "released"
+}

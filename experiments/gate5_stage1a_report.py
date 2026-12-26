@@ -35,7 +35,7 @@ TAGS = {}
 
 def load(folder, name, kind):
     """A measurement file by the tag chosen for its kind (``--tags kind=tag``; default ``final``), or ``None``."""
-    p = c.STUDY / folder / f"{name}_{TAGS.get(kind, 'final_short' if kind == 'parity_short' else 'final')}.json"
+    p = c.STUDY / folder / f"{name}_{TAGS.get(kind, {'parity_short': 'final_short', 'dg_parity': 'final_parity'}.get(kind, 'final'))}.json"
     if not p.exists():
         print(f"missing: {c.rel(p)}")
         return None
@@ -317,26 +317,27 @@ def parity():
     runs, repeats = {}, {}
     for mode in ("full", "piecewise"):
         f = load("bench", f"dg_{mode}", "dg")
+        same = f if mode == "full" else load("bench", f"dg_{mode}", "dg_parity")       # run again with the sampler's block sizes of the other build
         for x in (f or {}).get("results", {}).get("live", []):
             repeats.setdefault((mode, x["path"], x["layers"], x["arm"], x["length"]), []).append(x["output_sha256"])
-        for x in (f or {}).get("results", {}).get("parity", []):
+        for x in (same or {}).get("results", {}).get("parity", []):
             runs[mode, x["path"], x["layers"], x.get("sampler", "native"), x["arm"], x["item"], x["length"]] = x["output_sha256"], x["N"]
     if runs:
-        def compare(first, second, bar=False):
+        def compare(first, second):
             """Outputs of ``first`` = (build, path, layers, sampling step, arm) and ``second`` on the same prompts."""
             pairs = [(k[5:], v, runs[(*second, *k[5:])]) for k, v in runs.items() if k[:5] == first and (*second, *k[5:]) in runs]
             differ = [dict(item=i, prompt_tokens=n, steps=[v[1], w[1]]) for (i, n), v, w in pairs if v[0] != w[0]]
             name = f"{' '.join(first)} = {' '.join(second)}"
             out.setdefault("dg_outputs", []).append(dict(compared=name, requests=len(pairs), identical=len(pairs) - len(differ), different=differ))
             if pairs:
-                (bars if bar else gates)["dg: " + name] = not differ
+                gates["dg: " + name] = not differ
         sparse = "a2:carry:r4", "fix@95"
         for mode, layers, step in (("full", "native", "native"), ("full", "vllm", "native"), ("piecewise", "vllm", "native"), ("piecewise", "vllm", "observed")):
             compare((mode, "new", layers, step, "allkept_fa4"), (mode, "new", layers, step, "dense"))
-        for arm in ("dense", *sparse):
+        for arm in ("dense", "allkept_fa4", *sparse):
             compare(("piecewise", "new", "vllm", "observed", arm), ("piecewise", "frozen", "vllm", "observed", arm))
             compare(("piecewise", "new", "vllm", "native", arm), ("piecewise", "new", "vllm", "observed", arm))
-            compare(("full", "new", "vllm", "native", arm), ("piecewise", "new", "vllm", "native", arm), bar=True)   # vLLM's two builds, its own dense path included
+            compare(("full", "new", "vllm", "native", arm), ("piecewise", "new", "vllm", "native", arm))             # vLLM's two builds, its own dense path included
     if repeats:                                                            # the same request again, on other pages of the KV cache
         changed = [":".join(map(str, k)) for k, v in repeats.items() if len(set(v)) > 1]
         out["dg_repeated_requests"] = dict(requests=len(repeats), runs_of_each=min(map(len, repeats.values())), changed=changed)

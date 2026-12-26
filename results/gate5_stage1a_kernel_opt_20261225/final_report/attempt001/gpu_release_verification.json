@@ -1,0 +1,89 @@
+{
+ "after": {
+  "clocks_sm_mhz": 345,
+  "compute_apps": 0,
+  "compute_mode": "Default",
+  "ecc_uncorrected": 0,
+  "memory_used_mib": 0,
+  "utilization_pct": 0
+ },
+ "before": {
+  "clocks_sm_mhz": 1980,
+  "compute_apps": 2,
+  "compute_mode": "Exclusive_Process",
+  "ecc_uncorrected": 0,
+  "memory_used_mib": 588,
+  "utilization_pct": 0
+ },
+ "clock_receipts": {
+  "failed_resets": [],
+  "files": 41,
+  "note": "the lock is device-wide, so the final reset clears every earlier one"
+ },
+ "compute_apps": 0,
+ "compute_mode": "Default",
+ "ecc_uncorrected": 0,
+ "final_rgc_returncode": 0,
+ "gate": "5-stage1a",
+ "lease_hours_at_request": 16.4713,
+ "lease_hours_total": 16.4718,
+ "leases": [
+  {
+   "attempt": "attempt001",
+   "hours": 1.4766
+  },
+  {
+   "attempt": "attempt002",
+   "hours": 0.0477
+  },
+  {
+   "attempt": "attempt003",
+   "hours": 1.8773
+  },
+  {
+   "attempt": "attempt004",
+   "hours": 0.5435
+  },
+  {
+   "attempt": "attempt005",
+   "hours": 0.247
+  },
+  {
+   "attempt": "attempt006",
+   "hours": 0.1858
+  },
+  {
+   "attempt": "attempt007",
+   "hours": 0.5189
+  },
+  {
+   "attempt": "attempt008",
+   "hours": 1.1357
+  },
+  {
+   "attempt": "attempt009",
+   "hours": 1.6291
+  },
+  {
+   "attempt": "attempt010",
+   "hours": 6.5449
+  },
+  {
+   "attempt": "attempt011",
+   "hours": 2.2653
+  }
+ ],
+ "lock_mhz": 1755,
+ "memory_used_mib": 0,
+ "private_cache_deleted": true,
+ "release_returncode": 0,
+ "released": {
+  "restored_compute_mode": "DEFAULT",
+  "status": "released",
+  "utc": "2026-12-26T11:48:23.073990+00:00"
+ },
+ "sm_clock_after_final_rgc_mhz": 1980,
+ "utc": "2026-12-26T11:48:27.716967+00:00",
+ "utilization_pct": 0,
+ "verified": true
+}

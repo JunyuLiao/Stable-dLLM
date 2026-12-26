@@ -1,0 +1,763 @@
+{
+ "branch": "multi-models",
+ "clock": {
+  "after": {
+   "mem_mhz": 2619.0,
+   "power_w": 443.42,
+   "sm_mhz": 1830.0,
+   "temp_c": 51.0,
+   "throttle": "0x0000000000000024"
+  },
+  "before": {
+   "mem_mhz": 2619.0,
+   "power_w": 130.53,
+   "sm_mhz": 1755.0,
+   "temp_c": 41.0,
+   "throttle": "0x0000000000000000"
+  },
+  "locked": true,
+  "mhz": 1755,
+  "reset_returncode": 0,
+  "reset_utc": "2026-12-26T05:58:24.779299+00:00",
+  "stderr": "",
+  "stdout": "GPU clocks set to \"(gpuClkMin 1755, gpuClkMax 1755)\" for GPU 00000000:04:00.0\nAll done.",
+  "utc": "2026-12-26T05:57:08.792656+00:00"
+ },
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "README.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "5-stage1a",
+ "git_commit": "deebfd9b9090297cfd45344bc8f283d97a235863",
+ "lease_hours": 10.8014,
+ "model": "sdar",
+ "note": "Stage 0 probe items; outputs are not scored",
+ "records": [
+  {
+   "arm": "native_dense",
+   "blocks": 44,
+   "finished": 1,
+   "full_pass_mean_ms": 5.800222943031544,
+   "full_pass_ms": 5.792301148176193,
+   "full_passes": 293,
+   "items": 5,
+   "kind": "parity",
+   "mean_live": 0.9898648648648649,
+   "ms_per_step": 5.876788898107338,
+   "new_tokens": 1249,
+   "panel": "math",
+   "passes": 296,
+   "prefill_seconds": 0.013359658420085907,
+   "prompts": [
+    [
+     96,
+     0.00669
+    ],
+    [
+     96,
+     0.00667
+    ]
+   ],
+   "seconds": 1.735258805565536,
+   "slots": 1,
+   "steps": 293
+  },
+  {
+   "arm": "a4b:c2:r4@95",
+   "blocks": 43,
+   "finished": 1,
+   "full_pass_mean_ms": 6.187001299990182,
+   "full_pass_ms": 5.725597031414509,
+   "full_passes": 361,
+   "items": 5,
+   "kind": "parity",
+   "mean_live": 0.9836512261580381,
+   "ms_per_step": 6.309089351476395,
+   "new_tokens": 1229,
+   "panel": "math",
+   "passes": 367,
+   "prefill_seconds": 0.006783398799598217,
+   "prompts": [
+    [
+     96,
+     0.00678
+    ]
+   ],
+   "seconds": 2.2843646546825767,
+   "slots": 1,
+   "steps": 361
+  },
+  {
+   "arm": "sota:mage@paper_k512_d2",
+   "blocks": 44,
+   "finished": 1,
+   "full_pass_mean_ms": 7.4353763712856145,
+   "full_pass_ms": 6.270954385399818,
+   "full_passes": 293,
+   "items": 5,
+   "kind": "parity",
+   "mean_live": 0.9932203389830508,
+   "ms_per_step": 7.490086289752059,
+   "new_tokens": 1249,
+   "panel": "math",
+   "passes": 295,
+   "prefill_seconds": 0.013341636396944523,
+   "prompts": [
+    [
+     96,
+     0.00677
+    ],
+    [
+     96,
+     0.00657
+    ]
+   ],
+   "seconds": 2.2079369192942977,
+   "slots": 1,
+   "steps": 293
+  },
+  {
+   "arm": "sota:sparse_d@paper_short",
+   "blocks": 44,
+   "finished": 1,
+   "full_pass_mean_ms": 8.119959996214934,
+   "full_pass_ms": 6.268847733736038,
+   "full_passes": 315,
+   "items": 5,
+   "kind": "parity",
+   "mean_live": 0.9905660377358491,
+   "ms_per_step": 8.194894804840995,
+   "new_tokens": 1259,
+   "panel": "math",
+   "passes": 318,
+   "prefill_seconds": 0.006763612851500511,
+   "prompts": [
+    [
+     96,
+     0.00676
+    ]
+   ],
+   "seconds": 2.5881554763764143,
+   "slots": 1,
+   "steps": 315
+  },
+  {
+   "arm": "sota:step_dllm@paper_short",
+   "blocks": 45,
+   "finished": 0,
+   "full_pass_mean_ms": 8.389278299740104,
+   "full_pass_ms": 6.275431253015995,
+   "full_passes": 305,
+   "items": 5,
+   "kind": "parity",
+   "mean_live": 0.993485342019544,
+   "ms_per_step": 8.44156417201777,
+   "new_tokens": 1280,
+   "panel": "math",
+   "passes": 307,
+   "prefill_seconds": 0.013374723494052887,
+   "prompts": [
+    [
+     96,
+     0.00683
+    ],
+    [
+     96,
+     0.00655
+    ]
+   ],
+   "seconds": 2.5880517959594727,
+   "slots": 1,
+   "steps": 305
+  },
+  {
+   "arm": "sota:flashblock@tau2",
+   "blocks": 42,
+   "finished": 1,
+   "full_pass_mean_ms": 6.214670001856941,
+   "full_pass_ms": 6.0805585235357285,
+   "full_passes": 358,
+   "items": 5,
+   "kind": "parity",
+   "mean_live": 0.9916897506925207,
+   "ms_per_step": 6.267115476348713,
+   "new_tokens": 1180,
+   "panel": "math",
+   "passes": 361,
+   "prefill_seconds": 0.006776369176805019,
+   "prompts": [
+    [
+     96,
+     0.00678
+    ]
+   ],
+   "seconds": 2.2504037097096443,
+   "slots": 1,
+   "steps": 358
+  },
+  {
+   "arm": "sota:risa@paper_def",
+   "blocks": 44,
+   "finished": 1,
+   "full_pass_mean_ms": 10.787407145360294,
+   "full_pass_ms": 8.577391505241394,
+   "full_passes": 294,
+   "items": 5,
+   "kind": "parity",
+   "mean_live": 0.9932432432432432,
+   "ms_per_step": 10.862530810999221,
+   "new_tokens": 1249,
+   "panel": "math",
+   "passes": 296,
+   "prefill_seconds": 0.01323289331048727,
+   "prompts": [
+    [
+     96,
+     0.00672
+    ],
+    [
+     96,
+     0.00651
+    ]
+   ],
+   "seconds": 3.2068169517442584,
+   "slots": 1,
+   "steps": 294
+  },
+  {
+   "arm": "sota:blasst@paper_cal50",
+   "blocks": 43,
+   "finished": 1,
+   "full_pass_mean_ms": 6.722711813972168,
+   "full_pass_ms": 6.706424057483673,
+   "full_passes": 291,
+   "items": 5,
+   "kind": "parity",
+   "mean_live": 0.9897959183673469,
+   "ms_per_step": 6.804810171223588,
+   "new_tokens": 1229,
+   "panel": "math",
+   "passes": 294,
+   "prefill_seconds": 0.006768842227756977,
+   "prompts": [
+    [
+     96,
+     0.00677
+    ]
+   ],
+   "seconds": 1.986968602053821,
+   "slots": 1,
+   "steps": 291
+  },
+  {
+   "arm": "native_dense",
+   "blocks": 5,
+   "finished": 4,
+   "full_pass_mean_ms": 6.721825866063811,
+   "full_pass_ms": 6.836138665676117,
+   "full_passes": 53,
+   "items": 4,
+   "kind": "parity",
+   "mean_live": 1.0,
+   "ms_per_step": 6.725468215936759,
+   "new_tokens": 33,
+   "panel": "lbv1",
+   "passes": 53,
+   "prefill_seconds": 2.137581642717123,
+   "prompts": [
+    [
+     31392,
+     1.32192
+    ],
+    [
+     4768,
+     0.12843
+    ],
+    [
+     7168,
+     0.19656
+    ],
+    [
+     14976,
+     0.49067
+    ]
+   ],
+   "seconds": 2.4940314581617713,
+   "slots": 1,
+   "steps": 53
+  },
+  {
+   "arm": "a4b:c2:r4@95",
+   "blocks": 5,
+   "finished": 4,
+   "full_pass_mean_ms": 7.5049252063035965,
+   "full_pass_ms": 5.982371978461742,
+   "full_passes": 50,
+   "items": 4,
+   "kind": "parity",
+   "mean_live": 1.0,
+   "ms_per_step": 7.508809994906187,
+   "new_tokens": 28,
+   "panel": "lbv1",
+   "passes": 50,
+   "prefill_seconds": 1.6471091778948903,
+   "prompts": [
+    [
+     31392,
+     1.32199
+    ],
+    [
+     4768,
+     0.1306
+    ],
+    [
+     7168,
+     0.19452
+    ]
+   ],
+   "seconds": 2.0225496776401997,
+   "slots": 1,
+   "steps": 50
+  },
+  {
+   "arm": "sota:mage@paper_k1024_d2",
+   "blocks": 5,
+   "finished": 4,
+   "full_pass_mean_ms": 8.363008479330134,
+   "full_pass_ms": 7.8269317746162415,
+   "full_passes": 47,
+   "items": 4,
+   "kind": "parity",
+   "mean_live": 1.0,
+   "ms_per_step": 8.36735983636785,
+   "new_tokens": 32,
+   "panel": "lbv1",
+   "passes": 47,
+   "prefill_seconds": 1.9213282596319914,
+   "prompts": [
+    [
+     31392,
+     1.31415
+    ],
+    [
+     4768,
+     0.13076
+    ],
+    [
+     14976,
+     0.47642
+    ]
+   ],
+   "seconds": 2.3145941719412804,
+   "slots": 1,
+   "steps": 47
+  },
+  {
+   "arm": "sota:sparse_d@paper_r30",
+   "blocks": 5,
+   "finished": 4,
+   "full_pass_mean_ms": 9.110322793607008,
+   "full_pass_ms": 7.896630093455315,
+   "full_passes": 44,
+   "items": 4,
+   "kind": "parity",
+   "mean_live": 1.0,
+   "ms_per_step": 9.115097917277705,
+   "new_tokens": 32,
+   "panel": "lbv1",
+   "passes": 44,
+   "prefill_seconds": 1.6382674304768443,
+   "prompts": [
+    [
+     31392,
+     1.31484
+    ],
+    [
+     4768,
+     0.13032
+    ],
+    [
+     7168,
+     0.19311
+    ]
+   ],
+   "seconds": 2.0393317388370633,
+   "slots": 1,
+   "steps": 44
+  },
+  {
+   "arm": "sota:step_dllm@paper_d4",
+   "blocks": 5,
+   "finished": 4,
+   "full_pass_mean_ms": 9.778717075878719,
+   "full_pass_ms": 7.883214391767979,
+   "full_passes": 53,
+   "items": 4,
+   "kind": "parity",
+   "mean_live": 1.0,
+   "ms_per_step": 9.78277620138987,
+   "new_tokens": 32,
+   "panel": "lbv1",
+   "passes": 53,
+   "prefill_seconds": 1.9168008994311094,
+   "prompts": [
+    [
+     31392,
+     1.31507
+    ],
+    [
+     4768,
+     0.12913
+    ],
+    [
+     14976,
+     0.47259
+    ]
+   ],
+   "seconds": 2.4352880381047726,
+   "slots": 1,
+   "steps": 53
+  },
+  {
+   "arm": "sota:flashblock@tau2",
+   "blocks": 5,
+   "finished": 4,
+   "full_pass_mean_ms": 6.515576478300823,
+   "full_pass_ms": 6.206026300787926,
+   "full_passes": 72,
+   "items": 4,
+   "kind": "parity",
+   "mean_live": 1.0,
+   "ms_per_step": 6.518689424006475,
+   "new_tokens": 49,
+   "panel": "lbv1",
+   "passes": 72,
+   "prefill_seconds": 1.6481655612587929,
+   "prompts": [
+    [
+     31392,
+     1.32225
+    ],
+    [
+     4768,
+     0.13107
+    ],
+    [
+     7168,
+     0.19484
+    ]
+   ],
+   "seconds": 2.117511199787259,
+   "slots": 1,
+   "steps": 72
+  },
+  {
+   "arm": "sota:risa@paper_def",
+   "blocks": 5,
+   "finished": 4,
+   "full_pass_mean_ms": 30.911386924951028,
+   "full_pass_ms": 10.439717210829258,
+   "full_passes": 48,
+   "items": 4,
+   "kind": "parity",
+   "mean_live": 1.0,
+   "ms_per_step": 30.914429187153775,
+   "new_tokens": 32,
+   "panel": "lbv1",
+   "passes": 48,
+   "prefill_seconds": 1.916004260070622,
+   "prompts": [
+    [
+     31392,
+     1.31673
+    ],
+    [
+     4768,
+     0.12852
+    ],
+    [
+     14976,
+     0.47076
+    ]
+   ],
+   "seconds": 3.3998968610540032,
+   "slots": 1,
+   "steps": 48
+  },
+  {
+   "arm": "sota:blasst@paper_cal70",
+   "blocks": 5,
+   "finished": 4,
+   "full_pass_mean_ms": 10.422395560525212,
+   "full_pass_ms": 8.562945760786533,
+   "full_passes": 51,
+   "items": 4,
+   "kind": "parity",
+   "mean_live": 1.0,
+   "ms_per_step": 10.426728967942443,
+   "new_tokens": 29,
+   "panel": "lbv1",
+   "passes": 51,
+   "prefill_seconds": 1.6402484560385346,
+   "prompts": [
+    [
+     31392,
+     1.31604
+    ],
+    [
+     4768,
+     0.1301
+    ],
+    [
+     7168,
+     0.19411
+    ]
+   ],
+   "seconds": 2.1720116334035993,
+   "slots": 1,
+   "steps": 51
+  },
+  {
+   "arm": "native_dense",
+   "blocks": 24,
+   "finished": 2,
+   "full_pass_mean_ms": 5.862779524999068,
+   "full_pass_ms": 5.840392783284187,
+   "full_passes": 272,
+   "items": 3,
+   "kind": "parity",
+   "mean_live": 1.0,
+   "ms_per_step": 5.8641991824569075,
+   "new_tokens": 671,
+   "panel": "lcb",
+   "passes": 272,
+   "prefill_seconds": 0.06009805481880903,
+   "prompts": [
+    [
+     448,
+     0.01457
+    ],
+    [
+     704,
+     0.02084
+    ],
+    [
+     992,
+     0.02469
+    ]
+   ],
+   "seconds": 1.6551602324470878,
+   "slots": 1,
+   "steps": 272
+  },
+  {
+   "arm": "a4b:c2:r4@95",
+   "blocks": 17,
+   "finished": 3,
+   "full_pass_mean_ms": 6.02483220554732,
+   "full_pass_ms": 5.719888024032116,
+   "full_passes": 286,
+   "items": 3,
+   "kind": "parity",
+   "mean_live": 1.0,
+   "ms_per_step": 6.026133455310043,
+   "new_tokens": 429,
+   "panel": "lcb",
+   "passes": 286,
+   "prefill_seconds": 0.033694072626531124,
+   "prompts": [
+    [
+     448,
+     0.01271
+    ],
+    [
+     704,
+     0.02098
+    ]
+   ],
+   "seconds": 1.7571682408452034,
+   "slots": 1,
+   "steps": 286
+  },
+  {
+   "arm": "sota:mage@paper_k512_d2",
+   "blocks": 25,
+   "finished": 2,
+   "full_pass_mean_ms": 7.057675703739126,
+   "full_pass_ms": 6.325460039079189,
+   "full_passes": 288,
+   "items": 3,
+   "kind": "parity",
+   "mean_live": 1.0,
+   "ms_per_step": 7.059152816913815,
+   "new_tokens": 693,
+   "panel": "lcb",
+   "passes": 288,
+   "prefill_seconds": 0.037569270469248295,
+   "prompts": [
+    [
+     448,
+     0.01275
+    ],
+    [
+     992,
+     0.02482
+    ]
+   ],
+   "seconds": 2.070605281740427,
+   "slots": 1,
+   "steps": 288
+  },
+  {
+   "arm": "sota:sparse_d@paper_short",
+   "blocks": 25,
+   "finished": 3,
+   "full_pass_mean_ms": 7.430903662263957,
+   "full_pass_ms": 6.321224384009838,
+   "full_passes": 306,
+   "items": 3,
+   "kind": "parity",
+   "mean_live": 1.0,
+   "ms_per_step": 7.43244777987498,
+   "new_tokens": 678,
+   "panel": "lcb",
+   "passes": 306,
+   "prefill_seconds": 0.033622791059315205,
+   "prompts": [
+    [
+     448,
+     0.01262
+    ],
+    [
+     704,
+     0.021
+    ]
+   ],
+   "seconds": 2.3079518117010593,
+   "slots": 1,
+   "steps": 306
+  },
+  {
+   "arm": "sota:step_dllm@paper_short",
+   "blocks": 21,
+   "finished": 2,
+   "full_pass_mean_ms": 8.32312171405647,
+   "full_pass_ms": 6.330410018563271,
+   "full_passes": 256,
+   "items": 3,
+   "kind": "parity",
+   "mean_live": 1.0,
+   "ms_per_step": 8.324804501171457,
+   "new_tokens": 598,
+   "panel": "lcb",
+   "passes": 256,
+   "prefill_seconds": 0.037640513852238655,
+   "prompts": [
+    [
+     448,
+     0.01274
+    ],
+    [
+     992,
+     0.0249
+    ]
+   ],
+   "seconds": 2.1687904661521316,
+   "slots": 1,
+   "steps": 256
+  },
+  {
+   "arm": "sota:flashblock@tau2",
+   "blocks": 20,
+   "finished": 2,
+   "full_pass_mean_ms": 6.367448669731278,
+   "full_pass_ms": 6.132872775197029,
+   "full_passes": 176,
+   "items": 3,
+   "kind": "parity",
+   "mean_live": 1.0,
+   "ms_per_step": 6.369442663113163,
+   "new_tokens": 537,
+   "panel": "lcb",
+   "passes": 176,
+   "prefill_seconds": 0.03378319274634123,
+   "prompts": [
+    [
+     448,
+     0.01267
+    ],
+    [
+     704,
+     0.02112
+    ]
+   ],
+   "seconds": 1.154805101454258,
+   "slots": 1,
+   "steps": 176
+  },
+  {
+   "arm": "sota:risa@paper_def",
+   "blocks": 24,
+   "finished": 2,
+   "full_pass_mean_ms": 23.521841630367014,
+   "full_pass_ms": 8.843342773616314,
+   "full_passes": 272,
+   "items": 3,
+   "kind": "parity",
+   "mean_live": 1.0,
+   "ms_per_step": 23.525003018542467,
+   "new_tokens": 671,
+   "panel": "lcb",
+   "passes": 272,
+   "prefill_seconds": 0.037658716551959515,
+   "prompts": [
+    [
+     448,
+     0.01282
+    ],
+    [
+     992,
+     0.02484
+    ]
+   ],
+   "seconds": 6.4364595375955105,
+   "slots": 1,
+   "steps": 272
+  },
+  {
+   "arm": "sota:blasst@paper_cal50",
+   "blocks": 23,
+   "finished": 2,
+   "full_pass_mean_ms": 6.894590013184165,
+   "full_pass_ms": 6.876340135931969,
+   "full_passes": 262,
+   "items": 3,
+   "kind": "parity",
+   "mean_live": 1.0,
+   "ms_per_step": 6.896022394413256,
+   "new_tokens": 642,
+   "panel": "lcb",
+   "passes": 262,
+   "prefill_seconds": 0.03368071001023054,
+   "prompts": [
+    [
+     448,
+     0.01275
+    ],
+    [
+     704,
+     0.02093
+    ]
+   ],
+   "seconds": 1.8404385773465037,
+   "slots": 1,
+   "steps": 262
+  }
+ ],
+ "stage": "run_engine",
+ "status": "complete",
+ "utc": "2026-12-26T05:58:24.534327+00:00"
+}

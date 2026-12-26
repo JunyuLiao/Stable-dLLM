@@ -638,8 +638,10 @@ def check_moe(nb=2, seed=0):
                 and rep["next_norm"]["cos"] >= COS and not any(rep["counters"]), **rep)
 
 
-def check_dg_ffn(rows=256, seed=0, scalar=.7):
-    """Feed-forward half of a DiffusionGemma layer in two launches: the experts of the model code, and sums as close to FP32 as with vLLM's kernels."""
+def check_dg_ffn(rows=256, seed=0, scalar=.7, ties=False):
+    """Feed-forward half of a DiffusionGemma layer in two launches: the experts of the model code, and sums as close to FP32 as with vLLM's kernels.
+    ``ties``: 32 experts get the scores of 32 others, and the lower one comes first. In some rows (``ties_for_last``) two equal ones compete for the eighth
+    place and all better ones are different."""
     import torch
     import torch.nn.functional as F
     from experiments.gate5_stage1a_kernels import call
@@ -649,7 +651,11 @@ def check_dg_ffn(rows=256, seed=0, scalar=.7):
     bf, i32 = torch.bfloat16, torch.int32
     up, down = randn(E, 2 * N, H, seed=31, scale=.02), randn(E, H, N, seed=32, scale=.05)
     wup, wdown = randn(2 * W, H, seed=33, scale=.02), randn(H, W, seed=34, scale=.05)
-    gate, scale, per = randn(E, H, seed=35, scale=.6), randn(H, seed=36, scale=.2).abs() + 1, randn(E, seed=37, scale=.1, dtype=torch.float32) + 1
+    like = torch.arange(E, device="cuda")
+    if ties:
+        like[96:112], like[120:] = like[64:80].clone(), like[:8].clone()                    # looked after by two threads of a warp, of different warps,
+        like[33:49:2] = like[32:48:2].clone()                                               # by the same thread
+    gate, scale, per = randn(E, H, seed=35, scale=.6)[like], randn(H, seed=36, scale=.2).abs() + 1, randn(E, seed=37, scale=.1, dtype=torch.float32) + 1
     kind = randn(8, H, seed=38 + seed).repeat_interleave(rows // 8, 0)                       # rows of a kind share some of their experts
     o, x0 = (randn(rows, H, seed=39 + seed) + kind).to(bf), (randn(rows, H, seed=40 + seed) + kind).to(bf)
     n = [randn(H, seed=41 + i, scale=.3).abs() + .5 for i in range(7)]                       # after attention, y1, y2, MLP, experts, their sum, next layer
@@ -668,11 +674,18 @@ def check_dg_ffn(rows=256, seed=0, scalar=.7):
     # the model code, operation by operation
     h1 = rms(o, n[0]) + x0
     ref1, ref2 = rms(h1, n[1]), rms(h1, n[2])
-    logits = (rms(h1) * root * scale).float() @ gate.float().T
+    logits = ((rms(h1) * root * scale).float() @ gate.float().T)[:, like]
     ids = torch.sort(logits, dim=-1, descending=True, stable=True).indices[:, :8]
     w = torch.exp2((logits.gather(1, ids) - logits.amax(-1, keepdim=True)) * 1.4426950408889634)
     w = w / w.sum(-1, keepdim=True) * per[ids]
-    first = dict(residual=compare(x, h1), mlp_input=compare(y1, ref1), expert_input=compare(y2, ref2), expert_id_mismatches=int((ids.int() != tid).sum()),
+    best = logits.sort(-1, descending=True).values[:, :9]
+    same = best[:, 1:] == best[:, :-1]
+    wrong = 0
+    for _ in range(200 if ties else 0):                                                      # threads that raced for a place gave another expert now and then
+        again = torch.zeros_like(tid)
+        call("g5_dg_route", o, x0.clone(), new(rows, H), new(rows, H), n[0], n[1], n[2], scale, gate, per, again, new(rows, 8, dtype=torch.float32), torch.zeros_like(use), root, rows)
+        wrong += int((ids.int() != again).sum())
+    first = dict(wrong_in_repeats=wrong, ties_for_last=int((same[:, 7] & ~same[:, :7].any(-1)).sum()), residual=compare(x, h1), mlp_input=compare(y1, ref1), expert_input=compare(y2, ref2), expert_id_mismatches=int((ids.int() != tid).sum()),
                  weight_max_err=float((w - tw).abs().max()), active_experts=len(set(ids.flatten().tolist())))
     call("g5_dg_experts", y1, y2, x, h, up, down, wup, wdown, n[3], n[4], n[5], n[6], scalar, use, state, done, new(items * cap, N), new(rows, W),
          new(rows, 9, H), tid, tw, rows, cap, items, 132)
@@ -691,7 +704,7 @@ def check_dg_ffn(rows=256, seed=0, scalar=.7):
     tri = (rms(rms(m, n[3]) + rms(e, n[4]), n[5]) + h1) * torch.tensor(scalar, dtype=bf, device="cuda")
     a, b = compare(x, ref), compare(tri, ref)
     rep = dict(**first, native=a, vllm=b, next_norm=compare(h, rms(x, n[6])), counters=[int(done.abs().sum()), int(state.abs().sum())])
-    return dict(ok=rep["expert_id_mismatches"] == 0 and a["cos"] >= COS and a["rel"] <= 1.1 * b["rel"] + 1e-5 and not any(rep["counters"])
+    return dict(ok=rep["expert_id_mismatches"] == 0 and (not ties or rep["ties_for_last"] > 0 and not wrong) and a["cos"] >= COS and a["rel"] <= 1.1 * b["rel"] + 1e-5 and not any(rep["counters"])
                 and all(rep[k]["cos"] >= COS for k in ("residual", "mlp_input", "expert_input", "next_norm")), **rep)
 
 
@@ -1120,6 +1133,7 @@ SUITE += [(f"{n.split(':')[1]}_first_blocks", check_sota, dict(name=n, batch=1, 
 DG_SUITE = [("dg_8k", check_dg, dict()), ("dg_45k", check_dg, dict(length=45093, seed=1)), ("dg_45k_s50", check_dg, dict(length=45093, skip=.5, seed=2)),
             ("dg_128k", check_dg, dict(length=130816, seed=3)), ("dg_short", check_dg, dict(length=700, skip=.5, seed=4)),
             ("dg_ffn", check_dg_ffn, dict()), ("dg_ffn_32", check_dg_ffn, dict(rows=32, seed=5)),
+            ("dg_ffn_ties", check_dg_ffn, dict(ties=True, seed=8)),
             ("dg_heads_local", check_dg_heads, dict()), ("dg_heads_global", check_dg_heads, dict(width=512, seed=1)),
             ("dg_local", check_dg_local, dict()), ("dg_local_causal", check_dg_local, dict(causal=True, seed=1)), ("dg_local_short", check_dg_local, dict(start=300, seed=2)),
             ("dg_local_part", check_dg_local, dict(start=2111, rows=77, seed=3)), ("dg_local_first", check_dg_local, dict(start=0, rows=40, causal=True, seed=4))]

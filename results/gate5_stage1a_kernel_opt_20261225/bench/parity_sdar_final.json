@@ -1,0 +1,252 @@
+{
+ "branch": "multi-models",
+ "clock": {
+  "after": {
+   "mem_mhz": 2619.0,
+   "power_w": 284.61,
+   "sm_mhz": 1830.0,
+   "temp_c": 49.0,
+   "throttle": "0x0000000000000024"
+  },
+  "before": {
+   "mem_mhz": 2619.0,
+   "power_w": 130.83,
+   "sm_mhz": 1980.0,
+   "temp_c": 42.0,
+   "throttle": "0x0000000000000000"
+  },
+  "locked": true,
+  "mhz": 1755,
+  "reset_returncode": 0,
+  "reset_utc": "2026-12-26T09:18:53.852634+00:00",
+  "stderr": "",
+  "stdout": "GPU clocks set to \"(gpuClkMin 1755, gpuClkMax 1755)\" for GPU 00000000:04:00.0\nAll done.",
+  "utc": "2026-12-26T09:17:03.292766+00:00"
+ },
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "README.md",
+  "experiments/gate5_stage1a_bench.py",
+  "experiments/gate5_stage1a_dg_bench.py",
+  "experiments/gate5_stage1a_report.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/gate5_stage1a_kernel_opt_20261225/final_report/attempt001/exploration_log.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md",
+  "tests/test_gate5_stage1a.py"
+ ],
+ "gap_ms": 150,
+ "gate": "5-stage1a",
+ "git_commit": "732f372312ec95e5c7b68cd1e1907254b79f4c69",
+ "lease_hours": 14.1429,
+ "model": "sdar",
+ "results": {
+  "sdar_1x32768": {
+   "dense": {
+    "native": {
+     "argmax_agree": 1.0,
+     "cos": 0.999881163660112,
+     "cos_of_each_block": [
+      0.999881163660112
+     ],
+     "max_abs": 0.6796875,
+     "top1_prob_max_abs": 0.027588069438934326
+    },
+    "old_path_other_batch_shape": {
+     "argmax_agree": 0.96875,
+     "cos": 0.9998373651960109,
+     "cos_of_each_block": [
+      0.9998373651960109
+     ],
+     "max_abs": 0.53125,
+     "top1_prob_max_abs": 0.029059678316116333
+    }
+   },
+   "fused": {
+    "native": {
+     "argmax_agree": 0.96875,
+     "cos": 0.9998066832647019,
+     "cos_of_each_block": [
+      0.9998066832647019
+     ],
+     "max_abs": 0.75,
+     "top1_prob_max_abs": 0.03136026859283447
+    },
+    "old_path_fused": {
+     "argmax_agree": 0.96875,
+     "cos": 0.999801867875107,
+     "cos_of_each_block": [
+      0.999801867875107
+     ],
+     "max_abs": 0.875,
+     "top1_prob_max_abs": 0.063418447971344
+    }
+   },
+   "held_equals_refresh": true,
+   "ok": true,
+   "prefill": {
+    "k_min_cos": 0.9996705485731308,
+    "v_min_cos": 0.9988646952824359
+   },
+   "refresh_95": {
+    "argmax_agree": 0.78125,
+    "budget": 25,
+    "cos": 0.9780008059839738,
+    "cos_of_each_block": [
+     0.9780008059839738
+    ],
+    "held_equal": true,
+    "max_abs": 10.734375,
+    "tiles_kept": 1282,
+    "top1_prob_max_abs": 0.2232014536857605
+   },
+   "refresh_95_against_old_path": {
+    "native": {
+     "argmax_agree": 1.0,
+     "cos": 0.9991325687858967,
+     "cos_of_each_block": [
+      0.9991325687858967
+     ],
+     "max_abs": 1.6875,
+     "top1_prob_max_abs": 0.03536131978034973
+    },
+    "old_path_other_batch_shape": {
+     "argmax_agree": 1.0,
+     "cos": 0.9981598700023849,
+     "cos_of_each_block": [
+      0.9981598700023849
+     ],
+     "max_abs": 6.0625,
+     "top1_prob_max_abs": 0.11968198418617249
+    }
+   },
+   "refresh_all_kept": {
+    "argmax_agree": 1.0,
+    "cos": 1.0,
+    "cos_of_each_block": [
+     1.0
+    ],
+    "max_abs": 0.0,
+    "top1_prob_max_abs": 0.0
+   },
+   "same_bits_without_overlap": true
+  },
+  "sdar_4x16384": {
+   "dense": {
+    "native": {
+     "argmax_agree": 0.96875,
+     "cos": 0.9998550127153418,
+     "cos_of_each_block": [
+      0.9998321124804168,
+      0.9998972718404526,
+      0.9999126408824764,
+      0.9997724374118863
+     ],
+     "max_abs": 0.875,
+     "top1_prob_max_abs": 0.08341753482818604
+    },
+    "old_path_other_batch_shape": {
+     "argmax_agree": 0.9765625,
+     "cos": 0.9998876438254494,
+     "cos_of_each_block": [
+      0.9999122807359329,
+      0.9999419169362891,
+      0.999906732244652,
+      0.9997824384780557
+     ],
+     "max_abs": 0.84375,
+     "top1_prob_max_abs": 0.04593271017074585
+    }
+   },
+   "fused": {
+    "native": {
+     "argmax_agree": 0.984375,
+     "cos": 0.9996954579375363,
+     "cos_of_each_block": [
+      0.9997616718334175,
+      0.9996812732090075,
+      0.9996466225339675,
+      0.9996865728778799
+     ],
+     "max_abs": 1.45703125,
+     "top1_prob_max_abs": 0.07779037952423096
+    },
+    "old_path_fused": {
+     "argmax_agree": 0.9765625,
+     "cos": 0.9997167871573285,
+     "cos_of_each_block": [
+      0.999793421987835,
+      0.9997229964433191,
+      0.9997232676794308,
+      0.9996773368581688
+     ],
+     "max_abs": 1.22265625,
+     "top1_prob_max_abs": 0.07836923003196716
+    }
+   },
+   "held_equals_refresh": true,
+   "ok": true,
+   "prefill": {
+    "k_min_cos": 0.9997712897330028,
+    "v_min_cos": 0.9991243743592876
+   },
+   "refresh_95": {
+    "argmax_agree": 0.8828125,
+    "budget": 12,
+    "cos": 0.9688273776821628,
+    "cos_of_each_block": [
+     0.9848838590044229,
+     0.9671924309377578,
+     0.9518924826877642,
+     0.9759988509309776
+    ],
+    "held_equal": true,
+    "max_abs": 14.546875,
+    "tiles_kept": 2501,
+    "top1_prob_max_abs": 0.5501272678375244
+   },
+   "refresh_95_against_old_path": {
+    "native": {
+     "argmax_agree": 0.9609375,
+     "cos": 0.9828923584484561,
+     "cos_of_each_block": [
+      0.9988166883952192,
+      0.9990336415280969,
+      0.9548728757201553,
+      0.9819312028471925
+     ],
+     "max_abs": 14.2890625,
+     "top1_prob_max_abs": 0.18502646684646606
+    },
+    "old_path_other_batch_shape": {
+     "argmax_agree": 0.96875,
+     "cos": 0.9846112065608219,
+     "cos_of_each_block": [
+      0.9995796131961378,
+      0.9984121017353942,
+      0.955810593881568,
+      0.9882647504206521
+     ],
+     "max_abs": 13.01171875,
+     "top1_prob_max_abs": 0.129469633102417
+    }
+   },
+   "refresh_all_kept": {
+    "argmax_agree": 1.0,
+    "cos": 0.9999999999999999,
+    "cos_of_each_block": [
+     0.9999999999999998,
+     0.9999999999999998,
+     0.9999999999999998,
+     0.9999999999999999
+    ],
+    "max_abs": 0.0,
+    "top1_prob_max_abs": 0.0
+   },
+   "same_bits_without_overlap": true
+  }
+ },
+ "stage": "parity",
+ "status": "complete",
+ "utc": "2026-12-26T09:18:53.637247+00:00"
+}

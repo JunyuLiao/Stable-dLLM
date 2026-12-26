@@ -1,0 +1,176 @@
+{
+ "branch": "multi-models",
+ "clock": {
+  "after": {
+   "mem_mhz": 2619.0,
+   "power_w": 229.11,
+   "sm_mhz": 1830.0,
+   "temp_c": 48.0,
+   "throttle": "0x0000000000000000"
+  },
+  "before": {
+   "mem_mhz": 2619.0,
+   "power_w": 130.54,
+   "sm_mhz": 1980.0,
+   "temp_c": 41.0,
+   "throttle": "0x0000000000000000"
+  },
+  "locked": true,
+  "mhz": 1755,
+  "reset_returncode": 0,
+  "reset_utc": "2026-12-26T06:49:08.001458+00:00",
+  "stderr": "",
+  "stdout": "GPU clocks set to \"(gpuClkMin 1755, gpuClkMax 1755)\" for GPU 00000000:04:00.0\nAll done.",
+  "utc": "2026-12-26T06:47:30.587750+00:00"
+ },
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "README.md",
+  "experiments/gate5_stage1a_report.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gap_ms": 150,
+ "gate": "5-stage1a",
+ "git_commit": "872667d3aad92e6c19427ffff8cc37304fabebc5",
+ "lease_hours": 11.6468,
+ "model": "llada",
+ "results": {
+  "llada_1x32768": {
+   "dense": {
+    "native": {
+     "argmax_agree": 1.0,
+     "cos": 0.9982548346985672,
+     "max_abs": 1.84375,
+     "top1_prob_max_abs": 0.051570355892181396
+    },
+    "old_path_other_batch_shape": {
+     "argmax_agree": 1.0,
+     "cos": 1.0,
+     "max_abs": 0.0,
+     "top1_prob_max_abs": 0.0
+    }
+   },
+   "fused": {
+    "native": {
+     "argmax_agree": 1.0,
+     "cos": 0.9973696411281203,
+     "max_abs": 2.1015625,
+     "top1_prob_max_abs": 0.26615089178085327
+    },
+    "old_path_fused": {
+     "argmax_agree": 1.0,
+     "cos": 0.9980112965480745,
+     "max_abs": 4.390625,
+     "top1_prob_max_abs": 0.1421722173690796
+    }
+   },
+   "held_equals_refresh": true,
+   "ok": false,
+   "prefill": {
+    "k_min_cos": 0.998509867268023,
+    "v_min_cos": 0.989165856220149
+   },
+   "refresh_95": {
+    "argmax_agree": 1.0,
+    "budget": 25,
+    "cos": 0.9699026956619533,
+    "held_equal": true,
+    "max_abs": 7.39453125,
+    "tiles_kept": 652,
+    "top1_prob_max_abs": 0.0770307183265686
+   },
+   "refresh_95_against_old_path": {
+    "native": {
+     "argmax_agree": 1.0,
+     "cos": 0.9927055752156857,
+     "max_abs": 5.01171875,
+     "top1_prob_max_abs": 0.10617309808731079
+    },
+    "old_path_other_batch_shape": {
+     "argmax_agree": 1.0,
+     "cos": 1.0,
+     "max_abs": 0.0,
+     "top1_prob_max_abs": 0.0
+    }
+   },
+   "refresh_all_kept": {
+    "argmax_agree": 1.0,
+    "cos": 0.9999999999999999,
+    "max_abs": 0.0,
+    "top1_prob_max_abs": 0.0
+   },
+   "same_bits_without_overlap": true
+  },
+  "llada_4x32768": {
+   "dense": {
+    "native": {
+     "argmax_agree": 0.9921875,
+     "cos": 0.997269535191403,
+     "max_abs": 5.078125,
+     "top1_prob_max_abs": 0.10146230459213257
+    },
+    "old_path_other_batch_shape": {
+     "argmax_agree": 1.0,
+     "cos": 0.9978875565096825,
+     "max_abs": 2.6875,
+     "top1_prob_max_abs": 0.06098991632461548
+    }
+   },
+   "fused": {
+    "native": {
+     "argmax_agree": 0.9921875,
+     "cos": 0.9940219841530131,
+     "max_abs": 6.9375,
+     "top1_prob_max_abs": 0.11525619029998779
+    },
+    "old_path_fused": {
+     "argmax_agree": 1.0,
+     "cos": 0.9970157555458092,
+     "max_abs": 4.64892578125,
+     "top1_prob_max_abs": 0.05857658386230469
+    }
+   },
+   "held_equals_refresh": true,
+   "ok": false,
+   "prefill": {
+    "k_min_cos": 0.9988510170719795,
+    "v_min_cos": 0.9907962415708859
+   },
+   "refresh_95": {
+    "argmax_agree": 0.984375,
+    "budget": 25,
+    "cos": 0.9491961751854644,
+    "held_equal": true,
+    "max_abs": 16.34375,
+    "tiles_kept": 2618,
+    "top1_prob_max_abs": 0.1849071979522705
+   },
+   "refresh_95_against_old_path": {
+    "native": {
+     "argmax_agree": 1.0,
+     "cos": 0.9935865920702396,
+     "max_abs": 7.3203125,
+     "top1_prob_max_abs": 0.15412276983261108
+    },
+    "old_path_other_batch_shape": {
+     "argmax_agree": 1.0,
+     "cos": 0.9962439633625939,
+     "max_abs": 2.28515625,
+     "top1_prob_max_abs": 0.10315898060798645
+    }
+   },
+   "refresh_all_kept": {
+    "argmax_agree": 1.0,
+    "cos": 1.0,
+    "max_abs": 0.0,
+    "top1_prob_max_abs": 0.0
+   },
+   "same_bits_without_overlap": true
+  }
+ },
+ "stage": "parity",
+ "status": "complete",
+ "utc": "2026-12-26T06:49:07.776552+00:00"
+}

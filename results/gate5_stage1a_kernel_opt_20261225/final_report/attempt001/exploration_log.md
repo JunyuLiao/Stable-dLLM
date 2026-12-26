@@ -436,7 +436,7 @@ too large (4x32K: 1.28x continuous, 1.25x at the lock).
 * **Trace.** Inputs, hidden states and logits of every forward pass were recorded in both builds for three dense requests. All forward passes are bit-identical up to the split. The first difference is in the *input* of the
   next step: one or two of 256 rows of the self-conditioning embedding, which the sampler computes.
 * **A first explanation was wrong.** Only the `PIECEWISE` harness installs the frozen runner's sampler observer, which makes `torch.compile` build the sampling step again, so that looked like the cause. It is not: with vLLM's
-  own sampling step in both builds the same groups differ, and within `PIECEWISE` both sampling steps give the same 44 of 44 outputs. Round 13 has what was found instead.
+  own sampling step in both builds the same groups differ, and within `PIECEWISE` both sampling steps give the same 44 of 44 outputs. Round 14 has what was found instead.
 
 ## Round 13 — the last runs, and what was wrong with the checks themselves
 
@@ -454,3 +454,34 @@ too large (4x32K: 1.28x continuous, 1.25x at the lock).
 * **Official kernels, final:** 54 of 54 cells with real tile overlap, 27 of 54 with four independent random maps (all losses to MAGE). Both are in the table.
 * **Live batches gain less than composed decodes** (SDAR 8x32K: 1.22x against 1.59x per step). The composed numbers assume a full batch whose requests refresh in the same pass. Live, 58% of the passes contain a request that
   selects tiles, and only 4.9 of 8 requests are active on average (5.0 for dense). At batch 1 both numbers agree. Nothing was changed: refreshing together would change when tiles are selected.
+
+## Round 14 — two builds with the same outputs, and a kernel that sometimes chose another expert
+
+**`FULL` and `PIECEWISE` now give the same outputs in every request** (44 of 44 with vLLM's sampler: dense, all-kept, `a2:carry:r4` and `fix@95` at nine lengths). Before, 23 of 44 did, and vLLM's own dense path agreed in only 8 of 11.
+
+* **Trace.** In five of five requests the first difference is the self-conditioning input that the sampling step computes from bit-identical logits. All forward passes up to there are identical, so neither our kernels nor the
+  sparse state are involved.
+* **Ruled out by tests:** where the tensors lie in memory (moved copies: 0 changes), and the product with the embedding table (same bits in every repeat, with atomic additions on or off).
+* **Cause.** Both builds run the same generated code, but PyTorch picks the block size of small kernels by timing when it compiles them. The kernel that adds up each row's softmax got 1 row per block in `FULL` and 32 in
+  `PIECEWISE`. That changes the order of the sums and, in rare rows, their last bit. This model amplifies it into other tokens.
+* **Proof.** With the block sizes of `FULL`, `PIECEWISE` gave the outputs of `FULL` in 5 of 5 requests, and with its own in 0 of 5.
+* **Fix.** `fix_softmax_blocks` compiles these four kernels with one fixed block size, for every arm and both builds. The values are those `FULL` had, so its outputs did not change. The `PIECEWISE` times ("before") were measured
+  with the old block sizes of these kernels, which take microseconds.
+
+**The repeat of the `FULL` run then showed one output in 88 that was not the old one,** and the repeats of the final run had not included that request (native layers, `fix@95`, 128K).
+
+* **Trace.** The same requests ran again and again with a checksum after every step: 1 of 192 differed. For the affected request alone it was 21 of 43. Replaying the one step on unchanged inputs gave two results, so it was
+  timing, not the place of the pages (2,793 random page layouts of the LOCAL attention kernel: 0 changed values). The difference began behind the attention of layer 5, in one of 256 rows.
+* **Cause: an error in our router launch.** Every expert writes itself to the place given by the number of better experts. Two experts with equal scores write to the same place. The kernel looked for places left empty and
+  then sorted again with a fixed order. But if the tie is for the eighth and last place, no place stays empty, and the last writer won.
+* **Proof.** With the recorded inputs and the model's weights, experts 7 and 73 have exactly the same score. In 3,000 launches the old kernel took expert 7 in 1,215 and expert 73 in 1,785, and these two results are the two
+  observed ones, bit for bit. The new kernel took expert 7, the lower one, in all 3,000.
+* **Fix.** Each expert checks whether it still holds its place. No extra pass unless there is a tie. LLaDA's router counts ties in its first pass and never had the error.
+* **Why no test saw it.** Random weights give no exact ties. A new case (`dg_ffn_ties`) gives 32 experts the scores of others and launches 200 times; the old kernel took a wrong expert in all 200.
+* **Verified.** The affected request gave the same output in 27 of 27 runs (before: 22 and 21 of 43 for two outputs).
+* **Consequence.** The kernel cases, the GPU tests and all of `FULL`'s parity, step and live runs of DiffusionGemma were run again with the corrected kernel. Step times changed by at most 0.4% (median 0.05%), so its component
+  times were not measured again. The other kernels did not change, and neither did their results.
+
+**Two of my own guesses were wrong on the way:** atomic additions in the product as the cause of either difference, and the page layout as the cause of the second.
+
+**The check at 16 h** came in the middle of this. The work went on because the kernel had a known error, not to look for more speed (`protocol/amendment_convergence_check.json`).

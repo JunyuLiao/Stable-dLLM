@@ -70,7 +70,6 @@ __global__ void __launch_bounds__(256, 1) gemma_route_kernel(const __grid_consta
         for (int s = 0; s < 2 * n; ++s) tma2(&a.w, buf + (s >> 1) * G::STAGE + (s & 1) * 8192, full, (from + (s >> 1)) * 64, (s & 1) * 64);
     }
     if (t < GEXPERTS) m.use[t] = 0;
-    if (t < 4 * TOP) m.pick[t >> 3][t & 7] = -1;
     __syncthreads();
     cluster_sync();
     in_order();
@@ -171,7 +170,8 @@ __global__ void __launch_bounds__(256, 1) gemma_route_kernel(const __grid_consta
         m.key[i & 3][i >> 2] = z ^ (z >> 31 & 0x7fffffff);
     }
     __syncthreads();
-    // The best eight: how many experts are better? First by the logit alone. Places that nobody took mean equal logits: again, the lower expert first.
+    // The best eight: how many experts are better? First by the logit alone. Equal logits lead to the same place, and one of the experts then finds another one
+    // in its place (also in the eighth, behind which no place is left empty). Then again, the lower expert first.
 #pragma unroll 1
     for (int again = 0; again < 2; ++again) {
         const int r = wp >> 1, e = 2 * (t & 63);
@@ -195,7 +195,7 @@ __global__ void __launch_bounds__(256, 1) gemma_route_kernel(const __grid_consta
         if (n0 < TOP) m.pick[r][n0] = e;
         if (n1 < TOP) m.pick[r][n1] = e + 1;
         __syncthreads();
-        if (!__syncthreads_or(t < 4 * TOP && m.pick[t >> 3][t & 7] < 0)) break;
+        if (!__syncthreads_or((n0 < TOP && m.pick[r][n0] != e) || (n1 < TOP && m.pick[r][n1] != e + 1))) break;
     }
     const int row = row0 + 4 * q;
     if (t < 4 * TOP) {                                                             // softmax over the eight, times the experts' scales

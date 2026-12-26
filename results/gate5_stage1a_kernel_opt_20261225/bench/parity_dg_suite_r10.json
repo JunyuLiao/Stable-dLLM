@@ -1,0 +1,265 @@
+{
+ "branch": "multi-models",
+ "cases": 7,
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "README.md",
+  "experiments/gate5_stage1a_dg.py",
+  "experiments/gate5_stage1a_dg_bench.py",
+  "experiments/gate5_stage1a_kernels/csrc/g5.cuh",
+  "experiments/gate5_stage1a_kernels/csrc/gemm.cu",
+  "experiments/gate5_stage1a_kernels/csrc/moe.cu",
+  "experiments/gate5_stage1a_parity.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "failed": [
+  "dg_ffn",
+  "dg_ffn_32"
+ ],
+ "gate": "5-stage1a",
+ "git_commit": "a6c974c5c7ce302df136d66ea42f00a8d4df54eb",
+ "lease_hours": 7.6944,
+ "results": {
+  "dg_128k": {
+   "canvas1_call1": {
+    "bos_mismatches": 0,
+    "budget": 99,
+    "fp8_mismatches": 0,
+    "keep_mismatches": 0,
+    "kept": 3296,
+    "kind": "refresh",
+    "length_mismatches": 0,
+    "log_mass_mismatches": 0,
+    "output_mismatches": 0,
+    "page_mismatches": 0,
+    "total_mismatches": 0
+   },
+   "canvas1_call2": {
+    "bos_mismatches": 0,
+    "kept": 3296,
+    "kind": "held",
+    "length_mismatches": 0,
+    "output_mismatches": 0,
+    "page_mismatches": 0
+   },
+   "canvas2_call1": {
+    "bos_mismatches": 0,
+    "kept": 3424,
+    "kind": "held",
+    "length_mismatches": 0,
+    "output_mismatches": 0,
+    "page_mismatches": 0
+   },
+   "canvas2_call2": {
+    "bos_mismatches": 0,
+    "budget": 99,
+    "fp8_mismatches": 0,
+    "keep_mismatches": 0,
+    "kept": 3296,
+    "kind": "refresh",
+    "length_mismatches": 0,
+    "log_mass_mismatches": 0,
+    "output_mismatches": 0,
+    "page_mismatches": 0,
+    "total_mismatches": 0
+   },
+   "ok": true
+  },
+  "dg_45k": {
+   "canvas1_call1": {
+    "bos_mismatches": 0,
+    "budget": 31,
+    "fp8_mismatches": 0,
+    "keep_mismatches": 0,
+    "kept": 1152,
+    "kind": "refresh",
+    "length_mismatches": 0,
+    "log_mass_mismatches": 0,
+    "output_mismatches": 0,
+    "page_mismatches": 0,
+    "total_mismatches": 0
+   },
+   "canvas1_call2": {
+    "bos_mismatches": 0,
+    "kept": 1152,
+    "kind": "held",
+    "length_mismatches": 0,
+    "output_mismatches": 0,
+    "page_mismatches": 0
+   },
+   "canvas2_call1": {
+    "bos_mismatches": 0,
+    "kept": 1280,
+    "kind": "held",
+    "length_mismatches": 0,
+    "output_mismatches": 0,
+    "page_mismatches": 0
+   },
+   "canvas2_call2": {
+    "bos_mismatches": 0,
+    "budget": 31,
+    "fp8_mismatches": 0,
+    "keep_mismatches": 0,
+    "kept": 1152,
+    "kind": "refresh",
+    "length_mismatches": 0,
+    "log_mass_mismatches": 0,
+    "output_mismatches": 0,
+    "page_mismatches": 0,
+    "total_mismatches": 0
+   },
+   "ok": true
+  },
+  "dg_45k_s50": {
+   "canvas1_call1": {
+    "bos_mismatches": 0,
+    "budget": 348,
+    "fp8_mismatches": 0,
+    "keep_mismatches": 0,
+    "kept": 11296,
+    "kind": "refresh",
+    "length_mismatches": 0,
+    "log_mass_mismatches": 0,
+    "output_mismatches": 0,
+    "page_mismatches": 0,
+    "total_mismatches": 0
+   },
+   "canvas1_call2": {
+    "bos_mismatches": 0,
+    "kept": 11296,
+    "kind": "held",
+    "length_mismatches": 0,
+    "output_mismatches": 0,
+    "page_mismatches": 0
+   },
+   "canvas2_call1": {
+    "bos_mismatches": 0,
+    "kept": 11424,
+    "kind": "held",
+    "length_mismatches": 0,
+    "output_mismatches": 0,
+    "page_mismatches": 0
+   },
+   "canvas2_call2": {
+    "bos_mismatches": 0,
+    "budget": 350,
+    "fp8_mismatches": 0,
+    "keep_mismatches": 0,
+    "kept": 11360,
+    "kind": "refresh",
+    "length_mismatches": 0,
+    "log_mass_mismatches": 0,
+    "output_mismatches": 0,
+    "page_mismatches": 0,
+    "total_mismatches": 0
+   },
+   "ok": true
+  },
+  "dg_8k": {
+   "canvas1_call1": {
+    "bos_mismatches": 0,
+    "budget": 2,
+    "fp8_mismatches": 0,
+    "keep_mismatches": 0,
+    "kept": 224,
+    "kind": "refresh",
+    "length_mismatches": 0,
+    "log_mass_mismatches": 0,
+    "output_mismatches": 0,
+    "page_mismatches": 0,
+    "total_mismatches": 0
+   },
+   "canvas1_call2": {
+    "bos_mismatches": 0,
+    "kept": 224,
+    "kind": "held",
+    "length_mismatches": 0,
+    "output_mismatches": 0,
+    "page_mismatches": 0
+   },
+   "canvas2_call1": {
+    "bos_mismatches": 0,
+    "kept": 352,
+    "kind": "held",
+    "length_mismatches": 0,
+    "output_mismatches": 0,
+    "page_mismatches": 0
+   },
+   "canvas2_call2": {
+    "bos_mismatches": 0,
+    "budget": 2,
+    "fp8_mismatches": 0,
+    "keep_mismatches": 0,
+    "kept": 224,
+    "kind": "refresh",
+    "length_mismatches": 0,
+    "log_mass_mismatches": 0,
+    "output_mismatches": 0,
+    "page_mismatches": 0,
+    "total_mismatches": 0
+   },
+   "ok": true
+  },
+  "dg_ffn": {
+   "error": "AttributeError: 'str' object has no attribute 'value'",
+   "ok": false,
+   "trace": "Traceback (most recent call last):\n  File \"experiments/gate5_stage1a_parity.py\", line 1048, in run\n    r = fn(**kw)\n        ^^^^^^^^\n  File \"experiments/gate5_stage1a_parity.py\", line 690, in check_dg_ffn\n    e = fused_experts(ref2, up, down, w.float(), ids.to(i32), activation=\"gelu_tanh\")\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<host>/fused_moe.py\", line 1615, in fused_experts\n    activation=activation.value,\n               ^^^^^^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'value'\n"
+  },
+  "dg_ffn_32": {
+   "error": "AttributeError: 'str' object has no attribute 'value'",
+   "ok": false,
+   "trace": "Traceback (most recent call last):\n  File \"experiments/gate5_stage1a_parity.py\", line 1048, in run\n    r = fn(**kw)\n        ^^^^^^^^\n  File \"experiments/gate5_stage1a_parity.py\", line 690, in check_dg_ffn\n    e = fused_experts(ref2, up, down, w.float(), ids.to(i32), activation=\"gelu_tanh\")\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<host>/fused_moe.py\", line 1615, in fused_experts\n    activation=activation.value,\n               ^^^^^^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'value'\n"
+  },
+  "dg_short": {
+   "canvas1_call1": {
+    "bos_mismatches": 0,
+    "budget": 1,
+    "fp8_mismatches": 0,
+    "keep_mismatches": 0,
+    "kept": 192,
+    "kind": "refresh",
+    "length_mismatches": 0,
+    "log_mass_mismatches": 0,
+    "output_mismatches": 0,
+    "page_mismatches": 0,
+    "total_mismatches": 0
+   },
+   "canvas1_call2": {
+    "bos_mismatches": 0,
+    "kept": 192,
+    "kind": "held",
+    "length_mismatches": 0,
+    "output_mismatches": 0,
+    "page_mismatches": 0
+   },
+   "canvas2_call1": {
+    "bos_mismatches": 0,
+    "kept": 320,
+    "kind": "held",
+    "length_mismatches": 0,
+    "output_mismatches": 0,
+    "page_mismatches": 0
+   },
+   "canvas2_call2": {
+    "bos_mismatches": 0,
+    "budget": 3,
+    "fp8_mismatches": 0,
+    "keep_mismatches": 0,
+    "kept": 256,
+    "kind": "refresh",
+    "length_mismatches": 0,
+    "log_mass_mismatches": 0,
+    "output_mismatches": 0,
+    "page_mismatches": 0,
+    "total_mismatches": 0
+   },
+   "ok": true
+  }
+ },
+ "stage": "kernel_parity",
+ "status": "complete",
+ "suite": "DG_SUITE",
+ "utc": "2026-12-26T02:51:59.040180+00:00"
+}

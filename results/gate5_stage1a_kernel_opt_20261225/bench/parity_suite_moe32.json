@@ -1,0 +1,87 @@
+{
+ "branch": "multi-models",
+ "cases": 2,
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "README.md",
+  "experiments/gate5_stage1a_backbone.py",
+  "experiments/gate5_stage1a_engine.py",
+  "experiments/gate5_stage1a_parity.py",
+  "experiments/gate5_stage1a_run.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "failed": [],
+ "gate": "5-stage1a",
+ "git_commit": "c85be7058a5e0e3dc04b5f09a6fe7d08d701e05b",
+ "lease_hours": 10.6161,
+ "results": {
+  "moe_16": {
+   "active_experts": 225,
+   "counters": [
+    0,
+    0
+   ],
+   "expert_id_mismatches": 0,
+   "native": {
+    "cos": 0.9999948988507691,
+    "max_abs": 0.03131294250488281,
+    "rel": 0.003194404967122089
+   },
+   "next_norm": {
+    "cos": 1.0,
+    "max_abs": 0.0,
+    "rel": 0.0
+   },
+   "norm": {
+    "cos": 1.0,
+    "max_abs": 0.0,
+    "rel": 0.0
+   },
+   "ok": true,
+   "router_score_max_err": 5.960464477539062e-07,
+   "vllm": {
+    "cos": 0.9999948988114062,
+    "max_abs": 0.03131294250488281,
+    "rel": 0.0031944172140700123
+   },
+   "weight_max_err": 1.1920928955078125e-07
+  },
+  "moe_32": {
+   "active_experts": 242,
+   "counters": [
+    0,
+    0
+   ],
+   "expert_id_mismatches": 0,
+   "native": {
+    "cos": 0.9999949021724874,
+    "max_abs": 0.03131294250488281,
+    "rel": 0.0031934383700779894
+   },
+   "next_norm": {
+    "cos": 0.9999999999328191,
+    "max_abs": 0.015625,
+    "rel": 1.1591483661473983e-05
+   },
+   "norm": {
+    "cos": 1.0000000000000002,
+    "max_abs": 0.0,
+    "rel": 0.0
+   },
+   "ok": true,
+   "router_score_max_err": 8.940696716308594e-07,
+   "vllm": {
+    "cos": 0.9999949021579244,
+    "max_abs": 0.03131294250488281,
+    "rel": 0.003193442945423121
+   },
+   "weight_max_err": 1.1920928955078125e-07
+  }
+ },
+ "stage": "kernel_parity",
+ "status": "complete",
+ "suite": "SUITE",
+ "utc": "2026-12-26T05:47:17.108511+00:00"
+}

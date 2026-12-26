@@ -30,6 +30,31 @@ SPLITS = 2                          # FA4's own rule for this geometry at every 
 TOP_BLOCKS = 66                     # blocks per KV head that look for the largest keys
 SCALE2 = float(np.float32(1.4426950408889634))
 ALLKEPT = "allkept_fa4"
+# Block sizes and warps of the four softmax sums in vLLM's sampling step. PyTorch picks them by timing whenever it compiles that step, and they decide the
+# last bits of some sums and, through the next step's input, a request's tokens. Fixed here for every arm in both builds, to what the ``FULL`` build had.
+SOFTMAX = {"triton_red_fused__log_softmax": (dict(XBLOCK=1, R0_BLOCK=2048), 16), "triton_per_fused__log_softmax": (dict(XBLOCK=1), 2),
+           "triton_red_fused__log_softmax_exp_mul_sum": (dict(XBLOCK=1, R0_BLOCK=2048), 16), "triton_per_fused__log_softmax_exp_mul_neg_sum": (dict(XBLOCK=32), 2)}
+
+
+def fix_softmax_blocks(cls):
+    """Compile the kernels in ``SOFTMAX`` with those sizes only. ``cls``: PyTorch's ``CachingAutotuner``. Returns the names it was done for, as they come."""
+    prepare, done = cls.precompile, []
+
+    def precompile(self, warm_cache_only=False, *a, **kw):
+        prepare(self, warm_cache_only, *a, **kw)
+        name = re.sub(r"_\d+$", "", self.inductor_meta.get("kernel_name", ""))
+        if warm_cache_only or name not in SOFTMAX:
+            return
+        kwargs, warps = SOFTMAX[name]
+        old = self.launchers[0].config
+        if len(self.launchers) > 1 or (dict(old.kwargs), old.num_warps, old.num_stages) != (kwargs, warps, 1):
+            self._ensure_kernel_loaded()
+            self.compile_results = [self._precompile_config(type(old)(dict(kwargs), num_warps=warps, num_stages=1))]
+            self.launchers, self._cached_launcher = [], None
+            self._make_launchers()
+        done.append(name)
+    cls.precompile = precompile
+    return done
 
 
 def step_row(length, start, *, skip=.95, k_min=0, base=None, filled=0):
@@ -199,7 +224,8 @@ class SparseGlobal:
 
     # -------------------------------------------------------------------------------------------- hooks into vLLM
     def install(self):
-        """Patch the attention backend and the FULL graph manager (call before the engine is built)."""
+        """Patch the attention backend, the FULL graph manager and the sampler's block sizes (call before the engine is built)."""
+        from torch._inductor.runtime.triton_heuristics import CachingAutotuner
         from vllm.v1.attention.backends.flash_attn import FlashAttentionImpl
         from vllm.v1.worker.gpu import cudagraph_utils as cu
         from vllm.v1.worker.gpu.model_runner import GPUModelRunner
@@ -252,6 +278,7 @@ class SparseGlobal:
 
         FlashAttentionImpl.forward, cu.CudaGraphManager.capture, cu.CudaGraphManager.run_fullgraph = forward, capture, run_fullgraph
         GPUModelRunner.sample_tokens = sample_tokens
+        self.softmax = fix_softmax_blocks(CachingAutotuner)
         self.eager = False
         return self
 

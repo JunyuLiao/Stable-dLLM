@@ -1,0 +1,107 @@
+{
+ "branch": "multi-models",
+ "cases": 2,
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "README.md",
+  "experiments/gate5_stage1a_dg.py",
+  "experiments/gate5_stage1a_dg_bench.py",
+  "experiments/gate5_stage1a_kernels/csrc/g5.cuh",
+  "experiments/gate5_stage1a_kernels/csrc/gemm.cu",
+  "experiments/gate5_stage1a_kernels/csrc/moe.cu",
+  "experiments/gate5_stage1a_parity.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "failed": [],
+ "gate": "5-stage1a",
+ "git_commit": "a6c974c5c7ce302df136d66ea42f00a8d4df54eb",
+ "lease_hours": 7.7015,
+ "results": {
+  "dg_ffn": {
+   "active_experts": 126,
+   "counters": [
+    0,
+    0
+   ],
+   "expert_id_mismatches": 0,
+   "expert_input": {
+    "cos": 1.0,
+    "max_abs": 0.0,
+    "rel": 0.0
+   },
+   "mlp_input": {
+    "cos": 1.0,
+    "max_abs": 0.0,
+    "rel": 0.0
+   },
+   "native": {
+    "cos": 0.9999950195933329,
+    "max_abs": 0.0526123046875,
+    "rel": 0.0031581319605896406
+   },
+   "next_norm": {
+    "cos": 0.9999999999999999,
+    "max_abs": 0.0,
+    "rel": 0.0
+   },
+   "ok": true,
+   "residual": {
+    "cos": 1.0000000000000002,
+    "max_abs": 0.0,
+    "rel": 0.0
+   },
+   "vllm": {
+    "cos": 0.9999950213891474,
+    "max_abs": 0.0526123046875,
+    "rel": 0.003157541461915409
+   },
+   "weight_max_err": 2.086162567138672e-07
+  },
+  "dg_ffn_32": {
+   "active_experts": 92,
+   "counters": [
+    0,
+    0
+   ],
+   "expert_id_mismatches": 0,
+   "expert_input": {
+    "cos": 1.0000000000000002,
+    "max_abs": 0.0,
+    "rel": 0.0
+   },
+   "mlp_input": {
+    "cos": 1.0,
+    "max_abs": 0.0,
+    "rel": 0.0
+   },
+   "native": {
+    "cos": 0.9999950376688982,
+    "max_abs": 0.04389810562133789,
+    "rel": 0.003152328104993767
+   },
+   "next_norm": {
+    "cos": 1.0,
+    "max_abs": 0.0,
+    "rel": 0.0
+   },
+   "ok": true,
+   "residual": {
+    "cos": 0.9999999999999999,
+    "max_abs": 0.0,
+    "rel": 0.0
+   },
+   "vllm": {
+    "cos": 0.9999950339809804,
+    "max_abs": 0.04389810562133789,
+    "rel": 0.003153525646761298
+   },
+   "weight_max_err": 1.7881393432617188e-07
+  }
+ },
+ "stage": "kernel_parity",
+ "status": "complete",
+ "suite": "DG_SUITE",
+ "utc": "2026-12-26T02:52:24.891428+00:00"
+}

@@ -1,0 +1,7 @@
+{
+  "gate": "gate5_stage1a",
+  "amends": "protocol/gate5_stage1a_protocol.json: budget_hours.soft_convergence_check",
+  "utc": "2026-12-26T11:22:00Z",
+  "continue_until_hours": 17.4,
+  "reason": "At the check at 16.0 h the stack was not finished: repeated requests showed that DiffusionGemma's router launch chose between two experts by timing when they tie for the eighth place of a token (1 of 88 requests was affected; repeated, it gave two outputs about equally often). This is an error in our kernel, not an optimization round. The time is used only for its fix, the parity runs of the new library and the final checks. Watchdog (17.6 h) and hard cap (18.0 h) are unchanged."
+}

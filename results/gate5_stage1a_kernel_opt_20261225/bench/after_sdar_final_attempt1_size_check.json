@@ -1,0 +1,881 @@
+{
+ "branch": "multi-models",
+ "clock": {
+  "before": {
+   "mem_mhz": 2619.0,
+   "power_w": 130.78,
+   "sm_mhz": 1755.0,
+   "temp_c": 42.0,
+   "throttle": "0x0000000000000000"
+  },
+  "locked": true,
+  "mhz": 1755,
+  "stderr": "",
+  "stdout": "GPU clocks set to \"(gpuClkMin 1755, gpuClkMax 1755)\" for GPU 00000000:04:00.0\nAll done.",
+  "utc": "2026-12-26T06:24:18.336595+00:00"
+ },
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "README.md",
+  "experiments/gate5_stage1a_bench.py",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gap_ms": 150,
+ "gate": "5-stage1a",
+ "git_commit": "bb215d74601bd651fa0b9dd68695eece6e8b01ca",
+ "lease_hours": 11.2651,
+ "model": "sdar",
+ "results": {
+  "sdar_1x32768": {
+   "budget": 25,
+   "counters": {
+    "allkept": {
+     "gb_per_replay": 13.192,
+     "memory_pct": 54.1,
+     "tensor_pct": 10.6
+    },
+    "attn_allkept": {
+     "gb_per_replay": 3.399,
+     "memory_pct": 51.3,
+     "tensor_pct": 23.6
+    },
+    "attn_dense": {
+     "gb_per_replay": 3.308,
+     "memory_pct": 51.8,
+     "tensor_pct": 20.2
+    },
+    "attn_fused": {
+     "gb_per_replay": 3.396,
+     "memory_pct": 41.5,
+     "tensor_pct": 38.9
+    },
+    "attn_held": {
+     "gb_per_replay": 0.845,
+     "memory_pct": 33.2,
+     "tensor_pct": 14.9
+    },
+    "commit": {
+     "gb_per_replay": 12.005,
+     "memory_pct": 54.0,
+     "tensor_pct": 10.9
+    },
+    "dense": {
+     "gb_per_replay": 12.331,
+     "memory_pct": 51.4,
+     "tensor_pct": 10.2
+    },
+    "fused": {
+     "gb_per_replay": 14.017,
+     "memory_pct": 53.0,
+     "tensor_pct": 20.1
+    },
+    "held": {
+     "gb_per_replay": 10.632,
+     "memory_pct": 52.4,
+     "tensor_pct": 9.1
+    },
+    "refresh": {
+     "gb_per_replay": 13.333,
+     "memory_pct": 49.1,
+     "tensor_pct": 7.5
+    }
+   },
+   "experts_per_layer": null,
+   "launches": {
+    "allkept": 183,
+    "commit": 177,
+    "dense": 183,
+    "fused": 183,
+    "held": 183,
+    "refresh": 219
+   },
+   "layers": 36,
+   "seconds": 30.6,
+   "stats": {
+    "allkept": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00607,
+     "max_power_w": 212.8,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 7.2994
+    },
+    "attn_allkept": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.0081,
+     "max_power_w": 278.7,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 1.98834
+    },
+    "attn_dense": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.0169,
+     "max_power_w": 177.9,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 1.9047
+    },
+    "attn_fused": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00424,
+     "max_power_w": 202.2,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 2.22658
+    },
+    "attn_held": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00285,
+     "max_power_w": 326.1,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 0.7607
+    },
+    "commit": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.02901,
+     "max_power_w": 322.6,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 6.64146
+    },
+    "commit_plain": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01224,
+     "max_power_w": 200.7,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 6.59572
+    },
+    "dense": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00638,
+     "max_power_w": 195.4,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 7.18907
+    },
+    "disc": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00287,
+     "max_power_w": 205.4,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 0.92431
+    },
+    "fused": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00398,
+     "max_power_w": 185.8,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 7.85142
+    },
+    "fused_plain": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00582,
+     "max_power_w": 192.0,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 7.77042
+    },
+    "head": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.0017,
+     "max_power_w": 207.4,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 0.411
+    },
+    "held": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01734,
+     "max_power_w": 188.9,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 6.06916
+    },
+    "mlp": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00483,
+     "max_power_w": 191.9,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 3.65345
+    },
+    "mlp_up": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00722,
+     "max_power_w": 184.6,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 2.37541
+    },
+    "o_proj": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00233,
+     "max_power_w": 203.0,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 0.47989
+    },
+    "qkv_store": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.0026,
+     "max_power_w": 311.8,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 0.74071
+    },
+    "qkv_store_fp8": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00707,
+     "max_power_w": 328.4,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 0.40077
+    },
+    "refresh": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01193,
+     "max_power_w": 200.7,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 8.12601
+    },
+    "select": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00609,
+     "max_power_w": 198.8,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 1.99048
+    }
+   },
+   "steps": {
+    "allkept": 7.2994,
+    "commit": 6.64146,
+    "commit_plain": 6.59572,
+    "dense": 7.18907,
+    "fused": 7.85142,
+    "fused_plain": 7.77042,
+    "held": 6.06916,
+    "refresh": 8.12601
+   },
+   "tiles": {
+    "kept_per_layer": 832.0,
+    "read_per_layer": 751.8888888888889
+   }
+  },
+  "sdar_4x32768": {
+   "budget": 25,
+   "counters": {
+    "allkept": {
+     "gb_per_replay": 31.064,
+     "memory_pct": 71.4,
+     "tensor_pct": 34.4
+    },
+    "attn_allkept": {
+     "gb_per_replay": 15.751,
+     "memory_pct": 70.7,
+     "tensor_pct": 34.1
+    },
+    "attn_dense": {
+     "gb_per_replay": 18.0,
+     "memory_pct": 79.9,
+     "tensor_pct": 38.6
+    },
+    "attn_fused": {
+     "gb_per_replay": 18.685,
+     "memory_pct": 61.4,
+     "tensor_pct": 64.1
+    },
+    "attn_held": {
+     "gb_per_replay": 3.021,
+     "memory_pct": 54.4,
+     "tensor_pct": 19.6
+    },
+    "commit": {
+     "gb_per_replay": 33.118,
+     "memory_pct": 80.3,
+     "tensor_pct": 38.5
+    },
+    "dense": {
+     "gb_per_replay": 33.958,
+     "memory_pct": 78.6,
+     "tensor_pct": 37.3
+    },
+    "fused": {
+     "gb_per_replay": 35.904,
+     "memory_pct": 62.9,
+     "tensor_pct": 65.5
+    },
+    "held": {
+     "gb_per_replay": 16.649,
+     "memory_pct": 63.0,
+     "tensor_pct": 28.1
+    },
+    "refresh": {
+     "gb_per_replay": 24.783,
+     "memory_pct": 64.0,
+     "tensor_pct": 27.4
+    }
+   },
+   "experts_per_layer": null,
+   "launches": {
+    "allkept": 183,
+    "commit": 177,
+    "dense": 183,
+    "fused": 183,
+    "held": 183,
+    "refresh": 219
+   },
+   "layers": 36,
+   "seconds": 32.9,
+   "stats": {
+    "allkept": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.02263,
+     "max_power_w": 620.2,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 12.70982
+    },
+    "attn_allkept": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00881,
+     "max_power_w": 247.3,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 6.60869
+    },
+    "attn_dense": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00807,
+     "max_power_w": 272.1,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 6.6785
+    },
+    "attn_fused": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.02376,
+     "max_power_w": 244.8,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 8.28602
+    },
+    "attn_held": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00402,
+     "max_power_w": 531.8,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 1.66346
+    },
+    "commit": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01134,
+     "max_power_w": 253.2,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 12.09429
+    },
+    "commit_plain": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00756,
+     "max_power_w": 611.6,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 11.93578
+    },
+    "dense": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01843,
+     "max_power_w": 284.9,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 12.67642
+    },
+    "disc": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00606,
+     "max_power_w": 270.0,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 2.47602
+    },
+    "fused": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.07867,
+     "max_power_w": 259.0,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 15.67953
+    },
+    "fused_plain": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01358,
+     "max_power_w": 253.9,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 15.4776
+    },
+    "head": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00769,
+     "max_power_w": 275.5,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 0.44166
+    },
+    "held": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00328,
+     "max_power_w": 304.2,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 7.75975
+    },
+    "mlp": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00943,
+     "max_power_w": 250.5,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 4.06162
+    },
+    "mlp_up": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00214,
+     "max_power_w": 263.2,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 2.56295
+    },
+    "o_proj": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.006,
+     "max_power_w": 266.6,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 0.61397
+    },
+    "qkv_store": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00616,
+     "max_power_w": 273.2,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 0.90761
+    },
+    "qkv_store_fp8": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00552,
+     "max_power_w": 306.0,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 0.59861
+    },
+    "refresh": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01007,
+     "max_power_w": 260.7,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 11.55838
+    },
+    "select": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00841,
+     "max_power_w": 414.6,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 3.50676
+    }
+   },
+   "steps": {
+    "allkept": 12.70982,
+    "commit": 12.09429,
+    "commit_plain": 11.93578,
+    "dense": 12.67642,
+    "fused": 15.67953,
+    "fused_plain": 15.4776,
+    "held": 7.75975,
+    "refresh": 11.55838
+   },
+   "tiles": {
+    "kept_per_layer": 3328.0,
+    "read_per_layer": 3007.0555555555557
+   }
+  },
+  "sdar_8x32768": {
+   "budget": 25,
+   "counters": {
+    "allkept": {
+     "gb_per_replay": 55.281,
+     "memory_pct": 79.5,
+     "tensor_pct": 53.4
+    },
+    "attn_allkept": {
+     "gb_per_replay": 31.213,
+     "memory_pct": 72.7,
+     "tensor_pct": 35.6
+    },
+    "attn_dense": {
+     "gb_per_replay": 38.989,
+     "memory_pct": 88.8,
+     "tensor_pct": 44.1
+    },
+    "attn_fused": {
+     "gb_per_replay": 35.332,
+     "memory_pct": 58.8,
+     "tensor_pct": 62.3
+    },
+    "attn_held": {
+     "gb_per_replay": 6.305,
+     "memory_pct": 65.8,
+     "tensor_pct": 23.7
+    },
+    "commit": {
+     "gb_per_replay": 52.789,
+     "memory_pct": 78.6,
+     "tensor_pct": 51.0
+    },
+    "dense": {
+     "gb_per_replay": 55.022,
+     "memory_pct": 78.7,
+     "tensor_pct": 52.8
+    },
+    "fused": {
+     "gb_per_replay": 56.871,
+     "memory_pct": 56.0,
+     "tensor_pct": 73.6
+    },
+    "held": {
+     "gb_per_replay": 22.58,
+     "memory_pct": 62.3,
+     "tensor_pct": 50.3
+    },
+    "refresh": {
+     "gb_per_replay": 34.65,
+     "memory_pct": 60.3,
+     "tensor_pct": 40.6
+    }
+   },
+   "experts_per_layer": null,
+   "launches": {
+    "allkept": 183,
+    "commit": 177,
+    "dense": 183,
+    "fused": 183,
+    "held": 183,
+    "refresh": 219
+   },
+   "layers": 36,
+   "seconds": 36.8,
+   "stats": {
+    "allkept": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 1,
+     "iqr_ms": 0.01389,
+     "max_power_w": 302.6,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 20.17
+    },
+    "attn_allkept": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00559,
+     "max_power_w": 304.8,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 12.74786
+    },
+    "attn_dense": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00336,
+     "max_power_w": 271.5,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 13.00359
+    },
+    "attn_fused": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 1,
+     "iqr_ms": 0.04234,
+     "max_power_w": 293.3,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 16.27528
+    },
+    "attn_held": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00214,
+     "max_power_w": 313.5,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 2.86169
+    },
+    "commit": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.0201,
+     "max_power_w": 282.3,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 19.42299
+    },
+    "commit_plain": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01808,
+     "max_power_w": 263.1,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 19.28091
+    },
+    "dense": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 2,
+     "iqr_ms": 0.02031,
+     "max_power_w": 432.6,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 20.3641
+    },
+    "disc": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01508,
+     "max_power_w": 306.0,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 4.50051
+    },
+    "fused": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 1,
+     "iqr_ms": 0.02861,
+     "max_power_w": 282.6,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 27.7185
+    },
+    "fused_plain": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 1,
+     "iqr_ms": 0.04186,
+     "max_power_w": 328.4,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 27.59277
+    },
+    "head": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00234,
+     "max_power_w": 289.1,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 0.54084
+    },
+    "held": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.03243,
+     "max_power_w": 280.4,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 10.30751
+    },
+    "mlp": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00778,
+     "max_power_w": 250.0,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 4.88712
+    },
+    "mlp_up": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00398,
+     "max_power_w": 298.8,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 3.09791
+    },
+    "o_proj": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.0031,
+     "max_power_w": 327.7,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 0.74712
+    },
+    "qkv_store": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00208,
+     "max_power_w": 285.1,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 1.23678
+    },
+    "qkv_store_fp8": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00262,
+     "max_power_w": 285.9,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 0.85974
+    },
+    "refresh": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01853,
+     "max_power_w": 381.1,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 16.39574
+    },
+    "select": {
+     "bursts": 7,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.01177,
+     "max_power_w": 283.6,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 6.08803
+    }
+   },
+   "steps": {
+    "allkept": 20.17,
+    "commit": 19.42299,
+    "commit_plain": 19.28091,
+    "dense": 20.3641,
+    "fused": 27.7185,
+    "fused_plain": 27.59277,
+    "held": 10.30751,
+    "refresh": 16.39574
+   },
+   "tiles": {
+    "kept_per_layer": 6656.0,
+    "read_per_layer": 6012.611111111111
+   }
+  }
+ },
+ "stage": "after",
+ "status": "partial",
+ "utc": "2026-12-26T06:26:13.677499+00:00"
+}
