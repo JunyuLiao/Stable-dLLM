@@ -30,13 +30,6 @@ G5D void tile_lse(float const (&S)[32], float const (&rsc)[2], float (&v)[2], bo
     }
 }
 
-// Waits until a counter in device memory, written by other blocks of the same launch, reaches ``want``.
-G5D void wait_for(int const* p, int mask, int want, int* error) {                  // a wrong table must not hang the device
-    const long long t0 = clock64();
-    while ((int(fresh(reinterpret_cast<u32 const*>(p))) & mask) != want)
-        if (clock64() - t0 > 2000000000ll) { *error = 1; return; }
-}
-
 G5D float tree(float x) {                                                          // order of the frozen normalisation
     x += __shfl_xor_sync(0xffffffff, x, 4);
     x += __shfl_xor_sync(0xffffffff, x, 2);

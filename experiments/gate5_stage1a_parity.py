@@ -695,6 +695,53 @@ def check_dg_ffn(rows=256, seed=0, scalar=.7):
                 and all(rep[k]["cos"] >= COS for k in ("residual", "mlp_input", "expert_input", "next_norm")), **rep)
 
 
+def check_dg_local(start=5000, rows=256, causal=False, seed=0):
+    """Windowed attention of DiffusionGemma's LOCAL layers over the paged cache, against the exact result and vLLM's kernel. ``rows``: real rows
+    of the canvas (the graph always runs 256)."""
+    import numpy as np
+    import torch
+    from experiments.gate5_stage1a_kernels import call
+    D, KV, PAGE, W, n = 256, 8, 16, 1023, start + rows
+    need, rng = -(-n // PAGE), np.random.default_rng(seed)
+    pages = need + 40
+    order, left, table = rng.permutation(pages // 8), None, []                               # runs of pages upwards and downwards, some of them broken
+    for r in order:
+        run = np.arange(8 * r, 8 * r + 8)
+        kind = rng.integers(4)
+        table += list(run if kind < 2 else run[::-1] if kind == 2 else rng.permutation(run))
+    table = torch.tensor(np.array(table[:need]), device="cuda")
+    q, k, v = (randn(*x, seed=50 + i + 10 * seed, scale=sc) for i, (x, sc) in enumerate((((256, 2 * KV, D), .5), ((n, KV, D), .5), ((n, KV, D), 1.))))
+    cache = torch.full((pages, PAGE, KV, 2 * D), 1e4, dtype=torch.bfloat16, device="cuda")     # what the request has not written must not matter
+    at = torch.arange(n, device="cuda")
+    cache[table[at // PAGE], at % PAGE] = torch.cat([k, v], -1)
+    i32 = lambda *x: torch.tensor(x, dtype=torch.int32, device="cuda")
+    long, length, span, flag, out = torch.zeros(8192, dtype=torch.int32, device="cuda"), i32(n), i32(0, rows), i32(int(causal)), torch.zeros_like(q)
+    long[:need] = table
+    part, work = torch.zeros(512 * 16512, dtype=torch.uint8, device="cuda"), torch.zeros(33, dtype=torch.int32, device="cuda")
+    call("g5_dg_local", q, cache, pages, long, long.numel(), length, span, flag, out, part, work)
+    lo = max(0, start - W)
+    pos, row = torch.arange(lo, n, device="cuda"), start + torch.arange(rows, device="cuda")
+    seen = (pos[None] >= row[:, None] - W) & (pos[None] <= row[:, None] + (0 if causal else W))
+    ref = torch.zeros(rows, 2 * KV, D, device="cuda")
+    for h in range(2 * KV):
+        x = (q[:rows, h].float() @ k[lo:, h // 2].float().T).masked_fill(~seen, -torch.inf)
+        ref[:, h] = x.softmax(-1) @ v[lo:, h // 2].float()
+    a = compare(out[:rows], ref)
+    rep = dict(native=a, finite=bool(out.isfinite().all()), counters=int(work.abs().sum()))
+    try:
+        from vllm.vllm_flash_attn import flash_attn_varlen_func
+    except ImportError:
+        flash_attn_varlen_func = None
+    if flash_attn_varlen_func:
+        seq, tri = cache.transpose(1, 2), torch.zeros_like(q)
+        flash_attn_varlen_func(q=q, k=seq.transpose(1, 2)[..., :D], v=seq.transpose(1, 2)[..., D:], out=tri, cu_seqlens_q=span, max_seqlen_q=256, seqused_k=length,
+                               max_seqlen_k=long.numel() * PAGE, softmax_scale=1., causal=False, window_size=[W, W], block_table=long[None], fa_version=4,
+                               dynamic_causal=flag, num_splits=0)
+        rep.update(vllm=compare(tri[:rows], ref), native_vs_vllm=compare(out[:rows], tri[:rows]))
+    b = rep.get("vllm", dict(rel=.004))
+    return dict(ok=a["cos"] >= COS and a["rel"] <= 1.1 * b["rel"] and rep["finite"] and not rep["counters"], **rep)
+
+
 # ------------------------------------------------------------------------------------------------ other methods
 def hot_keys(x, seed, tiles=8):
     """Make a few tiles of ``x`` matter much more than the rest, as real maps do."""
@@ -1019,7 +1066,9 @@ SUITE += [(f"{n.split(':')[1]}_{m}", check_sota, dict(name=n, model=m, batch=b, 
 SUITE += [(f"{n.split(':')[1]}_{m}", check_steps, dict(name=n, model=m)) for n in ("sota:flashblock@tau2", "sota:risa@paper_def") for m in ("sdar", "llada")]
 DG_SUITE = [("dg_8k", check_dg, dict()), ("dg_45k", check_dg, dict(length=45093, seed=1)), ("dg_45k_s50", check_dg, dict(length=45093, skip=.5, seed=2)),
             ("dg_128k", check_dg, dict(length=130816, seed=3)), ("dg_short", check_dg, dict(length=700, skip=.5, seed=4)),
-            ("dg_ffn", check_dg_ffn, dict()), ("dg_ffn_32", check_dg_ffn, dict(rows=32, seed=5))]
+            ("dg_ffn", check_dg_ffn, dict()), ("dg_ffn_32", check_dg_ffn, dict(rows=32, seed=5)),
+            ("dg_local", check_dg_local, dict()), ("dg_local_causal", check_dg_local, dict(causal=True, seed=1)), ("dg_local_short", check_dg_local, dict(start=300, seed=2)),
+            ("dg_local_part", check_dg_local, dict(start=2111, rows=77, seed=3)), ("dg_local_first", check_dg_local, dict(start=0, rows=40, causal=True, seed=4))]
 
 
 def install_frozen_settings():

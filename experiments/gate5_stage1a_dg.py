@@ -24,6 +24,7 @@ from experiments.gate5_stage1a_backbone import head_cap, tile_budget, tiles_of
 
 GLOBAL = (5, 11, 17, 23, 29)
 UNITS, HEADS, KV, CANVAS, DIM = 32, 16, 2, 256, 512
+LOCAL_DIM, WINDOW = 256, 1023                                     # head width and window of the other layers
 MAX_TOKENS, TCAP = 131072, 2048
 SPLITS = 2                          # FA4's own rule for this geometry at every length above 256 tokens; another value rounds differently
 TOP_BLOCKS = 66                     # blocks per KV head that look for the largest keys
@@ -98,6 +99,7 @@ class SparseGlobal:
         self.turn = 0
         self.runner = None                                        # vLLM's model runner
         self.capture_fn, self.backbone = None, None               # vLLM's closure for one more capture; ``Backbone`` or ``None``: vLLM's layers
+        self.layers = None                                        # the ``Backbone`` that is being captured
 
     # -------------------------------------------------------------------------------------------- one layer
     def attention(self, kind, l, query, cache, table, output):
@@ -220,6 +222,9 @@ class SparseGlobal:
                 if l == len(GLOBAL) - 1:
                     me.after_forward()
                 return output
+            if me.layers is not None and md is not None and impl.head_size == LOCAL_DIM:
+                assert impl.sliding_window == (WINDOW, 0) and impl.scale == 1. and impl.logits_soft_cap in (None, 0.)
+                return me.layers.local(query, cache, md, output)
             return native_forward(impl, layer, query, key, value, cache, md, output, *a, **kw)
 
         def capture(mgr, create_forward_fn, *a, **kw):
@@ -296,7 +301,8 @@ class SparseGlobal:
 class Backbone:
     """The layers of the 256-token canvas with native launches, for every arm alike.
 
-    vLLM's modules still do the projections and the attention. What follows it takes two launches instead of about 24: ``g5_dg_route``
+    vLLM's modules still do the projections and the cache, and the GLOBAL layers keep their FlashAttention-4 kernels. ``g5_dg_local`` is the attention
+    of the LOCAL layers. What follows the attention takes two launches instead of about 24: ``g5_dg_route``
     (residual sums, the norms before the dense MLP, the router and the experts, the choice of the experts) and ``g5_dg_experts`` (dense MLP
     and experts side by side, the norms behind them, and the norm in front of the next attention). The weights are vLLM's own tensors.
     """
@@ -311,6 +317,7 @@ class Backbone:
         self.h, self.x, self.y1, self.y2 = (new(R, H) for _ in range(4))
         self.tid, self.weight, self.use = new(R, 8, dtype=i32), new(R, 8, dtype=f32), new(E, 16 * ((R // 32 + 1) // 2), dtype=torch.uint8)
         self.state, self.done, self.act, self.wact, self.out = new(5, dtype=i32), new(self.items, dtype=i32), new(self.items * 64, N), new(R, W), new(R, 9, H)
+        self.part, self.work = new(512 * 16512, dtype=torch.uint8), new(33, dtype=i32)       # partial results and counters of the LOCAL attention
         inner = model.model
         self.blocks, norms = list(inner.layers), [b.input_layernorm.weight for b in inner.layers] + [inner.norm.weight]
         self.weights = []
@@ -329,10 +336,25 @@ class Backbone:
         """The three graphs, captured by vLLM's own closure with this forward pass in place of the model's."""
         forward = cls.forward
         cls.forward = lambda model, input_ids, positions, intermediate_tensors=None, inputs_embeds=None, **kw: self.forward(positions, inputs_embeds)
+        self.sparse.layers = self
         try:
             return self.sparse.capture_extra(("dense", "held", "refresh"))
         finally:
-            cls.forward = forward
+            cls.forward, self.sparse.layers = forward, None
+
+    def local(self, q, cache, md, output):
+        """Attention of a LOCAL layer over vLLM's cache ``[page][KV head][16 tokens][K | V]``."""
+        pages, D = cache.shape[0], LOCAL_DIM
+        assert cache.shape[1:] == (8, 16, 2 * D) and cache.stride() == (16 * 16 * D, 2 * D, 16 * D, 1) and q.shape == (CANVAS, HEADS, D) and q.is_contiguous()
+        o = output.view(CANVAS, HEADS, D)
+        assert o.is_contiguous() and md.causal is not None
+        self.call("g5_dg_local", q, cache, pages, md.block_table[0], md.block_table.shape[1], md.seq_lens, md.query_start_loc, md.causal, o, self.part, self.work)
+        return output
+
+    def check(self):
+        """Raise if a launch waited for its own blocks in vain since this object was built."""
+        if int(self.work[0]) or int(self.state[4]):
+            raise RuntimeError("incomplete launch: the results of this run are not valid")
 
     def feed_forward(self, l, o):
         """Everything behind the output product ``o`` of layer ``l``: residual rows ``h`` in place, normalized rows for the next layer in ``x``."""
@@ -393,6 +415,8 @@ def request(worker, sparse, tokens, *, arm, seed, max_tokens, skip=None, k_min=0
         worker.native.STATE["active"] = False
         sparse.planned = sparse.schedule = None
     sparse.check()
+    if sparse.backbone is not None:
+        sparse.backbone.check()
     after = stat()
     ids = list(out.token_ids)
     counts = rt.finish()["counts"]

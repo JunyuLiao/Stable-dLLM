@@ -312,3 +312,23 @@ graphs the sparse path was already bit-exact and free of the PIECEWISE tax; the 
 * **No effect: smaller code of the router launch** (51 -> 22 KB) by itself.
 * **Reverted: running the denoising steps of a canvas in a loop without vLLM's scheduler.** Same outputs, same number of steps, no graph captures, but only 0 to 2% faster: the scheduler already works
   ahead of the GPU. An early version seemed 5% faster per step because it also ran the canvas that vLLM starts and discards after the end of a request.
+
+## Round 8 — DiffusionGemma: attention of the 25 LOCAL layers
+
+**Another 0.7 ms per step, for dense and sparse alike:** one launch of 19 µs replaces FlashAttention-4's two launches of 50 µs together.
+
+| Whole step in ms, exploratory | dense | all-kept | held | refresh |
+|---|---|---|---|---|
+| 16K, vLLM's layers | 17.08 | 17.05 | 15.07 | 15.94 |
+| 16K, native second half | 14.55 | 14.60 | 12.44 | 13.34 |
+| 16K, + native LOCAL attention | 13.85 | 13.92 | 11.78 | 12.70 |
+| 45K, vLLM's layers | 21.21 | 20.96 | 15.31 | 16.85 |
+| 45K, native second half | 18.58 | 18.63 | 12.99 | 14.41 |
+| 45K, + native LOCAL attention | 17.86 | 17.77 | 12.23 | 13.71 |
+
+* Within a set of layers, all-kept and dense give the same bits, and so do held and refresh.
+* **Accuracy against 32-bit floats:** relative error 0.00170 (FA4: 0.00173), cosine 0.9999985.
+* **Rejected on the way: clusters of four blocks.** This H100 cannot hold 32 such clusters at once because its GPCs differ in size. Two of them ran in a second wave, and the launch took 31 µs. Clusters
+  of two always fit; partial results are now combined through device memory.
+* **Reverted: handing out units of the dense MLP and of the experts in turns** (route + experts 8.59 -> 8.74 ms per step), also with equal weight tiles next to each other (8.57 -> 8.58, no effect).
+* The expert launch follows 125 µs + 3.1 µs per active expert, which is 3.8 TB/s of weights and therefore includes hits in the L2 cache. Its remaining cost is mostly the memory's.

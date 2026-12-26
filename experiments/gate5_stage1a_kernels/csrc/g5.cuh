@@ -152,7 +152,7 @@ template <int N> struct RSOp;
 #define G5_RS(N) \
     template <> struct RSOp<N> { using T = gm::MMA_64x##N##x16_F32BF16BF16_RS<gm::Major::K, gm::Major::MN>; };
 G5_SS(32) G5_SS(64) G5_SS(128) G5_SS(192)
-G5_RS(64) G5_RS(128)
+G5_RS(64) G5_RS(128) G5_RS(256)
 #undef G5_SS
 #undef G5_RS
 template <class Op, size_t... I> G5D void ss_(u64 a, u64 b, float (&d)[sizeof...(I)], bool acc, std::index_sequence<I...>) {
@@ -211,6 +211,12 @@ G5D uint4 add_rows(uint4 o, uint4 x) {                                          
 G5D u32 shx(u32 x, int m) { return __shfl_xor_sync(0xffffffff, x, m); }
 // Loads of data that another block of the same launch has written: not served from a stale L1 line
 G5D u32 fresh(u32 const* p) { return *static_cast<u32 const volatile*>(p); }
+// Waits until a counter in device memory, written by other blocks of the same launch, reaches ``want``.
+G5D void wait_for(int const* p, int mask, int want, int* error) {                  // a wrong table must not hang the device
+    const long long t0 = clock64();
+    while ((int(fresh(reinterpret_cast<u32 const*>(p))) & mask) != want)
+        if (clock64() - t0 > 2000000000ll) { *error = 1; return; }
+}
 G5D float2 seen2(void const* p) { float2 x; asm volatile("ld.relaxed.gpu.global.v2.f32 {%0, %1}, [%2];" : "=f"(x.x), "=f"(x.y) : "l"(p) : "memory"); return x; }
 G5D uint4 seen4(void const* p) {
     uint4 x;
