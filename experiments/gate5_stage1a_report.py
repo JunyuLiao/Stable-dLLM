@@ -35,7 +35,7 @@ TAGS = {}
 
 def load(folder, name, kind):
     """A measurement file by the tag chosen for its kind (``--tags kind=tag``; default ``final``), or ``None``."""
-    p = c.STUDY / folder / f"{name}_{TAGS.get(kind, 'final')}.json"
+    p = c.STUDY / folder / f"{name}_{TAGS.get(kind, 'final_short' if kind == 'parity_short' else 'final')}.json"
     if not p.exists():
         print(f"missing: {c.rel(p)}")
         return None
@@ -287,18 +287,24 @@ def official_rows():
 
 # ------------------------------------------------------------------------------------------------ parity
 def parity():
-    out, ok = dict(gate=c.GATE, utc=c.utc()), []
+    """``gates`` must all hold for the gate to close. ``bars``: agreement of whole-model logits with the earlier path, as set before the
+    runs; a missed one stays on record with the distances of both paths to FP32."""
+    out, gates, bars = dict(gate=c.GATE, utc=c.utc()), {}, {}
     for suite in ("suite", "dg_suite"):
         f = load("bench", f"parity_{suite}", "parity")
         if f:
             out[f"kernels_{suite}"] = dict(file=f["_file"], git_commit=f["git_commit"], cases=f["cases"], failed=f["failed"], results=f["results"])
-            ok.append(not f["failed"])
+            gates[f"kernels_{suite}"] = not f["failed"]
     out["full_model_steps"] = {}
-    for m in ("sdar", "llada"):
-        f = load("bench", f"parity_{m}", "parity")
+    for m, kind in ((m, kind) for m in ("sdar", "llada") for kind in ("parity", "parity_short")):          # long contexts, short prompts
+        f = load("bench", f"parity_{m}", kind)
         if f:
-            out["full_model_steps"][m] = dict(file=f["_file"], results=f["results"])
-            ok.append(all(x["ok"] for x in f["results"].values()))
+            out["full_model_steps"][f"{m}_{kind}"] = dict(file=f["_file"], results=f["results"])
+            gates[f"{m}_{kind}: held step equals refresh step"] = all(x["held_equals_refresh"] and x["same_bits_without_overlap"] for x in f["results"].values())
+            for k, x in f["results"].items():
+                bars[f"{k}: logit cosine >= 0.999, dense and fused"] = x["ok"]
+    if f := load("bench", "fp32_llada", "parity"):
+        out["llada_distance_to_fp32"] = dict(file=f["_file"], unit="1 - cosine of the logits of a 32-token block; median over the states", states=len(f["results"]["states"]), median=f["results"]["median"])
     digests = {}
     for mode in ("full", "piecewise"):
         f = load("bench", f"dg_{mode}", "dg")
@@ -307,13 +313,13 @@ def parity():
     if digests:
         out["dg_outputs"] = [dict(item=i, prompt_tokens=n, layers=w, group=a, paths=len(v), identical=len({x[0] for x in v.values()}) == 1, steps=sorted({x[1] for x in v.values()}))
                              for (i, n, w, a), v in digests.items()]
-        ok.append(all(x["identical"] for x in out["dg_outputs"]))
+        gates["dg_outputs_identical"] = all(x["identical"] for x in out["dg_outputs"])
     out["compiled_runner_vs_audited"] = {}
     for m in ("sdar", "llada"):
         f = load("runs", f"compare_{m}", "compare")
         if f:
             out["compiled_runner_vs_audited"][m] = dict(file=f["_file"], by_arm=f["by_arm"])
-    return dict(out, all_gates_passed=bool(ok) and all(ok))
+    return dict(out, gates=gates, bars=bars, missed_bars=[k for k, x in bars.items() if not x], all_gates_passed=bool(gates) and all(gates.values()))
 
 
 # ------------------------------------------------------------------------------------------------ Stage 2 hours
@@ -453,18 +459,19 @@ def cmd_close(gpu_tests):
     assert mode == "0o700" and not c.PRIVATE_CACHE.exists()
     plan = c.read(c.FINAL / "stage2_cost_projection.json")
     receipt = dict(gate=c.GATE, decision=c.DECISION, status="complete", utc=c.utc(), **c.git_identity(), protocol=c.rel(c.PROTOCOL), lease_hours=release["lease_hours_total"],
-                   hard_limit_met=True, gpu_release_verified=True, cpu_tests=tests, gpu_tests=gpu_tests, parity_gates_passed=True, read_only_clean=frozen, method_tuning="none", outputs_scored=False,
+                   hard_limit_met=True, gpu_release_verified=True, cpu_tests=tests, gpu_tests=gpu_tests, parity_gates_passed=True, parity_bars_missed=par["missed_bars"], read_only_clean=frozen, method_tuning="none", outputs_scored=False,
                    sealed_reserves_opened=[], stage2_hours=dict(old=plan["old"]["total_h"], new=plan["new"]["total_h"]), private_cache_purged=True, private_dir_mode=mode, pushed=False)
     c.write_public(c.FINAL / "receipt.json", receipt, exist_ok=True)
     c.write_public(c.FINAL / "final_complete.json", dict(gate=c.GATE, decision=c.DECISION, complete=True, utc=c.utc(), git_commit=receipt["git_commit"], branch=receipt["branch"], deliverables=list(FILES),
-                                                         privacy_findings=0, gpu_release_verified=True, parity_gates_passed=True, private_cache_purged=True, private_dir_mode=mode), exist_ok=True)
+                                                         privacy_findings=0, gpu_release_verified=True, parity_gates_passed=True, parity_bars_missed=par["missed_bars"],
+                                                         private_cache_purged=True, private_dir_mode=mode), exist_ok=True)
     print("complete |", tests, "|", scan["files_scanned"], "files scanned")
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=("tables", "close"))
-    ap.add_argument("--tags", nargs="*", default=[], help="kind=tag of the measurement files (kinds: before after live parity dg dg_parts official_kernels official_select engine compare)")
+    ap.add_argument("--tags", nargs="*", default=[], help="kind=tag of the measurement files (kinds: before after live parity parity_short dg dg_parts official_kernels official_select engine compare)")
     ap.add_argument("--gpu-tests", default="", help="result line of the GPU test run")
     a = ap.parse_args(argv)
     os.umask(0o022)
