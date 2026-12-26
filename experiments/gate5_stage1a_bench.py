@@ -467,12 +467,15 @@ def cmd_parity(args):
             def restore():
                 for a, b in zip(K + V, K0 + V0):
                     a.copy_(b)
+
+            def other_shape(ref, kind="dense"):
+                """Rounding of the old path: its first request again at another batch size (alone, or twice if it was alone)."""
+                b = 1 if batch > 1 else 2
+                k, v = ([torch.cat((x, x)) if b == 2 else x[:s["NKV"]].clone() for x in y] for y in (K0, V0))
+                return logit_diff(old_pass(b, P + 32, block[:1].expand(b, -1), kind=kind, K=k, V=v).reshape(b * 32, -1)[:32], ref[:32])
             ref = old_pass(batch, P + 32, block).reshape(batch * 32, -1).clone()
             restore()
-            twice = [torch.cat((x, x)) for x in K], [torch.cat((x, x)) for x in V]
-            noise = old_pass(2 * batch, P + 32, torch.cat((block, block)), K=twice[0], V=twice[1]).reshape(2 * batch * 32, -1)[:batch * 32].clone()
-            del twice
-            rec["dense"] = dict(native=logit_diff(native([P] * batch, (), block), ref), old_path_other_batch_shape=logit_diff(noise, ref))
+            rec["dense"] = dict(native=logit_diff(native([P] * batch, (), block), ref), old_path_other_batch_shape=other_shape(ref))
             restore()
             old_pass(batch, P + 32, block, kind="commit")
             ref = old_pass(batch, P + 64, nxt).reshape(batch * 32, -1).clone()
@@ -494,11 +497,7 @@ def cmd_parity(args):
                                      tiles_kept=int(st.count[0].sum()), budget=b)
             restore()
             old = old_pass(batch, P + 32, block, kind="sparse").reshape(batch * 32, -1).clone()
-            restore()
-            twice = [torch.cat((x, x)) for x in K], [torch.cat((x, x)) for x in V]
-            noise = old_pass(2 * batch, P + 32, torch.cat((block, block)), kind="sparse", K=twice[0], V=twice[1]).reshape(2 * batch * 32, -1)[:batch * 32].clone()
-            del twice
-            rec["refresh_95_against_old_path"] = dict(native=logit_diff(full, old), old_path_other_batch_shape=logit_diff(noise, old))
+            rec["refresh_95_against_old_path"] = dict(native=logit_diff(full, old), old_path_other_batch_shape=other_shape(old, "sparse"))
             restore()
             def every():
                 return (native([P] * batch, (), block), native([P] * batch, (), block, mode=1, select=True, budget=b), native([P] * batch, (), block, mode=1, budget=b),
