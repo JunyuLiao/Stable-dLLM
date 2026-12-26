@@ -277,7 +277,7 @@ def official_rows():
         dense, sdpa = by[m, B, L, calls, ""], by[m, B, L, 1, ""]["sdpa_flash_dense"]
         for kind in ("independent", "real", "shared"):
             o = k[f"ours_{kind}"]
-            rows.append(dict(model_geometry=m, batch=B, length=L, skip=skip, calls_per_graph=calls, our_map=kind, tiles_read_per_kv_head=o["kv_tiles_read"], ours_us=o["us"], before_us=k["before"]["us"] if kind == "independent" else "",
+            rows.append(dict(model_geometry=m, batch=B, length=L, skip=skip, calls_per_graph=calls, our_map=kind, tiles_read_per_kv_head=o["kv_tiles_read"], ours_us=o["us"], before_us=k[f"before_{kind}"]["us"] if f"before_{kind}" in k else "",
                              mage_triton_us=k["mage_triton"]["us"], sparsed_flex_us=k["sparsed_flex"]["us"], speedup_vs_mage=r(k["mage_triton"]["us"] / o["us"], 3),
                              speedup_vs_sparsed=r(k["sparsed_flex"]["us"] / o["us"], 2), beats_both=o["us"] < min(k["mage_triton"]["us"], k["sparsed_flex"]["us"]),
                              ours_dense_us=dense["ours_dense"]["us"], fa4_dense_us=dense["fa4_dense"]["us"], sdpa_dense_us=sdpa["us"],
@@ -383,7 +383,7 @@ def dg_probe_ms():
 
 
 def dg_projection(old):
-    """DiffusionGemma: dense and Stable-dLLM in FULL graphs with the native layers and the step loop, the published methods on the unchanged
+    """DiffusionGemma: dense and Stable-dLLM in FULL graphs with the native layers, the published methods on the unchanged
     PIECEWISE runner. The hours scale with the measured time per call at the shortest prompt length."""
     full = load("bench", "dg_full", "dg")
     if not full:

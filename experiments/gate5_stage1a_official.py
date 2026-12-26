@@ -120,13 +120,13 @@ def cmd_kernels(args):
                             fraction[f"{kind}@{skip}"] = read_fraction(keep)
                             segs, span, lists = pack_lists(x, keep)
                             ops[f"ours_{kind}@{skip}"] = ours((segs, span), 1, lists)
-                            if kind == "independent":
+                            if kind != "shared":
                                 cuda = keep.cuda().contiguous()
                                 for s in (1, 2, 4):
                                     f = k8.FoldedSparse(x.U, keep.shape[1], s, x.scale, "cuda", bos=True)
                                     f.pack(cuda)
-                                    ops[f"before@{skip}|{s}"] = lambda f=f: f(x.u, x.K, x.V)
-                                if batch * length <= 32768:
+                                    ops[f"before_{kind}@{skip}|{s}"] = lambda f=f: f(x.u, x.K, x.V)
+                                if kind == "independent" and batch * length <= 32768:
                                     checks[skip] = compare(x.units(ops[f"ours_{kind}@{skip}"]()), x.reference(keep=cuda))
                         ops[f"mage_triton@{skip}"] = old.MageSparse(mage, batch, length, int(round((1 - skip) * P)), qm, kc, vc, kb, vb, gen)
                         nkb = math.ceil(length / 128)
