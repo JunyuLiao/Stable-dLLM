@@ -206,7 +206,8 @@ def e2e_rows():
                 rows.append(dict(section="live", model=m, geometry=name, workload="exposed 32K prompts", side="after", arm=arm, items="", C="", N="", decode_ms=s["wall_ms"],
                                  ms_per_step=s["ms_per_request_step"], ms_per_canvas=r(s["ms_per_request_step"] * s["steps_per_block"], 3),
                                  equal_step_speedup_vs_best_dense=s["speedup_per_step"], own_step_speedup_vs_best_dense=s["speedup_wall"], speedup_vs_same_arm_before="",
-                                 live_over_gpu=s["live_over_gpu"]))
+                                 live_over_gpu=s["live_over_gpu"], min_mhz=s["min_mhz"], continuous_ms_per_step=s["continuous"]["ms_per_request_step"],
+                                 continuous_equal_step_speedup=s["continuous"]["speedup_per_step"], continuous_min_mhz=s["continuous"]["min_mhz"]))
     return rows, steps
 
 

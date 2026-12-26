@@ -27,6 +27,7 @@ BLOCK, D = c.BLOCK, c.D
 KERNELS = c.REPO / "results/gate2j_fusion_opt_confirm_20261222/stage1_kernels/attempt001"
 PROMPTS = c.REPO / "results/gate2k_paper_hardening_20261223/private/cohorts"
 SKIP = .95
+BURST, GAP = 40., .15                              # paced decodes: ms of passes, seconds of rest
 
 
 @contextmanager
@@ -630,24 +631,32 @@ def logit_diff(a, b):
 
 # ------------------------------------------------------------------------------------------------ live decoding
 def cmd_live(args):
-    """Whole decodes of exposed prompts: wall time against the GPU time of the same passes, and dense against Stable-dLLM."""
+    """Whole decodes of exposed prompts: wall time against the GPU time of the same passes, and dense against Stable-dLLM.
+    A continuous decode of several requests draws 700 W, and the clock falls below the lock, most of all for dense. So every
+    decode is timed in two ways: ``paced`` rests for GAP seconds after every BURST ms of passes and leaves the rests out of its time;
+    the other one runs as it would in practice."""
     import torch
     from experiments import gate5_stage1a_engine as en
 
     class Timed(en.Engine):
-        gpu, kinds = 0., None
+        gpu, kinds, paced, busy, rested = 0., None, False, 0., 0.
 
         def execute(self, variant, n):
+            if self.paced and self.busy > BURST:                                    # (the previous pass is over: see below)
+                t0 = time.perf_counter()
+                time.sleep(GAP)
+                self.rested, self.busy = self.rested + time.perf_counter() - t0, 0.
             graph = self.cache[self.graph_key(variant, n)]
             a, b = self.events
             a.record()
             graph.replay()
             b.record()
             torch.cuda.synchronize()
-            self.gpu += a.elapsed_time(b)
+            ms = a.elapsed_time(b)
+            self.gpu, self.busy = self.gpu + ms, self.busy + ms
             key = (*variant, n)
             k = self.kinds.setdefault(key, [0, 0.])
-            k[0], k[1] = k[0] + 1, k[1] + a.elapsed_time(b)
+            k[0], k[1] = k[0] + 1, k[1] + ms
     out = {}
     with session(f"live_{args.model}") as (gate, clk, pt):
         w = weights(args.model, engine(args.model))
@@ -663,22 +672,22 @@ def cmd_live(args):
                 reqs = [en.Request(f"{gi}:{i}", p[-length:], args.tokens) for i, p in enumerate(group)]
                 for rep in range(args.repeats + 1):
                     for a in arms if rep % 2 else arms[::-1]:
-                        e.gpu, e.kinds = 0., {}
+                        e.gpu, e.kinds, e.paced, e.busy, e.rested = 0., {}, bool(rep % 2), BURST + 1, 0.
                         for q in reqs:
                             q.reset()
                         before, w0 = gate.snapshot(), time.monotonic()
                         r = e.run(reqs, a)
                         clkw = pt.clock_window(w0, time.monotonic())
                         assert gate.snapshot() == before, "graph capture inside a timed decode"
-                        steps = sum(sum(q.calls) for q in reqs)
+                        steps, wall = sum(sum(q.calls) for q in reqs), 1e3 * (r["seconds"] - e.rested)
                         if rep:                                    # the first round fills the caches
-                            runs.append(dict(arm=a.name, group=gi, wall_ms=1e3 * r["seconds"], gpu_ms=e.gpu, live_over_gpu=1e3 * r["seconds"] / e.gpu, passes=r["passes"],
+                            runs.append(dict(arm=a.name, group=gi, paced=e.paced, wall_ms=wall, gpu_ms=e.gpu, live_over_gpu=wall / e.gpu, passes=r["passes"],
                                              steps=steps, blocks=sum(len(q.calls) for q in reqs), new_tokens=sum(len(q.tokens) for q in reqs),
                                              kinds={str(k): v for k, v in e.kinds.items()}, min_mhz=int(clkw[:, 1].min()), max_power_w=float(clkw[:, 3].max() / 1e3)))
             name = f"{args.model}_{batch}x{length}"
             out[name] = dict(runs=runs, summary=live_summary(runs), observed=observe(e, reqs, arms[1]))
             print(name, out[name]["summary"], out[name]["observed"], flush=True)
-            del e
+            del e, arms, a                                      # an arm holds its engine: without this the next one finds no memory
             free()
             save(args, out, clk)
     return out
@@ -712,6 +721,10 @@ def observe(e, reqs, arm):
 
 
 def live_summary(runs):
+    """Of the paced decodes; ``continuous``: the same numbers of the others."""
+    if any(r["paced"] for r in runs) and not all(r["paced"] for r in runs):
+        a, b = (live_summary([dict(r, paced=True) for r in runs if r["paced"] == x]) for x in (True, False))
+        return {k: dict(v, continuous=b[k]) for k, v in a.items()}
     from statistics import mean
     by = {}
     for r in runs:

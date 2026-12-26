@@ -100,27 +100,35 @@ def slim(rec):
 
 
 def cmd_live(args, worker, sparse, r, d2i, gate, layers):
+    """Whole requests. ``min_mhz``, ``max_power_w``: over the whole request, prompt included."""
     from experiments import gate5_stage1a_dg as dg
+    from experiments.gate2j_timing import PowerTimer
     tokens, out = exposed(1)[0], []
-    for n in args.lengths:
-        prompt = fit(tokens, n)
-        arms = [("new", name, arm) for name in layers for arm in (None, ALLKEPT, STABLE)] + ([("frozen", "vllm", STABLE)] if args.mode == "PIECEWISE" else [])
-        for rep in range(args.repeats + 1):
-            for path, name, arm in arms if rep % 2 else arms[::-1]:
-                c.checkpoint()
-                sparse.backbone = layers[name]
-                if path == "new":
-                    rec, _ = dg.request(worker, sparse, prompt, arm=arm, seed=42, max_tokens=args.max_tokens)
-                else:
-                    rec = dict(frozen_request(worker, r, d2i, prompt, arm, 42, args.max_tokens), arm=arm)
-                if rep:
-                    out.append(dict(length=len(prompt), path=path, layers=name, repeat=rep, **slim(rec)))
-        by = {}
-        for x in out:
-            if x["length"] == len(prompt):
-                by.setdefault((x["path"], x["layers"], x["arm"]), []).append(x)
-        print(n, {":".join(map(str, k)): (round(min(x["S_over_N_ms"] for x in v), 2), v[0]["N"], v[0]["C"], max(x["captures_inside"] for x in v)) for k, v in by.items()}, flush=True)
+    with PowerTimer(f"dg_live_{args.mode}_{args.tag}") as pt:
+        for n in args.lengths:
+            live_length(args, worker, sparse, r, d2i, layers, fit(tokens, n), n, out, pt, dg)
     return out
+
+
+def live_length(args, worker, sparse, r, d2i, layers, prompt, n, out, pt, dg):
+    arms = [("new", name, arm) for name in layers for arm in (None, ALLKEPT, STABLE)] + ([("frozen", "vllm", STABLE)] if args.mode == "PIECEWISE" else [])
+    for rep in range(args.repeats + 1):
+        for path, name, arm in arms if rep % 2 else arms[::-1]:
+            c.checkpoint()
+            sparse.backbone = layers[name]
+            t0 = time.monotonic()
+            if path == "new":
+                rec, _ = dg.request(worker, sparse, prompt, arm=arm, seed=42, max_tokens=args.max_tokens)
+            else:
+                rec = dict(frozen_request(worker, r, d2i, prompt, arm, 42, args.max_tokens), arm=arm)
+            if rep:
+                clock = pt.clock_window(t0, time.monotonic())
+                out.append(dict(length=len(prompt), path=path, layers=name, repeat=rep, min_mhz=int(clock[:, 1].min()), max_power_w=float(clock[:, 3].max() / 1e3), **slim(rec)))
+    by = {}
+    for x in out:
+        if x["length"] == len(prompt):
+            by.setdefault((x["path"], x["layers"], x["arm"]), []).append(x)
+    print(n, {":".join(map(str, k)): (round(min(x["S_over_N_ms"] for x in v), 2), v[0]["N"], v[0]["C"], max(x["captures_inside"] for x in v), min(x["min_mhz"] for x in v)) for k, v in by.items()}, flush=True)
 
 
 def cmd_steps(args, worker, sparse, r, d2i, gate, layers):
