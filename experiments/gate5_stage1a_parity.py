@@ -695,6 +695,43 @@ def check_dg_ffn(rows=256, seed=0, scalar=.7):
                 and all(rep[k]["cos"] >= COS for k in ("residual", "mlp_input", "expert_input", "next_norm")), **rep)
 
 
+def check_dg_heads(width=256, seed=0):
+    """Norms, rotary embedding and cache write of DiffusionGemma's queries, keys and values: closer to FP32 than vLLM's kernels, every row in its place."""
+    import torch
+    from experiments.gate5_stage1a_kernels import call
+    D, KV, R, NH, bf = width, 8 if width == 256 else 2, 256, 16, torch.bfloat16
+    slots, most, start = 4096, 5000, 4100
+    x, wq, wk = randn(R, (NH + 2 * KV) * D, seed=70 + seed, scale=3.), randn(D, seed=71, scale=.3).abs().to(bf) + .5, randn(D, seed=72, scale=.3).abs().to(bf) + .5
+    pairs = D // 2 if D == 256 else 64                                                       # the other pairs do not turn
+    angle = torch.zeros(most, D // 2, device="cuda")
+    angle[:, :pairs] = torch.arange(most, device="cuda")[:, None].float() * (1e4 ** -(torch.arange(pairs, device="cuda").float() / pairs))
+    cs = torch.cat([angle.cos(), angle.sin()], -1).to(bf)
+    pos = torch.arange(start, start + R, device="cuda")
+    slot = torch.randperm(slots, device="cuda", generator=torch.Generator("cuda").manual_seed(seed))[:R]
+    slot[-9:] = -1                                                                           # padded rows
+    q, cache = torch.zeros(R, NH, D, dtype=bf, device="cuda"), torch.full((slots, KV, 2 * D), 7., dtype=bf, device="cuda")
+    call("g5_dg_heads", x, wq, wk, cs, most, pos, slot, q, cache, slots, R, KV, D)
+    parts = x.view(R, NH + 2 * KV, D).split([NH, KV, KV], 1)
+
+    def reference(one):                                                                      # ``one``: rounding after each operation, as vLLM's kernels do
+        norm = lambda y, w: one(y.float() * torch.rsqrt(y.float().pow(2).mean(-1, keepdim=True) + 1e-6) * w)
+
+        def turn(y):
+            c, s = cs[pos].float()[:, None].chunk(2, -1)
+            a, b = y.chunk(2, -1)
+            return one(torch.cat([a * c - b * s, b * c + a * s], -1))
+        return turn(norm(parts[0], wq.float())), turn(norm(parts[1], wk.float())), norm(parts[2], 1.)
+    exact, steps = reference(lambda y: y), reference(lambda y: y.to(bf).float())
+    live, rows = slot[slot >= 0], slot >= 0
+    mine = q, cache[live, :, :D], cache[live, :, D:]
+    rep = {n: compare(a, b if n == "queries" else b[rows]) for n, a, b in zip(("queries", "keys", "values"), mine, exact)}
+    ref = {n: compare(a, b) for n, a, b in zip(("queries", "keys", "values"), steps, exact)}
+    untouched = torch.ones(slots, dtype=torch.bool, device="cuda")
+    untouched[live] = False
+    return dict(ok=all(rep[n]["cos"] >= COS and rep[n]["rel"] <= 1.02 * ref[n]["rel"] + 1e-6 for n in rep) and bool((cache[untouched] == 7).all()),
+                **rep, vllm_rounding={n: v["rel"] for n, v in ref.items()})
+
+
 def check_dg_local(start=5000, rows=256, causal=False, seed=0):
     """Windowed attention of DiffusionGemma's LOCAL layers over the paged cache, against the exact result and vLLM's kernel. ``rows``: real rows
     of the canvas (the graph always runs 256)."""
@@ -1067,6 +1104,7 @@ SUITE += [(f"{n.split(':')[1]}_{m}", check_steps, dict(name=n, model=m)) for n i
 DG_SUITE = [("dg_8k", check_dg, dict()), ("dg_45k", check_dg, dict(length=45093, seed=1)), ("dg_45k_s50", check_dg, dict(length=45093, skip=.5, seed=2)),
             ("dg_128k", check_dg, dict(length=130816, seed=3)), ("dg_short", check_dg, dict(length=700, skip=.5, seed=4)),
             ("dg_ffn", check_dg_ffn, dict()), ("dg_ffn_32", check_dg_ffn, dict(rows=32, seed=5)),
+            ("dg_heads_local", check_dg_heads, dict()), ("dg_heads_global", check_dg_heads, dict(width=512, seed=1)),
             ("dg_local", check_dg_local, dict()), ("dg_local_causal", check_dg_local, dict(causal=True, seed=1)), ("dg_local_short", check_dg_local, dict(start=300, seed=2)),
             ("dg_local_part", check_dg_local, dict(start=2111, rows=77, seed=3)), ("dg_local_first", check_dg_local, dict(start=0, rows=40, causal=True, seed=4))]
 

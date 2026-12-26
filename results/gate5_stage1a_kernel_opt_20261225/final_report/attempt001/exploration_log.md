@@ -332,3 +332,15 @@ graphs the sparse path was already bit-exact and free of the PIECEWISE tax; the 
   of two always fit; partial results are now combined through device memory.
 * **Reverted: handing out units of the dense MLP and of the experts in turns** (route + experts 8.59 -> 8.74 ms per step), also with equal weight tiles next to each other (8.57 -> 8.58, no effect).
 * The expert launch follows 125 µs + 3.1 µs per active expert, which is 3.8 TB/s of weights and therefore includes hits in the L2 cache. Its remaining cost is mostly the memory's.
+
+**Second part of this round: queries, keys and values.** Between vLLM's q/k/v product and the attention lay five small launches (three norms, rotary embedding, cache write), 22 µs with their gaps.
+One launch (`g5_dg_heads`) now does all of it in 5.5 µs and lets the attention start early.
+
+| Whole step in ms, exploratory | dense | all-kept | held | refresh |
+|---|---|---|---|---|
+| 16K, before / after | 13.89 / 13.14 | 13.89 / 13.12 | 11.81 / 11.07 | 12.73 / 11.98 |
+| 45K, before / after | 17.86 / 17.14 | 17.82 / 17.13 | 12.22 / 11.55 | 13.57 / 12.98 |
+
+* It rounds once instead of after every operation: relative error of queries and keys 0.0017 against 0.0023.
+* **No gain: own products in place of cuBLAS for 256 rows** (q/k/v 24.9 against 23.8 µs, output 19.0 against 15.0 µs). Both cuBLAS kernels stay.
+* What is left of a held step at 45K (11.35 ms on the GPU): 8.6 ms are the two launches with the experts, whose weights alone need about 6.7 ms at 3 TB/s.

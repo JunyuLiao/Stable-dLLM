@@ -192,6 +192,9 @@ G5D float half_at(u32 x, int i) {
 }
 G5D float lo(u32 x) { u32 y = x << 16; return *reinterpret_cast<float*>(&y); }
 G5D float hi(u32 x) { u32 y = x & 0xffff0000u; return *reinterpret_cast<float*>(&y); }
+G5D void wide(uint4 x, float (&y)[8]) {                                            // 8 BF16 values as FP32
+    y[0] = lo(x.x); y[1] = hi(x.x); y[2] = lo(x.y); y[3] = hi(x.y); y[4] = lo(x.z); y[5] = hi(x.z); y[6] = lo(x.w); y[7] = hi(x.w);
+}
 G5D float sq8(uint4 v) {                                                            // sum of 8 squares
     float s = lo(v.x) * lo(v.x);
     s = fmaf(hi(v.x), hi(v.x), s);

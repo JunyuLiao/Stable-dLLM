@@ -301,8 +301,9 @@ class SparseGlobal:
 class Backbone:
     """The layers of the 256-token canvas with native launches, for every arm alike.
 
-    vLLM's modules still do the projections and the cache, and the GLOBAL layers keep their FlashAttention-4 kernels. ``g5_dg_local`` is the attention
-    of the LOCAL layers. What follows the attention takes two launches instead of about 24: ``g5_dg_route``
+    vLLM's modules still do the products in front of and behind the attention, and the GLOBAL layers keep their FlashAttention-4 kernels. ``g5_dg_heads``
+    does what lies between the q/k/v product and the attention (norms, rotary embedding, cache write; vLLM: five launches). ``g5_dg_local`` is the attention of
+    the LOCAL layers. What follows the attention takes two launches instead of about 24: ``g5_dg_route``
     (residual sums, the norms before the dense MLP, the router and the experts, the choice of the experts) and ``g5_dg_experts`` (dense MLP
     and experts side by side, the norms behind them, and the norm in front of the next attention). The weights are vLLM's own tensors.
     """
@@ -318,6 +319,7 @@ class Backbone:
         self.tid, self.weight, self.use = new(R, 8, dtype=i32), new(R, 8, dtype=f32), new(E, 16 * ((R // 32 + 1) // 2), dtype=torch.uint8)
         self.state, self.done, self.act, self.wact, self.out = new(5, dtype=i32), new(self.items, dtype=i32), new(self.items * 64, N), new(R, W), new(R, 9, H)
         self.part, self.work = new(512 * 16512, dtype=torch.uint8), new(33, dtype=i32)       # partial results and counters of the LOCAL attention
+        self.q = new(R, HEADS * DIM)
         inner = model.model
         self.blocks, norms = list(inner.layers), [b.input_layernorm.weight for b in inner.layers] + [inner.norm.weight]
         self.weights = []
@@ -341,6 +343,25 @@ class Backbone:
             return self.sparse.capture_extra(("dense", "held", "refresh"))
         finally:
             cls.forward, self.sparse.layers = forward, None
+
+    def attention(self, l, positions, x):
+        """The attention module of layer ``l`` on normalized rows ``x``: output product of the attention."""
+        import torch
+        from vllm.model_executor.layers.attention.attention import get_attention_context
+        block = self.blocks[l].self_attn
+        attn, D, kv = block.attn, block.head_dim, block.num_kv_heads
+        md, _, cache, slots = get_attention_context(attn.layer_name)
+        qkv, _ = block.qkv_proj(x)
+        q = self.q.view(-1)[:CANVAS * HEADS * D].view(CANVAS, HEADS, D)
+        table = block.rotary_emb._match_cos_sin_cache_dtype(q)
+        # vLLM's cache [page][KV head][tokens of a page][K | V], in memory [page][token][KV head][K | V]
+        page = cache.shape[2]
+        assert cache.shape[1:] == (kv, page, 2 * D) and cache.stride() == (page * kv * 2 * D, 2 * D, kv * 2 * D, 1) and block.rotary_emb.rotary_dim == D
+        assert table.shape[1:] == (D,) and table.is_contiguous() and positions.dtype == slots.dtype == torch.int64 and min(len(positions), len(slots)) >= CANVAS
+        self.call("g5_dg_heads", qkv, block.q_norm.weight, block.k_norm.weight, table, table.shape[0], positions, slots, q, cache, cache.shape[0] * page, CANVAS, kv, D)
+        out = torch.empty(CANVAS, HEADS, D, dtype=q.dtype, device=q.device)
+        attn.impl.forward(attn, q, None, None, cache, md, output=out)
+        return block.o_proj(out.view(CANVAS, HEADS * D))[0]
 
     def local(self, q, cache, md, output):
         """Attention of a LOCAL layer over vLLM's cache ``[page][KV head][16 tokens][K | V]``."""
@@ -366,8 +387,8 @@ class Backbone:
     def forward(self, positions, embeds):
         self.h.copy_(embeds)
         x = self.blocks[0].input_layernorm(self.h)
-        for l, block in enumerate(self.blocks):
-            self.feed_forward(l, block.self_attn(positions=positions, hidden_states=x))
+        for l in range(len(self.blocks)):
+            self.feed_forward(l, self.attention(l, positions, x))
             x = self.x
         return x
 

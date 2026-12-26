@@ -250,7 +250,6 @@ struct Gemma {
         mbar_wait(there + 2 + half, 0);
         uint4 const *z = reinterpret_cast<uint4 const*>(mine), *out = z + UNITS, *w = reinterpret_cast<uint4 const*>(buf);
         float4* e = reinterpret_cast<float4*>(mine + 10 * ROW);                    // 8 channels: two float4
-        auto wide = [](uint4 x, float (&y)[8]) { y[0] = lo(x.x); y[1] = hi(x.x); y[2] = lo(x.y); y[3] = hi(x.y); y[4] = lo(x.z); y[5] = hi(x.z); y[6] = lo(x.w); y[7] = hi(x.w); };
         auto get = [&](int c, float (&y)[8]) { const float4 u = e[2 * c], v = e[2 * c + 1]; y[0] = u.x; y[1] = u.y; y[2] = u.z; y[3] = u.w; y[4] = v.x; y[5] = v.y; y[6] = v.z; y[7] = v.w; };
         auto put = [&](int c, float const (&y)[8]) { e[2 * c] = make_float4(y[0], y[1], y[2], y[3]); e[2 * c + 1] = make_float4(y[4], y[5], y[6], y[7]); };
         // rsqrt(mean + eps) of two sums of squares over the row
@@ -310,9 +309,80 @@ struct Gemma {
         bar(1 + half, 128);
     }
 };
+
+// Queries, keys and values behind their product: RMS norm per head (values without weights), rotary embedding of dimensions i and i + D / 2, and
+// K and V into vLLM's paged cache. All in FP32 with one rounding at the end. A warp takes eight rows of a head.
+struct GemmaHeadsArgs {
+    BF const *x, *wq, *wk, *cs;     // [rows][(16 + 2 nkv) D]; norm weights [D]; [position][cos: D / 2 | sin: D / 2]
+    i64 const *pos, *slot;          // [rows] positions; places in the cache (negative: none)
+    BF *q, *cache;                  // [rows][16][D]; [slot][nkv][K: D | V: D]
+    i64 slots;
+    int rows, nkv, most;            // ``most``: positions in ``cs``
+};
+template <int D> __global__ void __launch_bounds__(256, 1) gemma_heads_kernel(const __grid_constant__ GemmaHeadsArgs a) {
+    constexpr int NH = 16, ROWS = 8, N = D / 256;                                  // a lane has channels c ... c + 7, and with D = 512 their partners, too
+    const int lane = threadIdx.x & 31, task = blockIdx.x * 8 + (threadIdx.x >> 5), h = task / (a.rows / ROWS), r = task % (a.rows / ROWS) * ROWS;
+    if (h >= NH + 2 * a.nkv) return;
+    const int kind = h < NH ? 0 : h < NH + a.nkv ? 1 : 2, kv = (h - NH) % a.nkv, c = 8 * lane, other = c ^ (D / 2), pair = 8 * (lane & (D / 16 - 1));
+    const bool upper = c >= D / 2;
+    auto get = [](BF const* p) { return *reinterpret_cast<uint4 const*>(p); };
+    i64 pos[ROWS], slot[ROWS];
+#pragma unroll
+    for (int i = 0; i < ROWS; ++i) { pos[i] = a.pos[r + i]; slot[i] = kind ? a.slot[r + i] : 0; }
+    BF const* weight = kind ? a.wk : a.wq;
+    float w[8], u[8];                                                              // weights of the lane's channels and of their partners
+    wide(get(weight + c), w); wide(get(weight + other), u);
+    uint4 co[ROWS], si[ROWS], x[ROWS][N];
+    if (kind < 2)
+#pragma unroll
+        for (int i = 0; i < ROWS; ++i) {
+            BF const* p = a.cs + max(i64(0), min(pos[i], i64(a.most - 1))) * D + pair;
+            co[i] = get(p); si[i] = get(p + D / 2);
+        }
+    in_order();
+#pragma unroll
+    for (int i = 0; i < ROWS; ++i)
+#pragma unroll
+        for (int j = 0; j < N; ++j) x[i][j] = get(a.x + (i64(r + i) * (NH + 2 * a.nkv) + h) * D + c + j * D / 2);
+#pragma unroll
+    for (int i = 0; i < ROWS; ++i) {
+        const float f = rsqrt(shfl_sum<5>(sq8(x[i][0]) + (N == 2 ? sq8(x[i][N - 1]) : 0.f)) / float(D) + 1e-6f);
+        float y[8], z[8];                                                          // the lane's channels, their partners
+        wide(x[i][0], y);
+        if (N == 2) wide(x[i][N - 1], z);
+        else wide(make_uint4(shx(x[i][0].x, 16), shx(x[i][0].y, 16), shx(x[i][0].z, 16), shx(x[i][0].w, 16)), z);
+        if (kind < 2) {
+            float e[8], g[8];
+            wide(co[i], e); wide(si[i], g);
+#pragma unroll
+            for (int j = 0; j < 8; ++j) {
+                const float m = y[j] * w[j], o = z[j] * u[j];
+                y[j] = (upper ? m * e[j] + o * g[j] : m * e[j] - o * g[j]) * f;
+                z[j] = (o * e[j] + m * g[j]) * f;                                  // (D = 512 only: the partners are the upper half)
+            }
+        } else {
+#pragma unroll
+            for (int j = 0; j < 8; ++j) { y[j] *= f; z[j] *= f; }
+        }
+        BF* to = kind == 0 ? a.q + (i64(r + i) * NH + h) * D + c : a.cache + (slot[i] * a.nkv + kv) * 2 * D + (kind - 1) * D + c;
+        if (kind && u64(slot[i]) >= u64(a.slots)) continue;
+        *reinterpret_cast<uint4*>(to) = make_uint4(pack2(y[0], y[1]), pack2(y[2], y[3]), pack2(y[4], y[5]), pack2(y[6], y[7]));
+        if (N == 2) *reinterpret_cast<uint4*>(to + D / 2) = make_uint4(pack2(z[0], z[1]), pack2(z[2], z[3]), pack2(z[4], z[5]), pack2(z[6], z[7]));
+    }
+}
 }  // namespace g5
 
 using namespace g5;
+// See ``GemmaHeadsArgs``. ``x``: output of the q/k/v product, ``width``: of a head (256 or 512), ``slots``: tokens that the cache can hold.
+extern "C" int g5_dg_heads(void const* x, void const* wq, void const* wk, void const* cs, int most, void const* pos, void const* slot, void* q, void* cache,
+                           i64 slots, int rows, int nkv, int width, void* stream) {
+    if (rows < 8 || rows % 8 || nkv < 1) return -1;
+    const GemmaHeadsArgs a{static_cast<BF const*>(x), static_cast<BF const*>(wq), static_cast<BF const*>(wk), static_cast<BF const*>(cs), static_cast<i64 const*>(pos),
+                           static_cast<i64 const*>(slot), static_cast<BF*>(q), static_cast<BF*>(cache), slots, rows, nkv, most};
+    const dim3 grid((rows / 8 * (16 + 2 * nkv) + 7) / 8);
+    auto s = static_cast<cudaStream_t>(stream);
+    return width == 256 ? launch(gemma_heads_kernel<256>, grid, 256, 0, s, a) : width == 512 ? launch(gemma_heads_kernel<512>, grid, 256, 0, s, a) : -1;
+}
 // ``o``: attention output, ``x``: residual rows (in place), ``y1``, ``y2``: normalized inputs of the dense MLP and of the experts (out), ``n0``: norm
 // weights for ``o``, ``n1``, ``n2``: for ``y1``, ``y2``, ``scale``: of the router's input, ``per``: [128] FP32. ``tid``, ``weight`` [rows][8] and ``use``
 // [128][16 (rows / 32 + 1) / 2] are for the launch below. ``rows``: a multiple of 32, at most 256.
