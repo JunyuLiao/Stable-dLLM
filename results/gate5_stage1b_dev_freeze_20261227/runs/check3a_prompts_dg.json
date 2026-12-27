@@ -1,0 +1,448 @@
+{
+ "branch": "mpk/gate5-stage1b",
+ "decision": "D-108",
+ "dirty_tracked": false,
+ "dirty_tracked_files": [],
+ "gate": "5-stage1b",
+ "git_commit": "b0c202c336deb0a91236a9425185b93a63656d7d",
+ "gpu_uuid": "GPU-c7326dfa-a04b-3ff0-9345-8442439e70ba",
+ "hostname": "mpk",
+ "lease_hours": 1.0108,
+ "runtime_mode": "direct_cuda_default_mode",
+ "stage": "check3a_prompts_dg",
+ "utc": "2026-12-27T10:43:42.368203+00:00",
+ "variants": {
+  "chat_empty_thought": {
+   "empty_count": 2,
+   "empty_tasks": [
+    "hotpotqa",
+    "triviaqa"
+   ],
+   "mean_16": 36.04,
+   "mean_chat11": 21.84,
+   "mean_raw5": 67.27,
+   "n": 16,
+   "per_task": {
+    "2wikimqa": {
+     "N": 5,
+     "T": 10,
+     "has_final": true,
+     "score": 0.0
+    },
+    "gov_report": {
+     "N": 31,
+     "T": 512,
+     "has_final": true,
+     "score": 23.2975
+    },
+    "hotpotqa": {
+     "N": 3,
+     "T": 1,
+     "has_final": false,
+     "score": 0.0
+    },
+    "lcc": {
+     "N": 14,
+     "T": 64,
+     "has_final": true,
+     "score": 100.0
+    },
+    "multi_news": {
+     "N": 36,
+     "T": 512,
+     "has_final": true,
+     "score": 20.442
+    },
+    "multifieldqa_en": {
+     "N": 8,
+     "T": 64,
+     "has_final": true,
+     "score": 18.8679
+    },
+    "musique": {
+     "N": 3,
+     "T": 6,
+     "has_final": true,
+     "score": 0.0
+    },
+    "narrativeqa": {
+     "N": 5,
+     "T": 9,
+     "has_final": true,
+     "score": 54.5455
+    },
+    "passage_count": {
+     "N": 5,
+     "T": 9,
+     "has_final": true,
+     "score": 0.0
+    },
+    "passage_retrieval_en": {
+     "N": 3,
+     "T": 7,
+     "has_final": true,
+     "score": 100.0
+    },
+    "qasper": {
+     "N": 6,
+     "T": 13,
+     "has_final": true,
+     "score": 6.4516
+    },
+    "qmsum": {
+     "N": 20,
+     "T": 197,
+     "has_final": true,
+     "score": 16.6667
+    },
+    "repobench-p": {
+     "N": 8,
+     "T": 40,
+     "has_final": true,
+     "score": 83.0
+    },
+    "samsum": {
+     "N": 11,
+     "T": 38,
+     "has_final": true,
+     "score": 53.3333
+    },
+    "trec": {
+     "N": 9,
+     "T": 2,
+     "has_final": true,
+     "score": 100.0
+    },
+    "triviaqa": {
+     "N": 3,
+     "T": 1,
+     "has_final": false,
+     "score": 0.0
+    }
+   }
+  },
+  "chat_no_prefill": {
+   "empty_count": 0,
+   "empty_tasks": [],
+   "mean_16": 49.65,
+   "mean_chat11": 41.49,
+   "mean_raw5": 67.59,
+   "n": 16,
+   "per_task": {
+    "2wikimqa": {
+     "N": 4,
+     "T": 14,
+     "has_final": true,
+     "score": 0.0
+    },
+    "gov_report": {
+     "N": 34,
+     "T": 512,
+     "has_final": true,
+     "score": 22.8873
+    },
+    "hotpotqa": {
+     "N": 5,
+     "T": 6,
+     "has_final": true,
+     "score": 100.0
+    },
+    "lcc": {
+     "N": 13,
+     "T": 64,
+     "has_final": true,
+     "score": 100.0
+    },
+    "multi_news": {
+     "N": 30,
+     "T": 512,
+     "has_final": true,
+     "score": 21.3483
+    },
+    "multifieldqa_en": {
+     "N": 8,
+     "T": 64,
+     "has_final": true,
+     "score": 16.0
+    },
+    "musique": {
+     "N": 3,
+     "T": 11,
+     "has_final": true,
+     "score": 100.0
+    },
+    "narrativeqa": {
+     "N": 3,
+     "T": 13,
+     "has_final": true,
+     "score": 54.5455
+    },
+    "passage_count": {
+     "N": 12,
+     "T": 32,
+     "has_final": true,
+     "score": 0.0
+    },
+    "passage_retrieval_en": {
+     "N": 4,
+     "T": 12,
+     "has_final": true,
+     "score": 100.0
+    },
+    "qasper": {
+     "N": 6,
+     "T": 29,
+     "has_final": true,
+     "score": 26.3158
+    },
+    "qmsum": {
+     "N": 31,
+     "T": 204,
+     "has_final": true,
+     "score": 15.2941
+    },
+    "repobench-p": {
+     "N": 14,
+     "T": 64,
+     "has_final": true,
+     "score": 0.0
+    },
+    "samsum": {
+     "N": 10,
+     "T": 42,
+     "has_final": true,
+     "score": 37.931
+    },
+    "trec": {
+     "N": 3,
+     "T": 6,
+     "has_final": true,
+     "score": 100.0
+    },
+    "triviaqa": {
+     "N": 3,
+     "T": 6,
+     "has_final": true,
+     "score": 100.0
+    }
+   }
+  },
+  "official_empty_thought": {
+   "empty_count": 2,
+   "empty_tasks": [
+    "hotpotqa",
+    "lcc"
+   ],
+   "mean_16": 33.06,
+   "mean_chat11": 21.84,
+   "mean_raw5": 57.75,
+   "n": 16,
+   "per_task": {
+    "2wikimqa": {
+     "N": 5,
+     "T": 10,
+     "has_final": true,
+     "score": 0.0
+    },
+    "gov_report": {
+     "N": 31,
+     "T": 512,
+     "has_final": true,
+     "score": 23.2975
+    },
+    "hotpotqa": {
+     "N": 3,
+     "T": 1,
+     "has_final": false,
+     "score": 0.0
+    },
+    "lcc": {
+     "N": 49,
+     "T": 3,
+     "has_final": false,
+     "score": 0.0
+    },
+    "multi_news": {
+     "N": 36,
+     "T": 512,
+     "has_final": true,
+     "score": 20.442
+    },
+    "multifieldqa_en": {
+     "N": 8,
+     "T": 64,
+     "has_final": true,
+     "score": 18.8679
+    },
+    "musique": {
+     "N": 3,
+     "T": 6,
+     "has_final": true,
+     "score": 0.0
+    },
+    "narrativeqa": {
+     "N": 5,
+     "T": 9,
+     "has_final": true,
+     "score": 54.5455
+    },
+    "passage_count": {
+     "N": 5,
+     "T": 9,
+     "has_final": true,
+     "score": 0.0
+    },
+    "passage_retrieval_en": {
+     "N": 3,
+     "T": 7,
+     "has_final": true,
+     "score": 100.0
+    },
+    "qasper": {
+     "N": 6,
+     "T": 13,
+     "has_final": true,
+     "score": 6.4516
+    },
+    "qmsum": {
+     "N": 20,
+     "T": 197,
+     "has_final": true,
+     "score": 16.6667
+    },
+    "repobench-p": {
+     "N": 49,
+     "T": 13,
+     "has_final": true,
+     "score": 51.0
+    },
+    "samsum": {
+     "N": 17,
+     "T": 36,
+     "has_final": true,
+     "score": 37.7358
+    },
+    "trec": {
+     "N": 28,
+     "T": 4,
+     "has_final": true,
+     "score": 100.0
+    },
+    "triviaqa": {
+     "N": 9,
+     "T": 2,
+     "has_final": true,
+     "score": 100.0
+    }
+   }
+  },
+  "official_no_prefill": {
+   "empty_count": 1,
+   "empty_tasks": [
+    "lcc"
+   ],
+   "mean_16": 46.57,
+   "mean_chat11": 41.49,
+   "mean_raw5": 57.75,
+   "n": 16,
+   "per_task": {
+    "2wikimqa": {
+     "N": 4,
+     "T": 14,
+     "has_final": true,
+     "score": 0.0
+    },
+    "gov_report": {
+     "N": 34,
+     "T": 512,
+     "has_final": true,
+     "score": 22.8873
+    },
+    "hotpotqa": {
+     "N": 5,
+     "T": 6,
+     "has_final": true,
+     "score": 100.0
+    },
+    "lcc": {
+     "N": 49,
+     "T": 3,
+     "has_final": false,
+     "score": 0.0
+    },
+    "multi_news": {
+     "N": 30,
+     "T": 512,
+     "has_final": true,
+     "score": 21.3483
+    },
+    "multifieldqa_en": {
+     "N": 8,
+     "T": 64,
+     "has_final": true,
+     "score": 16.0
+    },
+    "musique": {
+     "N": 3,
+     "T": 11,
+     "has_final": true,
+     "score": 100.0
+    },
+    "narrativeqa": {
+     "N": 3,
+     "T": 13,
+     "has_final": true,
+     "score": 54.5455
+    },
+    "passage_count": {
+     "N": 12,
+     "T": 32,
+     "has_final": true,
+     "score": 0.0
+    },
+    "passage_retrieval_en": {
+     "N": 4,
+     "T": 12,
+     "has_final": true,
+     "score": 100.0
+    },
+    "qasper": {
+     "N": 6,
+     "T": 29,
+     "has_final": true,
+     "score": 26.3158
+    },
+    "qmsum": {
+     "N": 31,
+     "T": 204,
+     "has_final": true,
+     "score": 15.2941
+    },
+    "repobench-p": {
+     "N": 49,
+     "T": 13,
+     "has_final": true,
+     "score": 51.0
+    },
+    "samsum": {
+     "N": 17,
+     "T": 36,
+     "has_final": true,
+     "score": 37.7358
+    },
+    "trec": {
+     "N": 28,
+     "T": 4,
+     "has_final": true,
+     "score": 100.0
+    },
+    "triviaqa": {
+     "N": 9,
+     "T": 2,
+     "has_final": true,
+     "score": 100.0
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,229 @@
+{
+ "branch": "mpk/gate5-stage1b",
+ "decision": "D-108",
+ "dirty_tracked": false,
+ "dirty_tracked_files": [],
+ "gate": "5-stage1b",
+ "git_commit": "b0c202c336deb0a91236a9425185b93a63656d7d",
+ "gpu_uuid": "GPU-c7326dfa-a04b-3ff0-9345-8442439e70ba",
+ "hostname": "mpk",
+ "lease_hours": 2.0498,
+ "model": "sdar",
+ "runtime_mode": "direct_cuda_default_mode",
+ "stage": "check3a_prompts",
+ "utc": "2026-12-27T11:46:03.019815+00:00",
+ "variants": {
+  "all_chat": {
+   "empty_count": 0,
+   "empty_tasks": [],
+   "mean_16": 53.65,
+   "mean_chat11": 43.21,
+   "mean_raw5": 76.62,
+   "n": 16,
+   "per_task": {
+    "2wikimqa": {
+     "N": 18,
+     "T": 5,
+     "has_final": true,
+     "score": 0.0
+    },
+    "gov_report": {
+     "N": 210,
+     "T": 281,
+     "has_final": true,
+     "score": 32.7354
+    },
+    "hotpotqa": {
+     "N": 2,
+     "T": 3,
+     "has_final": true,
+     "score": 100.0
+    },
+    "lcc": {
+     "N": 32,
+     "T": 64,
+     "has_final": true,
+     "score": 93.0
+    },
+    "multi_news": {
+     "N": 89,
+     "T": 209,
+     "has_final": true,
+     "score": 21.7391
+    },
+    "multifieldqa_en": {
+     "N": 14,
+     "T": 18,
+     "has_final": true,
+     "score": 37.5
+    },
+    "musique": {
+     "N": 12,
+     "T": 6,
+     "has_final": true,
+     "score": 100.0
+    },
+    "narrativeqa": {
+     "N": 25,
+     "T": 7,
+     "has_final": true,
+     "score": 66.6667
+    },
+    "passage_count": {
+     "N": 6,
+     "T": 3,
+     "has_final": true,
+     "score": 0.0
+    },
+    "passage_retrieval_en": {
+     "N": 2,
+     "T": 4,
+     "has_final": true,
+     "score": 100.0
+    },
+    "qasper": {
+     "N": 5,
+     "T": 4,
+     "has_final": true,
+     "score": 0.0
+    },
+    "qmsum": {
+     "N": 96,
+     "T": 97,
+     "has_final": true,
+     "score": 16.6667
+    },
+    "repobench-p": {
+     "N": 67,
+     "T": 64,
+     "has_final": true,
+     "score": 59.0
+    },
+    "samsum": {
+     "N": 48,
+     "T": 29,
+     "has_final": true,
+     "score": 31.1111
+    },
+    "trec": {
+     "N": 7,
+     "T": 2,
+     "has_final": true,
+     "score": 100.0
+    },
+    "triviaqa": {
+     "N": 3,
+     "T": 2,
+     "has_final": true,
+     "score": 100.0
+    }
+   }
+  },
+  "official_lb": {
+   "empty_count": 0,
+   "empty_tasks": [],
+   "mean_16": 52.05,
+   "mean_chat11": 42.89,
+   "mean_raw5": 72.2,
+   "n": 16,
+   "per_task": {
+    "2wikimqa": {
+     "N": 18,
+     "T": 5,
+     "has_final": true,
+     "score": 0.0
+    },
+    "gov_report": {
+     "N": 182,
+     "T": 263,
+     "has_final": true,
+     "score": 28.7016
+    },
+    "hotpotqa": {
+     "N": 2,
+     "T": 3,
+     "has_final": true,
+     "score": 100.0
+    },
+    "lcc": {
+     "N": 41,
+     "T": 64,
+     "has_final": true,
+     "score": 93.0
+    },
+    "multi_news": {
+     "N": 91,
+     "T": 209,
+     "has_final": true,
+     "score": 21.7391
+    },
+    "multifieldqa_en": {
+     "N": 15,
+     "T": 18,
+     "has_final": true,
+     "score": 37.5
+    },
+    "musique": {
+     "N": 12,
+     "T": 6,
+     "has_final": true,
+     "score": 100.0
+    },
+    "narrativeqa": {
+     "N": 25,
+     "T": 7,
+     "has_final": true,
+     "score": 66.6667
+    },
+    "passage_count": {
+     "N": 6,
+     "T": 3,
+     "has_final": true,
+     "score": 0.0
+    },
+    "passage_retrieval_en": {
+     "N": 2,
+     "T": 4,
+     "has_final": true,
+     "score": 100.0
+    },
+    "qasper": {
+     "N": 7,
+     "T": 4,
+     "has_final": true,
+     "score": 0.0
+    },
+    "qmsum": {
+     "N": 95,
+     "T": 87,
+     "has_final": true,
+     "score": 17.1429
+    },
+    "repobench-p": {
+     "N": 62,
+     "T": 64,
+     "has_final": true,
+     "score": 68.0
+    },
+    "samsum": {
+     "N": 114,
+     "T": 100,
+     "has_final": true,
+     "score": 0.0
+    },
+    "trec": {
+     "N": 46,
+     "T": 64,
+     "has_final": true,
+     "score": 100.0
+    },
+    "triviaqa": {
+     "N": 7,
+     "T": 3,
+     "has_final": true,
+     "score": 100.0
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "branch": "mpk/gate5-stage1b",
+ "budget_hours": {
+  "hard": 4.5,
+  "soft_cutoff": 3.5,
+  "target": [
+   2.0,
+   3.0
+  ],
+  "watchdog": 4.1
+ },
+ "checks": {
+  "check1_parity": {
+   "dg": "DG FULL (vllm + native layers) vs DG PIECEWISE & Gate 2S-2 reference on 10 exposed DG RULER-32K items across dense, allkept_fa4, a2:carry:r4@95, fix@95.",
+   "hard_gate": "Zero systematic accuracy distortion across all arms, specifically verifying LLaDA Stable-dLLM and SDAR FlashBlock.",
+   "sdar_llada": "Stage 1A B=8 compiled engine vs audited reference runner & historical Gate 2M/1.15 records on ruler32k_dev26 across native_dense, a4b:c2:r4@95, fix@95, and all 6 SOTA arms (@paper_* + supported @nom95)."
+  },
+  "check2_option_a": {
+   "cohorts": {
+    "dg": "lbv1_exposed_dev (80)",
+    "llada": "lbv1_exposed_dev (150) + ruler32k_dev26 (26)",
+    "sdar": "lbv1_exposed_dev (150) + ruler32k_dev26 (26)"
+   },
+   "grid": {
+    "k_min_tokens": [
+     0,
+     1024,
+     1536,
+     2048
+    ],
+    "skip_levels": [
+     0.85,
+     0.9,
+     0.95
+    ]
+   },
+   "rule": "keep = max(1 - s, k_min / L), mapped zero-launch-cost into tile_budget table entry",
+   "selection_rule": "Select ONE single universal k_min across all 3 models for Track 1 long-context serving that recovers SDAR 8K-16K repo-code loss cleanly (delta vs dense within ~1-2 pp at s=90%-95%) while keeping 32K-128K physical skip and latency essentially identical to k_min=0. Track 2 (MATH-500 / LiveCodeBench) stays locked at k_min=0, fixed 50% skip (+75% on DG LCB).",
+   "timing_1755mhz": {
+    "dg": [
+     "1x8K",
+     "1x16K",
+     "1x32K",
+     "1x128K"
+    ],
+    "llada": [
+     "8x8K",
+     "8x16K",
+     "8x32K",
+     "4x128K"
+    ],
+    "sdar": [
+     "8x8K",
+     "8x16K",
+     "8x32K"
+    ]
+   }
+  },
+  "check3_dg_polish": {
+   "check3a": "Test official THUDM/LongBench per-task prompt formatting (chat on 11 tasks, raw completion on trec/triviaqa/samsum/lcc/repobench-p) across all 3 models on Stage 0 probe16, and verify DG empty-turn fix (goal: 0/16 empty turns).",
+   "check3b": "Compare BOS-0 folding ON vs OFF vs p_bos > 0.10 gating on DG lbv1_exposed_dev (80) and SDAR/LLaDA ruler32k_dev26 (26). Keep rule: keep p_bos-gating or BOS OFF ONLY for a clear, clean dev win at zero launch cost and zero harm to SDAR/LLaDA; otherwise keep unconditional zero-copy BOS-0 folding."
+  },
+  "check4_batch_sync": {
+   "accuracy": "ruler32k_dev26 (B=8 slots) on SDAR & LLaDA",
+   "keep_rule": "Keep ONLY if dev26 accuracy stays within +-0.5 pp of unsynchronized AND live 8x32K equal-step speedup improves materially (>= +10% on SDAR 8x32K); otherwise retain independent per-request refresh.",
+   "timing": "Locked 1755 MHz live 8x32K decode on live32k prompts (0 timed captures, paced + continuous)",
+   "variants": [
+    "unsync (independent per-request r=4)",
+    "sync_align_ongoing (ongoing refreshes aligned to pass_idx % 4 == 0, new blocks refresh immediately)",
+    "sync_defer_to_phase (ongoing + new block >= 2 deferred as DENSE until pass_idx % 4 == 0)"
+   ]
+  }
+ },
+ "decision": "D-108",
+ "dg_flags": {
+  "FA4_LOCAL_FIX": 1,
+  "FIX_51994": 1
+ },
+ "dirty_tracked": false,
+ "dirty_tracked_files": [],
+ "gate": "5-stage1b",
+ "git_commit": "b0c202c336deb0a91236a9425185b93a63656d7d",
+ "gpu_policy": "Polite GPU coordination on mpk (254): never disturb permanently resident rootless container PID 3486684 or any peer GPU workload; wait until 2 consecutive passive nvidia-smi checks 60s apart show 0% util, <=4000 MiB used, no non-resident compute apps, and no active peer GPU worker; hold advisory lock <host>/dllm_gpu_GPU-c7326dfa-a04b-3ff0-9345-8442439e70ba.lock in direct_cuda_default_mode (Default compute mode, no MPS); lock/reset SM clocks (-lgc 1755 / -rgc) around every timed pass; verify clean release (Default / 0% util / 0 own CUDA apps / memory_used_mib <= pre_run_resident_mib + 64 / 0 ECC / -rgc rc 0).",
+ "gpu_uuid": "GPU-c7326dfa-a04b-3ff0-9345-8442439e70ba",
+ "hostname": "mpk",
+ "models": {
+  "dg": "DiffusionGemma-26B-A4B-it",
+  "llada": "LLaDA2.2-mini",
+  "sdar": "SDAR-8B-Chat-b32"
+ },
+ "pin_overlay": "<host>/site-packages",
+ "read_only": {
+  "new_changes": [],
+  "paths_checked": 417,
+  "pending_before_this_gate": [],
+  "unchanged": true
+ },
+ "relocation_decision": "D-110",
+ "runtime_mode": "direct_cuda_default_mode",
+ "scope": "EXPOSED DEV SPLITS ONLY (RULER-32K dev26, DG RULER-32K dev10 from Gate 2S-2, Gate 2J LongBench-v1 150/150/80, Stage 0 LongBench-v1 probe16 strictly for Check 3A, Gate 2K live32k prompts strictly for Check 4 timing). ZERO MATH-500, LiveCodeBench, unexamined LongBench-v1, AIME, RULER-4K seed 20261215, or GraphWalks parents.",
+ "stage1a_basis": "b0c202c33",
+ "status": "frozen",
+ "study_goal": "Verify Stage 1A engine accuracy parity on exposed RULER-32K dev26 & DG FULL, calibrate ONE universal Option A k_min floor on exposed dev cohorts, finalize DiffusionGemma LongBench-v1 prompt plumbing & p_bos-gating, evaluate live-batch synchronized refresh, and freeze stage2_frozen_spec.json.",
+ "utc": "2026-12-27T08:57:20.252989+00:00"
+}

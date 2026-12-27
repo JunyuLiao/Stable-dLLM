@@ -1,0 +1,68 @@
+{
+ "clock_resets": {
+  "all_zero_rc": true,
+  "files": [
+   {
+    "file": "results/gate5_stage1b_dev_freeze_20261227/runs/check2_timing_dg.json",
+    "mhz": 1755,
+    "reset_returncode": 0
+   },
+   {
+    "file": "results/gate5_stage1b_dev_freeze_20261227/runs/check2_timing_llada.json",
+    "mhz": 1755,
+    "reset_returncode": 0
+   },
+   {
+    "file": "results/gate5_stage1b_dev_freeze_20261227/runs/check2_timing_sdar.json",
+    "mhz": 1755,
+    "reset_returncode": 0
+   },
+   {
+    "file": "results/gate5_stage1b_dev_freeze_20261227/runs/check4_sync_llada.json",
+    "mhz": 1755,
+    "reset_returncode": 0
+   },
+   {
+    "file": "results/gate5_stage1b_dev_freeze_20261227/runs/check4_sync_sdar.json",
+    "mhz": 1755,
+    "reset_returncode": 0
+   }
+  ],
+  "final_rgc_returncode": 0,
+  "timed_files": 5
+ },
+ "cohort_binding_sha256": "0ad3ea1b9aedcf8c5d1b36f5ccef845b0d7bb355bd0d660b9f59832677d6ba3e",
+ "decision": "D-108",
+ "dg_binding": {
+  "full": {
+   "FA4_LOCAL_FIX": "1",
+   "FIX_51994": "1",
+   "gpu_memory_utilization": 0.88
+  },
+  "piecewise": {
+   "FA4_LOCAL_FIX": "1",
+   "FIX_51994": "1",
+   "gpu_memory_utilization": 0.88
+  }
+ },
+ "frozen_bos_rule": "unconditional_zero_copy_bos0_folding",
+ "frozen_k_min_tokens": 1536,
+ "frozen_refresh_sync_rule": "independent_per_request_r4",
+ "gate": "5-stage1b",
+ "git_branch": "mpk/gate5-stage1b",
+ "git_commit": "b0c202c336deb0a91236a9425185b93a63656d7d",
+ "gpu_hours": 2.5545,
+ "gpu_release_verified": true,
+ "gpu_uuid": "GPU-c7326dfa-a04b-3ff0-9345-8442439e70ba",
+ "hostname": "mpk",
+ "pre_run_resident_mib": 3479,
+ "privacy_finding_count": 0,
+ "privacy_scan_passed": true,
+ "protocol_sha256": "2b35e7dd20b4ff4da81ae03b4425754cfa838685066910c344030cd3dfbe3854",
+ "pushed": false,
+ "read_only_diff_count": 0,
+ "read_only_unchanged": true,
+ "relocation_decision": "D-110",
+ "runtime_mode": "direct_cuda_default_mode",
+ "utc": "2026-12-27T12:22:43.795631+00:00"
+}

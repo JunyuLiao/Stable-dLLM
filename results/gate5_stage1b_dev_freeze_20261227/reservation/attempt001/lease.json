@@ -1,0 +1,37 @@
+{
+ "advisory_lock_basename": "dllm_gpu_GPU-c7326dfa-a04b-3ff0-9345-8442439e70ba.lock",
+ "gpu_uuid": "GPU-c7326dfa-a04b-3ff0-9345-8442439e70ba",
+ "hostname": "mpk",
+ "keeper_pid": 1771100,
+ "mps_disabled": true,
+ "mps_server_pid": 0,
+ "original_compute_mode": "Default",
+ "owner": "Gate 5 Stage 1B (D-108/D-110) on mpk",
+ "passive_idle_checks": [
+  {
+   "idle": true,
+   "mem_mib": 3479,
+   "non_resident_apps": 0,
+   "peer_workers": 0,
+   "utc": "2026-12-27T09:42:03.314334+00:00",
+   "util": 0
+  },
+  {
+   "idle": true,
+   "mem_mib": 3479,
+   "non_resident_apps": 0,
+   "peer_workers": 0,
+   "utc": "2026-12-27T09:43:03.483893+00:00",
+   "util": 0
+  }
+ ],
+ "pid": 1771100,
+ "pid_start_ticks": 463243294,
+ "pre_run_resident_mib": 3479,
+ "pre_run_resident_pids": [
+  3486684
+ ],
+ "runtime_mode": "direct_cuda_default_mode",
+ "started_utc": "2026-12-27T09:43:03.654399+00:00",
+ "status": "released"
+}
