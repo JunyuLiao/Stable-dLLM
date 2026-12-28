@@ -1,0 +1,59 @@
+{
+ "data_files_checked_by_gpu_processes": 2859,
+ "gate": "5-stage2",
+ "gpu_processes": 5,
+ "incidents": [
+  "During the first draft of the report the hook stopped the report script when it created this very file, because its prescribed name contains a marker. No sealed data was involved; the hook now lets exactly this one path through."
+ ],
+ "markers": [
+  "aime",
+  "ruler4k",
+  "ruler_4k",
+  "ruler-4k",
+  "4k_unseen",
+  "unseen_4k",
+  "45k_parents",
+  "45k/parents",
+  "45k-parents",
+  "gw45k",
+  "90k_parents",
+  "90k_bfs",
+  "parents",
+  "graphwalks",
+  "gw90k",
+  "sealed_reserve",
+  "confirmation_reserve",
+  "sdar_gt32k",
+  "lbv2",
+  "longbench_v2",
+  "longbench-v2",
+  "humaneval",
+  "lcb_test5"
+ ],
+ "method": "every GPU, scoring and cohort process installs an audit hook that ends the process when it opens a data file whose path carries a sealed or out-of-scope marker",
+ "not_run": [
+  "GraphWalks",
+  "AIME",
+  "LongBench-v2",
+  "SDAR LiveCodeBench",
+  "HumanEval"
+ ],
+ "opened": 0,
+ "panels_run": [
+  "sdar_ruler32k",
+  "sdar_longbench_v1",
+  "sdar_math500",
+  "llada_ruler32k",
+  "llada_ruler128k",
+  "llada_lcb_v6",
+  "llada_longbench_v1",
+  "llada_math500"
+ ],
+ "passed": true,
+ "sealed": [
+  "AIME26",
+  "RULER-4K seed 20261215",
+  "GraphWalks-45K parents"
+ ],
+ "utc": "2026-12-28T11:25:56.911084+00:00"
+}

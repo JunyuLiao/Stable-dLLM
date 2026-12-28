@@ -1,0 +1,728 @@
+{
+ "arms": {
+  "llada": {
+   "a4b:c2:r4@50": {
+    "bos_fold": "unconditional",
+    "budget": "keep = max(1 - skip, k_min / length), spent jointly over the heads of a layer",
+    "frozen_class": "Stable",
+    "k_min": 0,
+    "kind": "stable",
+    "name": "a4b:c2:r4@50",
+    "schedule": "a4b:c2:r4",
+    "skip": 0.5
+   },
+   "a4b:c2:r4@85": {
+    "bos_fold": "unconditional",
+    "budget": "keep = max(1 - skip, k_min / length), spent jointly over the heads of a layer",
+    "frozen_class": "Stable",
+    "k_min": 1536,
+    "kind": "stable",
+    "name": "a4b:c2:r4@85",
+    "schedule": "a4b:c2:r4",
+    "skip": 0.85
+   },
+   "a4b:c2:r4@90": {
+    "bos_fold": "unconditional",
+    "budget": "keep = max(1 - skip, k_min / length), spent jointly over the heads of a layer",
+    "frozen_class": "Stable",
+    "k_min": 1536,
+    "kind": "stable",
+    "name": "a4b:c2:r4@90",
+    "schedule": "a4b:c2:r4",
+    "skip": 0.9
+   },
+   "a4b:c2:r4@95": {
+    "bos_fold": "unconditional",
+    "budget": "keep = max(1 - skip, k_min / length), spent jointly over the heads of a layer",
+    "frozen_class": "Stable",
+    "k_min": 1536,
+    "kind": "stable",
+    "name": "a4b:c2:r4@95",
+    "schedule": "a4b:c2:r4",
+    "skip": 0.95
+   },
+   "allkept_fa4": {
+    "bos_fold": "unconditional",
+    "budget": "keep = max(1 - skip, k_min / length), spent jointly over the heads of a layer",
+    "frozen_class": "Stable",
+    "k_min": 0,
+    "kind": "control",
+    "name": "allkept_fa4",
+    "schedule": "a4b:c2:r4",
+    "skip": 0.0
+   },
+   "native_dense": {
+    "frozen_class": "Dense",
+    "kind": "control",
+    "name": "native_dense"
+   },
+   "sota:blasst@cal95": {
+    "c": 6589.918124402411,
+    "frozen_class": "Blasst",
+    "kind": "sota",
+    "name": "sota:blasst@cal95"
+   },
+   "sota:blasst@paper_cal50": {
+    "c": 24.013579072380093,
+    "frozen_class": "Blasst",
+    "kind": "sota",
+    "name": "sota:blasst@paper_cal50"
+   },
+   "sota:blasst@paper_cal70": {
+    "c": 291.20612468139706,
+    "frozen_class": "Blasst",
+    "kind": "sota",
+    "name": "sota:blasst@paper_cal70"
+   },
+   "sota:flashblock@tau2": {
+    "frozen_class": "FlashBlock",
+    "kind": "sota",
+    "name": "sota:flashblock@tau2",
+    "tau": 2
+   },
+   "sota:mage@paper_k1024_d2": {
+    "dense_layers": [
+     0,
+     1
+    ],
+    "frozen_class": "Mage",
+    "k": 1024,
+    "kind": "sota",
+    "name": "sota:mage@paper_k1024_d2"
+   },
+   "sota:mage@paper_k512_d2": {
+    "dense_layers": [
+     0,
+     1
+    ],
+    "frozen_class": "Mage",
+    "k": 512,
+    "kind": "sota",
+    "name": "sota:mage@paper_k512_d2"
+   },
+   "sota:risa@paper_def": {
+    "cap_pages": 512,
+    "cold_pages": 128,
+    "frozen_class": "Risa",
+    "kind": "sota",
+    "name": "sota:risa@paper_def",
+    "rho": 0.5
+   },
+   "sota:sparse_d@nom95": {
+    "block": 128,
+    "frozen_class": "SparseD",
+    "kind": "sota",
+    "name": "sota:sparse_d@nom95",
+    "rho": 0.050000000000000044
+   },
+   "sota:sparse_d@paper_r30": {
+    "block": 128,
+    "frozen_class": "SparseD",
+    "kind": "sota",
+    "name": "sota:sparse_d@paper_r30",
+    "rho": 0.3
+   },
+   "sota:sparse_d@paper_short": {
+    "block": 32,
+    "frozen_class": "SparseD",
+    "kind": "sota",
+    "name": "sota:sparse_d@paper_short",
+    "rho": 0.5
+   },
+   "sota:step_dllm@nom95": {
+    "delta": 6,
+    "frozen_class": "StepDLLM",
+    "kind": "sota",
+    "name": "sota:step_dllm@nom95",
+    "rho": 0.95
+   },
+   "sota:step_dllm@paper_d4": {
+    "delta": 4,
+    "frozen_class": "StepDLLM",
+    "kind": "sota",
+    "name": "sota:step_dllm@paper_d4",
+    "rho": 0.9
+   },
+   "sota:step_dllm@paper_short": {
+    "delta": 4,
+    "frozen_class": "StepDLLM",
+    "kind": "sota",
+    "name": "sota:step_dllm@paper_short",
+    "rho": 0.5
+   }
+  },
+  "sdar": {
+   "a4b:c2:r4@50": {
+    "bos_fold": "unconditional",
+    "budget": "keep = max(1 - skip, k_min / length), spent jointly over the heads of a layer",
+    "frozen_class": "Stable",
+    "k_min": 0,
+    "kind": "stable",
+    "name": "a4b:c2:r4@50",
+    "schedule": "a4b:c2:r4",
+    "skip": 0.5
+   },
+   "a4b:c2:r4@85": {
+    "bos_fold": "unconditional",
+    "budget": "keep = max(1 - skip, k_min / length), spent jointly over the heads of a layer",
+    "frozen_class": "Stable",
+    "k_min": 1536,
+    "kind": "stable",
+    "name": "a4b:c2:r4@85",
+    "schedule": "a4b:c2:r4",
+    "skip": 0.85
+   },
+   "a4b:c2:r4@90": {
+    "bos_fold": "unconditional",
+    "budget": "keep = max(1 - skip, k_min / length), spent jointly over the heads of a layer",
+    "frozen_class": "Stable",
+    "k_min": 1536,
+    "kind": "stable",
+    "name": "a4b:c2:r4@90",
+    "schedule": "a4b:c2:r4",
+    "skip": 0.9
+   },
+   "a4b:c2:r4@95": {
+    "bos_fold": "unconditional",
+    "budget": "keep = max(1 - skip, k_min / length), spent jointly over the heads of a layer",
+    "frozen_class": "Stable",
+    "k_min": 1536,
+    "kind": "stable",
+    "name": "a4b:c2:r4@95",
+    "schedule": "a4b:c2:r4",
+    "skip": 0.95
+   },
+   "allkept_fa4": {
+    "bos_fold": "unconditional",
+    "budget": "keep = max(1 - skip, k_min / length), spent jointly over the heads of a layer",
+    "frozen_class": "Stable",
+    "k_min": 0,
+    "kind": "control",
+    "name": "allkept_fa4",
+    "schedule": "a4b:c2:r4",
+    "skip": 0.0
+   },
+   "native_dense": {
+    "frozen_class": "Dense",
+    "kind": "control",
+    "name": "native_dense"
+   },
+   "sota:blasst@cal95": {
+    "c": 12448.922175123136,
+    "frozen_class": "Blasst",
+    "kind": "sota",
+    "name": "sota:blasst@cal95"
+   },
+   "sota:blasst@paper_cal50": {
+    "c": 58.31131338744716,
+    "frozen_class": "Blasst",
+    "kind": "sota",
+    "name": "sota:blasst@paper_cal50"
+   },
+   "sota:blasst@paper_cal70": {
+    "c": 632.4589565841592,
+    "frozen_class": "Blasst",
+    "kind": "sota",
+    "name": "sota:blasst@paper_cal70"
+   },
+   "sota:flashblock@tau2": {
+    "frozen_class": "FlashBlock",
+    "kind": "sota",
+    "name": "sota:flashblock@tau2",
+    "tau": 2
+   },
+   "sota:mage@paper_k1024_d2": {
+    "dense_layers": [
+     0,
+     1
+    ],
+    "frozen_class": "Mage",
+    "k": 1024,
+    "kind": "sota",
+    "name": "sota:mage@paper_k1024_d2"
+   },
+   "sota:mage@paper_k512_d2": {
+    "dense_layers": [
+     0,
+     1
+    ],
+    "frozen_class": "Mage",
+    "k": 512,
+    "kind": "sota",
+    "name": "sota:mage@paper_k512_d2"
+   },
+   "sota:risa@paper_def": {
+    "cap_pages": 512,
+    "cold_pages": 128,
+    "frozen_class": "Risa",
+    "kind": "sota",
+    "name": "sota:risa@paper_def",
+    "rho": 1.0
+   },
+   "sota:sparse_d@nom95": {
+    "block": 128,
+    "frozen_class": "SparseD",
+    "kind": "sota",
+    "name": "sota:sparse_d@nom95",
+    "rho": 0.050000000000000044
+   },
+   "sota:sparse_d@paper_r30": {
+    "block": 128,
+    "frozen_class": "SparseD",
+    "kind": "sota",
+    "name": "sota:sparse_d@paper_r30",
+    "rho": 0.3
+   },
+   "sota:sparse_d@paper_short": {
+    "block": 32,
+    "frozen_class": "SparseD",
+    "kind": "sota",
+    "name": "sota:sparse_d@paper_short",
+    "rho": 0.5
+   },
+   "sota:step_dllm@nom95": {
+    "delta": 6,
+    "frozen_class": "StepDLLM",
+    "kind": "sota",
+    "name": "sota:step_dllm@nom95",
+    "rho": 0.95
+   },
+   "sota:step_dllm@paper_d4": {
+    "delta": 4,
+    "frozen_class": "StepDLLM",
+    "kind": "sota",
+    "name": "sota:step_dllm@paper_d4",
+    "rho": 0.9
+   },
+   "sota:step_dllm@paper_short": {
+    "delta": 4,
+    "frozen_class": "StepDLLM",
+    "kind": "sota",
+    "name": "sota:step_dllm@paper_short",
+    "rho": 0.5
+   }
+  }
+ },
+ "base_commit": "bbee47571 (Stage 1B accepted), fast-forward from b0c202c33 (Stage 1A)",
+ "branch": "multi-models",
+ "decision": "D-112",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "README.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "frozen_method": {
+  "track1": {
+   "bos_fold": "unconditional",
+   "k_min_tokens": 1536,
+   "keep": "max(1 - skip, 1536 / length)",
+   "refresh": "every 4th step, per request",
+   "schedule": "a4b:c2:r4",
+   "skip": [
+    0.85,
+    0.9,
+    0.95
+   ]
+  },
+  "track2": {
+   "bos_fold": "unconditional",
+   "k_min_tokens": 0,
+   "refresh": "every 4th step, per request",
+   "schedule": "a4b:c2:r4",
+   "skip": [
+    0.5
+   ]
+  }
+ },
+ "gate": "5-stage2",
+ "git_commit": "bbee47571ae03e18b42e78eb98f80e902945bb01",
+ "guards": {
+  "allkept_vs_dense_pp": 1.5,
+  "dense_empty_fraction": 0.05,
+  "dense_vs_historical_pp": 3.0,
+  "lag_dense_flag_pp": 2.0
+ },
+ "host": {
+  "gpu_uuid": "GPU-1ef41b0c-39fa-fea6-ec30-392d06c5e0ee",
+  "hostname": "megakernel",
+  "runtime_mode": "exclusive_process_private_mps"
+ },
+ "lease": "lease1",
+ "limits_hours": {
+  "hard": 11.5,
+  "soft": 10.5,
+  "target": [
+   8.5,
+   10.0
+  ],
+  "worker_stop": 11.3
+ },
+ "longbench_categories": {
+  "Code": [
+   "lcc",
+   "repobench-p"
+  ],
+  "Few-Shot": [
+   "trec",
+   "triviaqa",
+   "samsum"
+  ],
+  "Multi-Doc QA": [
+   "hotpotqa",
+   "2wikimqa",
+   "musique"
+  ],
+  "Single-Doc QA": [
+   "narrativeqa",
+   "qasper",
+   "multifieldqa_en"
+  ],
+  "Summarization": [
+   "gov_report",
+   "qmsum",
+   "multi_news"
+  ],
+  "Synthetic": [
+   "passage_count",
+   "passage_retrieval_en"
+  ]
+ },
+ "notes": [
+  "allkept_fa4 is Stable-dLLM's own path (selection, schedule, sparse attention) with every tile kept. Its attention kernel is Stage 1A's native Hopper kernel, like that of every other arm here, not the FlashAttention-4 build that carried this name in Gates 2A-2 and 2S-1.",
+  "The first LLaDA / SDAR block pass of every arm after a graph capture is not timed; this lease makes no speed claims. wall_s is the time a request spends in its slot while up to 7 others run.",
+  "The published methods run as re-implementations on one common engine with the settings frozen in Gate 2S-1; they are not the authors' code.",
+  "Earlier records put native_dense on the 130 RULER-32K items at 67.22 (SDAR) and 89.15 (LLaDA). The handoff quotes about 65 and 91. The 3 pp guard compares with the records, and the report names both.",
+  "60 of the 130 RULER-128K problems need more than 131,072 tokens under DiffusionGemma's tokenizer. They are rendered in full; Lease 3 has to decide how to run them."
+ ],
+ "output_caps": {
+  "lcb_v6": {
+   "llada": 8192
+  },
+  "longbench_v1": "official dataset2maxlen.json",
+  "math500": {
+   "llada": 8192,
+   "sdar": 4096
+  },
+  "ruler": "official per-task limits"
+ },
+ "panels": {
+  "llada_lcb_v6": {
+   "arms": [
+    "native_dense",
+    "a4b:c2:r4@50",
+    "sota:mage@paper_k512_d2",
+    "sota:sparse_d@paper_short",
+    "sota:step_dllm@paper_short",
+    "sota:flashblock@tau2",
+    "sota:risa@paper_def",
+    "sota:blasst@paper_cal50"
+   ],
+   "cohort": "lcb_v6",
+   "cohort_sha256": "a34b64c036f95a6e4c22dd6e3cc17ac54440f04ad6a058a810474be883d0ddad",
+   "item_order_sha256": "b765f8a35d549f497d2def6a3dc4f025abf67d184b49502486fc01cc51c22f60",
+   "k_min_tokens": 0,
+   "kind": "lcb",
+   "label": "L3",
+   "longest_prompt_plus_output": 9971,
+   "model": "llada",
+   "n": 175,
+   "order": 6,
+   "order_of_work": "arm after arm",
+   "shared": false,
+   "slots": 8,
+   "track": 2
+  },
+  "llada_longbench_v1": {
+   "arms": [
+    "native_dense",
+    "allkept_fa4",
+    "a4b:c2:r4@85",
+    "a4b:c2:r4@90",
+    "a4b:c2:r4@95",
+    "sota:mage@paper_k1024_d2",
+    "sota:sparse_d@paper_r30",
+    "sota:step_dllm@paper_d4",
+    "sota:flashblock@tau2",
+    "sota:risa@paper_def",
+    "sota:blasst@paper_cal70"
+   ],
+   "cohort": "longbench_v1",
+   "cohort_sha256": "9a4aee65f3ca42a42419b769daf9080dbc4ffd24db68beab8368730fbf91246f",
+   "item_order_sha256": "fe8564f2e9bd89d68ed4d5595cdcec3eec8c009dd797b4396c5796c9af6c3098",
+   "k_min_tokens": 1536,
+   "kind": "longbench",
+   "label": "L4",
+   "longest_prompt_plus_output": 72698,
+   "model": "llada",
+   "n": 3750,
+   "order": 7,
+   "order_of_work": "arms take turns on groups of requests",
+   "shared": true,
+   "slots": 8,
+   "track": 1
+  },
+  "llada_math500": {
+   "arms": [
+    "native_dense",
+    "a4b:c2:r4@50",
+    "sota:mage@paper_k512_d2",
+    "sota:sparse_d@paper_short",
+    "sota:step_dllm@paper_short",
+    "sota:flashblock@tau2",
+    "sota:risa@paper_def",
+    "sota:blasst@paper_cal50"
+   ],
+   "cohort": "math500",
+   "cohort_sha256": "c5130f47cfe10c17d831814506a20e45c77e947d2563cd473a83ea9357ffd247",
+   "item_order_sha256": "f59cccea6ec23dc33ee15d110c013a2eac63fad91327b4d3ac4ba3445d874e53",
+   "k_min_tokens": 0,
+   "kind": "math",
+   "label": "L5",
+   "longest_prompt_plus_output": 9044,
+   "model": "llada",
+   "n": 500,
+   "order": 8,
+   "order_of_work": "arm after arm",
+   "shared": false,
+   "slots": 8,
+   "track": 2
+  },
+  "llada_ruler128k": {
+   "arms": [
+    "native_dense",
+    "allkept_fa4",
+    "a4b:c2:r4@85",
+    "a4b:c2:r4@90",
+    "a4b:c2:r4@95",
+    "sota:mage@paper_k1024_d2",
+    "sota:sparse_d@paper_r30",
+    "sota:step_dllm@paper_d4",
+    "sota:flashblock@tau2",
+    "sota:risa@paper_def",
+    "sota:blasst@paper_cal70",
+    "sota:sparse_d@nom95",
+    "sota:step_dllm@nom95",
+    "sota:blasst@cal95"
+   ],
+   "cohort": "ruler128k_official130",
+   "cohort_sha256": "e2eb2328e82ffdc1aa1dbe9e10814e5f27301b32efb108fff5f77278b43d799c",
+   "item_order_sha256": "6bfce53957853bab05e8435d766312445d0fdf12f478442b83def21c8d255634",
+   "k_min_tokens": 1536,
+   "kind": "ruler",
+   "label": "L2",
+   "longest_prompt_plus_output": 130568,
+   "model": "llada",
+   "n": 130,
+   "order": 5,
+   "order_of_work": "arms take turns on groups of requests",
+   "shared": true,
+   "slots": 4,
+   "track": 1
+  },
+  "llada_ruler32k": {
+   "arms": [
+    "native_dense",
+    "allkept_fa4",
+    "a4b:c2:r4@85",
+    "a4b:c2:r4@90",
+    "a4b:c2:r4@95",
+    "sota:mage@paper_k1024_d2",
+    "sota:sparse_d@paper_r30",
+    "sota:step_dllm@paper_d4",
+    "sota:flashblock@tau2",
+    "sota:risa@paper_def",
+    "sota:blasst@paper_cal70",
+    "sota:sparse_d@nom95",
+    "sota:step_dllm@nom95",
+    "sota:blasst@cal95"
+   ],
+   "cohort": "ruler32k",
+   "cohort_sha256": "76a8343524df44b35ae195a37c7405dbb471653abae6667b535da31985078390",
+   "item_order_sha256": "72032283651da0a54ee4bb895f2e270a8b5182f3e8b8f304392528081e2fabf0",
+   "k_min_tokens": 1536,
+   "kind": "ruler",
+   "label": "L1",
+   "longest_prompt_plus_output": 32264,
+   "model": "llada",
+   "n": 130,
+   "order": 4,
+   "order_of_work": "arms take turns on groups of requests",
+   "shared": true,
+   "slots": 8,
+   "track": 1
+  },
+  "sdar_longbench_v1": {
+   "arms": [
+    "native_dense",
+    "allkept_fa4",
+    "a4b:c2:r4@85",
+    "a4b:c2:r4@90",
+    "a4b:c2:r4@95",
+    "sota:mage@paper_k1024_d2",
+    "sota:sparse_d@paper_r30",
+    "sota:step_dllm@paper_d4",
+    "sota:flashblock@tau2",
+    "sota:risa@paper_def",
+    "sota:blasst@paper_cal70"
+   ],
+   "cohort": "longbench_v1",
+   "cohort_sha256": "15f81c7b6589be8cb09016accce96b0ebd54ad6ff5639faca470a86cc529b7ee",
+   "item_order_sha256": "fe8564f2e9bd89d68ed4d5595cdcec3eec8c009dd797b4396c5796c9af6c3098",
+   "k_min_tokens": 1536,
+   "kind": "longbench",
+   "label": "S2",
+   "longest_prompt_plus_output": 32761,
+   "model": "sdar",
+   "n": 3750,
+   "order": 2,
+   "order_of_work": "arms take turns on groups of requests",
+   "shared": true,
+   "slots": 8,
+   "track": 1
+  },
+  "sdar_math500": {
+   "arms": [
+    "native_dense",
+    "a4b:c2:r4@50",
+    "sota:mage@paper_k512_d2",
+    "sota:sparse_d@paper_short",
+    "sota:step_dllm@paper_short",
+    "sota:flashblock@tau2",
+    "sota:risa@paper_def",
+    "sota:blasst@paper_cal50"
+   ],
+   "cohort": "math500",
+   "cohort_sha256": "364bce59c9ee97df2a89d4069d03ea57f7274a84ac124c8ad6e3e7c551e80d14",
+   "item_order_sha256": "f59cccea6ec23dc33ee15d110c013a2eac63fad91327b4d3ac4ba3445d874e53",
+   "k_min_tokens": 0,
+   "kind": "math",
+   "label": "S3",
+   "longest_prompt_plus_output": 4910,
+   "model": "sdar",
+   "n": 500,
+   "order": 3,
+   "order_of_work": "arm after arm",
+   "shared": false,
+   "slots": 8,
+   "track": 2
+  },
+  "sdar_ruler32k": {
+   "arms": [
+    "native_dense",
+    "allkept_fa4",
+    "a4b:c2:r4@85",
+    "a4b:c2:r4@90",
+    "a4b:c2:r4@95",
+    "sota:mage@paper_k1024_d2",
+    "sota:sparse_d@paper_r30",
+    "sota:step_dllm@paper_d4",
+    "sota:flashblock@tau2",
+    "sota:risa@paper_def",
+    "sota:blasst@paper_cal70",
+    "sota:sparse_d@nom95",
+    "sota:step_dllm@nom95",
+    "sota:blasst@cal95"
+   ],
+   "cohort": "ruler32k",
+   "cohort_sha256": "1f252a8c438d856575bdf9c111d59b20b022403f1fea1d9e3ebdae27656da1fb",
+   "item_order_sha256": "72032283651da0a54ee4bb895f2e270a8b5182f3e8b8f304392528081e2fabf0",
+   "k_min_tokens": 1536,
+   "kind": "ruler",
+   "label": "S1",
+   "longest_prompt_plus_output": 32388,
+   "model": "sdar",
+   "n": 130,
+   "order": 1,
+   "order_of_work": "arms take turns on groups of requests",
+   "shared": true,
+   "slots": 8,
+   "track": 1
+  }
+ },
+ "prompts": {
+  "lcb_v6": "official generic template",
+  "longbench_v1": {
+   "llada": "official_lb: chat template on 11 tasks, plain text on trec, triviaqa, samsum, lcc, repobench-p",
+   "sdar": "all_chat"
+  },
+  "math500": "problem + the step-by-step / boxed line, chat template",
+  "ruler": "chat template + official answer prefix",
+  "truncation": "keep the first and last half of the prompt's tokens; limit = window - output limit"
+ },
+ "runtime": {
+  "engine": "gate5_stage1a_engine, native Stage 1A kernels",
+  "gpu": "GPU driver default clocks; EXCLUSIVE_PROCESS plus private MPS (scripts/gpu_reservation.py)",
+  "graph_mode": "CUDA graphs per arm",
+  "interpreter": "ljy_dlm Python 3.12 with the pinned v31 package overlay (Torch 2.13)",
+  "kernel_sources_sha256": "33bc7c87853108850a34038abd4e993247889d82f494fe1803bbd629a9332a0a"
+ },
+ "sampler": "native block-diffusion samplers, greedy; SDAR threshold 0.9, LLaDA2.2 threshold 0.5 (unchanged)",
+ "sealed_or_out_of_scope": {
+  "not_run": [
+   "GraphWalks",
+   "AIME",
+   "LongBench-v2",
+   "SDAR LiveCodeBench",
+   "HumanEval"
+  ],
+  "path_markers": [
+   "aime",
+   "ruler4k",
+   "ruler_4k",
+   "ruler-4k",
+   "4k_unseen",
+   "unseen_4k",
+   "45k_parents",
+   "45k/parents",
+   "45k-parents",
+   "gw45k",
+   "90k_parents",
+   "90k_bfs",
+   "parents",
+   "graphwalks",
+   "gw90k",
+   "sealed_reserve",
+   "confirmation_reserve",
+   "sdar_gt32k",
+   "lbv2",
+   "longbench_v2",
+   "longbench-v2",
+   "humaneval",
+   "lcb_test5"
+  ],
+  "sealed": [
+   "AIME26",
+   "RULER-4K seed 20261215",
+   "GraphWalks-45K parents"
+  ]
+ },
+ "statistics": {
+  "difference": "paired by item: Stable-dLLM arm minus comparator",
+  "family": "one Holm family per panel: every Stable-dLLM arm against native_dense and against every published arm of that panel; two-sided bootstrap p-values",
+  "flags": "a panel is flagged if the best Stable-dLLM arm scores below the best published arm, if a published arm is at least as accurate at no more EffKV per canvas, or if a Stable-dLLM arm is more than 2 pp below dense decoding",
+  "headline": {
+   "lcb": "pass@1 over the 175 problems",
+   "longbench": "mean over the 16 tasks of the task means (the item mean is reported next to it)",
+   "math": "share of the 500 problems",
+   "ruler": "mean over the 13 tasks of the task means"
+  },
+  "interval": "95% percentile bootstrap, 10,000 draws, seed 20261228; items are resampled within tasks (RULER, LongBench), within levels (MATH-500) or within difficulties (LiveCodeBench), and the statistic is the headline score",
+  "wording": "a difference whose interval contains 0 is 'not resolved', not 'equal'"
+ },
+ "status": "frozen",
+ "stretch": {
+  "arms": [
+   "sota:sparse_d@nom95",
+   "sota:step_dllm@nom95"
+  ],
+  "condition": "all 8 panels done with at least 1.5 h left before the soft limit",
+  "panels": [
+   "sdar_longbench_v1",
+   "llada_longbench_v1"
+  ]
+ },
+ "subsampling": "none",
+ "utc": "2026-12-28T01:56:04.548745+00:00"
+}

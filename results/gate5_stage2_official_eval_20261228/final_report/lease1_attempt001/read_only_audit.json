@@ -1,0 +1,64 @@
+{
+ "documents_changed_by_other_sessions": [
+  {
+   "change": "edited",
+   "modified_utc": "2026-12-28T09:20:55Z",
+   "path": "Global_Supervisor/DECISION_LOG.md"
+  },
+  {
+   "change": "new",
+   "modified_utc": "2026-12-28T05:59:44Z",
+   "path": "Global_Supervisor/GATE4C_PREFLIGHT_CHECKLIST.md"
+  },
+  {
+   "change": "new",
+   "modified_utc": "2026-12-28T09:20:55Z",
+   "path": "Global_Supervisor/GATE5_STAGE2_LEASE2_254_HANDOFF.md"
+  },
+  {
+   "change": "edited",
+   "modified_utc": "2026-12-28T09:20:55Z",
+   "path": "Global_Supervisor/README.md"
+  },
+  {
+   "change": "edited",
+   "modified_utc": "2026-12-28T09:32:43Z",
+   "path": "oss_contributions/DECISION_LOG.md"
+  },
+  {
+   "change": "edited",
+   "modified_utc": "2026-12-28T09:32:43Z",
+   "path": "oss_contributions/README.md"
+  },
+  {
+   "change": "edited",
+   "modified_utc": "2026-12-28T09:32:43Z",
+   "path": "oss_contributions/UPSTREAM_PR_CHECKLIST.md"
+  },
+  {
+   "change": "new",
+   "modified_utc": "2026-12-28T07:22:00Z",
+   "path": "oss_contributions/WAVE12B_COMPLETION_HANDOFF.md"
+  },
+  {
+   "change": "new",
+   "modified_utc": "2026-12-28T09:27:17Z",
+   "path": "oss_contributions/ready_to_post/PR_12A_vllm_qknorm_rope_cache_vec128.md"
+  },
+  {
+   "change": "new",
+   "modified_utc": "2026-12-28T09:30:36Z",
+   "path": "oss_contributions/ready_to_post/PR_12B_sglang_mla_fused_prep_sm90_1536.md"
+  }
+ ],
+ "every_frozen_path_unchanged": false,
+ "frozen_code_or_results_changed": [],
+ "gate": "5-stage2",
+ "passed": true,
+ "paths_checked": 426,
+ "rule": "passed: no tracked frozen file and no frozen code or earlier result (tracked or not) differs from the snapshot taken before the first run. Planning documents under Global_Supervisor/ and oss_contributions/ are written by other sessions; no script of this campaign writes there.",
+ "tracked_changed": [],
+ "untracked_files_before": 337235,
+ "untracked_files_now": 337240,
+ "utc": "2026-12-28T11:25:56.847762+00:00"
+}

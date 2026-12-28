@@ -1,0 +1,49 @@
+{
+ "gate": "5-stage2",
+ "panel": "llada_longbench_v1",
+ "arm": "sota:sparse_d@nom95",
+ "items": 3750,
+ "k_min_tokens": 0,
+ "summary": {
+  "items": 3750,
+  "score": 43.53454013541667,
+  "score_item_mean": 40.76133181333333,
+  "realized_skip": 0.8744557270243138,
+  "eff_kv_per_call": 0.12407035677738196,
+  "eff_kv_per_canvas": 1.698225020779084,
+  "N": 35.3432,
+  "C": 2.582133333333333,
+  "N_over_C": 13.687596819167613,
+  "T": 49.9392,
+  "empty": 0.06,
+  "hit_cap": 0.22666666666666666
+ },
+ "steps": {
+  "dense_steps": 0,
+  "select_steps": 9683,
+  "sparse_steps": 122854
+ },
+ "value_rows_read": 0.124068,
+ "key_rows_read": 0.124068,
+ "run": {
+  "seconds": 857.275,
+  "prefill_seconds": 584.327,
+  "passes": 28259,
+  "runs": 470,
+  "engine_caps": [
+   32768,
+   72704
+  ]
+ },
+ "grading": {},
+ "utc": "2026-12-28T11:21:39.154676+00:00",
+ "git_commit": "bbee47571ae03e18b42e78eb98f80e902945bb01",
+ "branch": "multi-models",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "README.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ]
+}

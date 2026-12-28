@@ -1,0 +1,228 @@
+{
+ "allkept_minus_dense_pp": 0.0,
+ "arms": {
+  "a4b:c2:r4@85": {
+   "items_all": 130,
+   "score_all_items": 88.41025692307691
+  },
+  "a4b:c2:r4@90": {
+   "items_all": 130,
+   "score_all_items": 89.10256461538461
+  },
+  "a4b:c2:r4@95": {
+   "N_over_C_before": 4.100840336134453,
+   "N_over_C_now": 4.491525423728813,
+   "better_worse": [
+    6,
+    6
+   ],
+   "difference_pp": 0.10256564102563459,
+   "eff_kv_per_call_before": 0.23950996743544478,
+   "eff_kv_per_call_now": 0.2271498371499467,
+   "items_all": 130,
+   "items_compared": 65,
+   "same_score_items": 55,
+   "score_all_items": 87.38461615384615,
+   "score_before": 84.2051282051282,
+   "score_now": 84.30769384615384
+  },
+  "allkept_fa4": {
+   "N_over_C_before": 4.322033898305085,
+   "N_over_C_now": 4.369747899159663,
+   "better_worse": [
+    4,
+    4
+   ],
+   "difference_pp": -1.692306666666667,
+   "eff_kv_per_call_before": 1.0,
+   "eff_kv_per_call_now": 1.0,
+   "items_all": 130,
+   "items_compared": 65,
+   "same_score_items": 59,
+   "score_all_items": 87.17948769230769,
+   "score_before": 88.2051282051282,
+   "score_now": 86.51282153846154
+  },
+  "native_dense": {
+   "N_over_C_before": 4.384615384615385,
+   "N_over_C_now": 4.369747899159663,
+   "better_worse": [
+    4,
+    4
+   ],
+   "difference_pp": -0.15384512820513407,
+   "eff_kv_per_call_before": 1.0,
+   "eff_kv_per_call_now": 1.0,
+   "items_all": 130,
+   "items_compared": 65,
+   "same_score_items": 59,
+   "score_all_items": 87.17948769230769,
+   "score_before": 86.66666666666667,
+   "score_now": 86.51282153846154
+  },
+  "sota:blasst@cal95": {
+   "N_over_C_before": 4.370689655172414,
+   "N_over_C_now": 4.487179487179487,
+   "better_worse": [
+    5,
+    2
+   ],
+   "difference_pp": 1.7948723076923017,
+   "eff_kv_per_call_before": 0.5432360764478762,
+   "eff_kv_per_call_now": 0.5432389779271041,
+   "items_all": 130,
+   "items_compared": 65,
+   "same_score_items": 59,
+   "score_all_items": 87.38461538461539,
+   "score_before": 85.07692307692308,
+   "score_now": 86.87179538461538
+  },
+  "sota:blasst@paper_cal70": {
+   "N_over_C_before": 4.452991452991453,
+   "N_over_C_now": 4.435897435897436,
+   "better_worse": [
+    4,
+    2
+   ],
+   "difference_pp": 0.46153948717949334,
+   "eff_kv_per_call_before": 0.6257245767211823,
+   "eff_kv_per_call_now": 0.6269949194489643,
+   "items_all": 130,
+   "items_compared": 65,
+   "same_score_items": 61,
+   "score_all_items": 87.07692384615385,
+   "score_before": 85.8974358974359,
+   "score_now": 86.35897538461539
+  },
+  "sota:flashblock@tau2": {
+   "N_over_C_before": 4.959016393442623,
+   "N_over_C_now": 4.873949579831932,
+   "better_worse": [
+    6,
+    4
+   ],
+   "difference_pp": 1.6410266666666757,
+   "eff_kv_per_call_before": 0.6481893029715261,
+   "eff_kv_per_call_now": 0.6432624909118817,
+   "items_all": 130,
+   "items_compared": 65,
+   "same_score_items": 56,
+   "score_all_items": 84.20512923076923,
+   "score_before": 83.33333333333333,
+   "score_now": 84.97436
+  },
+  "sota:mage@paper_k1024_d2": {
+   "N_over_C_before": 4.652892561983471,
+   "N_over_C_now": 4.714285714285714,
+   "better_worse": [
+    7,
+    4
+   ],
+   "difference_pp": 1.846154871794866,
+   "eff_kv_per_call_before": 0.2991202329821321,
+   "eff_kv_per_call_now": 0.2965944292806356,
+   "items_all": 130,
+   "items_compared": 65,
+   "same_score_items": 55,
+   "score_all_items": 85.76923153846154,
+   "score_before": 83.43589743589745,
+   "score_now": 85.28205230769231
+  },
+  "sota:risa@paper_def": {
+   "N_over_C_before": 4.239316239316239,
+   "N_over_C_now": 4.194915254237288,
+   "better_worse": [
+    6,
+    3
+   ],
+   "difference_pp": -0.1538446153846138,
+   "eff_kv_per_call_before": 0.2857349104446552,
+   "eff_kv_per_call_now": 0.28822828324720057,
+   "items_all": 130,
+   "items_compared": 65,
+   "same_score_items": 59,
+   "score_all_items": 85.15384769230769,
+   "score_before": 85.23076923076923,
+   "score_now": 85.07692461538461
+  },
+  "sota:sparse_d@nom95": {
+   "N_over_C_before": 4.294117647058823,
+   "N_over_C_now": 4.462809917355372,
+   "better_worse": [
+    9,
+    3
+   ],
+   "difference_pp": 2.282052307692311,
+   "eff_kv_per_call_before": 0.27117917158752736,
+   "eff_kv_per_call_now": 0.2628059478182149,
+   "items_all": 130,
+   "items_compared": 65,
+   "same_score_items": 55,
+   "score_all_items": 86.7948723076923,
+   "score_before": 83.0,
+   "score_now": 85.28205230769231
+  },
+  "sota:sparse_d@paper_r30": {
+   "N_over_C_before": 4.398305084745763,
+   "N_over_C_now": 4.453781512605042,
+   "better_worse": [
+    4,
+    5
+   ],
+   "difference_pp": -1.5897425641025507,
+   "eff_kv_per_call_before": 0.45949375718891927,
+   "eff_kv_per_call_now": 0.4573765414857111,
+   "items_all": 130,
+   "items_compared": 65,
+   "same_score_items": 57,
+   "score_all_items": 86.64102615384614,
+   "score_before": 86.25641025641025,
+   "score_now": 84.6666676923077
+  },
+  "sota:step_dllm@nom95": {
+   "N_over_C_before": 5.299145299145299,
+   "N_over_C_now": 5.198275862068965,
+   "better_worse": [
+    8,
+    3
+   ],
+   "difference_pp": 3.076923589743572,
+   "eff_kv_per_call_before": 0.3095795798372334,
+   "eff_kv_per_call_now": 0.3087103743851962,
+   "items_all": 130,
+   "items_compared": 65,
+   "same_score_items": 54,
+   "score_all_items": 80.51282076923077,
+   "score_before": 76.25641025641026,
+   "score_now": 79.33333384615383
+  },
+  "sota:step_dllm@paper_d4": {
+   "N_over_C_before": 4.906779661016949,
+   "N_over_C_now": 4.75,
+   "better_worse": [
+    6,
+    4
+   ],
+   "difference_pp": 2.1025646153846083,
+   "eff_kv_per_call_before": 0.4148541407970997,
+   "eff_kv_per_call_now": 0.4198683190708089,
+   "items_all": 130,
+   "items_compared": 65,
+   "same_score_items": 55,
+   "score_all_items": 84.5384623076923,
+   "score_before": 82.3076923076923,
+   "score_now": 84.41025692307691
+  }
+ },
+ "gate": "5-stage2",
+ "guards": {
+  "allkept_vs_dense_pp": 1.5,
+  "dense_empty_fraction": 0.05,
+  "dense_vs_historical_pp": 3.0,
+  "lag_dense_flag_pp": 2.0
+ },
+ "panel": "llada_ruler128k",
+ "sources": "Gate 2A-2 / 2S-1 records; Stable-dLLM at 95%: Gate 2I",
+ "stop": [],
+ "utc": "2026-12-28T07:07:52.036465+00:00"
+}
