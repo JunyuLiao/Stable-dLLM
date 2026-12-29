@@ -1,3 +1,6 @@
+> **Current State Pointer (2026-12-29):** this file is ordered oldest first, so the latest verified entries are at the **bottom**.
+> The newest entry is "Close Stage 2 Lease 3 (D-117)". For the current state and next steps, read the top of [`HANDOFF.md`](../HANDOFF.md).
+
 # Decisions and negative results (chronological)
 
 ## 2026-11-20 — Measure LLaDA RULER4K130 accuracy on a six-target sparsity grid
@@ -6124,3 +6127,36 @@ Sources: `results/gate2s1_paper_sota_e2e_20261215/final_report/attempt001/` (`go
   - No timing of a changed kernel before its GPU parity cases pass. A kernel that hangs costs the whole reservation.
 - **Corrected:** `gate2j_live.py:198`, also used by Gate 2K, gave batch 4 and 8 twice the tile budget: about 90.6% skip instead of 95% in those live runs. Composed times and single-request runs are right.
 - Sources: `results/gate5_stage1a_kernel_opt_20261225/final_report/attempt001/summary.md`, `exploration_log.md`, `receipt.json`, `final_complete.json`.
+
+## 2026-12-27 — Freeze the Stage 2 settings (Gate 5 Stage 1B, D-108 and D-110)
+
+- **Decision:** `k_min = 1536` tokens on the long-context panels, `k_min = 0` on MATH-500 and LiveCodeBench; unconditional BOS-0 folding; independent refresh every 4th call; DiffusionGemma `chat_no_prefill`, LLaDA `official_lb`, SDAR `all_chat` prompts.
+- **Why 1,536:** it is below 5% of 32K, so nothing changes from 32K on. At 8K it stays above 1.00x on all three models in replayed times (live decodes later gave 0.97x on SDAR and 0.96x on LLaDA, see D-117), while 2,048 falls below it on SDAR and LLaDA.
+- **Negative results to keep:**
+  - Synchronizing the refresh of a batch gains at most 6.1% per step on SDAR, below the 10% bar, and costs 2.7 pp on the development split.
+  - Gating BOS by its probability, or switching the folding off, brings no significant gain on DiffusionGemma and costs LLaDA 3.46 pp on 26 items (the interval includes 0).
+  - Stage 0's empty DiffusionGemma answers came from a hand-written empty thought in the prompt, not from the model.
+- All evidence is from exposed development splits.
+- Sources: `results/gate5_stage1b_dev_freeze_20261227/final_report/attempt001/summary.md`, `stage2_frozen_spec.json`, `receipt.json`, `final_complete.json`.
+
+## 2026-12-28 — Close Stage 2 Lease 1 (D-112): what the SDAR and LLaDA panels support
+
+- **Supported:** on long inputs LLaDA shows no measurable loss, and SDAR loses 0.5 to 4 pp. No paired comparison is resolved against Stable-dLLM.
+- **Not supported:**
+  - "95% skip" on LongBench-v1: the realized skip is 0.78 to 0.79, because of the 1,536-token minimum.
+  - An accuracy lead on short math and code prompts: published arms score higher or read less on SDAR MATH-500, LLaDA MATH-500 and LiveCodeBench.
+  - SDAR RULER-32K at 90% and 95%: 3.9 and 3.7 pp below dense, over the limit of 2 pp.
+- Sources: `results/gate5_stage2_official_eval_20261228/final_report/lease1_attempt001/summary.md`, `paired_bootstrap_ci.json`, `receipt.json`, `final_complete.json`.
+
+## 2026-12-29 — Close Stage 2 Lease 3 (D-117): what the DiffusionGemma panels and the timing suite support
+
+- **Supported:** on RULER-32K and 128K DiffusionGemma shows no measurable loss at 95% skip, at 0.12 of dense decoding's reads per step, and is faster than every published method per canvas. The gain grows with the prompt on all three models.
+- **Not supported:**
+  - "No loss": the intervals of the 95% arm reach down to -1.1 pp (32K) and -2.6 pp (128K).
+  - A gain at 8K: 0.97x on SDAR and 0.96x on LLaDA in live decodes. This corrects Stage 1B, whose 8K numbers were replayed times.
+  - A gain for single requests at 32K beyond 1.08x (SDAR) and 1.04x (LLaDA).
+  - "Our kernel is always faster than MAGE's": with independent maps per head it is slower at 90% and 95% skip.
+  - A conclusion on LiveCodeBench: with 175 problems the intervals reach down to -5.7 pp (50%) and -6.9 pp (75%), and four published arms are missing.
+- **Decision on the measure:** a live batched decode is compared with the time that fused dense decoding needs for the same steps of the same requests. Time per request step misleads, because requests of a batch stop at different times.
+- **Decision on the guard:** the limit of 5% empty dense answers applies to the complete arm, not to its first answers.
+- Sources: `results/gate5_stage2_official_eval_20261228/final_report/lease3_attempt001/summary.md`, `paired_bootstrap_ci.json`, `receipt.json`, `final_complete.json`.

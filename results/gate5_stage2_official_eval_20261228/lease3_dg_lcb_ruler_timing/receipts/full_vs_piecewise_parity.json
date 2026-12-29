@@ -1,0 +1,393 @@
+{
+ "arm": "native_dense",
+ "branch": "multi-models",
+ "decision": "D-117",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "README.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "5-stage2-lease3",
+ "git_commit": "4235a31f7dd87e36b6a3ea575b0aae58e4b0259e",
+ "layers": "vllm",
+ "lease_hours": 10.5497,
+ "order": "items list FULL first, PIECEWISE second",
+ "panels": {
+  "dg_lcb_v6": {
+   "identical": 10,
+   "items": 10,
+   "per_item": [
+    {
+     "N": [
+      48,
+      48
+     ],
+     "T": [
+      1243,
+      1243
+     ],
+     "idx": 0,
+     "output_sha256": [
+      "f6248f332ecbacebbb8123bddc826cbe85f50e8879644c74b2146cb67fc5201e",
+      "f6248f332ecbacebbb8123bddc826cbe85f50e8879644c74b2146cb67fc5201e"
+     ],
+     "prompt_len": 454,
+     "same_steps": true,
+     "same_tokens": true
+    },
+    {
+     "N": [
+      275,
+      275
+     ],
+     "T": [
+      5382,
+      5382
+     ],
+     "idx": 3,
+     "output_sha256": [
+      "76183e7e75393449d21e3cc3b5258457678751f8467430f1e6d20c59a85a20cb",
+      "76183e7e75393449d21e3cc3b5258457678751f8467430f1e6d20c59a85a20cb"
+     ],
+     "prompt_len": 428,
+     "same_steps": true,
+     "same_tokens": true
+    },
+    {
+     "N": [
+      358,
+      358
+     ],
+     "T": [
+      6805,
+      6805
+     ],
+     "idx": 1,
+     "output_sha256": [
+      "4e51c6da1f61001aecf2b2c5628a18d40979d5e79a48e6121073746d0be1d9e7",
+      "4e51c6da1f61001aecf2b2c5628a18d40979d5e79a48e6121073746d0be1d9e7"
+     ],
+     "prompt_len": 483,
+     "same_steps": true,
+     "same_tokens": true
+    },
+    {
+     "N": [
+      31,
+      31
+     ],
+     "T": [
+      781,
+      781
+     ],
+     "idx": 2,
+     "output_sha256": [
+      "406c6d61b279b1d5a4fb0965108b05ad0ec717fb0bbea3f32c0abdbbbe3e8a4c",
+      "406c6d61b279b1d5a4fb0965108b05ad0ec717fb0bbea3f32c0abdbbbe3e8a4c"
+     ],
+     "prompt_len": 313,
+     "same_steps": true,
+     "same_tokens": true
+    },
+    {
+     "N": [
+      645,
+      645
+     ],
+     "T": [
+      9994,
+      9994
+     ],
+     "idx": 4,
+     "output_sha256": [
+      "6d81593cce607b0bd9fb03ae1330f0c0129505f0782a479354d078e5329ade60",
+      "6d81593cce607b0bd9fb03ae1330f0c0129505f0782a479354d078e5329ade60"
+     ],
+     "prompt_len": 683,
+     "same_steps": true,
+     "same_tokens": true
+    },
+    {
+     "N": [
+      302,
+      302
+     ],
+     "T": [
+      6915,
+      6915
+     ],
+     "idx": 6,
+     "output_sha256": [
+      "092c83d147c643772122c8615d8fb28d241286951df8fb3425568e2538859bb9",
+      "092c83d147c643772122c8615d8fb28d241286951df8fb3425568e2538859bb9"
+     ],
+     "prompt_len": 1226,
+     "same_steps": true,
+     "same_tokens": true
+    },
+    {
+     "N": [
+      46,
+      46
+     ],
+     "T": [
+      1490,
+      1490
+     ],
+     "idx": 5,
+     "output_sha256": [
+      "5332008b30e31cc756f2080de8e303cc2022fa54248bb626d46eabd53ba02707",
+      "5332008b30e31cc756f2080de8e303cc2022fa54248bb626d46eabd53ba02707"
+     ],
+     "prompt_len": 565,
+     "same_steps": true,
+     "same_tokens": true
+    },
+    {
+     "N": [
+      191,
+      191
+     ],
+     "T": [
+      4054,
+      4054
+     ],
+     "idx": 7,
+     "output_sha256": [
+      "237ac9444f343f268d04d1983379bfc09d881f99a7b0242f626e24a0f38f27b1",
+      "237ac9444f343f268d04d1983379bfc09d881f99a7b0242f626e24a0f38f27b1"
+     ],
+     "prompt_len": 711,
+     "same_steps": true,
+     "same_tokens": true
+    },
+    {
+     "N": [
+      1152,
+      1152
+     ],
+     "T": [
+      14741,
+      14741
+     ],
+     "idx": 9,
+     "output_sha256": [
+      "7c3ffb1ce630f3fdb5015807667ed283cf8c42fd11fb1a03f91c0d1c2ccd2ffb",
+      "7c3ffb1ce630f3fdb5015807667ed283cf8c42fd11fb1a03f91c0d1c2ccd2ffb"
+     ],
+     "prompt_len": 638,
+     "same_steps": true,
+     "same_tokens": true
+    },
+    {
+     "N": [
+      22,
+      22
+     ],
+     "T": [
+      474,
+      474
+     ],
+     "idx": 8,
+     "output_sha256": [
+      "b6fd1a9d7a7ffe01a470de2f8fd9e82856899aeb747c5132996128b54baa83ae",
+      "b6fd1a9d7a7ffe01a470de2f8fd9e82856899aeb747c5132996128b54baa83ae"
+     ],
+     "prompt_len": 329,
+     "same_steps": true,
+     "same_tokens": true
+    }
+   ]
+  },
+  "dg_ruler32k": {
+   "identical": 10,
+   "items": 10,
+   "per_item": [
+    {
+     "N": [
+      3,
+      3
+     ],
+     "T": [
+      10,
+      10
+     ],
+     "idx": 0,
+     "output_sha256": [
+      "8987d08eb9e9a74797b26c89ace4ec7f789811b6e14183c08b9c2a8ee4d18398",
+      "8987d08eb9e9a74797b26c89ace4ec7f789811b6e14183c08b9c2a8ee4d18398"
+     ],
+     "prompt_len": 32123,
+     "same_steps": true,
+     "same_tokens": true
+    },
+    {
+     "N": [
+      3,
+      3
+     ],
+     "T": [
+      2,
+      2
+     ],
+     "idx": 12,
+     "output_sha256": [
+      "39aac0d56ee8093c2bce17b20aaf1be8eed8770a083992dfe0a95fe90ec51a30",
+      "39aac0d56ee8093c2bce17b20aaf1be8eed8770a083992dfe0a95fe90ec51a30"
+     ],
+     "prompt_len": 28761,
+     "same_steps": true,
+     "same_tokens": true
+    },
+    {
+     "N": [
+      4,
+      4
+     ],
+     "T": [
+      13,
+      13
+     ],
+     "idx": 24,
+     "output_sha256": [
+      "114b94ba53053854fd39813463dceacd2cbcd73457d407d8fccbe793c59ec6db",
+      "114b94ba53053854fd39813463dceacd2cbcd73457d407d8fccbe793c59ec6db"
+     ],
+     "prompt_len": 30640,
+     "same_steps": true,
+     "same_tokens": true
+    },
+    {
+     "N": [
+      3,
+      3
+     ],
+     "T": [
+      21,
+      21
+     ],
+     "idx": 36,
+     "output_sha256": [
+      "1a5adb6ed209815791ada7d8a2eba7ccaaba64cfd1b562a845828d0f86461c14",
+      "1a5adb6ed209815791ada7d8a2eba7ccaaba64cfd1b562a845828d0f86461c14"
+     ],
+     "prompt_len": 29512,
+     "same_steps": true,
+     "same_tokens": true
+    },
+    {
+     "N": [
+      8,
+      8
+     ],
+     "T": [
+      42,
+      42
+     ],
+     "idx": 48,
+     "output_sha256": [
+      "da84a80e846dbdea7c0449626b330e0fdbe1bec86944c0f6428f529a9830e340",
+      "da84a80e846dbdea7c0449626b330e0fdbe1bec86944c0f6428f529a9830e340"
+     ],
+     "prompt_len": 31354,
+     "same_steps": true,
+     "same_tokens": true
+    },
+    {
+     "N": [
+      6,
+      6
+     ],
+     "T": [
+      17,
+      17
+     ],
+     "idx": 60,
+     "output_sha256": [
+      "47f6eb0eb9e26ea03a321fe1e34c4c209b0b495c52e3869435248f79c2d7bf48",
+      "47f6eb0eb9e26ea03a321fe1e34c4c209b0b495c52e3869435248f79c2d7bf48"
+     ],
+     "prompt_len": 32226,
+     "same_steps": true,
+     "same_tokens": true
+    },
+    {
+     "N": [
+      8,
+      8
+     ],
+     "T": [
+      71,
+      71
+     ],
+     "idx": 72,
+     "output_sha256": [
+      "93aebdae0f471b605278a7716d4a810fe570f82a0871262152fb19ebe9ef2552",
+      "93aebdae0f471b605278a7716d4a810fe570f82a0871262152fb19ebe9ef2552"
+     ],
+     "prompt_len": 32963,
+     "same_steps": true,
+     "same_tokens": true
+    },
+    {
+     "N": [
+      6,
+      6
+     ],
+     "T": [
+      50,
+      50
+     ],
+     "idx": 84,
+     "output_sha256": [
+      "cd1748e96f461b3eefbb2d554bb7b5cdaf7e5403a5268721ccae512882d8d959",
+      "cd1748e96f461b3eefbb2d554bb7b5cdaf7e5403a5268721ccae512882d8d959"
+     ],
+     "prompt_len": 32967,
+     "same_steps": true,
+     "same_tokens": true
+    },
+    {
+     "N": [
+      5,
+      5
+     ],
+     "T": [
+      35,
+      35
+     ],
+     "idx": 96,
+     "output_sha256": [
+      "6d25f1526e1f1624ded47baa7c0f4f2764b519c3b49e1e57aae5351ccbe2ca18",
+      "6d25f1526e1f1624ded47baa7c0f4f2764b519c3b49e1e57aae5351ccbe2ca18"
+     ],
+     "prompt_len": 32415,
+     "same_steps": true,
+     "same_tokens": true
+    },
+    {
+     "N": [
+      3,
+      3
+     ],
+     "T": [
+      10,
+      10
+     ],
+     "idx": 108,
+     "output_sha256": [
+      "1735462838faaacc801845cea21317abccba6c1f610474be799d062f1aaf01b0",
+      "1735462838faaacc801845cea21317abccba6c1f610474be799d062f1aaf01b0"
+     ],
+     "prompt_len": 31783,
+     "same_steps": true,
+     "same_tokens": true
+    }
+   ]
+  }
+ },
+ "passed": true,
+ "utc": "2026-12-29T19:16:23.287350+00:00"
+}

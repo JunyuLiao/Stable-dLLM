@@ -1,0 +1,332 @@
+{
+ "branch": "multi-models",
+ "clock": {
+  "after": {
+   "mem_mhz": 2619.0,
+   "power_w": 131.36,
+   "sm_mhz": 1755.0,
+   "temp_c": 41.0,
+   "throttle": "0x0000000000000000"
+  },
+  "before": {
+   "mem_mhz": 2619.0,
+   "power_w": 129.57,
+   "sm_mhz": 1755.0,
+   "temp_c": 41.0,
+   "throttle": "0x0000000000000000"
+  },
+  "locked": true,
+  "mhz": 1755,
+  "reset_returncode": 0,
+  "reset_utc": "2026-12-29T08:54:14.503371+00:00",
+  "stderr": "",
+  "stdout": "GPU clocks set to \"(gpuClkMin 1755, gpuClkMax 1755)\" for GPU 00000000:04:00.0\nAll done.",
+  "utc": "2026-12-29T08:53:20.030623+00:00"
+ },
+ "decision": "D-117",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "README.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "flags": {
+  "FA4_LOCAL_FIX": "1",
+  "FIX_51994": "1"
+ },
+ "gate": "5-stage2-lease3",
+ "git_commit": "4235a31f7dd87e36b6a3ea575b0aae58e4b0259e",
+ "lease_hours": 0.1805,
+ "lock_mhz": 1755,
+ "model": "dg",
+ "results": {
+  "32K": {
+   "kept_optional_tiles": {
+    "sota:blasst@cal95": 33,
+    "sota:blasst@paper_cal70": 33,
+    "sota:flashblock@tau2": 508,
+    "sota:mage@paper_k1024_d5": 17,
+    "sota:risa@paper_def": 285,
+    "sota:sparse_d@nom95": 23,
+    "sota:sparse_d@paper_r30": 151,
+    "sota:step_dllm@nom95": 65,
+    "sota:step_dllm@paper_d4": 116
+   },
+   "optional_tiles": 508,
+   "schedules": {
+    "sota:blasst@cal95": {
+     "C": 260,
+     "N": 617,
+     "N_over_C": 2.373076923076923,
+     "dense_prefix_layers": 0,
+     "f_call_dense": 0.0,
+     "f_call_source": "measured (GLOBAL layer 29 dense calls / layer 29 calls)",
+     "f_layer_dense": 0.0,
+     "items": 130,
+     "mode": "blasst",
+     "p_sparse_opt": 0.06368071097886312,
+     "p_sparse_v": 0.06781468076706915,
+     "source": "gate2s2"
+    },
+    "sota:blasst@paper_cal70": {
+     "C": 260,
+     "N": 617,
+     "N_over_C": 2.373076923076923,
+     "dense_prefix_layers": 0,
+     "f_call_dense": 0.0,
+     "f_call_source": "measured (GLOBAL layer 29 dense calls / layer 29 calls)",
+     "f_layer_dense": 0.0,
+     "items": 130,
+     "mode": "blasst",
+     "p_sparse_opt": 0.06368071097886312,
+     "p_sparse_v": 0.06781468076706915,
+     "source": "gate2s2"
+    },
+    "sota:flashblock@tau2": {
+     "C": 260,
+     "N": 629,
+     "N_over_C": 2.419230769230769,
+     "dense_prefix_layers": 0,
+     "f_call_dense": 1.0,
+     "f_call_source": "measured (GLOBAL layer 29 dense calls / layer 29 calls)",
+     "f_layer_dense": 1.0,
+     "items": 130,
+     "mode": "sparse",
+     "p_sparse_opt": 1.0,
+     "p_sparse_v": 1.0,
+     "source": "gate2s2"
+    },
+    "sota:mage@paper_k1024_d5": {
+     "C": 260,
+     "N": 644,
+     "N_over_C": 2.476923076923077,
+     "dense_prefix_layers": 1,
+     "f_call_dense": 0.40372670807453415,
+     "f_call_source": "measured (GLOBAL layer 29 dense calls / layer 29 calls)",
+     "f_layer_dense": 0.5229813664596273,
+     "items": 130,
+     "mode": "mixed_d5",
+     "p_sparse_opt": 0.03225699543071837,
+     "p_sparse_v": 0.039998684939069384,
+     "source": "gate2s2"
+    },
+    "sota:risa@paper_def": {
+     "C": 260,
+     "N": 650,
+     "N_over_C": 2.5,
+     "dense_prefix_layers": 0,
+     "f_call_dense": 0.0,
+     "f_call_source": "measured (GLOBAL layer 29 dense calls / layer 29 calls)",
+     "f_layer_dense": 0.0,
+     "items": 130,
+     "mode": "sparse",
+     "p_sparse_opt": 0.5595112356940423,
+     "p_sparse_v": 0.5630302192315374,
+     "source": "gate2s2"
+    },
+    "sota:sparse_d@nom95": {
+     "C": 260,
+     "N": 665,
+     "N_over_C": 2.5576923076923075,
+     "dense_prefix_layers": 0,
+     "f_call_dense": 0.39097744360902253,
+     "f_call_source": "measured (GLOBAL layer 29 dense calls / layer 29 calls)",
+     "f_layer_dense": 0.39097744360902253,
+     "items": 130,
+     "mode": "sparse",
+     "p_sparse_opt": 0.043659738143511324,
+     "p_sparse_v": 0.051304605072534724,
+     "source": "gate2s2"
+    },
+    "sota:sparse_d@paper_r30": {
+     "C": 260,
+     "N": 652,
+     "N_over_C": 2.5076923076923077,
+     "dense_prefix_layers": 0,
+     "f_call_dense": 0.3987730061349693,
+     "f_call_source": "measured (GLOBAL layer 29 dense calls / layer 29 calls)",
+     "f_layer_dense": 0.3987730061349693,
+     "items": 130,
+     "mode": "sparse",
+     "p_sparse_opt": 0.29625971503110304,
+     "p_sparse_v": 0.30188049010881046,
+     "source": "gate2s2"
+    },
+    "sota:step_dllm@nom95": {
+     "C": 260,
+     "N": 744,
+     "N_over_C": 2.8615384615384616,
+     "dense_prefix_layers": 0,
+     "f_call_dense": 0.3682795698924731,
+     "f_call_source": "measured (GLOBAL layer 29 dense calls / layer 29 calls)",
+     "f_layer_dense": 0.3682795698924731,
+     "items": 130,
+     "mode": "sparse",
+     "p_sparse_opt": 0.1272297725023074,
+     "p_sparse_v": 0.13419705472753668,
+     "source": "gate2s2"
+    },
+    "sota:step_dllm@paper_d4": {
+     "C": 260,
+     "N": 686,
+     "N_over_C": 2.6384615384615384,
+     "dense_prefix_layers": 0,
+     "f_call_dense": 0.4606413994169096,
+     "f_call_source": "measured (GLOBAL layer 29 dense calls / layer 29 calls)",
+     "f_layer_dense": 0.4606413994169096,
+     "items": 130,
+     "mode": "sparse",
+     "p_sparse_opt": 0.22754980512378958,
+     "p_sparse_v": 0.23372278688976864,
+     "source": "gate2s2"
+    }
+   },
+   "stats": {
+    "dense|1": {
+     "bursts": 9,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00288,
+     "max_power_w": 146.3,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 1.79012
+    },
+    "dense|16": {
+     "bursts": 9,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00309,
+     "max_power_w": 145.2,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 1.03959
+    },
+    "dense|2": {
+     "bursts": 9,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00312,
+     "max_power_w": 145.9,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 0.93813
+    },
+    "dense|4": {
+     "bursts": 9,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00253,
+     "max_power_w": 145.6,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 0.9471
+    },
+    "dense|8": {
+     "bursts": 9,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00427,
+     "max_power_w": 144.6,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 0.97458
+    },
+    "scan": {
+     "bursts": 9,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00094,
+     "max_power_w": 147.4,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 0.41131
+    },
+    "tiles|116": {
+     "bursts": 9,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00154,
+     "max_power_w": 153.8,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 0.24349
+    },
+    "tiles|151": {
+     "bursts": 9,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00216,
+     "max_power_w": 145.6,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 0.29787
+    },
+    "tiles|17": {
+     "bursts": 9,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00316,
+     "max_power_w": 147.4,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 0.08232
+    },
+    "tiles|23": {
+     "bursts": 9,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00164,
+     "max_power_w": 147.2,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 0.09129
+    },
+    "tiles|285": {
+     "bursts": 9,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00473,
+     "max_power_w": 151.9,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 0.53547
+    },
+    "tiles|33": {
+     "bursts": 9,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00298,
+     "max_power_w": 150.4,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 0.11166
+    },
+    "tiles|508": {
+     "bursts": 9,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00557,
+     "max_power_w": 153.1,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 0.94043
+    },
+    "tiles|65": {
+     "bursts": 9,
+     "bursts_below_lock": 0,
+     "discarded_low_clock": 0,
+     "iqr_ms": 0.00228,
+     "max_power_w": 148.9,
+     "mean_mhz": 1755.0,
+     "min_mhz": 1755,
+     "ms": 0.1621
+    }
+   },
+   "tiles": 512,
+   "visible_tokens": 32768
+  }
+ },
+ "utc": "2026-12-29T08:54:14.503567+00:00"
+}

@@ -1,0 +1,63 @@
+{
+ "absent": [],
+ "branch": "multi-models",
+ "checks": {
+  "full_vs_piecewise_parity.json": true,
+  "gpu_release_verification.json": true,
+  "historical_parity_audit.json": true,
+  "privacy_scan.json": true,
+  "read_only_audit.json": true,
+  "sealed_reserve_audit.json": true
+ },
+ "complete": false,
+ "decision": "D-117",
+ "deliverables": [
+  "summary.md",
+  "lease3_headline_table.csv",
+  "dg_ruler_per_task.csv",
+  "dg_lcb_by_difficulty.csv",
+  "paired_bootstrap_ci.json",
+  "historical_parity_audit.json",
+  "full_vs_piecewise_parity.json",
+  "live_vs_composed_1755mhz.csv",
+  "pareto_e2e_sdar_llada_1755mhz.csv",
+  "pareto_e2e_dg_1755mhz.csv",
+  "dg_full_crossover_1755mhz.csv",
+  "official_kernels_1755mhz.csv",
+  "receipt.json",
+  "privacy_scan.json",
+  "read_only_audit.json",
+  "sealed_reserve_audit.json",
+  "gpu_release_verification.json"
+ ],
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "5-stage2-lease3",
+ "git_commit": "4235a31f7dd87e36b6a3ea575b0aae58e4b0259e",
+ "lease": "lease3",
+ "missing_arms": {
+  "dg_lcb_v6": [
+   "sota:step_dllm@paper_short",
+   "sota:flashblock@tau2",
+   "sota:risa@paper_def",
+   "sota:blasst@paper_cal50"
+  ]
+ },
+ "missing_timing": {},
+ "panels_complete": {
+  "dg_lcb_v6": false,
+  "dg_ruler128k": true,
+  "dg_ruler32k": true
+ },
+ "pushed": false,
+ "timing_complete": true,
+ "utc": "2026-12-29T20:08:06.190420+00:00"
+}

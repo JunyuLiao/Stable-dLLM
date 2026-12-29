@@ -1,0 +1,587 @@
+{
+ "branch": "multi-models",
+ "cohorts": {
+  "dg_lcb_v6": {
+   "file_sha256": "448a06d4bf2df17fceb83d0f169204f81e0372be521ce23b0c5f1238c32cfb05",
+   "item_order_sha256": "b765f8a35d549f497d2def6a3dc4f025abf67d184b49502486fc01cc51c22f60",
+   "items": 175,
+   "longest_prompt_plus_output": 18179,
+   "middle_truncated": 0,
+   "middle_truncated_by_part": {},
+   "parts": {
+    "official175": 175
+   },
+   "prompt_format": "official generic template, chat template with thinking",
+   "prompt_tokens": {
+    "max": 1795,
+    "mean": 633.8,
+    "min": 273,
+    "p10": 391,
+    "p50": 585,
+    "p90": 940
+   },
+   "prompt_tokens_before_truncation": {
+    "max": 1795,
+    "mean": 633.8,
+    "min": 273,
+    "p10": 391,
+    "p50": 585,
+    "p90": 940
+   },
+   "same_tokens_as_stage0_probe": {
+    "compared": 2,
+    "identical": 2
+   },
+   "source": "LiveCodeBench test6.jsonl, contest dates 2025-01-04 to 2025-04-06",
+   "tasks": {
+    "easy": {
+     "items": 43,
+     "max_new_tokens": [
+      16384
+     ],
+     "middle_truncated": 0,
+     "prompt_tokens": {
+      "max": 802,
+      "mean": 458.6,
+      "min": 273,
+      "p10": 329,
+      "p50": 431,
+      "p90": 691
+     }
+    },
+    "hard": {
+     "items": 80,
+     "max_new_tokens": [
+      16384
+     ],
+     "middle_truncated": 0,
+     "prompt_tokens": {
+      "max": 1795,
+      "mean": 732.9,
+      "min": 296,
+      "p10": 481,
+      "p50": 669,
+      "p90": 1067
+     }
+    },
+    "medium": {
+     "items": 52,
+     "max_new_tokens": [
+      16384
+     ],
+     "middle_truncated": 0,
+     "prompt_tokens": {
+      "max": 1411,
+      "mean": 626.1,
+      "min": 403,
+      "p10": 427,
+      "p50": 599,
+      "p90": 859
+     }
+    }
+   },
+   "tokens_kept_free": 512,
+   "tokens_removed": null,
+   "window": 131072
+  },
+  "dg_ruler128k": {
+   "file_sha256": "b1ae7c728a15f67cdca51af695ebc7117326e90f0d85dc7b00450f0f515f266a",
+   "item_order_sha256": "6bfce53957853bab05e8435d766312445d0fdf12f478442b83def21c8d255634",
+   "items": 130,
+   "items_over_window_without_reserve": 60,
+   "longest_prompt_plus_output": 130560,
+   "middle_truncated": 64,
+   "middle_truncated_by_part": {
+    "orig65": 33,
+    "topup65": 31
+   },
+   "parts": {
+    "orig65": 65,
+    "topup65": 65
+   },
+   "prompt_tokens": {
+    "max": 130527,
+    "mean": 128349.0,
+    "min": 113328,
+    "p10": 124673,
+    "p50": 130432,
+    "p90": 130432
+   },
+   "prompt_tokens_before_truncation": {
+    "max": 133608,
+    "mean": 129502.4,
+    "min": 113328,
+    "p10": 124673,
+    "p50": 130527,
+    "p90": 133597
+   },
+   "prompts_shared_with_gate2s2_dg_ruler128k": 0,
+   "source": "Lease 1 ruler128k_official130 rendered for DiffusionGemma",
+   "tasks": {
+    "cwe": {
+     "items": 10,
+     "max_new_tokens": [
+      120
+     ],
+     "middle_truncated": 0,
+     "prompt_tokens": {
+      "max": 127859,
+      "mean": 127739.0,
+      "min": 127586,
+      "p10": 127592,
+      "p50": 127787,
+      "p90": 127835
+     }
+    },
+    "fwe": {
+     "items": 10,
+     "max_new_tokens": [
+      50
+     ],
+     "middle_truncated": 0,
+     "prompt_tokens": {
+      "max": 127625,
+      "mean": 117155.8,
+      "min": 113328,
+      "p10": 114331,
+      "p50": 116761,
+      "p90": 118087
+     }
+    },
+    "niah_multikey_1": {
+     "items": 10,
+     "max_new_tokens": [
+      128
+     ],
+     "middle_truncated": 10,
+     "prompt_tokens": {
+      "max": 130432,
+      "mean": 130432.0,
+      "min": 130432,
+      "p10": 130432,
+      "p50": 130432,
+      "p90": 130432
+     }
+    },
+    "niah_multikey_2": {
+     "items": 10,
+     "max_new_tokens": [
+      128
+     ],
+     "middle_truncated": 10,
+     "prompt_tokens": {
+      "max": 130432,
+      "mean": 130432.0,
+      "min": 130432,
+      "p10": 130432,
+      "p50": 130432,
+      "p90": 130432
+     }
+    },
+    "niah_multikey_3": {
+     "items": 10,
+     "max_new_tokens": [
+      128
+     ],
+     "middle_truncated": 4,
+     "prompt_tokens": {
+      "max": 130432,
+      "mean": 129860.1,
+      "min": 129214,
+      "p10": 129436,
+      "p50": 129580,
+      "p90": 130432
+     }
+    },
+    "niah_multiquery": {
+     "items": 10,
+     "max_new_tokens": [
+      128
+     ],
+     "middle_truncated": 10,
+     "prompt_tokens": {
+      "max": 130432,
+      "mean": 130432.0,
+      "min": 130432,
+      "p10": 130432,
+      "p50": 130432,
+      "p90": 130432
+     }
+    },
+    "niah_multivalue": {
+     "items": 10,
+     "max_new_tokens": [
+      128
+     ],
+     "middle_truncated": 10,
+     "prompt_tokens": {
+      "max": 130432,
+      "mean": 130432.0,
+      "min": 130432,
+      "p10": 130432,
+      "p50": 130432,
+      "p90": 130432
+     }
+    },
+    "niah_single_1": {
+     "items": 10,
+     "max_new_tokens": [
+      128
+     ],
+     "middle_truncated": 0,
+     "prompt_tokens": {
+      "max": 130426,
+      "mean": 130419.7,
+      "min": 130417,
+      "p10": 130417,
+      "p50": 130420,
+      "p90": 130423
+     }
+    },
+    "niah_single_2": {
+     "items": 10,
+     "max_new_tokens": [
+      128
+     ],
+     "middle_truncated": 10,
+     "prompt_tokens": {
+      "max": 130432,
+      "mean": 130432.0,
+      "min": 130432,
+      "p10": 130432,
+      "p50": 130432,
+      "p90": 130432
+     }
+    },
+    "niah_single_3": {
+     "items": 10,
+     "max_new_tokens": [
+      128
+     ],
+     "middle_truncated": 10,
+     "prompt_tokens": {
+      "max": 130432,
+      "mean": 130432.0,
+      "min": 130432,
+      "p10": 130432,
+      "p50": 130432,
+      "p90": 130432
+     }
+    },
+    "qa_1": {
+     "items": 10,
+     "max_new_tokens": [
+      32
+     ],
+     "middle_truncated": 0,
+     "prompt_tokens": {
+      "max": 126859,
+      "mean": 125720.7,
+      "min": 124646,
+      "p10": 124805,
+      "p50": 126064,
+      "p90": 126816
+     }
+    },
+    "qa_2": {
+     "items": 10,
+     "max_new_tokens": [
+      32
+     ],
+     "middle_truncated": 0,
+     "prompt_tokens": {
+      "max": 125954,
+      "mean": 124526.3,
+      "min": 120699,
+      "p10": 123251,
+      "p50": 125258,
+      "p90": 125566
+     }
+    },
+    "vt": {
+     "items": 10,
+     "max_new_tokens": [
+      30
+     ],
+     "middle_truncated": 0,
+     "prompt_tokens": {
+      "max": 130527,
+      "mean": 130523.9,
+      "min": 130521,
+      "p10": 130521,
+      "p50": 130525,
+      "p90": 130527
+     }
+    }
+   },
+   "tokens_kept_free": 512,
+   "tokens_removed": {
+    "max": 3176,
+    "mean": 2342.7,
+    "min": 82,
+    "p10": 657,
+    "p50": 2552,
+    "p90": 3168
+   },
+   "truncation": "keep the first and the last half of 131072 - max_gen - 512 tokens",
+   "window": 131072
+  },
+  "dg_ruler32k": {
+   "file_sha256": "2bac02b8118e6384a7d580e370585f83410af82759070d0c48d1ce2992107231",
+   "item_order_sha256": "72032283651da0a54ee4bb895f2e270a8b5182f3e8b8f304392528081e2fabf0",
+   "items": 130,
+   "longest_prompt_plus_output": 33100,
+   "middle_truncated": 0,
+   "middle_truncated_by_part": {},
+   "parts": {
+    "unseen130": 130
+   },
+   "prompt_format": "chat template without thinking + answer prefix",
+   "prompt_tokens": {
+    "max": 32972,
+    "mean": 31749.9,
+    "min": 27899,
+    "p10": 29983,
+    "p50": 32229,
+    "p90": 32963
+   },
+   "prompt_tokens_before_truncation": {
+    "max": 32972,
+    "mean": 31749.9,
+    "min": 27899,
+    "p10": 29983,
+    "p50": 32229,
+    "p90": 32963
+   },
+   "same_problems_order_and_answers_as_lease1": true,
+   "source": "results/gate2s2_dg_fair_sota_20261216 dg_ruler32k, token for token",
+   "tasks": {
+    "cwe": {
+     "items": 10,
+     "max_new_tokens": [
+      120
+     ],
+     "middle_truncated": 0,
+     "prompt_tokens": {
+      "max": 31460,
+      "mean": 31327.9,
+      "min": 31223,
+      "p10": 31242,
+      "p50": 31304,
+      "p90": 31436
+     }
+    },
+    "fwe": {
+     "items": 10,
+     "max_new_tokens": [
+      50
+     ],
+     "middle_truncated": 0,
+     "prompt_tokens": {
+      "max": 30902,
+      "mean": 28946.2,
+      "min": 27899,
+      "p10": 28078,
+      "p50": 28763,
+      "p90": 29983
+     }
+    },
+    "niah_multikey_1": {
+     "items": 10,
+     "max_new_tokens": [
+      128
+     ],
+     "middle_truncated": 0,
+     "prompt_tokens": {
+      "max": 32971,
+      "mean": 32662.9,
+      "min": 32357,
+      "p10": 32359,
+      "p50": 32962,
+      "p90": 32967
+     }
+    },
+    "niah_multikey_2": {
+     "items": 10,
+     "max_new_tokens": [
+      128
+     ],
+     "middle_truncated": 0,
+     "prompt_tokens": {
+      "max": 32326,
+      "mean": 31962.8,
+      "min": 31678,
+      "p10": 31724,
+      "p50": 31783,
+      "p90": 32308
+     }
+    },
+    "niah_multikey_3": {
+     "items": 10,
+     "max_new_tokens": [
+      128
+     ],
+     "middle_truncated": 0,
+     "prompt_tokens": {
+      "max": 32415,
+      "mean": 32353.7,
+      "min": 32322,
+      "p10": 32323,
+      "p50": 32349,
+      "p90": 32386
+     }
+    },
+    "niah_multiquery": {
+     "items": 10,
+     "max_new_tokens": [
+      128
+     ],
+     "middle_truncated": 0,
+     "prompt_tokens": {
+      "max": 32969,
+      "mean": 32659.4,
+      "min": 32351,
+      "p10": 32354,
+      "p50": 32960,
+      "p90": 32966
+     }
+    },
+    "niah_multivalue": {
+     "items": 10,
+     "max_new_tokens": [
+      128
+     ],
+     "middle_truncated": 0,
+     "prompt_tokens": {
+      "max": 32972,
+      "mean": 32668.5,
+      "min": 32366,
+      "p10": 32366,
+      "p50": 32966,
+      "p90": 32972
+     }
+    },
+    "niah_single_1": {
+     "items": 10,
+     "max_new_tokens": [
+      128
+     ],
+     "middle_truncated": 0,
+     "prompt_tokens": {
+      "max": 32129,
+      "mean": 32121.5,
+      "min": 32117,
+      "p10": 32117,
+      "p50": 32120,
+      "p90": 32126
+     }
+    },
+    "niah_single_2": {
+     "items": 10,
+     "max_new_tokens": [
+      128
+     ],
+     "middle_truncated": 0,
+     "prompt_tokens": {
+      "max": 32969,
+      "mean": 32423.0,
+      "min": 32360,
+      "p10": 32360,
+      "p50": 32363,
+      "p90": 32369
+     }
+    },
+    "niah_single_3": {
+     "items": 10,
+     "max_new_tokens": [
+      128
+     ],
+     "middle_truncated": 0,
+     "prompt_tokens": {
+      "max": 32964,
+      "mean": 32960.6,
+      "min": 32956,
+      "p10": 32959,
+      "p50": 32960,
+      "p90": 32963
+     }
+    },
+    "qa_1": {
+     "items": 10,
+     "max_new_tokens": [
+      32
+     ],
+     "middle_truncated": 0,
+     "prompt_tokens": {
+      "max": 31147,
+      "mean": 30125.1,
+      "min": 27968,
+      "p10": 29583,
+      "p50": 30392,
+      "p90": 30803
+     }
+    },
+    "qa_2": {
+     "items": 10,
+     "max_new_tokens": [
+      32
+     ],
+     "middle_truncated": 0,
+     "prompt_tokens": {
+      "max": 31116,
+      "mean": 30312.2,
+      "min": 28761,
+      "p10": 30180,
+      "p50": 30320,
+      "p90": 30826
+     }
+    },
+    "vt": {
+     "items": 10,
+     "max_new_tokens": [
+      30
+     ],
+     "middle_truncated": 0,
+     "prompt_tokens": {
+      "max": 32229,
+      "mean": 32224.8,
+      "min": 32220,
+      "p10": 32220,
+      "p50": 32226,
+      "p90": 32227
+     }
+    }
+   },
+   "tokens_kept_free": 512,
+   "tokens_removed": null,
+   "window": 131072
+  }
+ },
+ "decision": "D-117",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "README.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "5-stage2-lease3",
+ "git_commit": "4235a31f7dd87e36b6a3ea575b0aae58e4b0259e",
+ "lease_hours": 0.0,
+ "privacy": "counts, lengths and hashes only; prompts, answers and token ids stay in private/",
+ "request_seed": 42,
+ "subsampling": "none: every item is used",
+ "timing_prompts": {
+  "prompts": {
+   "llada": {
+    "131072": 4,
+    "65536": 8
+   },
+   "sdar": {
+    "65536": 4
+   }
+  },
+  "source": "results/gate2k_paper_hardening_20261223 live32k prompts (LongBench v1 government reports), joined; timing only"
+ },
+ "utc": "2026-12-29T07:42:07.654840+00:00"
+}

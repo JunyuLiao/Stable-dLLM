@@ -1,0 +1,47 @@
+{
+ "gate": "5-stage2-lease3",
+ "decision": "D-117",
+ "utc": "2026-12-29T12:51:39.580800+00:00",
+ "lease_hours": 4.1375,
+ "git_commit": "4235a31f7dd87e36b6a3ea575b0aae58e4b0259e",
+ "branch": "multi-models",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "README.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "panel": "dg_ruler32k",
+ "arm": "sota:step_dllm@paper_d4",
+ "items": 130,
+ "build": "PIECEWISE",
+ "layers": "vllm",
+ "schedule": null,
+ "requested_skip": null,
+ "k_min_tokens": null,
+ "summary": {
+  "items": 130,
+  "score": 87.2948723076923,
+  "score_item_mean": 87.2948723076923,
+  "realized_skip": 0.2868305324471334,
+  "eff_kv_per_call": 0.5867482846330608,
+  "eff_kv_per_canvas": 1.5458560575909486,
+  "N": 5.269230769230769,
+  "C": 2.0,
+  "N_over_C": 2.6346153846153846,
+  "T": 26.76923076923077,
+  "empty": 0.0,
+  "hit_cap": 0.015384615384615385
+ },
+ "reads": {
+  "rows": 3516921920.0,
+  "k_rows": 2063590504.0,
+  "v_rows": 2063590504.0,
+  "dense_layer_calls": 1575
+ },
+ "grading": {},
+ "captures_inside_requests": 0,
+ "compiles_inside_requests": 0,
+ "allocator_retries": 0
+}

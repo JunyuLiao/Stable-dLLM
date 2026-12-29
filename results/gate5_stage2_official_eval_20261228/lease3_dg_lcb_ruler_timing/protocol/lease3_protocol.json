@@ -1,0 +1,340 @@
+{
+ "base_commit": "4235a31f7 (Stage 2 Lease 1)",
+ "blasst_constants": {
+  "alpha": 138.1981573272403,
+  "beta": 8.361909812835835,
+  "rule": "lambda = min(1, alpha exp(beta s) / length)"
+ },
+ "branch": "multi-models",
+ "decision": "D-117",
+ "decoding": "native sampler, acceptance, re-noising, self-conditioning and stopping rule; at most 48 calls per canvas of 256 tokens; temperature schedule unchanged; request seed 42 for every arm",
+ "deviations_from_the_handoff": [
+  "RULER-128K prompts are cut to 131072 - max_gen - 512 tokens, not 131072 - max_gen: 64 prompts instead of 60. vLLM shortens a canvas that would pass the end of the window and pads it, so the native stopping test cannot fire there, and the sparse path does not run on a shortened canvas. Gate 2S-2 kept the same 512 tokens free. A diagnostic on four prompts (ruler128k_literal_limit_probe.json, not scored) measures native decoding under the literal limit.",
+  "RULER-128K cannot be compared with Gate 2S-2 item by item: that gate ran 65 other prompts of the same tasks and length. The audit compares panel means there and is labelled so. RULER-32K is the same 130 prompts.",
+  "The published arms stop starting at 9.8 h so that the timing suite fits before the limits. Arms still missing then run after the timing suite if time is left; otherwise they are listed in resume_state.json. No arm is reported on a part of its items."
+ ],
+ "diagnostics": {
+  "build_parity": "10 items each of RULER-32K and LiveCodeBench",
+  "literal_limit_probe": "4 prompts of RULER-128K under the literal limit, native_dense, never scored"
+ },
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "README.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "examined_before": "the 130 RULER-32K prompts were run in Gate 2S-2 and Lease 1, the 130 RULER-128K problems in Lease 1; two LiveCodeBench problems were in the Stage 0 probe. Method settings were frozen before this lease.",
+ "frozen_method": {
+  "bos_fold": "unconditional",
+  "keep": "max(1 - skip, k_min / length)",
+  "layers": "the five GLOBAL layers 5, 11, 17, 23, 29; LOCAL layers stay dense",
+  "meaning": "first canvas: tiles are selected at calls 1, 5, 9, ...; every later canvas: call 1 reuses the last map of the canvas before, then tiles are selected at calls 2, 6, 10, ...",
+  "schedule": "a2:carry:r4",
+  "track1": {
+   "k_min_tokens": 1536,
+   "skip": [
+    0.95,
+    0.9,
+    0.85
+   ]
+  },
+  "track2": {
+   "k_min_tokens": 0,
+   "skip": [
+    0.5,
+    0.75
+   ]
+  }
+ },
+ "gate": "5-stage2-lease3",
+ "git_commit": "4235a31f7dd87e36b6a3ea575b0aae58e4b0259e",
+ "guards": {
+  "allkept_vs_dense_pp": 1.0,
+  "dense_empty_fraction": 0.05,
+  "dense_vs_historical_pp": 3.0
+ },
+ "host": {
+  "gpu_uuid": "GPU-1ef41b0c-39fa-fea6-ec30-392d06c5e0ee",
+  "hostname": "megakernel",
+  "runtime_mode": "exclusive_process_private_mps"
+ },
+ "lease": "lease3",
+ "limits_hours": {
+  "hard": 12.5,
+  "reserved_for_timing": 1.7,
+  "soft": 11.5,
+  "target": [
+   8.5,
+   10.5
+  ],
+  "worker_stop": 12.3
+ },
+ "output_caps": {
+  "lcb_v6": 16384,
+  "ruler": "official per-task limits"
+ },
+ "panels": {
+  "dg_lcb_v6": {
+   "arms": {
+    "FULL": [
+     "native_dense",
+     "a2:carry:r4@50",
+     "a2:carry:r4@75"
+    ],
+    "PIECEWISE": [
+     "sota:mage@paper_k512_d5",
+     "sota:sparse_d@paper_short",
+     "sota:step_dllm@paper_short",
+     "sota:flashblock@tau2",
+     "sota:risa@paper_def",
+     "sota:blasst@paper_cal50"
+    ]
+   },
+   "cohort": "dg_lcb_v6",
+   "cohort_sha256": "448a06d4bf2df17fceb83d0f169204f81e0372be521ce23b0c5f1238c32cfb05",
+   "item_order_sha256": "b765f8a35d549f497d2def6a3dc4f025abf67d184b49502486fc01cc51c22f60",
+   "k_min_tokens": 0,
+   "kind": "lcb",
+   "label": "D3",
+   "longest_prompt_plus_output": 18179,
+   "middle_truncated": 0,
+   "n": 175,
+   "order": 3,
+   "thinking": true,
+   "track": 2
+  },
+  "dg_ruler128k": {
+   "arms": {
+    "FULL": [
+     "native_dense",
+     "allkept_fa4",
+     "a2:carry:r4@95",
+     "a2:carry:r4@90",
+     "a2:carry:r4@85"
+    ],
+    "PIECEWISE": [
+     "sota:mage@paper_k1024_d5",
+     "sota:sparse_d@paper_r30",
+     "sota:step_dllm@paper_d4",
+     "sota:flashblock@tau2",
+     "sota:risa@paper_def",
+     "sota:blasst@paper_cal70",
+     "sota:sparse_d@nom95",
+     "sota:step_dllm@nom95",
+     "sota:blasst@cal95"
+    ]
+   },
+   "cohort": "dg_ruler128k",
+   "cohort_sha256": "b1ae7c728a15f67cdca51af695ebc7117326e90f0d85dc7b00450f0f515f266a",
+   "item_order_sha256": "6bfce53957853bab05e8435d766312445d0fdf12f478442b83def21c8d255634",
+   "k_min_tokens": 1536,
+   "kind": "ruler",
+   "label": "D5",
+   "longest_prompt_plus_output": 130560,
+   "middle_truncated": 64,
+   "n": 130,
+   "order": 2,
+   "thinking": false,
+   "track": 1
+  },
+  "dg_ruler32k": {
+   "arms": {
+    "FULL": [
+     "native_dense",
+     "allkept_fa4",
+     "a2:carry:r4@95",
+     "a2:carry:r4@90",
+     "a2:carry:r4@85"
+    ],
+    "PIECEWISE": [
+     "sota:mage@paper_k1024_d5",
+     "sota:sparse_d@paper_r30",
+     "sota:step_dllm@paper_d4",
+     "sota:flashblock@tau2",
+     "sota:risa@paper_def",
+     "sota:blasst@paper_cal70",
+     "sota:sparse_d@nom95",
+     "sota:step_dllm@nom95",
+     "sota:blasst@cal95"
+    ]
+   },
+   "cohort": "dg_ruler32k",
+   "cohort_sha256": "2bac02b8118e6384a7d580e370585f83410af82759070d0c48d1ce2992107231",
+   "item_order_sha256": "72032283651da0a54ee4bb895f2e270a8b5182f3e8b8f304392528081e2fabf0",
+   "k_min_tokens": 1536,
+   "kind": "ruler",
+   "label": "D4",
+   "longest_prompt_plus_output": 33100,
+   "middle_truncated": 0,
+   "n": 130,
+   "order": 1,
+   "thinking": false,
+   "track": 1
+  }
+ },
+ "published_methods": {
+  "sota:blasst@cal95": "Blasst(c = alpha exp(0.95 beta))",
+  "sota:blasst@paper_cal50": "Blasst(c = alpha exp(0.50 beta))",
+  "sota:blasst@paper_cal70": "Blasst(c = alpha exp(0.70 beta))",
+  "sota:flashblock@tau2": "FlashBlock(tau=2)",
+  "sota:mage@paper_k1024_d5": "DensePrefixLayers(Mage(k_tokens=1024), dense_layers=(5,))",
+  "sota:mage@paper_k512_d5": "DensePrefixLayers(Mage(k_tokens=512), dense_layers=(5,))",
+  "sota:risa@paper_def": "Risa(rho=0.5, block=256, cap_pages=512, cold_pages=128, page=16)",
+  "sota:sparse_d@nom95": "SparseD(rho=0.05, block=128)",
+  "sota:sparse_d@paper_r30": "SparseD(rho=0.30, block=128)",
+  "sota:sparse_d@paper_short": "SparseD(rho=0.50, block=32)",
+  "sota:step_dllm@nom95": "StepDLLM(rho=0.95, delta=10, block=16, k_min=1)",
+  "sota:step_dllm@paper_d4": "StepDLLM(rho=0.90, delta=4, block=16, k_min=1)",
+  "sota:step_dllm@paper_short": "StepDLLM(rho=0.50, delta=4, block=16, k_min=1)"
+ },
+ "runtime": {
+  "engine": "vLLM, one request at a time, layers = vLLM's own (sparse.backbone = None) for every accuracy panel",
+  "flags": {
+   "FA4_LOCAL_FIX": 1,
+   "FIX_51994": 1
+  },
+  "gpu": "driver default clocks for accuracy, 1755 MHz lock for timing; EXCLUSIVE_PROCESS plus private MPS for the whole lease",
+  "interpreter": "ljy_dlm Python 3.12 with the pinned v31 package overlay",
+  "processes": [
+   "FULL graph build: controls and Stable-dLLM",
+   "PIECEWISE build: published methods, after a check that its dense outputs equal those of the FULL build"
+  ],
+  "ranks_per_unit": 640,
+  "softmax_block_sizes": "fixed (gate5_stage1a_dg.fix_softmax_blocks)"
+ },
+ "sealed_or_out_of_scope": {
+  "not_run": [
+   "GraphWalks",
+   "AIME",
+   "LongBench-v2",
+   "HumanEval",
+   "DG MATH-500",
+   "DG LongBench-v1",
+   "SDAR and LLaDA accuracy panels"
+  ],
+  "path_markers": [
+   "aime",
+   "ruler4k",
+   "ruler_4k",
+   "ruler-4k",
+   "4k_unseen",
+   "unseen_4k",
+   "45k_parents",
+   "45k/parents",
+   "45k-parents",
+   "gw45k",
+   "90k_parents",
+   "90k_bfs",
+   "parents",
+   "graphwalks",
+   "gw90k",
+   "sealed_reserve",
+   "confirmation_reserve",
+   "sdar_gt32k",
+   "lbv2",
+   "longbench_v2",
+   "longbench-v2",
+   "humaneval",
+   "lcb_test5"
+  ],
+  "sealed": [
+   "AIME26",
+   "RULER-4K seed 20261215",
+   "GraphWalks-45K parents"
+  ]
+ },
+ "statistics": {
+  "difference": "paired by item, first arm minus comparator",
+  "family": "one Holm family per panel: every Stable-dLLM arm against native_dense and every published arm of that panel",
+  "headline": {
+   "lcb": "pass@1 over the 175 problems",
+   "ruler": "mean over the 13 tasks of the task means"
+  },
+  "interval": "95% percentile bootstrap, 10000 draws, seed 20261228; items resampled within tasks (RULER) or difficulties (LiveCodeBench)",
+  "wording": "a difference whose interval contains 0 is 'not resolved', not 'equal'"
+ },
+ "status": "frozen",
+ "subsampling": "none",
+ "timing": {
+  "composed": "sum over the passes of a decode of the replay cost of that kind of pass; the replays use up to 4 recorded states per kind, drawn from the middle of the same decode, with at most 10% end-of-text tokens in the live blocks",
+  "dg": {
+   "arms": [
+    "native_dense",
+    "allkept_fa4",
+    "a2:carry:r4@85",
+    "a2:carry:r4@90",
+    "a2:carry:r4@95"
+   ],
+   "k_min_tokens": 1536,
+   "layers": [
+    "native",
+    "vllm"
+   ],
+   "prompt_lengths": [
+    4096,
+    8192,
+    16384,
+    32768,
+    65536,
+    90112,
+    131072
+   ]
+  },
+  "dg_published": "attention of the five GLOBAL layers on the same FlashAttention-4 kernel with the read share recorded in the accuracy panel, plus one exact key scan per selecting call; ranking is not charged",
+  "k_min_tokens": 1536,
+  "live": "device time of a decode with rests between passes (clock at the lock) plus host time of the same decode without rests",
+  "live_arms": [
+   "native_dense",
+   "dense_fused",
+   "allkept_fa4",
+   "a4b:c2:r4@85",
+   "a4b:c2:r4@90",
+   "a4b:c2:r4@95"
+  ],
+  "live_geometries": {
+   "llada": [
+    "1x16384",
+    "8x16384",
+    "1x32768",
+    "8x32768",
+    "8x65536",
+    "4x131072",
+    "8x8192"
+   ],
+   "sdar": [
+    "1x32768",
+    "4x32768",
+    "8x32768",
+    "4x65536",
+    "8x8192",
+    "8x16384"
+   ]
+  },
+  "live_tokens": 256,
+  "lock_mhz": 1755,
+  "pareto_geometries": {
+   "llada": [
+    "8x32768",
+    "4x131072"
+   ],
+   "sdar": [
+    "8x32768",
+    "4x65536"
+   ]
+  },
+  "pareto_published_arms": [
+   "sota:mage@paper_k1024_d2",
+   "sota:sparse_d@paper_r30",
+   "sota:step_dllm@paper_d4",
+   "sota:flashblock@tau2",
+   "sota:risa@paper_def",
+   "sota:blasst@paper_cal70",
+   "sota:sparse_d@nom95",
+   "sota:step_dllm@nom95",
+   "sota:blasst@cal95"
+  ],
+  "rule": "0 graph captures and compilations inside timed work; a burst or decode below the lock is repeated, and what remains below it is reported"
+ },
+ "utc": "2026-12-29T07:54:30.696593+00:00"
+}

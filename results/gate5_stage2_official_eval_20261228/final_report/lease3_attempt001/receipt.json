@@ -1,0 +1,351 @@
+{
+ "branch": "multi-models",
+ "changes_during_the_run": [
+  "The guard on empty dense answers first stopped the LiveCodeBench run at 5 of 96 answers (5.2%). The work order sets the limit for the dense arm, so it is now applied once to all 175: 7 are empty (4.0%), 6 of them still thinking at the 16,384-token cap.",
+  "On LiveCodeBench the published arms took 2.5 times (MAGE) and 2 times (SparseD) as long as dense, not 1.1 times as on RULER. The timing suite therefore ran after the first of them, and no arm was started that could not finish before the 12.3-hour stop.",
+  "Every arm gets two paced decodes per group of requests, and of each pass the faster of its two times counts. The protocol did not name the number of repeats.",
+  "Live SDAR and LLaDA cells: the equal-step speedup compares with fused dense decoding for the same steps of the same requests. The time per request step, which was planned, depends in a batch on when the requests happen to stop. It is kept as `raw_ms_per_request_step_ratio`.",
+  "Engine limit: the prompts of the longest cells have 65,152 (SDAR 4x64K) and 130,688 tokens (LLaDA 4x128K). DiffusionGemma's longest prompt has 129,792 tokens, away from the end of its window, where the canvas is cut and does not stop natively.",
+  "LLaDA 8x64K was measured twice. The first prompts were whole chat prompts joined end to end, and most answers ended after one block; that result is kept in `timing/superseded/` and not used. The new prompts are single conversations, and cells with fewer than 3 blocks per request are refused.",
+  "DiffusionGemma's live requests ask for a summary of about 700 words, because RULER answers of 6 to 10 tokens would measure fixed costs. Lengths up to 32K use three prompts, longer ones one.",
+  "The accuracy runner was interrupted once on purpose between two arms, and two timing steps ended with errors on the host before or between measurements; the missing parts were run again."
+ ],
+ "decision": "D-117",
+ "deviations": [
+  "RULER-128K prompts are cut to 131072 - max_gen - 512 tokens, not 131072 - max_gen: 64 prompts instead of 60. vLLM shortens a canvas that would pass the end of the window and pads it, so the native stopping test cannot fire there, and the sparse path does not run on a shortened canvas. Gate 2S-2 kept the same 512 tokens free. A diagnostic on four prompts (ruler128k_literal_limit_probe.json, not scored) measures native decoding under the literal limit.",
+  "RULER-128K cannot be compared with Gate 2S-2 item by item: that gate ran 65 other prompts of the same tasks and length. The audit compares panel means there and is labelled so. RULER-32K is the same 130 prompts.",
+  "The published arms stop starting at 9.8 h so that the timing suite fits before the limits. Arms still missing then run after the timing suite if time is left; otherwise they are listed in resume_state.json. No arm is reported on a part of its items."
+ ],
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "HANDOFF.md",
+  "README.md",
+  "docs/DECISIONS.md",
+  "docs/RESULTS_LEDGER.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "5-stage2-lease3",
+ "git_commit": "4235a31f7dd87e36b6a3ea575b0aae58e4b0259e",
+ "gpu_hours": 11.374,
+ "host": {
+  "gpu_uuid": "GPU-1ef41b0c-39fa-fea6-ec30-392d06c5e0ee",
+  "hostname": "megakernel",
+  "runtime_mode": "exclusive_process_private_mps"
+ },
+ "lease": "lease3",
+ "limits_hours": {
+  "hard": 12.5,
+  "soft": 11.5,
+  "target": [
+   8.5,
+   10.5
+  ]
+ },
+ "lock_mhz": 1755,
+ "lowest_clock_in_reported_times_mhz": 1755,
+ "missing_arms": {
+  "dg_lcb_v6": [
+   "sota:step_dllm@paper_short",
+   "sota:flashblock@tau2",
+   "sota:risa@paper_def",
+   "sota:blasst@paper_cal50"
+  ]
+ },
+ "missing_timing": {},
+ "mps_binding": "NVIDIA EXCLUSIVE_PROCESS plus private persistent MPS owner",
+ "panels_complete": {
+  "dg_lcb_v6": false,
+  "dg_ruler128k": true,
+  "dg_ruler32k": true
+ },
+ "protocol_sha256": "f8679a8e66bcf621d9a0a4dce250c72b6c0ab7f1b1151bbd221e73ae89e2d9a5",
+ "pushed": false,
+ "released": true,
+ "runs": [
+  {
+   "branch": "multi-models",
+   "decision": "D-117",
+   "dirty_tracked": true,
+   "dirty_tracked_files": [
+    "README.md",
+    "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+    "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+    "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+   ],
+   "exit": 0,
+   "gate": "5-stage2-lease3",
+   "git_commit": "4235a31f7dd87e36b6a3ea575b0aae58e4b0259e",
+   "lease_hours": 0.1806,
+   "process": "timing_smoke_dg_attention",
+   "seconds": 56,
+   "utc": "2026-12-29T08:54:14.600733+00:00"
+  },
+  {
+   "branch": "multi-models",
+   "decision": "D-117",
+   "dirty_tracked": true,
+   "dirty_tracked_files": [
+    "README.md",
+    "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+    "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+    "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+   ],
+   "exit": 0,
+   "gate": "5-stage2-lease3",
+   "git_commit": "4235a31f7dd87e36b6a3ea575b0aae58e4b0259e",
+   "lease_hours": 0.2124,
+   "process": "timing_smoke_kernels_sdar",
+   "seconds": 114,
+   "utc": "2026-12-29T08:56:09.263199+00:00"
+  },
+  {
+   "branch": "multi-models",
+   "decision": "D-117",
+   "dirty_tracked": true,
+   "dirty_tracked_files": [
+    "README.md",
+    "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+    "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+    "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+   ],
+   "exit": 0,
+   "gate": "5-stage2-lease3",
+   "git_commit": "4235a31f7dd87e36b6a3ea575b0aae58e4b0259e",
+   "lease_hours": 0.2978,
+   "process": "timing_smoke_live_llada",
+   "seconds": 280,
+   "utc": "2026-12-29T09:01:16.505976+00:00"
+  },
+  {
+   "branch": "multi-models",
+   "decision": "D-117",
+   "dirty_tracked": true,
+   "dirty_tracked_files": [
+    "README.md",
+    "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+    "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+    "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+   ],
+   "exit": 0,
+   "gate": "5-stage2-lease3",
+   "git_commit": "4235a31f7dd87e36b6a3ea575b0aae58e4b0259e",
+   "lease_hours": 0.4367,
+   "process": "timing_smoke_dg",
+   "seconds": 500,
+   "utc": "2026-12-29T09:09:36.626857+00:00"
+  },
+  {
+   "branch": "multi-models",
+   "decision": "D-117",
+   "dirty_tracked": true,
+   "dirty_tracked_files": [
+    "README.md",
+    "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+    "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+    "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+   ],
+   "exit": 4,
+   "gate": "5-stage2-lease3",
+   "git_commit": "4235a31f7dd87e36b6a3ea575b0aae58e4b0259e",
+   "layers": "vllm",
+   "lease_hours": 2.3738,
+   "panels": [
+    "dg_ruler32k",
+    "dg_ruler128k",
+    "dg_lcb_v6"
+   ],
+   "process": "dg_full",
+   "ranks": 640,
+   "seconds": 6970,
+   "utc": "2026-12-29T11:05:50.194607+00:00"
+  },
+  {
+   "branch": "multi-models",
+   "decision": "D-117",
+   "dirty_tracked": true,
+   "dirty_tracked_files": [
+    "README.md",
+    "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+    "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+    "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+   ],
+   "exit": 0,
+   "gate": "5-stage2-lease3",
+   "git_commit": "4235a31f7dd87e36b6a3ea575b0aae58e4b0259e",
+   "layers": "vllm",
+   "lease_hours": 3.5628,
+   "panels": [
+    "dg_lcb_v6"
+   ],
+   "process": "dg_full",
+   "ranks": 640,
+   "seconds": 4170,
+   "utc": "2026-12-29T12:17:10.491662+00:00"
+  },
+  {
+   "branch": "multi-models",
+   "decision": "D-117",
+   "dirty_tracked": true,
+   "dirty_tracked_files": [
+    "README.md",
+    "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+    "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+    "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+   ],
+   "exit": 1,
+   "gate": "5-stage2-lease3",
+   "git_commit": "4235a31f7dd87e36b6a3ea575b0aae58e4b0259e",
+   "interrupted": "on purpose at an arm boundary, after sota:mage@paper_k512_d5 on dg_lcb_v6, so that the timing suite fits before the hard limit; every finished arm is complete; record written by hand because the interrupted process could not write its own",
+   "layers": "vllm",
+   "lease_hours": 8.1843,
+   "panels": [
+    "dg_ruler32k",
+    "dg_ruler128k",
+    "dg_lcb_v6"
+   ],
+   "process": "dg_piecewise",
+   "ranks": 640,
+   "utc": "2026-12-29T16:54:28.092287+00:00"
+  },
+  {
+   "branch": "multi-models",
+   "decision": "D-117",
+   "dirty_tracked": true,
+   "dirty_tracked_files": [
+    "README.md",
+    "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+    "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+    "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+   ],
+   "exit": 0,
+   "gate": "5-stage2-lease3",
+   "git_commit": "4235a31f7dd87e36b6a3ea575b0aae58e4b0259e",
+   "lease_hours": 9.181,
+   "process": "timing_live_sdar",
+   "seconds": 1805,
+   "utc": "2026-12-29T17:54:16.200193+00:00"
+  },
+  {
+   "branch": "multi-models",
+   "decision": "D-117",
+   "dirty_tracked": true,
+   "dirty_tracked_files": [
+    "README.md",
+    "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+    "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+    "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+   ],
+   "exit": 0,
+   "gate": "5-stage2-lease3",
+   "git_commit": "4235a31f7dd87e36b6a3ea575b0aae58e4b0259e",
+   "lease_hours": 10.0851,
+   "process": "timing_dg",
+   "seconds": 1718,
+   "utc": "2026-12-29T18:48:30.802267+00:00"
+  },
+  {
+   "branch": "multi-models",
+   "decision": "D-117",
+   "dirty_tracked": true,
+   "dirty_tracked_files": [
+    "README.md",
+    "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+    "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+    "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+   ],
+   "exit": 0,
+   "gate": "5-stage2-lease3",
+   "git_commit": "4235a31f7dd87e36b6a3ea575b0aae58e4b0259e",
+   "lease_hours": 10.1056,
+   "process": "timing_dg_attention",
+   "seconds": 73,
+   "utc": "2026-12-29T18:49:44.769689+00:00"
+  },
+  {
+   "branch": "multi-models",
+   "decision": "D-117",
+   "dirty_tracked": true,
+   "dirty_tracked_files": [
+    "README.md",
+    "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+    "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+    "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+   ],
+   "exit": 0,
+   "gate": "5-stage2-lease3",
+   "git_commit": "4235a31f7dd87e36b6a3ea575b0aae58e4b0259e",
+   "lease_hours": 10.1515,
+   "process": "timing_kernels_sdar",
+   "seconds": 164,
+   "utc": "2026-12-29T18:52:30.000154+00:00"
+  },
+  {
+   "branch": "multi-models",
+   "decision": "D-117",
+   "dirty_tracked": true,
+   "dirty_tracked_files": [
+    "README.md",
+    "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+    "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+    "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+   ],
+   "exit": 0,
+   "gate": "5-stage2-lease3",
+   "git_commit": "4235a31f7dd87e36b6a3ea575b0aae58e4b0259e",
+   "lease_hours": 10.1964,
+   "process": "timing_kernels_llada",
+   "seconds": 161,
+   "utc": "2026-12-29T18:55:11.724142+00:00"
+  },
+  {
+   "branch": "multi-models",
+   "decision": "D-117",
+   "dirty_tracked": true,
+   "dirty_tracked_files": [
+    "README.md",
+    "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+    "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+    "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+   ],
+   "exit": 0,
+   "gate": "5-stage2-lease3",
+   "git_commit": "4235a31f7dd87e36b6a3ea575b0aae58e4b0259e",
+   "lease_hours": 10.4804,
+   "process": "timing_live_llada",
+   "seconds": 1022,
+   "utc": "2026-12-29T19:12:14.103853+00:00"
+  },
+  {
+   "branch": "multi-models",
+   "decision": "D-117",
+   "dirty_tracked": true,
+   "dirty_tracked_files": [
+    "README.md",
+    "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+    "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+    "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+   ],
+   "exit": 4,
+   "gate": "5-stage2-lease3",
+   "git_commit": "4235a31f7dd87e36b6a3ea575b0aae58e4b0259e",
+   "layers": "vllm",
+   "lease_hours": 11.3592,
+   "panels": [
+    "dg_lcb_v6"
+   ],
+   "process": "dg_piecewise",
+   "ranks": 640,
+   "seconds": 3159,
+   "utc": "2026-12-29T20:04:57.572615+00:00"
+  }
+ ],
+ "runtime_mode": "EXCLUSIVE_PROCESS + private MPS",
+ "subsampling": "none",
+ "timed_captures": 0,
+ "timed_captures_note": "RISA plans its pages outside the captured graphs and is listed separately",
+ "timed_captures_risa": 0,
+ "timing_complete": true,
+ "utc": "2026-12-29T20:08:05.385263+00:00"
+}

@@ -1,3 +1,63 @@
+## 2026-12-29 — Gate 5 Stage 2, Lease 3 (D-117): DiffusionGemma's RULER panels and the timing suite are complete; four published LiveCodeBench arms are missing
+
+Commit on `multi-models`, local and not pushed: the commit that adds this entry. It starts from `4235a31f7`.
+
+Run facts:
+- Host 126, **11.37 GPU-h** (soft limit 11.5, hard limit 12.5). Release verified, privacy scan 0 findings, frozen files unchanged, sealed reserves not opened (derived from the records of all processes). No subsampling.
+
+Conclusion:
+- **DiffusionGemma, RULER-32K / 128K:** the 95% arm scores 90.77 / 90.27, dense 89.83 / 90.31, best published arm 90.17 / 90.50 (FlashBlock, which saves nothing here). Time per canvas, replayed steps with vLLM's layers: 1.25x / 1.80x faster than dense; the fastest published arm, BLASST, reaches 1.15x / 1.49x.
+- **LiveCodeBench v6 (175):** dense 63.43, Stable-dLLM 63.43 (50%) and 62.29 (75%), SparseD 62.86, MAGE 59.43; nothing is resolved. Our arms read less, but did not run faster than dense in the accuracy runs.
+- **Live speedup of the 95% arm at equal steps:** SDAR 1.32x at 8x32K and 1.45x at 4x64K; LLaDA 1.17x at 8x32K, 1.39x at 8x64K and 1.37x at 4x128K; DiffusionGemma 1.16x at 32K and 1.52x at 128K.
+- **Failed check:** `k_min = 1536` does not stay above 1.00x at 8K in live decodes (SDAR 0.97x, LLaDA 0.96x). Stage 1B's 1.037x and 1.003x were replayed times.
+- **ERR-001 closed:** the 95% arms really skip 94.9% to 95.0% live from 32K on.
+
+Done: `results/gate5_stage2_official_eval_20261228/final_report/lease3_attempt001/` (`summary.md`, tables, audits, `final_complete.json`).
+
+Running: nothing from this lease. GPU released.
+
+Next (for the PI):
+1. Decide whether to run Step-dLLM, FlashBlock, RISA and BLASST on DiffusionGemma LiveCodeBench: about 0.8 to 1.0 GPU-h each, going by SparseD and MAGE. `resume_state.json` in the study folder lists them; finished arms are skipped.
+2. Decide what to do below 16K: a dense fallback for short prompts would avoid the 3% to 4% loss at 8K.
+3. Use this lease's live numbers wherever the paper still has Gate 2J or 2K live numbers.
+
+---
+
+## 2026-12-28 — Gate 5 Stage 2, Lease 1 complete (D-112): SDAR-8B and LLaDA2.2-mini on eight official panels; three clean leads, five flagged
+
+Commit `4235a31f7` on `multi-models`, local and not pushed.
+
+Run facts:
+- Host 126, **7.68 GPU-h**. Release verified, privacy scan 0 findings. All eight panels complete, no subsampling. No timing was measured.
+
+Conclusion:
+- **LongBench-v1 (3,750 items), the most precise test:** the 95% arm differs from dense by +0.28 pp on LLaDA (95% interval -0.21 to +0.78) and by -0.48 pp on SDAR (-1.00 to +0.04), at 0.29 and 0.28 of dense decoding's reads per step. Its realized skip is 0.78 to 0.79, because the 1,536-token minimum keeps more on short prompts.
+- **LLaDA RULER-32K / 128K:** best Stable-dLLM arm 91.09 / 89.10, dense 89.91 / 87.18, best published arm 89.81 / 87.38.
+- **SDAR RULER-32K:** the 90% and 95% arms are 3.9 and 3.7 pp below dense, over the 2 pp limit set in advance (not resolved with 130 items).
+- **MATH-500 and LiveCodeBench:** Stable-dLLM at 50% is on par with dense at best; some published arms score higher or read less.
+- 52 of 147 paired comparisons are resolved for Stable-dLLM after Holm, none against it. The three Stable-dLLM arms are close relatives, so these are not 52 independent findings.
+
+Done: `results/gate5_stage2_official_eval_20261228/final_report/lease1_attempt001/`.
+
+---
+
+## 2026-12-27 — Gate 5 Stage 1B complete (D-108, D-110): the Stage 2 settings are frozen
+
+Commit `bbee47571` on `multi-models`, local and not pushed. Development splits only; none of its numbers is an official result.
+
+Run facts:
+- Host `mpk`, **2.55 GPU-h**, next to an idle resident container, all compared arms in the same mode. Clean release, 0 frozen files changed, privacy scan 0 findings.
+
+Conclusion:
+- **The Stage 1A engine keeps accuracy.** SDAR at batch 8 is 0.47 pp below the one-request path on average over the arms. DiffusionGemma `FULL` and `PIECEWISE` with vLLM's layers gave the same 40 of 40 outputs.
+- **Minimum of 1,536 kept tokens (`k_min`) on long-context panels, 0 on math and code.** It costs nothing from 32K on, stays above 1.00x at 8K in replayed times (not in live decodes, see Lease 3), and cuts SDAR's LongBench loss at 95% from 3.49 to 1.47 pp.
+- **Prompt formats:** DiffusionGemma `chat_no_prefill`, LLaDA `official_lb`, SDAR `all_chat`.
+- **Unchanged after a test:** BOS folding stays unconditional; every request refreshes on its own schedule (synchronizing a batch gained at most 6.1% on SDAR and cost 2.7 pp there).
+
+Done: `results/gate5_stage1b_dev_freeze_20261227/final_report/attempt001/` (`summary.md`, `stage2_frozen_spec.json`).
+
+---
+
 ## 2026-12-26 — Gate 5 Stage 1A complete (D-106): every pass of all three models is faster, Stable-dLLM gains more over dense, and Stage 2 falls from 386 to 28.4 GPU-h
 
 Commits on `multi-models`, local and not pushed: `31b0609b0` through the commit that adds this entry.

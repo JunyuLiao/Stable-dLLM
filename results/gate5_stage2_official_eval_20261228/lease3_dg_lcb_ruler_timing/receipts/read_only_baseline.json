@@ -1,0 +1,21 @@
+{
+ "branch": "multi-models",
+ "changed": [],
+ "decision": "D-117",
+ "dirty_tracked": true,
+ "dirty_tracked_files": [
+  "README.md",
+  "results/diffusiongemma_graphwalks_global_20261121/DOWNSTREAM_RESTART.md",
+  "results/diffusiongemma_graphwalks_global_20261121/WORKER_HANDOFF.md",
+  "results/llada_online_v2_investigation_20261110/WORKER_HANDOFF.md"
+ ],
+ "gate": "5-stage2-lease3",
+ "git_commit": "4235a31f7dd87e36b6a3ea575b0aae58e4b0259e",
+ "lease_hours": 0.0,
+ "numstat": [],
+ "paths_checked": 442,
+ "rule": "taken before this lease wrote any result; edits listed here belong to others; contents of untracked files are not read, because some are sealed",
+ "untracked_files": 337466,
+ "untracked_listing_sha256": "fcd656c35eaeaa9f9ed25358bb6e4e8884a542ec54c704acfa7f010955cfb581",
+ "utc": "2026-12-29T07:39:37.790533+00:00"
+}

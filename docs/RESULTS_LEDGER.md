@@ -1,3 +1,6 @@
+> **Current State Pointer (2026-12-29):** this file is ordered oldest first, so the latest verified entries are at the **bottom**.
+> The newest entry is "Gate 5 Stage 2, Lease 3 (D-117)". For the current state and next steps, read the top of [`HANDOFF.md`](../HANDOFF.md).
+
 # Results ledger (verified results only)
 
 ## LLaDA2.2-mini RULER4K130 accuracy curves — 2026-11-20
@@ -4223,3 +4226,58 @@ Speed and parity only: exposed prompts and synthetic states, no output scored, m
 - **Correction:** the live runs of Gates 2J and 2K at batch 4 and 8 skipped about 90.6% of the tiles, not 95%.
 
 [Summary](../results/gate5_stage1a_kernel_opt_20261225/final_report/attempt001/summary.md) · [Receipt](../results/gate5_stage1a_kernel_opt_20261225/final_report/attempt001/receipt.json)
+
+## Gate 5 Stage 1B: settings frozen on development splits (D-108, D-110) — 2026-12-27
+
+Development splits only, host `mpk`, commit `bbee47571`. These are not official results. The speedups at 8K are replayed times; live decodes in Lease 3 gave 0.97x on SDAR and 0.96x on LLaDA.
+
+| `k_min`, 95% skip | SDAR LongBench dev (vs dense) | LLaDA | DiffusionGemma | speedup at 8K, SDAR / LLaDA / DG |
+|---|---:|---:|---:|---:|
+| 0 | -3.49 pp | +5.47 | +0.94 | 1.176x / 1.047x / 1.066x |
+| **1,536 (frozen)** | -1.47 pp | +4.15 | +1.49 | 1.037x / 1.003x / 1.055x |
+| 2,048 | +0.46 pp | +2.93 | -0.60 | 0.997x / 0.989x / 1.044x |
+
+- `FULL` and `PIECEWISE` DiffusionGemma with vLLM's layers: 40 of 40 outputs identical.
+
+[Summary](../results/gate5_stage1b_dev_freeze_20261227/final_report/attempt001/summary.md) · [Receipt](../results/gate5_stage1b_dev_freeze_20261227/final_report/attempt001/receipt.json)
+
+## Gate 5 Stage 2, Lease 1: SDAR-8B and LLaDA2.2-mini, official panels (D-112) — 2026-12-28
+
+Host 126, 7.68 GPU-h, commit `4235a31f7`, one seed, no subsampling. No timing.
+
+| Panel (items) | dense | best Stable-dLLM | best published |
+|---|---:|---:|---:|
+| SDAR RULER-32K (130) | 67.33 | 65.55 (85%) | 66.06 (BLASST) |
+| SDAR LongBench-v1 (3,750) | 44.86 | 44.40 (85%) | 44.74 (SparseD) |
+| SDAR MATH-500 (500) | 66.20 | 65.60 (50%) | 69.60 (MAGE) |
+| LLaDA RULER-32K (130) | 89.91 | 91.09 (95%) | 89.81 (BLASST) |
+| LLaDA RULER-128K (130) | 87.18 | 89.10 (90%) | 87.38 (BLASST) |
+| LLaDA LiveCodeBench v6 (175) | 28.57 | 26.29 (50%) | 29.14 (MAGE, BLASST) |
+| LLaDA LongBench-v1 (3,750) | 47.61 | 47.91 (90%) | 47.32 (MAGE) |
+| LLaDA MATH-500 (500) | 87.20 | 86.60 (50%) | 89.00 (BLASST) |
+
+- The published arms are re-implementations on one common engine. Differences between the best arms are not resolved unless `paired_bootstrap_ci.json` says so.
+
+[Summary](../results/gate5_stage2_official_eval_20261228/final_report/lease1_attempt001/summary.md) · [Receipt](../results/gate5_stage2_official_eval_20261228/final_report/lease1_attempt001/receipt.json)
+
+## Gate 5 Stage 2, Lease 3: DiffusionGemma, official panels, and live times at 1755 MHz (D-117) — 2026-12-29
+
+Host 126, 11.37 GPU-h, one seed, no subsampling. Published arms are re-implementations on one common engine.
+
+| Panel (items) | dense | Stable-dLLM | best published |
+|---|---:|---:|---:|
+| RULER-32K (130) | 89.83 | 90.77 (95%), 89.01 (90%), 90.50 (85%) | 90.17 (FlashBlock) |
+| RULER-128K (130) | 90.31 | 90.27 (95%), 89.58 (90%), 91.00 (85%) | 90.50 (FlashBlock) |
+| LiveCodeBench v6 (175) | 63.43 | 63.43 (50%), 62.29 (75%) | 62.86 (SparseD), of two run |
+
+Live speedup of the 95% arm over dense decoding for the same steps:
+
+| Model | 8K | 16K | 32K | 64K | 128K |
+|---|---:|---:|---:|---:|---:|
+| SDAR | 0.97x (B=8) | 1.07x (B=8) | 1.32x (B=8) | 1.45x (B=4) | |
+| LLaDA | 0.96x (B=8) | 1.04x (B=8) | 1.17x (B=8) | 1.39x (B=8) | 1.37x (B=4) |
+| DiffusionGemma, vLLM layers (B=1) | 1.02x | 1.08x | 1.16x | 1.29x | 1.52x |
+
+- LiveCodeBench is incomplete: Step-dLLM, FlashBlock, RISA and BLASST were not run.
+
+[Summary](../results/gate5_stage2_official_eval_20261228/final_report/lease3_attempt001/summary.md) · [Receipt](../results/gate5_stage2_official_eval_20261228/final_report/lease3_attempt001/receipt.json)
