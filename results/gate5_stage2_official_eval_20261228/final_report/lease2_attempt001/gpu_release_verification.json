@@ -1,0 +1,79 @@
+{
+ "after": {
+  "clocks_sm_mhz": 345,
+  "compute_app_details": [],
+  "compute_app_pids": [],
+  "compute_apps": 0,
+  "compute_mode": "Default",
+  "ecc_uncorrected": 0,
+  "gpu_uuid": "GPU-c7326dfa-a04b-3ff0-9345-8442439e70ba",
+  "hostname": "mpk",
+  "memory_used_mib": 4,
+  "utilization_pct": 0
+ },
+ "before": {
+  "clocks_sm_mhz": 345,
+  "compute_app_details": [],
+  "compute_app_pids": [],
+  "compute_apps": 0,
+  "compute_mode": "Default",
+  "ecc_uncorrected": 0,
+  "gpu_uuid": "GPU-c7326dfa-a04b-3ff0-9345-8442439e70ba",
+  "hostname": "mpk",
+  "memory_used_mib": 4,
+  "utilization_pct": 0
+ },
+ "compute_app_pids": [],
+ "compute_apps": 0,
+ "compute_mode": "Default",
+ "decisions": [
+  "D-106",
+  "D-109",
+  "D-111",
+  "D-112",
+  "D-114"
+ ],
+ "ecc_uncorrected": 0,
+ "external_nvidia_fd_count": 4,
+ "final_rgc_returncode": 0,
+ "gate": "5-stage2-lease2",
+ "gpu_uuid": "GPU-c7326dfa-a04b-3ff0-9345-8442439e70ba",
+ "hostname": "mpk",
+ "lease_hours_at_request": 13.2708,
+ "lease_hours_total": 13.2708,
+ "leases": [
+  {
+   "attempt": "attempt001",
+   "hours": null
+  },
+  {
+   "attempt": "attempt002",
+   "hours": null
+  },
+  {
+   "attempt": "attempt003",
+   "hours": 1.0515
+  },
+  {
+   "attempt": "attempt004",
+   "hours": 12.2193
+  }
+ ],
+ "memory_baseline_note": "4 MiB driver/external fd baseline with 0 compute apps and 0 own /dev/nvidia0 holders (4 unrelated peer /dev/nvidia0 fds left untouched)",
+ "memory_used_mib": 4,
+ "own_memory_used_mib": 0,
+ "own_nvidia_fd_count": 0,
+ "pre_run_resident_mib": 0,
+ "private_cache_deleted": true,
+ "release_returncode": 0,
+ "released": {
+  "restored_compute_mode": "DEFAULT",
+  "status": "released",
+  "utc": "2026-12-29T12:17:22.617371+00:00"
+ },
+ "runtime_mode": "exclusive_mps",
+ "sm_clock_after_final_rgc_mhz": 345,
+ "utc": "2026-12-29T12:19:37.656671+00:00",
+ "utilization_pct": 0,
+ "verified": true
+}

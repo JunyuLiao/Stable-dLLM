@@ -1,0 +1,53 @@
+{
+ "branch": "mpk/gate5-stage2-lease2",
+ "decisions": [
+  "D-106",
+  "D-109",
+  "D-111",
+  "D-112",
+  "D-114"
+ ],
+ "dirty_tracked": false,
+ "dirty_tracked_files": [],
+ "excluded_confirmed": [
+  "LiveCodeBench",
+  "RULER-32K",
+  "RULER-128K",
+  "GraphWalks",
+  "AIME24/25/26",
+  "LongBench-v2",
+  "HumanEval",
+  "SDAR",
+  "LLaDA",
+  "AIME26 (sealed)",
+  "RULER-4K seed 20261215 (sealed)",
+  "GW-45K parents (sealed)"
+ ],
+ "gate": "5-stage2-lease2",
+ "git_commit": "bbee47571ae03e18b42e78eb98f80e902945bb01",
+ "gpu_uuid": "GPU-c7326dfa-a04b-3ff0-9345-8442439e70ba",
+ "hostname": "mpk",
+ "passed": true,
+ "scope_verified": [
+  "dg_math500 (500)",
+  "dg_longbench_v1 (3750)"
+ ],
+ "sealed_inventory_path": "results/gate1_15_protocol_sota_audit_20261209/final_report/attempt001/sealed_cohort_inventory.json",
+ "sealed_inventory_sha256": "aef45f97e582e5a8f22ccb74d689059539c4cb63f93b82e9fae167027a60bbe4",
+ "sealed_reserves_untouched": [
+  "aime26",
+  "exposure_rule",
+  "graphwalks",
+  "humaneval",
+  "longbench_v2",
+  "metadata_only",
+  "privacy",
+  "ruler",
+  "schema",
+  "official_scorers",
+  "power",
+  "stage0_source_sha256"
+ ],
+ "sealed_touch_count": 0,
+ "utc": "2026-12-29T12:20:15.640461+00:00"
+}

@@ -1,0 +1,99 @@
+{
+ "binding": {
+  "FA4_LOCAL_FIX": "1",
+  "FIX_51994": "1",
+  "flash_fwd_sm90_inside_local_fix": true,
+  "gpu_memory_utilization": 0.88,
+  "layers": "vllm",
+  "mode": "FULL",
+  "ranks": 768
+ },
+ "branch": "mpk/gate5-stage2-lease2",
+ "captures_after_warmup": 3,
+ "cohort_manifest_sha256": "804a612c2c7b57445e0caeebbe86404640575f8140ebbffd5523baa950183513",
+ "completed_arms": 2,
+ "decisions": [
+  "D-106",
+  "D-109",
+  "D-111",
+  "D-112",
+  "D-114"
+ ],
+ "dirty_tracked": false,
+ "dirty_tracked_files": [],
+ "elapsed_seconds": 3429.7,
+ "finished_utc": "2026-12-28T22:17:22.274288+00:00",
+ "gate": "5-stage2-lease2",
+ "gate_final": {
+  "capture": 3,
+  "cute": 14,
+  "triton": 28
+ },
+ "git_commit": "bbee47571ae03e18b42e78eb98f80e902945bb01",
+ "gpu_uuid": "GPU-c7326dfa-a04b-3ff0-9345-8442439e70ba",
+ "hostname": "mpk",
+ "layers": "vllm",
+ "lease_hours_end": 1.0512,
+ "lease_hours_start": 0.0985,
+ "mode": "FULL",
+ "plan": [
+  {
+   "arm": "native_dense",
+   "panel": "dg_math500"
+  },
+  {
+   "arm": "a2:carry:r4@50",
+   "panel": "dg_math500"
+  },
+  {
+   "arm": "native_dense",
+   "panel": "dg_longbench_v1"
+  },
+  {
+   "arm": "allkept_fa4",
+   "panel": "dg_longbench_v1"
+  },
+  {
+   "arm": "a2:carry:r4@95",
+   "panel": "dg_longbench_v1"
+  },
+  {
+   "arm": "a2:carry:r4@90",
+   "panel": "dg_longbench_v1"
+  },
+  {
+   "arm": "a2:carry:r4@85",
+   "panel": "dg_longbench_v1"
+  }
+ ],
+ "planned_arms": 7,
+ "protocol_sha256": "bb69deb40e235e5a20697d6089a1ccfd0646c84d019e49e935303bcbdd900db3",
+ "runtime_mode": "exclusive_mps",
+ "softmax_pinned": [
+  "triton_per_fused__log_softmax",
+  "triton_per_fused__log_softmax_exp_mul_neg_sum",
+  "triton_red_fused__log_softmax",
+  "triton_red_fused__log_softmax_exp_mul_sum"
+ ],
+ "started_utc": "2026-12-28T21:20:12.555577+00:00",
+ "status": "hard_safety_cutoff: Lease 2 hard safety guard reached (1.051h >= 13.30h)",
+ "summaries": {
+  "dg_math500::a2:carry:r4@50": {
+   "eff_kv_per_call": 0.57444,
+   "empty_rate": 0.008,
+   "headline_score": 95.0,
+   "realized_skip": 0.48232,
+   "score_item_mean": 95.0,
+   "wall_s_total": 940.68
+  },
+  "dg_math500::native_dense": {
+   "eff_kv_per_call": 1.0,
+   "empty_rate": 0.01,
+   "headline_score": 95.2,
+   "realized_skip": 0.0,
+   "score_item_mean": 95.2,
+   "wall_s_total": 924.07
+  }
+ },
+ "tag": "lease2_full_1798492808"
+}

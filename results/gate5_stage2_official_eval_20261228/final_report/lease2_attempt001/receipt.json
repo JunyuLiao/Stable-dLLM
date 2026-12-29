@@ -1,0 +1,61 @@
+{
+ "clock_resets": {
+  "final_rgc_returncode": 0
+ },
+ "cohort_manifest_sha256": "804a612c2c7b57445e0caeebbe86404640575f8140ebbffd5523baa950183513",
+ "decisions": [
+  "D-106",
+  "D-109",
+  "D-111",
+  "D-112",
+  "D-114"
+ ],
+ "dg_longbench_v1_arms_completed": [
+  "native_dense",
+  "allkept_fa4",
+  "a2:carry:r4@95",
+  "a2:carry:r4@90",
+  "a2:carry:r4@85",
+  "sota:mage@paper_k1024_d5",
+  "sota:sparse_d@paper_r30",
+  "sota:step_dllm@paper_d4",
+  "sota:flashblock@tau2",
+  "sota:risa@paper_def",
+  "sota:blasst@paper_cal70"
+ ],
+ "dg_math500_arms_completed": [
+  "native_dense",
+  "a2:carry:r4@50",
+  "sota:mage@paper_k512_d5",
+  "sota:sparse_d@paper_short",
+  "sota:step_dllm@paper_short",
+  "sota:flashblock@tau2",
+  "sota:risa@paper_def",
+  "sota:blasst@paper_cal50"
+ ],
+ "gate": "5-stage2-lease2",
+ "git_branch": "mpk/gate5-stage2-lease2",
+ "git_commit": "bbee47571ae03e18b42e78eb98f80e902945bb01",
+ "gpu_hours": 13.2708,
+ "gpu_release_verified": true,
+ "gpu_uuid": "GPU-c7326dfa-a04b-3ff0-9345-8442439e70ba",
+ "hostname": "mpk",
+ "parent_commit": "bbee47571",
+ "parity_passed": true,
+ "privacy_finding_count": 0,
+ "privacy_scan_passed": true,
+ "process_receipts": [
+  "results/gate5_stage2_official_eval_20261228/lease2_dg_lbv1_math/receipts/lease2_full_1798492808_receipt.json",
+  "results/gate5_stage2_official_eval_20261228/lease2_dg_lbv1_math/receipts/lease2_full_1798502696_receipt.json",
+  "results/gate5_stage2_official_eval_20261228/lease2_dg_lbv1_math/receipts/lease2_piecewise_1798513213_receipt.json"
+ ],
+ "protocol_sha256": "bb69deb40e235e5a20697d6089a1ccfd0646c84d019e49e935303bcbdd900db3",
+ "pushed": false,
+ "read_only_diff_count": 0,
+ "read_only_unchanged": true,
+ "runtime_mode": "exclusive_mps",
+ "sealed_touch_count": 0,
+ "soft_cutoff_triggered": false,
+ "timed_captures_inside": 0,
+ "utc": "2026-12-29T12:20:17.223811+00:00"
+}
