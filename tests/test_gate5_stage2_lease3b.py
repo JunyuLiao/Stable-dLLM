@@ -65,8 +65,26 @@ def test_every_module_uses_the_gpu_and_the_overlay_of_mpk():
 
 
 def test_the_holder_gets_the_gpu_explicitly():
+    """With the parser of the reservation script itself: an option after the folder is swallowed there, and the script then uses host 126's GPU."""
+    import argparse
+    line = next(x for x in (REPO / "scripts/gpu_reservation.py").read_text().splitlines() if "ArgumentParser()" in x).strip()
+    space = dict(argparse=argparse, Path=Path)
+    exec(line.split(";a=p.parse_args()")[0], space)
     cmd = lease.hold_command()
-    assert cmd[cmd.index("--gpu") + 1] == c.GPU_UUID and cmd[cmd.index("hold") + 1].endswith("reservation/lease3b")
+    a = space["p"].parse_args(cmd[2:])
+    assert cmd[1].endswith("scripts/gpu_reservation.py") and (a.mode, a.root, a.gpu, a.command, a.original_mode) == ("hold", c.LEASE, c.GPU_UUID, [], "DEFAULT")
+    assert c.LEASE.parent == c.LEASES and c.LEASE.match(c.LEASE_GLOB)
+
+
+def test_public_reservation_records_have_no_host_paths(monkeypatch, tmp_path):
+    monkeypatch.setattr(c, "LEASES", tmp_path)
+    for name in ("lease3b", "lease3b_attempt002", "lease3"):
+        (tmp_path / name).mkdir()
+        (tmp_path / name / "lease.json").write_text(json.dumps(dict(advisory_lock="/tmp/dllm_gpu_x.lock")))
+    lease.without_host_paths()
+    for name in ("lease3b", "lease3b_attempt002"):
+        assert "/tmp/" not in (tmp_path / name / "lease.json").read_text() and "/tmp/dllm" in (tmp_path / name / "private/lease.json").read_text()
+    assert "/tmp/" in (tmp_path / "lease3/lease.json").read_text()       # another lease is left alone
 
 
 def test_the_gpu_is_not_taken_while_somebody_uses_it(monkeypatch, tmp_path):

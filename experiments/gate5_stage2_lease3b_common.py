@@ -38,14 +38,14 @@ PIN_OVERLAY = "/home/exouser/ljy/v31_env_20261005/lib/python3.12/site-packages"
 STAGE2 = REPO / "results/gate5_stage2_official_eval_20261228"
 STUDY = STAGE2 / "lease3b_dg_lcb_tail"
 LEASES, LEASE_GLOB = STAGE2 / "reservation", "lease3b*"
-LEASE = LEASES / "lease3b"
+LEASE = LEASES / "lease3b_attempt002"                       # ``lease3b`` is the first try: it failed before it touched the GPU and is kept
 PRIVATE, PRIVATE_CACHE = STUDY / "private", STUDY / "private_cache"
 PROTOCOL = STUDY / "protocol/lease3b_protocol.json"
 RECEIPTS = STUDY / "receipts"
 BASELINE, TRIPWIRES = RECEIPTS / "read_only_baseline.json", RECEIPTS / "tripwire"
 PARITY = RECEIPTS / "lease3b_cross_host_parity.json"
 FINAL = STAGE2 / "final_report/lease3b_attempt001"
-WRITABLE = (STUDY, LEASE, FINAL)
+WRITABLE = (STUDY, LEASES / "lease3b", LEASE, FINAL)
 
 # Lease 3, only read
 LEASE3 = STAGE2 / "lease3_dg_lcb_ruler_timing"
@@ -124,6 +124,11 @@ def bind():
     s2.host_identity = host_identity
     use_local_gpu()
     c3.bind_study()
+
+
+def reservations():
+    """Folders of all reservation attempts of this lease; the clock counts every one of them."""
+    return sorted(LEASES.glob(LEASE_GLOB))
 
 
 def lease_hours():

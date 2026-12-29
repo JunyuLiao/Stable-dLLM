@@ -1,6 +1,6 @@
 """Gate 5 Stage 2, Lease 3B (D-120): take the H100 of ``mpk`` when it is free, and give it back with proof. CPU only.
 
-    acquire   needs three checks in a row without a compute process, memory in use or a foreign MPS daemon, then starts the reservation holder in ``reservation/lease3b/``.
+    acquire   needs three checks in a row without a compute process, memory in use or a foreign MPS daemon, then starts the reservation holder in ``c.LEASE``.
               It never stops anybody's process. The holder is told this host's GPU explicitly, because its default is the GPU of host 126.
     release   refuses while a worker of this lease uses the GPU; resets the clocks, releases, checks the device, deletes ``private_cache/``
     state     one look at the device
@@ -12,6 +12,7 @@ os.environ["CUDA_VISIBLE_DEVICES"] = ""
 import argparse  # noqa: E402
 import json  # noqa: E402
 from pathlib import Path  # noqa: E402
+import shutil  # noqa: E402
 import subprocess  # noqa: E402
 import sys  # noqa: E402
 import time  # noqa: E402
@@ -27,7 +28,20 @@ c.bind()
 
 
 def hold_command():
-    return [c.PIN_PYTHON, str(REPO / "scripts/gpu_reservation.py"), "hold", str(c.LEASE), "--gpu", c.GPU_UUID]
+    """``--gpu`` must stand before the folder: the script takes everything after the folder as a command to run and would silently use host 126's GPU."""
+    return [c.PIN_PYTHON, str(REPO / "scripts/gpu_reservation.py"), "--gpu", c.GPU_UUID, "hold", str(c.LEASE)]
+
+
+def without_host_paths():
+    """Public copies of the reservation records without host paths; the originals go to ``private/`` of each folder."""
+    from experiments.gate2m_common import HOST_PATH_RE
+    for d in c.reservations():
+        for f in sorted(d.glob("*.json")):
+            text = f.read_text()
+            if HOST_PATH_RE.search(text):
+                shutil.copy2(f, c.private_dir(d / "private") / f.name)
+                c.write_public(f, c.scrub_paths(json.loads(text)), exist_ok=True)
+            f.chmod(0o644)
 
 
 def acquire(checks=3, pause=10):
@@ -62,8 +76,7 @@ def release():
         rec = dict(c.read(path), hostname=c.host_identity()["hostname"], gpu_uuid=c.GPU_UUID, decision=c.DECISION, runtime_mode=c.host_identity()["runtime_mode"], lease3b_gpu_hours=round(c.lease_hours(), 4),
                    lease3_plus_3b_gpu_hours=round(c.LEASE3_GPU_HOURS + c.lease_hours(), 4))
         c.write_public(path, rec, exist_ok=True)
-        for f in c.LEASE.glob("*.json"):
-            f.chmod(0o644)
+        without_host_paths()
         raise
 
 

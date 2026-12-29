@@ -152,6 +152,7 @@ NOTES = (
     "Stage 2 has 148 accuracy cells, not 155. The planning documents quote 151 of 155, but their own numbers per lease add up to 144 of 148, and the headline tables confirm that. No cell is missing.",
     "The official LiveCodeBench grader was not on this host. It was cloned from the public repository at the commit that host 126 used (28fef95e) and passed the same 9 known cases before the run.",
     "The longest of the ten dense answers in the check between the hosts has 14,741 tokens (the work order says 9,994, which is another of the ten).",
+    "The first reservation (`reservation/lease3b`) failed within a second, before it touched the GPU: the script read `--gpu` after the folder name as something else and asked for host 126's GPU, which does not exist here. The option now stands first; the second reservation is `reservation/lease3b_attempt002`, and the clock counts both.",
     "vLLM planned with 88% of the GPU memory instead of Lease 3's 90%. The cache has 6 GiB in both, and the check between the hosts ran with this setting.",
 )
 
@@ -200,7 +201,7 @@ def summary(sums, ci, full, difficulty, flagged, parity, index, audits, old, tak
 def finish():
     FIN = c.FINAL
     c.write_public(FIN / "sealed_reserve_audit.json", c.scrub_paths(c.sealed_audit()), exist_ok=True)      # once more, with the records of the release and the report
-    scan = {p.name: c.c3.scan_tree(p) for p in (c.STUDY, FIN, c.LEASE)}
+    scan = {p.name: c.c3.scan_tree(p) for p in (c.STUDY, FIN, *c.reservations())}
     found = [f for s in scan.values() for f in s["findings"]]
     c.write_public(FIN / "privacy_scan.json", dict(gate=c.GATE, utc=c.utc(), passed=not found and all(s["passed"] for s in scan.values()), files_scanned=sum(s["files_scanned"] for s in scan.values()), findings=found, findings_count=len(found)), exist_ok=True)
     assert not found, found[:5]
