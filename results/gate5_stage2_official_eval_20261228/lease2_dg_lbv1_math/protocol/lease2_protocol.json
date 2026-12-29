@@ -1,0 +1,398 @@
+{
+ "arm_specs": {
+  "dg_longbench_v1": {
+   "a2:carry:r4@85": {
+    "arm": "a2:carry:r4@85",
+    "bos_mode": "on",
+    "effkv_class": "geo",
+    "k_min": 1536,
+    "kind": "stable_dllm",
+    "layers": "vllm",
+    "mode": "FULL",
+    "panel": "dg_longbench_v1",
+    "refresh": "independent_r4",
+    "schedule": "a2:carry:r4",
+    "skip": 0.85
+   },
+   "a2:carry:r4@90": {
+    "arm": "a2:carry:r4@90",
+    "bos_mode": "on",
+    "effkv_class": "geo",
+    "k_min": 1536,
+    "kind": "stable_dllm",
+    "layers": "vllm",
+    "mode": "FULL",
+    "panel": "dg_longbench_v1",
+    "refresh": "independent_r4",
+    "schedule": "a2:carry:r4",
+    "skip": 0.9
+   },
+   "a2:carry:r4@95": {
+    "arm": "a2:carry:r4@95",
+    "bos_mode": "on",
+    "effkv_class": "geo",
+    "k_min": 1536,
+    "kind": "stable_dllm",
+    "layers": "vllm",
+    "mode": "FULL",
+    "panel": "dg_longbench_v1",
+    "refresh": "independent_r4",
+    "schedule": "a2:carry:r4",
+    "skip": 0.95
+   },
+   "allkept_fa4": {
+    "arm": "allkept_fa4",
+    "bos_mode": "on",
+    "effkv_class": "control",
+    "k_min": 0,
+    "kind": "allkept",
+    "layers": "vllm",
+    "mode": "FULL",
+    "panel": "dg_longbench_v1",
+    "skip": 0.0
+   },
+   "native_dense": {
+    "arm": "native_dense",
+    "bos_mode": "na",
+    "effkv_class": "control",
+    "k_min": 0,
+    "kind": "dense",
+    "layers": "vllm",
+    "mode": "FULL",
+    "panel": "dg_longbench_v1",
+    "skip": 0.0
+   },
+   "sota:blasst@paper_cal70": {
+    "arm": "sota:blasst@paper_cal70",
+    "blasst_c": 48147.54583904056,
+    "dense_layers": [],
+    "effkv_class": "sota",
+    "kind": "sota",
+    "knob": 0.7,
+    "layers": "vllm",
+    "method": "blasst",
+    "mode": "PIECEWISE",
+    "panel": "dg_longbench_v1",
+    "tag": "paper_cal70"
+   },
+   "sota:flashblock@tau2": {
+    "arm": "sota:flashblock@tau2",
+    "dense_layers": [],
+    "effkv_class": "sota",
+    "kind": "sota",
+    "layers": "vllm",
+    "method": "flashblock",
+    "mode": "PIECEWISE",
+    "panel": "dg_longbench_v1",
+    "tag": "tau2",
+    "tau": 2
+   },
+   "sota:mage@paper_k1024_d5": {
+    "arm": "sota:mage@paper_k1024_d5",
+    "dense_layers": [
+     5
+    ],
+    "effkv_class": "sota",
+    "k_tokens": 1024,
+    "kind": "sota",
+    "layers": "vllm",
+    "method": "mage",
+    "mode": "PIECEWISE",
+    "panel": "dg_longbench_v1",
+    "tag": "paper_k1024_d5"
+   },
+   "sota:risa@paper_def": {
+    "arm": "sota:risa@paper_def",
+    "block": 256,
+    "cap_pages": 512,
+    "cold_pages": 128,
+    "dense_layers": [],
+    "effkv_class": "sota",
+    "kind": "sota",
+    "layers": "vllm",
+    "method": "risa",
+    "mode": "PIECEWISE",
+    "panel": "dg_longbench_v1",
+    "rho": 0.5,
+    "tag": "paper_def"
+   },
+   "sota:sparse_d@paper_r30": {
+    "arm": "sota:sparse_d@paper_r30",
+    "block": 128,
+    "dense_layers": [],
+    "effkv_class": "sota",
+    "kind": "sota",
+    "layers": "vllm",
+    "method": "sparse_d",
+    "mode": "PIECEWISE",
+    "panel": "dg_longbench_v1",
+    "rho": 0.3,
+    "tag": "paper_r30"
+   },
+   "sota:step_dllm@paper_d4": {
+    "arm": "sota:step_dllm@paper_d4",
+    "block": 16,
+    "delta": 4,
+    "dense_layers": [],
+    "effkv_class": "sota",
+    "k_min_blocks": 1,
+    "kind": "sota",
+    "layers": "vllm",
+    "method": "step_dllm",
+    "mode": "PIECEWISE",
+    "panel": "dg_longbench_v1",
+    "rho": 0.9,
+    "tag": "paper_d4"
+   }
+  },
+  "dg_math500": {
+   "a2:carry:r4@50": {
+    "arm": "a2:carry:r4@50",
+    "bos_mode": "on",
+    "effkv_class": "geo",
+    "k_min": 0,
+    "kind": "stable_dllm",
+    "layers": "vllm",
+    "mode": "FULL",
+    "panel": "dg_math500",
+    "refresh": "independent_r4",
+    "schedule": "a2:carry:r4",
+    "skip": 0.5
+   },
+   "native_dense": {
+    "arm": "native_dense",
+    "bos_mode": "na",
+    "effkv_class": "control",
+    "k_min": 0,
+    "kind": "dense",
+    "layers": "vllm",
+    "mode": "FULL",
+    "panel": "dg_math500",
+    "skip": 0.0
+   },
+   "sota:blasst@paper_cal50": {
+    "arm": "sota:blasst@paper_cal50",
+    "blasst_c": 9042.070676441925,
+    "dense_layers": [],
+    "effkv_class": "sota",
+    "kind": "sota",
+    "knob": 0.5,
+    "layers": "vllm",
+    "method": "blasst",
+    "mode": "PIECEWISE",
+    "panel": "dg_math500",
+    "tag": "paper_cal50"
+   },
+   "sota:flashblock@tau2": {
+    "arm": "sota:flashblock@tau2",
+    "dense_layers": [],
+    "effkv_class": "sota",
+    "kind": "sota",
+    "layers": "vllm",
+    "method": "flashblock",
+    "mode": "PIECEWISE",
+    "panel": "dg_math500",
+    "tag": "tau2",
+    "tau": 2
+   },
+   "sota:mage@paper_k512_d5": {
+    "arm": "sota:mage@paper_k512_d5",
+    "dense_layers": [
+     5
+    ],
+    "effkv_class": "sota",
+    "k_tokens": 512,
+    "kind": "sota",
+    "layers": "vllm",
+    "method": "mage",
+    "mode": "PIECEWISE",
+    "panel": "dg_math500",
+    "tag": "paper_k512_d5"
+   },
+   "sota:risa@paper_def": {
+    "arm": "sota:risa@paper_def",
+    "block": 256,
+    "cap_pages": 512,
+    "cold_pages": 128,
+    "dense_layers": [],
+    "effkv_class": "sota",
+    "kind": "sota",
+    "layers": "vllm",
+    "method": "risa",
+    "mode": "PIECEWISE",
+    "panel": "dg_math500",
+    "rho": 0.5,
+    "tag": "paper_def"
+   },
+   "sota:sparse_d@paper_short": {
+    "arm": "sota:sparse_d@paper_short",
+    "block": 32,
+    "dense_layers": [],
+    "effkv_class": "sota",
+    "kind": "sota",
+    "layers": "vllm",
+    "method": "sparse_d",
+    "mode": "PIECEWISE",
+    "panel": "dg_math500",
+    "rho": 0.5,
+    "tag": "paper_short"
+   },
+   "sota:step_dllm@paper_short": {
+    "arm": "sota:step_dllm@paper_short",
+    "block": 16,
+    "delta": 4,
+    "dense_layers": [],
+    "effkv_class": "sota",
+    "k_min_blocks": 1,
+    "kind": "sota",
+    "layers": "vllm",
+    "method": "step_dllm",
+    "mode": "PIECEWISE",
+    "panel": "dg_math500",
+    "rho": 0.5,
+    "tag": "paper_short"
+   }
+  }
+ },
+ "backbone_parity_rule": {
+  "FA4_LOCAL_FIX": 1,
+  "FIX_51994": 1,
+  "fix_softmax_blocks": true,
+  "gpu_memory_utilization": 0.88,
+  "native_layers_forbidden": true,
+  "parity_gate": "10-item bit-exact SHA-256 hash parity on dg_math500 and dg_longbench_v1 (PIECEWISE dense == FULL dense)",
+  "process1_layers": "vllm",
+  "process1_mode": "FULL",
+  "process2_layers": "vllm",
+  "process2_mode": "PIECEWISE",
+  "ranks": 768,
+  "router_tie_break": "lower_expert_index (e41850ccf)",
+  "rule": "100% bit-exact matched vLLM layers across Process 1 (FULL vllm) and Process 2 (PIECEWISE vllm)"
+ },
+ "blasst_frozen_fit": {
+  "alpha": 138.1981573272403,
+  "beta": 8.361909812835835,
+  "c50": 9042.070676441925,
+  "c70": 48147.54583904056,
+  "rule": "c_s = alpha * exp(beta * s); effective lambda = min(1, c / L)",
+  "source": "results/gate2s3_humaneval164_20261216/protocol/gate2s3_protocol.json"
+ },
+ "branch": "mpk/gate5-stage2-lease2",
+ "budget_hours": {
+  "hard_cap": 13.5,
+  "hard_safety": 13.3,
+  "soft_cutoff": 12.5,
+  "target": [
+   10.5,
+   12.0
+  ]
+ },
+ "cohorts": {
+  "dg_longbench_v1": {
+   "arms_process1": [
+    "native_dense",
+    "allkept_fa4",
+    "a2:carry:r4@95",
+    "a2:carry:r4@90",
+    "a2:carry:r4@85"
+   ],
+   "arms_process2": [
+    "sota:mage@paper_k1024_d5",
+    "sota:sparse_d@paper_r30",
+    "sota:step_dllm@paper_d4",
+    "sota:flashblock@tau2",
+    "sota:risa@paper_def",
+    "sota:blasst@paper_cal70"
+   ],
+   "enable_thinking": false,
+   "guardrail": "native_dense empty_rate < 5% (first 100 & overall); allkept_fa4 within +-1.0 pp of native_dense and empty_rate < 5%",
+   "middle_truncation": "131072 - max_gen",
+   "n": 3750,
+   "output_caps": "official reference/LongBench/LongBench/config/dataset2maxlen.json",
+   "prompt_format": "chat_no_prefill (DO NOT append <|channel>thought\\n<channel|>)",
+   "scorer": "official reference/LongBench/LongBench/metrics.py (first-line rule for trec/triviaqa/samsum)",
+   "seed": 42,
+   "source": "THUDM/LongBench data.zip (16 official English+Code tasks)",
+   "tasks": 16,
+   "unfiltered": true
+  },
+  "dg_math500": {
+   "arms_process1": [
+    "native_dense",
+    "a2:carry:r4@50"
+   ],
+   "arms_process2": [
+    "sota:mage@paper_k512_d5",
+    "sota:sparse_d@paper_short",
+    "sota:step_dllm@paper_short",
+    "sota:flashblock@tau2",
+    "sota:risa@paper_def",
+    "sota:blasst@paper_cal50"
+   ],
+   "enable_thinking": true,
+   "guardrail": "native_dense empty_rate < 5% and accuracy in ~85-95% ballpark",
+   "max_new_tokens": 16384,
+   "n": 500,
+   "scorer": "official math_verify (gate5_stage0_score.py logic)",
+   "seed": 42,
+   "source": "HuggingFaceH4/MATH-500 (results/gate5_stage0_feasibility_20261224/private/data/math500.jsonl)",
+   "unfiltered": true
+  }
+ },
+ "decisions": [
+  "D-106",
+  "D-109",
+  "D-111",
+  "D-112",
+  "D-114"
+ ],
+ "frozen_stage1b_spec": {
+  "bos_rule": "unconditional_zero_copy_bos0_folding",
+  "dg_longbench_v1_format": "chat_no_prefill",
+  "refresh_sync_rule": "independent_per_request_r4",
+  "sha256": "45979e876fe4db5a5fb44d4bc0867833481d43853b9c5f026def2bb98fa238d8",
+  "source": "results/gate5_stage1b_dev_freeze_20261227/final_report/attempt001/stage2_frozen_spec.json",
+  "track1_k_min_tokens": 1536,
+  "track2_k_min_tokens": 0
+ },
+ "gate": "5-stage2-lease2",
+ "git_commit": "bbee47571",
+ "git_commit_full": "bbee47571ae03e18b42e78eb98f80e902945bb01",
+ "gpu_uuid": "GPU-c7326dfa-a04b-3ff0-9345-8442439e70ba",
+ "hostname": "mpk",
+ "model": {
+  "canvas_length": 256,
+  "global_layers": [
+   5,
+   11,
+   17,
+   23,
+   29
+  ],
+  "max_denoising_steps": 48,
+  "max_model_len": 131072,
+  "name": "DiffusionGemma-26B-A4B-it",
+  "total_layers": 30
+ },
+ "pushed": false,
+ "read_only": {
+  "new_changes": [],
+  "paths_checked": 427,
+  "pending_before_this_gate": [],
+  "unchanged": true
+ },
+ "scope_exclusions": [
+  "LiveCodeBench",
+  "RULER-32K",
+  "RULER-128K",
+  "GraphWalks",
+  "AIME24/25/26",
+  "LongBench-v2",
+  "HumanEval",
+  "SDAR",
+  "LLaDA",
+  "SEALED: AIME26, RULER-4K seed 20261215, GW-45K parents"
+ ],
+ "status": "frozen",
+ "utc": "2026-12-28T09:36:54.268893+00:00"
+}

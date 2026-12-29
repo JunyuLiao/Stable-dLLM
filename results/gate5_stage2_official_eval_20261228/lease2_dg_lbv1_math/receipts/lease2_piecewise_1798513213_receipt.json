@@ -1,0 +1,199 @@
+{
+ "binding": {
+  "FA4_LOCAL_FIX": "1",
+  "FIX_51994": "1",
+  "flash_fwd_sm90_inside_local_fix": true,
+  "gpu_memory_utilization": 0.88,
+  "layers": "vllm",
+  "mode": "PIECEWISE"
+ },
+ "branch": "mpk/gate5-stage2-lease2",
+ "captures_after_warmup": 31,
+ "cohort_manifest_sha256": "804a612c2c7b57445e0caeebbe86404640575f8140ebbffd5523baa950183513",
+ "completed_arms": 12,
+ "decisions": [
+  "D-106",
+  "D-109",
+  "D-111",
+  "D-112",
+  "D-114"
+ ],
+ "dirty_tracked": false,
+ "dirty_tracked_files": [],
+ "elapsed_seconds": 33389.6,
+ "finished_utc": "2026-12-29T12:16:47.333374+00:00",
+ "gate": "5-stage2-lease2",
+ "gate_final": {
+  "capture": 31,
+  "cute": 13,
+  "triton": 28
+ },
+ "git_commit": "bbee47571ae03e18b42e78eb98f80e902945bb01",
+ "gpu_uuid": "GPU-c7326dfa-a04b-3ff0-9345-8442439e70ba",
+ "hostname": "mpk",
+ "layers": "vllm",
+ "lease_hours_end": 13.261,
+ "lease_hours_start": 3.9861,
+ "mode": "PIECEWISE",
+ "parity_passed": true,
+ "plan": [
+  {
+   "arm": "sota:mage@paper_k512_d5",
+   "panel": "dg_math500"
+  },
+  {
+   "arm": "sota:sparse_d@paper_short",
+   "panel": "dg_math500"
+  },
+  {
+   "arm": "sota:step_dllm@paper_short",
+   "panel": "dg_math500"
+  },
+  {
+   "arm": "sota:flashblock@tau2",
+   "panel": "dg_math500"
+  },
+  {
+   "arm": "sota:risa@paper_def",
+   "panel": "dg_math500"
+  },
+  {
+   "arm": "sota:blasst@paper_cal50",
+   "panel": "dg_math500"
+  },
+  {
+   "arm": "sota:mage@paper_k1024_d5",
+   "panel": "dg_longbench_v1"
+  },
+  {
+   "arm": "sota:sparse_d@paper_r30",
+   "panel": "dg_longbench_v1"
+  },
+  {
+   "arm": "sota:step_dllm@paper_d4",
+   "panel": "dg_longbench_v1"
+  },
+  {
+   "arm": "sota:flashblock@tau2",
+   "panel": "dg_longbench_v1"
+  },
+  {
+   "arm": "sota:risa@paper_def",
+   "panel": "dg_longbench_v1"
+  },
+  {
+   "arm": "sota:blasst@paper_cal70",
+   "panel": "dg_longbench_v1"
+  }
+ ],
+ "planned_arms": 12,
+ "protocol_sha256": "bb69deb40e235e5a20697d6089a1ccfd0646c84d019e49e935303bcbdd900db3",
+ "runtime_mode": "exclusive_mps",
+ "softmax_pinned": [
+  "triton_per_fused__log_softmax",
+  "triton_per_fused__log_softmax_exp_mul_neg_sum",
+  "triton_red_fused__log_softmax",
+  "triton_red_fused__log_softmax_exp_mul_sum"
+ ],
+ "started_utc": "2026-12-29T03:00:17.763737+00:00",
+ "status": "complete",
+ "summaries": {
+  "dg_longbench_v1::sota:blasst@paper_cal70": {
+   "eff_kv_per_call": 0.59187,
+   "empty_rate": 0.0,
+   "headline_score": 48.3542,
+   "realized_skip": 0.0,
+   "score_item_mean": 48.5097,
+   "wall_s_total": 3234.79
+  },
+  "dg_longbench_v1::sota:flashblock@tau2": {
+   "eff_kv_per_call": 1.0,
+   "empty_rate": 0.0,
+   "headline_score": 47.7457,
+   "realized_skip": 0.0,
+   "score_item_mean": 47.0128,
+   "wall_s_total": 3751.96
+  },
+  "dg_longbench_v1::sota:mage@paper_k1024_d5": {
+   "eff_kv_per_call": 0.42791,
+   "empty_rate": 0.0,
+   "headline_score": 47.7552,
+   "realized_skip": 0.10197,
+   "score_item_mean": 47.0954,
+   "wall_s_total": 3387.02
+  },
+  "dg_longbench_v1::sota:risa@paper_def": {
+   "eff_kv_per_call": 0.57641,
+   "empty_rate": 0.0,
+   "headline_score": 47.8384,
+   "realized_skip": 0.14458,
+   "score_item_mean": 47.2656,
+   "wall_s_total": 3198.98
+  },
+  "dg_longbench_v1::sota:sparse_d@paper_r30": {
+   "eff_kv_per_call": 0.43851,
+   "empty_rate": 0.0,
+   "headline_score": 47.7042,
+   "realized_skip": 0.55937,
+   "score_item_mean": 47.1221,
+   "wall_s_total": 3446.91
+  },
+  "dg_longbench_v1::sota:step_dllm@paper_d4": {
+   "eff_kv_per_call": 0.53208,
+   "empty_rate": 0.0,
+   "headline_score": 47.5066,
+   "realized_skip": 0.31986,
+   "score_item_mean": 46.8441,
+   "wall_s_total": 3896.59
+  },
+  "dg_math500::sota:blasst@paper_cal50": {
+   "eff_kv_per_call": 0.69844,
+   "empty_rate": 0.008,
+   "headline_score": 95.6,
+   "realized_skip": 0.0,
+   "score_item_mean": 95.6,
+   "wall_s_total": 1704.9
+  },
+  "dg_math500::sota:flashblock@tau2": {
+   "eff_kv_per_call": 1.0,
+   "empty_rate": 0.006,
+   "headline_score": 95.8,
+   "realized_skip": 0.0,
+   "score_item_mean": 95.8,
+   "wall_s_total": 1821.18
+  },
+  "dg_math500::sota:mage@paper_k512_d5": {
+   "eff_kv_per_call": 0.38933,
+   "empty_rate": 0.012,
+   "headline_score": 94.6,
+   "realized_skip": 0.12354,
+   "score_item_mean": 94.6,
+   "wall_s_total": 1775.45
+  },
+  "dg_math500::sota:risa@paper_def": {
+   "eff_kv_per_call": 0.75883,
+   "empty_rate": 0.002,
+   "headline_score": 94.2,
+   "realized_skip": 0.04438,
+   "score_item_mean": 94.2,
+   "wall_s_total": 1556.85
+  },
+  "dg_math500::sota:sparse_d@paper_short": {
+   "eff_kv_per_call": 0.71059,
+   "empty_rate": 0.002,
+   "headline_score": 95.8,
+   "realized_skip": 0.15327,
+   "score_item_mean": 95.8,
+   "wall_s_total": 1614.3
+  },
+  "dg_math500::sota:step_dllm@paper_short": {
+   "eff_kv_per_call": 0.79079,
+   "empty_rate": 0.014,
+   "headline_score": 95.6,
+   "realized_skip": 0.09122,
+   "score_item_mean": 95.6,
+   "wall_s_total": 2278.22
+  }
+ },
+ "tag": "lease2_piecewise_1798513213"
+}
