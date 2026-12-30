@@ -1,3 +1,28 @@
+## 2026-12-30 — Gate 5 Stage 2, Lease 3B (D-120): LiveCodeBench has all nine DiffusionGemma arms, and Stage 2 is complete
+
+Commit on `mpk/gate5-stage2-lease3b`, local and not pushed: the commit that adds this entry. It starts from `a3db3660a`; the runs used `d72227efb`.
+
+Run facts:
+- Host `mpk`, **3.63 GPU-h** (15.00 h with Lease 3; soft limit 5.0, hard limit 6.0). Release verified, privacy scan 0 findings, frozen files unchanged, sealed reserves not opened (derived from the records of all 71 processes of both leases). No subsampling, no timing.
+- **Both hosts give the same answers:** before the first arm, `mpk` repeated 10 dense and 2 SparseD requests of host 126, and all 12 matched exactly.
+
+Conclusion:
+- **LiveCodeBench v6 (175) does not separate the methods.** None of the 14 comparisons is resolved. RISA and BLASST solve 65.71%, FlashBlock 64.57%, dense and our 50% arm 63.43%, SparseD and Step-dLLM 62.86%, our 75% arm 62.29%, MAGE 59.43%.
+- **No accuracy lead for Stable-dLLM here, but fewer reads.** Reads per canvas in dense steps: 4.80 (our 75% arm, the least of all nine) and 8.19 (50%), RISA 9.04, dense 14.79.
+- **Rounding alone moves this panel.** FlashBlock never reused a result, so it computes dense attention with other rounding, and still changes the outcome of 24 of 175 problems.
+- **Stage 2 has 148 of 148 accuracy cells and all timing cells.** The planning documents say 155, but their own numbers per lease (92, 19, 37) add up to 148.
+
+Done: `results/gate5_stage2_official_eval_20261228/final_report/lease3b_attempt001/` (`summary.md`, tables, audits, `stage2_master_index.json`, which lists every Stage 2 report folder and the 1755 MHz timing files).
+
+Running: nothing. GPU released.
+
+Next (for the PI):
+1. Merge this branch, and correct 155 to 148 in the planning documents.
+2. Start Gate 4C from `stage2_master_index.json`.
+3. In the paper, show reads next to accuracy for LiveCodeBench, and say that RISA and BLASST score higher and that no difference is resolved.
+
+---
+
 ## 2026-12-29 — Gate 5 Stage 2, Lease 3 (D-117): DiffusionGemma's RULER panels and the timing suite are complete; four published LiveCodeBench arms are missing
 
 Commit on `multi-models`, local and not pushed: the commit that adds this entry. It starts from `4235a31f7`.
@@ -20,6 +45,23 @@ Next (for the PI):
 1. Decide whether to run Step-dLLM, FlashBlock, RISA and BLASST on DiffusionGemma LiveCodeBench: about 0.8 to 1.0 GPU-h each, going by SparseD and MAGE. `resume_state.json` in the study folder lists them; finished arms are skipped.
 2. Decide what to do below 16K: a dense fallback for short prompts would avoid the 3% to 4% loss at 8K.
 3. Use this lease's live numbers wherever the paper still has Gate 2J or 2K live numbers.
+
+---
+
+## 2026-12-29 — Gate 5 Stage 2, Lease 2 complete (D-114, accepted in D-118): DiffusionGemma on MATH-500 and LongBench-v1
+
+Commit `7b9997df6` on `mpk/gate5-stage2-lease2`, merged into `multi-models` as `a3db3660a`. This entry was added with Lease 3B, because the merge came after the last ledger update.
+
+Run facts:
+- Host `mpk`, **13.27 GPU-h**. 19 arms, 45,250 scored answers, no subsampling. Release verified, privacy scan 0 findings. No timing was measured.
+
+Conclusion:
+- **LongBench-v1 (3,750 items, 16 tasks):** the 95%, 90% and 85% arms score 48.43, 48.53 and 48.52, dense 47.78. All three differences to dense are resolved (+0.66 to +0.75 pp).
+- **The gain comes from the two code tasks**, where our arms start less often with a chat preamble that the metric scores 0 (repobench-p: 21.6% to 23.4% zero scores, dense 35.2%). On the other 14 tasks the 95% arm equals dense (48.24 against 48.27). It is no evidence of better coding.
+- **Against the published arms:** 15 of 18 comparisons are resolved for Stable-dLLM, none against it. The three open ones are all against BLASST (48.35), which reads 2.1 to 2.5 times as much per canvas.
+- **MATH-500 (500):** dense 95.20, our 50% arm 95.00; nothing is resolved. SparseD and FlashBlock score 95.80, and MAGE (94.60) reads less per canvas (4.34 against 5.71).
+
+Done: `results/gate5_stage2_official_eval_20261228/final_report/lease2_attempt001/`.
 
 ---
 

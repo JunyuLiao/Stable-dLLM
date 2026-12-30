@@ -1,5 +1,5 @@
-> **Current State Pointer (2026-12-29):** this file is ordered oldest first, so the latest verified entries are at the **bottom**.
-> The newest entry is "Gate 5 Stage 2, Lease 3 (D-117)". For the current state and next steps, read the top of [`HANDOFF.md`](../HANDOFF.md).
+> **Current State Pointer (2026-12-30):** this file is ordered oldest first, so the latest verified entries are at the **bottom**.
+> The newest entry is "Gate 5 Stage 2, Lease 3B (D-120)". For the current state and next steps, read the top of [`HANDOFF.md`](../HANDOFF.md).
 
 # Results ledger (verified results only)
 
@@ -4260,6 +4260,20 @@ Host 126, 7.68 GPU-h, commit `4235a31f7`, one seed, no subsampling. No timing.
 
 [Summary](../results/gate5_stage2_official_eval_20261228/final_report/lease1_attempt001/summary.md) · [Receipt](../results/gate5_stage2_official_eval_20261228/final_report/lease1_attempt001/receipt.json)
 
+## Gate 5 Stage 2, Lease 2: DiffusionGemma, MATH-500 and LongBench-v1 (D-114, accepted in D-118) — 2026-12-29
+
+Host `mpk`, 13.27 GPU-h, commit `7b9997df6` (merged in `a3db3660a`), one seed, no subsampling. No timing. Published arms are re-implementations on one common engine.
+
+| Panel (items) | dense | Stable-dLLM | best published |
+|---|---:|---:|---:|
+| LongBench-v1 (3,750) | 47.78 | 48.43 (95%), 48.53 (90%), 48.52 (85%) | 48.35 (BLASST) |
+| MATH-500 (500) | 95.20 | 95.00 (50%) | 95.80 (SparseD, FlashBlock) |
+
+- LongBench-v1 is the mean over 16 tasks. Reads per canvas in dense steps: 1.24, 1.30 and 1.47 for ours, 5.47 for dense, 3.12 for BLASST, 2.51 for MAGE, the most economical published arm.
+- The gain over dense on LongBench-v1 comes from the two code tasks (fewer chat preambles); on the other 14 tasks the 95% arm and dense are level.
+
+[Summary](../results/gate5_stage2_official_eval_20261228/final_report/lease2_attempt001/summary.md) · [Receipt](../results/gate5_stage2_official_eval_20261228/final_report/lease2_attempt001/receipt.json)
+
 ## Gate 5 Stage 2, Lease 3: DiffusionGemma, official panels, and live times at 1755 MHz (D-117) — 2026-12-29
 
 Host 126, 11.37 GPU-h, one seed, no subsampling. Published arms are re-implementations on one common engine.
@@ -4281,3 +4295,24 @@ Live speedup of the 95% arm over dense decoding for the same steps:
 - LiveCodeBench is incomplete: Step-dLLM, FlashBlock, RISA and BLASST were not run.
 
 [Summary](../results/gate5_stage2_official_eval_20261228/final_report/lease3_attempt001/summary.md) · [Receipt](../results/gate5_stage2_official_eval_20261228/final_report/lease3_attempt001/receipt.json)
+
+## Gate 5 Stage 2, Lease 3B: DiffusionGemma, LiveCodeBench v6, all nine arms (D-120) — 2026-12-30
+
+175 problems, one seed, no subsampling. Five arms from Lease 3 (host 126), four from this lease (host `mpk`, 3.63 GPU-h, code `d72227efb`); 12 of 12 requests repeated on both hosts are identical. This completes the panel that Lease 3 left open. No timing. Published arms are re-implementations on one common engine.
+
+| Arm | solved % | vs dense (pp), 95% interval | reads per canvas (dense steps) | host |
+|---|---:|---:|---:|---|
+| dense | 63.43 | | 14.79 | 126 |
+| Stable-dLLM 50% | 63.43 | +0.00 [-5.71, +5.71] | 8.19 | 126 |
+| Stable-dLLM 75% | 62.29 | -1.14 [-6.86, +4.01] | 4.80 | 126 |
+| MAGE | 59.43 | -4.00 [-10.86, +2.86] | 5.92 | 126 |
+| SparseD | 62.86 | -0.57 [-5.71, +4.57] | 9.71 | 126 |
+| Step-dLLM | 62.86 | -0.57 [-6.86, +5.71] | 12.93 | mpk |
+| FlashBlock | 64.57 | +1.14 [-4.00, +6.86] | 14.73 | mpk |
+| RISA | 65.71 | +2.29 [-3.43, +8.00] | 9.04 | mpk |
+| BLASST | 65.71 | +2.29 [-3.43, +8.00] | 10.15 | mpk |
+
+- None of the 14 comparisons of a Stable-dLLM arm with dense or a published arm is resolved (Holm).
+- Stage 2 is complete: 148 accuracy cells (92 + 19 + 33 + 4) and all timing cells. The [index](../results/gate5_stage2_official_eval_20261228/final_report/lease3b_attempt001/stage2_master_index.json) lists every report folder.
+
+[Summary](../results/gate5_stage2_official_eval_20261228/final_report/lease3b_attempt001/summary.md) · [Receipt](../results/gate5_stage2_official_eval_20261228/final_report/lease3b_attempt001/receipt.json)

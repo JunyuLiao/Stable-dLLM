@@ -1,0 +1,127 @@
+{
+ "arms_run_here": [
+  "sota:step_dllm@paper_short",
+  "sota:flashblock@tau2",
+  "sota:risa@paper_def",
+  "sota:blasst@paper_cal50"
+ ],
+ "base_commit": "a3db3660a",
+ "branch": "mpk/gate5-stage2-lease3b",
+ "captures_inside": 0,
+ "clock_resets": {
+  "final_rgc_returncode": 0,
+  "locked_by_this_lease": false
+ },
+ "cross_host_parity": {
+  "dense_identical": 10,
+  "dense_items": 10,
+  "passed": true,
+  "sparse_identical": 2,
+  "sparse_items": 2
+ },
+ "decision": "D-120",
+ "dirty_tracked": false,
+ "dirty_tracked_files": [],
+ "gate": "5-stage2-lease3b",
+ "git_branch": "mpk/gate5-stage2-lease3b",
+ "git_commit": "ea180293e723454d2d6dca04b4716c1c52573f41",
+ "gpu_hours": 3.6302,
+ "gpu_uuid": "GPU-c7326dfa-a04b-3ff0-9345-8442439e70ba",
+ "host": {
+  "gpu_uuid": "GPU-c7326dfa-a04b-3ff0-9345-8442439e70ba",
+  "hostname": "mpk",
+  "runtime_mode": "exclusive_process_private_mps"
+ },
+ "hostname": "mpk",
+ "items_run_here": 700,
+ "lease": "lease3b",
+ "lease3_plus_3b_gpu_hours": 15.0042,
+ "lease3b_gpu_hours": 3.6302,
+ "limits_hours": {
+  "hard": 6.0,
+  "soft": 5.0,
+  "target": [
+   3.0,
+   4.0
+  ]
+ },
+ "mps_binding": "NVIDIA EXCLUSIVE_PROCESS plus private persistent MPS owner",
+ "nonfinite_layer_calls": 0,
+ "notes": [
+  "Stage 2 has 148 accuracy cells, not 155. The planning documents quote 151 of 155, but their own numbers per lease add up to 144 of 148, and the headline tables confirm that. No cell is missing.",
+  "The official LiveCodeBench grader was not on this host. It was cloned from the public repository at the commit that host 126 used (28fef95e) and passed the same 9 known cases before the run.",
+  "The longest of the ten dense answers in the check between the hosts has 14,741 tokens (the work order says 9,994, which is another of the ten).",
+  "The first reservation (`reservation/lease3b`) failed within a second, before it touched the GPU: `gpu_reservation.py` ignores a `--gpu` option that stands after the folder name, so it asked for host 126's GPU, which does not exist here. The option now stands first; the second reservation is `reservation/lease3b_attempt002`, and the clock counts both.",
+  "vLLM planned with 88% of the GPU memory instead of Lease 3's 90%. The cache has 6 GiB in both, and the check between the hosts ran with this setting."
+ ],
+ "panels_complete": {
+  "dg_lcb_v6": true,
+  "dg_ruler128k": true,
+  "dg_ruler32k": true
+ },
+ "protocol_sha256": "caebe8c80acb719e6b1a00f0fc43e3811285f5ad9c6c06ef21a1f32a2afb1a6b",
+ "pushed": false,
+ "read_only_diff_count": 0,
+ "released": true,
+ "runs": [
+  {
+   "arms_complete": [
+    "sota:step_dllm@paper_short",
+    "sota:flashblock@tau2",
+    "sota:risa@paper_def",
+    "sota:blasst@paper_cal50"
+   ],
+   "branch": "mpk/gate5-stage2-lease3b",
+   "build": "PIECEWISE",
+   "decision": "D-120",
+   "dirty_tracked": false,
+   "dirty_tracked_files": [],
+   "engine": {
+    "compilation_config": {
+     "backend": "eager",
+     "cudagraph_capture_sizes": [
+      256
+     ],
+     "cudagraph_mode": "PIECEWISE",
+     "custom_ops": [
+      "all"
+     ],
+     "mode": 3
+    },
+    "enable_prefix_caching": false,
+    "gpu_memory_utilization": 0.88,
+    "kv_cache_memory_bytes": 6442450944,
+    "max_model_len": 131072,
+    "max_num_seqs": 1,
+    "seed": 42
+   },
+   "exit": 0,
+   "flags": {
+    "FA4_LOCAL_FIX": 1,
+    "FIX_51994": 1,
+    "fix_softmax_blocks": true
+   },
+   "gate": "5-stage2-lease3b",
+   "git_commit": "d72227efb18227f516de05efe84762b61f31828f",
+   "gpu_uuid": "GPU-c7326dfa-a04b-3ff0-9345-8442439e70ba",
+   "hostname": "mpk",
+   "layers": "vllm",
+   "lease_hours": 3.6238,
+   "panel": "dg_lcb_v6",
+   "process": "dg_piecewise",
+   "ranks": 640,
+   "seconds": 13041,
+   "utc": "2026-12-30T00:38:28.872586+00:00",
+   "versions": {
+    "torch": "2.13.0+cu130",
+    "torch_from_overlay": true,
+    "triton": "3.7.1",
+    "vllm": "0.30.0"
+   }
+  }
+ ],
+ "runtime_mode": "EXCLUSIVE_PROCESS + private MPS",
+ "speed_claims": "none",
+ "subsampling": "none",
+ "utc": "2026-12-30T00:41:35.419670+00:00"
+}

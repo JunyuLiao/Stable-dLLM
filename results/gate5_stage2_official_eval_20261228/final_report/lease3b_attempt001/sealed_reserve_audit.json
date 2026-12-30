@@ -1,0 +1,781 @@
+{
+ "by_lease": {
+  "lease3": {
+   "files_checked": 157939,
+   "opened": 0,
+   "passed": true,
+   "processes": 56
+  },
+  "lease3b": {
+   "files_checked": 330364,
+   "opened": 0,
+   "passed": true,
+   "processes": 15
+  }
+ },
+ "ended_early": [
+  "cohort_manifest.3711512",
+  "dg_full.3772245",
+  "dg_piecewise.3835815",
+  "report_finish.3917037",
+  "timing_live_llada.3903081",
+  "timing_live_llada.3916227",
+  "timing_live_sdar.3889130",
+  "timing_live_sdar.3894174",
+  "timing_smoke_dg.3769219",
+  "timing_smoke_live_llada.3766367",
+  "timing_smoke_live_sdar.3761240"
+ ],
+ "files_checked": 488303,
+ "gate": "5-stage2-lease3b",
+ "markers": [
+  "aime",
+  "ruler4k",
+  "ruler_4k",
+  "ruler-4k",
+  "4k_unseen",
+  "unseen_4k",
+  "45k_parents",
+  "45k/parents",
+  "45k-parents",
+  "gw45k",
+  "90k_parents",
+  "90k_bfs",
+  "parents",
+  "graphwalks",
+  "gw90k",
+  "sealed_reserve",
+  "confirmation_reserve",
+  "sdar_gt32k",
+  "lbv2",
+  "longbench_v2",
+  "longbench-v2",
+  "humaneval",
+  "lcb_test5"
+ ],
+ "method": "every GPU, scoring, protocol, reservation and report process installs an audit hook before it opens data; the hook counts a forbidden file, stores its record and stops the process",
+ "offending": [],
+ "opened": 0,
+ "passed": true,
+ "processes": 71,
+ "records": [
+  {
+   "checked": 0,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "cohort_manifest.3711512",
+   "status": "running"
+  },
+  {
+   "checked": 12,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "cohort_manifest.3711989",
+   "status": "finished"
+  },
+  {
+   "checked": 5,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "cohort_render_dg_lcb_v6.3711051",
+   "status": "finished"
+  },
+  {
+   "checked": 5,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "cohort_render_dg_lcb_v6.3711759",
+   "status": "finished"
+  },
+  {
+   "checked": 10,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "cohort_render_dg_ruler128k.3711050",
+   "status": "finished"
+  },
+  {
+   "checked": 8,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "cohort_render_dg_ruler32k.3711049",
+   "status": "finished"
+  },
+  {
+   "checked": 8,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "cohort_render_dg_ruler32k.3711758",
+   "status": "finished"
+  },
+  {
+   "checked": 6,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "cohort_render_timing.3711052",
+   "status": "finished"
+  },
+  {
+   "checked": 0,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "dg_full.3772245",
+   "status": "running"
+  },
+  {
+   "checked": 53424,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "dg_full.3778664",
+   "status": "finished"
+  },
+  {
+   "checked": 1269,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "dg_full.3814977",
+   "status": "finished"
+  },
+  {
+   "checked": 0,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "dg_piecewise.3835815",
+   "status": "running"
+  },
+  {
+   "checked": 82397,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "dg_piecewise.3923570",
+   "status": "finished"
+  },
+  {
+   "checked": 6,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "lease_acquire.3731696",
+   "status": "finished"
+  },
+  {
+   "checked": 15,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "lease_release.3941919",
+   "status": "finished"
+  },
+  {
+   "checked": 4,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "mps_check.3889103",
+   "status": "finished"
+  },
+  {
+   "checked": 3,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "protocol.3727830",
+   "status": "finished"
+  },
+  {
+   "checked": 163,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "report_build.3942021",
+   "status": "finished"
+  },
+  {
+   "checked": 167,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "report_build.3942482",
+   "status": "finished"
+  },
+  {
+   "checked": 169,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "report_build.3943350",
+   "status": "finished"
+  },
+  {
+   "checked": 232,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "report_finish.3942598",
+   "status": "finished"
+  },
+  {
+   "checked": 238,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "report_finish.3943501",
+   "status": "finished"
+  },
+  {
+   "checked": 30,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "report_resume.3941996",
+   "status": "finished"
+  },
+  {
+   "checked": 131,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "report_trial.3923935",
+   "status": "finished"
+  },
+  {
+   "checked": 3,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "runner_note.3889592",
+   "status": "finished"
+  },
+  {
+   "checked": 10,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "score_dg_lcb_v6.3817249",
+   "status": "finished"
+  },
+  {
+   "checked": 10,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "score_dg_lcb_v6.3824695",
+   "status": "finished"
+  },
+  {
+   "checked": 10,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "score_dg_lcb_v6.3832275",
+   "status": "finished"
+  },
+  {
+   "checked": 10,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "score_dg_lcb_v6.3885369",
+   "status": "finished"
+  },
+  {
+   "checked": 10,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "score_dg_lcb_v6.3925278",
+   "status": "finished"
+  },
+  {
+   "checked": 10,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "score_dg_lcb_v6.3938210",
+   "status": "finished"
+  },
+  {
+   "checked": 1,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "score_dg_lcb_v6.3942479",
+   "status": "finished"
+  },
+  {
+   "checked": 41,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "score_dg_ruler128k.3812201",
+   "status": "finished"
+  },
+  {
+   "checked": 88,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "score_dg_ruler128k.3868596",
+   "status": "finished"
+  },
+  {
+   "checked": 40,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "score_dg_ruler128k.3942453",
+   "status": "finished"
+  },
+  {
+   "checked": 43,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "score_dg_ruler32k.3790721",
+   "status": "finished"
+  },
+  {
+   "checked": 99,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "score_dg_ruler32k.3841174",
+   "status": "finished"
+  },
+  {
+   "checked": 51,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "score_dg_ruler32k.3942427",
+   "status": "finished"
+  },
+  {
+   "checked": 27,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "timing_complete_check.3923569",
+   "status": "finished"
+  },
+  {
+   "checked": 8949,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "timing_dg.3907801",
+   "status": "finished"
+  },
+  {
+   "checked": 357,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "timing_dg_attention.3915545",
+   "status": "finished"
+  },
+  {
+   "checked": 1369,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "timing_kernels_llada.3917256",
+   "status": "finished"
+  },
+  {
+   "checked": 1466,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "timing_kernels_sdar.3916236",
+   "status": "finished"
+  },
+  {
+   "checked": 0,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "timing_live_llada.3903081",
+   "status": "running"
+  },
+  {
+   "checked": 0,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "timing_live_llada.3916227",
+   "status": "running"
+  },
+  {
+   "checked": 1483,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "timing_live_llada.3918215",
+   "status": "finished"
+  },
+  {
+   "checked": 0,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "timing_live_sdar.3889130",
+   "status": "running"
+  },
+  {
+   "checked": 0,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "timing_live_sdar.3894174",
+   "status": "running"
+  },
+  {
+   "checked": 1659,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "timing_live_sdar.3897761",
+   "status": "finished"
+  },
+  {
+   "checked": 0,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "timing_smoke_dg.3769219",
+   "status": "running"
+  },
+  {
+   "checked": 2433,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "timing_smoke_dg.3775190",
+   "status": "finished"
+  },
+  {
+   "checked": 269,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "timing_smoke_dg_attention.3769403",
+   "status": "finished"
+  },
+  {
+   "checked": 787,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "timing_smoke_kernels_sdar.3770242",
+   "status": "finished"
+  },
+  {
+   "checked": 0,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "timing_smoke_live_llada.3766367",
+   "status": "running"
+  },
+  {
+   "checked": 412,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "timing_smoke_live_llada.3772554",
+   "status": "finished"
+  },
+  {
+   "checked": 0,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3",
+   "markers": [],
+   "opened": 0,
+   "process": "timing_smoke_live_sdar.3761240",
+   "status": "running"
+  },
+  {
+   "checked": 4,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3b",
+   "markers": [],
+   "opened": 0,
+   "process": "baseline.3826105",
+   "status": "finished"
+  },
+  {
+   "checked": 329743,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3b",
+   "markers": [],
+   "opened": 0,
+   "process": "dg_piecewise.3827425",
+   "status": "finished"
+  },
+  {
+   "checked": 4,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3b",
+   "markers": [],
+   "opened": 0,
+   "process": "lease_acquire.3826318",
+   "status": "finished"
+  },
+  {
+   "checked": 8,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3b",
+   "markers": [],
+   "opened": 0,
+   "process": "lease_acquire.3827239",
+   "status": "finished"
+  },
+  {
+   "checked": 36,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3b",
+   "markers": [],
+   "opened": 0,
+   "process": "lease_release.3912357",
+   "status": "finished"
+  },
+  {
+   "checked": 4,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3b",
+   "markers": [],
+   "opened": 0,
+   "process": "protocol.3826176",
+   "status": "finished"
+  },
+  {
+   "checked": 162,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3b",
+   "markers": [],
+   "opened": 0,
+   "process": "report_build.3915736",
+   "status": "finished"
+  },
+  {
+   "checked": 164,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3b",
+   "markers": [],
+   "opened": 0,
+   "process": "report_build.3916293",
+   "status": "finished"
+  },
+  {
+   "checked": 165,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3b",
+   "markers": [],
+   "opened": 0,
+   "process": "report_build.3916942",
+   "status": "finished"
+  },
+  {
+   "checked": 0,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3b",
+   "markers": [],
+   "opened": 0,
+   "process": "report_finish.3917037",
+   "status": "running"
+  },
+  {
+   "checked": 13,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3b",
+   "markers": [],
+   "opened": 0,
+   "process": "score_parity.3830721",
+   "status": "finished"
+  },
+  {
+   "checked": 15,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3b",
+   "markers": [],
+   "opened": 0,
+   "process": "score_score.3850316",
+   "status": "finished"
+  },
+  {
+   "checked": 15,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3b",
+   "markers": [],
+   "opened": 0,
+   "process": "score_score.3871994",
+   "status": "finished"
+  },
+  {
+   "checked": 15,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3b",
+   "markers": [],
+   "opened": 0,
+   "process": "score_score.3890533",
+   "status": "finished"
+  },
+  {
+   "checked": 16,
+   "exposed_4k": 0,
+   "installed": true,
+   "lease": "lease3b",
+   "markers": [],
+   "opened": 0,
+   "process": "score_score.3911103",
+   "status": "finished"
+  }
+ ],
+ "rule": "passed = both leases left records, every process had the hook installed, and the sum of ``opened`` over all of them is 0",
+ "sealed": [
+  "AIME26",
+  "RULER-4K seed 20261215",
+  "GraphWalks-45K parents"
+ ],
+ "utc": "2026-12-30T00:41:35.762215+00:00",
+ "without_hook": []
+}

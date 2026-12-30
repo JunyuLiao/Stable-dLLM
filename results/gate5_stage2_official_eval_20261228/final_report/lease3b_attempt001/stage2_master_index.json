@@ -1,0 +1,334 @@
+{
+ "accuracy_cells": 148,
+ "accuracy_cells_rule": "one cell is one arm on one whole panel, counted from the headline tables",
+ "bundles": [
+  {
+   "cells": 92,
+   "complete": true,
+   "decision": "D-112",
+   "files": [
+    "final_complete.json",
+    "gpu_release_verification.json",
+    "historical_parity_audit.json",
+    "lcb_by_difficulty.csv",
+    "lease1_headline_table.csv",
+    "longbench_v1_per_task.csv",
+    "math500_by_level.csv",
+    "paired_bootstrap_ci.json",
+    "privacy_scan.json",
+    "read_only_audit.json",
+    "receipt.json",
+    "ruler_per_task.csv",
+    "sealed_reserve_audit.json",
+    "summary.md"
+   ],
+   "folder": "results/gate5_stage2_official_eval_20261228/final_report/lease1_attempt001",
+   "generated_at_commit": "bbee47571ae03e18b42e78eb98f80e902945bb01",
+   "gpu_hours": 7.6785,
+   "headline_table": "lease1_headline_table.csv",
+   "host": "126",
+   "lease": "lease1",
+   "panels": {
+    "llada_lcb_v6": [
+     "native_dense",
+     "a4b:c2:r4@50",
+     "sota:mage@paper_k512_d2",
+     "sota:sparse_d@paper_short",
+     "sota:step_dllm@paper_short",
+     "sota:flashblock@tau2",
+     "sota:risa@paper_def",
+     "sota:blasst@paper_cal50"
+    ],
+    "llada_longbench_v1": [
+     "native_dense",
+     "allkept_fa4",
+     "a4b:c2:r4@85",
+     "a4b:c2:r4@90",
+     "a4b:c2:r4@95",
+     "sota:mage@paper_k1024_d2",
+     "sota:sparse_d@paper_r30",
+     "sota:step_dllm@paper_d4",
+     "sota:flashblock@tau2",
+     "sota:risa@paper_def",
+     "sota:blasst@paper_cal70",
+     "sota:sparse_d@nom95",
+     "sota:step_dllm@nom95"
+    ],
+    "llada_math500": [
+     "native_dense",
+     "a4b:c2:r4@50",
+     "sota:mage@paper_k512_d2",
+     "sota:sparse_d@paper_short",
+     "sota:step_dllm@paper_short",
+     "sota:flashblock@tau2",
+     "sota:risa@paper_def",
+     "sota:blasst@paper_cal50"
+    ],
+    "llada_ruler128k": [
+     "native_dense",
+     "allkept_fa4",
+     "a4b:c2:r4@85",
+     "a4b:c2:r4@90",
+     "a4b:c2:r4@95",
+     "sota:mage@paper_k1024_d2",
+     "sota:sparse_d@paper_r30",
+     "sota:step_dllm@paper_d4",
+     "sota:flashblock@tau2",
+     "sota:risa@paper_def",
+     "sota:blasst@paper_cal70",
+     "sota:sparse_d@nom95",
+     "sota:step_dllm@nom95",
+     "sota:blasst@cal95"
+    ],
+    "llada_ruler32k": [
+     "native_dense",
+     "allkept_fa4",
+     "a4b:c2:r4@85",
+     "a4b:c2:r4@90",
+     "a4b:c2:r4@95",
+     "sota:mage@paper_k1024_d2",
+     "sota:sparse_d@paper_r30",
+     "sota:step_dllm@paper_d4",
+     "sota:flashblock@tau2",
+     "sota:risa@paper_def",
+     "sota:blasst@paper_cal70",
+     "sota:sparse_d@nom95",
+     "sota:step_dllm@nom95",
+     "sota:blasst@cal95"
+    ],
+    "sdar_longbench_v1": [
+     "native_dense",
+     "allkept_fa4",
+     "a4b:c2:r4@85",
+     "a4b:c2:r4@90",
+     "a4b:c2:r4@95",
+     "sota:mage@paper_k1024_d2",
+     "sota:sparse_d@paper_r30",
+     "sota:step_dllm@paper_d4",
+     "sota:flashblock@tau2",
+     "sota:risa@paper_def",
+     "sota:blasst@paper_cal70",
+     "sota:sparse_d@nom95",
+     "sota:step_dllm@nom95"
+    ],
+    "sdar_math500": [
+     "native_dense",
+     "a4b:c2:r4@50",
+     "sota:mage@paper_k512_d2",
+     "sota:sparse_d@paper_short",
+     "sota:step_dllm@paper_short",
+     "sota:flashblock@tau2",
+     "sota:risa@paper_def",
+     "sota:blasst@paper_cal50"
+    ],
+    "sdar_ruler32k": [
+     "native_dense",
+     "allkept_fa4",
+     "a4b:c2:r4@85",
+     "a4b:c2:r4@90",
+     "a4b:c2:r4@95",
+     "sota:mage@paper_k1024_d2",
+     "sota:sparse_d@paper_r30",
+     "sota:step_dllm@paper_d4",
+     "sota:flashblock@tau2",
+     "sota:risa@paper_def",
+     "sota:blasst@paper_cal70",
+     "sota:sparse_d@nom95",
+     "sota:step_dllm@nom95",
+     "sota:blasst@cal95"
+    ]
+   }
+  },
+  {
+   "cells": 19,
+   "complete": true,
+   "decision": "D-114 / D-118",
+   "files": [
+    "dg_longbench_v1_per_task.csv",
+    "dg_math500_by_level.csv",
+    "final_complete.json",
+    "full_vs_piecewise_parity.json",
+    "gpu_release_verification.json",
+    "lease2_headline_table.csv",
+    "paired_bootstrap_ci.json",
+    "privacy_scan.json",
+    "read_only_audit.json",
+    "receipt.json",
+    "sealed_reserve_audit.json",
+    "summary.md"
+   ],
+   "folder": "results/gate5_stage2_official_eval_20261228/final_report/lease2_attempt001",
+   "generated_at_commit": "bbee47571ae03e18b42e78eb98f80e902945bb01",
+   "gpu_hours": 13.2708,
+   "headline_table": "lease2_headline_table.csv",
+   "host": "mpk",
+   "lease": "lease2",
+   "panels": {
+    "dg_longbench_v1": [
+     "native_dense",
+     "allkept_fa4",
+     "a2:carry:r4@95",
+     "a2:carry:r4@90",
+     "a2:carry:r4@85",
+     "sota:mage@paper_k1024_d5",
+     "sota:sparse_d@paper_r30",
+     "sota:step_dllm@paper_d4",
+     "sota:flashblock@tau2",
+     "sota:risa@paper_def",
+     "sota:blasst@paper_cal70"
+    ],
+    "dg_math500": [
+     "native_dense",
+     "a2:carry:r4@50",
+     "sota:mage@paper_k512_d5",
+     "sota:sparse_d@paper_short",
+     "sota:step_dllm@paper_short",
+     "sota:flashblock@tau2",
+     "sota:risa@paper_def",
+     "sota:blasst@paper_cal50"
+    ]
+   }
+  },
+  {
+   "cells": 33,
+   "complete": false,
+   "decision": "D-117",
+   "files": [
+    "dg_full_crossover_1755mhz.csv",
+    "dg_lcb_by_difficulty.csv",
+    "dg_ruler_per_task.csv",
+    "final_complete.json",
+    "full_vs_piecewise_parity.json",
+    "gpu_release_verification.json",
+    "historical_parity_audit.json",
+    "lease3_headline_table.csv",
+    "live_vs_composed_1755mhz.csv",
+    "official_kernels_1755mhz.csv",
+    "paired_bootstrap_ci.json",
+    "pareto_e2e_dg_1755mhz.csv",
+    "pareto_e2e_sdar_llada_1755mhz.csv",
+    "privacy_scan.json",
+    "read_only_audit.json",
+    "receipt.json",
+    "sealed_reserve_audit.json",
+    "summary.md"
+   ],
+   "folder": "results/gate5_stage2_official_eval_20261228/final_report/lease3_attempt001",
+   "generated_at_commit": "4235a31f7dd87e36b6a3ea575b0aae58e4b0259e",
+   "gpu_hours": 11.374,
+   "headline_table": "lease3_headline_table.csv",
+   "host": "126",
+   "lease": "lease3",
+   "note": "not complete on its own: the four LiveCodeBench arms it lacks are in lease3b",
+   "panels": {
+    "dg_lcb_v6": [
+     "native_dense",
+     "a2:carry:r4@50",
+     "a2:carry:r4@75",
+     "sota:mage@paper_k512_d5",
+     "sota:sparse_d@paper_short"
+    ],
+    "dg_ruler128k": [
+     "native_dense",
+     "allkept_fa4",
+     "a2:carry:r4@95",
+     "a2:carry:r4@90",
+     "a2:carry:r4@85",
+     "sota:mage@paper_k1024_d5",
+     "sota:sparse_d@paper_r30",
+     "sota:step_dllm@paper_d4",
+     "sota:flashblock@tau2",
+     "sota:risa@paper_def",
+     "sota:blasst@paper_cal70",
+     "sota:sparse_d@nom95",
+     "sota:step_dllm@nom95",
+     "sota:blasst@cal95"
+    ],
+    "dg_ruler32k": [
+     "native_dense",
+     "allkept_fa4",
+     "a2:carry:r4@95",
+     "a2:carry:r4@90",
+     "a2:carry:r4@85",
+     "sota:mage@paper_k1024_d5",
+     "sota:sparse_d@paper_r30",
+     "sota:step_dllm@paper_d4",
+     "sota:flashblock@tau2",
+     "sota:risa@paper_def",
+     "sota:blasst@paper_cal70",
+     "sota:sparse_d@nom95",
+     "sota:step_dllm@nom95",
+     "sota:blasst@cal95"
+    ]
+   }
+  },
+  {
+   "cells": 4,
+   "complete": true,
+   "decision": "D-120",
+   "files": [
+    "dg_lcb_v6_by_difficulty.csv",
+    "dg_lcb_v6_complete_table.csv",
+    "final_complete.json",
+    "gpu_release_verification.json",
+    "lease3_plus_3b_headline_table.csv",
+    "lease3b_cross_host_parity.json",
+    "paired_bootstrap_ci.json",
+    "privacy_scan.json",
+    "read_only_audit.json",
+    "receipt.json",
+    "sealed_reserve_audit.json",
+    "stage2_master_index.json",
+    "summary.md"
+   ],
+   "folder": "results/gate5_stage2_official_eval_20261228/final_report/lease3b_attempt001",
+   "generated_at_commit": "ea180293e723454d2d6dca04b4716c1c52573f41",
+   "gpu_hours": 3.6302,
+   "headline_table": "lease3_plus_3b_headline_table.csv",
+   "host": "mpk",
+   "lease": "lease3b",
+   "note": "its headline table lists all 37 arms of Leases 3 and 3B; the four new ones have host = mpk",
+   "panels": {
+    "dg_lcb_v6": [
+     "sota:step_dllm@paper_short",
+     "sota:flashblock@tau2",
+     "sota:risa@paper_def",
+     "sota:blasst@paper_cal50"
+    ]
+   }
+  }
+ ],
+ "complete": true,
+ "decision": "D-120",
+ "gate": "5-stage2-lease3b",
+ "planning_number_note": "The planning documents speak of 151 of 155 cells. Their own numbers per lease (92, 19, 33 of 37) add up to 144 of 148; the tables confirm 148. No cell is missing.",
+ "timing": {
+  "clock_mhz": 1755,
+  "files": [
+   {
+    "file": "results/gate5_stage2_official_eval_20261228/final_report/lease3_attempt001/live_vs_composed_1755mhz.csv",
+    "rows": 114
+   },
+   {
+    "file": "results/gate5_stage2_official_eval_20261228/final_report/lease3_attempt001/pareto_e2e_sdar_llada_1755mhz.csv",
+    "rows": 60
+   },
+   {
+    "file": "results/gate5_stage2_official_eval_20261228/final_report/lease3_attempt001/pareto_e2e_dg_1755mhz.csv",
+    "rows": 28
+   },
+   {
+    "file": "results/gate5_stage2_official_eval_20261228/final_report/lease3_attempt001/dg_full_crossover_1755mhz.csv",
+    "rows": 70
+   },
+   {
+    "file": "results/gate5_stage2_official_eval_20261228/final_report/lease3_attempt001/official_kernels_1755mhz.csv",
+    "rows": 188
+   }
+  ],
+  "host": "126",
+  "measured_in": "lease3"
+ },
+ "use": "start here for figures and tables; every number of Stage 2 comes from one of these folders",
+ "utc": "2026-12-30T00:41:34.476597+00:00"
+}

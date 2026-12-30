@@ -1,5 +1,5 @@
-> **Current State Pointer (2026-12-29):** this file is ordered oldest first, so the latest verified entries are at the **bottom**.
-> The newest entry is "Close Stage 2 Lease 3 (D-117)". For the current state and next steps, read the top of [`HANDOFF.md`](../HANDOFF.md).
+> **Current State Pointer (2026-12-30):** this file is ordered oldest first, so the latest verified entries are at the **bottom**.
+> The newest entry is "Close Stage 2 Lease 3B (D-120) and Stage 2". For the current state and next steps, read the top of [`HANDOFF.md`](../HANDOFF.md).
 
 # Decisions and negative results (chronological)
 
@@ -6148,6 +6148,16 @@ Sources: `results/gate2s1_paper_sota_e2e_20261215/final_report/attempt001/` (`go
   - SDAR RULER-32K at 90% and 95%: 3.9 and 3.7 pp below dense, over the limit of 2 pp.
 - Sources: `results/gate5_stage2_official_eval_20261228/final_report/lease1_attempt001/summary.md`, `paired_bootstrap_ci.json`, `receipt.json`, `final_complete.json`.
 
+## 2026-12-29 — Close Stage 2 Lease 2 (D-114, accepted in D-118): what DiffusionGemma's LongBench-v1 and MATH-500 support
+
+- **Supported:** on LongBench-v1 Stable-dLLM loses nothing against dense decoding at 80% to 84% skip and about 0.22 to 0.27 of its reads per step. It scores above five of the six published arms (resolved) and level with BLASST, at less than half of BLASST's reads per canvas.
+- **Not supported:**
+  - "Sparse attention improves coding": the gain of +0.66 to +0.75 pp over dense comes from the two code tasks and there from fewer chat preambles, which the metric scores 0. On the other 14 tasks the 95% arm and dense are level (48.24 and 48.27).
+  - "95% skip" on LongBench-v1: the realized skip of that arm is 84%, because of the 1,536-token minimum.
+  - An accuracy lead on MATH-500: 95.00 against 95.20 for dense and 95.80 for SparseD and FlashBlock, nothing resolved.
+- **Weak point of the audit:** Lease 2's `sealed_reserve_audit.json` states `passed` as a constant (it started before D-116). The guard did run in its processes. From Lease 3 on the audit is derived from records.
+- Sources: `results/gate5_stage2_official_eval_20261228/final_report/lease2_attempt001/summary.md`, `lease2_headline_table.csv`, `paired_bootstrap_ci.json`, `receipt.json`. The 18 comparisons with the published arms are not in that file; they were recomputed from its per-item scores with the same bootstrap (10,000 draws, seed 20261228, Holm over 18).
+
 ## 2026-12-29 — Close Stage 2 Lease 3 (D-117): what the DiffusionGemma panels and the timing suite support
 
 - **Supported:** on RULER-32K and 128K DiffusionGemma shows no measurable loss at 95% skip, at 0.12 of dense decoding's reads per step, and is faster than every published method per canvas. The gain grows with the prompt on all three models.
@@ -6160,3 +6170,16 @@ Sources: `results/gate2s1_paper_sota_e2e_20261215/final_report/attempt001/` (`go
 - **Decision on the measure:** a live batched decode is compared with the time that fused dense decoding needs for the same steps of the same requests. Time per request step misleads, because requests of a batch stop at different times.
 - **Decision on the guard:** the limit of 5% empty dense answers applies to the complete arm, not to its first answers.
 - Sources: `results/gate5_stage2_official_eval_20261228/final_report/lease3_attempt001/summary.md`, `paired_bootstrap_ci.json`, `receipt.json`, `final_complete.json`.
+
+## 2026-12-30 — Close Stage 2 Lease 3B (D-120) and Stage 2: what DiffusionGemma's LiveCodeBench panel supports
+
+- **Supported:** our 50% arm solves as many problems as dense decoding (111 of 175) with 55% of its reads per canvas, and our 75% arm reads the least of all nine arms (4.80 dense steps' worth per canvas, dense 14.79).
+- **Not supported:**
+  - An accuracy lead over the published methods: RISA and BLASST solve 65.71%, our arms 63.43% and 62.29%. None of the 14 comparisons is resolved.
+  - "No loss": the intervals reach down to -5.7 pp (50%) and -6.9 pp (75%) against dense.
+  - Speed on this panel: only reads were counted.
+- **Rule adopted:** on this panel, a gap of about 3 points between two arms is no evidence. FlashBlock never reused a result (all 357,175 layer calls read everything), so it differs from dense decoding by rounding only, and still changes 24 of 175 outcomes.
+- **Decision on hosts:** the panel's arms ran on two hosts. That is accepted for accuracy and read counts only, after 12 of 12 repeated requests matched exactly. Times from two hosts must still not be compared.
+- **Corrected:** Stage 2 has 148 accuracy cells, not 155. The numbers per lease (92, 19, 33 and 4) and the headline tables agree on 148.
+- **Trap to avoid:** `scripts/gpu_reservation.py` ignores `--gpu` after the folder name and then uses host 126's GPU. The option must stand first.
+- Sources: `results/gate5_stage2_official_eval_20261228/final_report/lease3b_attempt001/summary.md`, `dg_lcb_v6_complete_table.csv`, `paired_bootstrap_ci.json`, `lease3b_cross_host_parity.json`, `stage2_master_index.json`, `receipt.json`, `final_complete.json`.

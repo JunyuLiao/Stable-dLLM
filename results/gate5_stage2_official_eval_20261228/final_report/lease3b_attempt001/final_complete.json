@@ -1,0 +1,47 @@
+{
+ "absent": [],
+ "branch": "mpk/gate5-stage2-lease3b",
+ "checks": {
+  "gpu_release_verification.json": true,
+  "lease3b_cross_host_parity.json": true,
+  "privacy_scan.json": true,
+  "read_only_audit.json": true,
+  "sealed_reserve_audit.json": true,
+  "stage2_master_index.json": true
+ },
+ "complete": true,
+ "decision": "D-120",
+ "deliverables": [
+  "summary.md",
+  "dg_lcb_v6_complete_table.csv",
+  "dg_lcb_v6_by_difficulty.csv",
+  "lease3_plus_3b_headline_table.csv",
+  "paired_bootstrap_ci.json",
+  "lease3b_cross_host_parity.json",
+  "stage2_master_index.json",
+  "receipt.json",
+  "privacy_scan.json",
+  "read_only_audit.json",
+  "sealed_reserve_audit.json",
+  "gpu_release_verification.json"
+ ],
+ "dirty_tracked": false,
+ "dirty_tracked_files": [],
+ "gate": "5-stage2-lease3b",
+ "git_branch": "mpk/gate5-stage2-lease3b",
+ "git_commit": "ea180293e723454d2d6dca04b4716c1c52573f41",
+ "hostname": "mpk",
+ "lease": "lease3b",
+ "missing_arms": {},
+ "panels_complete": {
+  "dg_lcb_v6": true,
+  "dg_ruler128k": true,
+  "dg_ruler32k": true
+ },
+ "pushed": false,
+ "status": "complete",
+ "timing_complete": true,
+ "timing_source": "lease3_attempt001",
+ "utc": "2026-12-30T00:41:35.783927+00:00",
+ "utc_completed": "2026-12-30T00:41:35.783933+00:00"
+}
