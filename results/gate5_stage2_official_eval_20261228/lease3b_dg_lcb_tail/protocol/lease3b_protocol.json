@@ -1,0 +1,138 @@
+{
+ "arms": [
+  "sota:step_dllm@paper_short",
+  "sota:flashblock@tau2",
+  "sota:risa@paper_def",
+  "sota:blasst@paper_cal50"
+ ],
+ "arms_taken_from_lease3": [
+  "native_dense",
+  "a2:carry:r4@50",
+  "a2:carry:r4@75",
+  "sota:mage@paper_k512_d5",
+  "sota:sparse_d@paper_short"
+ ],
+ "base_commit": "a3db3660a",
+ "blasst_constants": {
+  "alpha": 138.1981573272403,
+  "beta": 8.361909812835835,
+  "rule": "lambda = min(1, alpha exp(beta s) / length)"
+ },
+ "branch": "mpk/gate5-stage2-lease3b",
+ "checks_per_arm": [
+  "175 of 175 items, each once",
+  "0 CUDA graph captures inside requests",
+  "0 layer calls with values that are not finite",
+  "eligible tiles of the route == tiles counted by the runtime",
+  "layer calls of the route == 5 N"
+ ],
+ "cross_host_gate": {
+  "before": "the first of the four arms, in the same build",
+  "dense": {
+   "arm": "native_dense",
+   "equal": [
+    "output_sha256",
+    "N",
+    "T"
+   ],
+   "items": 10,
+   "reference": "Lease 3 full_vs_piecewise_parity.json"
+  },
+  "rule": "any difference stops the lease before the first arm; there is no tolerance",
+  "sparse": {
+   "arm": "sota:sparse_d@paper_short",
+   "equal": [
+    "N",
+    "C",
+    "T",
+    "score",
+    "eligible_tiles",
+    "kept_tiles",
+    "eff_kv_per_call"
+   ],
+   "items": [
+    0,
+    1
+   ],
+   "reference": "Lease 3 public per-item file"
+  }
+ },
+ "decision": "D-120",
+ "decoding": "native sampler, acceptance, re-noising, self-conditioning and stopping rule; at most 48 calls per canvas of 256 tokens; temperature schedule unchanged; request seed 42 for every arm",
+ "dirty_tracked": false,
+ "dirty_tracked_files": [],
+ "exception_to_one_host_per_panel": "AGENTS.md wants all arms of a panel on one host. D-120 allows this split because the panel reports accuracy and read counts only, and only after the check above passed.",
+ "gate": "5-stage2-lease3b",
+ "git_commit": "88ba7acef31f4191126e1078a42196cfcb3b1501",
+ "host": {
+  "gpu_uuid": "GPU-c7326dfa-a04b-3ff0-9345-8442439e70ba",
+  "hostname": "mpk",
+  "runtime_mode": "exclusive_process_private_mps"
+ },
+ "lease": "lease3b",
+ "limits_hours": {
+  "clock": "only reservations named lease3b*; Lease 3's 11.374 h are added in a second figure",
+  "hard": 6.0,
+  "soft": 5.0,
+  "target": [
+   3.0,
+   4.0
+  ],
+  "worker_stop": 5.8
+ },
+ "output_cap": 16384,
+ "panel": {
+  "cohort": "dg_lcb_v6",
+  "cohort_sha256": "448a06d4bf2df17fceb83d0f169204f81e0372be521ce23b0c5f1238c32cfb05",
+  "item_order_sha256": "b765f8a35d549f497d2def6a3dc4f025abf67d184b49502486fc01cc51c22f60",
+  "kind": "lcb",
+  "label": "D3",
+  "longest_prompt_plus_output": 18179,
+  "n": 175,
+  "thinking": true,
+  "track": 2
+ },
+ "purpose": "the four published arms of DiffusionGemma's LiveCodeBench panel that Lease 3 did not reach on host 126",
+ "runtime": {
+  "engine": "one vLLM PIECEWISE build, one request at a time, vLLM's own layers",
+  "flags": {
+   "FA4_LOCAL_FIX": 1,
+   "FIX_51994": 1
+  },
+  "gpu_memory_utilization": 0.88,
+  "implementation": "Lease 3's functions, imported and re-pointed in memory",
+  "interpreter": "ljy_dlm Python 3.12 with the pinned v31 package overlay",
+  "kv_cache_gib": 6,
+  "ranks_per_unit": 640,
+  "softmax_block_sizes": "fixed (gate5_stage1a_dg.fix_softmax_blocks)"
+ },
+ "scorer": {
+  "grader": "official LiveCodeBench check_correctness, one bwrap sandbox per problem without network",
+  "grader_commit": "28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24",
+  "metric": "pass@1 over 175 problems"
+ },
+ "sealed_or_out_of_scope": {
+  "not_run": "everything except the four arms and the 12 requests of the check",
+  "sealed": [
+   "AIME26",
+   "RULER-4K seed 20261215",
+   "GraphWalks-45K parents"
+  ]
+ },
+ "settings": {
+  "sota:blasst@paper_cal50": "Blasst(c = alpha exp(0.50 beta))",
+  "sota:flashblock@tau2": "FlashBlock(tau=2)",
+  "sota:risa@paper_def": "Risa(rho=0.5, block=256, cap_pages=512, cold_pages=128, page=16)",
+  "sota:step_dllm@paper_short": "StepDLLM(rho=0.50, delta=4, block=16, k_min=1)"
+ },
+ "statistics": {
+  "difference": "paired by problem, Stable-dLLM arm minus comparator",
+  "family": "Holm over the 14 comparisons of the panel: two Stable-dLLM arms against native_dense and the six published arms",
+  "interval": "95% percentile bootstrap, 10000 draws, seed 20261228, problems resampled within difficulties",
+  "wording": "a difference whose interval contains 0 is 'not resolved', not 'equal'"
+ },
+ "status": "frozen",
+ "subsampling": "none",
+ "timing": "none: no speed is measured or claimed; wall times in the per-item files are logs",
+ "utc": "2026-12-29T20:59:13.711387+00:00"
+}

@@ -1,0 +1,42 @@
+{
+ "after": {
+  "clocks_sm_mhz": 345,
+  "compute_apps": 0,
+  "compute_mode": "Default",
+  "ecc_uncorrected": 0,
+  "memory_used_mib": 0,
+  "utilization_pct": 0
+ },
+ "before": {
+  "clocks_sm_mhz": 1980,
+  "compute_apps": 2,
+  "compute_mode": "Exclusive_Process",
+  "ecc_uncorrected": 0,
+  "memory_used_mib": 587,
+  "utilization_pct": 0
+ },
+ "compute_apps": 0,
+ "compute_mode": "Default",
+ "decision": "D-120",
+ "ecc_uncorrected": 0,
+ "final_rgc_returncode": 0,
+ "gate": "5-stage2-lease3b",
+ "gpu_uuid": "GPU-c7326dfa-a04b-3ff0-9345-8442439e70ba",
+ "hostname": "mpk",
+ "lease3_plus_3b_gpu_hours": 15.0042,
+ "lease3b_gpu_hours": 3.6302,
+ "lease_hours_at_request": 3.6297,
+ "lease_hours_total": 3.6301,
+ "memory_used_mib": 0,
+ "private_cache_deleted": true,
+ "release_returncode": 0,
+ "released": {
+  "restored_compute_mode": "DEFAULT",
+  "status": "released",
+  "utc": "2026-12-30T00:38:51.850338+00:00"
+ },
+ "runtime_mode": "exclusive_process_private_mps",
+ "utc": "2026-12-30T00:38:55.295132+00:00",
+ "utilization_pct": 0,
+ "verified": true
+}

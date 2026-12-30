@@ -1,0 +1,251 @@
+{
+ "against_lease3": {
+  "identical": 6,
+  "note": "Lease 3 corrected for 6 tests on this panel. The family now has 14, so its corrected p-values are replaced by the ones here.",
+  "tests_in_lease3": 6,
+  "tests_now": 14
+ },
+ "draws": 10000,
+ "family": "Holm over the 14 tests of the panel",
+ "gate": "5-stage2-lease3b",
+ "panels": {
+  "dg_lcb_v6": {
+   "described": [
+    {
+     "arm": "sota:mage@paper_k512_d5",
+     "ci_hi": 2.8571428571428568,
+     "ci_lo": -10.857142857142858,
+     "delta_pp": -4.0,
+     "n": 175,
+     "p_two_sided": 0.2763723627637236,
+     "strata": 3,
+     "versus": "native_dense"
+    },
+    {
+     "arm": "sota:sparse_d@paper_short",
+     "ci_hi": 4.571428571428571,
+     "ci_lo": -5.714285714285714,
+     "delta_pp": -0.5714285714285715,
+     "n": 175,
+     "p_two_sided": 0.9155084491550844,
+     "strata": 3,
+     "versus": "native_dense"
+    },
+    {
+     "arm": "sota:step_dllm@paper_short",
+     "ci_hi": 5.714285714285714,
+     "ci_lo": -6.857142857142858,
+     "delta_pp": -0.5714285714285716,
+     "n": 175,
+     "p_two_sided": 0.9231076892310769,
+     "strata": 3,
+     "versus": "native_dense"
+    },
+    {
+     "arm": "sota:flashblock@tau2",
+     "ci_hi": 6.857142857142857,
+     "ci_lo": -4.0,
+     "delta_pp": 1.1428571428571428,
+     "n": 175,
+     "p_two_sided": 0.7501249875012499,
+     "strata": 3,
+     "versus": "native_dense"
+    },
+    {
+     "arm": "sota:risa@paper_def",
+     "ci_hi": 8.0,
+     "ci_lo": -3.428571428571429,
+     "delta_pp": 2.2857142857142856,
+     "n": 175,
+     "p_two_sided": 0.49375062493750627,
+     "strata": 3,
+     "versus": "native_dense"
+    },
+    {
+     "arm": "sota:blasst@paper_cal50",
+     "ci_hi": 7.999999999999999,
+     "ci_lo": -3.428571428571429,
+     "delta_pp": 2.285714285714285,
+     "n": 175,
+     "p_two_sided": 0.48635136486351366,
+     "strata": 3,
+     "versus": "native_dense"
+    }
+   ],
+   "tests": [
+    {
+     "arm": "a2:carry:r4@50",
+     "ci_hi": 5.714285714285714,
+     "ci_lo": -5.714285714285714,
+     "delta_pp": 0.0,
+     "n": 175,
+     "p_holm": 1.0,
+     "p_two_sided": 1.0,
+     "resolved": false,
+     "strata": 3,
+     "versus": "native_dense"
+    },
+    {
+     "arm": "a2:carry:r4@50",
+     "ci_hi": 9.142857142857142,
+     "ci_lo": -1.1428571428571426,
+     "delta_pp": 4.0,
+     "n": 175,
+     "p_holm": 1.0,
+     "p_two_sided": 0.1381861813818618,
+     "resolved": false,
+     "strata": 3,
+     "versus": "sota:mage@paper_k512_d5"
+    },
+    {
+     "arm": "a2:carry:r4@50",
+     "ci_hi": 6.2857142857142865,
+     "ci_lo": -5.142857142857143,
+     "delta_pp": 0.5714285714285715,
+     "n": 175,
+     "p_holm": 1.0,
+     "p_two_sided": 0.9129087091290871,
+     "resolved": false,
+     "strata": 3,
+     "versus": "sota:sparse_d@paper_short"
+    },
+    {
+     "arm": "a2:carry:r4@50",
+     "ci_hi": 6.857142857142857,
+     "ci_lo": -5.142857142857143,
+     "delta_pp": 0.5714285714285718,
+     "n": 175,
+     "p_holm": 1.0,
+     "p_two_sided": 0.9217078292170783,
+     "resolved": false,
+     "strata": 3,
+     "versus": "sota:step_dllm@paper_short"
+    },
+    {
+     "arm": "a2:carry:r4@50",
+     "ci_hi": 4.571428571428571,
+     "ci_lo": -7.428571428571428,
+     "delta_pp": -1.1428571428571428,
+     "n": 175,
+     "p_holm": 1.0,
+     "p_two_sided": 0.7697230276972302,
+     "resolved": false,
+     "strata": 3,
+     "versus": "sota:flashblock@tau2"
+    },
+    {
+     "arm": "a2:carry:r4@50",
+     "ci_hi": 2.857142857142857,
+     "ci_lo": -7.428571428571429,
+     "delta_pp": -2.2857142857142856,
+     "n": 175,
+     "p_holm": 1.0,
+     "p_two_sided": 0.4607539246075392,
+     "resolved": false,
+     "strata": 3,
+     "versus": "sota:risa@paper_def"
+    },
+    {
+     "arm": "a2:carry:r4@50",
+     "ci_hi": 4.0,
+     "ci_lo": -8.571428571428571,
+     "delta_pp": -2.285714285714285,
+     "n": 175,
+     "p_holm": 1.0,
+     "p_two_sided": 0.5467453254674532,
+     "resolved": false,
+     "strata": 3,
+     "versus": "sota:blasst@paper_cal50"
+    },
+    {
+     "arm": "a2:carry:r4@75",
+     "ci_hi": 4.014285714285506,
+     "ci_lo": -6.857142857142858,
+     "delta_pp": -1.1428571428571432,
+     "n": 175,
+     "p_holm": 1.0,
+     "p_two_sided": 0.7721227877212279,
+     "resolved": false,
+     "strata": 3,
+     "versus": "native_dense"
+    },
+    {
+     "arm": "a2:carry:r4@75",
+     "ci_hi": 9.142857142857142,
+     "ci_lo": -3.428571428571429,
+     "delta_pp": 2.857142857142857,
+     "n": 175,
+     "p_holm": 1.0,
+     "p_two_sided": 0.42495750424957507,
+     "resolved": false,
+     "strata": 3,
+     "versus": "sota:mage@paper_k512_d5"
+    },
+    {
+     "arm": "a2:carry:r4@75",
+     "ci_hi": 5.142857142857142,
+     "ci_lo": -6.2857142857142865,
+     "delta_pp": -0.5714285714285717,
+     "n": 175,
+     "p_holm": 1.0,
+     "p_two_sided": 0.9395060493950604,
+     "resolved": false,
+     "strata": 3,
+     "versus": "sota:sparse_d@paper_short"
+    },
+    {
+     "arm": "a2:carry:r4@75",
+     "ci_hi": 5.7142857142857135,
+     "ci_lo": -6.299999999999987,
+     "delta_pp": -0.5714285714285713,
+     "n": 175,
+     "p_holm": 1.0,
+     "p_two_sided": 0.9461053894610539,
+     "resolved": false,
+     "strata": 3,
+     "versus": "sota:step_dllm@paper_short"
+    },
+    {
+     "arm": "a2:carry:r4@75",
+     "ci_hi": 3.428571428571429,
+     "ci_lo": -8.571428571428571,
+     "delta_pp": -2.2857142857142856,
+     "n": 175,
+     "p_holm": 1.0,
+     "p_two_sided": 0.5145485451454854,
+     "resolved": false,
+     "strata": 3,
+     "versus": "sota:flashblock@tau2"
+    },
+    {
+     "arm": "a2:carry:r4@75",
+     "ci_hi": 1.7142857142857142,
+     "ci_lo": -8.571428571428573,
+     "delta_pp": -3.428571428571429,
+     "n": 175,
+     "p_holm": 1.0,
+     "p_two_sided": 0.24097590240975902,
+     "resolved": false,
+     "strata": 3,
+     "versus": "sota:risa@paper_def"
+    },
+    {
+     "arm": "a2:carry:r4@75",
+     "ci_hi": 1.7142857142857144,
+     "ci_lo": -8.571428571428571,
+     "delta_pp": -3.428571428571428,
+     "n": 175,
+     "p_holm": 1.0,
+     "p_two_sided": 0.24817518248175183,
+     "resolved": false,
+     "strata": 3,
+     "versus": "sota:blasst@paper_cal50"
+    }
+   ]
+  }
+ },
+ "seed": 20261228,
+ "strata": "difficulty",
+ "unit": "percentage points of pass@1, Stable-dLLM arm minus comparator",
+ "utc": "2026-12-30T00:41:34.466309+00:00"
+}

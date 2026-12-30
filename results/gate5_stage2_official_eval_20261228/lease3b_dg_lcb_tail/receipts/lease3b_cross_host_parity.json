@@ -1,0 +1,232 @@
+{
+ "branch": "mpk/gate5-stage2-lease3b",
+ "build": "PIECEWISE",
+ "decision": "D-120",
+ "dense_identical": 10,
+ "dense_items": 10,
+ "dirty_tracked": false,
+ "dirty_tracked_files": [],
+ "gate": "5-stage2-lease3b",
+ "git_commit": "d72227efb18227f516de05efe84762b61f31828f",
+ "gpu_uuid": "GPU-c7326dfa-a04b-3ff0-9345-8442439e70ba",
+ "hostname": "mpk",
+ "layers": "vllm",
+ "lease_hours": 0.0882,
+ "meaning": "12 requests of this host agree with host 126 in every compared number; that is a test on a sample of requests, not a proof for all of them",
+ "native_dense": {
+  "compared": [
+   "output_sha256",
+   "N",
+   "T"
+  ],
+  "items": [
+   {
+    "host126": {
+     "N": 48,
+     "T": 1243,
+     "output_sha256": "f6248f332ecbacebbb8123bddc826cbe85f50e8879644c74b2146cb67fc5201e"
+    },
+    "identical": true,
+    "idx": 0,
+    "mpk": {
+     "N": 48,
+     "T": 1243,
+     "output_sha256": "f6248f332ecbacebbb8123bddc826cbe85f50e8879644c74b2146cb67fc5201e"
+    }
+   },
+   {
+    "host126": {
+     "N": 275,
+     "T": 5382,
+     "output_sha256": "76183e7e75393449d21e3cc3b5258457678751f8467430f1e6d20c59a85a20cb"
+    },
+    "identical": true,
+    "idx": 3,
+    "mpk": {
+     "N": 275,
+     "T": 5382,
+     "output_sha256": "76183e7e75393449d21e3cc3b5258457678751f8467430f1e6d20c59a85a20cb"
+    }
+   },
+   {
+    "host126": {
+     "N": 358,
+     "T": 6805,
+     "output_sha256": "4e51c6da1f61001aecf2b2c5628a18d40979d5e79a48e6121073746d0be1d9e7"
+    },
+    "identical": true,
+    "idx": 1,
+    "mpk": {
+     "N": 358,
+     "T": 6805,
+     "output_sha256": "4e51c6da1f61001aecf2b2c5628a18d40979d5e79a48e6121073746d0be1d9e7"
+    }
+   },
+   {
+    "host126": {
+     "N": 31,
+     "T": 781,
+     "output_sha256": "406c6d61b279b1d5a4fb0965108b05ad0ec717fb0bbea3f32c0abdbbbe3e8a4c"
+    },
+    "identical": true,
+    "idx": 2,
+    "mpk": {
+     "N": 31,
+     "T": 781,
+     "output_sha256": "406c6d61b279b1d5a4fb0965108b05ad0ec717fb0bbea3f32c0abdbbbe3e8a4c"
+    }
+   },
+   {
+    "host126": {
+     "N": 645,
+     "T": 9994,
+     "output_sha256": "6d81593cce607b0bd9fb03ae1330f0c0129505f0782a479354d078e5329ade60"
+    },
+    "identical": true,
+    "idx": 4,
+    "mpk": {
+     "N": 645,
+     "T": 9994,
+     "output_sha256": "6d81593cce607b0bd9fb03ae1330f0c0129505f0782a479354d078e5329ade60"
+    }
+   },
+   {
+    "host126": {
+     "N": 302,
+     "T": 6915,
+     "output_sha256": "092c83d147c643772122c8615d8fb28d241286951df8fb3425568e2538859bb9"
+    },
+    "identical": true,
+    "idx": 6,
+    "mpk": {
+     "N": 302,
+     "T": 6915,
+     "output_sha256": "092c83d147c643772122c8615d8fb28d241286951df8fb3425568e2538859bb9"
+    }
+   },
+   {
+    "host126": {
+     "N": 46,
+     "T": 1490,
+     "output_sha256": "5332008b30e31cc756f2080de8e303cc2022fa54248bb626d46eabd53ba02707"
+    },
+    "identical": true,
+    "idx": 5,
+    "mpk": {
+     "N": 46,
+     "T": 1490,
+     "output_sha256": "5332008b30e31cc756f2080de8e303cc2022fa54248bb626d46eabd53ba02707"
+    }
+   },
+   {
+    "host126": {
+     "N": 191,
+     "T": 4054,
+     "output_sha256": "237ac9444f343f268d04d1983379bfc09d881f99a7b0242f626e24a0f38f27b1"
+    },
+    "identical": true,
+    "idx": 7,
+    "mpk": {
+     "N": 191,
+     "T": 4054,
+     "output_sha256": "237ac9444f343f268d04d1983379bfc09d881f99a7b0242f626e24a0f38f27b1"
+    }
+   },
+   {
+    "host126": {
+     "N": 1152,
+     "T": 14741,
+     "output_sha256": "7c3ffb1ce630f3fdb5015807667ed283cf8c42fd11fb1a03f91c0d1c2ccd2ffb"
+    },
+    "identical": true,
+    "idx": 9,
+    "mpk": {
+     "N": 1152,
+     "T": 14741,
+     "output_sha256": "7c3ffb1ce630f3fdb5015807667ed283cf8c42fd11fb1a03f91c0d1c2ccd2ffb"
+    }
+   },
+   {
+    "host126": {
+     "N": 22,
+     "T": 474,
+     "output_sha256": "b6fd1a9d7a7ffe01a470de2f8fd9e82856899aeb747c5132996128b54baa83ae"
+    },
+    "identical": true,
+    "idx": 8,
+    "mpk": {
+     "N": 22,
+     "T": 474,
+     "output_sha256": "b6fd1a9d7a7ffe01a470de2f8fd9e82856899aeb747c5132996128b54baa83ae"
+    }
+   }
+  ],
+  "longest_output_tokens": 14741,
+  "reference": "final_report/lease3_attempt001/full_vs_piecewise_parity.json"
+ },
+ "panel": "dg_lcb_v6",
+ "passed": true,
+ "rule": "all 10 + 2 requests must agree exactly, otherwise nothing else runs",
+ "sparse_d": {
+  "arm": "sota:sparse_d@paper_short",
+  "compared": [
+   "N",
+   "C",
+   "T",
+   "score",
+   "eligible_tiles",
+   "kept_tiles",
+   "eff_kv_per_call"
+  ],
+  "items": [
+   {
+    "host126": {
+     "C": 7,
+     "N": 46,
+     "T": 1324,
+     "eff_kv_per_call": 0.757109,
+     "eligible_tiles": 152960,
+     "kept_tiles": 134278,
+     "score": 100.0
+    },
+    "identical": true,
+    "idx": 0,
+    "mpk": {
+     "C": 7,
+     "N": 46,
+     "T": 1324,
+     "eff_kv_per_call": 0.757109,
+     "eligible_tiles": 152960,
+     "kept_tiles": 134278,
+     "score": 100.0
+    }
+   },
+   {
+    "host126": {
+     "C": 34,
+     "N": 469,
+     "T": 8219,
+     "eff_kv_per_call": 0.668903,
+     "eligible_tiles": 5313920,
+     "kept_tiles": 4268668,
+     "score": 0.0
+    },
+    "identical": true,
+    "idx": 1,
+    "mpk": {
+     "C": 34,
+     "N": 469,
+     "T": 8219,
+     "eff_kv_per_call": 0.668903,
+     "eligible_tiles": 5313920,
+     "kept_tiles": 4268668,
+     "score": 0.0
+    }
+   }
+  ],
+  "reference": "lease3_dg_lcb_ruler_timing/dg/dg_lcb_v6/sota_sparse_d_paper_short.jsonl"
+ },
+ "sparse_identical": 2,
+ "sparse_items": 2,
+ "utc": "2026-12-29T21:06:20.798621+00:00"
+}

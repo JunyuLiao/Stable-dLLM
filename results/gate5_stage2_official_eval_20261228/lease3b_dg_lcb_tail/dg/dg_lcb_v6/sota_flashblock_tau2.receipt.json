@@ -1,0 +1,64 @@
+{
+ "gate": "5-stage2-lease3b",
+ "decision": "D-120",
+ "utc": "2026-12-29T23:02:25.954190+00:00",
+ "hostname": "mpk",
+ "gpu_uuid": "GPU-c7326dfa-a04b-3ff0-9345-8442439e70ba",
+ "lease_hours": 2.023,
+ "git_commit": "d72227efb18227f516de05efe84762b61f31828f",
+ "branch": "mpk/gate5-stage2-lease3b",
+ "dirty_tracked": false,
+ "dirty_tracked_files": [],
+ "panel": "dg_lcb_v6",
+ "arm": "sota:flashblock@tau2",
+ "items": 175,
+ "build": "PIECEWISE",
+ "layers": "vllm",
+ "schedule": null,
+ "requested_skip": null,
+ "k_min_tokens": null,
+ "summary": {
+  "items": 175,
+  "score": 64.57142857142857,
+  "score_item_mean": 64.57142857142857,
+  "realized_skip": 0.0,
+  "eff_kv_per_call": 1.0,
+  "eff_kv_per_canvas": 14.734942244224422,
+  "N": 408.2,
+  "C": 27.702857142857145,
+  "N_over_C": 14.734942244224422,
+  "T": 6719.08,
+  "empty": 0.03428571428571429,
+  "hit_cap": 0.06857142857142857
+ },
+ "reads": {
+  "rows": 76546468160.0,
+  "k_rows": 76546468160.0,
+  "v_rows": 76546468160.0,
+  "dense_layer_calls": 357175
+ },
+ "grading": {
+  "graded": 164,
+  "no_code": 11
+ },
+ "captures_inside_requests": 0,
+ "compiles_inside_requests": 0,
+ "allocator_retries": 0,
+ "accounting_audit": {
+  "items": 175,
+  "captures_inside": 0,
+  "compiles_inside": 0,
+  "nonfinite_layer_calls": 0,
+  "denoise_layer_calls": 357175,
+  "eligible_tiles": 1201346560,
+  "allocator_retries": 0,
+  "passed": true,
+  "checks": [
+   "every item once",
+   "eligible_tiles == tiles counted by the runtime",
+   "denoise_layer_calls == 5 N",
+   "no capture inside a request",
+   "no value that is not finite"
+  ]
+ }
+}
