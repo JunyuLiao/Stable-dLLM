@@ -283,7 +283,7 @@ def test_report_reproduces_lease3_and_has_14_tests(monkeypatch, tmp_path):
     old = rep.same_intervals(ci["tests"])
     assert len(ci["tests"]) == 14 and old["identical"] == old["tests_in_lease3"] == 6 and all(t["p_holm"] >= t["p_two_sided"] for t in ci["tests"])
     sums = {a: rep.sc.summary("lcb", r) for a, r in data[c.PANEL].items()}
-    full = rep.complete_table(rep.r3.headline({c.PANEL: data[c.PANEL]}), sums, ci)
+    full = rep.complete_table(rep.r3.headline({c.PANEL: data[c.PANEL]}), sums, ci, rep.changed(data[c.PANEL]))
     assert [r["arm"] for r in full] == list(NINE) and full[0]["score"] == 63.429 and full[1]["p_holm_14"] != "" and full[3]["p_holm_14"] == ""
 
 
@@ -292,6 +292,17 @@ def test_index_counts_148_cells(monkeypatch, tmp_path):
     index = rep.master_index(rep.r3.headline(c.complete_panels()))
     assert index["accuracy_cells"] == 148 and [b["cells"] for b in index["bundles"]] == [92, 19, 33, 4] and [b["lease"] for b in index["bundles"]] == ["lease1", "lease2", "lease3", "lease3b"]
     assert len(index["timing"]["files"]) == 5 and all(f["rows"] for f in index["timing"]["files"])
+
+
+def test_changed_outcomes_and_the_noise_yardstick():
+    rows = lambda *s: [dict(score=float(x)) for x in s]
+    got = rep.changed({"native_dense": rows(100, 0, 100, 0), "a": rows(100, 100, 0, 100)})
+    assert got == dict(native_dense=dict(solved=2, gained=0, lost=0), a=dict(solved=3, gained=2, lost=1))
+    receipt = dict(reads=dict(rows=9., k_rows=9., v_rows=9., dense_layer_calls=5), accounting_audit=dict(denoise_layer_calls=5))
+    flips = {"native_dense": dict(solved=1, gained=0, lost=0), "sota:flashblock@tau2": dict(solved=3, gained=13, lost=11)}
+    assert rep.reads_everything(receipt) and "24 of 175" in " ".join(rep.noise(flips, {"sota:flashblock@tau2": receipt}))
+    receipt["reads"]["v_rows"] = 8.                          # one reused result: no yardstick, and the text must not claim one
+    assert not rep.reads_everything(receipt) and "yardstick" not in " ".join(rep.noise(flips, {"sota:flashblock@tau2": receipt}))
 
 
 def test_front():

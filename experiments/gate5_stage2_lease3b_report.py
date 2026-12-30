@@ -64,12 +64,28 @@ def pareto(sums):
     return {a: not any(y != key[a] and y[0] >= key[a][0] and y[1] <= key[a][1] for y in key.values()) for a in key}
 
 
-def complete_table(head, sums, ci):
+def changed(arms):
+    """Problems that an arm solves and dense decoding does not, and the other way round."""
+    dense = [r["score"] for r in arms["native_dense"]]
+    out = {}
+    for a, rows in arms.items():
+        s = [r["score"] for r in rows]
+        out[a] = dict(solved=sum(x > 50 for x in s), gained=sum(x > y for x, y in zip(s, dense)), lost=sum(x < y for x, y in zip(s, dense)))
+    return out
+
+
+def reads_everything(receipt):
+    """True if every layer call of the arm read all keys and values, so that it computed dense attention."""
+    r = receipt["reads"]
+    return r["k_rows"] == r["v_rows"] == r["rows"] and r["dense_layer_calls"] == receipt["accounting_audit"]["denoise_layer_calls"]
+
+
+def complete_table(head, sums, ci, flips):
     against = {(t["arm"], t["versus"]): t for t in ci["tests"] + ci["described"]}
     front, rows = pareto(sums), []
     for r in head:
         t = against.get((r["arm"], "native_dense"), {})
-        rows.append(dict(r, ci95_lo_pp=round(t["ci_lo"], 3) if t else "", ci95_hi_pp=round(t["ci_hi"], 3) if t else "", p_holm_14=round(t["p_holm"], 4) if "p_holm" in t else "",
+        rows.append(dict(r, solved=flips[r["arm"]]["solved"], gained_vs_dense=flips[r["arm"]]["gained"], lost_vs_dense=flips[r["arm"]]["lost"], ci95_lo_pp=round(t["ci_lo"], 3) if t else "", ci95_hi_pp=round(t["ci_hi"], 3) if t else "", p_holm_14=round(t["p_holm"], 4) if "p_holm" in t else "",
                          on_front_score_vs_reads=front[r["arm"]], host=c.host_of(c.PANEL, r["arm"])))
     return rows
 
@@ -119,7 +135,8 @@ def build(takeaway):
     old = same_intervals(ci["tests"])
     assert len(ci["tests"]) == 14 and old["identical"] == old["tests_in_lease3"] == 6, old
     sums = {a: sc.summary("lcb", rows) for a, rows in data[c.PANEL].items()}
-    flagged, full, difficulty, audits = r3.flags(sums), complete_table(r3.headline(panel), sums, ci), r3.per_group(panel, "lcb"), arm_receipts()
+    flips = changed(data[c.PANEL])
+    flagged, full, difficulty, audits = r3.flags(sums), complete_table(r3.headline(panel), sums, ci, flips), r3.per_group(panel, "lcb"), arm_receipts()
     assert all(x["accounting_audit"]["passed"] for x in audits.values())
     parity = c.read(c.PARITY)
     assert parity["passed"] is True, "the check between the hosts did not pass"
@@ -144,7 +161,7 @@ def build(takeaway):
                              clock_resets=dict(locked_by_this_lease=False, final_rgc_returncode=release.get("final_rgc_returncode")), panels_complete={p: True for p in data}, arms_run_here=list(c.ARMS), items_run_here=4 * 175,
                              captures_inside=total("captures_inside"), nonfinite_layer_calls=total("nonfinite_layer_calls"), read_only_diff_count=frozen["read_only_diff_count"], cross_host_parity={k: parity[k] for k in ("passed", "dense_identical", "dense_items", "sparse_identical", "sparse_items")},
                              runs=c.read_jsonl(c.RECEIPTS / "runner.jsonl"), protocol_sha256=c.sha(c.PROTOCOL), notes=list(NOTES), subsampling="none", speed_claims="none", pushed=False))
-    c.write_atomic(FIN / "summary.md", summary(sums, ci, full, difficulty, flagged, parity, index, audits, old, takeaway), 0o644)
+    c.write_atomic(FIN / "summary.md", summary(sums, ci, full, difficulty, flagged, parity, index, audits, old, flips, takeaway), 0o644)
     print(json.dumps(dict(arms={p: len(a) for p, a in data.items()}, cells=index["accuracy_cells"], resolved=[(t["arm"], t["versus"]) for t in ci["tests"] if t["resolved"]], flags=flagged, gpu_hours=round(hours, 4)), indent=1))
 
 
@@ -152,12 +169,12 @@ NOTES = (
     "Stage 2 has 148 accuracy cells, not 155. The planning documents quote 151 of 155, but their own numbers per lease add up to 144 of 148, and the headline tables confirm that. No cell is missing.",
     "The official LiveCodeBench grader was not on this host. It was cloned from the public repository at the commit that host 126 used (28fef95e) and passed the same 9 known cases before the run.",
     "The longest of the ten dense answers in the check between the hosts has 14,741 tokens (the work order says 9,994, which is another of the ten).",
-    "The first reservation (`reservation/lease3b`) failed within a second, before it touched the GPU: the script read `--gpu` after the folder name as something else and asked for host 126's GPU, which does not exist here. The option now stands first; the second reservation is `reservation/lease3b_attempt002`, and the clock counts both.",
+    "The first reservation (`reservation/lease3b`) failed within a second, before it touched the GPU: `gpu_reservation.py` ignores a `--gpu` option that stands after the folder name, so it asked for host 126's GPU, which does not exist here. The option now stands first; the second reservation is `reservation/lease3b_attempt002`, and the clock counts both.",
     "vLLM planned with 88% of the GPU memory instead of Lease 3's 90%. The cache has 6 GiB in both, and the check between the hosts ran with this setting.",
 )
 
 
-def summary(sums, ci, full, difficulty, flagged, parity, index, audits, old, takeaway):
+def summary(sums, ci, full, difficulty, flagged, parity, index, audits, old, flips, takeaway):
     code = lambda a: f"`{a}`"
     tests = {(t["arm"], t["versus"]): t for t in ci["tests"] + ci["described"]}
     span = lambda t: f"{t['delta_pp']:+.2f} [{t['ci_lo']:+.2f}, {t['ci_hi']:+.2f}]"
@@ -179,7 +196,7 @@ def summary(sums, ci, full, difficulty, flagged, parity, index, audits, old, tak
             "### The 14 comparisons", "", table(["Stable-dLLM arm", "against", "difference (pp) [95% interval]", "p", "p, Holm (14)", "resolved"], [
                 [code(t["arm"]), code(t["versus"]), span(t), f"{t['p_two_sided']:.4f}", f"{t['p_holm']:.4f}", "yes" if t["resolved"] else "no"] for t in ci["tests"]]), "",
             old["note"] + f" Differences, intervals and uncorrected p-values of those {old['identical']} tests are identical to Lease 3's.", "",
-            "## Same answers on both hosts", "",
+            *noise(flips, audits), "## Same answers on both hosts", "",
             f"Before the first arm, this host repeated 12 requests of host 126 and had to match them exactly: {parity['dense_identical']} of {parity['dense_items']} dense answers (SHA-256 of the output tokens, N, T; up to {parity['native_dense']['longest_output_tokens']:,} tokens) "
             f"and {parity['sparse_identical']} of {parity['sparse_items']} SparseD requests (N, C, T, score, eligible and kept tiles, EffKV) are identical. This is a test on a sample. It allows the two halves of the table to be read together; it does not prove that every request would agree.", "",
             table(["arm", "problem", "N", "T", "identical"], [[code("native_dense"), x["idx"], x["mpk"]["N"], x["mpk"]["T"], "yes" if x["identical"] else "no"] for x in parity["native_dense"]["items"]] +
@@ -196,6 +213,19 @@ def summary(sums, ci, full, difficulty, flagged, parity, index, audits, old, tak
             "- No speed was measured on this panel. The wall times in the per-item files are logs of an instrumented run.",
             f"- GPU time: {c.lease_hours():.2f} h here, {c.LEASE3_GPU_HOURS + c.lease_hours():.2f} h with Lease 3.", ""]
     return "\n".join(text)
+
+
+def noise(flips, audits):
+    """What rounding alone does on this panel: FlashBlock, if it never reused a cached result."""
+    flash = "sota:flashblock@tau2"
+    out = ["## How much of this is chance", "", "Problems solved, and problems whose outcome differs from dense decoding:", "",
+           table(["arm", "solved", "gained", "lost", "changed"], [[f"`{a}`", x["solved"], x["gained"], x["lost"], x["gained"] + x["lost"]] for a, x in flips.items() if a != "native_dense"]), ""]
+    if reads_everything(audits[flash]):
+        n = flips[flash]["gained"] + flips[flash]["lost"]
+        out += [f"FlashBlock is a useful yardstick. It reuses a cached result only when fewer than 2 canvas tokens changed, which never happened here: all {audits[flash]['accounting_audit']['denoise_layer_calls']:,} layer calls read every key and value. "
+                f"It therefore computes the same attention as dense decoding, with other rounding, and still changes the outcome of {n} of 175 problems. If each of {n} changes went either way by chance, the net result would typically move by about {n ** .5:.0f} problems, or {100 * n ** .5 / 175:.1f} points. "
+                "A difference of that size between two arms is no evidence for one method over the other.", ""]
+    return out
 
 
 def finish():
